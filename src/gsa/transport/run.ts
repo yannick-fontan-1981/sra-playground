@@ -8,6 +8,8 @@ import { ordered, replay, World, type Shift } from './world.ts';
 import type { Engine, Resolved } from './options.ts';
 
 export interface Trial {
+  diagnostics?: import('./diagnostics.ts').Diagnostics;
+  diagnose?: (line: string) => void;
   renewals?: import('./renewal.ts').Renewals;
   log?: (line: string) => void;
   observer?: RelayObserver;

@@ -319,6 +319,21 @@ export function* full(w: World, cfg: Resolved, trial: Trial = {}): Session {
   } finally {
     contacts?.close();
     s.bytes = bytes();
+    if (trial.diagnostics?.memory) {
+      trial.diagnose?.(
+        'full mem: states=' +
+          nodes.length +
+          ' ' +
+          JSON.stringify({
+            states: nodes.length * (384 + w.goals.length * 16),
+            moves: moves * 176,
+            queues: queued * 152,
+            proofs: local.bytes,
+            scratch: w.size * 128,
+            bytes: s.bytes,
+          }),
+      );
+    }
     s.extra.cluster_probes = local.checked;
   }
 }

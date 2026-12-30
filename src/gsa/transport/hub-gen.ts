@@ -5,12 +5,14 @@ import { HubPool, type RaceLedger, type Candidate } from './hub-pool.ts';
 import { approach, type Slice, type Segment } from './slices.ts';
 import type { World, Endpoint } from './world.ts';
 import type { Resolved } from './options.ts';
+import type { State } from '../push-step.ts';
 
 export interface HubTrial extends FessTrial {
   shared?: RaceLedger;
   injections?: Endpoint[];
   onPool?: (pool: HubPool) => void;
   onCommit?: (c: Candidate, target: Endpoint) => void;
+  onSelection?: (states: { best?: State; hubs: State[] }) => void;
   onWindow?: (c: Candidate, front: Slice, reason: string) => void;
   /** Replace a wall-time slice by a deterministic expansion boundary. */
   initialExpansions?: number;
@@ -104,7 +106,22 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
     const first = yield* generate(count === Infinity ? duration : Infinity, count);
     if (first?.route || first?.end === 'canceled') return finish(first);
     if (only) {
+      const elapsed = performance.now() - run.started;
       pool.harvest(Number.isFinite(total) ? total / 10 : 3000, run.deadline);
+      const ranking = pool.inspect();
+      s.details = {
+        ...s.details,
+        generation: {
+          ...ranking,
+          gen_ms: Math.trunc(elapsed),
+          gen_rate: (gen.expanded * 1000) / Math.max(1e-6, elapsed),
+          gen_mb: Math.trunc(gen.bytes() / 1048576),
+        },
+      };
+      t.onSelection?.({
+        best: gen.nodes[gen.best]?.state,
+        hubs: (ranking.hubs ?? []).map(({ id }) => gen.nodes[id]!.state),
+      });
       return run.end(gen.full ? 'memory' : 'exhausted');
     }
     if (cfg['hub-idle-ring'] && !gen.candidates.length && !injections.length) return run.end('stalled');

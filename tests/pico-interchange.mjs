@@ -13,6 +13,7 @@ import { prepareFiles, fileReporter, describe } from '../src/gsa/transport/inter
 import { Run } from '../src/gsa/transport/run.ts';
 import { EventOrder } from '../src/gsa/transport/placement.ts';
 import { readTargets } from '../src/gsa/transport/hub-io.ts';
+import { diagnosticSettings } from '../src/gsa/transport/diagnostics.ts';
 import { resolveOptions } from '../src/gsa/transport/options.ts';
 import { portfolio } from '../src/gsa/transport/portfolio.ts';
 import { boards } from '../src/games/pico/levels.ts';
@@ -29,12 +30,54 @@ function sandbox() {
   };
 }
 const game = new World(readGrid(boards[0].split('\n')));
-function search(io, opts) {
+function search(io, opts, env = {}) {
   const cfg = resolveOptions({ mem: 128, nodes: 100, ...opts });
   const data = prepareFiles(game, cfg, io);
+  data.diagnostics = diagnosticSettings(env);
   const out = finish(portfolio(game, cfg, { ...data, report: fileReporter(game, cfg, io, data) }));
   return describe('trial', game, out);
 }
+
+test('Isolated hub generation exports the actual ranked positions and directional reach counts', () => {
+  const io = sandbox();
+  const out = search(
+    io,
+    {
+      strategy: 'hub-gen',
+      nodes: 450,
+      'hub-gen-only': true,
+      'lane-revive': false,
+    },
+    { HUBGEN_DUMP: 'top' },
+  );
+  assert.equal(out.solved, false);
+  assert.equal(out.reason, 'hub ended');
+  const ranking = out.stats.portfolio['hub-gen-fwd'].extra;
+  assert.equal(ranking.hubgen_gen_expanded, 450);
+  assert.equal(ranking.hubgen_scanned, 517);
+  assert.deepEqual(ranking.hubgen_tier_seen, [123, 186, 0, 208, 0]);
+  assert.equal(ranking.hubgen_eligible, 416);
+  assert.equal(ranking.hubgen_hubs.length, 5);
+  assert.ok(ranking.hubgen_hubs.every((h) => typeof h.reach_feasible === 'boolean'));
+  const dump = io.read('top');
+  assert.match(dump, /^BEST\n/);
+  assert.equal(dump.match(/^HUB$/gm).length, 5);
+  assert.match(dump, /[a-z]/);
+  assert.equal(io.events.length, 0);
+});
+
+test('Optional reverse and full measurements are local to the requested run', () => {
+  const io = sandbox();
+  const opts = { strategy: 'reverse', nodes: 500, 'lane-revive': false };
+  search(io, opts);
+  assert.equal(io.events.length, 0);
+  const result = search(io, opts, { SOKSOLV_DEBUG_BEST: '1' });
+  assert.equal(result.nodes_expanded, 500);
+  assert.match(io.events[0], /^best h=8 nodes=667\n#+/);
+  search(io, { strategy: 'full' }, { SOKSOLV_DEBUG_MEM: '1' });
+  assert.match(io.events.at(-1), /^full mem: states=\d+ /);
+  assert.equal(diagnosticSettings({}), undefined);
+});
 
 test('Strata export and TFWD diagnostics preserve component, board and plan under a round trip', () => {
   const io = sandbox();

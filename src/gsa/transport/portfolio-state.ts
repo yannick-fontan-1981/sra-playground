@@ -142,7 +142,10 @@ export class PortfolioState {
     this.sharing = new Sharing(w, cfg);
     if (!cfg['no-meet'] && cfg.strategy === 'all' && shares.size > 1)
       this.contacts = new Meetings(w, this.memory.limit);
-    this.relay = new RelayBudget(new RelayBank(w, cfg, opts.write, now), this.deadline);
+    this.relay = new RelayBudget(
+      new RelayBank(w, cfg, opts.write, now, opts.diagnostics?.backDump),
+      this.deadline,
+    );
     if (opts.seed?.length && !this.relay.bank.seed(opts.seed)) throw Error('Invalid revival prefix');
     for (const name of [...shares.keys()].sort()) {
       const id = events.next();
@@ -300,6 +303,7 @@ export class PortfolioState {
       report: !!opts.report,
       write: !!opts.write,
       data: {
+        diagnostics: opts.diagnostics,
         eventPhase: name === 'fa2' ? { single: phase > 0, used: s.eventTurns ?? 0 } : undefined,
         auditPlan: opts.auditPlan,
         frames: opts.frames,
@@ -462,9 +466,7 @@ export class PortfolioState {
               (invalid ||
                 out.end === 'memory' ||
                 out.end === 'stalled' ||
-                (out.end === 'exhausted' &&
-                  ['hub', 'hub-gen', 'hub-pull'].includes(s.name) &&
-                  !cfg['hub-gen-only']));
+                (out.end === 'exhausted' && ['hub', 'hub-gen', 'hub-pull'].includes(s.name)));
     // A node-only run has no clock on which to back off. Stop if identical
     // restarts have exhausted the work allowance without a new root.
     const repeat =
