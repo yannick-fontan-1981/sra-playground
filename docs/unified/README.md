@@ -14489,3 +14489,16 @@ Les [trois](../../scripts/unified/substitute-preparations.mjs) [expériences](..
 **Conclusion.** Avant la première réponse, la projection gagne 41 crédits espérés et en perd 40,625 face à la répétition. Cela ne justifie pas une priorité générale. Après observation, trois commandes qui sortent immédiatement de l’état en cours sont écartées. Sur les 175 problèmes sans la commande initiale, la relation au premier geste après B atteint 16,5 sur les 29 crédits accessibles, contre 3,5 avant B. L’information de l’effet intermédiaire est utile dans cette comparaison. Obtenir toutes les réponses coûte des gestes et l’expérience n’évalue pas le rendement d’une exploration autonome. [Reconstruction](../../tests/unified/continuation-evidence.test.mjs) des 400 suites, du groupe de provenance, des votes et de chaque choix.
 
 **État du pilote.** Sur la version [U455d](https://github.com/yannick-fontan-1981/sra-playground/commit/c223bdb2fafdb77dc7e59bd26bb9984454e25eb0), les trois premiers témoins conservent leurs 21 niveaux et les 173 actions ont été rejouées. Cette vérification est indépendante du classement rétrospectif.
+
+<a id="activite-226"></a>
+### U455h · Usage des fonctions associées aux 226 couples
+
+[U448m avec compteurs](evidence/U448m-verdict.json) et [U448z sans compteurs](evidence/U448z-verdict.json) sur la [même version](https://github.com/yannick-fontan-1981/sra-playground/commit/2bd84aa223a7ca914bed72fa2975c289ba2e09f0). Même empreinte des résultats et des trajectoires sur les 138 jeux, identique à U447z. Rejeux complets, 62 jeux, 455 niveaux, 16 541 gestes dont 27 annulations et 5 redémarrages. Aucune nouvelle victoire, aucune perte. Temps CPU cumulé 3 680,044 et 3 647,597 secondes. L’écart sur une paire d’essais dépend également des charges simultanées.
+
+| Ensemble | Fiches M appelées | Fiches P appelées | Les deux | Dans le même jeu | Pendant un même geste | Avant un même geste | Fonctions différentes avant un même geste |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 207 historiques | 186 | 177 | 170 | 167 | 166 | 137 | 116 |
+| 19 extensions | 19 | 19 | 19 | 19 | 16 | 10 | 10 |
+| 226 au total | 205 | 196 | 189 | 186 | 182 | 147 | 126 |
+
+[Méthode](../../scripts/unified/family-activity.mjs). L’instrument compte uniquement les appels aux emplacements de code. Trente fiches historiques désignent la même fonction pour les deux côtés. Certaines fonctions sont aussi partagées entre plusieurs fiches. Sur 16 541 gestes, 9 029 englobent deux fonctions distinctes d’un même couple historique avant émission de l’action. Un appel peut vérifier une condition et s’abstenir. Ces comptes ne montrent ni exécution de la variation exacte du laboratoire, ni échange d’un même fait entre organes, ni attribution d’une victoire. Le test sans instrument contrôle l’absence de perturbation observée sur le panel.
