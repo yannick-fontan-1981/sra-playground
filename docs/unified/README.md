@@ -17802,3 +17802,17 @@ La [lecture de l'engagement](../../scripts/unified/revision-scope.mjs) reprend `
 **Épreuve.** Au premier comme à chaque autre démenti complet, rejouer depuis le début et comparer à suite de commandes fixe, une branche intacte, une omission et, si elle existe, la répétition du dernier geste différent de même modalité. Ne comparer que les commandes disponibles. Isoler les suites comportant un retour hôte. Inclure les échecs qui ont modifié l'observation publique et ceux qui l'ont laissée intacte. Le test concerne la nécessité du geste dans cette suite précise. Il ne tranche ni la valeur informative de l'expérience ni l'existence d'un meilleur plan.
 
 **Vérification sur les 20 autres admissions.** Geler la même lecture avant la comparaison. On attend que la part des suites encore gagnées après omission soit moindre lorsque l'observation a changé. Si l'un des groupes est vide, la différence reste indéterminée. Une autre prévision vérifiable est que la reprise de la même famille donne plus de confirmations que de démentis après une modification. Il s'agit de trajectoires de développement connues, distinctes du banc masqué. L'[export AC/v1](../../scripts/unified/public-revisions.mjs) est limité à la première partie. Les verdicts de nécessité ne figurent dans aucun événement. Les huit tests de contrat, de portée et de comparaison de suites passent.
+
+<a id="developpement-u599"></a>
+### U599m–p · La suspension du plan change deux trajectoires sur soixante
+
+[Contrôle et décisions](evidence/U599p-development.json.gz) · [Lecture](../../scripts/unified/denial-comparison.mjs). Les deux éditions de `2c31d4555` terminent **60 jeux et 400 niveaux**, avec trois annulations et trois réinitialisations chacune. Les parcours du témoin passif sont identiques aux 60 parcours U596d. Les 21 097 commandes des deux conditions sont rejouées.
+
+| Condition | Commandes | Premières divergences | Coût CPU en s |
+|---|---:|---:|---:|
+| Observation de deux réfutations | 10 557 | 0 | 2 465,862 |
+| Révision après une réfutation, portée locale et continuité | 10 540 | 2 | 2 550,189 |
+
+Les deux différences commencent au geste 2 de CATL et au geste 5 d'ISOS. Leur économie respective de 9 et 8 gestes explique les 17 gestes économisés sur l'ensemble, soit **0,16 %**. Les 58 autres parcours ont les mêmes empreintes. Le pilote actif a changé la proposition mise en tête à 36 reprises, dont 30 en conservant une réfutation antérieure. Ces 36 révisions concernent les trajectoires qu'il a lui-même produites. Seules les deux premières divergences se comparent à historique strictement égal. Quatre propositions révisées conduisent directement au franchissement d'un niveau déjà réussi. Aucun niveau gagné en plus et aucune accélération établie. Les temps CPU proviennent de passages concurrents.
+
+Le témoin de développement emploie deux réfutations. Pour isoler le **seul droit de réviser**, le banc masqué utilise le même nombre de réfutations et les mêmes règles de continuité dans les deux bras. Le comparateur sur les 60 se reproduit avec `node scripts/unified/denial-comparison.mjs - <preuve.json.gz> <dossier-observeddenials> <dossier-promptdenials>`. Les 18 tests ciblés de portée, d'attribution et de robustesse passent.
