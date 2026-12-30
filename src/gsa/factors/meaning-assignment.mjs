@@ -191,6 +191,14 @@ export function chooseAssignment(problem,{joint=true,identity=false,unbound=fals
   const first=options[0];
   if(first.conditional||first.noCourse||first.contrast>1)m.uncertain++;
   m.selected++;
-  return {...first,ties:options.filter(t=>!compare(t,first)).length,
+  const predict=after=>{
+    if(!valid(after,capacity))return;
+    const observed=after.map(v=>[v]);
+    return worlds.some(w=>{
+      const option=w.options.get(first.index);
+      return option&&completion(w.relation,option.first,observed).kind!=='refused';
+    });
+  };
+  return {...first,predict,ties:options.filter(t=>!compare(t,first)).length,
     alternatives:options.map(t=>[t.index,...rank(t)])};
 }

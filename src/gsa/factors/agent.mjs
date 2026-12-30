@@ -18,6 +18,7 @@ import {ComparativeOrder,priorityCounts} from './compare-order.mjs';
 import {ReadEffect,responseArgumentCounts} from './read-effect.mjs';
 import {ApplyPurpose,purposeCounts} from './apply-purpose.mjs';
 import {OpenArgument,argumentCounts} from './open-argument.mjs';
+import {distantViews,updateSigns,signCounts} from './distant-signs.mjs';
 import {MeaningAssignment,concur} from './assignment-questions.mjs';
 import {assignmentCounts as roleFitCounts} from './meaning-assignment.mjs';
 import {RelationalPurpose,obligationCounts} from './relational-purpose.mjs';
@@ -410,6 +411,9 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    retainSigns:!!checkpoint.retainSigns&&!cut.includes('retainsigns'),
+    disjointSigns:!!checkpoint.disjointSigns&&!cut.includes('disjointsigns'),
+    waitForSigns:!!checkpoint.waitForSigns&&!cut.includes('waitforsigns'),
     reverseAlphabet:!!checkpoint.reverseAlphabet&&!cut.includes('reversealphabet'),
     anonymousRoles:!!checkpoint.anonymousRoles&&!cut.includes('anonymousroles'),
     studyAssignment:!!checkpoint.studyAssignment&&!cut.includes('studyassignment'),
@@ -858,7 +862,7 @@ export class Reasoner{
       confirm:options.checkContribution,apply:options.applyCredit});
     if(options.studyAssignment)this.roleFit=new MeaningAssignment(this.stats.meaningAssignment=roleFitCounts(),
       {active:options.useAssignment,identity:options.namedEdges,joint:!options.independentEdges,unbound:options.anonymousRoles,
-        reverse:options.reverseAlphabet});
+        reverse:options.reverseAlphabet,signs:options.disjointSigns&&(this.stats.distantSigns=signCounts())});
     if(options.readObligation)this.cohort=new RelationalPurpose(this.stats.jointPurpose=obligationCounts(),
       {active:options.useObligation,examples:options.testExamples,revise:options.updateScope,reuse:options.resumeEffects,listen:options.shareEdits,
         bypass:options.bypassCheck});
@@ -1303,7 +1307,8 @@ export class Reasoner{
       access=occasion;plan=accessPlan(e,s,menu,this.methods,this.predictor,access);
       if(move(occasion.d))plan.inputProjection={control:occasion.d,observed:true};
     }
-    const fitRoles=this.roleFit?.consider(e.inventories,s,menu,plan,c=>e.tried.has(opKey(c)),actualInput,
+    const signViews=this.roleFit&&distantViews(e,s,menu,this.stats.distantSigns,this.options.waitForSigns,this.options.retainSigns);
+    const fitRoles=this.roleFit?.consider(signViews,s,menu,plan,c=>e.tried.has(opKey(c)),actualInput,
       !!(access||test||continuation),exhaustedBefore,left);
     const estimate=this.cohort?.consider(s.raw??s,menu,plan,c=>e.tried.has(opKey(c)),actualInput,
       !!(access||test||continuation),exhaustedBefore,left);
@@ -1635,6 +1640,10 @@ export class Reasoner{
       if(p.host==='reset'||!exact)this.history=[];else this.history.pop();
       e.tracks=exact&&p.before.tracks?p.before.tracks:new Map();
       const restored=exact&&p.before.status===o.state&&p.before.menu===o.available_action_refs.join(',');
+      if(e.distantViews?.length&&!restored){
+        this.stats.distantSigns.invalid+=e.distantViews.filter(q=>!q.withdrawn).length;
+        e.distantViews=[];
+      }
       if(p.proof?.relation==='access'&&!restored)this.access?.unreliable.add(p.host);
       this.frontier?.restore(p,restored);
       this.courses?.revoke(restored&&p.reuseWords,restored&&p.restoreSight);
@@ -1717,6 +1726,8 @@ export class Reasoner{
       p.observation.available_action_refs.map(x=>Number(x.slice(6))),p.ref,ref);
     this.orderPair?.observe(p.s.raw??p.s,observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,o.frame_hash!==p.snapshot.hash);
     this.roleFit?.observe(observedInput,o.state==='NOT_FINISHED'?n:undefined,credit);
+    if(e.distantViews?.length)updateSigns(e.distantViews,p.s,observedInput,o.state==='NOT_FINISHED'?n:undefined,
+      credit,this.stats.distantSigns,o.available_action_refs.map(v=>Number(v.slice(6))));
     this.cohort?.observe(p.s.raw??p.s,observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit);
     this.occasions?.observe(p.s.raw??p.s,observedInput,credit,p.observation.available_action_refs.map(x=>Number(x.slice(6))));
     this.creditAgreement?.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit);

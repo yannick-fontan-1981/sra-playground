@@ -45,7 +45,7 @@ export class MeaningAssignment{
       if(this.options.unbound&&this.options.reverse)
         problem.models=problem.models.map(h=>({...h,amounts:h.amounts.map(row=>row.toReversed())}));
       const {identity,joint,unbound}=this.options;
-      const t=chooseAssignment(problem,{identity,joint,unbound},m);
+      const t=chooseAssignment(problem,{identity,joint,unbound:unbound||q.disjoint},m);
       if(!t)continue;
       const command=address(t.index),id=opKey(command);
       if(candidate&&candidate.id!==id){m.suspended++;return}
@@ -59,6 +59,7 @@ export class MeaningAssignment{
     this.pending.issued=true;
     const assignment={goal:'satisfy all remaining conditions in one binding',
       rival:'a different reading, or conditions that need not all hold',
+      ...q.disjoint&&{disjoint:true,priorExamples:problem.samples.length},
       prior,proposal:id,sites:problem.capacity.length,before:problem.values,allowed:problem.allowed,
       active:problem.active,cost:t.shortest,remaining:problem.left,conditional:t.conditional,
       supported:t.worlds-t.noCourse,worlds:t.worlds,contrast:t.contrast,
@@ -75,6 +76,10 @@ export class MeaningAssignment{
     if(credit){if(t.shortest===1)m.verified++;return}
     const after=n&&q.read(n);
     if(!after)return;
-    if(t.forecasts.some(k=>k===after.join('/')))m.learned++;
+    if(q.disjoint){
+      const got=t.predict(after);
+      if(got!=null)this.options.signs[got?'predicted':'mismatched']++;
+      if(got)m.learned++;
+    }else if(t.forecasts.some(k=>k===after.join('/')))m.learned++;
   }
 }

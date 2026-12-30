@@ -64,6 +64,7 @@ export function codeAudit(cwd,sha,modules){
 // per-case trace. Names, nested values and vector counters cannot be
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
+  ['distantSigns','distantSigns','inspected drained parsed capped offered pending recorded unresponsive invalid duplicate predicted mismatched bounded reappeared retained'],
   ['meaningAssignment','meaningAssignment','calls examined aligned latent refused capacity conflicts screened guaranteed possible rejected costed evaluated capped checks binding uncertain selected verified active learned suspended'],
   ['jointPurpose','jointPurpose','started examples inherited regular guarded passive agreed overruled acted paid proposed plans simulated checked begun reconsidered changed shared wrong correct span failures unknown verified early completed insufficient invalid capped cycles lost transferred renewed diverted learned constructed reviews attempts avoided transitions'],
   ['peerPurpose','peerPurpose','examined formed strong ambiguous skipped guarded agreed different authorized acted overruled investigated known witnessed remote disproportionate stable refuted completed early repeated rejected capped restored expired insufficient'],

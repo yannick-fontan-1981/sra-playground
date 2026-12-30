@@ -14,7 +14,7 @@ const cost=plans=>Math.min(...plans.map(t=>t.path.length));
 // Compare like-sized enclosures. A collection can have one place per
 // symbol or several. Exclude readings in which a control is also one of
 // the variables. A visual match alone is never enough to direct a click.
-function* readings(s){
+function* readings(s,work){
   for(const cells of s.cells.values()){
     const bins=cells.filter(t=>t.encloses.length);
     const groups=by(bins,t=>t.color);
@@ -22,13 +22,15 @@ function* readings(s){
     const keys=[...groups.keys()];
     for(const batch of s.cells.values()){
       if(cells===batch||batch.length<2)continue;
-      const family=batch.filter(t=>t.encloses.length&&t.encloses.every(u=>groups.has(u.color)));
+      if(work&&(work.left-=batch.length)<0)return;
+      const family=batch.filter(t=>t.encloses.length&&t.encloses.every(u=>groups.has(u.color)!==!!work));
       if(family.length<2)continue;
+      if(work&&(work.left-=bins.length*family.length)<0)return;
       const controls=[...by(family,t=>t.container?.i??t.i).values()];
       const grouped=controls.length>1&&controls.every(g=>g.length===controls[0].length);
       if(family.some(t=>bins.some(u=>contains(t.bbox,u.p)||contains(u.bbox,t.p))))continue;
       const marks=new Set(family.flatMap(t=>t.encloses.map(u=>u.color)));
-      if(marks.size===keys.length)yield {bins,keys,groups,controls:grouped?controls:family.map(t=>[t])};
+      if(marks.size===keys.length)yield {bins,keys,groups,...work&&{alphabet:[...marks]},controls:grouped?controls:family.map(t=>[t])};
     }
   }
 }
@@ -57,7 +59,7 @@ function candidates(controls,keys,options){
   }
   return out;
 }
-function inventory(s,{keys,groups,controls:parts,bins},options){
+function inventory(s,{keys,groups,controls:parts,bins,alphabet},options){
   const controls=parts.map(names);
   const capacity=keys.map(k=>groups.get(k).length);
   const base=Math.min(...bins.map(t=>volume(s.rows,t.bbox,t.color)));
@@ -73,10 +75,30 @@ function inventory(s,{keys,groups,controls:parts,bins},options){
     const live=q=>q.channels.every(g=>g.every(m=>volume(n.rows,m.box,m.color)>0));
     return {values:read(n),active:controls.flatMap((q,i)=>live(q)?[i]:[])};
   }
-  const hypotheses=candidates(controls,keys,options);
+  const hypotheses=candidates(controls,alphabet??keys,options);
   return {controls,read,slots,capacity,state,first:state(s),refs:[],returns:new Set(),
     hypotheses,consensus:options.consensus,...options.reinterpret&&{original:hypotheses,samples:[]},
     ...options.capacityLaws&&{reusable:new Set(),seen:[],sources:hypotheses,counts:options.capacityStudy}};
+}
+// If independent scales refer to each other, the names on their
+// controls and their receivers need not be identical. A row order is
+// merely an internal notation here. Do not bind it to a receiving order.
+export function independentReadings(s,m){
+  const out=[];
+  m.inspected++;
+  const work={left:32768};
+  for(const v of readings(s,work)){
+    if(v.controls.length<2||v.controls.length>16||v.keys.length>12||
+      v.controls[0].length>24){m.capped++;continue}
+    if(out.length===4){m.capped++;return []}
+    const q=inventory(s,v,{capacityLaws:true});
+    if(q.sources.length>24){m.capped++;continue}
+    q.disjoint=true;
+    out.push(q);
+  }
+  if(work.left<0){m.drained++;return []}
+  m.parsed+=out.length;
+  return out;
 }
 const widened=q=>q.reusable?.size||q.hypotheses.some(h=>h.debit!=null);
 

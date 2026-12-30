@@ -1,0 +1,40 @@
+{
+  "scope": "Public-pixel development challenge on historical successes only. Ineligible for blind wins. No mainline policy changes.",
+  "question": "Does an anonymous association between two sets of symbols survive removal of the common hue in the public image for every reasoning organ?",
+  "selection": "Among the 60 public development openings retain at least two eligible colours, provided all can be reassigned at once. Separate the existing nominal readings from the other controls on these openings. Never select from masked failures.",
+  "paired": [
+    "RLAI",
+    "RSRV"
+  ],
+  "controls": [
+    "AS66",
+    "CAVA",
+    "FITE",
+    "ONDE",
+    "PIPE",
+    "PORT",
+    "SB26",
+    "SKBN",
+    "SS10"
+  ],
+  "variants": [
+    "first",
+    "second",
+    "narrow"
+  ],
+  "policies": {
+    "base": "bindinghandover",
+    "joint": "distinctsigns",
+    "local": "parallelsigns",
+    "wait": "attestedsigns",
+    "retained": "renewedsigns",
+    "retainedLocal": "renewedlocal",
+    "retainedWait": "renewedwait"
+  },
+  "design": "On each opening, collect the colours shared by nonrectangular connected components and filled square components with side greater than one. Replace colours on all such squares with distinct unused colours, ordered by a salted hash. Freeze the permutation for the level including host returns. No geometric or action transformation. If a reserved label also occurs as a transient original hue, remap this extra hue to an unused number in the image. Reject the trial if there is no room for an injective remap. This rule was introduced after an invalid first projection on a film and before any comparative result.",
+  "withdrawals": "Base keeps the named reading. Joint enables anonymous readings directly when the visible alphabets differ. Local removes exclusive commitments. Wait retains the same reading but requires a prior measurement. No high-level decision is disabled in any arm.",
+  "resources": "Same physical seed, U447z gesture budgets and excluded training packet in all conditions. At most four new readings per episode, 12 variables, 16 operations, 24 interpretations per reading. 4096 projection expansions and 131072 edge checks per search. Report interpretation, measurement and search truncations.",
+  "checks": "Independent physical replay from the first observation, equality of all projected stable and intermediate image digests, changed decisions, retractions, full costs, protected native scores. Compare both label permutations on the paired openings. Examine the untouched controls in the first palette for collateral effects.",
+  "amendment": "After the first open comparison on the first palette, test retaining the nonterminal measurements when all the control signs, receiver states and every visible pixel exactly return to the opening after a click. Withdraw that retention separately. A return gives no evidence about the unobserved terminal changes. The second palette has not yet been run.",
+  "controlAmendment": "Preflight of public admissions > palette capacity on a film. Keep the refusal explicit. As a separate intensity for every control, narrow renames at most two hues from each eligible opening, with the same priority rule for all. A narrow trial never counts as a full test."
+}
