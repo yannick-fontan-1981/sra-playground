@@ -1,7 +1,7 @@
 import { EventRing, streamOptions, streams, unavailablePlan, type TeamTrial } from './event-ring.ts';
 import type { World } from './world.ts';
 import type { Resolved } from './options.ts';
-import { Run, canonicalKey, type Session, type Trial } from './run.ts';
+import { Run, canonicalKey, type Metrics, type Session, type Trial } from './run.ts';
 import { LexQueue, compare } from './ordering.ts';
 import { RouteStore } from './route-store.ts';
 import { replaced } from './routes.ts';
@@ -19,7 +19,7 @@ export interface EventTrial extends Trial {
   planning?: FourOptions;
   planCap?: number;
   shared?: boolean;
-  onCredit?: (best: number, improved: number, stored: number) => void;
+  onCredit?: (best: number, improved: number, stored: number, counters: Metrics['extra']) => void;
   onBranch?: (id: number, node: Branch, moves: Edge[]) => void;
   onEdge?: (id: number, edge: Edge) => void;
 }
@@ -265,7 +265,9 @@ export function* eventSearch(w: World, cfg: Resolved, t: EventTrial = {}): Sessi
       const h = boxes.reduce((a, x) => a + dist[x]!, 0);
       run.step(h, -m.score[0], state);
       if (t.shared && !(s.work % 1024)) {
-        t.onCredit?.(top, s.extra.improved_at ?? 0, data.count);
+        s.extra.pair_table_tried = policy.checks.local.pairsTried;
+        s.extra.pair_table_dead = policy.checks.local.pairsDead;
+        t.onCredit?.(top, s.extra.improved_at ?? 0, data.count, s.extra);
         const halt = yield* run.checkpoint(bytes(), 1048576);
         if (halt) return run.end(halt);
       }

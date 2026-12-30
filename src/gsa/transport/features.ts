@@ -43,6 +43,8 @@ export interface SearchNode extends Queued, Evaluation {
   parents: number[];
 }
 export interface Analysis {
+  /** A partial enumeration cannot certify that the node has no choices. */
+  interrupted?: boolean;
   parent: Score;
   phase: number;
   moves: Choice[];

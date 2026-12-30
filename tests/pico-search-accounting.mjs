@@ -142,3 +142,40 @@ test('A rejected option or impossible initial position gives a specific stop rea
     assert.equal(result.stats.portfolio[engine].end, ['fa2', 'factor'].includes(engine) ? '' : end);
   }
 });
+
+test('The HF driver exposes independent pull and approach recorders', () => {
+  const attempt = trial('hf', 1, 500, { 'no-meet': true });
+  assert.equal(attempt.reason, 'hf ended');
+  const { pull, toward } = attempt.stats.portfolio;
+  assert.deepEqual(
+    [attempt.nodes_expanded, attempt.stats.stored, pull.stored, toward.stored, toward.end],
+    [334, 0, 113, 108, 'timeout'],
+  );
+  const solved = trial('hf', 1, 48000, { 'no-meet': true });
+  const votes = solved.stats.portfolio.toward.extra;
+  assert.equal(solved.stats.furthest, 'hf');
+  assert.equal(solved.stats.stored, 0);
+  assert.equal(solved.stats.generated, 0);
+  assert.equal(votes.path_moves, 28);
+  assert.deepEqual(votes.path_advisors, [11, 0, 0, 0, 0, 0, 0, 0]);
+  assert.equal(trial('hf', 1, 1).reason, 'hf needs a positive pull and forward budget');
+});
+
+test('An interrupted non-atomic opening cannot retire the last successor', () => {
+  const { stats } = trial('novelty', 1, 500, {
+    seed: 192,
+    'move-window': 3,
+    'fx-cell3': true,
+    'fx-dupskip': true,
+    'fx-festorder': true,
+    'fx-nooop': true,
+    inefficient: true,
+    'stable-windows': false,
+    'transactional-open': false,
+    'saturate-scores': false,
+    'root-bare-score': false,
+    'reparent-guard': false,
+    'resume-window-fix': false,
+  });
+  assert.deepEqual([stats.reopens, stats.dead_ends, stats.stored], [197, 2, 214]);
+});
