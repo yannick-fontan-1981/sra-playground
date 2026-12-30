@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {applyForm,domains,equal,normalize} from '../../../src/gsa/knowledge/atlas/contracts.mjs';
 import {readAtlas} from './files.mjs';
 
-const shape={b:'truth',z:'number',n:'number',r:'number',i:'pair',p:'pair',
+export const shape={b:'truth',z:'number',n:'number',r:'number',i:'pair',p:'pair',
   bits:'vector',seq:'vector',set:'vector',line:'vector',path:'pairs',cells:'pairs',windows:'pairs',
   edges:'pairs',rows:'table',sets:'table',matrix:'table',grid:'table',arcs:'triples'};
 const basic=[0,1,2,-1,3,-2,4,5,7,9,10,0.5,-0.5,0.25,0.75];
@@ -22,15 +22,15 @@ const table=[...pairSeq,[[0,0],[1,0],[0,1],[1,1]],[[0,1],[0,0],[1,0],[1,1]],[[]]
   [[0,1,0],[1,0,1],[0,1,0]],[[1,2,0],[2,0,1],[0,1,2]]];
 const samples={truth:[false,true],number:basic,pair:pairs,vector:vec,pairs:pairSeq,table,
   triples:[[],[[0,1,1]],[[0,1,2],[1,2,1]],[[0,1,1],[1,0,2]],[[0,1,2],[0,2,1],[2,1,0]]]};
-const banks=Object.fromEntries(Object.keys(domains).map(k=>[k,samples[shape[k]].filter(domains[k])]));
-const units=xs=>xs.map(t=>shape[t.type]);
+export const banks=Object.fromEntries(Object.keys(domains).map(k=>[k,samples[shape[k]].filter(domains[k])]));
+export const units=xs=>xs.map(t=>shape[t.type]);
 const signature=f=>units(f.roles).sort().join(',')+'->'+shape[f.effect.type];
-function* permutations(left,right,prefix=[]){
+export function* permutations(left,right,prefix=[]){
   if(prefix.length===right.length){yield prefix;return}
   for(let i=0;i<left.length;i++)if(!prefix.includes(i)&&left[i]===right[prefix.length])
     yield* permutations(left,right,[...prefix,i]);
 }
-function* common(f,g,order,fixtures){
+export function* common(f,g,order,fixtures){
   const toOther=row=>order.map(i=>row[i]);
   const good=(items,row)=>items.every(({type},i)=>domains[type](row[i]));
   for(const [form,other] of [[f,g],[g,f]])for(const example of fixtures.get(form.id)){
