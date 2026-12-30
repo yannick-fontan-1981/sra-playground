@@ -7,7 +7,9 @@ export type Placement = { from: number; to: number; until: number };
 
 /** Exact single-load reach with a prefix of permanent assignments removed.
  * Choices are kept separately for distinct sides of each articulation. */
-export function hallLevel(w: World, fixed: number[], side: boolean) {
+type Stage = { site: number; anchor: number }[][];
+export function hallLevel(w: World, fixed: number[], side: boolean, prior?: Stage) {
+  const stage: Stage | undefined = prior ? Array.from({ length: w.goals.length }, () => []) : undefined;
   const mask = w.mask(fixed),
     sides = new Sides(w, fixed);
   const rows: number[][] = Array.from({ length: w.size }, () => []);
@@ -15,7 +17,8 @@ export function hallLevel(w: World, fixed: number[], side: boolean) {
   for (const [j, g] of w.goals.entries()) {
     if (mask[g]) continue;
     rows[g]!.push(j);
-    for (const p of sides.routes(g, undefined, true)) {
+    for (const p of sides.routes(g, undefined, true, undefined, false, prior?.[j])) {
+      stage?.[j]!.push({ site: p.site, anchor: p.anchor });
       const row = rows[p.site]!;
       if (row.at(-1) !== j) row.push(j);
       if (!side) continue;
@@ -73,7 +76,7 @@ export function hallLevel(w: World, fixed: number[], side: boolean) {
     return (at: number, stance: number) =>
       loose.length - size + Number(!mask[at] && !row(at, stance).some((k) => free[k]));
   }
-  return { row, deficit, replacing };
+  return { row, deficit, replacing, stage };
 }
 
 /** Gate the claimed plan progress by the longest feasible prefix. */
@@ -109,6 +112,24 @@ export class Hall {
   private level(k: number, sinks: number[]) {
     const key = k + ':' + sinks.join(',');
     let h = this.levels.get(key);
+    if (!h && this.cfg['fa2-hall-sup']) {
+      const cap = Math.max(4, Math.floor(131072 / this.w.size));
+      if (this.levels.size + this.permanent.length >= cap) this.levels.clear();
+      let prior: Stage = [];
+      for (let stage = this.permanent.length; stage >= 0; stage--) {
+        const name = stage + ':' + sinks.join(',');
+        const next = hallLevel(
+          this.w,
+          ordered([...new Set([...sinks, ...this.permanent.slice(0, stage)])]),
+          this.cfg['fa2-hall-side'],
+          prior,
+        );
+        prior = next.stage!;
+        next.stage = undefined;
+        if (stage === k || this.levels.size < cap) this.levels.set(name, next);
+      }
+      h = this.levels.get(key);
+    }
     if (!h) {
       if (this.levels.size >= Math.max(4, Math.floor(131072 / this.w.size))) this.levels.clear();
       h = hallLevel(

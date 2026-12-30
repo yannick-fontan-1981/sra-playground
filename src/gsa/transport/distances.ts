@@ -69,6 +69,7 @@ export class Sides {
     reverse: boolean,
     legal?: (x: number) => boolean,
     reserveSource = false,
+    prior?: readonly { site: number; anchor: number }[],
   ) {
     const w = this.w;
     type Entry = {
@@ -98,6 +99,10 @@ export class Sides {
     };
     if (player === undefined) for (const at of this.anchors(p)) add(p, at);
     else add(p, player);
+    // A previously reached side stays reachable when the fixed set
+    // shrinks. Callers supplying seeds need membership only.
+    if (prior)
+      for (const { site, anchor } of prior) if (!this.fixed[site] && !this.fixed[anchor]) add(site, anchor);
     for (const n of todo) {
       yield n;
       const sides = this.get(n.site);
