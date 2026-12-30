@@ -16634,3 +16634,28 @@ Après une opération, le lecteur construit de nouvelles questions sur les desti
 Sur les **93 collisions** de U556 réparties dans 14 univers, la première méthode produit 43 bonnes réponses et 50 mauvaises. Les relations seules en donnent 51 bonnes, 34 mauvaises et huit indécisions. La référence qui connaîtrait l'ordre et choisirait toujours la situation antérieure obtiendrait 64. Sur les 354 cas, toujours choisir la plus récente donnerait 196. Un contrôle permuté atteint lui-même 64,5 sur 97 dans le sous-ensemble après déplacement. Ces comparaisons exploratoires sur des séries corrélées ne désignent aucun classifieur universel.
 
 **Conséquence.** Préparer les variables possibles hors jeu traite une lacune de représentation. En jeu, il reste à déterminer si la variation autorise l'action, la bloque, la redirige ou est accessoire. L'apprentissage doit pouvoir garder les deux signes, tester un contraste local, réviser la portée et s'abstenir si les hypothèses prescrivent les mêmes actions. Séparer les deux contextes est vérifiable indépendamment du transfert de la bonne réponse. Aucun de ces points ne compte comme un niveau gagné. Reproduction avec `discover-conditions.mjs <laboratoire> --save` sur U435 et les reçus U556.
+
+<a id="decision-participants"></a>
+## U559c–z · Quelle part de la prévision infléchit réellement la décision ?
+
+[Protocole](evidence/U559a-protocol.json) · [Auditeur](../../scripts/unified/participant-audit.mjs) · [Comparaison sur les parcours déjà admis](evidence/U559e-conditional.json) et [reçus](evidence/U559e-conditional.json.gz) · [Plusieurs destinataires](evidence/U559z-verdict.json) · [Un seul](evidence/U559y-verdict.json)
+
+**Contrôle actif et passif sur les 60 univers admis.** Les deux versions rejouent indépendamment les mêmes 10 594 gestes et gagnent les mêmes 400 niveaux. Elles ont la même empreinte locale, à partir de `d83ce73cc` avant publication de U559b. Sur 8 883 questions, 8 869 décisions sont déjà engagées ou protégées. Aucune des 14 comparaisons restantes ne change de commande. Suivre 646 changements de position, dont 331 jamais enregistrés pour cette partie dans l'historique courant, constitue une mesure de ce qui se passe quand d'autres raisonnements agissent.
+
+**Essais natifs masqués.** Même version publiée `aeb94d253`, même empreinte du moteur, 138 parcours chacun, rejeu natif de la totalité. En face de U447z, 138 résultats de niveau identiques dans les deux bras, empreintes de gestes différentes. Les comparaisons portent sur les résultats agrégés. Aucun dossier d'échec individuel ouvert.
+
+| Mesure | Tous les destinataires | Meilleur destinataire |
+|---|---:|---:|
+| Questions après une opération | 13 812 | 13 812 |
+| Couples partie et commande proposés | 609 540 | 609 408 |
+| Comparaisons admissibles | 546 | 545 |
+| Décisions modifiées et exécutées | 16 | 15 |
+| Parmi elles, au moins une partie suivie a bougé | 3 | 0 |
+| Parmi elles, première mise en mouvement observée d'une partie | 1 | 0 |
+| Crédit immédiat ou au geste suivant | 0 | 0 |
+| Jeux et niveaux | 62 et 455 | 62 et 455 |
+| Gestes dont 27 annulations et cinq remises à zéro | 16 541 | 16 541 |
+| Secondes CPU cumulées du pilote | 4 105,208 | 3 312,422 |
+| Gain, perte de niveaux, nouvelle réussite recevable | 0, 0, 0 | 0, 0, 0 |
+
+Le calcul partagé a modifié des choix réels. La mise en mouvement d'une partie après ces choix ne démontre ni sa dépendance à la préparation, ni son utilité pour le but. Les deux expériences sont petites au point de décision. Les temps proviennent de charges concurrentes différentes. L'écart de coût ne peut être attribué à la seule différence de score. **Conserver U447z.** DC22 demeure un diagnostic exposé et le panel historique une épreuve masquée de non-régression. Aucune inscription de jeu supplémentaire au HID.
