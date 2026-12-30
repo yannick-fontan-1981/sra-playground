@@ -17,7 +17,7 @@ const pairSeq=[[],...pairs.slice(0,8).map(p=>[p]),[[0,0],[1,1]],[[0,1],[1,0]],[[
   [[0,0],[1,0]],[[0,0],[2,0]],[[0,1],[2,3]],[[1,2],[3,5]],[[0,2],[1,3]],[[0,2],[0,1]],
   [[0,0],[1,0],[0,1]],[[0,1],[1,2],[2,0]],[[0,1],[0,2],[1,2]],[[0,1],[1,2],[2,3]],
   [[0,0],[1,0],[1,1],[0,1]],[[1,1],[1,2],[2,3],[0,1]],[[0,1],[0,2],[1,3],[2,3]]];
-const table=[...pairSeq,[[0,0],[1,0],[0,1],[1,1]],[[0,1],[0,0],[1,0],[1,1]],[[]],[[0]],[[1]],[[0],[1]],[[1],[1]],[[0],[]],[[0,1],[1]],
+const table=[...pairSeq,[[0,1,2,3]],[[0,1,1,1],[0,1,1,2]],[[0,1,2],[1,2,3]],[[0,0,1],[1,0,0]],[[0,1,2,3],[1,1,2,3]],[[0,0],[1,0],[0,1],[1,1]],[[0,1],[0,0],[1,0],[1,1]],[[]],[[0]],[[1]],[[0],[1]],[[1],[1]],[[0],[]],[[0,1],[1]],
   [[0],[0,1]],[[1,2],[0],[0]],[[1,0,0],[0,1,0],[0,0,1]],[[1,2,3],[3,2,1]],[[0,1,0],[0,0,1],[0,0,0]],
   [[0,1,0],[1,0,1],[0,1,0]],[[1,2,0],[2,0,1],[0,1,2]]];
 const samples={truth:[false,true],number:basic,pair:pairs,vector:vec,pairs:pairSeq,table,
@@ -99,7 +99,7 @@ export function audit(forms,probes){
       // Is a declared role ever relevant, holding the others fixed?
       for(const [i,role] of f.roles.entries()){
         if(checked.has(i))continue;
-        for(const value of banks[role.type]){
+        for(const value of [...probes.get(f.id).map(ex=>ex[i]),...banks[role.type]]){
           const args=a.slice();args[i]=value;
           try{
             const b=applyForm(f,args);
