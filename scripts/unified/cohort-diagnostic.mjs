@@ -40,7 +40,7 @@ export async function audit(root,variants=policies){
       if(!inputs.has(code))inputs.set(code,condition);
       assert.deepEqual(condition,inputs.get(code));
       const group=initial.open.includes(code)?'open':'reserved';
-      const counts=q.unified.knowledge.factored.peerPurpose??q.unified.knowledge.factored.cohortPurpose;
+      const counts=q.unified.knowledge.factored.jointPurpose??q.unified.knowledge.factored.peerPurpose??q.unified.knowledge.factored.cohortPurpose;
       const choices=[];
       for(const [i,t]of q.unified.decisions.entries()){
         const proof=t.modeling?.question?.access?.cohort;

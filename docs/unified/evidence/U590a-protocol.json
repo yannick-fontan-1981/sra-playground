@@ -1,0 +1,24 @@
+{
+  "question": "Can a model induced from agreement keep its objective when the effect of an operation is not local? Do varying the source of constraints and rechecking a continuation independently help?",
+  "prepared": [
+    "A terminal criterion is a set of acceptable readings; equalities, prohibitions and unconstrained variables can coexist.",
+    "Reuse the common partitions and observation of examples as hypothesis sources, the public learner of intervention footprints, the existing coupled planner and the HT continuation verifier.",
+    "An observed effect may falsify only the operation, only a reading, or the goal itself. Learn from public pre/post states; do not revise all three at once."
+  ],
+  "online": [
+    "Infer the sites, the constraint, the actions and the support of each effect independently. Test a useful action even without a known path to success if there is no committed plan.",
+    "Speculation about a binary complement is only a hypothesis. Record prediction, intervention, disagreement and remaining conditions. Recheck all states of a proposed suffix before continuing it.",
+    "Only retain a relation from a just-completed episode as a tentative prior, reconstruct the link to all current sites and invalidate it on failure."
+  ],
+  "development": "Five already public admissions. External nomination withheld in diagnostics only. Check a control minus the second source of constraints, a version without reusing the continuation, a version without revising the scope, the joint controller and an intact portfolio. The pre-existing action generator and all training packets remain unchanged.",
+  "limits": {
+    "sites": 128,
+    "peerSites": 196,
+    "operations": 32,
+    "goals": 8,
+    "inputsPerEpisode": 64,
+    "openQuestions": 1,
+    "attemptsPerStateAndSite": 1
+  },
+  "aim": "Benefit of the new controller means a verified extra completion, or reduced work with preserved score. Performance in the impaired diagnostic is not a new solved game. No independent transfer inferred from the five admissions."
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "tag": "U590g",
+    "mode": "intact",
+    "policy": "counted-factoredcreditagreement"
+  },
+  {
+    "tag": "U590h",
+    "mode": "withdrawn",
+    "policy": "counted-factoredcreditagreementwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U590i",
+    "mode": "passive",
+    "policy": "counted-factoredrelationalreviewwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U590j",
+    "mode": "withoutExamples",
+    "policy": "counted-factoredrelationalpeerswithoutnominationreconciliation"
+  },
+  {
+    "tag": "U590k",
+    "mode": "withoutRevision",
+    "policy": "counted-factoredrelationalconstantwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U590l",
+    "mode": "withoutReuse",
+    "policy": "counted-factoredrelationalrebuildwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U590m",
+    "mode": "withoutSharing",
+    "policy": "counted-factoredrelationalclosurewithoutnominationreconciliation"
+  },
+  {
+    "tag": "U590n",
+    "mode": "pursuit",
+    "policy": "counted-factoredrelationalexchangewithoutnominationreconciliation"
+  },
+  {
+    "tag": "U590o",
+    "mode": "full",
+    "policy": "counted-factoredrelationalexchange"
+  }
+]

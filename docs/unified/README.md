@@ -17341,3 +17341,16 @@ Geler avant la comparaison à six conditions. Sur cette révision, `node scripts
 Le changement de décision observé sur THER se retrouve dans un changement de l'empreinte globale des gestes. L'empreinte des **scores** est en revanche identique sur les 138 jeux, avec 62 jeux terminés, 455 niveaux sur 931, 16 541 gestes, 27 annulations et cinq réinitialisations dans chaque condition. Aucune perte, aucun niveau supplémentaire et aucune nouvelle admission. Les deux passages ont la même source `53813e54e`, le même manifeste de modules et les mêmes exclusions. Les 33 082 gestes cumulés ont été rejoués.
 
 Le compteur processeur passe de 2 664,316 à 2 753,449 secondes (+3,3 %). Une paire avec des charges concurrentes ne suffit pas pour attribuer un ralentissement stable. Le résultat conforte l'intégration avec activation séparée. U447z reste le témoin.
+
+<a id="partage-u590"></a>
+### U590f · Un autre raisonnement vient d'agir, quelle partie du projet reste valable ?
+
+[Protocole](evidence/U590a-protocol.json) · [Neuf conditions](evidence/U590a-arms.json) · [Moteur de contraintes](../../src/gsa/factors/relational-purpose.mjs) · [Falsifications](../../tests/unified/relational-purpose.test.mjs).
+
+Préparer un seul problème de satisfaction de contraintes. Une relation entre positions comparables ou une correspondance apprise à partir de plusieurs exemples peut imposer, interdire ou laisser libre une lecture. Les programmes de régularité, de lecture des exemples, d'apprentissage de la portée et de planification couplée préexistaient. L'agent instancie en jeu les relations, les contraintes, les moyens de changer chaque membre, les effets simultanés et la possibilité de reprise. Un complément binaire sans exemple reste conjectural.
+
+Le moteur contrôle le suffixe conditionnel avec `verifyContinuation` de HT. Il vérifie le budget, chaque projection restante et les conditions qui doivent être rétablies. Après une décision venue d'un autre raisonnement, il peut apprendre à partir de la commande effectivement reçue, invalider le suffixe et réexaminer le même objectif. Aucun crédit de prévision n'est donné au geste écarté. Un retour sans correspondance exploitable interrompt l'étude.
+
+**Sonde ouverte avec nomination suspendue.** FT09 et SYME retrouvent 6/6, en 75 et 78 gestes. Une première variante s'arrêtait à 4/6 sur DNOI. Sur une occasion où le geste final différait du geste attendu, la réception de l'autre intervention permet de garder la question ouverte. DNOI retrouve 6/6 en 61 gestes. 214 gestes rejoués sur ces trois admissions avec partage. Sur FT09, 32 suites ont été revalidées. La comparaison sans réutilisation est nécessaire avant de lui attribuer une économie ou un gain.
+
+Cette expérience réutilise des représentations communes encore disponibles pendant la suspension. Elle ne démontre ni que tous leurs éléments ont été appris en jeu ni que les trois résolutions sont nouvelles. Pour comparer les bras dans un checkout propre, lancer `node scripts/unified/cohort-diagnostic.mjs <racine-vide> <rapport.json.gz> docs/unified/evidence/U590a-arms.json --run`. Garder les conditions dégradées hors du tableau de qualification des jeux.

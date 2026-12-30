@@ -18,6 +18,7 @@ import {ComparativeOrder,priorityCounts} from './compare-order.mjs';
 import {ReadEffect,responseArgumentCounts} from './read-effect.mjs';
 import {ApplyPurpose,purposeCounts} from './apply-purpose.mjs';
 import {OpenArgument,argumentCounts} from './open-argument.mjs';
+import {RelationalPurpose,obligationCounts} from './relational-purpose.mjs';
 import {PeerPurpose,peerCounts as peerPurposeCounts} from './peer-purpose.mjs';
 import {CohortPurpose,purposeCounts as cohortCounts} from './cohort-purpose.mjs';
 import {OccasionStudy,occasionCounts} from './occasion-study.mjs';
@@ -407,6 +408,12 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    shareEdits:!!checkpoint.shareEdits&&!cut.includes('shareedits'),
+    readObligation:!!checkpoint.readObligation&&!cut.includes('readobligation'),
+    useObligation:!!checkpoint.useObligation&&!cut.includes('useobligation'),
+    testExamples:!!checkpoint.testExamples&&!cut.includes('testexamples'),
+    updateScope:!!checkpoint.updateScope&&!cut.includes('updatescope'),
+    resumeEffects:!!checkpoint.resumeEffects&&!cut.includes('resumeeffects'),
     studyPeers:!!checkpoint.studyPeers&&!cut.includes('studypeers'),
     applyPeers:!!checkpoint.applyPeers&&!cut.includes('applypeers'),
     continuePeers:!!checkpoint.continuePeers&&!cut.includes('continuepeers'),
@@ -840,7 +847,9 @@ export class Reasoner{
     if(options.recallCredit)this.creditAgreement=new CreditAgreement({
       counts:this.stats.creditAgreement=agreementCounts(),weights:contributions,
       confirm:options.checkContribution,apply:options.applyCredit});
-    if(options.studyPeers)this.cohort=new PeerPurpose(this.stats.peerPurpose=peerPurposeCounts(),
+    if(options.readObligation)this.cohort=new RelationalPurpose(this.stats.jointPurpose=obligationCounts(),
+      {active:options.useObligation,examples:options.testExamples,revise:options.updateScope,reuse:options.resumeEffects,listen:options.shareEdits});
+    else if(options.studyPeers)this.cohort=new PeerPurpose(this.stats.peerPurpose=peerPurposeCounts(),
       {active:options.applyPeers,continueAfter:options.continuePeers});
     else if(options.studyCohort)this.cohort=new CohortPurpose(this.stats.cohortPurpose=cohortCounts(),
       {active:options.applyCohort,continueAfter:options.followCohort});
