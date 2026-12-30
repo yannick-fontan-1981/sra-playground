@@ -3,7 +3,14 @@ import type { Walk } from './world.ts';
 
 /** A pull needs both forward sites, unlike a push which needs one site
  * on either side. A recursion cutoff cannot certify a freeze. */
-export function pullFreeze(g: Geometry, occ: Uint8Array, dist: Int32Array, site: number) {
+export function pullFreeze(
+  g: Geometry,
+  occ: Uint8Array,
+  dist: Int32Array,
+  site: number,
+  safe = g.w.goal,
+  forwardOrder = false,
+) {
   const w = g.w;
   const pending = new Uint8Array(w.size),
     mobile = new Uint8Array(w.size);
@@ -12,8 +19,9 @@ export function pullFreeze(g: Geometry, occ: Uint8Array, dist: Int32Array, site:
     if (mobile[p] || calls <= 0) return 0;
     calls--;
     pending[p] = 1;
-    let result = w.goal[p] ? 1 : 2;
-    for (let d = w.degree - 1; d >= 0; d--) {
+    let result = safe[p] ? 1 : 2;
+    for (let i = w.degree - 1; i >= 0; i--) {
+      const d = forwardOrder ? w.degree - 1 - i : i;
       const q = w.next(p, d),
         r = w.next(q, d);
       if (r < 0 || pending[q] || pending[r] || dist[q]! < 0) continue;
