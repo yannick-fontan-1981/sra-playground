@@ -1,5 +1,5 @@
 import type { State } from '../push-step.ts';
-import { assignment, match, relaxedDistances } from './distances.ts';
+import { forwardAssignment, match, relaxedDistances } from './distances.ts';
 import { Geometry, Locks } from './geometry.ts';
 import { hallLevel } from './hall.ts';
 import { drawBoard } from './hub-io.ts';
@@ -24,7 +24,7 @@ export function drawResidual(w: World, state: State, walls: number[]) {
 }
 
 export function immobilized(w: World, state: State, cfg: Resolved, locks?: Locks) {
-  locks ??= new Locks(new Geometry(w), assignment(w, w.goals, true, cfg['exact-reach']).nearest);
+  locks ??= new Locks(new Geometry(w), forwardAssignment(w, w.goals, cfg['exact-reach']).nearest);
   const occupied = w.mask(state.boxes),
     fixed: number[] = [];
   let misplaced = false;

@@ -1,5 +1,6 @@
 import { Walk, type World } from './world.ts';
 import type { State } from '../push-step.ts';
+import type { SiteCuts } from './articulation.ts';
 
 /** Side-sensitive single-item search. A planner may move an item as far
  * as a departure site, discard it, then choose any newly connected side.
@@ -26,6 +27,34 @@ export class Extractions {
     const directions: number[] = [];
     for (let k = last; k >= 0; k = this.seen[k]!) directions.push(k % this.w.degree);
     return directions.reverse();
+  }
+  /** The planner needs anchors and region counts but no concrete walk.
+   * The cuts are computed with this item lifted and the other ones fixed.
+   * Explore the same directed ports in the same order as moves(). */
+  *placements(from: number, anchor: number, cuts: SiteCuts) {
+    const { w, q, seen } = this;
+    const { degree, ports } = w;
+    const { sides, regions } = cuts;
+    seen.fill(-2);
+    let length = 0;
+    const add = (site: number, parent: number, player: number) => {
+      const start = site * degree;
+      for (let k = start; k < start + degree; k++) {
+        if (seen[k] === -2 && sides[k] === player) {
+          seen[k] = parent;
+          q[length++] = k;
+        }
+      }
+    };
+    add(from, -1, anchor);
+    for (let i = 0; i < length; i++) {
+      const k = q[i]!,
+        to = ports[k]!;
+      const player = sides[to * degree + (k % degree)]!;
+      if (player < 0) continue;
+      add(to, k, player);
+      yield { to, player, regions: regions[to]!, last: k };
+    }
   }
   *moves(state: State, from: number, area = this.w.walk(state), blocked = this.w.mask(state.boxes)) {
     const { w, q, seen, walk } = this;

@@ -1,7 +1,7 @@
 import { branchRegions } from './articulation.ts';
 import type { State } from '../push-step.ts';
 import { World, type Endpoint } from './world.ts';
-import { assignment } from './distances.ts';
+import { assignment, forwardAssignment } from './distances.ts';
 import { Geometry } from './geometry.ts';
 import { Checks, reasons } from './checks.ts';
 import { Routes, replaced } from './routes.ts';
@@ -71,8 +71,8 @@ export class TransportPolicy implements Policy {
   readonly w: World;
   readonly g: Geometry;
   readonly flavor: Flavor;
-  readonly reachPrices?: ReturnType<typeof assignment>;
-  readonly prices: ReturnType<typeof assignment>;
+  readonly reachPrices?: ReturnType<typeof forwardAssignment>;
+  readonly prices: ReturnType<typeof forwardAssignment>;
   readonly checks: Checks;
   readonly dist: Int32Array;
   readonly rooms: Rooms;
@@ -81,7 +81,7 @@ export class TransportPolicy implements Policy {
   readonly targets: number[];
   readonly target: Uint8Array;
   readonly ignore?: Uint8Array;
-  readonly matching: ReturnType<typeof assignment>;
+  readonly matching: ReturnType<typeof forwardAssignment>;
   readonly spread?: Int32Array;
   readonly pf?: PullScores;
   readonly routes: Routes;
@@ -105,7 +105,7 @@ export class TransportPolicy implements Policy {
       novelty: pull ? 0 : (options.novelty ?? cfg.novelty),
     };
     this.g = new Geometry(w);
-    this.prices = assignment(w, w.goals, !pull, !pull && cfg['exact-reach']);
+    this.prices = pull ? assignment(w, w.goals, false) : forwardAssignment(w, w.goals, cfg['exact-reach']);
     if (pf && cfg['pf-reach']) this.reachPrices = assignment(w, w.goals, false, true, run.w.start.player);
     this.dist = this.prices.nearest;
     this.checks = new Checks(
@@ -128,7 +128,7 @@ export class TransportPolicy implements Policy {
     this.target = w.mask(this.targets);
     if (target && (options.regRel || cfg['hf-reg-rel'])) this.ignore = targetPockets(w, target);
     this.matching =
-      this.pf?.prices ?? (target ? assignment(w, this.targets, true, cfg['exact-reach']) : this.prices);
+      this.pf?.prices ?? (target ? forwardAssignment(w, this.targets, cfg['exact-reach']) : this.prices);
   }
   feasible(state: State) {
     return (this.reachPrices ?? this.prices).feasible(state.boxes);

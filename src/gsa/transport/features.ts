@@ -187,8 +187,11 @@ export class Novelty {
       if (cfg.novelty2)
         for (const [i, b] of node.state.boxes.entries())
           if (i !== m.index) pairs.push(Math.min(b, m.to) + '/' + Math.max(b, m.to));
+      // The original window policy records every destination, including
+      // those beyond the credit cap. Access facts only participate in
+      // the newer policy where credits can be restored on reopening.
       const single = !seen.has(one),
-        access = cfg['access-novelty'] && m.facts.some((x) => !seen.has(x));
+        access = cfg['stable-windows'] && cfg['access-novelty'] && m.facts.some((x) => !seen.has(x));
       const fresh = single || access || pairs.some((x) => !seen.has(x));
       const credit = fresh && n < budget && (!cfg['stable-windows'] || !m.bad);
       if (credit || !cfg['stable-windows']) {
@@ -284,7 +287,7 @@ export function weigh(
       }
     }
   }
-  if (budget > 0 && (!node.offset || !cfg['stable-windows'])) novel.apply(node, a, budget, cfg);
+  if (budget > 0 && !node.offset) novel.apply(node, a, budget, cfg);
   if (!node.offset && node.marks)
     for (const [i, m] of moves.entries()) {
       node.marks[i] = node.marks[i]! | Number(!!m.bad) | (m.credited ? (m.tier + 1) << 2 : 0);

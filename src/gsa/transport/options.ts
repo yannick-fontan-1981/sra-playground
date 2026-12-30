@@ -31,16 +31,43 @@ export function engineName(value: string): Engine {
 }
 
 function duration(s: string) {
+  const sign = s[0] === '-' ? -1 : 1;
+  s = s.replace(/^[+-]/, '');
   if (s === '0') return 0;
-  const unit: Record<string, number> = { ns: 1e-6, us: 1e-3, µs: 1e-3, ms: 1, s: 1000, m: 60000, h: 3600000 };
+  if (!s) throw RangeError('Missing duration');
+  const unit: Record<string, number> = {
+    ns: 1e-6,
+    us: 1e-3,
+    µs: 1e-3,
+    μs: 1e-3,
+    ms: 1,
+    s: 1000,
+    m: 60000,
+    h: 3600000,
+  };
   let sum = 0;
   while (s) {
-    const part = /^(\d+(?:\.\d+)?|\.\d+)(ns|us|µs|ms|s|m|h)/.exec(s);
+    const part = /^(\d+(?:\.\d*)?|\.\d+)(ns|us|µs|μs|ms|s|m|h)/.exec(s);
     if (!part) throw RangeError('Invalid duration ' + s);
     sum += Number(part[1]) * unit[part[2]!]!;
     s = s.slice(part[0].length);
   }
-  return sum;
+  return sign * sum;
+}
+
+export function diagonalMode(value: string) {
+  if (value === 'target') return value;
+  if (/^(?:true|t|1|all|)$/i.test(value)) return 'true';
+  if (/^(?:false|f|0|off)$/i.test(value)) return 'false';
+  throw RangeError('Invalid choice for diag-dead');
+}
+
+function unsignedSeed(token: string) {
+  if (!/^(?:[1-9](?:_?\d)*|0(?:_?[0-7])*|0x(?:_?[a-f\d])+|0o(?:_?[0-7])+|0b(?:_?[01])+)$/i.test(token))
+    throw RangeError('Invalid unsigned seed');
+  const n = BigInt(token.replaceAll('_', '').replace(/^0(?=\d)/, '0o'));
+  if (n >= 1n << 64n) throw RangeError('Seed exceeds 64 bits');
+  return n > Number.MAX_SAFE_INTEGER ? n : Number(n);
 }
 
 export function readOptions(args: readonly string[]) {
@@ -57,10 +84,18 @@ export function readOptions(args: readonly string[]) {
     if (!raw || !Object.hasOwn(defaults, raw)) throw RangeError('Unknown option ' + raw);
     const key = raw as Option;
     const sample = defaults[key];
-    let v = suffix.length ? suffix.join('=') : typeof sample === 'boolean' ? 'true' : args[++i];
+    const bareDiagonal =
+      key === 'diag-dead' && !/^(?:true|false|all|target|off|0|1|t|f)$/i.test(args[i + 1] ?? '');
+    const v = suffix.length
+      ? suffix.join('=')
+      : typeof sample === 'boolean' || bareDiagonal
+        ? 'true'
+        : args[++i];
     if (v === undefined) throw RangeError('Expected a value for ' + raw);
-    let parsed: string | boolean | number;
-    if (typeof sample === 'boolean') {
+    let parsed: string | boolean | number | bigint;
+    if (key === 'diag-dead') parsed = diagonalMode(v);
+    else if (key === 'seed') parsed = unsignedSeed(v);
+    else if (typeof sample === 'boolean') {
       if (!/^(?:true|t|1|false|f|0)$/i.test(v)) throw RangeError('Invalid switch ' + raw);
       parsed = /^(?:true|t|1)$/i.test(v);
     } else if (typeof sample === 'number') {
@@ -85,6 +120,10 @@ const enums: Partial<Record<Option, readonly string[]>> = {
 export function resolveOptions(values: Selection = {}): Resolved {
   for (const [k, v] of Object.entries(values)) {
     const key = k as Option;
+    if (key === 'seed' && typeof v === 'bigint') {
+      if (v < 0n || v >= 1n << 64n) throw RangeError('Invalid unsigned seed');
+      continue;
+    }
     if (!Object.hasOwn(defaults, key) || typeof v !== typeof defaults[key])
       throw TypeError('Invalid option ' + k);
     if (typeof v === 'number' && (!Number.isFinite(v) || (integers.has(key) && !Number.isSafeInteger(v))))
@@ -96,6 +135,7 @@ export function resolveOptions(values: Selection = {}): Resolved {
     cfg.mem < 1 ||
     !Number.isSafeInteger(cfg.mem * 1048576) ||
     cfg.nodes < 0 ||
+    cfg.seed < 0 ||
     cfg.t < 0 ||
     cfg['mem-fuse'] < 0 ||
     cfg['dive-mem-w'] < 0

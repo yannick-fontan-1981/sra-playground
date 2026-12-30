@@ -1,65 +1,121 @@
 import type { World } from './world.ts';
 import { regions } from './rooms.ts';
 
-/** Count the relevant connected components after deletion of each free
- * vertex. Low links identify subtrees cut off from the DFS parent. A piece
- * containing only ignored sites does not count as a new region. */
-export function deletionCounts(w: World, blocked: Uint8Array, ignore?: Uint8Array) {
-  const discovery = new Int32Array(w.size),
-    low = new Int32Array(w.size);
-  const relevant = new Int32Array(w.size),
-    cut = new Int32Array(w.size);
-  const result = new Int32Array(w.size),
-    parent = new Int32Array(w.size).fill(-1);
-  const cursor = new Int32Array(w.size);
-  let serial = 0,
-    base = 0;
-  const order: number[] = [];
-  function enter(p: number) {
-    order.push(p);
-    discovery[p] = low[p] = ++serial;
-    relevant[p] = ignore?.[p] ? 0 : 1;
+/** Low links identify each subtree disconnected by removal of one site.
+ * The root is the smallest site of its connected component. A separated
+ * subtree has its own smallest site. In planning mode we record that
+ * anchor at every incident port, including non-tree edges, so all the
+ * operator sides can be queried without repeating a flood per move. */
+export class SiteCuts {
+  private readonly w: World;
+  private readonly discovery: Int32Array;
+  private readonly low: Int32Array;
+  private readonly relevant: Int32Array;
+  private readonly cut: Int32Array;
+  private readonly parent: Int32Array;
+  private readonly cursor: Int32Array;
+  private readonly order: Int32Array;
+  readonly regions: Int32Array;
+  readonly anchors: Int32Array;
+  readonly sides: Int32Array;
+  components = 0;
+  constructor(w: World, planning = true) {
+    this.w = w;
+    this.discovery = new Int32Array(w.size);
+    this.low = new Int32Array(w.size);
+    this.relevant = new Int32Array(w.size);
+    this.cut = new Int32Array(w.size);
+    this.parent = new Int32Array(w.size);
+    this.cursor = new Int32Array(w.size);
+    this.order = new Int32Array(w.size);
+    this.regions = new Int32Array(w.size);
+    this.anchors = new Int32Array(planning ? w.size : 0);
+    this.sides = new Int32Array(planning ? w.ports.length : 0);
   }
-  for (const root of w.cells) {
-    if (blocked[root] || discovery[root]) continue;
-    order.length = 0;
-    enter(root);
-    let p = root;
-    while (p >= 0) {
-      const d = cursor[p]!;
-      if (d < w.degree) {
-        cursor[p] = d + 1;
-        const q = w.next(p, d);
-        if (q < 0 || blocked[q] || q === parent[p]) continue;
-        if (discovery[q]) low[p] = Math.min(low[p]!, discovery[q]!);
-        else {
-          parent[q] = p;
-          enter(q);
-          p = q;
-        }
-      } else {
-        const up = parent[p]!;
-        if (up >= 0) {
-          relevant[up] = relevant[up]! + relevant[p]!;
-          low[up] = Math.min(low[up]!, low[p]!);
-          if (low[p]! >= discovery[up]! && relevant[p]) {
-            cut[up] = cut[up]! + relevant[p]!;
-            result[up] = result[up]! + 1;
+  get bytes() {
+    return (8 * this.w.size + this.anchors.length + this.sides.length) * 4;
+  }
+  measure(blocked: Uint8Array, ignore?: Uint8Array) {
+    const { w, discovery, low, relevant, cut, regions, parent, cursor, order, anchors, sides } = this;
+    const { degree, ports } = w;
+    discovery.fill(0);
+    cursor.fill(0);
+    cut.fill(0);
+    regions.fill(0);
+    sides.fill(-1);
+    anchors.fill(-1);
+    let serial = 0,
+      base = 0,
+      length = 0;
+    function enter(p: number, previous: number) {
+      parent[p] = previous;
+      order[length++] = p;
+      discovery[p] = low[p] = ++serial;
+      relevant[p] = ignore?.[p] ? 0 : 1;
+      if (sides.length) anchors[p] = p;
+    }
+    for (const root of w.cells) {
+      if (blocked[root] || discovery[root]) continue;
+      length = 0;
+      enter(root, -1);
+      let p = root;
+      while (p >= 0) {
+        const d = cursor[p]!;
+        if (d < degree) {
+          cursor[p] = d + 1;
+          const k = p * degree + d,
+            q = ports[k]!;
+          if (q < 0 || blocked[q]) continue;
+          if (sides.length && sides[k] === -1) sides[k] = root;
+          if (q === parent[p]) continue;
+          if (discovery[q]) low[p] = Math.min(low[p]!, discovery[q]!);
+          else {
+            enter(q, p);
+            p = q;
           }
+        } else {
+          const up = parent[p]!;
+          if (up >= 0) {
+            relevant[up] = relevant[up]! + relevant[p]!;
+            low[up] = Math.min(low[up]!, low[p]!);
+            if (sides.length) anchors[up] = Math.min(anchors[up]!, anchors[p]!);
+            if (low[p]! >= discovery[up]!) {
+              if (relevant[p]) {
+                cut[up] = cut[up]! + relevant[p]!;
+                regions[up] = regions[up]! + 1;
+              }
+              // At this point the DFS interval of p ends at serial.
+              if (sides.length) {
+                for (let i = 0; i < degree; i++) {
+                  const k = up * degree + i,
+                    q = ports[k]!;
+                  if (q >= 0 && discovery[q]! >= discovery[p]!) sides[k] = anchors[p]!;
+                }
+              }
+            }
+          }
+          p = up;
         }
-        p = up;
+      }
+      const total = relevant[root]!,
+        before = Number(total > 0);
+      base += before;
+      for (let i = 0; i < length; i++) {
+        const v = order[i]!;
+        const rest = total - cut[v]! - Number(!ignore?.[v]);
+        regions[v] = regions[v]! + Number(rest > 0) - before;
+        if (sides.length) anchors[v] = root;
       }
     }
-    const total = relevant[root]!,
-      before = Number(total > 0);
-    base += before;
-    for (const v of order) {
-      const rest = total - cut[v]! - Number(!ignore?.[v]);
-      result[v] = result[v]! + Number(rest > 0) - before;
-    }
+    this.components = base;
+    for (const p of w.cells) regions[p] = regions[p]! + base;
+    return regions;
   }
-  for (const p of w.cells) result[p] = result[p]! + base;
-  return result;
+}
+
+/** Components consisting entirely of ignored sites do not count. */
+export function deletionCounts(w: World, blocked: Uint8Array, ignore?: Uint8Array) {
+  return new SiteCuts(w, false).measure(blocked, ignore);
 }
 
 /** Pay the low-link setup cost only when a second endpoint survives pruning. */
