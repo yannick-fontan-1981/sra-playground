@@ -14156,3 +14156,36 @@ Le [contrôle du domaine et des effets cumulés](evidence/U437f-reachdomain.json
 **Première résolution expérimentale du cas ouvert.** Après un essai de suffixe sur un préfixe conservé, U442b a repris la partie native du début, sans préfixe, décision SIC, proposition de Codex, ni information interne du jeu. 6/6 en 524 gestes (26, 46, 46, 80, 134, 192). Rejeu indépendant des 524 gestes. Au dernier niveau, après 142 gestes, 19 placements comparés et une prévision de 50 gestes, dont 19 de préparation, 17 clics sur toute la suite et deux changements de partenaire. Les 50 gestes ont été suivis jusqu'au crédit. 520 tests ciblés. La campagne suivante contrôle la version figée et sépare les contributions.
 
 **Limite décisive.** Les hypothèses de développement ont été orientées par l'examen de la solution SIC de DC22. Les mécanismes n'utilisent ni identifiant, ni scénario, ni emplacement, couleur ou objectif fournis au pilote. La réussite démontre une résolution autonome d'un cas étudié. Elle ne compte jamais parmi les dix gains masqués. La politique demeure expérimentale.
+
+<a id="trois-conditions"></a>
+### U442f–U442z · Ce qui manque pour prévoir, ce qui manque pour exécuter
+
+**Épreuve.** Huit pilotes repartent de la première image publique sur `378f99df1aa90f8b4f8ba58eff224d96f0d52446`. [U442f](evidence/U442f-fulfillment.json) et [U442h](evidence/U442h-fulfillment.json) partagent ouverture, empreinte, version et les cinq premiers résultats détaillés. Les trois seuls paramètres variables autorisent de rechercher d’autres positions du support, de réunir ses deux parties dans le calcul de passage et de reconnaître le mobile partiellement occulté. Le [contrôle des huit combinaisons](../../scripts/unified/placement-effect.mjs) refuse une divergence des autres paramètres. [Résultats et interactions](evidence/U442i-effect.json).
+
+| Position variable | Forme réunie | Suivi partiel | Plan final proposé | Gestes vérifiés dans le plan | Niveaux | Gestes de la partie |
+| --- | --- | --- | --- | --- | --- | --- |
+| non | non | non | 0 | 0 | 5 | 603 |
+| oui | non | non | 0 | 0 | 5 | 603 |
+| non | oui | non | 0 | 0 | 5 | 603 |
+| oui | oui | non | 1 | 34 | 5 | 603 |
+| non | non | oui | 0 | 0 | 5 | 603 |
+| oui | non | oui | 0 | 0 | 5 | 603 |
+| non | oui | oui | 0 | 0 | 5 | 603 |
+| oui | oui | oui | 1 | 50 | 6 | 524 |
+
+L’interaction des deux premières autorisations vaut +1 plan trouvé. L’empreinte des 50 gestes prévus est la même avec et sans suivi partiel. La 35ᵉ action de ce plan arrive à une image qui contredit le critère de pleine visibilité. Les deux observations partielles aux gestes 177 et 180 satisfont le contrôle de la version complète. Son plan est exécuté jusqu’au bout. L’interaction d’ordre trois vaut +1 niveau, +1 jeu et −79 gestes sur ce seul cas. On peut donc enrichir indépendamment les hypothèses de construction du futur et les critères qui permettent de le réfuter. Exiger une preuve positive de l’écran et de ce qui reste visible évite d’accepter une disparition arbitraire.
+
+**Robustesse.** [Dix vues du cas ouvert](evidence/U442g-views.json), 60/60 niveaux, 5 301 gestes contrôlés, 522 à 541 par partie, huit suites distinctes d’actions physiques. Les dix derniers plans coïncident chacun avec la suite effectivement jouée. La variété des parcours provient du même univers. Ces résultats n’établissent aucun transfert vers un autre univers.
+
+**Panel.** Contrôles masqués, GSA seul, rejeu natif complet, budget inchangé. La colonne CPU donne les secondes de calcul du pilote cumulées sur les parties. Les temps dépendent de la charge. Les commandes de retour sont comprises dans les gestes.
+
+| Version | Jeux / 138 | Niveaux / 931 | Gestes | Undo | Reset | CPU (s) | Pertes face à U434z | Nouveaux gains admissibles |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [U440z](evidence/U440z-verdict.json) | 61 | 453 | 16 612 | 29 | 5 | 3 455,759 | 0 | 0 |
+| [U442z](evidence/U442z-verdict.json) | 62 | 454 | 16 533 | 27 | 5 | 3 488,514 | 0 | 0 |
+
+Une seule progression face à U434z, celle de DC22, étudié avec SIC. Les 137 autres scores sont conservés. Depuis U350p, +6 niveaux sur le seul cas étudié. **0/10** jeux supplémentaires à l’aveugle. La comparaison des compteurs non négatifs du panel et de la partie isolée donne exactement les mêmes dix enquêtes, deux expériences appariées, un alignement et un placement pour ces trois organes. Leur effet en dehors de ce cas reste à démontrer. Aucune identité d’échec supplémentaire n’a servi au diagnostic.
+
+**Reproduction.** Chaque bras vient de `open-prerequisites.mjs` avec les noms de politiques des deux premières preuves. Utiliser `node scripts/unified/placement-effect.mjs docs/unified/evidence/U442f-fulfillment.json docs/unified/evidence/U442h-fulfillment.json <sortie>`. Pour le contrôle des vues, `exposed-views.mjs <dossier-des-vues> docs/unified/evidence/U442f-fulfillment.json <sortie>` exige les dix manifestes et les rejeux correspondants. Trois tests de cohérence supplémentaires. Le dossier des exécutions contient des données de développement, le moteur n’y accède pas.
+
+**Reprise.** Conserver ce résultat comme plancher. Traiter séparément l’enquête « qu’est-ce qui changerait la portée de cette action ? » et sa mise en œuvre sur une grille avec commandes distantes. Mesurer sur les 60 réussites historiques ce qui peut être proposé, ce qui change le choix et ce qui produit une progression, y compris quand il n’existe ni mobile identifié ni zone de commandes. Version expérimentale uniquement.
