@@ -82,6 +82,7 @@ export type ReverseTrial = Trial & { connect?: boolean; plain?: boolean };
 export function* reverse(w: World, cfg: Resolved, t: ReverseTrial = {}): Session {
   const run = new Run(w, cfg, 'reverse', t),
     s = run.stats;
+  s.extra.phases = s.phase + 1;
   const multi = cfg['rev-lanes'] >= 2;
   const walkEnabled = multi || cfg['rev-walks'];
   const connected = t.connect ?? (multi && cfg.toward);
