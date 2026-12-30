@@ -136,7 +136,10 @@ export class Subsets {
       let blocked = this.pairs.get(key);
       if (blocked === undefined) {
         const roots = player === undefined ? this.w.regions([a, b]) : [player];
-        blocked = roots.every((root) => this.search([a, b], root, 200).dead);
+        blocked =
+          (player === undefined ||
+            this.area.visit(player, this.w.mask([a, b])).count < this.w.cells.length - 2) &&
+          roots.every((root) => this.search([a, b], root, 200).dead);
         if (this.pairs.size >= this.cap) this.pairs.clear();
         this.pairs.set(key, blocked);
       }
