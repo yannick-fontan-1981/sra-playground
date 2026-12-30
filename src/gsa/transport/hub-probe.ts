@@ -1,5 +1,5 @@
 import type { State } from '../push-step.ts';
-import { assignment } from './distances.ts';
+import { assignment, forwardAssignment } from './distances.ts';
 import { fess, type FessTrial } from './fess.ts';
 import { ancestry } from './strata.ts';
 import { Hotspots, Rooms } from './rooms.ts';
@@ -90,13 +90,13 @@ export function characterise(w: World, cfg: Resolved, entry: TargetBoard) {
   const rooms = new Rooms(w),
     areas = w.regions(boxes);
   const home = assignment(w, w.goals, true, cfg['pf-exact-dist']);
-  const origin = assignment(w, boxes, true, cfg['exact-reach']);
+  const origin = forwardAssignment(w, boxes, cfg['exact-reach']);
   const counts = new Hotspots(
     w,
     false,
     false,
     false,
-    assignment(w, w.goals, true, cfg['exact-reach']).maps,
+    forwardAssignment(w, w.goals, cfg['exact-reach']).maps,
   ).counts(boxes);
   let hot = 0;
   for (const p of boxes) {
@@ -154,7 +154,7 @@ export function* tfwd(w: World, cfg: Resolved, t: TargetTrial = {}): Session {
   const target: Endpoint = entry.target;
   const positions = w.mask(target.state.boxes);
   const on = (s: State) => s.boxes.filter((p) => positions[p]).length;
-  const prices = assignment(w, target.state.boxes, true, cfg['exact-reach']);
+  const prices = forwardAssignment(w, target.state.boxes, cfg['exact-reach']);
   const cost = (s: State) => prices.family(s.boxes)?.total ?? 1 << 20;
   const times: Record<number, number> = {},
     trajectory: number[][] = [];

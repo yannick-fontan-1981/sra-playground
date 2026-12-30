@@ -6,7 +6,7 @@ import { finish } from '../src/gsa/search-coordinator.ts';
 import { readCollection, readGrid, decodeRoute } from '../src/gsa/transport/collection.ts';
 import { defaults } from '../src/gsa/transport/defaults.ts';
 import { describe, prepareFiles, fileReporter } from '../src/gsa/transport/interchange.ts';
-import { readOptions, resolveOptions } from '../src/gsa/transport/options.ts';
+import { diagonalMode, readOptions, resolveOptions } from '../src/gsa/transport/options.ts';
 import { parallelPortfolio } from '../src/gsa/transport/portfolio.ts';
 import { refuteOne } from '../src/gsa/transport/refute.ts';
 import { World } from '../src/gsa/transport/world.ts';
@@ -58,9 +58,7 @@ async function main(args) {
   if (env.SOKSOLV_COMPACT === '0') values.compact ??= false;
   if (env.SOKSOLV_CLOSE_HOLES === '0') values['close-holes'] ??= false;
   if (env.SOKSOLV_EXACT_REACH === '1') values['exact-reach'] ??= true;
-  if (env.SOKSOLV_DIAG_DEAD)
-    values['diag-dead'] ??=
-      { all: 'true', 1: 'true', 0: 'false' }[env.SOKSOLV_DIAG_DEAD] ?? env.SOKSOLV_DIAG_DEAD;
+  if (env.SOKSOLV_DIAG_DEAD) values['diag-dead'] ??= diagonalMode(env.SOKSOLV_DIAG_DEAD);
   const cfg = resolveOptions(values);
   const [file, number = '1'] = rest;
   if (!file || rest.length > 2) throw Error('Expected FILE.xsb [1-based index], following the options');

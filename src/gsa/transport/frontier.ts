@@ -26,7 +26,7 @@ export function bounded(s: Score, cfg: Resolved): Score {
 
 /** SplitMix finalizer for the optional seeded tie order. Splitting into
  * two unsigned words keeps all 64 bits in lexicographic comparisons. */
-export function seededRank(seed: number, id: number) {
+export function seededRank(seed: number | bigint, id: number) {
   if (!seed) return [];
   const u = (x: bigint) => BigInt.asUintN(64, x);
   let n = u(BigInt(id) + BigInt(seed) * 0x9e3779b97f4a7c15n);

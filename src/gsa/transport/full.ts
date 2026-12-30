@@ -1,5 +1,5 @@
 import type { State } from '../push-step.ts';
-import { assignment } from './distances.ts';
+import { forwardAssignment } from './distances.ts';
 import { Geometry, Locks, sideAccess } from './geometry.ts';
 import { LexQueue, randomSequence } from './ordering.ts';
 import { inward, singleRoute, tiers } from './packing.ts';
@@ -30,7 +30,7 @@ interface Entry {
 export function* full(w: World, cfg: Resolved, trial: Trial = {}): Session {
   const run = new Run(w, cfg, 'full', trial),
     s = run.stats;
-  const prices = assignment(w, w.goals, true, cfg['exact-reach']);
+  const prices = forwardAssignment(w, w.goals, cfg['exact-reach']);
   const dist = prices.nearest,
     live = (p: number) => dist[p]! >= 0;
   if (w.start.boxes.some((p) => !live(p))) return run.end('unreachable');

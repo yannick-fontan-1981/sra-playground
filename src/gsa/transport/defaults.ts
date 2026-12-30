@@ -44,7 +44,7 @@ export const portfolio = {
   'pull-best-feasible': true,
   'restart-backoff': true,
   'retain-fwd-mail': true,
-  seed: 0,
+  seed: 0 as number | bigint,
   'stall-scale': true,
   strategy: 'all',
   t: 0,
