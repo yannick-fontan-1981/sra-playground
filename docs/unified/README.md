@@ -14870,3 +14870,19 @@ Au premier point de W196, sept explications restent possibles en incluant les au
 Sur les 2 484 cas, domaines incomplets inclus, 1 186 contrastes sont trouvés. L'union donne 19 des 27 destinataires autrefois sans test. Les deux comptages des 19 se recouvrent. Sur les domaines clos, 1 245 cas restent indistinguables avec ce procédé. Après regroupement des couples non ordonnés de lois littéralement identiques, sans tenir compte du point de départ, le contraste existe pour **791 sur 1 675** et concerne 14 familles de calcul sur les 15 représentées dans les résidus. Des encodages différents peuvent encore être fonctionnellement équivalents.
 
 **Portée.** Les étapes 1 à 3 ont été vérifiées sur les fonctions symboliques. Les étapes 4 et 5 demandent une expérience publique. Les 35 tests ciblés incluent les échecs de budget, les réponses inconnues, les contextes incompatibles et les réalisations alternatives. Le retour de la méthode de restauration coûte explicitement une opération supplémentaire. Les nombres ci-dessus mesurent des questions mieux posées. Ils ne comptent aucune victoire de jeu. Priorité suivante à l'identification d'une condition contrôlable et à la mesure de la valeur d'un changement réellement obtenu.
+
+<a id="contenu-projete"></a>
+### U474 · Est-ce le contenu de la simulation qui aide à apprendre ?
+
+[Protocole](evidence/U474a-protocol.json) · [Bilan](evidence/U474b-factorial.json) · [Essais](evidence/U474b-factorial.json.gz) · [Contrôles](../../tests/unified/operation-binding.test.mjs)
+
+**Correctif d'interprétation de U471.** Une prédiction stockée transportait à la fois un marqueur de translation possible et le rôle imaginé pour le deuxième geste. Le marqueur peut changer le dénominateur de la similarité même si le rôle reste le même. Séparer ces deux effets. Garder une lecture courante sans simulation. Reproduire les deux diagonales de U471 sur les mêmes gestes, y compris les abstentions.
+
+| Mémoire des exemples proches d'un crédit, 340 fins | Propositions modifiées | Fins gagnées | Gains / pertes face aux contacts seuls |
+| --- | ---: | ---: | ---: |
+| Contacts seuls | 0 | 96 | 0 / 0 |
+| Marqueur seul | 16 | 100 | 7 / 3 |
+| Rôle simulé seul | 13 | 97 | 3 / 2 |
+| Marqueur et rôle | 20 | 100 | 7 / 3 |
+
+Interaction −1. Aucun cas gagné uniquement avec les deux. Le dernier bras diffère du marqueur seul par sept décisions, un gain et une perte. La contribution nette du contenu simulé à marqueur présent est donc nulle dans ce test. Sur la mémoire de tout le passé récent aux 400 fins, les résultats sont 91, 91, 91 et 94, interaction +3. Une seule fin nécessite les deux. La valeur du contenu dépend de la mémoire choisie. Ces résultats exploratoires ne valident aucune victoire à l'aveugle. Les nouvelles branches ont nécessité 1 395 gestes, dont 978 gestes de référence, 399 répétitions, 8 tentatives de retour et 10 gestes expérimentaux. Trente contrôles ciblés réussis.

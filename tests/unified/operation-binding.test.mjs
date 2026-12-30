@@ -45,3 +45,29 @@ test('an untouched menu without any responsive pair supplies no artificial solut
   const x=forecast([example],new Set([0]),{menu:8,recent:160});
   assert.deepEqual(x[0].proposed,{});
 });
+
+test('recording the permission to simulate is independent of changing the predicted role',()=>{
+  const a=scene(5),s=scene(6),prior={c:action(4),scene:a};
+  const read=(mark,imagine)=>binding({contact:true,project:true,mark,imagine})(s,prior)
+    .next(action(4),action(4));
+  const plain=read(false,false),marker=read(true,false),role=read(false,true),full=read(true,true);
+  assert.deepEqual(plain.role,marker.role);
+  assert.deepEqual(role.role,full.role);
+  assert.deepEqual(plain.relation,role.relation);
+  assert.deepEqual(marker.relation,full.relation);
+  assert(!role.relation.translated);assert(full.relation.translated);
+  assert.notDeepEqual(role.role,plain.role);
+});
+test('the current read can stay grounded even when learning uses a simulation',()=>{
+  const register=binding({contact:true,project:true});
+  const reading=binding({contact:true});
+  const m=new PairedPurpose({binding:register,reading});
+  const s=scene(6);
+  m.observe(scene(5),action(4),true,false);
+  const t=m.prepare(s,options);
+  assert(t.proposals.every(v=>v.options.every(q=>!q.relation.translated)));
+  m.observe(s,action(4),true,false);
+  m.observe(scene(7),action(4),true,true);
+  assert(m.completed.at(-1).next.relation.some(([k,v])=>k==='translated'&&v));
+  assert.throws(()=>new PairedPurpose({reading}));
+});

@@ -15,7 +15,7 @@ import {opKey} from '../../src/gsa/factors/effects.mjs';
 
 const cmd=t=>({d:t.action,...t.point&&{p:[t.point.x,t.point.y]}});
 const word=ops=>ops?.map(opKey).join(' ');
-const arms=['contact','now','past','simulation'];
+const basic=['contact','now','past','simulation'];
 export function propose(learners,scope,s,menu){
   const proposed={};
   let projected=0;
@@ -27,7 +27,7 @@ export function propose(learners,scope,s,menu){
     try{m.binding=read;table=m.prepare(s,menu)}
     finally{m.binding=prior}
     if(j)projected=table.proposals.filter(t=>t.options.some(v=>v.relation.translated)).length;
-    const key=arms[i*2+j];
+    const key=basic[i*2+j];
     for(const purpose of [false,true]){
       const r=m.rank(table,{following:true,purpose});
       const first=r.choices[r.best],next=first?.predicted[0];
@@ -61,24 +61,25 @@ export function forecast(events,parent,limits){
   }
   return records;
 }
-export function comparisons(list,tail){
+export function comparisons(list,tail,arms=basic){
+  const [base,x,y,both]=arms;
   const win=(t,k)=>!!t.chosen[k+tail]?.win;
   const count=f=>list.filter(f).length;
-  const cost=t=>+win(t,'simulation')-Number(win(t,'past'))-Number(win(t,'now'))+Number(win(t,'contact'));
+  const cost=t=>+win(t,both)-Number(win(t,y))-Number(win(t,x))+Number(win(t,base));
   const methods={};
   for(const k of arms){
     const ref=t=>t.chosen[k+tail];
-    const differs=t=>word(t.proposed[k+tail])!==word(t.proposed['contact'+tail]);
+    const differs=t=>word(t.proposed[k+tail])!==word(t.proposed[base+tail]);
     methods[k]={offered:count(ref),changed:count(differs),wins:count(t=>win(t,k)),
       second:count(t=>ref(t)?.second),necessary:count(t=>ref(t)?.required),
-      distinct:count(t=>ref(t)?.distinct),gains:count(t=>win(t,k)&&!win(t,'contact')),
-      losses:count(t=>!win(t,k)&&win(t,'contact'))};
+      distinct:count(t=>ref(t)?.distinct),gains:count(t=>win(t,k)&&!win(t,base)),
+      losses:count(t=>!win(t,k)&&win(t,base))};
   }
   return {cases:list.length,methods,interaction:sum(list,cost),positive:count(t=>cost(t)>0),
-    negative:count(t=>cost(t)<0),both:count(t=>win(t,'simulation')&&!win(t,'past')&&!win(t,'now')&&!win(t,'contact'))};
+    negative:count(t=>cost(t)<0),both:count(t=>win(t,both)&&!win(t,y)&&!win(t,x)&&!win(t,base))};
 }
-export function summarize(rows,list){
-  const f=t=>({past:comparisons(t,''),goal:comparisons(t,'Goal')});
+export function summarize(rows,list,arms=basic){
+  const f=t=>({past:comparisons(t,'',arms),goal:comparisons(t,'Goal',arms)});
   const costs=Object.fromEntries(Object.keys(list[0].costs).map(k=>[k,sum(list,t=>t.costs[k])]));
   const paid=sum(list,t=>sum(t.cases,q=>sum(q.trials,h=>h.history.length)));
   const reference=sum(rows,t=>list.find(q=>q.code===t.code).cases.length?t.steps.length:0);
@@ -87,11 +88,14 @@ export function summarize(rows,list){
   return {costs,paid,reference,all:f(a),visible:f(a.filter(t=>t.projected)),
     absent:f(a.filter(t=>!t.projected)),later:f(a.filter(t=>t.level>1))};
 }
-export async function main(input,events,out,part,count){
+export async function main(input,events,out,part,count,options={}){
+  const arms=options.arms??basic,tag=options.tag??'U471';
   const {rows}=admitted(input);
-  const protocol=digest(read(evidence+'U471a-protocol.json'));
+  const protocol=digest(read(evidence+tag+'a-protocol.json'));
   const a=read(evidence+'U462b-pairs.json.gz'),b=read(evidence+'U469b-directions.json.gz');
   assert.equal(digest(a.list),a.summary.proof);assert.equal(digest(b.list),b.summary.proof);
+  const previous=options.previous&&read(evidence+options.previous+'.json.gz');
+  if(previous)assert.equal(digest(previous.list),previous.summary.proof);
   const config=read(evidence+'U469a-protocol.json'),list=[];
   for(const [j,row]of rows.entries()){
     if(part>=0&&j%count!==part)continue;
@@ -102,8 +106,10 @@ export async function main(input,events,out,part,count){
       assert(part>=0);
       const data=read(join(events,code+'.json.gz'));
       assert.equal(row.hash,data.hash);assert.equal(digest(data.examples),data.digest);
-      const requests=forecast(data.examples,parent,config.limits);
-      const stock={cases:requests.map(t=>trials(row,t.i,[first,parent]))};
+      const earlier=previous?.list.find(t=>t.code===code);
+      if(previous)assert.equal(earlier.hash,row.hash);
+      const requests=(options.request??forecast)(data.examples,earlier??parent,config.limits);
+      const stock={cases:requests.map(t=>trials(row,t.i,[first,parent,earlier].filter(Boolean)))};
       const extra=additional(row,stock,requests);
       const proof=digest(requests);
       const paid=await validate(row,extra);
@@ -118,13 +124,14 @@ export async function main(input,events,out,part,count){
     list.push(r);console.log(j,r.cases.length,r.costs.paid);
   }
   if(part<0){
-    const summary={protocol,source:b.summary.proof,proof:digest(list),...summarize(rows,list)};
-    for(const k of ['contact','simulation']){
+    const summary={protocol,source:(previous??b).summary.proof,proof:digest(list),...summarize(rows,list,arms)};
+    if(previous)options.check(summary,previous.summary);
+    else for(const k of ['contact','simulation']){
       assert.equal(summary.all.past.methods[k].wins,b.summary.all.methods[k].win);
       assert.equal(summary.all.goal.methods[k].wins,b.summary.all.methods[k+'Goal'].win);
     }
-    save(evidence+'U471b-factorial.json.gz',{summary,list});
-    save(evidence+'U471b-factorial.json',summary);
+    save(evidence+tag+'b-factorial.json.gz',{summary,list});
+    save(evidence+tag+'b-factorial.json',summary);
     console.log(JSON.stringify(summary.costs));
     for(const [k,t]of Object.entries(summary))if(t.past)
       for(const [m,v]of Object.entries(t))console.log(k,m,v.cases,...arms.map(r=>v.methods[r].wins),v.interaction,v.both);

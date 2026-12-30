@@ -50,10 +50,11 @@ export function match(lesson,options){
   return {value,best};
 }
 export class PairedPurpose{
-  constructor({window=96,depth=8,representatives=24,nearest=5,binding}={}){
+  constructor({window=96,depth=8,representatives=24,nearest=5,binding,reading}={}){
     if(![window,depth,representatives,nearest].every(x=>Number.isInteger(x)&&x>=1))
       throw Error('Invalid bounds');
-    this.binding=binding;
+    if(reading&&!binding)throw Error('Reading requires a learning binding');
+    this.binding=binding;this.reading=reading;
     this.window=window;this.depth=depth;this.representatives=representatives;this.nearest=nearest;
     this.past=[];this.completed=[];this.index=0;this.cut();
   }
@@ -86,7 +87,7 @@ export class PairedPurpose{
   prepare(s,menu,extra=[]){
     const p=this.previous,input=situation(p,s);
     const destinations=support(s,menu.concat(extra),this.representatives);
-    const binding=this.binding?.(s,p);
+    const binding=(this.reading??this.binding)?.(s,p);
     const followers=binding?undefined:destinations.map(a=>({role:operand(s,a),a,channel:a.p?'point':a.d}));
     const proposals=menu.filter(t=>this.binding||t.p).map(c=>{
       if(binding)return {c,facts:binding.facts(c),options:destinations.map(a=>binding.next(c,a))};

@@ -33,7 +33,7 @@ function facts(s,motion,c,literal,contact){
   return q;
 }
 function bind(s,b,before,priorMotion,parameters){
-  const {literal,contact,project}=parameters;
+  const {literal,contact,project,mark,imagine}=parameters;
   const motion=contact?recentlyMoved(before,b,s,priorMotion):undefined;
   const cache=new Map(),states=new Map();
   const channel=a=>a.p?'point':move(a.d)&&!literal?'motion':a.d;
@@ -57,16 +57,16 @@ function bind(s,b,before,priorMotion,parameters){
     return out;
   },next(first,a){
     const ahead=view(first);
-    const role=ahead?facts(ahead.next,ahead.local,a,literal,contact):read(a);
+    const role=ahead&&imagine?facts(ahead.next,ahead.local,a,literal,contact):read(a);
     const relation=link(s,first,a,literal);
-    if(ahead)relation.translated=true;
+    if(ahead&&mark)relation.translated=true;
     return {channel:channel(a),same:sameCommand(first,a),role,relation};
   }};
 }
-export function binding({literal=false,contact=false,project=false}={}){
+export function binding({literal=false,contact=false,project=false,mark=true,imagine=true}={}){
   if(project&&!contact)throw Error('Projection needs grounded contact');
   if(literal&&contact)throw Error('Isolate contact from literal control');
   // The closure keeps at most one prior scene, never an episode chain.
   return (s,previous)=>bind(s,previous?.c,previous?.scene,previous?.binding?.motion,
-    {literal,contact,project});
+    {literal,contact,project,mark,imagine});
 }
