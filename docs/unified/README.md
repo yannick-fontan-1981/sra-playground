@@ -17978,3 +17978,20 @@ Sur les deux groupes, le coût hors perception au 95e centile vaut 0,279 puis 0,
 3. `checkeddenials` peut protéger l'offre encore prioritaire après un unique échec entièrement mesuré, sans changement de la scène ni du menu. Il faut une autre commande qui serait réellement proposée en remplacement et au moins deux gestes disponibles. La permission expire après un essai, un retour hôte ou une interruption. Elle ne crée aucune commande. GSA conserve en parallèle les hypothèses sur l'histoire introduites en U603.
 
 Le [lecteur](../../src/gsa/factors/intent-observer.mjs) prédit avant le geste et contrôle la satisfaction après le geste. Il n'utilise aucune liste de jeux. Garder la différence entre engagement jugé, démenti, concurrent disponible, proposition retenue, action exécutée et réussite attribuable. Le pilote de référence reste U447z. Contrôles de développement sur les admissions ouvertes, puis comparaison masquée seulement si le droit d'intervenir est utile à éprouver. 853 tests ciblés et de non-régression réussis avant la campagne. Ce lot ne revendique aucune résolution.
+
+<a id="retrait-u605"></a>
+### U605b–e · Protéger le deuxième essai évite une régression
+
+**Résultat net contre le pilote précédent.** Les [trois passages en développement](evidence/U605e-intent.json.gz) sur sept jeux ouverts proviennent du même code `f7800fa25`. Les 1 233 commandes ont été rejouées. La première et la troisième politique reproduisent commande pour commande les sept parcours déjà obtenus en U599p. Aucun nouveau jeu.
+
+| Droit du pilote | Jeux | Niveaux | Commandes | Premières divergences face à la lecture |
+|---|---:|---:|---:|---:|
+| Lire les engagements | 7/7 | 42/42 | 446 | 0 |
+| S'en servir dès le premier démenti | 6/7 | 36/42 | 341 | 1 |
+| Conserver une vérification concurrente | 7/7 | 42/42 | 446 | 0 |
+
+**La rupture.** Sur SC25, le premier geste laisse la même image et dément une écriture annoncée. Dans le deuxième bras, GSA écarte le clic qui reste proposé et prend la commande de direction concurrente. Il épuise les 22 gestes du premier niveau. Dans le troisième, GSA conserve la première offre pour vérifier s'il s'agit d'une préparation. Le clic produit l'effet prévu. GSA enregistre deux réponses différentes à la même intervention et finit les six niveaux en 127 commandes. Le retrait du droit de vérification isole une décision décisive au niveau 1. Les cinq niveaux suivants en dépendent par leur accès. Ce ne sont pas six confirmations indépendantes. Le [contrôle U602](#reponse-u602) montre que le premier geste pouvait être différent. Aucune loi générale du double clic n'en découle.
+
+**Ce que le lecteur sait faire.** Sur les 446 commandes de la troisième politique, 426 portent une déclaration. 396 engagements ont un verdict univoque, dont 157 auparavant indéterminés. 15 réponses précédemment négatives changent de signe sur PORT. La destination ou la liaison attendue est atteinte malgré une autre prévision géométrique démentie. Les 12 démentis étudiés en U604b portaient sur l'ancien critère. Les classifier ne prouve donc pas qu'on sait prévoir une erreur du plan. Le modèle de contexte ne produit encore aucune prévision ultérieure testable sur cette série.
+
+**Reproduction.** Exécuter les trois éditions de [U605a](#engagement-u605) sur les sept admissions de [l'examinateur](../../scripts/unified/intent-comparison.mjs), avec les repères U605d, U605c, U605b. Après chaque rejeu, `node scripts/unified/intent-comparison.mjs <racine> <preuve.json.gz>` reconstitue les verdicts à partir des déclarations faites avant le geste. 27 tests réussis. Étendre aux 60 admissions à budget identique avant toute promotion.
