@@ -7,7 +7,7 @@ import type { Shift, World } from './world.ts';
 import type { FessTrial } from './fess.ts';
 
 type Ref = { id: number; via: Shift[] };
-function location(n: SearchNode, m?: Proposal) {
+export function location(n: SearchNode, m?: Proposal) {
   const s = n.state;
   return m ? canonicalKey(replaced(s.boxes, m.index, m.to), m.anchor) : canonicalKey(s.boxes, s.player);
 }

@@ -2,7 +2,7 @@ import { renewable } from './renewal.ts';
 import type { World } from './world.ts';
 import type { State } from '../push-step.ts';
 import type { Resolved } from './options.ts';
-import { Run, type Session, type Trial, canonicalKey } from './run.ts';
+import { Run, type Session, type Trial, type Metrics, canonicalKey } from './run.ts';
 import { compare, LexQueue } from './ordering.ts';
 import { mirror } from './rank.ts';
 import { assignment } from './distances.ts';
@@ -134,6 +134,7 @@ function landmarks(w: World, g: Geometry) {
 }
 
 export interface DiveTrial extends Trial {
+  onRecorded?: (stats: Metrics, end: string) => void;
   crowd?: boolean;
   shared?: boolean;
   onDive?: (state: State, key: number[], id: number) => void;
@@ -240,7 +241,7 @@ export function* diveLane(real: World, cfg: Resolved, t: DiveTrial = {}): Sessio
       run.step(e, on, state);
       if (t.shared ? (s.work & threshold) === 0 : run.due(128)) {
         if (!cfg['no-meet']) run.offer(true, table.key(id), table.transfers(id), true);
-        const stop = yield* run.checkpoint(bytes(), Math.max(1048576, w.goals.length * 65536));
+        const stop = yield* run.checkpoint(bytes(), Math.max(1048576, w.goals.length * 65536), true);
         if (stop) return run.end(stop);
         const inbox = run.inbox(true);
         for (const key of inbox.keys()) {
@@ -326,24 +327,51 @@ export function* diveLane(real: World, cfg: Resolved, t: DiveTrial = {}): Sessio
       dive_cells_r1: r1.order.length,
       dive_cells_r2: r2.order.length,
     });
+    t.onRecorded?.(s, run.ending ?? 'stopped');
   }
 }
 export function* dive(w: World, cfg: Resolved, t: DiveTrial = {}): Session {
   if (!cfg['dive-pair'] || t.shared) return yield* diveLane(w, cfg, t);
   const run = new Run(w, cfg, 'dive', t),
     maxNodes = Math.max(1, Math.floor(run.limit / 2));
+  // Both participants write to one trace recorder. The selected solution
+  // and the final recorded search can come from different participants.
+  let recorded: { stats: Metrics; end: string } | undefined;
+  let alternate = 'stopped';
   const out = yield* interleave(
     run,
     [false, true].map((crowd) => ({
       start: (child) =>
         renewable(w, cfg, child, 'dive', true, (root, epoch) =>
-          diveLane(root, cfg, { ...t, ...epoch, crowd, shared: true }),
+          diveLane(root, cfg, {
+            ...t,
+            ...epoch,
+            crowd,
+            shared: true,
+            onRecorded: (stats, end) => {
+              recorded = { stats, end };
+              if (crowd) alternate = end === 'solved' ? '' : end;
+              t.onRecorded?.(stats, end);
+            },
+          }),
         ),
       maxNodes,
       label: crowd ? 'crowd' : 'base',
     })),
-    { divide: 'fixed', preferPrimary: true },
+    { divide: 'fixed', preferPrimary: true, finishFirstTurn: true },
   );
+  const details = (out.stats.details ??= {});
+  details.dive_pair_a = alternate;
+  if (recorded) {
+    const { stats, end } = recorded;
+    details.dive_trace = {
+      end,
+      nodes: stats.nodes,
+      stored: stats.stored,
+      h0: stats.h0,
+      extra: { ...stats.extra },
+    };
+  }
   if (out.route && out.stats.extra.slot === 1) (out.stats.details ??= {}).dive_pair_solved = 'a';
   return out;
 }

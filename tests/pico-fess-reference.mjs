@@ -5,16 +5,17 @@ import { boards } from '../src/games/pico/levels.ts';
 import { World, replay } from '../src/gsa/transport/world.ts';
 import { readGrid } from '../src/gsa/transport/collection.ts';
 import { resolveOptions } from '../src/gsa/transport/options.ts';
+import { describe } from '../src/gsa/transport/interchange.ts';
 import { pull } from '../src/gsa/transport/fess.ts';
 import { hf } from '../src/gsa/transport/hf.ts';
 import { mirror } from '../src/gsa/transport/rank.ts';
 import { assignment } from '../src/gsa/transport/distances.ts';
 import { pullZoneDead } from '../src/gsa/transport/inverse-zones.ts';
 
-function solve(strategy, level, flags = {}) {
+function solve(strategy, level, flags = {}, trial = {}) {
   const w = new World(readGrid(boards[level - 1].split('\n')));
   const result = finish(
-    { pull, hf }[strategy](w, resolveOptions({ strategy, nodes: 48000, mem: 256, ...flags })),
+    { pull, hf }[strategy](w, resolveOptions({ strategy, nodes: 48000, mem: 256, ...flags }), trial),
   );
   assert.equal(result.end, 'solved');
   assert.equal(replay(w.problem, result.route.commands).solved, true);
@@ -34,7 +35,8 @@ test('HF can reach the requested pull target with all perimeter meetings disable
   assert.equal(extra.perimeter_candidate, undefined);
 });
 test('An exact successor takes precedence over the other pending HF candidate', () => {
-  const { extra, moves, pushes } = solve('hf', 13);
+  let t = 0;
+  const { extra, moves, pushes } = solve('hf', 13, {}, { mailClock: () => (t += 5) });
   assert.deepEqual([extra.perimeter, moves, pushes], [1, 372, 98]);
 });
 test('Pull zone limits are inconclusive, and an enclosed wrong side is provable on an abstract line', () => {
@@ -55,4 +57,28 @@ test('Pull zone limits are inconclusive, and an enclosed wrong side is provable 
   assert.equal(pullZoneDead(back, { ...state, player: 1 }, dist, 32), false);
   const sol = finish(pull(line, resolveOptions({ strategy: 'pull', nodes: 32 })));
   assert.deepEqual(sol.route.commands, [2, 2]);
+});
+
+test('HF checks its pull inbox periodically and lets an earlier direct solution finish', () => {
+  const w = new World(
+    readGrid(['########', '#.   . #', '#   #  #', '# $@$  #', '# # $$ #', '#.   . #', '########']),
+  );
+  const cfg = resolveOptions({ strategy: 'hf', nodes: 80, 'hf-pull-nodes': 8, mem: 512 });
+  for (const [delta, moves, nodes, posted, confirmed] of [
+    [0, 79, 4, 22, 0],
+    [5, 69, 3, 8, 1],
+  ]) {
+    let tick = 0;
+    const result = finish(hf(w, cfg, { mailClock: () => (tick += delta) }));
+    const { stats, route } = result;
+    assert.ok(replay(w.problem, route.commands).solved);
+    assert.equal(route.commands.length, moves);
+    assert.equal(stats.nodes, nodes);
+    assert.equal(stats.work, nodes + 8);
+    assert.equal(stats.extra.meet_posted, posted);
+    assert.equal(stats.extra.meet_confirmed, confirmed);
+    const reports = describe('joined', w, result).stats.portfolio;
+    assert.equal(reports.hf.nodes, 0);
+    assert.deepEqual([reports.pull.nodes, reports.toward.nodes], [8, nodes]);
+  }
 });

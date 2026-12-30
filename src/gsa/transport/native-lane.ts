@@ -75,7 +75,7 @@ function* share(w: World, cfg: Resolved, t: LaneTrial): Session {
           ),
       },
     ],
-    { divide: 'fixed', preferPrimary: true },
+    { divide: 'fixed', preferPrimary: true, finishFirstTurn: true },
   );
   if (out.route && out.stats.extra.slot === 1) out.stats.extra.dive_shared_solved = 1;
   return out;

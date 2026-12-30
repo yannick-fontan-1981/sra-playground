@@ -125,7 +125,11 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
       return run.end(requested);
     }
     if (!cfg['no-meet'] || (pull && cfg.toward)) offer();
-    const end = yield* run.checkpoint(measure(), Math.max(1048576, w.goals.length * 262144));
+    const end = yield* run.checkpoint(
+      measure(),
+      Math.max(1048576, w.goals.length * 262144),
+      t.sliceMask !== undefined,
+    );
     if (end) {
       offer();
       return run.end(end);
