@@ -93,10 +93,10 @@ function guided(domain,initial,left,meter,id,estimate){
     }
   }
 }
-function joint(domain,initial,left,meter,modes=true){
+function joint(domain,initial,left,meter,modes=true,plain=false){
   if(domain.accepts(initial))return [];
   const id=encoding(domain,initial.places.length);
-  if(modes&&Number.isSafeInteger(left)&&left<=4096){
+  if(modes&&!plain&&Number.isSafeInteger(left)&&left<=4096){
     const estimate=relaxation(domain,meter);
     if(estimate)return guided(domain,initial,left,meter,id,estimate);
   }
@@ -106,12 +106,14 @@ function joint(domain,initial,left,meter,modes=true){
   for(let i=0;i<queue.length;i++){
     const parent=queue[i],{state,depth}=parent;
     if(depth>=left)continue;
+    if(meter.exact&&meter.expanded>=meter.limit){meter.cut=true;return}
     if(++meter.expanded>meter.limit){meter.cut=true;return}
     for(const op of control[state.mode]){
       const next=domain.shift(state,op);
       if(!next)continue;
       const key=id(next);
       if(seen.has(key))continue;
+      if(meter.exact&&seen.size>=meter.limit*2){meter.cut=true;return}
       const child={state:next,op,depth:depth+1,parent};
       if(domain.accepts(next))return route(child);
       seen.add(key);queue.push(child);
@@ -204,6 +206,9 @@ function context(domain,state,goal,remaining,meter){
     if(steps)return steps;
   }
 }
+// Low-level primitives are also used by the experimental planner. Calling
+// these directly never invokes the historic preparation shortcut.
+export {route as motionPath,encoding as motionKey,relaxation as optimisticDistance,joint as motionSearch};
 export function composeMotion(domain,state,{remaining,limit=400000,relations=250000,directOnly=false}){
   if(!Number.isSafeInteger(remaining)||remaining<0||!Number.isSafeInteger(limit)||limit<1)throw Error('Invalid search budget');
   const meter={expanded:0,work:0,limit,relations,cut:false};

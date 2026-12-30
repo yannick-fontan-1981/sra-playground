@@ -17,6 +17,7 @@ export function examine(root,policy,code){
   assert.equal(checked.executed,checked.steps);
   const {decisions,knowledge,decisionUs}=r.unified;
   assert.equal(decisions.length,r.steps.length);
+  assert.equal(digest(r.steps),run.hash);
   const moves=r.steps.map((s,i)=>[s.action,s.point?.x??null,s.point?.y??null]);
   const plans=decisions.flatMap(({modeling,outcome},i)=>{
     const p=modeling?.question?.participantPlan;
@@ -33,7 +34,9 @@ export function examine(root,policy,code){
   });
   return {code,policy,source:r.source,fingerprint:r.fingerprint,library:r.memoryDigest,
     modules:r.factorModules.length,budgets:r.budgets,run,moves,participant:knowledge.factored.participants,
-    episodes,profile:{cpuUs:r.unified.cpu,peakKiB:r.unified.peakKiB,peakDecisionUs:Math.max(...decisionUs)}};
+    episodes,demand:knowledge.factored.demand,
+    feedback:plans.map(t=>[t.at,t.mode,t.selection??null,t.corrections,t.credit,t.changed,t.predicted,t.after]),
+    profile:{cpuUs:r.unified.cpu,peakKiB:r.unified.peakKiB,peakDecisionUs:Math.max(...decisionUs)}};
 }
 export function compareTrial(base,test){
   assert.equal(base.code,test.code);

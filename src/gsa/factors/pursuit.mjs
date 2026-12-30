@@ -1,3 +1,4 @@
+import {demandCounts} from './demand-policy.mjs';
 import {VariableControls,motionCounts} from './variable-controls.mjs';
 import {sameEncoding as same} from './collections.mjs';
 // A multi-step proposal can be endorsed by a past trajectory. Carry
@@ -25,7 +26,8 @@ export function grounds(facts,observed){
 export class Pursuit{
   constructor(options={},stats={}){
     if(options.variableControls)this.controls=new VariableControls(stats.participants??=motionCounts(),
-      options.staticControls||options.fixedRoles,options.staticControls||options.fixedResponses,options.offerTargets);
+      options.staticControls||options.fixedRoles,options.staticControls||options.fixedResponses,options.offerTargets,options,
+      options.needDrive?(stats.demand??=demandCounts()):undefined);
     this.opts=options;
     this.credit=new Map();
   }

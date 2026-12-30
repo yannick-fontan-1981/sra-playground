@@ -5,6 +5,7 @@ import {unit} from './scene.mjs';
 import {repairMotion} from './participant-revision.mjs';
 import {compileField} from './role-field.mjs';
 import {outcomeFrom,sceneBinding} from './participant-outcomes.mjs';
+import {requestPlan,afterDemand} from './demand-policy.mjs';
 import {composeMotion} from './participant-plans.mjs';
 
 export const motionCounts=()=>({learned:0,fields:0,attempts:0,expanded:0,relaxed:0,cut:0,
@@ -39,7 +40,9 @@ function command(field,from,op){
 }
 
 export class VariableControls{
-  constructor(stats=motionCounts(),directOnly=false,fixedResponses=directOnly,extend=false){
+  constructor(stats=motionCounts(),directOnly=false,fixedResponses=directOnly,extend=false,options={},demand){
+    this.demand=demand;
+    this.options=options;
     this.extend=extend;
     this.stats=stats;this.directOnly=directOnly;this.fixedResponses=fixedResponses;
     this.support=0;
@@ -58,12 +61,15 @@ export class VariableControls{
     if(!matches(s,ctx,state)){this.open=false;this.stats.interrupted++;return}
     if(!ctx.steps){
       const domain=compile(ctx);
-      const {steps,method,meter}=composeMotion(domain,state,{remaining,directOnly:this.directOnly});
+      const {steps,method,meter}=this.demand&&!this.directOnly?
+        requestPlan(domain,ctx,remaining,this.options,this.demand):
+        composeMotion(domain,state,{remaining,directOnly:this.directOnly});
       this.stats.attempts++;
       this.stats.expanded+=meter.expanded;this.stats.relaxed+=meter.work;
       this.stats.cut+=Number(meter.cut);
       if(!steps?.length){this.open=false;return}
-      this.stats[method==='established'?'direct':method]++;
+      if(method==='established')this.stats.direct++;
+      else if(method==='prepared'||method==='joint')this.stats[method]++;
       ctx.steps=steps;ctx.method=method;ctx.cost=meter.expanded;
     }else this.stats.reused++;
     const {steps,method}=ctx;
@@ -83,7 +89,12 @@ export class VariableControls{
       conditions:field.linked.length,mode:state.mode,remaining:route.length,
       selection:steps[0].op.select,cost:ctx.cost,corrections:ctx.repairs,verified:ctx.confirmed??0,
       predicted:steps[0].state.places.map(x=>field.points[x])};
-    ctx.cost=0;
+    if(ctx.invention)proof.invention=ctx.invention;
+    if(ctx.cost&&this.options.needTrace){
+      const {field,signs,goals,merge,laws,forbidden}=ctx;
+      proof.observedProblem={field:{...field,site:undefined},signs,goals,merge,laws,forbidden:[...forbidden],state,remaining};
+    }
+    ctx.cost=0;ctx.invention=undefined;
     return {command:action,terms,projection,route,relation:'participantPlan',participantPlan:proof,
       ...this.extend&&steps[0].op.input!=null&&{inputProjection:{control:steps[0].op.input,
         responses:field.groups[state.mode].map(i=>ctx.signs[i]),checked:ctx.confirmed??0}},
@@ -103,6 +114,7 @@ export class VariableControls{
     this.stats.selected++;
     const {op,state}=ctx.steps.shift(),s=scene?.raw??scene;
     if(credit){
+      if(ctx.pending&&this.demand)this.demand.credit++;
       this.stats.credit++;
       if(!ctx.steps.length){
         this.support++;
@@ -122,6 +134,7 @@ export class VariableControls{
       ctx.colours=next;
     }else if(!matches(s,ctx,state)){
       this.stats.contradicted++;
+      if(ctx.pending&&this.demand){this.demand.invalidated++;ctx.pending=undefined}
       const update=!this.fixedResponses&&ctx.repairs<ctx.signs.length*2&&(this.extend?
         repairMotion(ctx,op.input,next=>matches(s,ctx,next)):correction(ctx,op.input,s));
       if(!update){this.open=false;return}
@@ -133,5 +146,6 @@ export class VariableControls{
     if(this.extend)(ctx.history??=[]).push({from:ctx.state,op,to:state});
     ctx.confirmed=(ctx.confirmed??0)+1;
     ctx.state=state;
+    if(ctx.pending&&this.demand)afterDemand(ctx,this.demand,this.options.forgetSuffix);
   }
 }
