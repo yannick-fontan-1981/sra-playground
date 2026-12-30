@@ -20,6 +20,7 @@ import {frameCounts} from './contrast-frames.mjs';
 import {orderCounts} from './functional-order.mjs';
 import {AddressSpace,addressCounts} from './possible-addresses.mjs';
 import {recallCounts} from './success-grammar.mjs';
+import {trialCounts as contextTrialCounts} from './context-trials.mjs';
 import {lensCounts} from './projected-context.mjs';
 import {MeaningChoice,meaningCounts} from './meaning-choice.mjs';
 import {TerminalChoice,terminalCounts} from './terminal-choice.mjs';
@@ -373,6 +374,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    contextTrials:!!checkpoint.contextTrials&&!cut.includes('contexttrials'),
+    applyContext:!!checkpoint.applyContext&&!cut.includes('applycontext'),
     contextLenses:!!checkpoint.contextLenses&&!cut.includes('contextlenses'),
     equalContext:!!checkpoint.equalContext&&!cut.includes('equalcontext'),
     carryVisit:!!checkpoint.carryVisit&&!cut.includes('carryvisit'),
@@ -692,6 +695,8 @@ export class Reasoner{
         this.stats.meaningBranches=meaningCounts(),{frozen:!!options.meaningFrozen,
           context:options.contextLenses&&(this.stats.contextLenses=lensCounts()),
           pooling:options.equalContext,
+          trials:options.contextTrials&&(this.stats.contextTrials=contextTrialCounts()),
+          applyCorrections:options.applyContext,
           guard:options.guardedRecall,
           grammar:options.successGrammar&&(this.stats.successGrammar=recallCounts()),
           order:options.functionalOrder&&(this.stats.functionalOrder=orderCounts()),
@@ -982,8 +987,9 @@ export class Reasoner{
     this.recall?.prepare(s.raw??s,menu);
     this.inferences?.intentStudy?.share(e.companion);
     const test=this.study?.next(b);
-    let available,records;
-    if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall||this.receiver||this.encounters||this.frontier||this.options.branchAccess&&this.access)e.registerExperiments=plans=>{
+    let available,records,catalog;
+    if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall||this.receiver||this.encounters||this.frontier||this.options.contextTrials||this.options.branchAccess&&this.access)e.registerExperiments=plans=>{
+      if(this.options.contextTrials)catalog=plans;
       if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall||this.receiver||this.encounters)available=plans;
       if(this.options.branchAccess&&this.access)this.access.catalogue(o,plans);
       if(this.frontier)records=plans;
@@ -1056,7 +1062,7 @@ export class Reasoner{
       left,tried,actualInput,this.options.roleComparison||this.options.successGrammar?c=>({
         fixed:e.responseLearning?.priorScore(s.raw??s,c),
         terminal:this.terminalChoice?.terminalRank?.get(opKey(c))
-      }):undefined);
+      }):undefined,catalog);
     if(semantic?.proof.switched)plan={...semantic.choice,bodies:plan.bodies,
       options:plan.options,margin:semantic.proof.gain};
     const vote=this.debate?.propose(s.raw??s,plan,

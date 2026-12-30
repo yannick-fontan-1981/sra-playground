@@ -3,6 +3,7 @@
 // Co-occurring labels do not provide independent votes for one event.
 import {resolveTie} from './role-comparison.mjs';
 import {SuccessGrammar,describeEvent,recallGain,resolveOpportunity} from './success-grammar.mjs';
+import {ContextTrials} from './context-trials.mjs';
 import {ProjectedContext} from './projected-context.mjs';
 import {FunctionalOrder} from './functional-order.mjs';
 import {aftermath,hypotheses} from './functional-roles.mjs';
@@ -14,12 +15,13 @@ export const meaningCounts=()=>Object.fromEntries(
 const basic=p=>p&&!p.route&&['response','responseTo','activation'].includes(p.relation);
 const channels=['local','related','finish'];
 const live=x=>x.channel==='finish' ? .6 : x.channel==='related' ? .75 : 1;
-export function interpret(tree,claims){
+export function interpret(tree,claims,revise){
   const answers=[],leaders=new Map();
   for(const m of claims)for(const name of channels){
     if(name==='related'&&!m.other.length)continue;
-    const r=tree.expect(m.path,name);
-    if(!r)continue;
+    const prior=tree.expect(m.path,name);
+    if(!prior)continue;
+    const r=revise?revise(m,prior):prior;
     const support=Math.abs(r.probability-.5)*Math.sqrt(r.evidence/(r.evidence+2));
     const hypothesis={claim:m,r,support};
     answers.push(hypothesis);
@@ -52,6 +54,7 @@ export class MeaningChoice{
     if(options.context){
       this.context=new ProjectedContext(lessons,options.context,options.pooling?'pooled':'learnt');
     }
+    if(this.context&&options.trials)this.trials=new ContextTrials(this.context,options.trials,options.applyCorrections);
     this.reader=this.context??this.tree;
     if(options.grammar)this.grammar=new SuccessGrammar(options.grammar);
     if(options.order)this.order=new FunctionalOrder(this.tree,options.order,{staticOnly:options.frozen});
@@ -67,7 +70,7 @@ export class MeaningChoice{
     this.view=recognize(s,graph,this.previous);
     r.steps++;r.models+=graph.models.length;r.bound+=this.view.marked.size;
   }
-  decide(initial,options,left,tried,actual,tie){
+  decide(initial,options,left,tried,actual,tie,catalog){
     const r=this.counts,view=this.view,counts=this.options.roles;
     if(!view)return;
     if(counts){
@@ -80,7 +83,8 @@ export class MeaningChoice{
     const examine=p=>{
       const c=actual(p.command,p);
       const plan=counts&&!p.bodies?{...p,bodies:initial.bodies}:p;
-      const reasoning=interpret(this.reader,readings(view,c,plan));
+      const reasoning=interpret(this.reader,readings(view,c,plan),
+        this.trials&&((m,r)=>this.trials.apply(m,r)));
       if(counts&&reasoning.claims.some(t=>Object.hasOwn(hypotheses,t.path[2])))counts.invoked++;
       const order=this.order?.evaluate(view,c,reasoning.claims);
       const recall=this.grammar?.forecast(describeEvent(view,c,reasoning.claims));
@@ -136,6 +140,10 @@ export class MeaningChoice{
     r.selected+=Number(gain>0);r.recognized+=Number(!!chosen.claims.length);
     this.pending={chosen,switched:gain>0};
     this.context?.note(chosen,gain>0);
+    if(this.trials){
+      this.pending.trial=this.trials.prepare(view,chosen,catalog,left,actual,basic(initial),interpret);
+      if(gain>0&&chosen.leaders.some(x=>x.r.correction))this.trials.counts.chosen++;
+    }
     if(counts){
       const forms=chosen.claims.filter(t=>Object.hasOwn(hypotheses,t.path[2]));
       const grounded=chosen.leaders.filter(t=>forms.includes(t.claim));
@@ -176,6 +184,7 @@ export class MeaningChoice{
     if(!view||!t)return;
     if(opKey(t.chosen.c)!==opKey(c)||!n&&!credit){
       if(this.context)this.context.counts.interrupted++;
+      if(t.trial)this.trials.counts.interrupted++;
       this.previous=undefined;r.interrupted++;return;
     }
     if(t.switched&&credit)r.won++;
@@ -193,6 +202,7 @@ export class MeaningChoice{
       this.grammar.observe(view,c,claims,n,credit,over);
     }
     const results=claims.map(claim=>({claim,path:claim.path,values:measureBasis(claim,over?undefined:n,credit)}));
+    this.trials?.observe(results,t.trial);
     this.context?.observe(t.chosen,results,t.switched,credit,over,this.options.frozen);
     for(const {claim,values:measured}of results){
       const old=this.tree.trace(claim.path).length;
