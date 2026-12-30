@@ -143,3 +143,9 @@ export function inventChanges(formula,opening,{limit=16,primary=false,priority}=
   }
   return {baseline,generated:candidates.length,tested,invalid,unchanged,duplicates,options};
 }
+
+export function proposedEdits(formula,opening,{limit=32,priority}={}){
+  if(!Object.hasOwn(args,formula)||Object.keys(opening).some(k=>!['values','law'].includes(k)))throw Error('Only an anonymous opening');
+  if(!Number.isSafeInteger(limit)||limit<0)throw Error('Invalid bound');
+  return list(formula,opening,['values',...args[formula]],priority).slice(0,limit);
+}
