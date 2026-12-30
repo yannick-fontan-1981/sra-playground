@@ -234,6 +234,8 @@ export function* diveLane(real: World, cfg: Resolved, t: DiveTrial = {}): Sessio
   }
   const bytes = () =>
     table.bytes +
+    forward.transposeBytes +
+    back.transposeBytes +
     (replay?.bytes ?? 0) +
     (queue.size + r1.size + r2.size) * 112 +
     (r1.order.length + r2.order.length) * 192 +
