@@ -179,16 +179,26 @@ const declarations = {
   common: read('laya_proto/common_frontier_policy.drm.json'),
   strategy: read('morphology_policy/strategy.drm'),
 };
-for (const [kind, create] of [
+for (const [kind, create, strategy] of [
   ['station controls', long],
   ['addressed connections', taps],
+  ['station controls with reverse search', long, 'reverse'],
+  ['addressed connections with event search', taps, 'fa2'],
 ])
   test('Native SRA executes ' + kind + ' against the public signal panel', async () => {
     const sys = create();
+    const outcomes = [];
     const service = new V6AgentService(() =>
       createNativeV6Runtime(declarations, {
         recovery: { ...defaultRecoveryPack, solver: 'sic', relationMode: 'active' },
         transportNetwork: sys.network,
+        transportOptions: strategy
+          ? {
+              settings: { strategy, nodes: 4096, procs: 1 },
+              observe: (out) =>
+                outcomes.push([out.stats.details.winner, Object.keys(out.stats.details.portfolio)]),
+            }
+          : undefined,
       }),
     );
     let s = sys.start,
@@ -253,5 +263,8 @@ for (const [kind, create] of [
       tickets.map((t) => t.actionIndex),
       Array.from({ length: sys.order.length - 2 }, (_, i) => i % 16),
     );
+    // The second ticket series reuses the remaining route. No search
+    // from a hidden level state is available or needed for that suffix.
+    if (strategy) assert.deepEqual(outcomes, [[strategy, [strategy]]]);
     assert.ok(new Set(tickets.map((t) => t.decisionRevision)).size === Math.ceil(tickets.length / 16));
   });

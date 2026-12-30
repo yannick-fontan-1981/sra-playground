@@ -249,19 +249,43 @@ function searchCounts(extra: Metrics['extra'], stored: number) {
     corral_expansions: extra.corrals ?? 0,
   };
 }
+// Wrapper searches have an outer result and independently sampled child
+// recorders. The native branch preserves metrics absent from the Go driver.
+function driverOnly(s: Metrics) {
+  return (
+    (s.engine === 'hf' && !!s.details?.pull_phase) ||
+    ['hub', 'hub-gen', 'hub-pull', 'factor', 'hub-strata', 'tfwd', 'pathdiag'].includes(s.engine)
+  );
+}
 function counters(s: Metrics) {
   const local = searchCounts(s.extra, s.stored);
   if (s.engine === 'full' || s.engine === 'reverse') return { ...searchCounts({}, 0), native: local };
-  if (s.engine === 'hf' && s.details?.pull_phase) return { ...searchCounts({}, 0), native: local };
+  if (driverOnly(s)) return { ...searchCounts({}, 0), native: local };
   if (s.engine === 'fa2') return { ...searchCounts({}, s.extra.winner_stored ?? s.stored), native: local };
   return local;
 }
 
 function endText(s: Metrics, end: string) {
-  if (end === 'inapplicable' && typeof s.details?.endReason === 'string') return s.details.endReason;
+  if ((end === 'inapplicable' || end === 'observed') && typeof s.details?.endReason === 'string')
+    return s.details.endReason;
+  if (end === 'observed') return s.engine + ' done';
   if (end === 'unreachable')
     return s.engine === 'reverse' ? 'goal unreachable from start squares' : 'box on dead square';
   return end;
+}
+
+function driverEnd(s: Metrics, end: string) {
+  if (end === 'canceled' || end === 'memory' || end === 'solved') return end;
+  if (s.engine === 'hub-strata' && s.details?.strata) return 'hub-strata done';
+  if (s.engine === 'toward' && end !== 'unreachable') return 'toward ended';
+  if (s.engine === 'factor' && end !== 'inapplicable') return 'factor: unsolved';
+  if (end === 'timeout' || end === 'exhausted') {
+    if (s.engine === 'hf' && s.details?.pull_phase) return 'hf ended';
+    if (s.engine === 'hub-pull' || s.engine === 'hub-gen' || s.engine === 'hub')
+      return s.extra.gen_expanded !== undefined ? 'hub ended' : 'festb ended';
+  }
+  if ((s.engine === 'hub' || s.engine === 'hub-gen') && end === 'stalled') return 'hub idle';
+  return endText(s, end);
 }
 
 export function describe(level: string, w: World, out: Outcome, elapsed = out.stats.ms, measured = 0) {
@@ -292,18 +316,10 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
   const peak = (memory as { peak?: number } | undefined)?.peak ?? 0;
   const pairedHF = s.engine === 'hf' && !!pull_phase;
   const reason =
-    pairedHF && (out.end === 'timeout' || out.end === 'exhausted')
-      ? 'hf ended'
-      : out.end === 'memory' && Array.isArray(errors) && errors.includes('memory (fuse)')
-        ? 'memory (fuse)'
-        : generation && out.end === 'exhausted'
-          ? 'hub ended'
-          : out.end === 'observed'
-            ? s.engine + ' done'
-            : endText(s, out.end);
-  // A two-phase HF driver reports the forward expansion count. Its
-  // feature votes and dead-end counters belong to the toward recorder.
-  const extra: Metrics['extra'] = pairedHF ? {} : s.extra;
+    out.end === 'memory' && Array.isArray(errors) && errors.includes('memory (fuse)')
+      ? 'memory (fuse)'
+      : driverEnd(s, out.end);
+  const extra: Metrics['extra'] = driverOnly(s) ? {} : s.extra;
   const summaries: Record<string, unknown> = {};
   let leader = '',
     maximum = -1;
@@ -311,7 +327,7 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
   const generator = rows['hub-gen'] ?? rows.hub;
   const inspection = (generator?.stats?.details?.generation ?? generation) as
     Record<string, unknown> | undefined;
-  if (inspection) {
+  if (inspection && !(generator?.stats?.details?.hub_phases ?? hub_phases)) {
     const prefixed = Object.fromEntries(Object.entries(inspection).map(([k, v]) => ['hubgen_' + k, v]));
     summaries['hub-gen-fwd'] = {
       nodes: 0,
@@ -401,7 +417,9 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
   // its recorder unless the paired, diagnostic or dive case already did.
   if (
     !portfolio &&
-    (hub_phases || (s.engine !== 'all' && !Object.keys(rows).length && !Object.keys(summaries).length))
+    (hub_phases ||
+      generation ||
+      (s.engine !== 'all' && !Object.keys(rows).length && !Object.keys(summaries).length))
   )
     rows[s.engine] = { nodes: s.nodes, work: s.work, phases: [], end: out.end, stats: s };
   splitHubReports(rows);
@@ -412,14 +430,50 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
       continue;
     }
     const { stored, ms } = stats;
+    // A probe reports through its own channel. In particular its visited
+    // states are not a solved search lane or progress towards a solution.
+    if (
+      name === 'factor' ||
+      name === 'pathdiag' ||
+      name === 'tfwd' ||
+      (name === 'hub-strata' && meta.end !== 'solved') ||
+      ((name === 'hf' || name === 'toward') && meta.end === 'inapplicable')
+    ) {
+      const details =
+        name === 'factor'
+          ? {
+              reason: meta.end === 'solved' ? '' : driverEnd(stats, meta.end),
+              nodes: stats.nodes,
+              ended_ms: ms,
+            }
+          : {};
+      summaries[name] = {
+        ...meta,
+        end: '',
+        ms: 0,
+        nodes: 0,
+        stored: 0,
+        h0: 0,
+        best_h: 0,
+        best_packed: 0,
+        progress: 0,
+        last_improve_ms: 0,
+        extra: details,
+        native: { end: meta.end, nodes: stats.nodes, stored, ms, extra: stats.extra },
+      };
+      if (maximum < 0) {
+        maximum = 0;
+        leader = name;
+      }
+      continue;
+    }
     // FA2 has a finish-only recorder. Its internal priority changes
     // are observable but do not vote in the common progress meter.
     const event = name === 'fa2';
     // FA2's shared ring has a recorder per slot. Slot zero owns the
     // published record even if another slot supplies the solution.
     const primary = event ? stats.details?.fa2_v2_end : undefined;
-    const unstarted =
-      (event || name === 'factor') && (meta.end === 'inapplicable' || meta.end === 'unreachable');
+    const unstarted = event && (meta.end === 'inapplicable' || meta.end === 'unreachable');
     const status = unstarted
       ? ''
       : typeof primary === 'string'

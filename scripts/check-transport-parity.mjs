@@ -28,7 +28,7 @@ const columns = [
   'solution_sha256',
 ];
 
-function summary(level, w, engine, report) {
+function summary(level, w, engine, report, fields) {
   const { portfolio } = report.stats;
   const p = engine === 'hf' ? (portfolio.toward ?? portfolio.pull) : portfolio[engine];
   if (!p) throw Error('No result for ' + engine);
@@ -52,6 +52,15 @@ function summary(level, w, engine, report) {
     report.moves,
     report.pushes,
     witness,
+    ...fields.map((field) => {
+      let at = portfolio;
+      for (const k of field.split('.')) {
+        if (!at || !Object.hasOwn(at, k)) throw Error('Missing recorder field ' + field);
+        at = at[k];
+      }
+      if (typeof at !== 'number' || !Number.isFinite(at)) throw Error('Invalid recorder counter ' + field);
+      return at;
+    }),
   ];
 }
 
@@ -72,6 +81,8 @@ const variable = new Set([
   'bytes',
   'memo_mb',
   'peak_mb',
+  'hubgen_gen_mb',
+  'hubgen_gen_rate',
 ]);
 function compareReport(archive, actual, id) {
   function visit(expected, result, prefix) {
@@ -96,7 +107,15 @@ function compareReport(archive, actual, id) {
         }
       }
       if (value === 0 && observed === undefined) continue; // sparse numeric counters
-      const comparable = (v) => (field === 'improvements' ? v?.map((entry) => entry.slice(1)) : v);
+      // These tuples mix deterministic counts with elapsed time or MiB.
+      const comparable = (v) => {
+        if (field === 'improvements') return v?.map((entry) => entry.slice(1));
+        if (field === 'idle_ring') return v?.map((entry) => entry.slice(0, 3));
+        if (field === 'hub_gen') return v?.slice(0, 2);
+        if (field === 'hub_idle_ring') return v?.slice(0, 3);
+        if (field === 'hub_rounds') return v && [v[0], v[1], v[3], v[4], v[6], v[7], v[8], v[11]];
+        return v;
+      };
       if (!isDeepStrictEqual(comparable(value), comparable(observed)))
         throw Error('Archive differs from TypeScript at ' + key);
     }
@@ -117,7 +136,7 @@ let failures = 0,
   runs = 0,
   solved = 0;
 console.log('Reference', suite.reference);
-for (const { name, flags, checks } of suite.profiles) {
+for (const { name, flags, checks, fields = [] } of suite.profiles) {
   if (!/^[a-z][a-z0-9-]*$/.test(name) || seen.has(name)) throw Error('Invalid or repeated profile name');
   seen.add(name);
   if (requested.size && !requested.has(name)) continue;
@@ -126,6 +145,7 @@ for (const { name, flags, checks } of suite.profiles) {
   const cfg = resolveOptions(args.values);
   if (!cfg.nodes || cfg.nodes < 1 || cfg.strategy === 'all')
     throw Error('Each profile needs one bounded lane');
+  const labels = [...columns, ...fields];
   const inspected = new Set();
   let ok = 0;
   for (const expected of checks) {
@@ -134,7 +154,7 @@ for (const { name, flags, checks } of suite.profiles) {
       !Number.isSafeInteger(level) ||
       !grids[level - 1] ||
       inspected.has(level) ||
-      expected.length !== columns.length
+      expected.length !== labels.length
     )
       throw Error('Invalid or repeated sample in ' + name);
     inspected.add(level);
@@ -145,8 +165,8 @@ for (const { name, flags, checks } of suite.profiles) {
       if (out.route && !replay(w.problem, out.route.commands, w.solved(w.start.boxes))?.solved)
         throw Error('Cannot execute the playable prefix');
       const compare = (source, report) => {
-        const row = summary(level, w, cfg.strategy, report);
-        const diff = columns.flatMap((label, i) =>
+        const row = summary(level, w, cfg.strategy, report, fields);
+        const diff = labels.flatMap((label, i) =>
           row[i] === expected[i] ? [] : [label + ' ' + row[i] + ' (expected ' + expected[i] + ')'],
         );
         if (diff.length) throw Error(source + ' ' + diff.join(', '));

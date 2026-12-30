@@ -25,11 +25,16 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
   // Only standalone generation uses the search node budget. A mixed
   // session alternates timed bursts. The host's work ceiling still
   // applies to the sum of generation and all forward searches.
-  const run = new Run(w, cfg['hub-gen-only'] ? cfg : { ...cfg, nodes: 0 }, 'hub-gen', t);
+  const run = new Run(
+    w,
+    cfg['hub-gen-only'] ? cfg : { ...cfg, nodes: 0 },
+    cfg.strategy === 'hub' ? 'hub' : 'hub-gen',
+    t,
+  );
   if (w.solved(w.start.boxes)) return run.win([]);
   const s = run.stats,
     e = s.extra;
-  const trace = cfg.trace && !cfg['hub-gen-only'] ? new HubTrace(run) : undefined;
+  const trace = cfg.trace ? new HubTrace(run) : undefined;
   const generationCap = () => run.lease.bytes * (cfg['hub-gen-cap'] > 0 ? cfg['hub-gen-cap'] : 0.5);
   const gen = new HubGenerator(w, cfg, t.end),
     pool = new HubPool(gen, t.shared);
