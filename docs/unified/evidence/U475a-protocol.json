@@ -1,0 +1,16 @@
+{
+  "phase": "U475",
+  "question": "Can the agent find and change an actual public condition that has been masking the effect of an operation? Can it anticipate the proper intervention without a supplied goal, hour, or pair?",
+  "scope": "All and only the 60 approved public development histories from U435. Commands are selected before asking the native game. No access to its internals, identifiers, supplied target, failure, solution, or future result. Analogy and invention remain hypotheses. This is a causal experiment at visited states rather than a standalone solver.",
+  "method": [
+    "Bind X to a visible property in the current scene. Search the recent history for an ordinary action A previously seen to establish its current value u from the opposite and also to leave u in place. Consider a second visible property G. Two explanations agree on every earlier occurrence of A. Both restore u under the currently prevailing condition G. Away from G one preserves X and the other sets X to its opposite value 1−u. Require at least one earlier distinct B which changed G while preserving X at u. The observed B supplies a means, not an assurance of repeatability. A third previously tried command C serves as a control. Do not use a terminal scene as a feature measurement.",
+    "Choose a single question on the first opportunity per level and at most one later question involving a different pair of properties. Distinguish strong evidence for both establishment and maintenance from a weaker investigation requiring only maintenance. Retain the strongest opportunity in each arm, before outcomes. Count accepted histories, costs, eligibility and interventions blocked by the budget. Compare the selected B to a C expected to leave the mask in place whenever observed. Include filters for exactly repeated prior states and non-spatial features.",
+    "At each such prefix execute A, B then A, C then A, and A then B from the same public state. Pay for every undo and reset, verify restoration, and recheck the original trajectory. Count realized conditions, holds, losses of a previously preserved property and distinct causal effects when the matched C retains the mask and A's outcome. Check an extra repeated B in place of A after B where available to detect spontaneous loss. Exclude unavailable or terminal observations from negative evidence. Report immediate victories separately. Evidence concerns changing an observable circumstance. A causal assignment to an individual property needs control of other changes and future replication."
+  ],
+  "limits": {
+    "window": 40,
+    "commands": 10,
+    "features": 24,
+    "perLevel": 2
+  }
+}

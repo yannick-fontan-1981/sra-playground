@@ -1,0 +1,16 @@
+{
+  "phase": "U476",
+  "question": "When a known producer fails to recreate its condition, can its own applicability be made conditional? Does a two-stage plan then expose what the first trial could not?",
+  "scope": "Development only. Replay the same frozen U475 questions and histories. No access to outcomes during selection. Only a small aggregate preview of U475 motivated this follow-up. Keep the current X and G, purpose and prior A fixed. The solver must propose how to achieve the change using only the current menu and observations preceding the query.",
+  "method": [
+    "Measure whether the producer had the same guard and target values, the same scene, similar ancillary conditions, or a validated geometric translation in the current situation. Where alternative producers have precedent, select among them using the nearest measured precedent, including counterexamples. Forecast preservation of X and removal of G. Compare with the original and matched control on exactly the same query. Use identical branches only if their public start and commands agree.",
+    "Independently try to realize the required condition by simulating free translations with the locally observed step and moving body, without feeding the outcome or a future command to the simulator. Restrict to locally reconstructed translations whose predicted freed space, occupied destination and participants pass the existing geometric checks. Allow one or two ordinary operations, preserving both X and the mask through a possible detour. Reject direct reversals and repeated scenes. Do not plan the consumer A itself as preparation.",
+    "Choose the shortest plan, prioritizing a demonstrated producer and then the predicted role of the consumer. Test it and then A, with controls repeating the last producer, changing the order, issuing A without any preparation and omitting the last producer. Verify public restoration, stated action availability and affordability. Separate predicted from achieved interventions, confounds, contrasts, changed level results, and coverage. Missing outcomes are not negative answers."
+  ],
+  "limits": {
+    "window": 40,
+    "commands": 10,
+    "features": 24,
+    "distance": 2
+  }
+}
