@@ -246,6 +246,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   if(!experiment)e.registerExperiments?.(sorted);
   if(!sorted.length)return;
   if(!experiment&&visits?.order){
+    visits.continuity?.before(sorted);
     const ranked=preferVisit(sorted,e.surface?.vistas?.comparison,visits.order,options.compareOrder,
       options.contrastProgress,predictInterference(e.accord?.offers?.groups,e.accord?.laws,
         s.raw??s,visits.interference));

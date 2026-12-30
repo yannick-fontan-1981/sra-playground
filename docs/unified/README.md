@@ -13598,3 +13598,13 @@ Une observation enseignée par la compétence de transformation passe dans [l’
 [Essai sur les deux jeux autorisés](evidence/U414a-trial.json) avec dernière compétence masquée. Un changement de décision, 14 niveaux en 782 gestes, tous rejoués. Sur le dernier parcours incomplet, [la séquence d’actions et d’images identiques](evidence/U414a-difference.json) passe de 93 à 98. L’indicateur n’est pas lisible par le premier vérificateur dans la transition. À chacune des cinq décisions suivantes, le lecteur de relations retrouve un accord et la distance diminue de douze à sept. La découverte de 54 pixels est alors préférée à celle de douze avec poursuite de la visite. Le détour prévu consomme les deux pas de réserve.
 
 381 tests ciblés réussis. Prochain test, vérifier si un trajet qui progresse réellement doit garder sa valeur lorsque plusieurs compétences en exécutent successivement les étapes. Réviser cet engagement dès que sa prévision est contredite ou que la même relation n’est plus observable.
+
+### U412d et U414b · Réussir la dernière approche par coopération
+
+Les [six témoins à révision fixe](evidence/U412d-ordering.json) confirment les quatorze niveaux en 782 gestes et l’absence d’effet du calcul de coût seul. La version intacte reste à quinze niveaux en 747 gestes.
+
+[La continuité](../../src/gsa/factors/visit-continuity.mjs) suit la relation et la prévision du premier pas, y compris si une autre compétence a commandé ce pas. À la décision suivante, elle exige une nouvelle mesure de la même condition, la position attendue et la diminution exacte de la distance restante. Elle peut alors conserver une approche qui progresse si le détour épuise toute la réserve prévue. Elle oublie le projet quand sa justification manque.
+
+[Premier essai](evidence/U414b-trial.json), deux parties et quinze niveaux en 778 gestes rejoués. Le retrait empêche Accord de poser un trajet de simple arrivée déjà alignée, sans intervention ni ravitaillement. Sa perception, la découverte des transformations et la disponibilité des commandes demeurent intactes. Sur 126 premiers pas suivis, 45 sont effectués par d’autres compétences. 106 enchaînements sont vérifiés et six arbitrages de continuité exécutés. Aucun des six gestes n’est le dernier geste victorieux. 386 tests réussis. Cette récupération sur des professeurs ne modifie pas le compteur des gains natifs.
+
+Vérifier les quatre combinaisons de prévision de contact et de continuité au même SHA, avec et sans retrait de la dernière approche. Élargir ensuite le test aux changements de présentation et au panel masqué si les acquis sont préservés.

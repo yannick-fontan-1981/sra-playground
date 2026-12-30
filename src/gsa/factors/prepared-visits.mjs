@@ -6,6 +6,7 @@ import {surfaceCounts,fallback,anticipate,examineSurface} from './surface-transf
 import {motionCounts,composeMotion,nextMotion,confirmMotion,collectMotion} from './shared-motion.mjs';
 import {RecalledSites} from './recalled-sites.mjs';
 import {proposalSummary} from './visit-inspection.mjs';
+import {VisitContinuity} from './visit-continuity.mjs';
 import {orderCounts} from './trip-order.mjs';
 import {interferenceCounts,inspectProtection} from './interference.mjs';
 import {Passage,answer} from './passage.mjs';
@@ -59,6 +60,7 @@ export class PreparedVisits{
     if(options.sharedMotion)this.motion=motionCounts();
     if(options.recalledSites)this.recall=new RecalledSites();
     if(options.tripOrder)this.order=orderCounts();
+    if(options.carryVisit)this.continuity=new VisitContinuity();
     if(options.guardCondition)this.interference=interferenceCounts();
     this.induction=options.reviseScope?new ScopedEffects(fields,visitAxes):new EffectScope(fields);
     if(options.reviseScope)this.branches=this.induction.counts;
@@ -66,7 +68,7 @@ export class PreparedVisits{
   }
   boundary(){
     this.sensor.reset();this.share=this.imagined=this.forecast=undefined;
-    this.recall?.reset();
+    this.recall?.reset();this.continuity?.reset();
     this.stream=new ComparisonsOverTime();
     if(this.branches)this.bindings=new VisitBindings();
     this.refusals=new Set();this.changed=new Set();this.settled=new Set();
@@ -178,6 +180,7 @@ export class PreparedVisits{
       agreement:q.t.holds,learned:q.learned,remaining:steps,risk,uncertain,
       alternatives:goals.size,projected:shift?.after===0?shift.to:at(view.actor.p,unit[d])};
     return {command:{d},proof,terminal:steps===1,view,suffix:steps,...this.order&&{site:q.place.p},
+      ...this.continuity&&{condition:q.t.id},
       ...this.interference&&{protect:{slot:q.t.anchor,value:q.t.value}},
       utility:2+first.consensus+(q.learned===true?1:0)-risk/Math.max(1,steps)};
   }
@@ -187,6 +190,7 @@ export class PreparedVisits{
   }
   observe(s,n,c,credit,test){
     const {d}=c,counts=this.counts;
+    this.continuity?.observe(d,credit,test);
     const {view,offers}=this.read(s);
     this.earlier=this.previous;this.previous=s;this.lastLanding=undefined;
     this.current=undefined;

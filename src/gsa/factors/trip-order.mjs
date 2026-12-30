@@ -104,6 +104,8 @@ export function preferVisit(sorted,graph,counts,compareOrder,contrastProgress=fa
   if(q.risk)counts.critical++;
   if(q.postpones)counts.deferred++;
   if(q.both)counts.favorable++;
+  const progress=visit.study?.continuity?.prefer(visit.trialInference,q,graph.budget);
+  if(progress)return nominate(visit,exploration,graph,counts,q,false,undefined,progress);
   // If even the first step closes a supported alternative, preserve
   // that alternative. For a longer commitment, also check that the
   // proposed order preserves both opportunities or yields no less
@@ -116,10 +118,11 @@ export function preferVisit(sorted,graph,counts,compareOrder,contrastProgress=fa
   if(!q.immediate&&!q.both)return;
   return nominate(visit,exploration,graph,counts,q,earlier);
 }
-function nominate(visit,exploration,graph,counts,q,earlier,interference){
+function nominate(visit,exploration,graph,counts,q,earlier,interference,progress){
   const {proof}=visit.trialInference;
   counts.proposed++;
-  const decision={...q,earlier,...interference&&{interference},available:graph.budget,goalSteps:proof.remaining,
+  const decision={...q,earlier,...interference&&{interference},...progress&&{progress},
+    available:graph.budget,goalSteps:proof.remaining,
     alternative:exploration.command.d,utilityDifference:exploration.utility-visit.utility};
   visit.trialInference.proof.order=decision;
   visit.inference.order=decision;

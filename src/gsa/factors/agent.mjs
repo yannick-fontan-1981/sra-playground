@@ -372,6 +372,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    carryVisit:!!checkpoint.carryVisit&&!cut.includes('carryvisit'),
     guardCondition:!!checkpoint.guardCondition&&!cut.includes('guardcondition'),
     inspectVisits:!!checkpoint.inspectVisits&&!cut.includes('inspectvisits'),
     contrastProgress:!!checkpoint.contrastProgress&&!cut.includes('contrastprogress'),
@@ -724,6 +725,7 @@ export class Reasoner{
     if(this.inferences?.visits?.branches)this.stats.scopeBranches=this.inferences.visits.branches;
     if(this.inferences?.visits?.recall)this.stats.recalledSites=this.inferences.visits.recall.counts;
     if(this.inferences?.visits?.order)this.stats.tripOrder=this.inferences.visits.order;
+    if(this.inferences?.visits?.continuity)this.stats.visitContinuity=this.inferences.visits.continuity.counts;
     if(this.inferences?.visits?.interference)this.stats.interference=this.inferences.visits.interference;
     if(this.inferences?.motifs)this.stats.motifs=this.inferences.motifs;
     if(this.inferences?.activationCounts)this.stats.dependency=this.inferences.activationCounts;
