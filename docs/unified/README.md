@@ -15747,3 +15747,18 @@ Les trois budgets représentent 671, 2 477 et 7 873 propositions. Espérance en 
 **Écart à contrôler.** L'anticipation du pas suivant modifie 1 488 prédictions par rapport à la seule lecture du passé et de l'effet à profondeur égale. 920 accords supplémentaires avec la démonstration et 568 perdus. 23 univers gagnent des accords, sept en perdent. Même en écartant le meilleur, le solde reste +311. Sur les 3 272 choix de répétition proposés, seuls 1 933 coïncident avec une répétition réalisée. Pour les clics le gain est négatif. L'usage d'un principe commun ne présuppose pas la pertinence d'une même circonstance dans tous les domaines.
 
 [Protocole de vérification](evidence/U519a-protocol.json) et [essai sur les désaccords](../../scripts/unified/extra-repetition.mjs). Au même point du parcours, enlever ou ajouter une seule répétition, sans changer les autres commandes jusqu'à la fin du niveau. Toutes les questions sur lesquelles les règles se distinguent sont retenues. Les [tests](../../tests/unified/extra-repetition.test.mjs) séparent arrêt technique, dépassement du budget et échec d'une suite effectivement essayée. Le choix observé est une manière de réussir. Il peut y en avoir d'autres.
+
+<a id="choix-apres-reponse"></a>
+### U506s · La nouvelle préférence doit-elle suffire à reprendre la main ?
+
+[Protocole](evidence/U506a-protocol.json) · [Conditionnée à la réponse](evidence/U506z-verdict.json) · [Toute préférence](evidence/U506x-verdict.json) · [Témoin sur le diagnostic](evidence/U506r-diagnostic.json) · [Contrôle des identifiants](../../tests/unified/edition-identities.test.mjs)
+
+| Essai sur 138 jeux, rejeu natif | Choix modifiés | Changements visibles | Crédits immédiats | Jeux | Niveaux | Gains et pertes face à U447z | Gestes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Référence U447z | 0 | — | — | 62 | 455 | 0 et 0 | 16 541 |
+| U506z, préférence absente avant l'effet | 195 | 129 | 0 | 61 | 453 | +2 et −4 | 16 544 |
+| U506x, y compris une préférence préexistante | 573 | 402 | 3 | 57 | 425 | +1 et −31 | 15 773 |
+
+Même version 6a6e075c pour les deux essais. Temps CPU cumulés respectifs 3 901,89 et 3 981,256 secondes, 26 et 25 annulations, six redémarrages chacun. Aucune nouvelle résolution et respectivement un et cinq jeux perdus. Même les trois crédits qui suivent immédiatement un choix différent ne prouvent pas que ce choix était indispensable. Deux rejets.
+
+**Correction d'exécution du témoin.** Deux lancements U506y sans verdict. Un essai indépendant sur le groupe de développement a révélé une collision avec le préfixe réservé à l'effacement des différences entre leçons. Le répartiteur arrêtait le lancement avant le premier choix. L'identifiant de l'édition est renommé `unchangedrecipient`, les paramètres internes et la méthode de comparaison sont conservés. Un test vérifie désormais pour chaque édition qu'elle est transmise sans réécriture par les contrôles de l'enseignant. Sur DC22 exposé, cinq changements de décision et cinq effets visibles, zéro niveau en 27 gestes rejoués lorsque le classement suppose l'image inchangée. Aucune conclusion d'ensemble tirée de ce témoin local.

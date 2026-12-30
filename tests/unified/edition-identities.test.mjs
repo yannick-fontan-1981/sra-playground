@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=path=>readFileSync(path,'utf8');
+import {studentPolicy} from '../../scripts/unified/teaching-removals.mjs';
 import {checkpointNames,edition,withdrawals} from '../../src/gsa/factors/editions.mjs';
 
 test('no duplicate overlay masks an earlier experiment and no repeated policy is registered',()=>{
@@ -10,7 +11,11 @@ test('no duplicate overlay masks an earlier experiment and no repeated policy is
   assert(entries.length>50);
   // The panel reserves a delimiter for ablations. An edition containing
   // it could register successfully yet fail before its first decision.
-  for(const name of entries)assert.deepEqual(withdrawals(name),[],name);
+  for(const name of entries){
+    assert.deepEqual(withdrawals(name),[],name);
+    // The teacher controls reserve prefixes as well as delimiters.
+    assert.equal(studentPolicy('counted-'+name),'counted-'+name,name);
+  }
   assert.equal(entries.length,new Set(entries).size);
   assert.equal(checkpointNames.length,new Set(checkpointNames).size);
   const policies=read('scripts/unified/graduate-register.mjs').match(/const policies=\[(.*?)\];/s)?.[1];

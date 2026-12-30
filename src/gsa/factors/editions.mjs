@@ -321,7 +321,7 @@ const overlays={
   factoredinspectrecipient:['factoredcreditagreement',{connectPlans:true}],
   factoredemergingrecipient:['factoredinspectrecipient',{useRecipient:true}],
   factoredanyrecipient:['factoredemergingrecipient',{anyRecipient:true}],
-  factoredflatrecipient:['factoredemergingrecipient',{flatRecipient:true}],
+  factoredunchangedrecipient:['factoredemergingrecipient',{flatRecipient:true}],
   factoredpriorrecipient:['factoredemergingrecipient',{priorRecipient:true}],
   factoredobservepeer:['factoredinspectrecipient',{learnRecipient:true}],
   factoredcreditedpeer:['factoredobservepeer',{useRecipient:true}],
