@@ -6,7 +6,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
 
-**Dernière évaluation vérifiée U596z** · 62/138 jeux, 455/931 niveaux, 16 498 commandes dont 20 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+**Dernière évaluation vérifiée U599z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 27 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
 | Lot | Preuve acquise | Question encore ouverte |
 |---|---|---|
@@ -14,7 +14,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [2. Sous-objectif et reprise](#comparaison-u575) | M0R0, diagnostic ouvert, finit 6/6 en 198 gestes au lieu de 202. Sur le panel, la reprise économise 48 gestes. | Réussir un univers inédit grâce au sous-objectif. |
 | [3. Anticipation](#controle-u574) | 12/16 situations construites réservées réussies, 8 sans lecture, 4 en imposant une utilité immédiate. | 4 situations restent ouvertes. Le bénéfice indépendant en jeu reste à mesurer. |
 | [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent 26 gestes sur deux admissions. | Sur chacune des deux [palettes modifiées](#comparaison-u593), partir à la recherche de la cause donne 12 niveaux sur 12, contre 7 en attendant un exemple. |
-| [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit 3 niveaux sur la première palette. | Sur les 60 [jeux déjà réussis](#developpement-u599), une révision locale modifie 2 trajectoires et économise 17 gestes. Une commande qui dément la prévision reste-t-elle utile à la suite ? |
+| [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit 3 niveaux sur la première palette. | Sur les 60 [jeux déjà réussis](#developpement-u599), une révision locale modifie 2 trajectoires et économise 17 gestes. [U599z](#evaluation-u599) retrouve 17 gestes économisés en changeant 2 parcours sur 138, avec 0 niveau gagné et 0 perdu. Le calcul augmente de 16,6 % sur cette paire. Comment identifier les préparations sans effet visible ? |
 | [6. Extension et coopération](#interaction-ht-u587) | HT intégré, 66 068 gestes contrôlés sur quatre passages. Interaction sur les niveaux de 0. | L’[enquête ciblée](#evaluation-u596) change 19 commandes sur 10 parcours, pour 0 niveau gagné. Quelle autre manière de résoudre le problème faudrait-il générer ? |
 
 **Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour 16 473 commandes ordinaires. Il n’ouvre pas d’enquête dans 11 098 cas. Il interroge un effet dans 5 375 cas et formule 833 prévisions. Avec 684 effets corrects sur 791, il dépasse la dernière réponse (661) et la majorité (595). 700 propositions sont différées, 2 sont écartées et 112 coïncident avec le geste prévu. La permission d’intervenir coûte 5 gestes sur l’ensemble.
@@ -32,6 +32,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U593z](evidence/U593z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 2 303,23 | 0 |
 | [U594z](evidence/U594z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 2 957,536 | 0 |
 | [U596z](evidence/U596z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 498 | 3 349,031 | 0 |
+| [U599z](evidence/U599z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 3 315,594 | 0 |
 
 Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
 
@@ -17952,3 +17953,17 @@ La lecture comme indicateur de défaillance est une comparaison de diagnostic. E
 **Limite.** Les 73 réponses de la reconnaissance viennent toutes de PORT. Le lecteur retrouve notamment des relations de recoloration et d'avancement. Le meilleur résultat après le geste n'autorise pas à affirmer une anticipation ni un transfert. Un engagement pouvait jusqu'ici être manqué par le lecteur parce que le nom de sa mesure est différent de celui du plan, ou parce qu'une mesure latérale de position est confondue avec le but. La prochaine étape donne à chaque raisonnement la possibilité de déclarer sa propre conséquence vérifiable avant le geste.
 
 Sur les deux groupes, le coût hors perception au 95e centile vaut 0,279 puis 0,336 ms avant l'action, 0,172 puis 0,162 ms après. Maxima observés de 28,944 et 3,872 ms. La borne de 64 essais vaut par sens de la recherche, avec 67 développements observés au maximum pour les deux sens d'un même calcul. Les 32 tests ciblés passent. Aucun choix en jeu modifié par cette lecture.
+
+<a id="evaluation-u599"></a>
+### U599z · À quel coût écarter un plan après un seul démenti silencieux ?
+
+**Résultat du [double passage masqué](evidence/U599z-verdict.json).** Depuis `2c31d45556ec48964c18e57efa803ef36bf28e27`, les deux politiques partagent code, mémoire, ouvertures et budgets. `counted-factoredpromptdenials` autorise la révision locale. Le suffixe `withoutusedenials` en conserve la lecture et retire la permission de dévier. L’examinateur compare les 138 paires, contrôle les 32 969 commandes par rejeu natif et ne restitue aucune identité d’échec. L’empreinte des commandes du témoin reproduit celle de [U594z](evidence/U594z-verdict.json).
+
+| Politique | Jeux | Niveaux | Commandes | Undo / reset | CPU cumulé en secondes |
+|---|---:|---:|---:|---:|---:|
+| Lecture | 62/138 | 455/931 | 16 493 | 27 / 5 | 2 843,453 |
+| Révision autorisée | 62/138 | 455/931 | 16 476 | 27 / 5 | 3 315,594 |
+
+**Comment la décision change.** GSA rattache 8 démentis sans changement d’image à une proposition, conserve les preuves locales ou la continuité d’un concurrent et remplace 36 commandes. Les 2 parcours qui divergent le font dès la première intervention, après un préfixe commun et le même constat dans le témoin. Les 136 autres restent identiques. Quatre des 36 interventions coïncident avec une fin de niveau. Ces fins existent aussi chez le témoin. L’économie de 17 gestes reproduit intégralement celle du [développement](#developpement-u599). Le CPU cumulé augmente de 16,6 % sur cet ordre de passage. Une seule paire ne permet pas d’isoler le coût propre de la méthode.
+
+**Décision.** Aucun gain ni perte de niveau face à U447z, aucune admission nouvelle, 0/10. Les 205 modèles et 194 principes appelés sur 226 et les 124 couples de fonctions distinctes observés ensemble en décision ne démontrent pas un transfert. Garder le témoin inchangé. Tester le lien entre engagement du plan et retour visible, en conservant la possibilité d’une préparation cachée. La [vérification du rapport](../../scripts/unified/archetype-progress.mjs) contrôle la source commune, les agrégats appariés, les empreintes de rejeu et le bilan des gestes.

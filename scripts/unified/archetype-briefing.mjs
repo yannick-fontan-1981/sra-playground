@@ -38,7 +38,7 @@ export function briefing(tags=currentTags()){
   const initial=q.initial,x=q.extra,paired=get('U593j-paired.json.gz'),controls=get('U593k-controls.json.gz');
   verify(paired);verify(controls);
   const native=get('U593l-native.json.gz');review(native);
-  const {f,saved,changes,total,changed,unchanged}=milestones();
+  const {f,denial,changed,unchanged}=milestones();
   const counts=get('U448e-questions.json.gz'),axes=Object.keys(counts.angles);
   const n=initial.pairs+x.pairs,observed=initial.model+x.model,activated=initial.principle+x.principle;
   assert.equal(n,counts.cards);assert.equal(axes.length,14);
@@ -62,7 +62,7 @@ export function briefing(tags=currentTags()){
     fmt(-get('U587z-comparison.json').effects.gestures.resumption)+' gestes économisés sur les 138 jeux avec la reprise',
     future.solved+' situations construites réussies sur '+future.situations,
     pilot.reduce((n,t)=>n+t.won,0)+' niveaux sur '+pilot.reduce((n,t)=>n+t.levels,0)+' sur deux jeux transformés',
-    saved+' gestes économisés sur '+changes+' des '+total+' jeux de développement',
+    denial.saved+' gestes économisés sur '+denial.diverged+' des '+denial.paired+' parcours appariés',
     f.changed+' commandes modifiées sur '+f.divergent+' parcours en U596z'
   ];
   const chapters=head.map((s,i)=>{
@@ -84,7 +84,7 @@ export function briefing(tags=currentTags()){
       meter('Nouvelles réussites',a.eligible,10,'Éligibles sur cette édition'),
     status,chapters,question,decisions,suffix,blind:benchmarks,views:treatments,axes:table,
     controls:'Sur les neuf jeux de contrôle, le témoin et la nouvelle lecture ont les mêmes parcours. Ils gagnent '+u.won+'/'+u.levels+' niveaux avec la transformation complète et '+v.won+'/'+v.levels+' avec la transformation réduite. Ces jeux sont exclus des nouvelles réussites.',
-    links:[link('README.md#avancement','Rapport du chantier'),proof('U587z-comparison.json','Intégration de HT'),proof('U593j-paired.json.gz','Rejeux des deux palettes'),proof('U593k-controls.json.gz','Neuf contrôles'),proof('U594u-native.json.gz','Trajectoires de développement'),link('README.md#evaluation-u596','Les effets demandés par le plan'),link('README.md#developpement-u599','La révision locale'),link('README.md#utilite-u601','Le contrôle par omission')].join('')
+    links:[link('README.md#avancement','Rapport du chantier'),proof('U587z-comparison.json','Intégration de HT'),proof('U593j-paired.json.gz','Rejeux des deux palettes'),proof('U593k-controls.json.gz','Neuf contrôles'),proof('U594u-native.json.gz','Trajectoires de développement'),link('README.md#evaluation-u596','Les effets demandés par le plan'),link('README.md#evaluation-u599','Le coût de la révision locale'),link('README.md#utilite-u601','Le contrôle par omission')].join('')
   };
   return source.replace(/\{\{([a-z]+)\}\}/g,(_,k)=>{assert(Object.hasOwn(values,k));return values[k]});
 }

@@ -57,6 +57,25 @@ export function mobilization(v){
     divergent:p.diverged,gained:p.gains,lost:p.losses,additional:p.additionalGames,steps:p.steps};
 }
 
+export function denialGain(v){
+  const p=v.denialPair,c=v.denialControl;
+  assert.equal(c.source,v.source);
+  assert.deepEqual(c.code,v.code);
+  assert.equal(c.examined,v.examined);
+  assert.equal(c.policy,v.policy+'withoutusedenials');
+  assert.equal(c.totals.games,v.totals.games);
+  assert.equal(c.totals.levels,v.totals.levels);
+  assert.equal(c.totals.won+p.gains-p.losses,v.totals.won);
+  assert.equal(c.totals.finished+p.gamesWon-p.gamesLost,v.totals.finished);
+  assert.equal(c.examined,p.paired);assert.equal(p.paired,p.same+p.diverged);
+  assert.equal(p.diverged,p.immediate+p.delayed+p.unattributed);
+  assert(c.replay.length&&c.replay.every(t=>/^[a-f0-9]{64}$/.test(t)));
+  const saved=p.saved-p.spent;
+  if(p.diverged===p.unaffected)assert.equal(c.totals.gestures-v.totals.gestures,saved);
+  return {saved,diverged:p.diverged,paired:p.paired,immediate:p.immediate,
+    gains:p.gains,losses:p.losses,invoked:v.denials.invoked,cpu:(v.cost.cpuUs/c.cost.cpuUs-1)*100};
+}
+
 export function milestones(){
   const f=mobilization(record('U596z-verdict.json'));
   const [p,a]=record('U599p-development.json.gz').summaries;
@@ -67,7 +86,7 @@ export function milestones(){
   const saved=p.gestures-a.gestures;
   assert.equal(a.changes.reduce((s,t)=>s-t.cost,0),saved);
   const {changed:d,unchanged:h}=record('U601b-revision.json.gz').summary;
-  return {f,saved,total:p.finished,changes:changed.length,changed:d,unchanged:h};
+  return {f,denial:denialGain(record('U599z-verdict.json')),saved,total:p.finished,changes:changed.length,changed:d,unchanged:h};
 }
 
 export function render(tags){
@@ -94,7 +113,7 @@ export function render(tags){
   verify(challenge);
   const paired=challenge.results.totals.filter(t=>t.key==='retained');
   const measured=k=>[...new Set(challenge.results.totals.filter(t=>t.key===k).map(t=>t.won))].join(' puis ');
-  const {f,saved:reduction,total,changes,changed,unchanged}=milestones();
+  const {f,denial,saved:reduction,total,changes,changed,unchanged}=milestones();
   const out=[
     b,
     '<a id="avancement"></a>',
@@ -110,7 +129,7 @@ export function render(tags){
     '| [2. Sous-objectif et reprise](#comparaison-u575) | M0R0, diagnostic ouvert, finit '+opened.won+'/6 en '+opened.count+' gestes au lieu de '+control.count+'. Sur le panel, la reprise économise '+number(-transport.effects.gestures.resumption)+' gestes. | Réussir un univers inédit grâce au sous-objectif. |',
     '| [3. Anticipation](#controle-u574) | '+saved.active.solved+'/'+saved.active.situations+' situations construites réservées réussies, '+saved.noRead.solved+' sans lecture, '+saved.immediate.solved+' en imposant une utilité immédiate. | '+saved.active.open+' situations restent ouvertes. Le bénéfice indépendant en jeu reste à mesurer. |',
     '| [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent '+diff+' gestes sur deux admissions. | Sur chacune des deux [palettes modifiées](#comparaison-u593), partir à la recherche de la cause donne '+measured('retained')+' niveaux sur 12, contre '+measured('retainedWait')+' en attendant un exemple. |',
-    '| [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit '+(paired[0].won-challenge.results.totals.find(t=>t.key==='joint').won)+' niveaux sur la première palette. | Sur les '+total+' [jeux déjà réussis](#developpement-u599), une révision locale modifie '+changes+' trajectoires et économise '+reduction+' gestes. Une commande qui dément la prévision reste-t-elle utile à la suite ? |',
+    '| [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit '+(paired[0].won-challenge.results.totals.find(t=>t.key==='joint').won)+' niveaux sur la première palette. | Sur les '+total+' [jeux déjà réussis](#developpement-u599), une révision locale modifie '+changes+' trajectoires et économise '+reduction+' gestes. [U599z](#evaluation-u599) retrouve '+denial.saved+' gestes économisés en changeant '+denial.diverged+' parcours sur '+denial.paired+', avec '+denial.gains+' niveau gagné et '+denial.losses+' perdu. Le calcul augmente de '+number(Math.round(denial.cpu*10)/10)+' % sur cette paire. Comment identifier les préparations sans effet visible ? |',
     '| [6. Extension et coopération](#interaction-ht-u587) | HT intégré, '+number(transport.replayed)+' gestes contrôlés sur quatre passages. Interaction sur les niveaux de '+signed(transport.effects.won.interaction)+'. | L’[enquête ciblée](#evaluation-u596) change '+f.changed+' commandes sur '+f.divergent+' parcours, pour '+f.gained+' niveau gagné. Quelle autre manière de résoudre le problème faudrait-il générer ? |',
     '',
     '**Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour '+number(f.trials)+' commandes ordinaires. Il n’ouvre pas d’enquête dans '+number(f.unasked)+' cas. Il interroge un effet dans '+number(f.asked)+' cas et formule '+number(f.models)+' prévisions. Avec '+f.correct+' effets corrects sur '+f.measured+', il dépasse la dernière réponse ('+f.last+') et la majorité ('+f.majority+'). '+f.deferred+' propositions sont différées, '+f.veto+' sont écartées et '+f.aligned+' coïncident avec le geste prévu. La permission d’intervenir coûte '+f.steps+' gestes sur l’ensemble.',

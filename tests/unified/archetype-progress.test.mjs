@@ -52,3 +52,16 @@ test('Demand, use and changed decisions only follow a checked, paired experiment
     const z=structuredClone(v);bad(z);assert.throws(()=>mobilization(z));
   }
 });
+
+test('A local deferral is charged to a same-source replay and cannot manufacture a level gain',async()=>{
+  const {denialGain}=await import('../../scripts/unified/archetype-progress.mjs');
+  const v=get('U599z-verdict.json');
+  const x=denialGain(v);
+  assert.equal(x.saved,17);
+  assert.equal(x.gains,0);
+  assert.equal(x.diverged,x.immediate);
+  assert.throws(()=>denialGain({...v,denialControl:{...v.denialControl,source:'other'}}));
+  assert.throws(()=>denialGain({...v,denialPair:{...v.denialPair,saved:x.saved+1}}));
+  assert.throws(()=>denialGain({...v,denialPair:{...v.denialPair,gains:1}}));
+  assert.throws(()=>denialGain({...v,denialControl:{...v.denialControl,replay:[]}}));
+});
