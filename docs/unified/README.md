@@ -6,7 +6,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
 
-**Dernière évaluation vérifiée U587z** · 62/138 jeux, 455/931 niveaux, 16 493 commandes dont 27 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+**Dernière évaluation vérifiée U591z** · 62/138 jeux, 455/931 niveaux, 16 493 commandes dont 27 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
 | Lot | Preuve acquise | Question encore ouverte |
 |---|---|---|
@@ -23,6 +23,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U587x](evidence/U587x-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 541 | 2 753,449 | 0 |
 | [U587y](evidence/U587y-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 2 858,766 | 0 |
 | [U587z](evidence/U587z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 3 555,533 | 0 |
+| [U591z](evidence/U591z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 3 655,312 | 0 |
 
 Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
 
@@ -17528,3 +17529,18 @@ Les trois éditions U578d, U591n et U592s terminent les 60 jeux de développemen
 **Frontière de la décision.** Avant de voir le résultat, le témoin reçoit les mesures publiques et la commande sur le point de partir. Il ignore le but et la prévision de la méthode qui choisit. Il compte à part les mesures incomplètes, les confirmations et les réfutations. En cas d'acte étranger à l'hypothèse, de changement de niveau, de retour explicite ou de lecture devenue impossible, il abandonne l'interprétation. Une transmission requiert au moins un geste observé et une relecture compatible de l'état courant. Il faut distinguer le nombre de mesures acquises, les commandes qui réutilisent leur historique, les gestes réellement différents et la contribution à la victoire.
 
 **Développement.** Trois conditions, sans observation, observation avec oubli et observation avec conservation. Les comparer d'abord sans altération, puis en retirant la nomination d'une méthode après une ou deux actions ordinaires. Les compteurs de durée servent uniquement à la perturbation expérimentale et restent sans effet sans demande de retrait. Une première sonde n'a modifié aucun parcours. Les compteurs de cette étude ont été séparés des anciens compteurs d'attestations, avec un test de coexistence. Les 764 tests ciblés passent. Refaire le croisement sur une révision propre avec `node scripts/unified/cohort-diagnostic.mjs <répertoire> <sortie.json.gz> docs/unified/evidence/U594b-arms.json --run`. Aucune règle de suspension n'est active pendant la qualification masquée.
+
+<a id="bilan-u594"></a>
+### U591z et U593h–l · Limites du transfert et suivi des six lots
+
+[Verdict masqué U591z](evidence/U591z-verdict.json) · [Contrôles visuels U593k](evidence/U593k-controls.json.gz) · [Trajectoires natives U593l](evidence/U593l-native.json.gz) · [Synthèse lisible hors ligne](../../scripts/unified/archetype-briefing.mjs).
+
+**Le panel arbitre.** Sur le pilote `324d71726`, U591z conserve les scores et les commandes de U587z. Il atteint 62/138 et 455/931 en 16 493 commandes rejouées dont 27 annulations et 5 réinitialisations. Aucune perte, aucune nouvelle réussite. Le temps CPU observé est de 3 655,312 secondes. Le calcul d'obligations communes enregistre 10 828 passages où la proposition n'est pas autorisée, une enquête ouverte, une tentative de révision et aucune proposition. Il ne s'agit pas de 10 828 occasions de gagner, car le besoin d'une connaissance nouvelle n'est pas établi indépendamment à chacun de ces passages.
+
+**Appels et influence.** Le compteur observe des fonctions liées à 186 des 207 premiers modèles et 177 des 207 premiers principes. Pour les 19 couples suivants, il en observe respectivement 19 et 17, soit 205/226 et 194/226. Pour 124 couples, deux fonctions distinctes sont appelées avant un même geste. Ces appels ne disent ni ce qui a motivé le choix, ni si l'agent avait reconnu une lacune. Le prochain contrôle doit distinguer la question posée, la disponibilité d'un moyen, sa génération, son rejet, sa décision et l'acquisition réellement vérifiée.
+
+**Autres transformations.** Sur les neuf contrôles de développement de U593, chacun des 18 couples de parcours a la même trajectoire avec et sans lecture des alphabets disjoints. Transformation complète, 3/9 jeux, 25/61 niveaux et 870 gestes par pilote. Transformation limitée à deux couleurs, 3/9, 26/61 et 875 gestes. Les 3 490 gestes et 25 982 images présentées ont été contrôlés. Sur SB26, la difficulté de palette observée en prévalidation sur un film du parcours antérieur ne s'est pas représentée. Les deux pilotes s'arrêtent dès le premier niveau, avant de rencontrer ce cas. Tous les contrôles ont pu être exécutés. Cette invariance entre pilotes sur les témoins ne résout pas les pertes dues à la transformation elle-même.
+
+**Perception avant décision.** Sur les 60 admissions intactes, U593i conserve les 10 557 commandes et les 400 crédits de U592s. La voie supplémentaire examine 295 scènes, forme 14 lectures, les soumet 69 fois et note 10 mesures d'action. Onze lectures sont invalidées. Aucune ne conduit à appeler le planificateur d'affectation. La présence de la connaissance dans l'agent ne suffit donc pas à expliquer le comportement.
+
+**Reproduction.** `node scripts/unified/meaning-transfer.mjs controls` puis `node --test tests/unified/archetype-briefing.test.mjs`. Pour actualiser le suivi hors ligne, utiliser `node scripts/unified/archetype-briefing.mjs <destination.html>` après la mise à jour du tableau en tête du document. Il s'agit d'une vue dérivée du document unique. Aucun service réseau, aucune publication du site.
