@@ -17332,3 +17332,12 @@ Geler avant la comparaison à six conditions. Sur cette révision, `node scripts
 2 243 gestes vérifiés. Les 728 tests ciblés passent. En situation dégradée, la nouvelle procédure récupère dix niveaux en 23 gestes supplémentaires par rapport au retrait et rend à DNOI sa résolution complète. Elle intervient sur 53 gestes de DNOI et 45 de SYME. Aucun niveau perdu face au retrait. Par rapport à U588, RLAI retrouve ses deux niveaux, tandis que les trois niveaux gagnés sans effet prédit sur RSRV disparaissent. Conserver les deux hypothèses à l'étude. Dans le portefeuille intact, les cinq trajectoires demeurent identiques et le nouveau mécanisme ne décide d'aucun geste.
 
 **Limite.** Une série de corrections préservant les autres membres ne sait pas encore quoi faire si une même opération touche plusieurs variables, ou si l'indication de l'état attendu est portée par un autre ensemble d'objets. Réutiliser d'abord les connaissances existantes sur la portée des opérations et la lecture des exemples. Ne pas confondre une nouvelle combinaison et l'acquisition autonome de ses ingrédients. Bilan de nouvelles réussites sur ce diagnostic, zéro.
+
+<a id="effet-transport-u587"></a>
+### U587x · Mesure du transport actif après fusion sur 138 jeux
+
+[Témoin](evidence/U587w-verdict.json) · [Transport actif](evidence/U587x-verdict.json) · [Décisions vérifiées sur les admissions](evidence/U587f-convergence.json).
+
+Le changement de décision observé sur THER se retrouve dans un changement de l'empreinte globale des gestes. L'empreinte des **scores** est en revanche identique sur les 138 jeux, avec 62 jeux terminés, 455 niveaux sur 931, 16 541 gestes, 27 annulations et cinq réinitialisations dans chaque condition. Aucune perte, aucun niveau supplémentaire et aucune nouvelle admission. Les deux passages ont la même source `53813e54e`, le même manifeste de modules et les mêmes exclusions. Les 33 082 gestes cumulés ont été rejoués.
+
+Le compteur processeur passe de 2 664,316 à 2 753,449 secondes (+3,3 %). Une paire avec des charges concurrentes ne suffit pas pour attribuer un ralentissement stable. Le résultat conforte l'intégration avec activation séparée. U447z reste le témoin.
