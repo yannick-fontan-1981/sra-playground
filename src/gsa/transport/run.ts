@@ -1,3 +1,4 @@
+import type { RelayObserver } from './relay-observer.ts';
 import { LocalVerdicts } from './local-verdicts.ts';
 import type { State } from '../push-step.ts';
 import type { Checkpoint, Lease, Search, Witness } from '../search-coordinator.ts';
@@ -5,6 +6,10 @@ import { ordered, replay, World, type Shift } from './world.ts';
 import type { Engine, Resolved } from './options.ts';
 
 export interface Trial {
+  log?: (line: string) => void;
+  observer?: RelayObserver;
+  original?: World;
+  prefix?: Shift[];
   /** A partial problem must retain the entire macro. Reaching its goals
    * halfway through a move does not end the parent problem. */
   projected?: boolean;
@@ -45,6 +50,7 @@ export interface Metrics {
   best_packed?: number;
   improvements: number[][];
   extra: Record<string, number>;
+  details?: Record<string, unknown>;
 }
 export type Route = { commands: number[]; actions: Shift[] };
 export type Outcome = { end: End; stats: Metrics; route?: Route; best?: Witness<Shift> };
@@ -88,6 +94,7 @@ export class Run {
   get verdicts() {
     return (this.local ??= this.trial.local?.w === this.w ? this.trial.local : new LocalVerdicts(this.w));
   }
+  ending?: End;
   best?: Witness<Shift>;
   constructor(w: World, cfg: Resolved, engine: Engine, trial: Trial = {}) {
     this.w = w;
@@ -201,6 +208,7 @@ export class Run {
     return this.end('solved', route);
   }
   end(end: End, route?: Route): Outcome {
+    this.ending = end;
     const s = this.stats;
     s.ms = Math.trunc(performance.now() - this.started);
     if (route) {

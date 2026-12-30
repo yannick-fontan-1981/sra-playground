@@ -34,6 +34,7 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
   const policy = new TransportPolicy(run, t);
   const tree = t.reuse ?? new SearchTree(run, policy, t.sampleSeed);
   t.onTree?.(tree, policy);
+  const observe = t.observer?.attach(tree, policy);
   const pull = policy.flavor.pull,
     initial = policy.w.start;
   const measure = () =>
@@ -143,7 +144,9 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
       if (swap) return run.end(swap);
       const { node, move } = choice;
       t.onStep?.(tree, node, move);
-      run.step(policy.scoreH(node.state.boxes), node.actual.packed, node.state);
+      const h = policy.scoreH(node.state.boxes);
+      run.step(h, node.actual.packed, node.state);
+      observe?.note(node, h);
       if (t.sliceMask !== undefined && (s.work & t.sliceMask) === 0) {
         const result = yield* pulse();
         if (result) return result;
@@ -171,6 +174,7 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
       if (added) tree.schedule(added);
     }
   } finally {
+    observe?.end();
     s.bytes = measure();
     s.extra.cells = tree.frontier.cells.length;
     s.extra.open_cells = tree.frontier.cells.filter((c) => c.data.length > 0).length;

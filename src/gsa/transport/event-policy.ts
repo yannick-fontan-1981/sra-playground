@@ -140,7 +140,7 @@ export class EventPolicy {
     const state = { boxes: replaced(parent.boxes, m.index, m.to), player: m.player };
     return this.checks.deferred(state, m);
   }
-  expand(branch: Branch, refill = false) {
+  expand(branch: Branch, refill = false, seen?: Uint8Array) {
     const { rank, state } = branch,
       { w, run, checks, dist } = this,
       { cfg } = run;
@@ -151,6 +151,7 @@ export class EventPolicy {
     }
     const occ = w.mask(boxes),
       area = w.walk(state);
+    if (seen) area.exclude(seen);
     const counts = this.hot.counts(boxes);
     const changed = this.run.cfg['fa2-rooms'] ? this.rooms.changing(occ, true) : undefined;
     const nextRegions = branchRegions(w);

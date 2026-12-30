@@ -20,6 +20,7 @@ type Slot = {
   planning: boolean;
   rounds: number;
   used: number;
+  stored: number;
   credit: number;
   stale: number;
   memory: number;
@@ -86,6 +87,7 @@ export class EventRing {
       planning: this.slots.length > 0,
       rounds: 0,
       used: 0,
+      stored: 0,
       lease,
       credit: 0,
       stale: 0,
@@ -191,7 +193,9 @@ export class EventRing {
       deadline: run.deadline,
       shared: true,
       lease: slot.lease,
-      onCredit: (n: number, at: number) => {
+      onCredit: (n: number, at: number, stored: number) => {
+        slot.stored = stored;
+        t.onCredit?.(n, at, stored);
         slot.credit = Math.max(slot.credit, n);
         slot.stale = slot.work + 1024 - at;
       },
@@ -227,7 +231,26 @@ export class EventRing {
   private annotate(out: Outcome, slot?: Slot) {
     const { stats } = out;
     for (const s of this.slots) stats.extra['fa2_' + s.name.replace(':', '_') + '_nodes'] = s.work;
-    if (slot) stats.extra.winner = slot.index;
+    const details = (stats.details ??= {});
+    for (const s of this.slots) {
+      const reason = s.reason ?? 'timeout';
+      details['fa2_' + s.name.replace(':', '_') + '_end'] =
+        reason === 'solved'
+          ? ''
+          : reason === 'inapplicable' && s.name.startsWith('stream:')
+            ? 'fa2: stream plan ' + s.name.slice(7) + ' incomplete or duplicate'
+            : reason;
+    }
+    if (slot) {
+      stats.extra.winner = slot.index;
+      stats.extra.winner_nodes = stats.nodes;
+      stats.extra.winner_stored = stats.stored;
+      if (out.route) details.fa2_won = slot.name;
+    }
+    // Like the lane recorder, report the primary engine separately from
+    // the winning configuration and total work across all time slices.
+    stats.nodes = this.slots[0]!.work;
+    stats.stored = this.slots[0]!.stored;
     stats.extra.fa2_turns = this.turns;
     stats.work = this.slots.reduce((v, s) => v + s.work, 0);
     if (out.stats !== this.run.stats) Object.assign(stats.extra, this.run.stats.extra);
@@ -254,6 +277,7 @@ export class EventRing {
         if (!slot.index) this.receive();
         if (step.done) {
           slot.reason = step.value.end;
+          slot.stored = step.value.stats.stored;
           this.release(slot);
           if (step.value.route || step.value.end === 'canceled') return this.annotate(step.value, slot);
         } else {

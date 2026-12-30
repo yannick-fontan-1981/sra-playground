@@ -49,6 +49,7 @@ export function readGrid(rows: readonly string[]): TransportProblem {
     labels,
     stride: width,
     height: rows.length + 2,
+    rows: rows.slice(),
     alternateFloor,
     start: { player, boxes },
     goals,
