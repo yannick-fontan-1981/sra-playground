@@ -1,6 +1,7 @@
 // An intervention can be an instrument for a later operation. The world
 // model competes for the first gesture, then pays the same public cost as
 // the other proposals. Every subsequent observation can revoke the plan.
+import {Alignment} from './relative-alignment.mjs';
 import {InstrumentConditions} from './instrument-conditions.mjs';
 import {Boundaries} from './domain-transfer.mjs';
 import {MovingSupport} from './participant-support.mjs';
@@ -20,7 +21,8 @@ const equal=(a,b)=>a.length===b.length&&a.every((t,i)=>t===b[i]);
 const changes=steps=>steps.filter(k=>typeof k==='string');
 const physical=(plan,actual)=>actual(plan.command,plan);
 export class Prerequisites{
-  constructor({counts=prerequisiteCounts(),probe=true,compose=true,visit=false,rebind=false,reuse=false,acquisition,substitution,imagine,avoidRepeat,checkCalibration=false,checkPersistence=false,checkHistory=false,temporal,timing,participation,support,sharing,resurvey,domains,adopt,simultaneous,appearance,renew,trackVisits,instruments,discriminate}={}){
+  constructor({counts=prerequisiteCounts(),probe=true,compose=true,visit=false,rebind=false,reuse=false,acquisition,substitution,imagine,avoidRepeat,checkCalibration=false,checkPersistence=false,checkHistory=false,temporal,timing,participation,support,sharing,resurvey,domains,adopt,simultaneous,appearance,renew,trackVisits,instruments,discriminate,align,paired}={}){
+    if(align)this.align=new Alignment(align,paired);
     if(instruments)this.instruments=new InstrumentConditions(instruments,discriminate);
     this.trackVisits=trackVisits;
     this.renew=renew;
@@ -34,7 +36,7 @@ export class Prerequisites{
     Object.assign(this,{counts,probe,compose,reuse,checkCalibration,checkPersistence});this.boundary();
   }
   boundary(){
-    this.instruments?.boundary();
+    this.instruments?.boundary();this.align?.boundary();
     this.binding=this.pending=this.current=this.earlier=undefined;
     this.links=new Map();this.spent=new Set();this.blocked=new Set();
     this.stopped=this.calibrated=false;this.acquisition?.boundary();this.contexts?.boundary();this.unique?.reset();this.temporal?.boundary();this.participation?.boundary();this.supply?.boundary();
@@ -76,6 +78,14 @@ export class Prerequisites{
     const causal=this.instruments?.offer({scene,binding,field,candidates,menu,left,
       visited:this.acquisition?.visited,initial:opKey(physical(main,actual)),actual});
     if(causal)return causal;
+    if(this.align&&this.instruments?.lesson){
+      // Inactive for the first projection need not mean unemployed.
+      const assigned=new Set([...links.keys(),...this.temporal?.channels.map(t=>t.input)??[]]);
+      const inactive=new Set([...this.contexts?.inactive??[]].filter(k=>!assigned.has(k)));
+      const aligned=this.align.offer({scene,binding,field,candidates,menu,left,inactive,
+        lesson:this.instruments.lesson,initial:opKey(physical(main,actual)),actual});
+      if(aligned)return aligned;
+    }
     const plan=reach(field,menu,links,this.blocked,left);
     m.expansions+=plan.expanded;
     if(plan.status==='bounded')m.cutoffs++;
@@ -155,6 +165,10 @@ export class Prerequisites{
         (inquiry.proposal??inquiry.selected)===opKey(c);
       if(terminal)this.domains.learn(prior.binding,c);
       if(prior.binding.revised)this.domains.counts[terminal?'confirmed':'wrong']++;
+    }
+    if(this.align?.pending){
+      this.align.observe({n,c,credit,over,after:!credit&&!over&&n?refresh(n,this.binding):undefined});
+      return;
     }
     if(this.instruments?.pending){
       this.instruments.observe({s,n,c,credit,over,binding:prior.binding,before:prior.field,
