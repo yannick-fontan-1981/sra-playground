@@ -16612,3 +16612,25 @@ Après une opération, le lecteur construit de nouvelles questions sur les desti
 **Enseignement pour l'enrichissement.** Distinguer l'instant où on peut produire une condition, le premier geste qui en dépend et le premier effet que l'on sait mesurer. Pour chaque règle conditionnelle, composer deux ordres, calculer les possibilités préservées après chaque ordre et prolonger jusqu'à une décision différente. Les cinq décalages gagnants retrouvent la vue attendue dès que A est réinsérée. Un des cinq s'en écarte à nouveau plus tard. Aucune des 324 suites perdantes ne rejoint la vue de référence après la permutation. C'est une piste de mesure sur un ensemble sélectionné pour sa sensibilité à l'ordre. Dans un univers neuf, il faudra prévoir des suites concurrentes à partir des seuls effets appris. Le pilote ne dispose pas du trajet gagnant de l'examinateur.
 
 **Reproduction.** Pour chaque expérience, utiliser le répertoire natif admis U435 et les observations U435 et U554. Lancer `omit-preparation.mjs <admis> <laboratoire> 0 1`, puis avec `-1 1` pour vérifier et regrouper. Lancer `delayed-motion.mjs <laboratoire> --save`, puis `conditional-deadline.mjs <admis> <cache-décalages> 0 1` et la même commande avec `-1 1`. Les images restent en cache local. Les reçus publiés permettent de vérifier les comparaisons par empreinte.
+
+<a id="orienter-les-differences"></a>
+## U561 · Distinguer une condition et apprendre le sens de son effet
+
+[Protocole](evidence/U561a-protocol.json) · [Deux descriptions symétriques](../../src/gsa/factors/paired-conditions.mjs) · [Choix de propriétés](../../src/gsa/factors/separate-settings.mjs) · [Comparaison entre familles](../../scripts/unified/discover-conditions.mjs) · [Bilan](evidence/U561b-separation.json) et [détail des décisions](evidence/U561b-separation.json.gz) · [Tests](../../tests/unified/paired-conditions.test.mjs)
+
+**Question plus simple que le jeu.** L'examinateur fournit la partie concernée et deux contextes où la même commande provoque un mouvement dans un seul des deux. Il faut choisir lequel. Les 354 cas de U553 et U554 proviennent de 24 univers admis. Ils exigent un témoin stable, une variation selon la direction et une zone de déplacement inchangée. Les inversions entre deux mouvements sont exclues. Pour chaque paire, permuter les vues doit inverser le signe de chaque différence. Ni l'ordre temporel, ni la couleur littérale, ni le verdict ne sont des entrées de la comparaison. Les sources apparentées à la cible sont exclues selon U28.
+
+**Enrichissement en série.** Décrire tour à tour les voisins du témoin, la structure de la scène, les propriétés de ce qui a changé et ses relations avec le témoin. Dans les autres univers, sélectionner une propriété qui sépare de nombreuses paires encore confondues ou qui les oriente dans le même sens. Donner le même poids total à chaque univers. Essayer la première propriété applicable dans chaque contexte tenu à part. Un ex æquo vaut un demi-point. Sans aucune information, choisir une des deux vues au hasard vaut 177 sur 354 et 46,5 sur 93.
+
+| Questions | Paires distinguées | Points sur le sens de l'effet |
+|---|---:|---:|
+| 354 · Séparer le plus de paires possible | 349 | 190,5 |
+| 354 · Favoriser un sens stable dans les exemples sources | 349 | 194,5 |
+| 354 · Quatre décomptes structurels de la scène | 222 | 205 |
+| 354 · Orientation aléatoirement inversée par intervention à l'apprentissage | 349 | 177,5 |
+| 93 · Entrées identiques du lecteur U556 après activation, séparation maximale | 93 | 43 |
+| 93 · Relations avec le témoin | 85 | 55 |
+
+Sur les **93 collisions** de U556 réparties dans 14 univers, la première méthode produit 43 bonnes réponses et 50 mauvaises. Les relations seules en donnent 51 bonnes, 34 mauvaises et huit indécisions. La référence qui connaîtrait l'ordre et choisirait toujours la situation antérieure obtiendrait 64. Sur les 354 cas, toujours choisir la plus récente donnerait 196. Un contrôle permuté atteint lui-même 64,5 sur 97 dans le sous-ensemble après déplacement. Ces comparaisons exploratoires sur des séries corrélées ne désignent aucun classifieur universel.
+
+**Conséquence.** Préparer les variables possibles hors jeu traite une lacune de représentation. En jeu, il reste à déterminer si la variation autorise l'action, la bloque, la redirige ou est accessoire. L'apprentissage doit pouvoir garder les deux signes, tester un contraste local, réviser la portée et s'abstenir si les hypothèses prescrivent les mêmes actions. Séparer les deux contextes est vérifiable indépendamment du transfert de la bonne réponse. Aucun de ces points ne compte comme un niveau gagné. Reproduction avec `discover-conditions.mjs <laboratoire> --save` sur U435 et les reçus U556.
