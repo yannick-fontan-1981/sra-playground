@@ -8,6 +8,7 @@ import {Passage,answer} from './passage.mjs';
 import {routes} from './receiver-route.mjs';
 import {readComparisons,ComparisonsOverTime} from './condition-witness.mjs';
 import {EffectScope} from './effect-scope.mjs';
+import {ScopedEffects,VisitBindings,visitAxes} from './scoped-effects.mjs';
 import {at,key,unit,move} from './scene.mjs';
 import {tiles} from './tiling.mjs';
 
@@ -17,7 +18,7 @@ const fields=['equal','single','switched','detached'];
 const pairFacts=(q,site)=>({equal:q.holds,single:site.copies===1,
   switched:q.changes>0,detached:!site.flat});
 
-export function permissions(history,view,scope,counts,withEvidence=true){
+export function permissions(history,view,scope,counts,withEvidence=true,bindings,ask=false){
   const bySite=new Map();
   for(const t of history.tracks.values()){
     if(t.last!==history.step-1)continue;
@@ -28,13 +29,16 @@ export function permissions(history,view,scope,counts,withEvidence=true){
     const place=view.m.cells[t.site];
     if(!place||place===view.actor||place.flat)continue;
     const name=key(place.p),facts=pairFacts(t,place);
-    const estimated=scope.forecast(facts);
+    const context=bindings?.read(t,place);
+    const estimated=scope.forecast(facts,context);
     if(withEvidence&&estimated.conflict){counts.contradicted++;continue}
     const learned=withEvidence?estimated.value:undefined;
+    const revision=withEvidence&&estimated.revision;
+    if(revision&&learned==null&&(!ask||!revision.yes||!t.holds))continue;
     // No proof of necessity is assumed. A transition into agreement
     // licenses a trial, and the opposite can be retained on evidence.
     const open=learned??t.holds;
-    const row={t,place,name,facts,open,learned};
+    const row={t,place,name,facts,open,learned,...context&&{context},...revision&&{revision}};
     const prior=bySite.get(name);
     if(!prior||prior.t.observed<t.observed)bySite.set(name,row);
     else if(prior.t.observed===t.observed&&prior.open!==open)prior.disputed=true;
@@ -49,12 +53,14 @@ export class PreparedVisits{
     this.counts=visitCounts();
     if(options.inferSurface)this.surface=surfaceCounts();
     if(options.sharedMotion)this.motion=motionCounts();
-    this.induction=new EffectScope(fields);
+    this.induction=options.reviseScope?new ScopedEffects(fields,visitAxes):new EffectScope(fields);
+    if(options.reviseScope)this.branches=this.induction.counts;
     this.boundary();
   }
   boundary(){
     this.sensor.reset();this.share=undefined;
     this.stream=new ComparisonsOverTime();
+    if(this.branches)this.bindings=new VisitBindings();
     this.refusals=new Set();this.changed=new Set();this.settled=new Set();
     this.current=this.previous=this.earlier=this.lastLanding=undefined;
   }
@@ -82,7 +88,8 @@ export class PreparedVisits{
       if(q.outcomes.size>1)counts.variation++;
       if(changed&&this.lastLanding)this.changed.add(this.lastLanding);
     }
-    frame.offers=permissions(this.stream,view,this.induction,counts,!this.options.isolateVisits);
+    frame.offers=permissions(this.stream,view,this.induction,counts,!this.options.isolateVisits,
+      this.bindings,this.options.askScope);
     return frame;
   }
   propose(s,menu,left){
@@ -124,13 +131,14 @@ export class PreparedVisits{
       counts.conflicted++;return;
     }
     const q=offers.get(first.name);
+    if(q.revision)this.branches.offered++;
     const d=first.path[0].command;
     const {steps,risk,uncertain}=first;
     counts.offered++;
     const surface=this.surface&&anticipate(first,this.surface);
     const shift=this.motion&&nextMotion(first,this.motion);
     const proof={law:'preparedVisit',phase:'projection',destination:first.name,...surface&&{surface},...shift&&{shift},
-      facts:q.facts,observations:q.t.observed,changes:q.t.changes,
+      facts:q.facts,observations:q.t.observed,changes:q.t.changes,...q.revision&&{revision:q.revision},
       agreement:q.t.holds,learned:q.learned,remaining:steps,risk,uncertain,
       alternatives:goals.size,projected:shift?.after===0?shift.to:at(view.actor.p,unit[d])};
     return {command:{d},proof,terminal:steps===1,view,suffix:steps,
@@ -156,6 +164,7 @@ export class PreparedVisits{
     const site=m.at(position);
     if(test){
       counts.selected++;
+      if(test.proof?.revision)this.branches.selected++;
       counts[credit?'credit':moved?'moves':reply.kind==='stays'?'stayed':'missed']++;
       if(test.command.d!==d)counts.interrupted++;
     }else if(offers.size)counts.carried++;
@@ -171,7 +180,11 @@ export class PreparedVisits{
       counts.observed++;counts.entered+=+moved;
       counts[credit?'supported':'refused']++;
       if(!credit)this.settled.add(where+'|'+t.id+'|'+t.value);
-      const study=this.induction.witness(facts,!!credit,counts.observed);
+      if(opportunity.revision&&opportunity.open){
+        this.branches.reached++;
+        this.branches[credit?'confirmed':'refused']++;
+      }
+      const study=this.induction.witness(facts,!!credit,counts.observed,opportunity.context);
       counts.eliminated+=study.removed;
       if(study.removed)counts.narrowed++;
       if(study.conflict)counts.contradicted++;

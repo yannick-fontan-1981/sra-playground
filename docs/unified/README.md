@@ -13495,3 +13495,17 @@ Une [projection commune](../../src/gsa/factors/shared-motion.mjs) reçoit du pre
 [Rejeu de développement sur les deux témoins de U408c](evidence/U409a-trial.json). Toujours avec le dernier trajet retiré, 13 niveaux au lieu de 10 sur 15, 668 gestes au lieu de 462. Le jeu complet reste à huit niveaux. L’autre passe de deux à cinq sur sept. Il y a 19 propositions de trajets utilisant le partage et six conséquences effectivement exécutées, chacune confirmée. La nouvelle compétence a contribué au trajet, le dernier geste de ces trois niveaux a été choisi par un autre raisonnement. 352 tests ciblés réussis.
 
 Pour départager la contribution du partage et celle de l’hypothèse de support, réexécuter les quatre combinaisons à source fixe et vérifier le pilote intact. Les deux jeux appartiennent à la même famille d’exclusion. Le bilan natif reste à 61/138 et 448/931. Étudier ensuite les contradictions où une visite sans franchissement élimine toutes les explications dans des lieux distincts.
+
+### U410a–c · Une contradiction fait-elle tomber toute la règle ?
+
+Dans les deux jeux du développement où une comparaison change avant une arrivée, un autre site reçoit plus tard une visite qui ne termine rien alors que les quatre prédicats prennent les mêmes valeurs que lors de succès antérieurs. Toute la famille logique est alors éliminée. Le [mécanisme commun de révision](../../src/gsa/factors/scoped-effects.mjs) garde les preuves initiales. Il cherche une séparation par égalité d’un argument qui rende chaque sous-ensemble à nouveau explicable. Deux découpages identiques des témoins ne gagnent pas de poids par répétition, mais peuvent se séparer sur l’occasion présente. Le lieu et la situation sont des identités locales éphémères. Si aucune partition n’explique les deux issues, la contradiction demeure.
+
+[U410a, démarrage autonome après retrait du trajet final](evidence/U410a-trial.json). 14 niveaux sur quinze au lieu de 13, toujours une partie complète sur deux, 782 gestes intégralement rejoués. Sur 37 sollicitations après contradiction, une réponse unanime, 27 réponses en désaccord et neuf indéterminées. 22 propositions, douze choix effectifs. Les deux observations finales positives des relations révisées incluent aussi le geste effectué par une autre compétence. Elles ne prouvent pas que la révision seule suffise.
+
+| Contrôle sur les 66 trajectoires approuvées | Suggestions vers le site correct | Vers un autre site | Derniers gestes proposés et corrects |
+| --- | ---: | ---: | ---: |
+| Arrêt sur contradiction U408a | 110 | 22 | 11 |
+| [Révision et essai en cas de désaccord](evidence/U410b-readiness.json) | 133 | 22 | 13 |
+| [Aucun réemploi des conséquences de visite](evidence/U410c-readiness.json) | 136 | 28 | 14 |
+
+La dernière colonne ne mesure pas des parties autonomes. Ignorer les conséquences libère davantage d’essais, y compris six suggestions hors cible en plus. Comparer à source fixe la suspension, le consensus seul, l’essai sur désaccord et l’absence de réemploi. La prochaine divergence à étudier sur le dernier parcours du développement met en jeu un objet partiellement occulté. 359 tests ciblés réussis.

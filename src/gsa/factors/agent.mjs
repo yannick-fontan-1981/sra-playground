@@ -372,6 +372,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    reviseScope:!!checkpoint.reviseScope&&!cut.includes('revisescope'),
+    askScope:!!checkpoint.askScope&&!cut.includes('askscope'),
     sharedMotion:!!checkpoint.sharedMotion&&!cut.includes('sharedmotion'),
     inferSurface:!!checkpoint.inferSurface&&!cut.includes('infersurface'),
     unrestrictedSurface:!!checkpoint.unrestrictedSurface&&!cut.includes('unrestrictedsurface'),
@@ -712,6 +714,7 @@ export class Reasoner{
     if(this.inferences?.visits)this.stats.preparedVisits=this.inferences.visits.counts;
     if(this.inferences?.visits?.surface)this.stats.surfaceTrials=this.inferences.visits.surface;
     if(this.inferences?.visits?.motion)this.stats.sharedMotion=this.inferences.visits.motion;
+    if(this.inferences?.visits?.branches)this.stats.scopeBranches=this.inferences.visits.branches;
     if(this.inferences?.motifs)this.stats.motifs=this.inferences.motifs;
     if(this.inferences?.activationCounts)this.stats.dependency=this.inferences.activationCounts;
     if(this.inferences?.queryCounts)this.stats.conditionTests=this.inferences.queryCounts;
