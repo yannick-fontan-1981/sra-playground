@@ -15312,3 +15312,19 @@ Indexer une fois les paires discriminantes de B par leurs trois cardinalités. P
 Le deuxième essai conserve aussi les interprétations partielles. Si un participant sans attribution intervient, suspendre la prévision. Ainsi la mesure la plus exigeante ne réussit que pour **7 sur 47**. En autorisant un autre choix de départ du deuxième exemple, 26 des 68 raccords distinguent une nouvelle paire qui serait encore indifférente littéralement. Le principe terminal a accepté les 68 contrastes proposés isolément en respectant le budget. Aucun succès ne nécessite ici l'ajout d'un contexte constant, bien que cette nécessité existe sur le cas construit des tests. Aucun bénéfice indépendant attribué à cette opération.
 
 **Autres cas et limites.** Sur les 440 raccords d'ensembles de départ, 126 transmettaient déjà une différence. Sur 211 qui manquaient d'une comparaison lisible, 145 admettent maintenant deux réponses différentes. Ce décompte est distinct des 68. La bibliothèque des 100 destinataires comporte 49 914 paires orientées après 1 902 simulations de sous-ensembles. Des réponses différentes ont servi à concevoir les correspondances. Ces réponses ne constituent donc pas une validation. Pour départager les hypothèses, il faudra une option dont la conséquence soit visible indépendamment de la construction, et envisager aussi que le lien supposé soit absent.
+
+<a id="accord-sur-la-cible"></a>
+### U486e · Distinguer l'accord sur une adresse de son utilité
+
+[Protocole](evidence/U486a-protocol.json) · [Pilote gelé](https://github.com/yannick-fontan-1981/sra-playground/commit/bd66b2e82f656e4e2e2f5484f0b97cd4a1eb7bf7). Trois exécutions et rejeux natifs depuis l'ouverture des 138 jeux. Les écarts concernent la référence U447z. Seuls les agrégats de qualification sont consultés.
+
+| Politique | Gestes proposés puis effectués par la nouvelle décision | Sans réaction visible | Réactions visibles | Crédit au même geste ou au suivant | Jeux | Niveaux | Gains / pertes en niveaux | Gestes du panel | CPU cumulé, s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [U447z](evidence/U447z-verdict.json) | — | — | — | — | 62 | 455 | — | 16 541 | 3 224 |
+| [U486z](evidence/U486z-verdict.json) depuis l'effet après attente | 43 | 29 | 14 | 0 | 62 | 454 | 0 / 1 | 16 491 | 3 752 |
+| [U486y](evidence/U486y-verdict.json) depuis la commande après attente | 32 | 18 | 14 | 0 | 62 | 455 | 0 / 0 | 16 590 | 3 882 |
+| [U486x](evidence/U486x-verdict.json) accord autorisé dès le début | 108 | 27 | 81 | 0 | 62 | 454 | 0 / 1 | 16 483 | 4 042 |
+
+Chaque essai comporte 27 annulations et 5 réinitialisations. Les suivis immédiats disponibles concernent respectivement 41, 31 et 108 interventions. Une conséquence utile plus tard reste possible. Les séquences comparées diffèrent après chaque changement de décision. Il serait donc injustifié d'attribuer le niveau perdu dans les deux essais à une même action, ou de présenter les 81 réactions comme autant de réponses utiles à l'intention. Les deux voies partagent des observations, leurs erreurs peuvent être corrélées.
+
+**Décision.** Conserver U447z. Seule la relance depuis la commande égale tous ses scores. Aucun jeu admissible ajouté. DC22, inclus dans les scores bruts, reste un diagnostic exposé. Le test suivant isole le moment de l'accord en gardant l'attente avant un geste partagé.
