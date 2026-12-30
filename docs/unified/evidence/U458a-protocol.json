@@ -1,0 +1,19 @@
+{
+  "phase": "U458",
+  "scope": "Only admitted U452 panels, investigated after U457 showed substantial assignment error. Freeze the learner before examining scores. Treat the results as exploratory because U453 informed this investigation.",
+  "question": "How to choose which of the distinctions actually matters? Can a preference learned on known worlds survive changing its context?",
+  "method": [
+    "Represent an observation by the U453 predicates from the first frame of the trial. Compare outcomes of two afforded preparations at identical prefix and continuation. Cases without outcome disagreement teach nothing. Keep the separate teacher choice for training outside the recipient group, never for selecting a test gesture.",
+    "Seek a simple signed premise (presence of a predicate favors or disfavors an option). Retain its exceptions. Generate conditional rules by crossing two public predicates and compare with the same search forbidden to cross. A clause must distinguish at least two source universes. Share mass per subject, menu and comparison, then place extra weight on contradicted or still undecided pairs. Fit a bounded list of independently readable signed clauses.",
+    "Compare the effects of enlarging the visible description and enriching the preference, separately and together. Compare original signed votes U453, short conditional list, unconditional list, and repeat. Evaluate only on held-out origin and equivalence groups. Count wins with tied weights, gains and losses per game, opportunities, clause support and origins. No literal appearance, coordinates or identifiers in a rule.",
+    "After freezing these predictions, repeat the evaluation on the alternative menus built by U454. A registration from earlier public actions of the same subject is available for opening the menu but not for fitting the transferred rules. The original cohort split stays fixed.",
+    "A success conditional on W supplied by the examiner is not a victory. Only rules receiving no future action at runtime can pass to autonomous qualification."
+  ],
+  "limits": {
+    "maxTerms": 24,
+    "minimum": 2,
+    "tolerance": 1e-9,
+    "roundCost": 0.04,
+    "maxContext": 128
+  }
+}

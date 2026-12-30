@@ -14551,3 +14551,39 @@ Pour une question donnée, on regroupe les options de description identique. On 
 **Après intervention**, 2 825 réponses ordinaires restent comparables. « L’image a changé » confond 833 des 1 502 paires discordantes. La relation avec le premier geste suivant en confond 33, toute la suite 4 et le parcours 3. L’image finale complète n’en confond aucune ici. En réintégrant les témoins historiques, 622 des 3 506 paires de même image ont des films différents mais aucune n’a d’issue finale ou de crédit différent sous ce prolongement précis. Cela laisse ouverte une dépendance invisible pour d’autres prolongements.
 
 **Conséquence pour les modèles et principes.** Pour chaque propriété proposée, demander si elle sépare réellement deux issues à contexte identique, puis si son orientation reste apprenable dans d’autres circonstances. Conserver séparément le manque de moyens, la perte de distinction et l’erreur de choix. Générer davantage de distinctions attaque seulement le deuxième terme. La suite W et le préfixe sont fournis dans cette étude, qui ne mesure aucune victoire autonome supplémentaire.
+
+<a id="apprendre-le-destinataire"></a>
+### U454b et U458 · Apprendre où appliquer une opération, puis décider
+
+[Propositions et coûts](evidence/U454b-arguments.json) · [Rejeux des nouveaux choix](evidence/U454b-arguments.json.gz) · [Protocole de classement](evidence/U458a-protocol.json) · [Règles](../../src/gsa/factors/qualified-preference.mjs) · [Apprentissage](../../scripts/unified/learn-qualifiers.mjs) · [Réapplication sans réentraînement](../../scripts/unified/qualifier-menus.mjs)
+
+**Rendre variable l’argument d’une opération.** Dans les 199 situations de clic sur 40 univers, le geste historique tombe 174 fois sur le représentant d’un objet, 22 fois sur un autre point déjà décrit par l’extension géométrique, deux fois à l’intérieur d’une autre région et une fois dans un espace libre. Le premier générateur ne retenait le point exact que 24 fois. La très grande majorité des moyens existaient donc déjà dans la perception.
+
+Apprendre les relations à gauche du geste permet de résoudre une inconnue. Par exemple, une précédente cible a été suivie d’un clic sur une forme adjacente. Si la cible change, on recherche les objets qui satisfont à nouveau la relation. Plusieurs relations votent, les partitions identiques ne votent qu’une fois. On peut également résoudre la relation à l’envers si l’on suppose une suite. L’essai sans cette indication n’utilise que l’image et le passé pour proposer. Dans tous les cas, le jugement final nécessite la suite fournie W. Une autre adresse qui permet la réussite compte autant que le geste historique.
+
+| Générateur | Geste historique retenu sur 199 | Au moins une réussite sur 199 | Gains et pertes face à l’ancien | Premier clic proposé gagnant sur 199 | Au moins une réussite sur les 400 |
+|---|---:|---:|---:|---:|---:|
+| Ancien | 24 | 53 | 0 / 0 | 17 | 254 |
+| Géométrie | 42 | 65 | +35 / −23 | 18 | 266 |
+| Géométrie et suite donnée | 89 | 107 | +70 / −16 | 29 | 308 |
+| Histoire locale, sans suite | 137 | 151 | +102 / −4 | 58 | 352 |
+| Histoire et suite donnée | 140 | 155 | +110 / −8 | 58 | 356 |
+
+Huit propositions dans chacune des 199 situations avec clic historique. Les commandes ordinaires restent disponibles. Le premier choix brut du menu appris réussit 35 fois sur 199, le premier **clic** 58 fois. Favoriser systématiquement un clic en présence d’autres commandes ne réussit que 83 fois sur 400, contre 91 pour le premier choix brut. Le type du geste historique sert uniquement à découper les résultats. Les 102 gains de disponibilité concernent 37 univers. Huit sont obtenus sans avoir réintroduit le geste historique. L’interaction sur la disponibilité vaut 155 − 151 − 107 + 65 = −38. Deux problèmes exigent les deux apports dans ce croisement. L’union de toutes les listes atteint 178 sur 199 et 379 sur 400 à budget élargi. Les 3 450 nouvelles propositions ont requis 158 223 gestes supplémentaires, dont 124 790 de reconstruction de préfixes, avec 11 255 annulations et 53 réinitialisations.
+
+**Enrichir la condition de préférence.** On oppose les préparations qui changent le verdict de la même suite. Chaque univers a le même poids initial parmi les donneurs utiles. Les erreurs non résolues pèsent davantage dans le choix de la condition suivante. Les groupes d’origine et de variantes équivalentes sont exclus. Un prédicat ou un couple doit distinguer au moins deux sources. Aucune identité, coordonnée ou couleur littérale dans les règles transférées. Les cinq entraînements restent gelés quand on change les menus. Les choix d’origine sont reproduits exactement.
+
+| Score pondéré sur 400 | Ancien | Histoire sans suite pour la génération |
+|---|---:|---:|
+| Uniforme | 47,48 | 69,35 |
+| Rôle seul, condition simple | 52,93 | 71,02 |
+| Rôle seul, condition croisée | 46,82 | 65,98 |
+| Répéter le premier geste fourni | 113,13 | 131,63 |
+| Relation au premier geste fourni, simple | 111,58 | 132,87 |
+| Relation au premier geste fourni, croisée | 76,02 | 97,19 |
+| Suite et parcours fournis, simple | 89,56 | 120,63 |
+| Suite et parcours fournis, croisée | 85,35 | 116,50 |
+
+Le score est la somme de la part des ex æquo gagnants. Sur les listes initiales, les deux conditions croisées avec parcours gagnent 24,58 points et en perdent 52,35 face à la répétition, avec 14 univers meilleurs et 27 moins bons. La richesse descriptive ne suffit pas pour apprendre le sens d’une préférence transférable. On garde donc l’apprentissage local du destinataire comme **piste**, sans adopter ce classement. Le risque suivant est de proposer une action possible alors qu’on ne sait ni si la règle s’applique ici ni ce qu’on souhaite obtenir.
+
+[Mesures du classement](evidence/U458b-order.json) · [Règles et choix gelés](evidence/U458b-order.json.gz) · [Mesures croisées](evidence/U458c-menus.json) · [Choix détaillés](evidence/U458c-menus.json.gz) · [Contrôles](../../tests/unified/qualified-preference.test.mjs). 16 tests ciblés réussis, mêmes empreintes à la réexécution du classement initial. Étude conditionnelle de développement. Aucune nouvelle victoire autonome attribuée.
