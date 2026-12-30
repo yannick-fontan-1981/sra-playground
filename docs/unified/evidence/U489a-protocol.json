@@ -1,0 +1,23 @@
+{
+  "phase": "U489",
+  "question": "Can an investigator aim first and diversify once several tests stop being informative?",
+  "scope": "Same U487 cases and U488 budgets. Retrospective experiment designed after inspecting the five U488 per-family aggregates. Count efficiency only, not new symbolic capacities.",
+  "method": [
+    "Compare the exact U488 input-major order and its focused version with sparse uniform coverage and their combination. Include a second rotated focus with the same input-major scheduling and an exact uniform expectation. All begin without knowing the future observations. Hold the admissible pair set constant, and compare at equal numbers of tested input-and-context combinations.",
+    "Allocate early tests at steps 1,2,3,4 then powers of two to the ranking, the others to uniform coverage of untried cells. Separate dynamic condition: start with the ranking, end the initial burst upon the first unreadable or wholly silent test, or two consecutive identical answers across the four control states, then alternate by using the ranking on powers of two and exploring otherwise. Restore a burst whenever a paid test actually changes a prediction and yields a four-state answer not yet encountered. The dynamic decision depends only on outcomes of already paid probes. Compare to a constant four-test warmup under identical random draws. Only a material contrast can stop the search successfully.",
+    "Use 32 reproducible draws for the mixed trials, one per question and seed without sharing labels. Report distributions of recovered contrasts at each budget, the interaction of attention and diversification, changes compared to fixed scheduling, and performance across the five formula types identified in U488. Include unsolved cases and charge context evaluation work. No adjusting settings from reserve games. Keep trial cost separate from generating the legal squares."
+  ],
+  "limits": {
+    "edits": 5,
+    "inputs": 512
+  },
+  "budgets": [
+    1,
+    4,
+    16,
+    64,
+    256
+  ],
+  "seeds": 32,
+  "start": 48971
+}

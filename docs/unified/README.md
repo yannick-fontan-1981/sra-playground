@@ -15160,3 +15160,24 @@ Sur les 226, 842 oppositions possèdent au moins deux changements communs et 596
 | Tous les points de vue combinés | 337 | 3 / 18 | 86 | 51 |
 
 Au-delà des branches déjà vérifiées, 1 727 moyens essayés dont 78 avec issue positive. Coût total de 147 601 gestes, dont 126 027 répétitions, 6 270 tentatives de retour et 7 846 gestes des branches expérimentales et témoins. La différence correspond au rejeu de la source. 5 829 annulations confirmées, aucune réinitialisation confirmée dans le compteur de cette procédure. Les 78 résultats positifs se produisent tous sur des questions où les cinq anciens menus réunis avaient déjà au moins une solution, y compris les bras connaissant la suite. **Union inchangée à 379 sur 400.** La réutilisation d'un repère élargit le choix local à certains moments et en écarte d'autres. Aucune justification pour un remplacement général.
+
+<a id="viser-ou-diversifier"></a>
+### U488–U489 · Choisir les conditions à croiser sans connaître leurs conséquences
+
+[Plan U488](evidence/U488a-protocol.json) · [Priorité](../../src/gsa/factors/contrast-focus.mjs) · [Calcul](../../scripts/unified/compare-focus.mjs) · [Scores](evidence/U488b-focus.json) · [Comparaisons](evidence/U488b-focus.json.gz) · [Plan U489](evidence/U489a-protocol.json) · [Choix adaptatif](../../src/gsa/factors/burst-inquiry.mjs) · [Tirages](../../scripts/unified/focus-diversity.mjs) · [Mesures](evidence/U489b-diversity.json) · [Détail](evidence/U489b-diversity.json.gz)
+
+**Méthode.** Estimer les éléments disputés par la différence de multiplicité entre les termes des deux lois. Les noms sont arbitraires. Une même valeur peut avoir deux sens différents. Le mécanisme donne priorité aux entrées qui mentionnent ces éléments, puis aux paires dont les deux changements les concernent, puis aux changements liés entre eux. Le contrôle tourne les noms visés dans le vocabulaire local en conservant le même ordre de parcours. Le premier essai admissible à résultat discriminant arrête l'enquête. L'absence de priorité ne signifie jamais l'exclusion d'un monde.
+
+**Périmètre.** 124 913 paires légales pour 3 524 166 combinaisons de paires et d'entrées. 9 110 contrastes répartis sur les 95 oppositions déjà identifiées. Les 207 premiers destinataires portent 3 506 174 combinaisons et les 9 110 contrastes. Un même changement peut réussir à plusieurs entrées. L'examinateur connaît toutes les réponses pour calculer le rendement des programmes. Le sélecteur ne voit une réponse qu'après l'avoir demandée. La conception exploite les constats de U487. Vérification rétrospective du coût, sans preuve indépendante de transfert. Les ordres par entrée et par paire donnent des références différentes.
+
+| Plafond par opposition | Par paire | Par entrée | Tirage uniforme, espérance exacte | Cible déplacée, par entrée | Ciblé, par entrée | Ciblé puis dispersé | Selon les réponses |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1 | 1 | 5,01 | 0 | **19** | 19 | 19 |
+| 4 | 1 | 11 | 17,60 | 9 | 36 | 36 | 37,94 |
+| 16 | 8 | 22 | 46,79 | 34 | **58** | 56,38 | 57,56 |
+| 64 | 21 | 52 | 78,25 | 56 | 75 | 78,19 | 76,38 |
+| 256 | 43 | 74 | 91,95 | 74 | 78 | 91,56 | 90,09 |
+
+U489 conserve les priorités pendant les quatre premiers essais puis aux puissances de deux. Entre ces points, tirage sans remise. Dans l'autre variante, une réponse uniforme, illisible ou répétée arrête la poursuite prioritaire. Un effet matériel nouveau peut la relancer. Les deux dernières colonnes sont des moyennes sur 32 tirages. Pour 16 essais, la recherche ciblée facture 34 970 évaluations des lois, la dispersion après ciblage 54 696 en moyenne, l'adaptation 46 478. Les calculs sont partagés à entrée et modifications identiques. La construction préalable de l'ensemble des paires admissibles reste nécessaire ici et ne figure pas dans ces coûts.
+
+**Interaction.** À 16 essais, ordre par entrée 22, ciblage seul 58, dispersion seule 42,97, ensemble 56,38. Interaction de **−22,59** oppositions en moyenne. Le ciblage donne 28 des 28 cas de conservation et 28 des 32 produits de contraintes, mais un seul des 25 cas de succession d'événements et aucun des huit cas de fermeture. Le bénéfice de la priorité par symbole est très inégal. Les dix tests ajoutés vérifient notamment le renommage, les budgets et la causalité temporelle du choix. Le critère suivant consiste à se demander si l'opération supposée différente a seulement été atteinte lors de la simulation.

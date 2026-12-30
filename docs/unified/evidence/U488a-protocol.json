@@ -1,0 +1,21 @@
+{
+  "phase": "U488",
+  "question": "Can the reference to a disputed element guide the choice of context changes before evaluating their consequences?",
+  "scope": "Post-diagnostic design following W058 and four other examples of U487. Same 1245 unresolved pairs and all their strict edit squares. Count the same 95 symbolic hits, no new evidence for transfer from rank alone. Check 207 initial recipients and each eligible formula family separately.",
+  "method": [
+    "Before any outcome, collect elements whose multiplicities differ between the disputed terms. Treat integers as local labels without numerical ordering. Extract the same type of change from each shared intervention. Prioritize pairs that change the disputed elements then pairs in which a second intervention can be linked through a shared element. Test inputs mentioning the same elements first, including an independent comparison that retains initial input order. No posterior, subject ID, game name or formula name is a ranking input.",
+    "Compare enumeration by pairs, input-major enumeration, shared element priority without changing input order, shared element priority with relevant inputs, rotation by one of the attention mask over the local vocabulary, and the uniform expectation without replacement. Under budgets of 1, 4, 16, 64 and 256 combinations, stop at the first controlled contrast. A combination consists of four contexts evaluated under both hypotheses. Charge actual distinct evaluations on selected combinations without assuming single changes remain readable. Also report the number of pairs generated even when untested.",
+    "Independently verify all candidates by complete enumeration including identically silent and partial outcomes. For a question to count, both laws must be readable at each cell, agree in every control and disagree when both conditions are changed. Include contexts in which the best witness requires a change to the input. Compare eligible items lost as well as gained. Check invariance to systematic renaming of participant labels without comparing unrelated observations."
+  ],
+  "limits": {
+    "edits": 5,
+    "inputs": 512
+  },
+  "budgets": [
+    1,
+    4,
+    16,
+    64,
+    256
+  ]
+}
