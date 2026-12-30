@@ -18034,3 +18034,21 @@ Sur U605f, 10 166 déclarations accompagnent 10 549 commandes ordinaires. 541 ve
 **[Retrait de l'identité de l'opérateur](evidence/U607d-operator.json.gz).** À la source `92517798b`, le retrait reproduit U605f sur les sept admissions retenues. Sur 40 substitutions, quatre étendent un refus entre opérateurs différents. Deux gardent la même commande. Les deux autres ajoutent six gestes sur SS07 et neuf sur SS10. La correction conserve les 36 substitutions entre arguments distincts d'une même opération. Les sept parcours reviennent à U599p, de 2 179 à 2 164 commandes, toujours 50/50 niveaux, 4 343 commandes rejouées. Temps CPU cumulés de 350,844 puis 380,953 s sur ces exécutions. Il n'y a pas d'amélioration de score ou de vitesse établie. Le contrôle sous masque est une question séparée.
 
 **Vérification.** Après les trois rejeux de U605f/g/h, lancer `node scripts/unified/intent-comparison.mjs <racine> <preuve.json.gz> full`. Après les deux de U607b/c, lancer `node scripts/unified/operator-comparison.mjs <racine> <preuve.json.gz>`. Les [18 tests ciblés](../../tests/unified/operator-comparison.test.mjs) comprennent la concordance des parcours avec et sans maintien de l'opérateur.
+
+<a id="retrait-u606"></a>
+### U606b · Six jeux survivent à la perte du proposant dominant
+
+**[Première vague de 40 admissions](evidence/U606b-nominations.json.gz).** Même source `f7800fa25` et même mémoire que U605f. Pour chaque admission, le [protocole U606a](#dependance-u606) suspend une famille au classement, sans toucher aux capteurs ni au menu public. Aucun geste retenu sous le nom retiré. Dans les 40 cas, la première divergence se produit face à une commande que le témoin attribue à ce nom. 3 131 commandes rejouées après retrait, dont 23 annulations et 7 réinitialisations. Temps CPU cumulé de 509,529 s. Le témoin complet sur les mêmes univers consomme 7 159 commandes. Les arrêts plus précoces rendent la différence de coût trompeuse.
+
+| Nom retiré selon l'admission | Jeux du groupe | Niveaux conservés | Jeux conservés |
+|---|---:|---:|---:|
+| Mouvement relatif | 10 | 1/80 | 0 |
+| Itinéraire | 7 | 8/42 | 1 |
+| Réconciliation | 4 | 24/24 | 4 |
+| Transformation | 2 | 2/15 | 0 |
+| Autres retraits | 17 | 18/109 | 1 |
+| **Ensemble** | **40** | **53/270** | **6** |
+
+GSA conserve DNOI, FT09, RLAI, SYME, LOGI et FITE. Neuf autres univers conservent une partie des niveaux. Vingt-cinq n'en conservent aucun. La présence d'un modèle dans le code ou dans la trace n'établit donc pas la capacité à reconstruire le plan. Inversement, un chemin de remplacement peut toujours recevoir de l'information des capteurs ou des calculs de l'ancien proposant. Aucune acquisition nouvelle attribuable à cette mesure.
+
+**Décision.** Traiter en premier la plus grande perte de cette vague. Donner au moteur le moyen de formuler plusieurs couplages d'effets, de simuler leurs préfixes communs et de poser une question seulement là où les conséquences diffèrent. Laisser les mécanismes de perception et de simulation existants accessibles. Interdire au nouveau proposant la lecture des offres écartées, de leurs règles déjà choisies et du nom de la famille suspendue. Garder les 20 autres admissions en réserve pour le contrôle de remplacement. Le panel natif masqué reste séparé.

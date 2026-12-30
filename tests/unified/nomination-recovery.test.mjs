@@ -43,3 +43,23 @@ test('A recovered score is separate from a changed trajectory or an exposed rout
   assert.equal(m.divergent,2);assert.equal(m.fullReplacement,1);assert.equal(m.exposed,1);
   assert.equal(m.commands,39);
 });
+
+test('The development challenge pairs every changed prefix, every action and only approved admissions',()=>{
+  const v=read('docs/unified/evidence/U606b-nominations.json.gz');
+  assert.equal(v.part,'development');
+  const cohort=plan.tasks.filter(x=>x.part===v.part);
+  assert.deepEqual(v.records.map(t=>t.code).sort(),cohort.map(t=>t.code).sort());
+  assert.deepEqual(v.summary,summarizeLoss(v.records));
+  assert.equal(v.summary.won,53);assert.equal(v.summary.finished,6);
+  assert.equal(v.summary.levels,270);assert.equal(v.summary.exposed,0);
+  assert.equal(v.checks.length,19);
+  for(const {proof}of v.checks)assert.match(proof,/^[a-f0-9]{64}$/);
+  for(const x of v.records){
+    assert(x.first>0&&x.executed>0);
+    assert.equal(x.owner,cohort.find(t=>t.code===x.code).owner);
+    assert.equal(x.change.old,x.owner);
+    assert.notDeepEqual(x.change.prior,x.change.actual);
+    assert(!x.recipients.includes(x.owner));
+    assert.equal(x.exposed,0);
+  }
+});
