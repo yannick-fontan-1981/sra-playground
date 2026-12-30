@@ -17437,3 +17437,21 @@ Vérification des résultats publiés par `node scripts/unified/assignment-effec
 **Coût et suite.** La recherche est bornée à quatre lectures, 12 variables, 16 interventions, 24 interprétations et 64 observations par lecture. Elle reprend les budgets de projection U592. Une limite atteinte laisse l'investigation ouverte. Les essais incluent un changement d'un seul pixel, un changement de menu, un contrôle réutilisable et cent objets sans rapport. Pour reproduire un bras sur la source figée, lancer `node scripts/unified/project-signs.mjs <répertoire> retained first RLAI,RSRV`. Comparer `base`, `joint`, `retained`, `retainedLocal` et `retainedWait`, puis changer la palette. Réserver la preuve de transfert aux essais autonomes sur le panel masqué.
 
 **Limite du banc de contrôle.** Le rejeu préalable de SB26 rencontre des images intermédiaires où la transformation complète requerrait plus de 16 couleurs. Garder le refus explicite. Mesurer aussi séparément `narrow` sur les neuf témoins, en limitant à deux les couleurs à renommer dès chaque ouverture. Aucun essai allégé ne peut remplacer une épreuve complète.
+
+<a id="interaction-ht-u587"></a>
+### U587y–z · Après fusion, HT modifie des décisions et la reprise économise 48 gestes
+
+[Protocole](evidence/U587a-protocol.json) · [Comparaison calculée](evidence/U587z-comparison.json) · [Vérificateur](../../scripts/unified/crossed-transport.mjs) · [Sur les trois admissions](#admissions-u587) · [Fusion de HT15](#transport-u586).
+
+**Qualification native en aveugle.** Les quatre passages utilisent la même révision `53813e54e`, la même empreinte des modules, les mêmes budgets, les exclusions et la mémoire de U447z. Chaque passage part du premier niveau des 138 jeux, sans indication individuelle sur les échecs. Le témoin reproduit toutes les commandes et les scores de U447z. La reprise seule reproduit aussi tous les parcours de U578z. Les 66 068 commandes ont été contrôlées en rejeu natif.
+
+| Condition | Jeux terminés | Niveaux gagnés | Gestes | Annulations | Réinitialisations | CPU du pilote observé |
+|---|---:|---:|---:|---:|---:|---:|
+| [Témoin](evidence/U587w-verdict.json) | 62/138 | 455/931 | 16 541 | 27 | 5 | 2 664,316 s |
+| [HT](evidence/U587x-verdict.json) | 62/138 | 455/931 | 16 541 | 27 | 5 | 2 753,449 s |
+| [Reprise](evidence/U587y-verdict.json) | 62/138 | 455/931 | 16 493 | 27 | 5 | 2 858,766 s |
+| [HT et reprise](evidence/U587z-verdict.json) | 62/138 | 455/931 | 16 493 | 27 | 5 | 3 555,533 s |
+
+**Attribution.** Les quatre empreintes de scores sont identiques jeu par jeu. Aucune progression ni perte de niveau, aucune entrée recevable dans les dix recherchées. Chacun des six couples de conditions diffère en trajectoire. Retirer le transport change donc bien des décisions, même avec reprise active. À l'échelle du panel, l'économie de 48 gestes appartient à la reprise seule. L'interaction entre les deux facteurs vaut zéro sur les scores, le nombre de commandes et les deux types de retour. Les réductions de recherche observées dans HT sur des problèmes particuliers restent des observations locales. Aucun effet positif conjoint démontré sur la résolution.
+
+**Coût et décision.** Le CPU mesuré varie de +3,3 % pour HT seul à +33,5 % pour la combinaison par rapport au témoin. Chaque condition n'a été chronométrée qu'une fois avec d'autres tâches en parallèle. Ces chiffres justifient un contrôle de coût avant promotion, sans permettre d'attribuer une pénalité stable au transport. La fusion [f85645875](https://github.com/yannick-fontan-1981/sra-playground/commit/f856458754670cec1c94281458dddabc7337cd09) reste sur `feat/gsa-world-models`. Aucune activation par défaut. Recalcul par `node scripts/unified/crossed-transport.mjs`. La suite confronte l'apport des réservations à une affectation de rôles inventée en jeu [U592](#affectations-u592) puis à l'absence d'un vocabulaire visuel commun [U593](#signes-u593).
