@@ -111,11 +111,14 @@ function endpoint(d,s,parent,roles,boundary){
 // a change of control must be useful to it or to another prerequisite.
 // The estimate is only an ordering device. The hard bound uses the
 // optimistic distance, never the weighted priority.
-function interleave(d,s,left,roles,q,meter,log){
+function interleave(d,s,left,roles,q,meter,log,reuse){
   const bound=entryQuestions(d,roles,q);
   const key=motionKey(d,s.places.length);
   const relaxed={...meter,relations:meter.relations-meter.work,work:0};
-  const distance=optimisticDistance(d,relaxed)??(()=>0);
+  // An episode-local bound for a relaxed graph remains optimistic
+  // after deleting edges. Other model changes use a fresh search.
+  const distance=reuse?.distance??optimisticDistance(d,relaxed)??(()=>0);
+  if(reuse)reuse.distance=distance;
   if(!debit(meter,relaxed.work)){meter.work=meter.relations;return}
   const best=new Map(),queue=[];
   let first=Infinity;
@@ -184,7 +187,7 @@ export function dependencies(d,start,steps,roles){
   return links;
 }
 export function constructPlan(d,start,{remaining,limit=400000,relations=250000,
-  noInverse=false,noMeans=false,breadth=false,supplied}={}){
+  noInverse=false,noMeans=false,breadth=false,supplied,relaxation}={}){
   if(![remaining,limit,relations].every(n=>Number.isSafeInteger(n)&&n>=0)||!limit)throw Error('Invalid demand budget');
   const meter={expanded:0,work:0,limit,relations,cut:false,exact:true};
   const log={considered:0,rejected:{},examples:[],restarts:0};
@@ -213,6 +216,6 @@ export function constructPlan(d,start,{remaining,limit=400000,relations=250000,
     const steps=stationary(d,start,remaining,roles,q,meter,log);
     if(steps||meter.cut)return result(steps,'placement');
   }
-  const steps=interleave(d,start,remaining,roles,q,meter,log);
+  const steps=interleave(d,start,remaining,roles,q,meter,log,relaxation);
   return result(steps,'interleaved');
 }

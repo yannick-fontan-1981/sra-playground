@@ -6,6 +6,7 @@ import {repairMotion} from './participant-revision.mjs';
 import {compileField} from './role-field.mjs';
 import {outcomeFrom,sceneBinding} from './participant-outcomes.mjs';
 import {requestPlan,afterDemand,reviewReturn} from './demand-policy.mjs';
+import {settleFork} from './conditional-refusal.mjs';
 import {composeMotion} from './participant-plans.mjs';
 
 export const motionCounts=()=>({learned:0,fields:0,attempts:0,expanded:0,relaxed:0,cut:0,
@@ -40,7 +41,8 @@ function command(field,from,op){
 }
 
 export class VariableControls{
-  constructor(stats=motionCounts(),directOnly=false,fixedResponses=directOnly,extend=false,options={},demand){
+  constructor(stats=motionCounts(),directOnly=false,fixedResponses=directOnly,extend=false,options={},demand,scope){
+    this.scope=scope;
     this.demand=demand;
     this.options=options;
     this.extend=extend;
@@ -65,7 +67,7 @@ export class VariableControls{
     if(!ctx.steps){
       const domain=compile(ctx);
       const {steps,method,meter}=this.demand&&!this.directOnly?
-        requestPlan(domain,ctx,remaining,this.options,this.demand):
+        requestPlan(domain,ctx,remaining,this.options,this.demand,this.scope):
         composeMotion(domain,state,{remaining,directOnly:this.directOnly});
       this.stats.attempts++;
       this.stats.expanded+=meter.expanded;this.stats.relaxed+=meter.work;
@@ -116,6 +118,7 @@ export class VariableControls{
     }
     if(!ctx?.steps?.length)return;
     this.stats.selected++;
+    if(ctx.discrimination&&this.scope)this.scope.charged++;
     const {op,state}=ctx.steps.shift(),s=scene?.raw??scene;
     if(credit){
       if(ctx.pending&&this.demand)this.demand.credit++;
@@ -127,7 +130,7 @@ export class VariableControls{
       this.open=false;
       return;
     }
-    if(!s||!ctx.steps.length){this.open=false;this.stats.contradicted++;return}
+    if(!s||(!ctx.steps.length&&ctx.discrimination?.at!==ctx.paid+1)){this.open=false;this.stats.contradicted++;return}
     if(op.select!=null){
       this.stats.switched++;
       const next=colours(s,ctx,state);
@@ -144,12 +147,14 @@ export class VariableControls{
       if(!update){this.open=false;return}
       if(this.extend)(ctx.history??=[]).push({from:ctx.state,op,to:update.state});
       Object.assign(ctx,update,{steps:undefined,repairs:ctx.repairs+1});
+      if(ctx.discrimination)settleFork(ctx,this.scope,true,compile);
       this.stats.revised++;return;
     }
     this.stats.checked++;
     if(this.extend)(ctx.history??=[]).push({from:ctx.state,op,to:state});
     ctx.confirmed=(ctx.confirmed??0)+1;
     ctx.state=state;
+    if(ctx.discrimination)settleFork(ctx,this.scope,false,compile);
     if(ctx.pending&&this.demand)afterDemand(ctx,this.demand,this.options.forgetSuffix);
   }
 }

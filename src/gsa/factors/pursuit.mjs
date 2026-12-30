@@ -1,3 +1,4 @@
+import {scopeCounts} from './conditional-refusal.mjs';
 import {demandCounts} from './demand-policy.mjs';
 import {VariableControls,motionCounts} from './variable-controls.mjs';
 import {sameEncoding as same} from './collections.mjs';
@@ -27,7 +28,8 @@ export class Pursuit{
   constructor(options={},stats={}){
     if(options.variableControls)this.controls=new VariableControls(stats.participants??=motionCounts(),
       options.staticControls||options.fixedRoles,options.staticControls||options.fixedResponses,options.offerTargets,options,
-      options.needDrive?(stats.demand??=demandCounts()):undefined);
+      options.needDrive?(stats.demand??=demandCounts()):undefined,
+      options.compareRefusal?(stats.possibleRefusal??=scopeCounts()):undefined);
     this.opts=options;
     this.credit=new Map();
   }

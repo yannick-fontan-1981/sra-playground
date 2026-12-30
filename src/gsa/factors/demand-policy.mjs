@@ -1,15 +1,26 @@
 // Experimental portfolio. A passive proposal is compared only on
 // identical inputs. Withdrawals never fall back to a historic shortcut.
 import {constructPlan} from './construct-plan.mjs';
+import {contest} from './conditional-refusal.mjs';
 import {reconsider} from './reconsider.mjs';
 import {composeMotion,motionSearch} from './participant-plans.mjs';
 
 export const demandFields='attempts direct obligations guarded tested considered rejected projected prepared combined breadth links forecast matched resumed invalidated forgotten verified credit open cuts developed peak auxiliary maxAuxiliary reviews reviewCost reviewCuts replaced avoided';
 export const demandCounts=()=>Object.fromEntries(demandFields.split(' ').map(k=>[k,0]));
-export function requestPlan(d,ctx,remaining,options,stats){
+export function requestPlan(d,ctx,remaining,options,stats,scope){
   const scale=options.smallerSearch?0.25:options.largerSearch?2:1;
-  const trial=constructPlan(d,ctx.state,{remaining,limit:400000*scale,relations:250000*scale,
+  const relaxation=scope?{}:undefined;
+  if(scope)ctx.discrimination=undefined;
+  let trial=constructPlan(d,ctx.state,{remaining,relaxation,limit:400000*scale,relations:250000*scale,
     noInverse:options.omitInversion,noMeans:options.omitMeans,breadth:options.blindBreadth});
+  if(scope){
+    if(options.quietScope){
+      // Observing the alternative must not spend the balance of the
+      // player's later resumption check or modify a scheduled action.
+      const shadow=contest(d,ctx,remaining,{...trial,meter:{...trial.meter}},options,scope,relaxation);
+      if(shadow.log.scope)trial.log.shadowCost=shadow.meter;
+    }else trial=contest(d,ctx,remaining,trial,options,scope,relaxation);
+  }
   const {steps,method,log,meter}=trial;
   stats.attempts++;
   stats.developed+=meter.expanded;stats.auxiliary+=meter.work;
@@ -75,6 +86,7 @@ export function reviewReturn(d,ctx,remaining,options,stats){
   stats.reviews++;
   if(proof.cut)stats.reviewCuts++;
   if(steps){
+    if(ctx.discrimination)ctx.discrimination=undefined;
     stats.replaced++;
     stats.avoided+=changes;
     ctx.steps=steps;
