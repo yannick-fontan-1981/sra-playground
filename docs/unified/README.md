@@ -17688,3 +17688,21 @@ Le premier passage conserve les 60 parcours publics de [U596d](#admissions-u596)
 Une prévision précède son retour. Seuls les retours déjà mesurables alimentent les 32 cas précédents d'une même modalité. Un changement de niveau, un retour hôte ou une image non mesurable casse la continuité spatiale et temporelle. Exiger deux témoins de chaque polarité pour expliquer une différence. Chercher les conditions minimales dans les deux sens, jusqu'à trois conditions et 256 développements par sens. Conserver les conditions jusque-là indiscernables. En cas de lecture manquante, de désaccord ou de recherche inachevée, ne pas imposer de choix.
 
 Comparer mémoire récente seule, relations spatiales seules et ensemble, puis une condition seule contre la composition. Confronter les prévisions au dernier effet et à la majorité sur les mêmes occasions. Compter aussi les abstentions, les cas supplémentaires où U596 n'avait aucune prévision, les coûts, les jeux améliorés et dégradés. En complément, appliquer la persistance en cas d'abstention pour comparer tous les bras sur un dénominateur fixe. Une différence limitée à la description des observations ne justifie pas de prendre la main. Avant toute promotion, isoler une différence de décision sur un plan encore ouvert et comparer les gains nets en jeu.
+
+<a id="conditions-u597"></a>
+### U597b · Une condition explicative peut être une conjonction inventée pendant le parcours
+
+Le [test chronologique](../../scripts/unified/condition-admissions.mjs) opère sur les commandes déjà décidées en U596d. Le [lecteur](../../src/gsa/factors/effect-refinement.mjs) réutilise la recherche de conditions minimales de `requirements`. Le vocabulaire contient des relations au dernier opérande, aux déplacements constatés et à leurs effets. Le contenu des conditions est calculé à la demande, dans les deux sens, avec refus de conclure en cas d'ambiguïté. Les 117 commandes exprimées dans un repère différent ont été reprojetées et comparées au geste public. 7 153 commandes, 270 passages de niveau, 3 retours hôtes et 6 880 observations vérifiées. Aucun écart non expliqué entre les lectures publiques et le pilote.
+
+Les [40 jeux de mise au point](evidence/U597b-conditions.json.gz) donnent 1 311 demandes dont 1 270 sont mesurables. La dernière réponse est juste 1 096 fois, la réponse majoritaire 1 130 fois. Le contrôle U596 donne 97 réponses justes sur 103 et 1 099 sur 1 270 avec le dernier effet en cas d'abstention.
+
+| Conditions apprises | Justes / réponses | Dernier effet sur ces mêmes cas | Majorité sur ces mêmes cas | Justes avec dernier effet pour les abstentions |
+|---|---:|---:|---:|---:|
+| Historique | 142/156 | 141 | 149 | 1 097 |
+| Espace | 129/133 | 125 | 123 | 1 100 |
+| Une seule condition | 75/76 | 71 | 65 | 1 100 |
+| Composées si nécessaire | 169/176 | 163 | 163 | 1 102 |
+
+Le lecteur conjoint corrige 8 erreurs de persistance et en introduit 2. Le solde est positif sur 3 jeux, nul sur 37. L'interaction descriptive des deux sources vaut +1 réponse avec repli sur le dernier effet. Sur les 100 réponses demandant une conjonction, 94 sont exactes, contre 92 par persistance. Il subsiste 597 historiques trop courts, 383 échecs d'explication, 92 coupes de budget et 22 ambiguïtés. Le calcul conjoint a pris 1,81 ms au 95e centile et jusqu'à 39,40 ms sous charge, hors lecture des relations (0,25 ms et 20,00 ms). Aucun changement de geste dans cette mesure à parcours fixe.
+
+La comparaison initiale à dénominateur constant reste inférieure à la simple majorité. Avant l'ouverture des 20 confirmations, on ajoute une lecture secondaire avec la majorité en cas d'abstention pour chaque bras, sans modifier le code du lecteur. Elle donnerait 1 136/1 270 en développement pour le lecteur conjoint. Reproduire par `node scripts/unified/condition-admissions.mjs <U596d-natif> <captures-publiques> development`, puis remplacer le dernier argument par `confirmation` sur la même révision.
