@@ -210,7 +210,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
     visits.imagined=field.scene;
     visits.forecast=motionFrom(field.scene,field.groups(),e.accord?.drift);
   }
-  e.inferences?.offer(s,menu,left,plans,options.requestRoles?
+  e.inferences?.offer(s,menu,left,plans,options.requestRoles&&!options.unconditionalRole?
     ()=>eligibleForChoice(plans,options.withholdProposal):undefined);
   if(visits?.motion)visits.share=undefined;
   if(visits?.recall)visits.imagined=visits.forecast=undefined;

@@ -18255,3 +18255,25 @@ Les deux lignes de dix admissions intactes avec et sans suppléance proviennent 
 **Diagnostic sur les quarante admissions.** Pour 7 141 occasions, 4 809 disposent déjà d’une proposition vérifiable et 2 332 justifient la consultation. Sur ces dernières, 2 019 sont sans représentation disponible pour ce raisonnement, les 313 autres ne fournissent aucune commande. Sur 273 débuts d’épisode, il construit 80 représentations et s’abstient sur 193. Il apprend néanmoins 46 fois en observant une action choisie par un tiers. Les 7 144 gestes sont identiques au témoin, donc aucune attribution de score. La composition des lois, avec le proposant dominant suspendu, change trois parcours et économise huit gestes sans niveau supplémentaire.
 
 **Reproduction.** [Résultats et comparaisons](evidence/U612h-public.json.gz). `node scripts/unified/requested-couplings.mjs <racine-des-six-passages> <sortie.json.gz>` vérifie les sources, les répertoires, les budgets, les échantillons inclus et les preuves de rejeu. Les variantes restent expérimentales. La prochaine question est de savoir si la suppléance peut agir sur des demandes réellement laissées sans réponse dans des univers inédits.
+
+<a id="reprise-u614"></a>
+### U614a–c · Continuer à chercher après une première précondition réalisable
+
+**Diagnostic.** Dans trois cas de U613d, l’expérience atteint la même disposition que la démonstration. Allonger la seule recherche du but final reste insuffisant. La carte révisée permet déjà d’isoler des conditions capables de couper l’accès aux destinations. Deux décisions restent ouvertes, celle de l’ordre dans lequel explorer les états et celle du résultat intermédiaire qu’on accepte faute de solution complète.
+
+**Construction en jeu.** Après la découverte d’une nouvelle conséquence, GSA réexamine ce qui bloque les destinations présumées. Il classe les états en tenant compte des places nécessaires pour agir sur ces conditions. Il peut conserver dans la même recherche une première manière d’établir ces préconditions avec des objets, tout en continuant à chercher une suite complète. Si une meilleure suite est trouvée, elle prévaut. Sinon, le pilote peut tenter l’étape intermédiaire, lire le retour et reconstruire la suite. Une étape intermédiaire ne certifie jamais la résolution du niveau. La recherche utilise la même représentation des places et des obligations que le planificateur existant. Les protections sur les gestes déjà tentés sont conservées.
+
+| Raisonnement isolé, dix admissions déjà réussies | Jeux / 10 | Niveaux / 80 | Gestes | Développements |
+|---|---:|---:|---:|---:|
+| [U613d](#experience-u613), reprise d’enquête | 1 | 25 | 1 155 | 601 411 |
+| Recherche longue du seul but, jusqu’à 48 000 par appel après découverte | 1 | 26 | 1 200 | 709 365 |
+| Orienter la recherche sur les conditions | 1 | 27 | 1 256 | 652 323 |
+| S’arrêter à la première étape intermédiaire ou au but | 2 | 28 | 1 332 | 612 807 |
+| Conserver l’étape et poursuivre avec le classement existant | 2 | 28 | 1 330 | 633 343 |
+| Conserver l’étape, continuer et orienter la recherche | **2** | **29** | 1 352 | 641 866 |
+
+**Ce qui a changé.** Tous les calculs restent sous le plafond de 60 000 développements par épisode, 12 000 par recherche sauf contrôle long. La stratégie combinée trouve quatre étapes intermédiaires suivies jusqu’au choix. Trois sont remplacées par une suite gagnante complète, sur SS03, SS04 et SS08. Sur SS05 au niveau 7, l’étape gardée est exécutée. Après le premier effet découvert au geste 3, le moteur réunit les trois contacts nécessaires à une même condition au geste 36, découvre une autre conséquence, puis atteint le but en 27 gestes. Il résout aussi le niveau suivant. SS04 et SS05 sont les deux jeux terminés par ce proposant seul. Les 29 gestes qui déclenchent un passage de niveau ont tous une prévision terminale. Le gain de quatre niveaux sur U613d ne retire aucun niveau à un autre jeu.
+
+**Retrait et coût.** La même stratégie sans les 1 981 simulations explicites de récepteurs produit les mêmes dix trajectoires. La plus simple est donc retenue pour les essais dans le moteur commun. La capacité de prévoir ces conséquences reste un instrument expérimental. Le progrès observé vient de la construction des préconditions et du choix de poursuivre la recherche. Il reste à départager l’effet du classement et celui de la conservation dans d’autres domaines. Aucun nouveau jeu du panel masqué n’est compté ici.
+
+**Reproduction.** 9 154 gestes de plus rejoués sur les sept bras [U614a](evidence/U614a-isolated.json.gz) et [U614b](evidence/U614b-isolated.json.gz). Utiliser `node scripts/unified/isolated-roles.mjs <sortie.json.gz> restart` puis `staging` et vérifier avec `node --test tests/unified/prefer-completion.test.mjs`. U614c ouvre les éditions optionnelles `seekingroles`, `stagedroles` et `independentroles` pour isoler la reprise d’enquête, l’étape gardée et la permission de concurrence. Le pilote par défaut est inchangé.

@@ -146,7 +146,9 @@ export class Inferences{
     if(options.rolePrograms)this.probes.push(this.coupled=new CoupledOperations(this.coupledCounts=coupledCounts(),{
       passive:options.readOnlyRoles,noProbe:options.unaskedRoles,forget:options.forgetRoles,
       defer:options.deferRoles,separate:options.reviseRoles,calibrate:options.reviseRoles,
-      rebind:options.reviseRoles,carry:options.keepRoles,compose:options.composeRoles}));
+      rebind:options.reviseRoles,carry:options.keepRoles,compose:options.composeRoles,
+      seek:options.seekCondition?'change':undefined,retry:options.retryCondition,
+      reconsider:options.stageCondition?'joint':undefined}));
     this.boundary();
   }
   boundary(restoring=false){

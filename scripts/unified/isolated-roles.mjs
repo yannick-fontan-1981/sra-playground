@@ -47,7 +47,18 @@ const exposure={
   orphan:{...retention.silent,seek:'orphan',retry:true},
   urgent:{...retention.silent,seek:'receiver',early:true}
 };
-export const studies={controls,layers,retention,composition,exposure};
+const restart={
+  longer:{...exposure.renew,reconsider:'longer'},
+  focus:{...exposure.renew,reconsider:'focus'},
+  stage:{...exposure.renew,reconsider:'stage'},
+  simple:{...exposure.renew,reconsider:'stage',seek:'change'}
+};
+const staging={
+  backup:{...exposure.renew,reconsider:'backup'},
+  joint:{...exposure.renew,reconsider:'joint'},
+  ordinary:{...exposure.renew,reconsider:'joint',seek:'change'}
+};
+export const studies={controls,layers,retention,composition,exposure,restart,staging};
 
 export async function isolate(code,options){
   assert(cohort.includes(code));

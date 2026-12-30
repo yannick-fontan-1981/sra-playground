@@ -4,7 +4,7 @@
 import {move} from './scene.mjs';
 import {wins,identify} from './processes.mjs';
 import {route,estimateTravel,rankRoutes} from './routes.mjs';
-import {approachCondition,frameCondition,answerCondition,exposureLimits} from './condition-approach.mjs';
+import {approachCondition,frameCondition,answerCondition,exposureLimits,resumeSearch} from './condition-approach.mjs';
 import {possiblePlan} from './possible-plan.mjs';
 import {commonProbe,probeBounds} from './common-probe.mjs';
 import {RoleDynamics,publicOperation,commandOf,projection,codeOf} from './role-dynamics.mjs';
@@ -51,7 +51,7 @@ export class CoupledOperations{
     this.seen=new Map();this.budget={...effort};
     this.begun=false;this.model=this.pending=this.plan=undefined;
     this.image=this.menu=undefined;this.rivals=0;
-    this.asked=new Set();this.enquiries=0;this.received=false;this.unfinished=false;
+    this.asked=new Set();this.enquiries=0;this.received=false;this.witnessed=false;this.unfinished=false;
   }
   start(g,prior){
     this.begun=true;
@@ -136,8 +136,10 @@ export class CoupledOperations{
       if(this.options.reserveComposition&&open&&attempts++>=1)break;
       if(!b.search||!b.walks){t.limited++;break}
       b.walks--;
-      const limit=Math.min(effort.batch,b.search);
-      const r=route({...m.g},m.state,rules,left,{limit,avoid,menu,singlePass:true});
+      const after=resumeSearch(this);
+      const limit=Math.min(effort.batch*(after?.scale??1),b.search);
+      const r=route({...m.g},m.state,rules,left,{limit,avoid,menu,singlePass:true,
+        order:after?.order,investigate:after?.investigate,retainProgress:after?.retainProgress});
       b.search-=r.expanded;t.projected+=r.expanded;
       if(r.cut)t.limited++;
       if(!r.path?.length){
@@ -152,8 +154,11 @@ export class CoupledOperations{
       if(uncertain){
         t.tentative++;
         if(this.options.defer)t.deferred++;
-      }else t.solved++;
-      return {path:r.path.map(x=>x.command),intent:'plan',uncertain};
+      }
+      const stage=!!after?.investigate&&!wins(m.g,r.path.at(-1).edge.state);
+      if(!uncertain&&!stage)t.solved++;
+      return {path:r.path.map(x=>x.command),intent:stage?'establish':'plan',uncertain,
+        ...after&&{reconsider:this.options.reconsider},...r.intermediate&&{intermediate:true}};
     }
     if(this.options.reserveComposition&&open){
       const plan=this.compose(menu,left,avoid);
@@ -200,6 +205,8 @@ export class CoupledOperations{
       participants:m.live.length,role:m.state.turn,candidates:m.live.map(list=>list.length),
       operation:op,fields:forecast.local.different,uncertain:plan.uncertain,
       ...plan.intent==='reveal'&&{investigation:'condition'},
+      ...plan.reconsider&&{reconsider:plan.reconsider,subgoal:plan.intent==='establish'},
+      ...plan.intermediate&&{intermediate:true},
       ...plan.assumptions&&{requirements:plan.assumptions}};
     t.offered++;
     if(this.options.passive)return;
@@ -289,7 +296,10 @@ export class CoupledOperations{
         t.unexpected++;
         if(answer.matching){t.recovered++;if(answer.depth>1)t.propagated++}
       }
-      if(result.revealed&&answer.changed.length)this.received=true;
+      if(result.revealed&&answer.changed.length){
+        this.received=true;
+        this.witnessed=!!answer.matching&&!answer.nominal;
+      }
     }
     t.observed++;
     if(!selected)t.foreign++;

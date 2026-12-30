@@ -75,3 +75,18 @@ export function answerCondition(question,observed,asked){
   const r=forecastLinks&&classifyReceiver(forecastLinks,observed);
   return {changed,...r&&{matching:r.matching,depth:r.shortest}};
 }
+
+// A revealed extra effect is evidence that the path to a goal can
+// depend on another condition. Distinguish a change in search order
+// from a change in the subgoal at the same expansion budget.
+export function resumeSearch(learner){
+  const {options,received,witnessed}=learner;
+  if(!received||options.requireForecast&&!witnessed)return;
+  switch(options.reconsider){
+    case 'longer':return {scale:4};
+    case 'focus':return {order:w=>w.remote.length?w.orient:w.ranked};
+    case 'stage':return {investigate:true};
+    case 'backup':return {investigate:true,retainProgress:true};
+    case 'joint':return {investigate:true,retainProgress:true,order:w=>w.remote.length?w.orient:w.ranked};
+  }
+}
