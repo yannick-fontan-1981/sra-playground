@@ -14587,3 +14587,25 @@ Huit propositions dans chacune des 199 situations avec clic historique. Les comm
 Le score est la somme de la part des ex æquo gagnants. Sur les listes initiales, les deux conditions croisées avec parcours gagnent 24,58 points et en perdent 52,35 face à la répétition, avec 14 univers meilleurs et 27 moins bons. La richesse descriptive ne suffit pas pour apprendre le sens d’une préférence transférable. On garde donc l’apprentissage local du destinataire comme **piste**, sans adopter ce classement. Le risque suivant est de proposer une action possible alors qu’on ne sait ni si la règle s’applique ici ni ce qu’on souhaite obtenir.
 
 [Mesures du classement](evidence/U458b-order.json) · [Règles et choix gelés](evidence/U458b-order.json.gz) · [Mesures croisées](evidence/U458c-menus.json) · [Choix détaillés](evidence/U458c-menus.json.gz) · [Contrôles](../../tests/unified/qualified-preference.test.mjs). 16 tests ciblés réussis, mêmes empreintes à la réexécution du classement initial. Étude conditionnelle de développement. Aucune nouvelle victoire autonome attribuée.
+
+<a id="pertinence-pour-quoi"></a>
+### U459 · Une relation pertinente pour quoi ?
+
+[Protocole](evidence/U459a-protocol.json) · [Explications révisables](../../src/gsa/factors/predictive-relevance.mjs) · [Repères dynamiques](../../src/gsa/factors/response-context.mjs) · [Étude](../../scripts/unified/response-relevance.mjs) · [Résultats](evidence/U459b-response.json) · [Détail](evidence/U459b-response.json.gz)
+
+**Processus testé.** Rendre variable la circonstance qui définit le champ d’application du geste. Une loi sans condition est en concurrence avec des lois qui partitionnent le passé par une relation et par deux relations croisées. Leur poids dépend de la vraisemblance cumulée des observations sous leurs prévisions successives. Deux partitions identiques sur les exemples et les options n’obtiennent qu’une voix. On peut réutiliser ce raisonnement pour toute conséquence binaire effectivement mesurée. Ici la réponse est un changement d’image ou un crédit de niveau. On considère le rôle de la cible, ses rapports au dernier geste, puis au dernier geste qui a modifié la scène, les disparitions, apparitions et mouvements non ambigus. Un silence laisse le repère historique disponible. Un retour coupe la succession. Les faits appris sont locaux.
+
+**Expérience avec possibilité de réfutation.** Les listes sont celles d’U454 qui apprennent sans suite fournie. On choisit un clic lorsqu’il en existe, sinon la première commande ordinaire. Le type historique est masqué avant le choix. L’évaluation qui suit isole les 199 questions de clic. Les 1 303 clics contiennent 964 réponses et 229 préparations gagnantes avec la suite W. Sur les 151 questions où il existe un moyen gagnant dans ce menu, 149 peuvent réussir par un clic. Aucun clic silencieux n’y gagne. Sur d’autres problèmes, une absence de changement visible ne permet pas de conclure à une absence d’effet.
+
+| Choix parmi les clics | Réponses | Suites gagnantes | Gains et pertes de suites face au premier |
+|---|---:|---:|---:|
+| Premier clic de la liste | 166 | 58 | 0 / 0 |
+| Prédire la réponse par le rôle et le geste précédent | 140 | 25 | +6 / −39 |
+| Croiser les conditions de cette lecture | 138 | 28 | +10 / −40 |
+| Ajouter le dernier événement et ses repères | 154 | 35 | +11 / −34 |
+| Ajouter les repères et croiser | 149 | 35 | +14 / −37 |
+| Premier clic actif connu après l’essai | 192 | 63 | +5 / 0 |
+
+**Décision.** Ne pas introduire ce classement en partie. L’erreur quadratique de prévision passe de 0,20045 avec le taux de base à 0,19774 avec les attributs simples. Une petite amélioration moyenne masque une forte détérioration du choix. Pour 140 des 146 changements du classement croisé complet, même le meilleur score ne dépasse pas le taux de base. Le simple ordre pondéré par l’inverse de la racine du rang change un geste, sans gain de suite. Le témoin informé conserve l’ordre et écarte les silences. Il améliore 5 questions. Il ne borne pas les autres méthodes de choix entre gestes actifs. Dans **138 des 149** situations résolubles par un clic, un geste actif est gagnant et un autre geste actif est perdant. Il faut apprendre la relation avec **l’effet recherché par la suite**. La réponse seule est une mauvaise cible d’enrichissement.
+
+20 [tests ciblés](../../tests/unified/predictive-relevance.test.mjs) réussis. Les interactions simulées prouvent que le moteur peut détecter une dépendance conjointe invisible aux deux tests séparés. Le contre-exemple natif de développement empêche d’en déduire une amélioration globale.

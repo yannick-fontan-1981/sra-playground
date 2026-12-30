@@ -5,6 +5,7 @@
 import {key,at,vector,move,locus,sameCommand,descriptive,taxicab} from './scene.mjs';
 import {candidates} from './possible-addresses.mjs';
 
+export {describe as operand,link as succession};
 const group=c=>!c?'absent':c.p?'point':move(c.d)?'motion':'press';
 const describe=(s,c)=>{
   if(!c.p)return {type:group(c)};
