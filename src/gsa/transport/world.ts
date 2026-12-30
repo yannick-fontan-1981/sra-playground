@@ -21,6 +21,8 @@ export interface TransportProblem {
   height?: number;
   /** Floor positions written as '-' or '_' in an imported grid. */
   alternateFloor?: readonly number[];
+  /** Row boundaries and outside padding for lossless export of derived problems. */
+  rows?: readonly string[];
 }
 
 export function observeGraph(space: PushSpace, start: State): TransportProblem {
@@ -107,7 +109,21 @@ export class Walk {
   has(p: number) {
     return this.count > 0 && this.stamps[p] === this.epoch;
   }
-  visit(source: number, blocked: ArrayLike<number>) {
+  exclude(mask: Uint8Array) {
+    let n = 0,
+      minimum = Infinity;
+    for (let i = 0; i < this.count; i++) {
+      const p = this.queue[i]!;
+      if (mask[p]) this.stamps[p] = 0;
+      else {
+        this.queue[n++] = p;
+        minimum = Math.min(minimum, p);
+      }
+    }
+    this.count = n;
+    this.anchor = n ? minimum : -1;
+  }
+  visit(source: number, blocked: ArrayLike<number>, until?: number) {
     if (++this.epoch === 0x100000000) {
       this.stamps.fill(0);
       this.epoch = 1;
@@ -124,6 +140,7 @@ export class Walk {
     distance[source] = 0;
     edge[source] = -1;
     for (let i = 0; i < n; i++) {
+      if (until !== undefined && stamps[until] === epoch) break;
       const p = queue[i]!;
       for (let d = 0; d < degree; d++) {
         const q = ports[p * degree + d]!;

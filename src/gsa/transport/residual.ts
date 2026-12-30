@@ -75,3 +75,30 @@ export function shortage(w: World, state: State) {
   }
   return { def, starved: [def, ...[...supply].slice(0, 64).map((j) => w.labels[w.goals[j]!]!)] };
 }
+
+/** Preserve the original interchange envelope for a re-rooted board,
+ * including short rows and alternate empty-site notation. */
+export function derivedGrid(w: World, state: State, walls: number[], goals = w.goals) {
+  const { rows } = w.problem,
+    stride = w.stride;
+  if (!rows || !stride) return drawResidual(w, state, walls);
+  const sites = new Map(w.labels.map((p, i) => [p, i]));
+  const targets = w.mask(goals),
+    blocked = w.mask(walls),
+    occ = w.mask(state.boxes);
+  return (
+    rows
+      .map((row, y) =>
+        Array.from(row, (c, x) => {
+          const p = sites.get((y + 1) * stride + x + 1);
+          if (p === undefined) return c;
+          if (blocked[p]) return '#';
+          const goal = !!targets[p] || (!w.live[p] && '.+*'.includes(c));
+          if (occ[p]) return goal ? '*' : '$';
+          if (p === state.player) return goal ? '+' : '@';
+          return goal ? '.' : c === '-' || c === '_' ? c : ' ';
+        }).join(''),
+      )
+      .join('\n') + '\n'
+  );
+}

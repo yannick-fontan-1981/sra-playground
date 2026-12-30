@@ -19,7 +19,7 @@ export interface EventTrial extends Trial {
   planning?: FourOptions;
   planCap?: number;
   shared?: boolean;
-  onCredit?: (best: number, improved: number) => void;
+  onCredit?: (best: number, improved: number, stored: number) => void;
   onBranch?: (id: number, node: Branch, moves: Edge[]) => void;
   onEdge?: (id: number, edge: Edge) => void;
 }
@@ -134,9 +134,12 @@ export function* eventSearch(w: World, cfg: Resolved, t: EventTrial = {}): Sessi
     plan.order = new EventOrder(entries, initial);
     plan.order.parks = parks;
     plan.order.sites = w.mask(entries.map((e) => e.to));
+    if (cfg['fa2-debug'])
+      t.log?.(`fa2 ${kind} events ${entries.length} initial ${initial} parks ${parks.length}`);
     s.extra.plan_events = entries.length;
     s.extra.plan_expanded = plan.expanded;
   }
+  const observe = t.observer?.events(run);
   const policy = new EventPolicy(run, plan),
     { dist } = policy;
   if (w.start.boxes.some((b) => dist[b]! < 0)) return run.end('unreachable');
@@ -156,9 +159,9 @@ export function* eventSearch(w: World, cfg: Resolved, t: EventTrial = {}): Sessi
     policy.checks.local.bytes +
     policy.checks.zones.bytes +
     w.size * 512;
-  function expose(node: Head, offset = 0) {
+  function expose(node: Head, offset = 0, seen?: Uint8Array) {
     retained -= node.list.length;
-    const moves = policy.expand(node, offset > 0);
+    const moves = policy.expand(node, offset > 0, seen);
     t.onBranch?.(node.id, node, moves);
     node.list = win > 0 ? moves.slice(offset, offset + win + 1) : moves;
     node.total = moves.length;
@@ -167,7 +170,7 @@ export function* eventSearch(w: World, cfg: Resolved, t: EventTrial = {}): Sessi
     retained += node.list.length;
     if (offset) run.count('refills');
   }
-  function push(id: number, rank: EventRank, parent?: Head, via?: Edge) {
+  function push(id: number, rank: EventRank, parent?: Head, via?: Edge, seen?: Uint8Array) {
     const state = data.state(id);
     const best = parent && compare(parent.best, rank) < 0 ? parent.best : rank;
     const head: Head = {
@@ -181,7 +184,7 @@ export function* eventSearch(w: World, cfg: Resolved, t: EventTrial = {}): Sessi
       total: 0,
       offset: 0,
     };
-    expose(head);
+    expose(head, 0, seen);
     if (!head.total) return;
     const m = head.list[0]!;
     if (m.solved) {
@@ -191,6 +194,7 @@ export function* eventSearch(w: World, cfg: Resolved, t: EventTrial = {}): Sessi
     }
     if (-rank[0] > top) {
       top = -rank[0];
+      if (cfg['fa2-debug']) t.log?.(`fa2 ${kind} improved at ${s.nodes} packed ${top}`);
       s.extra.improved_at = s.nodes;
       if (!cfg['no-meet']) run.offer(false, data.key(id), data.transfers(id), true);
     }
@@ -253,17 +257,18 @@ export function* eventSearch(w: World, cfg: Resolved, t: EventTrial = {}): Sessi
       const h = boxes.reduce((a, x) => a + dist[x]!, 0);
       run.step(h, -m.score[0], state);
       if (t.shared && !(s.work % 1024)) {
-        t.onCredit?.(top, s.extra.improved_at ?? 0);
+        t.onCredit?.(top, s.extra.improved_at ?? 0, data.count);
         const halt = yield* run.checkpoint(bytes(), 1048576);
         if (halt) return run.end(halt);
       }
       const id = data.store(n.id, boxes, m, false);
       if (id < 0) continue;
+      const replayed = observe?.note(id, state, h, () => data.transfers(id));
       if (run.inbox(false).size) {
         const joined = run.meet(false, key, () => data.transfers(id));
         if (joined) return joined;
       }
-      const result = push(id, m.score, n, m);
+      const result = push(id, m.score, n, m, replayed && observe?.replayFootprint(data, replayed));
       if (result) return result;
     }
   } finally {
@@ -271,6 +276,10 @@ export function* eventSearch(w: World, cfg: Resolved, t: EventTrial = {}): Sessi
     s.stored = data.count;
     s.extra.cells = cells.list.length;
     s.extra.max_prefix = top;
+    if (cfg['fa2-debug'])
+      t.log?.(
+        `fa2 ${kind} nodes ${s.nodes} cells ${s.extra.cells} duplicates ${s.extra.duplicates ?? 0} late dead ${s.extra.late_dead ?? 0} advisor dead ${s.extra.advisor_dead ?? 0} packed ${top}`,
+      );
   }
 }
 export function fa2(w: World, cfg: Resolved, t: TeamTrial = {}) {
