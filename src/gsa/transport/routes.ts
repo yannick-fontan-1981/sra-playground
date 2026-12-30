@@ -41,6 +41,7 @@ export class Routes {
     previous.fill(-2);
     posted.fill(0);
     let count = 0;
+    occ[from] = 0;
     for (let d = 0; d < w.degree; d++) {
       const stance = inverse ? w.next(from, d) : w.back(from, d);
       if (!area.has(stance)) continue;
@@ -49,7 +50,6 @@ export class Routes {
       queue[count++] = k;
       previous[k] = -1;
     }
-    occ[from] = 0;
     for (let head = 0; head < count; head++) {
       const k = queue[head]!,
         site = Math.floor(k / w.degree),
