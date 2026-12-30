@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "code": "PICO",
+  "path": "dd64ace84eea6858e7ed198447514fa7b14b250c60dfea158e675707ec31bfea",
+  "instrument": "observed-transport",
+  "world": "Des opérations locales changent les ressources disponibles, les positions accessibles et des conditions d'arrivée simultanées.",
+  "principle": "Vérifier les appuis, réserver les ressources, essayer les autres effets sur un témoin restaurable et contrôler toute la continuation.",
+  "limits": "Revue symbolique rétrospective de Codex avec exposition préalable. Les catégories sont liées aux observations par un instrument. Elles n'attestent pas l'intention privée de la stratégie et ne constituent ni un avis humain ni un résultat aveugle.",
+  "next": "Changer le porteur des obligations. Retirer la réservation puis le classement à ressources égales, sur une couverture de sites et des comptes croisés.",
+  "schedule": "97866308666b079d23c2de3e14561c11fb4568cad786f8304234e152739e1c3d",
+  "goals": [
+    "Cinq occupations sur six au départ. Suivre la première libération, le passage et la reprise des places.",
+    "Partir d'une seule occupation. Contrôler notamment les pénuries collectives face aux autres commandes.",
+    "Examiner la libération dès le premier geste et les relais entre deux cibles voisines.",
+    "Vérifier les pertes de circulation antérieures au premier placement sur une cible libre.",
+    "Distinguer les départs de cible des avances sans changement de compte.",
+    "Suivre l'acquisition depuis un départ sans cible satisfaite, puis les révisions.",
+    "Séparer les acquisitions durables des relais entre postes déjà occupés.",
+    "Rechercher ce qui peut encore être atteint après le premier transfert qui resserre la zone.",
+    "Vérifier chaque possibilité de reprise dans le budget de 600 actions, y compris après une longue marche.",
+    "Distinguer le gain local retardé et l'obligation de garder une issue à toutes les charges.",
+    "Éprouver les échanges sans perte d'accès et la répétition d'une même commande.",
+    "Suivre les obligations différées avant d'améliorer le nombre initial de réalisations.",
+    "Contrôler le prix des liaisons et la transition d'une série de poussées à une autre.",
+    "Étudier la redistribution des places à compte constant et la préservation de l'accès utile.",
+    "Reprendre des engagements déjà satisfaits lorsque plusieurs restent à établir.",
+    "Vérifier les séries qui s'arrêtent sans qu'une région encore accessible soit retranchée.",
+    "Mesurer le retour après perte et vérifier toutes les commandes des nombreuses poussées courtes.",
+    "Distinguer les libérations de places avec et sans changement du bilan global.",
+    "Contrôler la préparation et la reprise entre deux occupations de la même destination.",
+    "Examiner la première libération immédiate, puis la différence entre dernier crédit et transition de niveau."
+  ],
+  "rules": {
+    "marcher": {
+      "unit": [
+        "espace"
+      ],
+      "signal": "La case visée est libre. Aucune poussée n'est requise pour y entrer.",
+      "model": "Un déplacement libre conserve la configuration des charges et la composante desservie.",
+      "aim": "Rejoindre un point de passage sans sacrifier une disponibilité.",
+      "rival": "Le port peut être à sens unique ou déplacer un autre objet en même temps.",
+      "test": "Comparer les positions et le domaine accessible après le pas et après le pas inverse.",
+      "principle": "Ne regrouper que les liaisons qui conservent les possibilités utiles.",
+      "transfer": "Déplacement d'un curseur entre commandes.",
+      "exception": "Un interrupteur peut changer les options sans changer les charges.",
+      "reading": "Le coût d'accès peut varier même dans une seule composante."
+    },
+    "approcher": {
+      "unit": [
+        "appui"
+      ],
+      "signal": "Un pas libre aboutit derrière une charge dont l'autre côté est libre.",
+      "model": "La possibilité d'un transfert exige une position d'appui et une sortie simultanément accessibles.",
+      "aim": "Préparer une action sans la comptabiliser prématurément.",
+      "rival": "Atteindre le voisinage pourrait exécuter le transfert immédiatement.",
+      "test": "Vérifier l'arrivée seule, puis dissocier le transfert d'une commande latérale.",
+      "principle": "Planifier d'abord l'appui. Vérifier l'accès avant d'engager l'effet.",
+      "transfer": "Mettre le focus sur une commande avant activation.",
+      "exception": "Un contact déclenche parfois l'effet à l'arrivée.",
+      "reading": "Une préparation réussie ne garantit pas le choix suivant."
+    },
+    "differer": {
+      "unit": [
+        "report"
+      ],
+      "signal": "Un transfert paraît disponible, pourtant l'action choisie est une marche.",
+      "model": "Plusieurs opérations accessibles peuvent préserver des suites très différentes.",
+      "aim": "Distinguer différer et perdre une option.",
+      "rival": "Une poussée possible serait toujours préférable au détour.",
+      "test": "Essayer les commandes au même point, revenir et comparer la disponibilité suivante.",
+      "principle": "Garder une offre concurrente tant que son coût ou sa conséquence reste incertaine.",
+      "transfer": "Retarder une affectation en attendant un indice.",
+      "exception": "Une occasion temporaire peut disparaître pendant la préparation.",
+      "reading": "L'essai immédiat ne démontre pas que le détour est optimal."
+    },
+    "eviter": {
+      "unit": [
+        "exclusivite"
+      ],
+      "signal": "Une autre commande laisserait une ou plusieurs demandes sans assez de destinations distinctes.",
+      "model": "Même dans une relaxation favorable, les besoins obligatoires exigent des ressources distinctes.",
+      "aim": "Écarter une impasse sans confondre manque de calcul et impossibilité.",
+      "rival": "Chaque demande pourrait être évaluée indépendamment des autres.",
+      "test": "Relever le sous-ensemble en défaut, recomposer ses options sur l'image obtenue et annuler la sonde.",
+      "principle": "Réserver une issue hypothétique puis réaffecter les autres participants. Refuser seulement sur une pénurie vérifiable.",
+      "transfer": "Attribution des entrées d'un chemin et réalisation de deux marges comptables.",
+      "exception": "Réutilisation, production future ou omission d'une issue annulent la preuve.",
+      "reading": "Une injection possible ne prouve ni l'ordre ni la faisabilité physique."
+    },
+    "continuer": {
+      "unit": [
+        "serie"
+      ],
+      "signal": "La commande répète une poussée qui vient de réussir dans la même direction.",
+      "model": "Un opérateur qui avance avec la charge peut fournir immédiatement le prochain appui.",
+      "aim": "Vérifier si une répétition est réellement possible.",
+      "rival": "Une seule impulsion ferait glisser la charge jusqu'au prochain obstacle.",
+      "test": "Comparer la distance à l'obstacle et la distance franchie après chaque impulsion.",
+      "principle": "Rassembler les effets prévus sous réserve d'un contrôle par étape.",
+      "transfer": "Prolonger une chaîne de réglage d'une unité à la fois.",
+      "exception": "Un changement de mode ou de résistance interrompt la série.",
+      "reading": "Un pas supplémentaire peut condamner une issue."
+    },
+    "ouvrir": {
+      "unit": [
+        "acces"
+      ],
+      "signal": "Le transfert projeté augmente le nombre de sites atteignables à pied.",
+      "model": "Une opération peut débloquer des sites en plus de son effet principal.",
+      "aim": "Identifier les accès gagnés par la modification d'un obstacle.",
+      "rival": "Les sites libérés resteraient isolés de la composante de l'acteur.",
+      "test": "Recalculer l'accessibilité depuis la position réellement atteinte et comparer les ensembles.",
+      "principle": "Réexaminer les offres dépendantes des passages nouvellement ouverts.",
+      "transfer": "Dégager un support pour atteindre un sélecteur.",
+      "exception": "Un passage ouvert dans un seul sens peut empêcher le retour.",
+      "reading": "La taille de la composante est un indicateur, sa composition doit être revue."
+    },
+    "fermer": {
+      "unit": [
+        "restriction"
+      ],
+      "signal": "Le transfert projeté réduit le domaine libre de l'acteur.",
+      "model": "Une partie accessible peut devenir temporairement indisponible malgré une progression locale.",
+      "aim": "Tester le coût d'une fermeture sur les obligations à venir.",
+      "rival": "L'ancienne liberté de mouvement se conserverait après toute poussée légale.",
+      "test": "Comparer l'accès avant et après, puis contrôler les autres directions depuis le même état.",
+      "principle": "Recalculer les options après une coupure et rechercher un moyen de réouverture.",
+      "transfer": "Consommer une entrée dans un circuit à parcours unique.",
+      "exception": "Une coupure réparable n'est pas un blocage permanent.",
+      "reading": "La baisse est réelle même si la suite réussit."
+    },
+    "liberer": {
+      "unit": [
+        "reprise"
+      ],
+      "signal": "Une charge quitte un emplacement cible pour une place non cible.",
+      "model": "Le nombre de conditions locales satisfaites peut baisser sur un trajet qui aboutit.",
+      "aim": "Identifier la dette créée et le moment où le niveau de satisfaction revient.",
+      "rival": "Une place satisfaite devrait toujours rester occupée.",
+      "test": "Compter les cibles occupées avant et après, puis chercher le premier rétablissement au même niveau.",
+      "principle": "Autoriser un détour si le retour à l'objectif est démontré dans le budget.",
+      "transfer": "Ouvrir une pile, dégager son support puis replacer les éléments nécessaires.",
+      "exception": "Une perte irréversible ou une échéance trop courte interdit cette conclusion.",
+      "reading": "Le retour du compte ne prouve pas le retour de l'identité libérée."
+    },
+    "relayer": {
+      "unit": [
+        "echange"
+      ],
+      "signal": "La charge change de site entre deux emplacements cibles.",
+      "model": "Un bilan inchangé peut masquer l'échange des disponibilités.",
+      "aim": "Identifier la place réellement libérée et la place consommée.",
+      "rival": "Une commande sans progression numérique serait neutre.",
+      "test": "Comparer les deux distributions à bilan identique et les accès restants.",
+      "principle": "Mémoriser le détail dont dépendent les opérations à venir.",
+      "transfer": "Déplacer un rendez-vous à durée totale égale.",
+      "exception": "Des ressources réellement interchangeables permettent parfois de fusionner les états.",
+      "reading": "Ne pas attribuer la même identité à deux charges indiscernables."
+    },
+    "placer": {
+      "unit": [
+        "distribution"
+      ],
+      "signal": "Une charge quitte un site ordinaire pour une cible, avec d'autres exigences encore insatisfaites.",
+      "model": "Un geste peut satisfaire une condition sans terminer le niveau.",
+      "aim": "Contrôler occupation, progression locale et poursuite simultanément.",
+      "rival": "Toute arrivée sur une cible pourrait clore le niveau.",
+      "test": "Mesurer le nombre d'occupations nouvelles et le signal officiel après la transition.",
+      "principle": "Recalculer la distribution et conserver une possibilité de révision.",
+      "transfer": "Remplir une ligne en préservant les quotas de l'autre axe.",
+      "exception": "Un objectif dynamique peut changer de place pendant la réception.",
+      "reading": "Une destination atteinte n'est pas nécessairement permanente."
+    },
+    "fin": {
+      "unit": [
+        "terminal"
+      ],
+      "signal": "La dernière condition d'occupation paraît réalisable.",
+      "model": "Le crédit coïncide avec la satisfaction de toutes les cibles dans ce parcours.",
+      "aim": "Dissocier la dernière image résolue du plateau qui la remplace.",
+      "rival": "Une confirmation supplémentaire serait nécessaire ou la simple proximité suffirait.",
+      "test": "Comparer les directions concurrentes, l'image terminale et le compteur de niveaux.",
+      "principle": "Demander la confirmation au moteur, puis relire les instances du niveau suivant.",
+      "transfer": "Conclure une couverture sans omettre de places.",
+      "exception": "Un délai, une règle d'ordre ou un signal incomplet oblige à suspendre le verdict.",
+      "reading": "La victoire ne valide pas chaque hypothèse de planification."
+    },
+    "decaler": {
+      "unit": [
+        "translation"
+      ],
+      "signal": "Un contact direct pousse une seule charge et le nombre d'accès reste égal.",
+      "model": "L'acteur occupe l'ancienne position et la charge avance d'une unité.",
+      "aim": "Distinguer déplacement d'un échange ou d'une destruction.",
+      "rival": "La charge pourrait être échangée avec l'acteur.",
+      "test": "Vérifier les positions des deux et la conservation des autres identités observables.",
+      "principle": "Vérifier le transfert élémentaire avant de chaîner les opérations.",
+      "transfer": "Décaler un jeton dans un registre à places libres.",
+      "exception": "Un train d'objets couplés changerait plusieurs positions.",
+      "reading": "Un même nombre d'accès ne garantit pas le même ensemble d'accès."
+    }
+  }
+}
