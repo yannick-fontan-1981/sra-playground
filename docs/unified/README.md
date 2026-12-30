@@ -14365,3 +14365,20 @@ Sur 779 comparaisons qui distinguent deux changements de crédit, l’addition d
 | Dont geste différent du pilote | 34 | 0 | 3 | 0 | 3 |
 
 Les 19 réussites conditionnelles se répartissent sur huit univers. Dans les 19 cas le même geste n’obtient aucun crédit avant la préparation. Dans les 41 autres, les deux essais échouent à produire un crédit immédiat. Le taux apparent de 19 sur 26 parmi les gestes choisis tombe donc à 19 sur 60 quand on essaie aussi les autres propositions. **L’accord ne doit pas prendre le contrôle à lui seul.** Les 34 propositions inédites ne fournissent aucune amélioration immédiate. L’effet sur une suite plus longue demeure ouvert. D’où la prochaine expérience, apprendre ce qui rend possible une suite complète et réappliquer le raisonnement à ses préparations. Les 39 tests ciblés passent. Ces contrôles ne modifient ni le pilote de référence ni le score du panel.
+
+<a id="quel-apprentissage"></a>
+### U449h · D’où vient le niveau gagné en jeu ?
+
+Trois campagnes natives masquées sur la même [version U447e](https://github.com/yannick-fontan-1981/sra-playground/commit/2e7d29eeb5853d3f7f5eab5f7fd970ea69f2295c). Commandes initiales, budgets identiques, jeu autonome depuis la première image. Chaque série a été intégralement rejouée. Les 138 comparaisons sont appariées. Chaque bras enregistre 27 annulations et 5 redémarrages. Le temps processeur cumulé dépend aussi de la charge de calcul.
+
+| Règle de décision | Jeux / 138 | Niveaux / 931 | Gestes | CPU (s) | Changements exécutés | Niveaux perdus face à U442z |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [U447w](evidence/U447w-verdict.json) · référence U442z reproduite | 62 | 454 | 16 533 | 3 044,444 | 0 | 0 |
+| [U447y](evidence/U447y-verdict.json) · souvenir local de la relation récompensée | 62 | 455 | 16 543 | 3 033,341 | 5 | 0 |
+| [U447z](evidence/U447z-verdict.json) · souvenir local soumis à l’accord du transfert | 62 | 455 | 16 541 | 3 223,731 | 3 | 0 |
+
+**Attribution.** Le premier essai effectué était U447z. Le champ de comparaison à la meilleure politique dans U447w signale donc une perte attendue quand on revient à la référence. U447w reproduit les deux empreintes de [U442z](evidence/U442z-verdict.json), celle des résultats et celle des trajectoires. U447y et U447z ont exactement la même empreinte de résultats et des trajectoires différentes. La mémoire locale suffit à obtenir ce niveau dans ce dispositif. Le filtre transféré refuse deux décisions et économise deux gestes. Aucune des actions substituées n’obtient immédiatement un niveau. Le gain est différé. Aucun test ne désigne encore la substitution individuellement responsable. Le filtre seul ne propose pas de geste.
+
+**Où porter l’effort.** Pour U447z, sur 12 651 décisions disposant d’un précédent et d’une offre, 12 097 restent réservées à un raisonnement prioritaire. Parmi les 554 autres, 354 classements proposent de changer l’action. Cinq franchissent les exigences locales et trois sont exécutées. Une préférence pour un effet terminal peut donc conduire à une préparation utile sans avoir prédit son effet véritable. Il faut apprendre à prévoir la conséquence d’un **enchaînement**, à nommer ce qui la conditionne et à vérifier sa présence avant d’agir.
+
+**Suivi.** U447z devient la référence de précaution. Sept niveaux de plus que U350p, aucune régression, DC22 exposé représente six de ces niveaux. Aucun autre jeu supplémentaire terminé. Le compteur des dix victoires nouvelles à l’aveugle reste à **0/10**. Le dispositif masque les échecs individuels lors des itérations. Ce panel historique ne permet pas de conclure à un transfert vers des univers jamais vus.
