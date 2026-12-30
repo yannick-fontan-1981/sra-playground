@@ -13569,3 +13569,24 @@ La proximité gagne 135,17 points contre le préfixe, avec 29 jeux en hausse et 
 node scripts/unified/semantic-events.mjs events.json.gz
 node scripts/unified/semantic-subsets.mjs events.json.gz priors.json.gz subsets.json
 ```
+
+### U413c · Contrôle de la quantité d’expérience
+
+Les [expériences des donneurs](../../scripts/unified/semantic-donors.mjs) couvrent à présent 34 778 interventions. Sur les cinq plis, **25 622 entrées de préfixes sur 25 622** ont exactement les mêmes catégories et les mêmes suffrages que U354a. Le classement chronologique du jeu écarté précède toujours sa mise à jour et ne lit aucun de ses gestes alternatifs pour apprendre.
+
+[Résultats](evidence/U413c-donors.json) sur les 5 817 décisions discriminantes, avec partage des ex æquo.
+
+| Lecteur | Points | Dont franchissements | Cas où tout premier choix est correct | Erreur moyenne |
+| --- | ---: | ---: | ---: | ---: |
+| Historique | 3 295,92 | 184,83 | 1 688 | 0,05047 |
+| Préfixe avec le nouveau calcul du poids des observations | 3 369,75 | 187,33 | 1 707 | 0,05728 |
+| Plus de caractéristiques communes | 3 445,17 | 189,67 | 1 774 | 0,05732 |
+| Moyenne des projections | 3 525,00 | 199,50 | 1 837 | 0,04963 |
+| Poids appris pendant la partie | 3 562,83 | 191,83 | 1 844 | 0,04670 |
+
+Par rapport à l’historique, le dernier lecteur gagne 266,92 points, dont 73,83 sont déjà obtenus par le nouveau calcul à ordre fixe. Il améliore le classement dans 32 jeux et le détériore dans 24. Son premier rang comporte des ex æquo dans 4 128 décisions. La moyenne sans apprentissage fait mieux sur les franchissements. Comparer les deux en action et étudier les situations où les explications proposent des gestes différents. Aucun de ces résultats ne compte dans les dix parties visées.
+
+```sh
+node scripts/unified/semantic-donors.mjs extract donors.json.gz
+node scripts/unified/semantic-donors.mjs events.json.gz donors.json.gz priors.json.gz donors.json
+```

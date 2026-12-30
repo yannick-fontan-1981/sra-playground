@@ -49,7 +49,7 @@ export function review(m,selection,next,credit){
     }else m.specific++;
   }
 }
-export function stream({trace,source,audit},functions,consume){
+export function stream({trace,source,audit},functions,consume,donorOutcomes=false){
   inspect(source,trace);
   assert(successes.includes(source.code));
   let s,previous;
@@ -66,7 +66,8 @@ export function stream({trace,source,audit},functions,consume){
       const claims=readings(v,c),credit=r.won>before.won;
       const value=quality(seen,rows,credit,r.state==='GAME_OVER');
       assert(Number.isInteger(value));
-      return {claims,value,c};
+      const observations=donorOutcomes&&!credit&&rows&&r.state!=='GAME_OVER'?{rows}:undefined;
+      return {claims,value,c,...donorOutcomes&&{outcomes:claims.map(t=>measureBasis(t,observations,credit))}};
     };
     const main=evaluate(command,after,n?.rows);
     const options=[main,...forks.map(({command:{action:d,point},result,frame})=>
