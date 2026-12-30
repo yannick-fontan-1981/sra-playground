@@ -5,9 +5,20 @@ import {planEvidence} from './plan-evidence.mjs';
 import {opKey} from './effects.mjs';
 import {channel} from './case-evidence.mjs';
 
-export const scopeFields='inspected proposed denied held expiring diverted invoked avoided interrupted noPeer shorter total issued unmeasured contradicted silent distinct supported win changed kept reopened'.split(' ');
+export const scopeFields='inspected proposed denied held expiring diverted invoked avoided interrupted noPeer shorter total issued unmeasured contradicted silent distinct supported win changed kept reopened sustained knownBindings eligibleBindings stableBindings sameAlternative changedAlternative alternateOnly localOnly together stale expired'.split(' ');
 export const scopeCounts=()=>Object.fromEntries(scopeFields.map(k=>[k,0]));
 const maximum=8;
+// Anchors are transient, local witnesses. Never look up an action by
+// an old address or treat an unmeasurable anchor as preserved.
+function anchor(s,c){
+  if(!c.p)return;
+  const t=s.label(c.p);
+  if(t?.bounded)return {p:c.p.slice(),signature:t.signature};
+}
+function stable(group,n){
+  return !!n&&group.anchors.size===group.examples.size&&group.anchors.size>0&&
+    [...group.anchors.values()].every(a=>n.label(a.p)?.signature===a.signature);
+}
 const expected=p=>p.pledge??p.relation;
 const distance=p=>p.route?.length??0;
 const sibling=(s,c)=>c.p?s.label(c.p)?.kind:channel(c);
@@ -43,6 +54,14 @@ export class DenialScope{
       m.noPeer++;return offers;
     }
     const next=retained[0];
+    if(group.relyOn&&next.relation!==group.relyOn){
+      m.changedAlternative++;this.buckets.delete(id);return offers;
+    }
+    if(group.relyOn)m.sameAlternative++;
+    if(group.hops){
+      m.sustained++;
+      proof.context={changes:group.hops,local:!!group.local,other:group.relyOn};
+    }
     this.proposal={proof:{...proof,alternative:opKey(next.command),other:next.relation,
       censored:offers.length-retained.length,active:!!o.active},group};
     m.denied++;
@@ -69,10 +88,34 @@ export class DenialScope{
     }
     m.total++;
     this.pending={id:key(plan,s,c,this.options.bind),claim:expected(plan),ref,action,record,
+      anchor:this.options.local?anchor(s,c):undefined,group:trial?.group,
       aligned:action===opKey(plan.command),length:distance(plan)};
     return record;
   }
-  resolve(plan,c,before,after,hypotheses,observed,credit,ordinary){
+  revise(trial,plan,evidence,n){
+    const m=this.stats,o=this.options;
+    let lost=false;
+    for(const [id,group]of this.buckets){
+      if(group.hops>=maximum){m.expired++;lost=true;this.buckets.delete(id);continue}
+      if(o.local&&group.anchors.size)m.knownBindings++;
+      const local=o.local&&stable(group,n);
+      if(o.local&&group.anchors.size===group.examples.size)m.eligibleBindings++;
+      if(local)m.stableBindings++;
+      const r=trial.record;
+      // Continuity is only a proposal to keep comparing plans. A
+      // visible change never counts as validation of an unmeasured claim.
+      const progress=o.continue&&trial.group===group&&r?.active&&r.different&&
+        trial.action===r.alternative&&plan.relation===r.other&&!evidence.failed;
+      if(!local&&!progress){m.stale++;this.buckets.delete(id);lost=true;continue}
+      m[local?progress?'together':'localOnly':'alternateOnly']++;
+      group.spent=false;
+      group.local=!!local;
+      group.relyOn=local?undefined:r.other;
+      group.hops++;
+    }
+    if(lost)m.reopened++;
+  }
+  resolve(plan,c,before,after,hypotheses,observed,credit,ordinary,n){
     const trial=this.pending;
     this.pending=undefined;
     if(!trial)return;
@@ -87,9 +130,12 @@ export class DenialScope{
     m.issued++;
     const changed=before!==after;
     const result=trial.record&&{issued:true,changed,credit};
-    if(credit||changed||!ordinary)refresh();
-    if(credit||!ordinary){if(trial.record&&credit)m.win++;return result}
+    if(credit||!ordinary){refresh();if(trial.record&&credit)m.win++;return result}
     const evidence=planEvidence(plan,hypotheses,observed);
+    if(changed){
+      if(this.options.local||this.options.continue)this.revise(trial,plan,evidence,n);
+      else refresh();
+    }
     const owned=evidence.primary.filter(t=>t.relation===trial.claim);
     const kept=evidence.primary.some(t=>t.satisfied);
     if(result){
@@ -103,12 +149,16 @@ export class DenialScope{
     m.silent++;
     if(!this.buckets.has(trial.id)){
       if(this.buckets.size>=maximum)this.buckets.delete(this.buckets.keys().next().value);
-      this.buckets.set(trial.id,{examples:new Map(),shortest:trial.length});
+      this.buckets.set(trial.id,{examples:new Map(),anchors:new Map(),hops:0,shortest:trial.length});
     }
     const bucket=this.buckets.get(trial.id);
     bucket.shortest=Math.min(bucket.shortest,trial.length);
     if(!bucket.examples.has(trial.action)){
-      if(bucket.examples.size>=maximum)bucket.examples.delete(bucket.examples.keys().next().value);
+      if(bucket.examples.size>=maximum){
+        const first=bucket.examples.keys().next().value;
+        bucket.examples.delete(first);bucket.anchors.delete(first);
+      }
+      if(trial.anchor)bucket.anchors.set(trial.action,trial.anchor);
       bucket.examples.set(trial.action,trial.ref);m.distinct++;
       bucket.spent=false;
     }

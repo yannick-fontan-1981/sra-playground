@@ -88,3 +88,50 @@ test('Older pilots and passive, precise, early and loose decisions remain separa
     assert.equal(['readDenials','bindDenials','useDenials','oneDenial'].map(k=>+!!x[k]).join(''),expected);
   }
 });
+
+function interrupted(options={},n=s,matched=null){
+  const m=pair(create(options)),seq=optionsList();
+  const plan=m.rank(s,seq,5)[0];
+  assert.equal(plan,seq[2]);
+  const proof=m.seal(s,plan,plan.command,'change');
+  assert.equal(proof.active,true);
+  m.resolve(plan,plan.command,'a','b',[{id:0,relation:'try'}],[{id:0,matched}],false,true,n);
+  return m;
+}
+const optionsList=options;
+const changedSupport=()=>{
+  const rows=s.rows.map(row=>row.slice());
+  rows[3][1]=4;
+  return scan(rows);
+};
+test('Preserving a local denial requires every bound public witness',()=>{
+  const a=options(),n=changedSupport();
+  const m=interrupted({local:true});
+  assert.equal(m.rank(s,a,4)[0],a[2]);
+  assert.equal(m.stats.stableBindings,1);
+  assert.equal(m.stats.sustained,1);
+  assert.equal(interrupted({local:true},n).rank(n,a,4),a);
+  assert.equal(interrupted().rank(s,a,4),a);
+});
+test('A continuation must be independently proposed again and remain unrefuted',()=>{
+  const a=options(),different=[a[0],press(7,'unrelated')];
+  const n=changedSupport();
+  assert.equal(interrupted({continue:true},n).rank(n,a,4)[0],a[2]);
+  assert.equal(interrupted({continue:true},n,false).rank(n,a,4),a);
+  assert.equal(interrupted({continue:true},n).rank(n,different,4),different);
+  const both=interrupted({continue:true,local:true});
+  assert.equal(both.stats.together,1);
+  assert.equal(both.stats.alternateOnly,0);
+  assert.equal(both.rank(s,different,4)[0],different[1]);
+});
+test('Even apparently stable observations cannot extend a suspension without limit',()=>{
+  const m=pair(create({local:true,continue:true})),a=options();
+  for(let i=0;i<9;i++){
+    const p=m.rank(s,a,40-i)[0];
+    assert.equal(p,a[2]);
+    m.seal(s,p,p.command,'fresh'+i);
+    m.resolve(p,p.command,'h'+i,'h'+(i+1),[],[],false,true,s);
+  }
+  assert.equal(m.stats.expired,1);
+  assert.equal(m.rank(s,a,15),a);
+});

@@ -419,6 +419,8 @@ export function configuration(policy){
     actEffect:!!checkpoint.actEffect&&!cut.includes('acteffect'),
     exploreEffect:!!checkpoint.exploreEffect&&!cut.includes('exploreeffect'),
     singleEffect:!!checkpoint.singleEffect&&!cut.includes('singleeffect'),
+    anchorDenials:!!checkpoint.anchorDenials&&!cut.includes('anchordenials'),
+    followAlternatives:!!checkpoint.followAlternatives&&!cut.includes('followalternatives'),
     readDenials:!!checkpoint.readDenials&&!cut.includes('readdenials'),
     bindDenials:!!checkpoint.bindDenials&&!cut.includes('binddenials'),
     useDenials:!!checkpoint.useDenials&&!cut.includes('usedenials'),
@@ -1004,7 +1006,8 @@ export class Reasoner{
     this.recall?.boundary();this.receiver?.boundary();this.encounters?.boundary();
     this.world=episode();
     if(this.options.readDenials)this.world.denials=new DenialScope(this.stats.denials??=denialCounts(),{
-      active:this.options.useDenials,bind:this.options.bindDenials,one:this.options.oneDenial
+      active:this.options.useDenials,bind:this.options.bindDenials,one:this.options.oneDenial,
+      local:this.options.anchorDenials,continue:this.options.followAlternatives
     });
     this.prerequisites?.boundary();this.creditAgreement?.interrupt();this.occasions?.interrupt();this.cohort?.interrupt();this.roleFit?.interrupt();this.argument?.boundary();this.purpose?.boundary();this.operand?.boundary();this.orderPair?.interrupt();this.planInventory?.clear();this.links?.clear();this.reuse?.clear();this.paid?.clear();this.participantStudy?.clear();
     this.addresses?.boundary();
@@ -1840,7 +1843,7 @@ export class Reasoner{
     }
     this.recoveryWindow?.observe(p.snapshot.hash,p.plan,observedInput,o.frame_hash,p.facts,observed,credit);
     const denialReading=e.denials?.resolve(p.plan,observedInput,p.snapshot.hash,o.frame_hash,p.facts,observed,
-      credit,o.state==='NOT_FINISHED');
+      credit,o.state==='NOT_FINISHED',n?.raw??n);
     const planRecord=this.options.planGuard&&naming&&!p.meaning.key&&
       reviewMotion(p.plan,p.facts,observed,this.stats.planGuard);
     if(naming&&!p.meaning.key&&!planRecord?.kept)

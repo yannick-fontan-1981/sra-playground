@@ -64,7 +64,7 @@ export function codeAudit(cwd,sha,modules){
 // per-case trace. Names, nested values and vector counters cannot be
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
-  ['denials','denials','inspected proposed denied held expiring diverted invoked avoided interrupted noPeer shorter total issued unmeasured contradicted silent distinct supported win changed kept reopened'],
+  ['denials','denials','inspected proposed denied held expiring diverted invoked avoided interrupted noPeer shorter total issued unmeasured contradicted silent distinct supported win changed kept reopened sustained knownBindings eligibleBindings stableBindings sameAlternative changedAlternative alternateOnly localOnly together stale expired'],
   ['effectQuestions','effectQuestions','decisions available historical missing mixed absent unasked requested sparse conflicted fitted composed truncated forecast divided supported protected compared alternatives comparable useful agreed vetoed passive suggested switched issued observed unresolved measured accurate majority recent corrected worsened split refuted hits missed changedRead changedHit changedMiss changedCredit credit occupied learned revisited retested decisive decisiveRight decisiveWrong unseen'],
   ['guardedLearning','guardedLearning','windows opened watched received altered partial exact wrong lost closed exhausted available accepted used fromOther denied transferred'],
   ['distantSigns','distantSigns','inspected drained parsed capped offered pending recorded unresponsive invalid duplicate predicted mismatched bounded reappeared retained'],
