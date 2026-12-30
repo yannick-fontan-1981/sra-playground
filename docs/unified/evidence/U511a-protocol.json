@@ -1,0 +1,18 @@
+{
+  "phase": "U511",
+  "question": "Is the same preference for a relation appropriate in every universe and at every stage? Can one reasoning process learn which descriptions to prefer by watching the actions already made by others?",
+  "scope": "U435 successful native development trajectories, U506 transfer groups and the U503 next-action exercise. All public within-level transitions are observed in chronological order, not just those selected later as worthwhile. Every comparison with a demonstration follows the prediction. The same game has never contributed to its U506 table. Earlier local decisions are observational evidence from the held-out replay. They do not count as cross-world transfer.",
+  "design": [
+    "Reconstruct a public menu for every transition not crossing a level boundary. Include all opportunities after a discrete command even if no visible change ensued. Omit a literal immediate repetition both in the U503 exercise and during local updates. Preserve all candidates, group only equal typed descriptions, and retain their multiplicity. No target access or choice-dependent filtering at prediction. A missing target or an unrepresented repeated action makes no contribution to online training. Measure coverage. Do not supply a future credit, a time marker, a world name or a level index.",
+    "Each update contrasts the role vector of the issued command with the mean vector of the competing commands according to the current conditional probabilities. A large co-occurring set is one observation, so bound the step by the largest centred squared norm. Transfer the learned weights either immediately from the same level, after confirmed credit from previous levels alone, or continuously. Keep independent roles with no cross-world table and compare adding local evidence to the frozen U506 prior.",
+    "As controls, compare a random prior choice from the very same lists on eligible updates and a model updated from its own highest scoring role without observing the issuer. Test withholding the previous credit's episode, same-level learning, and recurrence of the initial winner. Count prior comparisons before and after updates. Analyse both all adjacent actions and the retrospectively selected U503 adjacent questions. Skip nonconsecutive exercise questions for credit scoring; these are not the actual next command.",
+    "Report opportunity and realized change of rank across role classes under fixed 1, 3 and 8 candidate budgets. Distinguish whether the original class had tied members. Use fractional ties. A gain only indicates recognition of earlier demonstrated choices in a completed replay. A live learner may imitate errors and must also prove benefit on native play."
+  ],
+  "top": [
+    1,
+    3,
+    8
+  ],
+  "step": 1,
+  "seed": 5799
+}

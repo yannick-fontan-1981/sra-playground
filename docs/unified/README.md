@@ -15587,3 +15587,26 @@ La distribution conditionnelle sur les concurrents fait gagner 33,4 points au pr
 Le dernier indicateur peut compter une animation sans rapport avec l'ordre, par exemple un compteur. La vérification suivante exige des réponses différentes entre les deux ordres au même endroit. Même alors, une nouvelle case peut simplement être la troisième position d'un mobile. On ne peut en déduire l'existence d'un troisième objet.
 
 **Si le calculateur avait déjà essayé les deux ordres.** Sur les 624 décisions utiles, opposer les deux orientations de chaque calcul, puis ajuster les préférences sur d'autres univers avec les exclusions U28. La simple activité est à égalité partout, soit 312 points. Les tailles relatives des modifications seules donnent 420,5. Les écarts aux trois lois donnent 388,5, et la combinaison 387,5. Les informations mesurées rendent des distinctions possibles sans garantir une meilleure sélection. Ces scores utilisent des observations futures par rapport au choix du premier geste. Aucun gain autonome déduit.
+
+<a id="importance-locale"></a>
+### U511 · Qui peut enseigner au moteur quelle propriété doit compter dans cet univers ?
+
+[Protocole](evidence/U511a-protocol.json) · [Flux](evidence/U511b-streams.json.gz) · [Mémoire](../../src/gsa/factors/role-memory.mjs) · [Lecture chronologique](../../scripts/unified/online-roles.mjs) · [Résultats](evidence/U511c-adaptation.json) · [Détail](evidence/U511c-adaptation.json.gz) · [Tests](../../tests/unified/role-memory.test.mjs)
+
+**Généraliser une préférence.** Une même relation peut être à privilégier dans un monde et à éviter dans un autre. Chaque fois que le moteur prend effectivement une décision, un autre raisonnement peut comparer les propriétés de cette commande aux propriétés moyennes qu'il attendait sur les autres possibilités. Il apprend seulement l'écart. Si une propriété est commune à toutes les offres, le correctif est nul. Normaliser le pas par la plus grande distance quadratique au vecteur moyen. Garder séparées la préférence transmise, l'adaptation en cours et celle déjà acquise à une fin de niveau.
+
+**Examen sans indice sur le moment.** Relire les 10 593 gestes des 60 parties admises, y compris les essais, les six retours et les 400 passages de niveau. Former 10 187 menus de 673 356 commandes avant de consulter le choix réalisé. Pour une étude de commandes distinctes, 3 925 répétitions, 114 absences et six décisions de retour n'apportent pas de correction. Restent 6 142 commandes observées, dont seules celles avec plusieurs descriptions concurrentes peuvent changer le modèle. Tester toutes les décisions avant toute correction, puis retrouver les questions U503 consécutives et vérifier chaque rang de référence. Aucun marquage en ligne des coups que le contrôle d'omission a ensuite jugés utiles. Les 27 questions non consécutives sont écartées.
+
+| Parmi 1 762 gestes suivants, dont 60 absents | Premier | Trois places | Huit places |
+| --- | ---: | ---: | ---: |
+| Préférences U506 fixes | 486,3 | 919,5 | 1 189,8 |
+| Apprendre seulement dans la partie, poids initiaux nuls | **635,2** | **1 167,2** | **1 456,9** |
+| U506 et niveau courant seul | 495,5 | 993,7 | 1 250,3 |
+| U506 avec les seuls niveaux déjà gagnés | 543,5 | 1 066,1 | 1 336,9 |
+| U506 et corrections continues | 541,5 | 1 087,1 | 1 354,4 |
+| U506 corrigé en observant une commande au hasard | 282,3 | 665,5 | 894,9 |
+| U506 corrigé en imitant son propre meilleur score | 478,7 | 912,5 | 1 179,0 |
+
+Sur 194 questions avant le premier niveau gagné, le lecteur local seul est à 55,7 points contre 56,1 pour U506. Ensuite il atteint 579,6 contre 430,2. Dans l'ensemble il améliore 38 univers et en dégrade 18. Le geste de la démonstration se trouve dans un groupe en tête 793 fois contre 565 au départ. Les questions consécutives restantes hors de cet exercice donnent aussi 1 739,5 contre 1 543,2 sur 4 494.
+
+**Interprétation.** Les préférences transférées sont trop fortes pour certaines adaptations. La lecture locale bénéficie cependant du vocabulaire, du générateur et des gestes d'un moteur qui a déjà réussi. Ces gestes peuvent eux-mêmes venir de savoirs transférés. L'expérience ne compare pas une intelligence sans acquis à une intelligence sans connaissances antérieures. Elle mesure l'anticipation des choix d'un autre processus, avec des erreurs locales mais sur des histoires globalement réussies. Un agent qui prendrait le contrôle changerait les observations suivantes et pourrait apprendre ses erreurs. Il faut mesurer séparément cet usage autonome.
