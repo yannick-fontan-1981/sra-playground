@@ -17223,3 +17223,12 @@ L'examinateur recalcule la mémoire pour chaque commande de lancement. U447z con
 **Contrôle historique SIC.** Deux exécutions de `test:sic-continuity`, sur U569b et au début de la reprise, échouent différemment. La première constate une campagne de neuf niveaux au lieu de dix. La seconde signale un sixième niveau non franchi. Elles ont précédé la fusion. Aucune attribution commune établie. Les contrôles ciblés de la branche et le rejeu natif sont distincts de ce contrôle.
 
 **Reprise U578.** [Contrôle sur les 60 admissions](evidence/U578e-native.json.gz) et [verdict des 138](evidence/U578y-verdict.json). Une seule modification par plan coûte 10 575 gestes contre 10 557 avec les modifications successives et 10 594 dans le témoin de développement. Sur les 138, `returnproof` conserve les 138 scores, 62 jeux, 455 niveaux, 16 497 gestes, 27 annulations et cinq réinitialisations. Les lois rivales font écarter trois des 22 changements proposés après 2 130 vérifications supplémentaires, maximum 480 et aucune coupure dans cette vérification. Aucun nouveau succès ni perte de niveau.
+
+<a id="croisement-u587"></a>
+### U587a · Croiser le transport et la reprise avec la même mémoire
+
+[Protocole gelé](evidence/U587a-protocol.json) · [Identité des options et des mémoires](../../tests/unified/transport-convergence.test.mjs) · [Repère U578z](evidence/U578z-verdict.json).
+
+Le calcul historique avant fusion donne 16 541 gestes sous U447z, 16 537 sous U575z, 16 497 sous U578y et 16 493 sous U578z. Les 138 scores restent identiques, 62 jeux, 455 niveaux, 27 annulations et cinq réinitialisations. Les économies sont additives sur ces quatre mesures, avec une interaction de zéro geste. Aucune victoire supplémentaire. Les révisions sources diffèrent entre certaines conditions. Ce constat ne suffit donc pas à isoler la contribution de chaque modification du code.
+
+Les nouvelles éditions `sharedobligations` et `sharedrecovery` appliquent les deux options HT respectivement à `creditagreement` et `returnjoint`. Retirer les deux options restitue exactement la configuration parente. L'examen des mémoires des trois admissions confirme une même empreinte par univers sous les quatre éditions. Les 26 tests de ce croisement et des mécanismes concernés passent. Essais distincts de U235hta et U235htb. Conserver le même SHA et les mêmes mesures pour les quatre cellules du test masqué.

@@ -1,0 +1,14 @@
+{
+  "objective": "Determine whether exclusive commitments and reinstatement of confirmed distribution plans change results when the U447z training packet is retained under the merged source.",
+  "sourceControl": "Separate pilot editions at one frozen SHA. Retire none. All compare to the same U447z score vector. Active source must include HT15. A pre-merge result is a historical comparator, not a replacement for a new arm.",
+  "arms": {
+    "base": "creditagreement",
+    "transport": "sharedobligations",
+    "resumption": "returnjoint",
+    "joint": "sharedrecovery"
+  },
+  "switches": "Remove exclusive and resumewitness to recover the original configuration for each pair. No speculative route ranking.",
+  "admissions": "For each of HANO, THER and ZIPP compare all four policies from level one with unchanged native parameters and identical excluded-family memory. Compare action traces to U586, replay independently. Do not edit HT archives.",
+  "mask": "Re-evaluate the 138 historical native games and check each command with the protected examiner. Keep the previous exclusions and do not read failed runs. Interactions are computed by joint - transport - resumption + base with gains and losses separately. No speed claim on a single timing.",
+  "decision": "Retain as opt-in unless supported beyond the training cases. An earlier recognition, a decline in local expansions and a shorter path have different evidentiary scope."
+}

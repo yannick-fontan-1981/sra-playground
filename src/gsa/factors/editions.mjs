@@ -388,7 +388,9 @@ const overlays={
   factoredreturnfrugal:['factoredreturnonce',{deferReturn:true}],
   factoredoccasionread:['factoredcreditagreement',{readOccasion:true}],
   factoredoccasionuse:['factoredoccasionread',{useOccasion:true}],
-  factoredoccasionliteral:['factoredoccasionuse',{onlyPresence:true}]
+  factoredoccasionliteral:['factoredoccasionuse',{onlyPresence:true}],
+  factoredsharedobligations:['factoredcreditagreement',{continueDistribution:true,exclusive:true}],
+  factoredsharedrecovery:['factoredreturnjoint',{continueDistribution:true,exclusive:true}]
 };
 export const checkpointNames=Object.freeze([...checkpoints,'factoredselfaudit','factoredreadability',...Object.keys(overlays)]);
 export function edition(name){
