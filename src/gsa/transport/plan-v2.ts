@@ -1,4 +1,5 @@
-import { Walk, ordered, type World } from './world.ts';
+import { SiteCuts } from './articulation.ts';
+import { type Walk, ordered, type World } from './world.ts';
 import type { State } from '../push-step.ts';
 import { match, relaxedDistances } from './distances.ts';
 import { stepsFrom } from './rooms.ts';
@@ -123,19 +124,7 @@ export class BaseSearch {
   readonly stopped: () => boolean;
   readonly queues: LexQueue<Layout>[] = [];
   readonly cell = new Map<string, LexQueue<Layout>>();
-  private readonly marked: Uint8Array;
-  private readonly flood: Walk;
-  private regions(occ: Uint8Array) {
-    this.marked.set(occ);
-    let n = 0;
-    for (const b of this.w.cells)
-      if (!this.marked[b]) {
-        this.flood.visit(b, this.marked);
-        for (let j = 0; j < this.flood.count; j++) this.marked[this.flood.queue[j]!] = 1;
-        n++;
-      }
-    return n;
-  }
+  private readonly cuts: SiteCuts;
   readonly four: boolean;
   readonly stats: Record<string, number> = {};
   readonly limit: number;
@@ -154,8 +143,7 @@ export class BaseSearch {
   retained = 0;
   private offerStorage = 0;
   constructor(w: World, cfg: Resolved, t: BaseOptions = {}, four = false) {
-    this.marked = new Uint8Array(w.size);
-    this.flood = new Walk(w);
+    this.cuts = new SiteCuts(w);
     this.w = w;
     this.cfg = cfg;
     this.t = t;
@@ -235,11 +223,25 @@ export class BaseSearch {
       const found: number[] = [],
         seen = new Set<number>();
       if (!four && eligible.has(this.baseAt[from]!)) found.push(this.baseAt[from]!);
-      const after = mask.slice();
-      after[from] = 0;
+      // Avoid building an index when the item cannot make a first move.
+      if (!found.length) {
+        let mobile = false;
+        for (let d = 0; d < w.degree; d++) {
+          const to = w.next(from, d),
+            at = w.next(to, d);
+          if (area.has(to) && at >= 0 && (!mask[at] || at === from)) {
+            mobile = true;
+            break;
+          }
+        }
+        if (!mobile) continue;
+      }
+      mask[from] = 0;
+      this.cuts.measure(mask);
+      mask[from] = 1;
       const count = on - w.goal[from]!,
         dist = distance - this.dist[from]!;
-      for (const { to, player } of this.routes.moves(n, from, area, mask)) {
+      for (const { to, player, regions: reg } of this.routes.placements(from, area.anchor, this.cuts)) {
         const t = this.baseAt[to]!;
         if (eligible.has(t)) {
           found.push(t);
@@ -250,9 +252,6 @@ export class BaseSearch {
         const k = to * w.size + player;
         if (seen.has(k)) continue;
         seen.add(k);
-        after[to] = 1;
-        const reg = this.regions(after);
-        after[to] = 0;
         const key = this.priority(boxes.length, reg, count + w.goal[to]!, dist + this.dist[to]!);
         park.push({ from, to, player, key, remove: false });
       }
@@ -270,8 +269,8 @@ export class BaseSearch {
           this.count('match');
           continue;
         }
-        const player = new Walk(w).visit(n.player, after).anchor;
-        const key = this.priority(boxes.length - 1, this.regions(after), count, dist);
+        const player = this.cuts.anchors[n.player]!;
+        const key = this.priority(boxes.length - 1, this.cuts.components, count, dist);
         remove.push({ from, to, player, key, remove: true });
         if (!four || !cfg['plan4-multisink']) break;
       }
@@ -373,6 +372,7 @@ export class BaseSearch {
   }
   get bytes() {
     return (
+      this.cuts.bytes +
       this.offerStorage +
       this.visited.size * (440 + 24 * this.w.goals.length) +
       this.reach.length * this.w.size * 4
