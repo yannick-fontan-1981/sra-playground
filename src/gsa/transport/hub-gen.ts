@@ -1,5 +1,6 @@
 import type { FessTrial } from './fess.ts';
 import { Run, type Session, type Outcome } from './run.ts';
+import { HubTrace } from './hub-trace.ts';
 import { HubGenerator } from './hub-generator.ts';
 import { HubPool, type RaceLedger, type Candidate } from './hub-pool.ts';
 import { approach, type Slice, type Segment } from './slices.ts';
@@ -28,6 +29,8 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
   if (w.solved(w.start.boxes)) return run.win([]);
   const s = run.stats,
     e = s.extra;
+  const trace = cfg.trace && !cfg['hub-gen-only'] ? new HubTrace(run) : undefined;
+  const generationCap = () => run.lease.bytes * (cfg['hub-gen-cap'] > 0 ? cfg['hub-gen-cap'] : 0.5);
   const gen = new HubGenerator(w, cfg, t.end),
     pool = new HubPool(gen, t.shared);
   t.onPool?.(pool);
@@ -57,8 +60,7 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
       if ((steps++ & 31) === 0) {
         if (performance.now() >= end) break;
         if (t.stopped?.()) return run.end('canceled');
-        const cap = cfg['hub-gen-cap'] > 0 ? cfg['hub-gen-cap'] : 0.5;
-        if (fixed() > run.lease.bytes * cap || reserved() > run.lease.bytes) {
+        if (fixed() > generationCap() || reserved() > run.lease.bytes) {
           gen.full = true;
           break;
         }
@@ -86,6 +88,7 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
   }
   function drop(i: number, c: Commitment, why: string) {
     const { candidate, front } = c;
+    trace?.update(candidate, front, why);
     pool.drop(candidate, front.bestOn / w.goals.length);
     t.onWindow?.(candidate, front, why);
     front.close();
@@ -139,13 +142,16 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
       const start = performance.now(),
         previous = gen.expanded;
       pool.harvest(!round ? 1500 : pool.revisiting ? 500 : lastRound / 20, run.deadline);
+      if (trace) trace.scan += performance.now() - start;
       for (let i = 0; i < active.length; i++) {
         if (active[i] || (i && (!active[0] || active[0].window === window))) continue;
+        const began = trace ? performance.now() : 0;
         const injected = injections.shift();
         if (injected) pool.nominated++;
         const candidate: Candidate | undefined = injected
           ? { id: -1, tier: 0, cut: 0, pinned: 0, trapped: 0, distance: 0, pocket: false, signature: '' }
           : pool.nominate();
+        if (trace) trace.nominate += performance.now() - began;
         if (!candidate) continue;
         const target = injected ?? gen.endpoint(candidate.id);
         const front = approach(run, target, {
@@ -158,6 +164,7 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
         active[i] = { candidate, front, window, reached: false };
         run.count('hub_committed');
         if (candidate.pocket) run.count('hub_enclosed');
+        trace?.commit(candidate, gen.nodes[candidate.id]?.blocked ?? -1, target.actions.length);
         t.onCommit?.(candidate, target);
       }
       let forward = 0,
@@ -174,9 +181,11 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
           reserved(c),
         );
         forward += race ? front.ms - before : unit / 4;
+        trace?.update(candidate, front);
         e.hub_best_on = Math.max(e.hub_best_on ?? 0, front.bestOn);
         if (!c.reached && front.bestOn >= w.goals.length) {
           run.count('hub_reached');
+          e.hub_first_reach_ms ??= Math.trunc(performance.now() - run.started);
           c.reached = true;
         }
         if (out?.route || out?.end === 'canceled') {
@@ -276,5 +285,6 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
       hub_nominated: pool.nominated,
     });
     for (const c of active) c?.front.close();
+    trace?.finish(pool, generationCap(), run.ending);
   }
 }

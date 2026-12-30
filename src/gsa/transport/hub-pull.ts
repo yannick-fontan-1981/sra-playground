@@ -1,4 +1,5 @@
 import { Run, type Session, type Outcome } from './run.ts';
+import { phaseOf, raceTrace } from './hub-trace.ts';
 import { Slice, sameGoal, approach } from './slices.ts';
 import { endpoint, type FessTrial } from './fess.ts';
 import { Strata, better, stratify, inverseStyle, revivalSeed } from './strata.ts';
@@ -80,6 +81,7 @@ export function* hubPull(w: World, cfg: Resolved, t: Alternation = {}): Session 
   const shared = t.shared ?? ledger();
   const layers = new Strata(cfg['hub-race-sig'] === 1);
   const attempts: Attempt[] = [];
+  let last: ReturnType<typeof phaseOf>;
   const peers: Perimeter[] = [];
   const pull: FessTrial = {
     ...t,
@@ -149,6 +151,7 @@ export function* hubPull(w: World, cfg: Resolved, t: Alternation = {}): Session 
             race ? Infinity : performance.now() + tick * ratio,
             reverse.used,
           );
+          if (cfg.trace) last = phaseOf(base) ?? last;
           fwd += base.ms - time;
           run.count('race_base_exp', base.work - before);
           if (stop(out)) return finish(out!, 1);
@@ -211,6 +214,7 @@ export function* hubPull(w: World, cfg: Resolved, t: Alternation = {}): Session 
         shared.mark(key, gain);
       } finally {
         front.close();
+        if (cfg.trace) last = phaseOf(front) ?? last;
       }
       if (stats.work === charge && reverse.end && (!base || base.end) && attempts.every((x) => x.finished))
         break;
@@ -228,5 +232,6 @@ export function* hubPull(w: World, cfg: Resolved, t: Alternation = {}): Session 
     stats.nodes = stats.work - reverse.work || reverse.work;
     reverse.close();
     base?.close();
+    if (cfg.trace) raceTrace(run, reverse, last, race);
   }
 }
