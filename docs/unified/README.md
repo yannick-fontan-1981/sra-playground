@@ -15285,3 +15285,30 @@ Figer sur l'exemple 1 le premier chemin concluant le plus court, en dernière é
 **Où l'élargissement s'arrête.** Sur les 226 couples, les chemins choisis n'emploient que 88 producteurs distincts, 93 destinataires, 42 fiches comme intermédiaire et 16 méthodes terminales. Ces groupes se recouvrent. Le total de 593 se décompose en 212 paires déjà directement reliées et 381 supplémentaires. Pour ces dernières, 380 n'ont aucun raccord direct de même rôle et représentation, et une seule n'avait pas de seconde valeur exploitable en direct. Enlever séparément un maillon intérieur interdit le raccord dans les 559 essais. On n'a donc **aucune** preuve ici de réparation d'un raccord direct lisible mais indifférent. Un chemin différent qui réussissait aussi à l'étape 1 permettrait de récupérer six choix en échec à l'étape 2, constat rétrospectif.
 
 L'abandon du contrôle de domaine ferait monter de 786 à 1 707 les chemins transmettant une différence, au prix de valeurs sans justification. Le calcul porte sur deux exemples symboliques connus par contrat. Il ne prouve ni la validité des correspondances numériques, ni l'indépendance des variantes apparentées, ni un transfert natif. U493 mesure séparément les interventions temporelles publiques pendant le calcul de ces compositions.
+
+<a id="roles-a-relier"></a>
+### U495 · De quelle différence l'opération suivante peut-elle se servir ?
+
+[Protocole](evidence/U495a-protocol.json) · [Calcul inverse](../../src/gsa/factors/role-mediators.mjs) · [Essais](../../scripts/unified/restore-distinction.mjs) · [Résultats](evidence/U495b-contexts.json) · [Témoins](evidence/U495b-contexts.json.gz) · [Contrôles](../../tests/unified/role-mediators.test.mjs)
+
+**Principe.** Pour une opération A, imaginer une variation de l'entrée et calculer ses deux effets. Pour B, chercher deux entrées qui donneraient des réponses différentes sans avoir décidé laquelle est souhaitable. Décomposer chaque paire en ce qui apparaît, ce qui disparaît et ce qui persiste. Pour chaque groupe, existe-t-il une attribution injective des participants de A aux rôles de B ? Proposer le changement le plus économique. Si le groupe commun de B est plus grand, essayer de maintenir simultanément les éléments supplémentaires. Un même élément ne peut pas changer de rôle entre les deux branches.
+
+Indexer une fois les paires discriminantes de B par leurs trois cardinalités. Pour une paire de A, les deux cardinalités de changement doivent coïncider. Seule celle des invariants peut augmenter. Donner la priorité aux correspondances conservant les noms au sein de chaque groupe. Toute autre correspondance devrait changer au moins les noms absents et ajouter au moins la même différence de taille du groupe commun. À coût égal, choix lexical reproductible. La simplicité d'une attribution ne la rend pas vraie.
+
+**W109 vers W066.** Sur les entrées [1, 4] et [1, 2], W109 ôte 1, ajoute 2 et 3 et conserve 4 lorsqu'il est présent. Les sorties [2, 3, 4] et [2, 3] donnent toutes deux [6] dans W066. En posant que le 4 conservé pourrait jouer le rôle du 1 visé par W066, on obtient [1, 2, 3] et [2, 3], puis [5, 6] et [6]. Dans le deuxième exemple W109 n'ajoute plus 3. L'interprétation inchangée expose toujours la différence. Les numéros sont des symboles locaux.
+
+| Raccords d'ensembles donnant une même sortie dans U494 | 207 d'origine | 226 actuels |
+| --- | ---: | ---: |
+| Candidats directs indifférents | 74 | 103 |
+| Une nouvelle correspondance rend les réponses différentes à entrées fixées | 53 | 68 |
+| Dont une substitution unique suffit | 48 | 62 |
+| Dont une seule solution au coût minimal en comptant les choix d'entrée | 11 | 14 |
+| Dont réponses concurrentes au même coût pour les deux entrées choisies | 24 | 30 |
+| Interprétation fixe, mêmes entrées, le deuxième exemple donne une distinction | 26 | 31 |
+| Et la communication littérale reste lisible et indifférente | 26 | 28 |
+| Dont au moins une des deux lois a changé | 5 | 7 |
+| Lois changées parmi les réparations à reproduire | 32 | 47 |
+
+Le deuxième essai conserve aussi les interprétations partielles. Si un participant sans attribution intervient, suspendre la prévision. Ainsi la mesure la plus exigeante ne réussit que pour **7 sur 47**. En autorisant un autre choix de départ du deuxième exemple, 26 des 68 raccords distinguent une nouvelle paire qui serait encore indifférente littéralement. Le principe terminal a accepté les 68 contrastes proposés isolément en respectant le budget. Aucun succès ne nécessite ici l'ajout d'un contexte constant, bien que cette nécessité existe sur le cas construit des tests. Aucun bénéfice indépendant attribué à cette opération.
+
+**Autres cas et limites.** Sur les 440 raccords d'ensembles de départ, 126 transmettaient déjà une différence. Sur 211 qui manquaient d'une comparaison lisible, 145 admettent maintenant deux réponses différentes. Ce décompte est distinct des 68. La bibliothèque des 100 destinataires comporte 49 914 paires orientées après 1 902 simulations de sous-ensembles. Des réponses différentes ont servi à concevoir les correspondances. Ces réponses ne constituent donc pas une validation. Pour départager les hypothèses, il faudra une option dont la conséquence soit visible indépendamment de la construction, et envisager aussi que le lien supposé soit absent.

@@ -1,0 +1,12 @@
+{
+  "phase": "U495",
+  "question": "When compatible operations have no joint consequence, what intermediate transformation on roles and background conditions would let a difference pass?",
+  "population": "All 440 direct set links with distinct source provenance in U494, with a separate count for both endpoints in the original 207. No use of game data or failures. Algebraic hypotheses only.",
+  "procedure": [
+    "For the two observed outputs of one simulated producer under one unchanged law at two admissible inputs, partition participants into left-only, right-only and shared. On the receiver enumerate the subsets of its admitted alphabet (at most seven symbols) and the pairs on which its fixed law gives different visible answers. Index by the same three cardinalities. Never use a desired answer.",
+    "Construct a single injective correspondence preserving the two directional differences. Include optional constant context, the same additional target participants on both sides, disjoint from mapped symbols. Minimize the number of participant names replaced plus constants introduced, then lexicographic ties. No names outside the local domains. Recheck the outputs by evaluation rather than counting renamings. Preserve one fixed mapping per witness. Cost tied mappings may be ambiguous. An invention is not a claim of physical access.",
+    "For repairs first require the direct communication of the exact same source change to be readable and identical at both ends of the target experiment. Separately count making previously inadmissible values usable. Measure the four settings (literal, only injection, only context, both). Do not count a non-readable direct setting as a changed material consequence. Count joint necessity in strict readable controls separately. Keep distinction between one witness and absence of either simpler solution for the whole pair.",
+    "Freeze the lowest cost material repair (or if there is none, the one filling an unavailable input) from the first example only. Check its exact source intervention and exact binding against the second example with no implicit extension on previously unknown names, and try the existing binding at the second example's own starting point separately. Verify that the terminal principle accepts an affordable contrast and revises both ways, not a claim to have learned when to perform it. No automatic change to the pilot."
+  ],
+  "maxSymbols": 7
+}
