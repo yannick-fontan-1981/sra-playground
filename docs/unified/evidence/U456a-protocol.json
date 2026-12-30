@@ -1,0 +1,13 @@
+{
+  "phase": "U456",
+  "question": "What becomes expressible when the input and the rule of a symbolic relation both become variables, beyond the two supplied examples?",
+  "scope": "Finite symbolic teaching exercises for all current model and principle pairs. Run the same interpreter and the existing investigation method. No external game data or credit. Keep the observed endpoints and all new hypothetical outcomes distinct.",
+  "operations": [
+    "Generate small variations from each supplied example independently. Keep the meaning of the domain: manipulate set membership, bag multiplicity, tuple position, local quantities, individual relations, supports, resources or ordered clauses. No input into the scientific selector is chosen by inspecting a failed evaluation.",
+    "Cross an input change with a change to the law. Test the four cells using the original relation. Record undefined calculations as open, not as an empty observation. Group by exact material consequence and then by observable properties. Count unique effects absent under *any* single change in the declared domain, not just a novel pairing of old results.",
+    "Distinguish emergent elementary facts from a new tuple of existing facts. Record cases where both isolated changes were invisible. A novel outcome can be desirable, neutral or harmful. Do not give the inventor any target or the outcome of a hidden trial.",
+    "For each pair of rules indistinguishable on the reference input, ask the registered investigation method which other input would make a difference. A method may abstain. Require a valid changed observation and verify that the blind selector can refute either rival when the other law supplies the measurement.",
+    "Keep the scope of these tests explicit: no test demonstrates that a model applies in an unseen world. A complementary experiment must bind the same terms to the native observations of already admitted games and then retest a blind policy."
+  ],
+  "baseline": "Two fixed examples per card. Single changes compare against the union of changes from both anchors, including original endpoints. Aligned copies of the same observation count once per card. Totals across cards are not a global vocabulary size."
+}

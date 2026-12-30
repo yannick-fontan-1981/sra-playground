@@ -14502,3 +14502,29 @@ Les [trois](../../scripts/unified/substitute-preparations.mjs) [expériences](..
 | 226 au total | 205 | 196 | 189 | 186 | 182 | 147 | 126 |
 
 [Méthode](../../scripts/unified/family-activity.mjs). L’instrument compte uniquement les appels aux emplacements de code. Trente fiches historiques désignent la même fonction pour les deux côtés. Certaines fonctions sont aussi partagées entre plusieurs fiches. Sur 16 541 gestes, 9 029 englobent deux fonctions distinctes d’un même couple historique avant émission de l’action. Un appel peut vérifier une condition et s’abstenir. Ces comptes ne montrent ni exécution de la variation exacte du laboratoire, ni échange d’un même fait entre organes, ni attribution d’une victoire. Le test sans instrument contrôle l’absence de perturbation observée sur le panel.
+
+<a id="entree-et-regle"></a>
+### U456 · Faire varier ensemble la situation et la règle qui lui donne son sens
+
+**Exemple de W034.** Un élément A est sélectionné. L’action « choisir B » rend B actif. Deux règles expliquent cette observation. La première maintient B actif à chaque sélection de B. La seconde l’éteint s’il est déjà sélectionné. Refaire seulement le calcul en partant de B maintient B actif avec la première règle. Imaginer seulement la seconde règle en partant de A conduit aussi à B. C’est en croisant les deux changements que le nouvel effet apparaît, une sélection vide. On obtient une expérience qui départage les deux règles, sélectionner B alors que B est déjà actif. Cette distinction provient des conséquences possibles des hypothèses. Aucune cible de victoire n’est fournie à l’inventeur.
+
+**Ce qui se généralise.** Le [générateur](../../src/gsa/factors/relation-neighbours.mjs) distingue les relations de quantité, d’appartenance, d’ordre, de multiplicité et de position. Il propose des modifications typées des entrées et des lois. Par exemple, retirer un membre, varier une quantité, déplacer une limite, changer l’ordre de deux clauses ou dissocier une relation de son support. La [table de relation](../../src/gsa/factors/open-relations.mjs) reçoit une fonction quelconque sur un domaine fini et conserve toutes les réponses compatibles et toutes les inconnues. Avant de demander quelle réponse on veut, elle énumère ce que chaque combinaison pourrait produire. Une question sur un résultat peut ensuite remonter à un moyen et à une condition.
+
+**[Protocole](evidence/U456a-protocol.json) et [contrôle](../../scripts/unified/independent-arguments.mjs).** Chaque fiche a deux exemples. On exige qu’un effet attribué à la combinaison soit absent de l’union de **toutes** les modifications isolées explorées sur les deux exemples, et que les quatre contrôles soient calculables. Une réponse absente, un ensemble vide et un résultat défavorable sont différents. Les compteurs d’effets sont dédoublonnés à l’intérieur de chaque fiche. Ils peuvent inclure la même idée dans deux fiches. Une loi ou un état proposé n’est pas nécessairement physiquement atteignable.
+
+| [Indicateur](evidence/U456b-interactions.json) | Sur 207 historiques | Fiches concernées | Sur 226 actuelles | Fiches concernées |
+| --- | ---: | ---: | ---: | ---: |
+| Calculs des projections symboliques | 84 227 | 207 | 87 805 | 226 |
+| Réponses indéterminées | 430 | 10 | 482 | 13 |
+| Carrés comparatifs complets | 70 934 | 207 | 73 695 | 226 |
+| Résultats accessibles avec les changements isolés, exemples inclus | 2 409 | 207 | 2 556 | 226 |
+| Résultats supplémentaires exigeant les deux changements dans ce domaine | 2 296 | 146 | 2 402 | 157 |
+| Dont au moins une propriété élémentaire inédite | 643 | 95 | 699 | 105 |
+| Dont aucun des deux changements ne modifie seul l’observation initiale | 25 | 17 | 30 | 22 |
+| Effets sans carré complet justificatif | 3 | 2 | 3 | 2 |
+| Règles concurrentes donnant la même réponse de départ | 4 347 | 177 | 4 536 | 192 |
+| Expériences discriminantes choisies et vérifiées dans les deux sens | 1 918 | 152 | 1 996 | 165 |
+
+**Lecture.** Les 2 402 résultats nouveaux couvrent 21 des 22 familles. Parmi eux, 699 introduisent une valeur de position, un membre ou une cardinalité absente des observations isolées. Les autres recombinent des propriétés déjà rencontrées. Sur les 30 résultats qui exigent de croiser deux changements séparément invisibles, 14 ont aussi un fait élémentaire inédit. Les 16 méthodes du registre interviennent dans le dispositif. Pour les 1 996 rivalités séparables, la méthode associée à la fiche a proposé une expérience informative. L’examinateur a fourni successivement chacun des deux résultats prédits puis une lecture absente, et contrôlé le refus sans budget. Les 61 fiches sans épreuve discriminante incluent 34 fiches sans règle concurrente indiscernable au départ dans le voisinage essayé, et 27 où les nouvelles entrées ne suffisent pas à séparer les concurrentes.
+
+**Portée.** Ces calculs utilisent les 22 projections symboliques et le choix d’expérience de chaque fiche. Ce ne sont ni 2 402 stratégies exécutées en jeu ni 226 programmes natifs complètement élargis. [53 tests ciblés](../../tests/unified/open-relations.test.mjs) passent avec les contrôles de relations finies et de liaison. Pour le transposer en jeu, il faut identifier les points où deux circonstances encore confondues ont des conséquences différentes pour une même suite et tester si l’agent sait les départager avant le geste.
