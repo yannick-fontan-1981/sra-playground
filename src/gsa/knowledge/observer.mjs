@@ -40,8 +40,25 @@ function calculators(cost,limit,joint,memory){
   };
 }
 
+// Existential feasibility only. No control, rank or path escapes this query.
+// Each extension under one interpretation consumes another branch.
+function withinTwo(value,capacity,cost,limit){
+  const goal=capacity.map(n=>[n]);
+  const possible=(r,v)=>completion(r,v,goal).kind!=='refused';
+  if(value.some(t=>possible(t.r,t.vectors)))return 'within-one';
+  for(const {r,contact:{i,active,values}} of value){
+    for(const j of active){
+      if(i===j)continue;
+      if(cost.branches>=limit)return 'budget';
+      cost.branches++;
+      if(possible(r,project(r,values,[i,j])))return 'within-two';
+    }
+  }
+  return 'refused';
+}
+
 // The sensor and memory are private to this reader. Nothing is attached to the pilot.
-export function observer({catalog=compile(),limit=32,joint=true,memory=true,local=false,restore=false}={}){
+export function observer({catalog=compile(),limit=32,joint=true,memory=true,local=false,restore=false,horizonTwo=false}={}){
   if(!Number.isInteger(limit)||limit<0||limit>32)throw Error('AC branch budget');
   let episode={},serial=0,ids=new Map(),pending,last=-1;
   const stats={...signCounts(),restored:0};
@@ -91,6 +108,9 @@ export function observer({catalog=compile(),limit=32,joint=true,memory=true,loca
           // A hypothetical saturation goal, as in visibleDemand. Never infer credit.
           saturation:completion(r,vectors,q.capacity.map(n=>[n])).kind
         }))});
+    }
+    if(horizonTwo)for(const {reading,q,value} of pending.tests){
+      readings.find(t=>t.reading===reading).reach=withinTwo(value,q.capacity,cost,limit);
     }
     return {id,cost,readings:structuredClone(readings),empty:views.length?undefined:!observe?'observe':
       !menu.includes(6)?'no click':pending.depleted?'sensor limit':'no available reading'};

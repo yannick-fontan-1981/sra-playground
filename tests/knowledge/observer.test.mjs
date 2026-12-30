@@ -98,3 +98,14 @@ test('waiting is not a ban on measuring a fixed command',()=>{
     }
   }
 });
+
+test('two-command feasibility changes after one peer measurement, with a separate budget outcome',async()=>{
+  const {examine}=await import('../../scripts/knowledge/horizon.mjs');
+  const {observations,summary}=examine('retainedWait');
+  assert.equal(summary.peer,16);
+  assert.equal(summary.unresolved,4);
+  assert.equal(summary.feasibility,2);
+  assert.deepEqual(observations.filter(t=>t.feasibility).map(t=>[t.code,t.id,t.peer,t.with,t.without]),
+    Array(2).fill(['RLAI',16,true,'refused','within-two']));
+  assert.equal(observations.filter(t=>t.peer&&!t.comparable).length,2);
+});
