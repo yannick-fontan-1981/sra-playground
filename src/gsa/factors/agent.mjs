@@ -122,6 +122,7 @@ import {checkSites} from './site-roles.mjs';
 import {Prospects} from './prospects.mjs';
 import {Spatial} from './spatial.mjs';
 import {Forecaster} from './forecaster.mjs';
+import {EffectQuestions,questionCounts as effectQuestionCounts} from './effect-questions.mjs';
 import {transition} from './changes.mjs';
 import {bindRepair,reviewRepair,repairControl,afterReturn} from './restoration.mjs';
 import {family,vocabulary} from './interaction.mjs';
@@ -411,6 +412,12 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    monitorEffect:!!checkpoint.monitorEffect&&!cut.includes('monitoreffect'),
+    seekEffect:!!checkpoint.seekEffect&&!cut.includes('seekeffect'),
+    expandEffect:!!checkpoint.expandEffect&&!cut.includes('expandeffect'),
+    actEffect:!!checkpoint.actEffect&&!cut.includes('acteffect'),
+    exploreEffect:!!checkpoint.exploreEffect&&!cut.includes('exploreeffect'),
+    singleEffect:!!checkpoint.singleEffect&&!cut.includes('singleeffect'),
     readAssignmentGate:!!checkpoint.readAssignmentGate&&!cut.includes('readassignmentgate'),
     learnProtected:!!checkpoint.learnProtected&&!cut.includes('learnprotected'),
     retainProtected:!!checkpoint.retainProtected&&!cut.includes('retainprotected'),
@@ -841,6 +848,10 @@ export class Reasoner{
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
+    if(options.monitorEffect&&this.predictor.experiments)
+      this.effectQuestions=new EffectQuestions(this.stats.effectQuestions=effectQuestionCounts(),
+        {generate:options.seekEffect,expand:options.expandEffect,single:options.singleEffect,
+          act:options.actEffect,explore:options.exploreEffect});
     if(options.forecastParticipants)this.participantStudy=new ParticipantStudy({tree:participantPrior,
       stats:this.stats.participantStudy=participantCounts(),apply:options.applyParticipants,individual:options.singleParticipant});
     if(options.readPaid)this.paid=new PaidInquiry({models:roleMenus,stats:this.stats.paidInquiry=paidCounts(),
@@ -979,7 +990,7 @@ export class Reasoner{
     }
   }
   boundary(){
-    this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
+    this.transactions?.boundary();this.revision?.boundary();this.predictor.boundary();this.effectQuestions?.boundary();this.space?.boundary();this.sequence?.boundary();this.delivery?.boundary();this.study?.boundary();
     this.circuits?.boundary();
     this.edits?.boundary();
     this.debate?.boundary();
@@ -1449,6 +1460,13 @@ export class Reasoner{
       handover||learnedTest||semantic?.proof.switched||finishing?.proof.changed||responseChoice?.proof.switched||
       conditional?.proof.switched||signalTrial?.proof.changed||likeness?.proof.switched||pulse?.proof.switched);
     if(participantChoice)plan={...participantChoice.choice,bodies:plan.bodies,options:plan.options,margin:participantChoice.proof.gain};
+    const request=this.effectQuestions?.consider(s.raw??s,plan,open,left,tried,actualInput,
+      this.predictor.experiments.history,!!(!open||participantChoice||paidChoice||reuseChoice||linked||orderPair||
+        creditChoice||requirement||encounter||receiver||echo||departure||vote||handover||learnedTest||
+        semantic?.proof.switched||finishing?.proof.changed||responseChoice?.proof.switched||conditional?.proof.switched||
+        signalTrial?.proof.changed||likeness?.proof.switched||pulse?.proof.switched));
+    if(request&&request.choice!==plan)
+      plan={...request.choice,bodies:plan.bodies,options:plan.options,margin:plan.margin};
     const c=plan.command,a=action(c);
     const review=this.recoveryWindow?.propose(plan,actualInput(c,plan));
     if(this.stats.marginals&&plan.course){
@@ -1588,6 +1606,7 @@ export class Reasoner{
     if(this.options.readAssignmentGate&&this.roleFit?.gate)
       question.assignmentGate={...this.roleFit.gate,inventory:knownInventories,waiting,
         offered:!!fitRoles,authorized:!!cohort?.proof?.assignment};
+    if(request)question.effectRequest=request.proof;
     if(vote)question.debate=vote.proof;
     if(departure)question.recurrence=departure.proof;
     if(handover)question.routeAuthority=handover.proof;
@@ -1697,7 +1716,7 @@ export class Reasoner{
       this.last={method:p.host,exact,prospects:this.prospects.observe(null,ref,false)};
       this.directions?.interrupt();
       this.selector?.interrupt();
-      this.predictor.boundary(true);
+      this.predictor.boundary(true);this.effectQuestions?.boundary();
       this.stats.restored+=Number(exact);
       return exact?'restored':'changed';
     }
@@ -1757,6 +1776,7 @@ export class Reasoner{
       p.localEffect&&opKey(p.effectInput)===opKey(observedInput)?p.localEffect:undefined);
     this.circuits?.observe(observedInput,next.rows,o.available_action_refs.map(x=>Number(x.slice(6))),credit,o.state==='GAME_OVER');
     const measured=o.state==='NOT_FINISHED'?event:undefined;
+    const effectAnswer=this.effectQuestions?.observe(observedInput,measured?.public?.facts,credit,ref);
     const pulse=e.pulse?.observe(measured,opKey(observedInput),p.pulse,credit);
     this.addresses?.observe(p.s.raw??p.s,observedInput,measured,credit);
     const signalTest=e.signalTests?.observe(measured,observedInput,p.signalTrial,credit);
@@ -1871,7 +1891,7 @@ export class Reasoner{
     const completed=report(e,p.plan.completion,n,credit,ref,p.c);
     if(this.stats.operationEvidence&&naming&&!p.meaning.key)
       controlEvidence(this.keyStudy,completed,this.stats.operationEvidence);
-    this.last={...signalTest&&{signalTest},...likeness&&{likeness},...pulse&&{pulse},...continuationTest&&{continuationTest},...accessChanges&&{accessChanges},...futureChoice&&{futureChoice},...opportunity&&{opportunity},...deferred&&{deferred},...criterion&&{criterion},...commandReading?.turns&&{turns:commandReading.turns},...naming&&{naming},...planRecord&&{planRecord},...branchResult&&{branchResult},...orderResult&&{orderResult},...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
+    this.last={...effectAnswer&&{effectAnswer},...signalTest&&{signalTest},...likeness&&{likeness},...pulse&&{pulse},...continuationTest&&{continuationTest},...accessChanges&&{accessChanges},...futureChoice&&{futureChoice},...opportunity&&{opportunity},...deferred&&{deferred},...criterion&&{criterion},...commandReading?.turns&&{turns:commandReading.turns},...naming&&{naming},...planRecord&&{planRecord},...branchResult&&{branchResult},...orderResult&&{orderResult},...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }
