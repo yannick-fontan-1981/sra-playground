@@ -102,7 +102,7 @@ export function* reverse(w: World, cfg: Resolved, t: ReverseTrial = {}): Session
   const rng = randomSequence(BigInt(s.phase) * 0x9e3779b97f4a7c15n + 0x2545f4914f6cdd1dn);
   const jitter = Int32Array.from(near, (d) => (d > 0 && s.phase > 0 ? rng(8 * s.phase) : 0));
   const cost = Int32Array.from(near, (d, i) => 8 * d + jitter[i]!);
-  const db = new Records(w, valid, cfg.compact);
+  const db = new Records(w, valid, cfg.compact, 2, true);
   const q = schedule(cfg, run);
   const walk = new Walk(w),
     childWalk = new Walk(w);

@@ -13,6 +13,8 @@ function verify(layout, masks, sample = 1) {
   for (const occupied of masks) {
     const reference = layout.score(occupied, true);
     const incremental = roomPairs(layout, occupied, usage);
+    const standard = layout.changing(occupied);
+    assert.equal(standard.parent, layout.score(occupied));
     const selected = layout.changing(occupied, true);
     assert.equal(incremental.parent, reference);
     assert.equal(selected.parent, reference);
@@ -27,6 +29,11 @@ function verify(layout, masks, sample = 1) {
         const expected = layout.score(changed, true);
         assert.equal(incremental.child(changed, from, to), expected, `pair update at ${from} -> ${to}`);
         assert.equal(selected.child(changed, from, to), expected);
+        assert.equal(
+          standard.child(changed, from, to),
+          layout.score(changed),
+          `component score at ${from} -> ${to}`,
+        );
         changed[to] = 0;
         moves++;
       }
@@ -106,4 +113,26 @@ test('Cold per-room accelerators are periodically reconsidered', () => {
   assert.equal(costs.worthwhile(1), true);
   costs.hit[0] = 24;
   assert.equal(costs.worthwhile(0), true);
+});
+
+test('Opening and splitting a corridor restores every unrelated component before the next sibling', () => {
+  const w = new World(
+    readGrid([
+      '@   #    #   *',
+      '    #    #    ',
+      '              ',
+      '    #    #    ',
+      '## #### #### #',
+      '              ',
+      '## #### #### #',
+      '    #    #    ',
+      '    #    #    ',
+      '              ',
+      '    #    #    ',
+    ]),
+    false,
+  );
+  const layout = new Rooms(w);
+  assert.ok(layout.groups.length >= 4);
+  assert.ok(verify(layout, samples(w, 6), 5).moves > 1600);
 });
