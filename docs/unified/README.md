@@ -14461,3 +14461,31 @@ Les [trois](../../scripts/unified/substitute-preparations.mjs) [expériences](..
 [Comparaisons prévues](evidence/U455a-protocol.json). `argumentstudy` observe, `bindarguments` applique, `expandarguments` intervient dès la première absence d’effet ou le retour d’une même proposition refusée. `linkarguments` essaie aussi l’intention initiale comme destination possible de la préparation. La version courante de référence reste U447z. Seule une amélioration autonome sans recul peut la remplacer.
 
 **Contrôles.** 107 tests ciblés passent, dont les [tests de retour et d’attribution](../../tests/unified/open-argument.test.mjs). `bindarguments` rejoue les six niveaux de DC22 en 524 gestes depuis la première image. Une proposition substituée sans effet visible. Ce contrôle vérifie la conservation du parcours de développement en score et coût. Il n’attribue aucune nouvelle réussite à ce mécanisme.
+
+<a id="moyens-interchangeables"></a>
+### U455g · Qu’est-ce qui peut remplacer une préparation ?
+
+[U452b](evidence/U452b-substitutions.json). Un problème par niveau sur le corpus initial de 60 jeux. Une suite imposée d’un geste pour 21 problèmes, de deux pour 26 et de trois pour 353. Dans chaque cas, la suite seule avait échoué. On rétablit le même préfixe et on essaie les commandes du menu, en vérifiant séparément le témoin historique lorsque celui-ci manque.
+
+* 2 828 propositions dans les menus, dont 225 correspondent au geste historique. 52 des 2 603 autres propositions gagnent, une avant le terme prévu. 11 essais empêchent d’aller au bout. 44 situations permettent un autre geste. Quatre d’entre elles, dans quatre univers, conduisent à une victoire à l’échéance avec une image intermédiaire différente.
+* 254 menus sur 400 contiennent une préparation gagnante. Pour 175 situations le geste initial manque au menu. 29 peuvent être résolues par une autre préparation proposée. Pour 146, aucun classement de cette liste ne peut suffire. La distinction entre « non proposé » et « mal sélectionné » est donc expérimentalement observable.
+* Le contrôle a payé 165 820 opérations, dont 11 413 en branches, 134 649 répétitions, 9 165 tentatives de retour et 10 593 gestes sources. 8 632 annulations et 95 redémarrages confirmés, 890 reconstructions. Une différence de pixels ne suffit pas à identifier une différence de mécanisme.
+
+[U453b](evidence/U453b-conditions.json). Classements sur les mêmes questions. Les 400 positions ont été conservées y compris lorsqu’aucune proposition ne gagne. Une seule réponse par question avec partage des ex æquo. Les préférences transférées sont apprises sur les groupes U28 extérieurs. Le contrôle local bénéficie des essais contradictoires payés pour les niveaux antérieurs. Il s’agit d’une mesure de laboratoire.
+
+| Moyen de départager les options | Avant de tester B | Après une réponse de chaque B |
+| --- | ---: | ---: |
+| Nombre de choix examinés | 2 828 | 2 825 |
+| Questions où une réussite est atteignable | 254 | 254 |
+| Tirage uniforme | 47,48 | 47,53 |
+| Répéter le premier geste de la suite si disponible | 113,125 | 113,41 |
+| Relation au premier geste, transfert | 76,75 | 138,00 |
+| Relations à tous les gestes, transfert | 86,50 | 124,50 |
+| Avec projection des contacts, transfert | 113,50 | 134,50 |
+| Relation au premier geste, local | 103,93 | 115,38 |
+| Relations à tous les gestes, local | 97,70 | 113,30 |
+| Avec projection des contacts, local | 111,20 | 116,80 |
+
+**Conclusion.** Avant la première réponse, la projection gagne 41 crédits espérés et en perd 40,625 face à la répétition. Cela ne justifie pas une priorité générale. Après observation, trois commandes qui sortent immédiatement de l’état en cours sont écartées. Sur les 175 problèmes sans la commande initiale, la relation au premier geste après B atteint 16,5 sur les 29 crédits accessibles, contre 3,5 avant B. L’information de l’effet intermédiaire est utile dans cette comparaison. Obtenir toutes les réponses coûte des gestes et l’expérience n’évalue pas le rendement d’une exploration autonome. [Reconstruction](../../tests/unified/continuation-evidence.test.mjs) des 400 suites, du groupe de provenance, des votes et de chaque choix.
+
+**État du pilote.** Sur la version [U455d](https://github.com/yannick-fontan-1981/sra-playground/commit/c223bdb2fafdb77dc7e59bd26bb9984454e25eb0), les trois premiers témoins conservent leurs 21 niveaux et les 173 actions ont été rejouées. Cette vérification est indépendante du classement rétrospectif.
