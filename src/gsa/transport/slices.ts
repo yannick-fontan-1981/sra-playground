@@ -70,7 +70,7 @@ export class Slice {
       }
     }
   }
-  *advance(quota: number, until: number, reserved = 0): Segment {
+  *advance(quota: number, until: number, reserved = 0, interrupt?: () => boolean): Segment {
     if (this.end) return this.end;
     const { run } = this;
     this.stopAt = this.work + Math.min(quota, run.limit - run.stats.work);
@@ -96,13 +96,14 @@ export class Slice {
       if (run.trial.lease) {
         yield {
           stored: run.stats.bytes,
-          request: reserved + step.value.request,
+          request: reserved + step.value.request + run.verdicts.bytes,
           expanded: run.stats.work,
           witnesses: step.value.witnesses,
         };
         this.lease.mail.push(...run.lease.mail.splice(0));
       }
       now = performance.now();
+      if (interrupt?.()) break;
     }
     this.progress();
     return this.end;

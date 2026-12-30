@@ -19,6 +19,8 @@ export interface TransportProblem {
   stride?: number;
   /** Optional padded row count for rectangular interchange. */
   height?: number;
+  /** Floor positions written as '-' or '_' in an imported grid. */
+  alternateFloor?: readonly number[];
 }
 
 export function observeGraph(space: PushSpace, start: State): TransportProblem {
