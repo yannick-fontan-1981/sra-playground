@@ -1,0 +1,18 @@
+{
+  "phase": "U465",
+  "question": "Can a previous ending be understood as a condition on the rest of the world? Can a provisional goal be imagined before the first reward by extending an observed direction of change?",
+  "scope": "Only chronological public frames and observed level transitions, with no game label, remaining time, budgets, action index, source solution or next action. At most one final preparation in a teaching episode. Context predicts the preceding moment; it never receives a later frame to do so.",
+  "method": [
+    "Read existing scene measurements and world-local quantities for object types, material, contact, containment and support. Generate candidate predicates for observed values, relative to the opening, changes of direction, and count equalities within one kind of unit. Every observable count can be treated as a remainder. Every observed forward step can be extrapolated once and twice to a zero or an equality. These are imagined, falsifiable effects and do not require a known goal.",
+    "Independently derive hypotheses for when to use an ending by contrasting the scene two actions before a previous credit with every other scene in the same uninterrupted observed episode. Attribute one vote to each observationally distinct premise. Weight by selectivity. Keep votes from older episodes separate. A different level is free to contradict them. No untried action is judged unsuccessful. Discard cross-undo and cross-reset links.",
+    "Commit forecasts for all eligible frames before measuring. Compare constant, hypothetical boundary, before-credit global context, local counts, temporal context, equality relations, and their combination. Include a control based solely on matching the elapsed length of previous levels. Never use this control in a proposed policy.",
+    "Inspect ranking of moments inside each episode with top-one probability split uniformly over ties. This retrospective figure is a diagnostic upper selection setting, not a signal that an agent knows how long to wait. Separately evaluate first online triggers with no waiting for future scores. Quantify earlier actions selected, previous occurrence, eligibility, support, false calls, and initial-level performance. Later join native pair interventions to judge actual value."
+  ],
+  "limits": {
+    "window": 8,
+    "pairWidths": 24,
+    "history": 8,
+    "minimum": 2,
+    "threshold": 0.5
+  }
+}

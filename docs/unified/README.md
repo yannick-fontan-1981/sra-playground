@@ -14674,3 +14674,27 @@ L’indication du moment disparaît. L’agent observe 10 593 gestes sur les 60 
 | Premier geste fourni, deux exigences | 502 | 71 | 84 | 33 | 418 |
 
 Les deux contraintes ramènent les confirmations négatives observées de 122 à 28 dans le bras libre, au prix de 13 confirmations positives. Les 714 paires non observées peuvent contenir des parcours plus courts. Il faut les exécuter pour trancher. **Une limite d’amorçage subsiste.** En exigeant un résultat antérieur, le mécanisme est muet aux 727 occasions des premiers niveaux. Le raisonnement fondé sur les changements intermédiaires d’U462 peut, lui, démarrer sans victoire préalable. Coût de la lecture chronologique et des deux classements, 106,74 secondes CPU. [31 tests ciblés](../../tests/unified/anticipate-ending.test.mjs) réussis, dont les [retours et vérifications de nécessité](../../tests/unified/attempt-analogy.test.mjs).
+
+<a id="quand-agir"></a>
+### U465 · Chercher une condition dans le reste du monde
+
+[Protocole](evidence/U465a-protocol.json) · [Quantités](../../src/gsa/factors/evolving-measures.mjs) · [Conditions](../../src/gsa/factors/earlier-condition.mjs) · [Lecture](../../scripts/unified/read-moments.mjs) · [Résultats](evidence/U465b-moments.json) · [Prévisions figées](evidence/U465b-moments.json.gz)
+
+Rendre variable **la propriété du monde qui donne sa valeur à une action**. Le lien entre deux gestes peut être possible dès le départ et ne devenir décisif qu’après une transformation ailleurs. Conserver les 42 mesures géométriques existantes. Construire aussi des quantités par matière, forme, population, contact et inclusion. Prendre tour à tour chaque quantité pour un reste possible et chaque écart entre quantités comparables pour une relation à équilibrer. Prolonger un pas observé au moins deux fois lors des changements. Une série 6, 4, 2 suggère une disparition au pas suivant. Rien n’établit encore qu’elle soit souhaitable.
+
+Au cours de l’observation de 10 593 décisions dans 400 niveaux, 21 843 prévisions de franchissement d’une limite exacte à un ou deux gestes ont eu un horizon observable. La valeur prévue est effectivement atteinte avec un changement à ce moment-là 2 234 fois. Ce total inclut des prédicats corrélés et plusieurs conjectures par geste. La portée de la mesure est la prévision d’un événement concret. Le passage du niveau constitue une autre épreuve.
+
+Après un crédit, retenir les propriétés présentes deux gestes auparavant et sélectives par rapport aux autres moments de cet épisode. Grouper les propriétés qui étaient vraies exactement aux mêmes moments. Si elles divergent ensuite, leur poids se partage. Une annulation coupe la succession et les suffixes précédents ne sont pas artificiellement recollés. Les variables locales changent d’univers sans emporter leurs valeurs. Le témoin de durée est extérieur au moteur.
+
+| Indice | Bon moment classé premier sur 400, ex æquo pondérés | Dont seul en tête | Alertes en ligne au seuil 0,5 | Premier appel juste |
+|---|---:|---:|---:|---:|
+| Uniforme | 44,67 | 0 | 0 | 0 |
+| Même durée que des niveaux précédents | 55,20 | 34 | 192 | 32 |
+| Limite supposée dans deux gestes | 56,11 | 12 | 2 957 | 25 |
+| Mesures globales | 68,54 | 43 | 0 | 0 |
+| Quantités locales | 134,52 | 115 | 57 | 15 |
+| Égalités | 83,10 | 60 | 41 | 10 |
+| Évolution | 99,62 | 81 | 40 | 17 |
+| Moyenne des lectures disponibles | 121,87 | 108 | 8 | 5 |
+
+**Deux épreuves distinctes.** Les scores sont émis chronologiquement. Repérer ensuite le maximum de chaque niveau exige d’en connaître la fin. Un score uniforme rapporte alors 1 divisé par la longueur du niveau, y compris lors d’une absence de signal. En revanche, le premier franchissement du seuil est une alerte réalisable en partie. Sur les 340 niveaux suivants, les quantités locales obtiennent 123,14 places en tête contre 33,30 à score uniforme mais seulement 15 premières alertes justes. Sur les 60 premiers, la fermeture imaginée à deux gestes atteint 12,16 contre 11,37 à score constant. Elle déclenche 209 alertes et 5 premiers appels justes. Les quantités peuvent refléter un compteur visible. L’origine du signal, sa calibration et l’action à déclencher restent à tester. 101,44 secondes CPU et [38 contrôles ciblés](../../tests/unified/earlier-condition.test.mjs) réussis.
