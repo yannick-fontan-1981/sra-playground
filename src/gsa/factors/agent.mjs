@@ -5,6 +5,7 @@ import {consumerCounts} from './consumer-relations.mjs';
 import {ProjectedChoice} from './forecast-debate.mjs';
 import {RelativeEdits} from './relative-edits.mjs';
 import {PreferenceRecall} from './preference-recall.mjs';
+import {Prerequisites,prerequisiteCounts} from './prerequisites.mjs';
 import {commitmentCounts} from './experiment-memory.mjs';
 import {nearCounts} from './receiver-approach.mjs';
 import {contactCounts} from './contact-functions.mjs';
@@ -378,6 +379,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    discoverPreconditions:!!checkpoint.discoverPreconditions&&!cut.includes('discoverpreconditions'),
+    composePreconditions:!!checkpoint.composePreconditions&&!cut.includes('composepreconditions'),
     rememberExperiment:!!checkpoint.rememberExperiment&&!cut.includes('rememberexperiment'),
     examineApproach:!!checkpoint.examineApproach&&!cut.includes('examineapproach'),
     functionContacts:!!checkpoint.functionContacts&&!cut.includes('functioncontacts'),
@@ -651,6 +654,9 @@ export class Reasoner{
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
+    if(options.discoverPreconditions||options.composePreconditions)this.prerequisites=new Prerequisites({
+      counts:this.stats.prerequisites=prerequisiteCounts(),probe:options.discoverPreconditions,compose:options.composePreconditions
+    });
     if(options.effectInquiry){
       this.encounters=new EffectInquiry(encounters,{local:options.effectRevision,test:options.effectTests,channels:options.effectChannels,
         stalledOnly:options.effectStuck,
@@ -726,6 +732,7 @@ export class Reasoner{
     this.semanticSearch?.boundary();
     this.recall?.boundary();this.receiver?.boundary();this.encounters?.boundary();
     this.world=episode();
+    this.prerequisites?.boundary();
     this.addresses?.boundary();
     this.meaningChoice?.boundary();
     this.recoveryWindow?.boundary();
@@ -1002,9 +1009,9 @@ export class Reasoner{
     this.inferences?.intentStudy?.share(e.companion);
     const test=this.study?.next(b);
     let available,records,catalog;
-    if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall||this.receiver||this.encounters||this.frontier||this.options.contextTrials||this.options.branchAccess&&this.access)e.registerExperiments=plans=>{
+    if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall||this.receiver||this.encounters||this.prerequisites||this.frontier||this.options.contextTrials||this.options.branchAccess&&this.access)e.registerExperiments=plans=>{
       if(this.options.contextTrials)catalog=plans;
-      if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall||this.receiver||this.encounters)available=plans;
+      if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall||this.receiver||this.encounters||this.prerequisites)available=plans;
       if(this.options.branchAccess&&this.access)this.access.catalogue(o,plans);
       if(this.frontier)records=plans;
     };
@@ -1112,6 +1119,8 @@ export class Reasoner{
       likeness?.proof.switched||pulse?.proof.switched?undefined:open,left,actualInput,
       b.canUndo?1:b.canReset?1+this.history.length:undefined);
     if(encounter)plan={...encounter.choice,bodies:plan.bodies,options:plan.options,margin:encounter.proof.margin};
+    const requirement=this.prerequisites?.decide(s.raw??s,menu,plan,open,left,actualInput,graph);
+    if(requirement)plan={...requirement.choice,bodies:plan.bodies,options:plan.options,margin:plan.margin};
     const c=plan.command,a=action(c);
     const review=this.recoveryWindow?.propose(plan,actualInput(c,plan));
     if(this.stats.marginals&&plan.course){
@@ -1255,6 +1264,7 @@ export class Reasoner{
     if(echo)question.preferenceRecall=echo.proof;
     if(receiver)question.receiver=receiver.proof;
     if(encounter)question.encounter=encounter.proof;
+    if(requirement)question.precondition=requirement.proof;
     if(conditional)question.conditional=conditional.proof;
     if(responseChoice)question.responseChoice=responseChoice.proof;
     if(finishing)question.finishing=finishing.proof;
@@ -1314,6 +1324,7 @@ export class Reasoner{
       this.world.likeness?.interrupt();
       this.world.conditional?.restore();
       this.world.responseLearning?.restore();
+      this.prerequisites?.boundary();
       this.terminalChoice?.boundary();
       this.meaningChoice?.boundary(restored);
       this.recoveryWindow?.restore();
@@ -1371,6 +1382,8 @@ export class Reasoner{
     if(e.precursors&&p.plan.movement?.depth&&credit)e.precursors.credit++;
     const event=transition(p.s,p.c,n,p.ref);
     const observedInput=p.meaning?{...p.c,d:p.meaning.pressed}:p.c;
+    if(this.prerequisites)this.prerequisites.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit,
+      o.state==='GAME_OVER',p.observation.available_action_refs.map(x=>Number(x.slice(6))));
     this.authority?.observe(observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,o.state==='GAME_OVER');
     this.debate?.observe(p.s.raw??p.s,observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,o.state==='GAME_OVER');
     this.edits?.update(p.s.raw??p.s,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,observedInput,credit,

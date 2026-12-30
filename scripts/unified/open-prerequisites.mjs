@@ -1,0 +1,59 @@
+// The deliberately exposed development case is evaluated separately
+// from the masked panel. Inspect it only after a native replay.
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+import {join} from 'node:path';
+import {digest,read,save,evidence} from './harness.mjs';
+import {student} from './compare-sic-world.mjs';
+
+export const actionOf=t=>t.point?[t.point.x,t.point.y].join(','):t.action;
+export function contrast(row,receipt,checked){
+  const {policy,hash,view,source,opening,steps,won,ms,cpuUs,fingerprint}=row;
+  assert.equal(checked.runs.length,1);
+  const [proof]=checked.runs;
+  assert.equal(proof.hash,hash);assert.equal(proof.count,steps.length);
+  assert.equal(proof.won,won);assert.equal(checked.executed,steps.length);
+  assert.equal(digest(steps),hash);
+  const q=receipt.unified.decisions.map(t=>t.modeling?.question?.precondition);
+  assert.equal(q.length,steps.length);
+  const levels=[...new Set(steps.map(t=>t.level))].map(level=>{
+    const indices=steps.flatMap((s,i)=>s.level===level?[i]:[]);
+    const guided=indices.filter(i=>q[i]),planned=guided.filter(i=>q[i].question==='reach');
+    const first=planned[0];
+    const witness=first!=null?q[first].witness:undefined;
+    const continuation=indices.filter(i=>i>=first).map(i=>actionOf(steps[i]));
+    return {level,credit:level<=won,gestures:indices.length,budget:receipt.budgets[level-1],
+      directed:guided.length,probes:guided.filter(i=>q[i].question==='probe').length,
+      planned:planned.length,changed:guided.filter(i=>q[i].initial!==q[i].selected).length,
+      joint:planned.filter(i=>q[i].conditional).length,
+      ...witness&&{firstPlan:{after:first-indices[0],length:witness.length,
+        changes:q[first].conditional,witness:digest(witness),matchesEntireSuffix:digest(continuation)===digest(witness)}}};
+  });
+  assert(levels.every(t=>t.gestures<=t.budget));
+  return {policy,hash,view,source,fingerprint,opening,won,levels,physical:proof.physical,
+    steps:steps.length,cpuUs,ms,measures:receipt.unified.knowledge.factored.prerequisites};
+}
+export function study(dir,definitions){
+  const {code,opening}=read(evidence+'U423d-comparison.json');
+  const records={};
+  for(const [k,policy]of Object.entries(definitions)){
+    const {row,receipt}=student(dir,code,policy);
+    assert.equal(row.opening,opening);
+    const checked=read(join(dir,'native',row.policy,'checked.json.gz'));
+    records[k]=contrast(row,receipt,checked);
+  }
+  assert.equal(new Set(Object.values(records).map(r=>r.source)).size,1);
+  assert.equal(new Set(Object.values(records).map(r=>r.fingerprint)).size,1);
+  const {base,probe,apply,both}=records;
+  const result={scope:'Autonomous deployment from the first public image with a fresh student, no teacher trajectory or action. Open development example excluded from new blind completions. Suffix equality compares physical inputs in native coordinates only.',code,records};
+  if(base&&probe&&apply&&both)result.interaction=both.won-probe.won-apply.won+base.won;
+  return result;
+}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+  const [dir,out,...arms]=process.argv.slice(2);
+  assert(arms.length);
+  const result=study(dir,Object.fromEntries(arms.map(t=>t.split('='))));
+  save(out,result);
+  for(const [name,v]of Object.entries(result.records))console.log(name,v.won,v.steps,v.levels.map(x=>x.gestures));
+  console.log('interaction',result.interaction);
+}
