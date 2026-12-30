@@ -201,8 +201,13 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   e.courses?.offer(s,menu,left,plans,e.accord?.quantity);
   const visits=e.inferences?.visits;
   if(visits?.motion)visits.share=motionFrom(s,e.accord?.offers?.groups,e.accord?.drift);
+  if(visits?.recall&&field?.scene?.remembered){
+    visits.imagined=field.scene;
+    visits.forecast=motionFrom(field.scene,field.groups(),e.accord?.drift);
+  }
   e.inferences?.offer(s,menu,left,plans);
   if(visits?.motion)visits.share=undefined;
+  if(visits?.recall)visits.imagined=visits.forecast=undefined;
   e.companion?.offer(e,s.raw??s,menu,left,plans);
   if(options.repair)offerRepair(e,s,menu,left,plans);
   if(experiment){

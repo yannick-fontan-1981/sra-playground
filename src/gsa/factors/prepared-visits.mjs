@@ -4,6 +4,7 @@
 // operations. Never read a proposed goal or path from another planner.
 import {surfaceCounts,fallback,anticipate,examineSurface} from './surface-transfer.mjs';
 import {motionCounts,composeMotion,nextMotion,confirmMotion,collectMotion} from './shared-motion.mjs';
+import {RecalledSites} from './recalled-sites.mjs';
 import {Passage,answer} from './passage.mjs';
 import {routes} from './receiver-route.mjs';
 import {readComparisons,ComparisonsOverTime} from './condition-witness.mjs';
@@ -53,12 +54,14 @@ export class PreparedVisits{
     this.counts=visitCounts();
     if(options.inferSurface)this.surface=surfaceCounts();
     if(options.sharedMotion)this.motion=motionCounts();
+    if(options.recalledSites)this.recall=new RecalledSites();
     this.induction=options.reviseScope?new ScopedEffects(fields,visitAxes):new EffectScope(fields);
     if(options.reviseScope)this.branches=this.induction.counts;
     this.boundary();
   }
   boundary(){
-    this.sensor.reset();this.share=undefined;
+    this.sensor.reset();this.share=this.imagined=this.forecast=undefined;
+    this.recall?.reset();
     this.stream=new ComparisonsOverTime();
     if(this.branches)this.bindings=new VisitBindings();
     this.refusals=new Set();this.changed=new Set();this.settled=new Set();
@@ -95,7 +98,33 @@ export class PreparedVisits{
   propose(s,menu,left){
     if(left<1||!menu.some(move))return;
     const {view,offers}=this.read(s);
-    if(!view||!offers.size)return;
+    if(!view)return;
+    const memory=this.recall?.read(s,view,this.imagined,this.stream,this.options.directRecall);
+    const current=this.plan(view,offers,menu,left,this.share);
+    if(current||!memory)return current;
+    const {counts:c}=this.recall;
+    const hoped=permissions(memory.stream,memory.view,this.induction,this.counts,!this.options.isolateVisits,
+      this.bindings,this.options.askScope);
+    for(const [name,u]of hoped){
+      if(offers.has(name)&&!offers.get(name).open){hoped.delete(name);c.skipped++;continue}
+      if(u.learned)c.inherited++;
+      if(u.open)c.candidates++;
+    }
+    if(!hoped.size)return;
+    c.projected++;
+    const plan=this.plan(memory.view,hoped,menu,left,this.forecast);
+    if(!plan)return;
+    // Keep a trace of the assumed reference. Evaluate the next change
+    // and the actor in the original coordinate frame only.
+    c.offered++;
+    const {t}=hoped.get(plan.proof.destination);
+    plan.view=view;
+    plan.rememberedId=t.id;
+    plan.proof.recalled=memory.added.get(t.id)??{surveyOnly:true};
+    return plan;
+  }
+  plan(view,offers,menu,left,share){
+    if(!offers.size)return;
     const counts=this.counts,goals=new Set();
     for(const u of offers.values()){
       counts.detected++;
@@ -120,8 +149,8 @@ export class PreparedVisits{
     let plans=search();
     if(this.motion){
       this.motion.asked++;
-      if(this.share)this.motion.available++;
-      const shift=this.share?.(view,this.motion);
+      if(share)this.motion.available++;
+      const shift=share?.(view,this.motion);
       if(shift)plans=composeMotion(search(shift),plans,this.motion);
     }
     counts.proposals+=plans.length;
@@ -168,6 +197,7 @@ export class PreparedVisits{
       counts[credit?'credit':moved?'moves':reply.kind==='stays'?'stayed':'missed']++;
       if(test.command.d!==d)counts.interrupted++;
     }else if(offers.size)counts.carried++;
+    this.recall?.observe(test,credit,moved,where);
     if(moved)this.lastLanding=where;
     if(credit||moved)this.refusals.delete(key(actor.p)+'>'+where+'|'+site?.code);
     if(site&&reply.kind==='stays'&&!reply.effects){

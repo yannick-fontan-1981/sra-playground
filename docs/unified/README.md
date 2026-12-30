@@ -13509,3 +13509,24 @@ Dans les deux jeux du développement où une comparaison change avant une arriv�
 | [Aucun réemploi des conséquences de visite](evidence/U410c-readiness.json) | 136 | 28 | 14 |
 
 La dernière colonne ne mesure pas des parties autonomes. Ignorer les conséquences libère davantage d’essais, y compris six suggestions hors cible en plus. Comparer à source fixe la suspension, le consensus seul, l’essai sur désaccord et l’absence de réemploi. La prochaine divergence à étudier sur le dernier parcours du développement met en jeu un objet partiellement occulté. 359 tests ciblés réussis.
+
+### U389z · Coût de l’exploration
+
+[Examen masqué](evidence/U389z-verdict.json). Même score que U350p sur chacun des 138 jeux, 61 terminés, 448 niveaux, 16 103 gestes, 46 annulations, cinq réinitialisations et 3 762 secondes CPU. Les 24 choix étudiés, dont 22 trajets et 19 retours, ne donnent aucun nouvel état comptabilisé ni franchissement. Surcoût de 67 gestes et 19 annulations. Conserver la référence.
+
+### U409b et U410p · Isoler la coopération
+
+Deux vérifications à révision fixe par tableau. Les deux jeux de développement totalisent quinze niveaux. Le dernier trajet est retiré dans chaque combinaison. Les quatre conditions de chaque ligne ont été exécutées et rejouées séparément.
+
+| Effets testés | Aucun | Premier seul | Second seul | Ensemble | Interaction en niveaux |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Support partiellement visible et déplacement partagé](evidence/U409b-shared.json), réemploi des visites conservé | 10 | 10 | 13 | 13 | 0 |
+| [Réemploi des visites et déplacement partagé](evidence/U410p-scoped.json), hypothèse de support conservée | 10 | 10 | 10 | 13 | +3 |
+
+Les trois niveaux exigent ensemble la mémoire de ce que la visite a déjà produit et la conséquence physique communiquée par une autre compétence. Une arrivée supplémentaire n’est pas une partie supplémentaire. Les quatre conditions de la seconde ligne terminent chacune une partie. Elles requièrent 462, 462, 462 et 668 gestes. Les dix niveaux communs ont le même coût. Dans U409b le pilote intact, avec ou sans ces propositions, garde exactement les mêmes 747 gestes et les quinze niveaux. Ce résultat ne porte pas sur une famille nouvelle.
+
+### U411a–b · Signification présente et destination partiellement cachée
+
+[Analyse des 400 trajectoires autorisées](evidence/U411a-visibility.json). 212 comportent des commandes de déplacement. La reconstruction de surface devient active dans 19 parcours retenus par cette mesure. Dans les 163 images où le même acteur est localisé dans les deux représentations, 160 comparaisons supplémentaires s’accordent. Pour 122, l’indicateur lui-même dépend de la reconstruction. Parmi les 38 restantes, douze ont déjà été vues sous la même forme. Le contrôle rétrospectif ne dispose pas des instruments identifiés en parallèle par le pilote.
+
+Le [lecteur secondaire](../../src/gsa/factors/recalled-sites.mjs) doit recevoir un affichage présent et un souvenir traçable de la cible. Il sépare les comparaisons reconstruites des observations utilisées pour apprendre une loi. Il ne propose son trajet qu’en l’absence de proposition directe. [Contrôle autonome](evidence/U411b-trial.json) sur les deux jeux sans dernière compétence, 14 niveaux, 782 gestes, aucun gain supplémentaire. Parmi 36 propositions, cinq approches exécutées sans contact final par cette compétence. 363 tests réussis. Examiner maintenant, à chaque décision, la différence entre la valeur de poursuivre une enquête et celle d’achever un plan dont les préconditions sont déjà étayées.
