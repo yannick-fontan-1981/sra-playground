@@ -1,0 +1,294 @@
+{
+  "study": "ceaf5f60242a4b57bc4d10e33ae919827c4bebb8d97cc20a9c2e6cf6f0a5c05f",
+  "episodes": "e69df0634392441f698e7a6eac33a716745ba5a56310aee3ebeec8e96c2e8ecb",
+  "shortages": {
+    "PICO": {
+      "level": 2,
+      "step": 144,
+      "chosen": [
+        1
+      ],
+      "alternative": 2,
+      "transfer": [
+        87,
+        99
+      ],
+      "recovery": "undo",
+      "amount": [
+        2,
+        3
+      ],
+      "observation": "12d5ccf937837a9f58c11eef4954cc0c3f7d4da60926cf421d10a7d4307aab30",
+      "initial": {
+        "needs": [
+          98,
+          99
+        ],
+        "offers": [
+          99
+        ],
+        "size": 1,
+        "edges": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "forced": [],
+      "residual": {
+        "needs": [
+          98,
+          99
+        ],
+        "offers": [
+          99
+        ],
+        "size": 1,
+        "edges": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "signature": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    "THER": {
+      "level": 1,
+      "step": 1,
+      "omitted": 6,
+      "row": 2,
+      "required": 3,
+      "available": [
+        7,
+        8
+      ],
+      "assigned": [
+        6,
+        7,
+        4,
+        8
+      ],
+      "priority": 4,
+      "result": [
+        4,
+        7
+      ],
+      "initial": {
+        "needs": [
+          11,
+          10,
+          4,
+          5,
+          1,
+          9,
+          2
+        ],
+        "offers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          9
+        ],
+        "size": 6,
+        "edges": [
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "forced": [
+        [
+          5,
+          5
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "residual": {
+        "needs": [
+          11,
+          10
+        ],
+        "offers": [
+          3
+        ],
+        "size": 1,
+        "edges": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "signature": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    "ZIPP": {
+      "level": 5,
+      "index": 54,
+      "internal": {
+        "x": 21,
+        "y": 8
+      },
+      "click": {
+        "x": 42,
+        "y": 8
+      },
+      "condition": [
+        7,
+        6
+      ],
+      "initial": {
+        "needs": [
+          11,
+          5,
+          1
+        ],
+        "offers": [
+          0,
+          10
+        ],
+        "size": 2,
+        "edges": [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "forced": [
+        [
+          11,
+          10
+        ]
+      ],
+      "residual": {
+        "needs": [
+          5,
+          1
+        ],
+        "offers": [
+          0
+        ],
+        "size": 1,
+        "edges": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "signature": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ]
+    }
+  },
+  "recoveries": {
+    "PICO": {
+      "level": 1,
+      "drop": 5,
+      "place": 32,
+      "occupied": 20,
+      "recovered": 336,
+      "counts": [
+        5,
+        4,
+        3,
+        5
+      ],
+      "cost": 331,
+      "spent": 347
+    },
+    "HANO": {
+      "level": 3,
+      "forecast": 3,
+      "drop": 6,
+      "recovered": 8,
+      "outgoing": 0,
+      "incoming": 2,
+      "site": 2,
+      "counts": [
+        1,
+        0,
+        1
+      ],
+      "cost": 2,
+      "spent": 12
+    }
+  }
+}
