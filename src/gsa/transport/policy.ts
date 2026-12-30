@@ -32,6 +32,7 @@ export interface PlacementGuide {
   required?: Uint8Array;
   status: (occ: Uint8Array) => { phase: number; packed: number };
   placed: (site: number, phase: number) => boolean;
+  inPlan?: (site: number, phase: number) => boolean;
   prepare?: (s: State, occ: Uint8Array, a: Analysis) => void;
 }
 export interface Settings {
@@ -119,7 +120,12 @@ export class TransportPolicy implements Policy {
     if (!this.basin || this.run.cfg['fx-nooop']) return 0;
     return boxes.reduce(
       (sum, p) =>
-        sum + Number(!this.basin!.inside[p] && !this.w.goal[p] && !this.options.plan?.placed(p, phase)),
+        sum +
+        Number(
+          !this.basin!.inside[p] &&
+            !this.w.goal[p] &&
+            !(this.options.plan?.inPlan?.(p, phase) ?? this.options.plan?.placed(p, phase)),
+        ),
       0,
     );
   }

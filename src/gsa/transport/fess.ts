@@ -8,6 +8,9 @@ import type { Choice, SearchNode } from './features.ts';
 
 export interface FessTrial extends Trial, Settings {
   engine?: Engine;
+  beforeStep?: (tree: SearchTree) => End | undefined;
+  reserved?: () => number;
+  sliceMask?: number;
   roots?: number[];
   onTree?: (tree: SearchTree, policy: TransportPolicy) => void;
   onStep?: (tree: SearchTree, node: SearchNode, move: Choice) => void;
@@ -28,7 +31,12 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
   t.onTree?.(tree, policy);
   const pull = policy.flavor.pull,
     initial = policy.w.start;
-  const measure = () => tree.bytes() + policy.checks.local.bytes + policy.checks.zones.bytes + w.size * 256;
+  const measure = () =>
+    tree.bytes() +
+    policy.checks.local.bytes +
+    policy.checks.zones.bytes +
+    w.size * 256 +
+    (t.reserved?.() ?? 0);
   if (initial.boxes.some((x) => policy.dist[x]! < 0)) return run.end('unreachable');
   s.h0 = policy.scoreH(initial.boxes);
   if (w.solved(w.start.boxes)) return run.win([]);
@@ -79,6 +87,26 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
       published = n.id;
     }
   }
+  function* pulse() {
+    const requested = t.onTick?.(tree);
+    if (requested) {
+      offer();
+      return run.end(requested);
+    }
+    if (!cfg['no-meet']) offer();
+    const end = yield* run.checkpoint(measure(), Math.max(1048576, w.goals.length * 262144));
+    if (end) {
+      offer();
+      return run.end(end);
+    }
+    for (const key of run.inbox(pull).keys()) {
+      const match = tree.seen.get(key);
+      if (match) {
+        const result = run.meet(pull, key, () => tree.path(match.id));
+        if (result) return result;
+      }
+    }
+  }
   try {
     for (;;) {
       const stop = run.stop();
@@ -86,34 +114,24 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
         offer();
         return run.end(stop);
       }
-      if (run.due(128)) {
-        const requested = t.onTick?.(tree);
-        if (requested) {
-          offer();
-          return run.end(requested);
-        }
-        if (!cfg['no-meet']) offer();
-        const end = yield* run.checkpoint(measure(), Math.max(1048576, w.goals.length * 262144));
-        if (end) {
-          offer();
-          return run.end(end);
-        }
-        for (const key of run.inbox(pull).keys()) {
-          const match = tree.seen.get(key);
-          if (match) {
-            const result = run.meet(pull, key, () => tree.path(match.id));
-            if (result) return result;
-          }
-        }
+      if (t.sliceMask === undefined && run.due(128)) {
+        const result = yield* pulse();
+        if (result) return result;
       }
       const choice = tree.select();
       if (!choice) {
         offer();
         return run.end('exhausted');
       }
+      const swap = t.beforeStep?.(tree);
+      if (swap) return run.end(swap);
       const { node, move } = choice;
       t.onStep?.(tree, node, move);
       run.step(policy.scoreH(node.state.boxes), node.actual.packed, node.state);
+      if (t.sliceMask !== undefined && (s.work & t.sliceMask) === 0) {
+        const result = yield* pulse();
+        if (result) return result;
+      }
       const added = tree.apply(node, move);
       // The selected successor has priority over candidates generated
       // during the preceding open. Duplicates still drain the mailbox.
