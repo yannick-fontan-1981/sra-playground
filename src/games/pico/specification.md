@@ -89,6 +89,8 @@ La réservation par défaut est de 192 Mio, dont 20 % restent initialement dispo
 
 ### Variantes expérimentales
 
+Le [bilan de vérification](verification.md) détaille les essais indépendants du niveau 17, le parcours continu et les écarts de portage encore ouverts.
+
 Pour exclure les deux recherches compactes, charger [PicoKosmos en mode expérimental](/?game=PICO&level=1&transport=experimental). Vérifier la mention **Experimental TS**, puis choisir **SRA Agent** et **Solve All**. Une nouvelle session de raisonnement commence obligatoirement au niveau 1. Le choix d’un niveau isolé dans le lecteur sert à l’entraînement manuel. Pour revenir au portefeuille standard, recharger sans le paramètre `transport`.
 
 Ce paramètre sélectionne la famille de recherche au démarrage du worker. Il fonctionne pour tout jeu reconnu par le modèle de transport. Les deux voies sur les petits graphes disposent chacune de 48 000 développements dans ce mode, réoptimisation comprise. Leurs 96 000 développements cumulés restent sous le budget du portefeuille standard. Elles s’échangent des chemins. Si elles ne renvoient aucun plan admissible, la famille décline la proposition sans lancer le solveur compact. Les autres familles indépendantes de SRA restent disponibles. Avec les quatre voies standard, les réservations sont de 324 000, 232 000, 22 000 et 22 000 développements.
@@ -97,7 +99,7 @@ Le test `node --test --test-name-pattern "independently earn level 17" tests/pic
 
 #### Réduire le coût d’un plan
 
-Pour vérifier séparément les onze priorités, lancer `node scripts/check-pico-policies.mjs 17` sous Node 24. On peut ajouter des noms après le numéro de niveau pour réduire la sélection. Chaque essai lit une nouvelle image publique, active une seule priorité demandée et conserve les mécanismes complémentaires de cette priorité. Ainsi, `toward` construit sa cible par traction, les deux variantes de `hub` utilisent une approche directe et `hf` prépare son périmètre inverse. Le raffinement reste disponible. Le script refuse tout résultat sans crédit ou au-delà de 600 commandes.
+Pour vérifier séparément les onze priorités et les quatre configurations de relais, lancer `node scripts/check-pico-policies.mjs 17` sous Node 24. On peut ajouter des noms après le numéro de niveau pour réduire la sélection. Chaque essai lit une nouvelle image publique, active une seule priorité demandée et conserve les mécanismes complémentaires de cette priorité. Ainsi, `toward` construit sa cible par traction, les deux variantes de `hub` utilisent une approche directe et `hf` prépare son périmètre inverse. Le raffinement reste disponible. Les configurations de relais (relay, hub-race, plan-stream, factor-relay) disposent chacune de 60 000 développements, réoptimisation incluse. Le test appelle directement le moteur demandé, sans recours au planificateur standard. Une configuration de relais combine plusieurs recherches et peut terminer dès que l’une d’elles trouve un plan. Le script refuse tout résultat sans crédit ou au-delà de 600 commandes.
 
 Le [raffinement de trajet](../../gsa/refine-witness.ts) part d’un plan exécutable. Le modèle fournit les projections d’un état, les transitions, leur prix et une clé qui distingue tous les coûts futurs. La recherche conserve uniquement les voisins qui partagent au moins une projection avec le plan. Un jeu de transport peut ignorer une charge à la fois. Un autre modèle peut, par exemple, ignorer une ressource ou un poste de travail. La recherche ordonne les états par coût cumulé et suppose des prix positifs ou nuls.
 
