@@ -15654,3 +15654,21 @@ Sur la dernière ligne, l'identité des relations apporte 42,5 points et en perd
 Les positions communes aux deux réponses combinées comptent parmi les erreurs. La couverture intégrale autorise des positions superflues. L'espérance uniforme est calculée dans les seules positions éligibles de chaque scène. La restriction de voisinage vise juste à **10,3 %** sur les positions proposées. Hors des paires de déplacements, elle touche encore 120 cas sur 222. Sur les 2 694 positions qu'elle trouve dans un sens unique et où seul un des ordres produit le changement, elle anticipe le bon sens 2 211 fois. Ce sous-ensemble est défini après l'expérience. Les positions d'un même objet sont fortement dépendantes.
 
 **Limites.** Un troisième emplacement peut appartenir au même mobile ou à une animation. Un tirage uniforme est un témoin trop faible pour attribuer le résultat à la direction du déplacement. Les deux réponses simples sont déjà connues et la démonstration fournit les deux candidats. Aucune victoire ni prédiction du meilleur ordre avant enquête ne se déduit de cette association.
+
+<a id="direction-de-la-relation"></a>
+### U516 · Avons-nous appris une relation ou seulement où regarder ?
+
+[Protocole](evidence/U516a-protocol.json) · [Calcul](../../scripts/unified/rotate-effects.mjs) · [Résultats](evidence/U516b-orientation.json) · [Cas](evidence/U516b-orientation.json.gz) · [Tests](../../tests/unified/rotate-effects.test.mjs)
+
+**Question à ajouter à chaque proposition d'élargissement.** Quel changement de la relation inventive conserve sa facilité apparente ? Pour l'hypothèse « un mouvement emporte une modification d'un autre geste », maintenir la modification, l'origine, le voisinage et la longueur du déplacement. Tourner uniquement la direction. Garder chaque fois les quatre propositions ou aucune, de manière à respecter les bords et à exclure les endroits déjà touchés. L'ensemble des propositions non filtrées et leurs points d'accord sont vérifiés contre U514 en cardinalité, dans chaque situation.
+
+| Ce que la proposition retrouve dans les faits | Mouvement observé | Quart de tour | Opposé | Autre quart de tour |
+| --- | ---: | ---: | ---: | ---: |
+| La position distingue les deux ordres | 908 | 38 | 120 | 43 |
+| Le changement est dans l'ordre prévu et diffère de l'autre | 839 | 15 | 77 | 16 |
+| En plus, la nouvelle couleur est celle attendue | **398** | 3 | 64 | 5 |
+| En plus, l'autre ordre y laisse l'image initiale | 318 | 3 | 64 | 5 |
+
+**7 046 propositions par colonne** réparties sur 449 paires et 41 univers. On compte plusieurs causes possibles d'un même emplacement. Sur le troisième critère, en faisant la moyenne des positions au sein de chaque paire puis en donnant le même poids aux paires au sein de chaque univers, la bonne direction dépasse la moyenne des trois témoins de 7,14 points. Elle gagne dans 23 univers et perd dans un. Hors des paires de déplacements, 206 réponses exactes sur 3 791 contre 3, 0 et 0. Pour les seules paires de clics l'écart est concentré dans très peu d'univers, un avantage et une perte sur 14.
+
+La bonne orientation apporte de l'information. **Il reste à découvrir quand on a le droit de transporter l'effet.** La couleur et la position ne sont justes que pour 5,65 % des propositions. Une prédiction qui distingue les deux ordres ne dit pas encore quel ordre est souhaitable. Le plan d'expérience fournit les deux gestes et leurs effets isolés. Le pilote n'en dispose pas spontanément.

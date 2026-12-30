@@ -1,0 +1,10 @@
+{
+  "phase": "U516",
+  "question": "Is the information used to invent a new site the relation of transport, or simply that the neighbourhood is likely to change?",
+  "context": "Exploratory continuation of U514 with identical 977 questions. Location controls only. Neither the given pair nor independent measurements are available for free to an autonomous agent.",
+  "method": [
+    "For each separately detected displacement of A and each changed point of B in its neighbourhood, propose the same point carried in four directions of equal radius. Reuse the same object matching and neighbourhood in the four arms. Include both A and B as the possible carrier. Do not read the composite images until the proposals are frozen.",
+    "First reproduce the reference transport exactly. Then compare direction in matched units with the same anchor and edit. Keep only quadruples whose four target locations are available, not changed by either individual action. A triple of controls is defined by turning the displacement by 90, 180 and 270 degrees. Distinct triples from different motion suggestions may repeat, so report paired rates per trial and per world. Do not treat sites as independent.",
+    "Also score colour predictions by copying the altered value of the carried edit, compare absence, direction and exact new value, and split motion pairs from others. Measure whether the actual privileged direction survives beyond locating any movement at all. Verify reflected/relabelled examples and the absence of a role when no displacement is identified."
+  ]
+}
