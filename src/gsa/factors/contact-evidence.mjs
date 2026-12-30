@@ -68,3 +68,15 @@ export class Comparisons{
     return {before,matches,after};
   }
 }
+
+// A single call to transition reads the current actor's rule. The other
+// actors are already present in s, so no product of rule sets is needed.
+export function* contactAlternatives(g,s,d,laws){
+  if(!move(d))return;
+  const role=g.tones[s.turn];
+  for(const k of laws.best(role))yield {key:s.turn+'/'+k,predict(){
+    const rules=[];
+    rules[s.turn]=contacts[k];
+    return transition(g,s,d,rules);
+  }};
+}

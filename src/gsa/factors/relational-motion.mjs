@@ -14,7 +14,7 @@ import {seekLanding} from './landing.mjs';
 import {bridgePlan} from './relay.mjs';
 // Pose tests, discriminate relative changes, compose the surviving
 // mechanisms and compare each intermediate state before continuing.
-import {anticipate,Comparisons} from './contact-evidence.mjs';
+import {anticipate,Comparisons,contactAlternatives} from './contact-evidence.mjs';
 import {separation} from './opportunity.mjs';
 import {unit,move} from './scene.mjs';
 import {scopeTest,discriminate} from './scope.mjs';
@@ -380,7 +380,7 @@ export class Relative{
       !this.contactsAt&&!this.landing&&!this.relay&&!certificate&&
       this.resumption.consider({initial:state,path:this.path,remaining:left,identify,
         project:(s,u)=>transition(g,s,u,model),offer:s=>selectable(menu,s.agents.length),
-        goal:s=>wins(g,s),avoid:seen});
+        goal:s=>wins(g,s),avoid:seen,rivals:(s,u)=>contactAlternatives(g,s,u,this.laws)});
     if(resume?.plan){
       this.path=resume.plan;d=this.path[0].command;
       this.planTrace=this.contest=this.routeFrame=undefined;

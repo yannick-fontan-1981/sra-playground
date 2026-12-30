@@ -17047,3 +17047,24 @@ Sans état du monde, 132 historiques sur 340 restent ambigus malgré les deux é
 L'examinateur a exécuté les 31 premières offres uniques distinctes non choisies dans U577b, sous le même préfixe public. 11 titres concernés, 2 108 gestes de référence, 31 essais et 31 annulations restaurées, 2 170 commandes. **Aucun essai ne franchit le niveau.** Le geste prévu par les trois lectures combinées donne finalement trois crédits sur 24 premières propositions uniques, quatre échecs déjà connus et 17 nouvellement testés. Pour un indice seul, huit crédits sur 32. Pour le rôle seul, sept sur 31. La lecture d'une victoire à travers l'ordre naturel du parcours a surestimé l'utilité de cette prédiction. Les essais n'enseignent rien au pilote.
 
 Reproduire après U577b avec `node scripts/unified/criterion-cache.mjs <vues> <observations>`, puis `node scripts/unified/criterion-bound.mjs <observations> <sortie.json.gz>`. Les interventions se rejouent avec `node scripts/unified/criterion-native.mjs <parcours-native-U573f> <sortie.json.gz>`. La suite doit comparer les prévisions hors historique, y compris un témoin de contexte non pertinent, et réévaluer la nécessité d'une nouvelle représentation.
+
+<a id="hypotheses-u578"></a>
+## U578a-c · Un geste épargné introduit-il une hypothèse supplémentaire ?
+
+**Retrait U576g.** [Même état imposé](evidence/U576g-native.json.gz) sur le même commit 6ab4d5b5e. 10 594 gestes rejoués, mêmes empreintes que U573f sur les 60 parcours. Parmi 138 demandes, une prévision périmée. Les 137 autres atteignent le plafond de propositions sans raccourci validé. La latitude sur l'état intermédiaire permet donc les changements de U576e dans cette enveloppe. Elle ne prouve pas l'impossibilité d'un trajet plus court sous une autre stratégie.
+
+[Protocole](evidence/U578a-protocol.json) · [Examen des dépendances](../../src/gsa/factors/return-assumptions.mjs) · [Comparateur](../../scripts/unified/resumption-controls.mjs) · [Reçus](evidence/U578b-diagnostic.json.gz).
+
+Sur la portion modifiée, demander à chaque opération quelles explications encore compatibles pourraient modifier sa prévision. Les extrémités ne se rejoignent que si états et commandes se rejoignent. Quand une transition ne lit que la loi du participant actif, on peut éprouver ces lois une à une. Si toutes conservent l'état à chaque transition, l'argument s'applique par récurrence à toute la portion. Le contrôle de formation recalcule les seuils d'effort sous les quantificateurs localement ex æquo. Les autres sources d'incertitude, par exemple un repère mal identifié, demeurent hors de cette garantie.
+
+Le traitement `returnproof` écarte le changement si une loi incompatible avec sa réalisation restait compatible avec l'ancienne ou si la vérification épuise son crédit. Une incertitude déjà présente reste signalée. `returnunanimous` permet d'exiger l'accord total. Le budget supplémentaire est de 512 prévisions par changement de plan.
+
+| Admission sélectionnée après U576e | Trajet antérieur | Reprise par effet | Avec examen des hypothèses | Refus tardifs après examen |
+|---|---:|---:|---:|---:|
+| SS08 | 281 | 286 | 281 | 0 |
+| SS15 | 450 | 444 | 444 | 1 |
+| SS18 | 428 | 425 | 425 | 1 |
+
+Les 1 150 gestes des trois parcours actifs ont été vérifiés en natif. 1 048 prévisions supplémentaires pour sept plans dont six sensibles à une incertitude. Maximum 480, aucune coupure. Deux refus, tous deux sur SS08. Au deuxième niveau la poussée simple contredit le déplacement prévu à l'indice 15 du nouveau plan. Le premier niveau révèle une limite. Plusieurs hypothèses encore plausibles à la proposition ont conduit à perdre aussi un raccourci valide de deux gestes. Les autres admissions conservent les trajectoires de U576e et leurs deux contradictions plus tardives. Il s'agit du premier essai local avec empreinte enregistrée avant archivage de la source. Les 644 contrôles ciblés passent. Aucun gain de jeu constaté.
+
+**Question suivante.** Lorsque les deux futurs commencent à l'identique, différer le choix jusqu'à la première commande distincte. Évaluer les hypothèses encore possibles après les retours communs. Vérifier le nouvel état, les deux prévisions, le coût restant et le droit d'engager la nouvelle action avant de trancher.

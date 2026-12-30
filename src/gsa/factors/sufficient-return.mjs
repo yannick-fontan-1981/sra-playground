@@ -4,6 +4,7 @@
 //
 // identify must distinguish all variables read by project, offer and goal.
 // Commands are primitive tokens in this model, not coordinates from a game.
+import {assumptions,admitEdit,reviewStats} from './return-assumptions.mjs';
 export const constraints=Object.freeze({horizon:192,queriesPerLevel:6,predictions:4096,
   proposals:2048,depth:2,branches:12,changes:3});
 
@@ -164,6 +165,7 @@ export function* selectable(menu,count){
 export class ReturnStudy{
   constructor(options){
     this.options=options;
+    if(options.verifyReturn)this.comparisons=reviewStats();
     this.counts={...returnStats(),routes:0,unqualified:0,capped:0,alternatives:0,installed:0,
       chosen:0,changed:0,verified:0,denied:0,continued:0,credits:0};
     this.boundary();
@@ -186,11 +188,20 @@ export class ReturnStudy{
     if(this.left<=0){counts.capped++;return}
     this.left--;
     const proposed=sufficientReturn({...task,stats:counts,
+      ...this.options.singleReturn&&{limits:{changes:1}},
       exact:this.options.resumeExact,omit:this.options.resumeDrop});
     const {note,plan}=proposed??{};
     if(!plan)return note?{receipt:{note}}:undefined;
     counts.alternatives++;
-    const adopted=!this.options.resumeQuiet;
+    let qualified=true;
+    if(this.comparisons){
+      note.review=assumptions(task,plan,this.comparisons);
+      if(!note.review)this.comparisons.unresolved++;
+      qualified=admitEdit(note.review,this.options.unanimousReturn);
+      if(!qualified)this.comparisons.declined++;
+      else this.comparisons.retained++;
+    }
+    const adopted=!this.options.resumeQuiet&&(qualified||this.options.recordReturn);
     if(adopted)counts.installed++;
     const actual=adopted?plan:path;
     this.routes.set(actual,{note,adopted,size:actual.length});

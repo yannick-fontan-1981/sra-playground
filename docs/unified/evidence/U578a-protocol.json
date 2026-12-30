@@ -1,0 +1,19 @@
+{
+  "source": "U576e",
+  "need": "Can a substitution require a distinction that the unedited forecast does not need? Compare still viable explanations of individual actions until resumption.",
+  "development": "First discrepancy selected on SS08, an already admitted teacher. Retain the other two delayed refutations as contrasts. No holdout diagnosis.",
+  "controls": [
+    "Observe only",
+    "Do not add a disputed law relative to original interval",
+    "Require unanimous forecasts",
+    "Limit to a single verified shortening"
+  ],
+  "budget": {
+    "return": 4096,
+    "tests": 512,
+    "changes": 3,
+    "perLevel": 6
+  },
+  "criterion": "If the altered portion introduces incompatible local forecasts under a still possible explanation, abstain from that substitution. A local action that only reads one law can be certified without enumerating worlds. No claim of independence when a transition reads several untested laws.",
+  "expected": "Lower late contradictions and avoid the observed loss while preserving other admissions. Count extra checks, lost shortcuts, first affected action, changed trajectories, all gains and losses. Freeze before the blind comparison."
+}

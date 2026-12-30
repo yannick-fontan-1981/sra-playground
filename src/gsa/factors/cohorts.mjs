@@ -70,7 +70,8 @@ export class Connections{
     this.support=memory.find(t=>t.op==='cohort')?.weights;
     this.samples=[];
   }
-  relation(){
+  relation(){return this.candidates()[0]}
+  candidates(){
     // A passive surface is the minimum-change prediction. Contradictory
     // local observations take precedence over a transfer.
     const fit=quantifiers.map((op,j)=>{
@@ -82,7 +83,7 @@ export class Connections{
       }
       return {op,errors,hits,sources:this.support?.[j]??0};
     });
-    return fit.sort((a,b)=>a.errors-b.errors||b.hits-a.hits||b.sources-a.sources)[0];
+    return fit.sort((a,b)=>a.errors-b.errors||b.hits-a.hits||b.sources-a.sources);
   }
   see(k,before,after,shift){
     if(before===after||k<1)return;

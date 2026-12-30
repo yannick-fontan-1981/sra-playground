@@ -402,6 +402,10 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    verifyReturn:!!checkpoint.verifyReturn&&!cut.includes('verifyreturn'),
+    recordReturn:!!checkpoint.recordReturn&&!cut.includes('recordreturn'),
+    unanimousReturn:!!checkpoint.unanimousReturn&&!cut.includes('unanimousreturn'),
+    singleReturn:!!checkpoint.singleReturn&&!cut.includes('singlereturn'),
     resumeEffect:!!checkpoint.resumeEffect&&!cut.includes('resumeeffect'),
     resumeExact:!!checkpoint.resumeExact&&!cut.includes('resumeexact'),
     resumeQuiet:!!checkpoint.resumeQuiet&&!cut.includes('resumequiet'),
@@ -967,6 +971,7 @@ export class Reasoner{
     if(this.inferences?.signalStudy)this.stats.signalChecks=this.inferences.signalStudy;
     if(this.inferences?.contingencies)this.stats.contingencies=this.inferences.contingencies;
     if(this.inferences?.resumption)this.stats.functionalReturn=this.inferences.resumption.counts;
+    if(this.inferences?.resumption?.comparisons)this.stats.returnLaw=this.inferences.resumption.comparisons;
     if(this.inferences?.unitCounts)this.stats.unitChecks=this.inferences.unitCounts;
     if(this.inferences?.partialCounts)this.stats.partialUnits=this.inferences.partialCounts;
     if(this.inferences?.contactExperiments)this.stats.contactExperiments=this.inferences.contactExperiments.counts;
