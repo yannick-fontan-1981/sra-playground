@@ -334,6 +334,8 @@ export class HubGenerator {
     return (
       this.nodes.length * (368 + n * 16) +
       this.pending * 160 +
+      this.origins.transposeBytes +
+      this.home.transposeBytes +
       this.w.size * (64 + 16 * n) +
       this.buckets.size * 160
     );

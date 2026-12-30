@@ -217,9 +217,24 @@ function assignmentFromMaps(w: World, targets: readonly number[], maps: Int32Arr
   const nearest = Int32Array.from(choices, (a, x) =>
     a.length ? Math.min(...a.map((j) => maps[j]![x]!)) : -1,
   );
-  const costs = (p: number, j: number) => (maps[j]![p]! < 0 ? Infinity : maps[j]![p]!);
+  // Cost searches scan destinations for a fixed site. Transpose on the
+  // first matching query only. Each direction owns its own table, so a
+  // dive can alternate between two objectives without rebuilding either.
+  const width = maps.length;
+  let rows: Int32Array | undefined;
+  function costs(p: number, j: number) {
+    const d = rows![p * width + j]!;
+    return d < 0 ? Infinity : d;
+  }
   const taken = w.mask(targets);
   function family(boxes: readonly number[]) {
+    if (!rows) {
+      rows = new Int32Array(w.size * width);
+      for (let j = 0; j < width; j++) {
+        const column = maps[j]!;
+        for (let p = 0; p < w.size; p++) rows[p * width + j] = column[p]!;
+      }
+    }
     return assignmentFamily(boxes, costs);
   }
   function freeCost(p: number, occ: Uint8Array, missing = 4096) {
@@ -240,7 +255,19 @@ function assignmentFromMaps(w: World, targets: readonly number[], maps: Int32Arr
     const cols = choices[after]!;
     return choices[before]!.every((j) => cols.includes(j));
   }
-  return { maps, choices, nearest, taken, freeCost, feasible, inherited, family };
+  return {
+    maps,
+    choices,
+    nearest,
+    taken,
+    freeCost,
+    feasible,
+    inherited,
+    family,
+    get transposeBytes() {
+      return rows?.byteLength ?? 0;
+    },
+  };
 }
 
 export function movable(w: World, state: State, inverse: boolean, dist?: Int32Array) {

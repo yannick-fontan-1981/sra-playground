@@ -135,7 +135,12 @@ export function* reverse(w: World, cfg: Resolved, t: ReverseTrial = {}): Session
     return h;
   }
   const bytes = () =>
-    db.bytes + q.bytes() + (rows?.bytes ?? 0) + (sp?.bytes() ?? 0) + w.size * (64 + 8 * home.length);
+    db.bytes +
+    q.bytes() +
+    prices.transposeBytes +
+    (rows?.bytes ?? 0) +
+    (sp?.bytes() ?? 0) +
+    w.size * (64 + 8 * home.length);
   function add(state: State, parent: number, actions: Shift[], prov = 0, base?: number) {
     const boxes = state.boxes.sort((a, b) => a - b);
     let player: number;
