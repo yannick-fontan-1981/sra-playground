@@ -16729,3 +16729,46 @@ Sur chaque emplacement et sous le même geste B, comparer les substitutions obse
 Sur 737 suites admises U560, la comparaison de déplacement cesse de donner une différence dans 542 cas. Une différence de transformation sélective selon la direction est pourtant disponible dès le départ dans 527 de ces 542 cas. Pour les **47 témoins différés qui réagissaient de façon identique sous toutes les directions immédiates**, le déplacement réellement entrepris modifie déjà une autre portion de l'image de manière sélective dans les 47 cas. Le lecteur demandait la preuve au mauvais endroit. Sur 72 décalages mesurés, le premier effet hors de la zone modifiée coïncide 71 fois avec le premier retard dommageable. La réponse constante « dès le premier geste » donne déjà 70 bonnes réponses. Le gain de précision sur le délai est donc très limité.
 
 **Coût et reproduction.** Hors rejeu initial de 524 gestes, les essais directionnels demandent 2 482 commandes. Les 196 omissions vérifiées en quatre groupes coûtent 71 448 commandes, dont 53 563 de reconstruction et 15 789 sur les variantes. Une première tentative d'annulation à chaque pas des longues suites a été remplacée par des reconstructions après la mesure directionnelle. Son travail partiel sans reçu est exclu des coûts certifiés. `diagnostic-preparations.mjs <laboratoire> <groupe>` pour les groupes 0 à 3 avec le parcours U552f, puis `diagnostic-effects.mjs <laboratoire> --save`. Exécuter `operation-control.mjs <laboratoire> --save` avec et sans `--diagnostic`. La référence reste U447z.
+
+<a id="transmettre-une-question"></a>
+## U566 · Une question conserve-t-elle son intérêt lorsque le sens de l'effet change ?
+
+[Protocole](evidence/U566a-protocol.json) · [Opérateur](../../src/gsa/factors/condition-polarity.mjs) · [Comparaison](../../scripts/unified/choose-questions.mjs) · [Bilan](evidence/U566b-orientation.json) et [détail](evidence/U566b-orientation.json.gz) · [Tests](../../tests/unified/condition-polarity.test.mjs)
+
+Pour chaque condition possible, calculer sur les niveaux crédités la différence des fréquences de cette condition entre les deux ordres. Prendre le produit des différences entre deux niveaux distincts du même univers. Il peut être positif même si la relation s'inverse en passant à un autre univers. Choisir les questions sur cette stabilité, apprendre le sens de la réponse à part. L'opérateur construit aussi la conjonction, les deux exclusions et le ou exclusif de deux propriétés parmi les 24 retenues. Les 119 groupes de questions de U565 produisent 103 468 évaluations locales de formules composées. Une même formule peut être réévaluée plusieurs fois.
+
+Sur les 1 463 occasions incluant les 108 égalités de U565, retenir la question stable et sa réponse d'origine donne 758 points. Réapprendre localement sa réponse donne 783, avec 240 améliorations et 215 détériorations. En autorisant le changement de question et la construction locale, le mélange donne 912 contre 911,5 avec les seuls prédicats élémentaires. Il reste derrière les 919,5 de la recherche locale avec compositions et les 948,5 du meilleur calcul U565. Les compositions influencent réellement les choix mais ne méritent aucune promotion. Leur apport net de 0,5 point devient une perte de 4,5 en retirant l'univers le plus favorable. L'erreur quadratique de 0,273 ne justifie pas de traiter cette préférence comme un degré de certitude fiable.
+
+<a id="porter-le-temoin"></a>
+## U567 · Transporter les critères découverts sur DC22
+
+[Protocole figé après DC22](evidence/U567a-protocol.json) · [Épreuve sur les 24 univers admis](../../scripts/unified/follow-responses.mjs) · [Résultats](evidence/U567b-follow.json) et [détail](evidence/U567b-follow.json.gz) · [Tests](../../tests/unified/follow-responses.test.mjs)
+
+Le même critère L ou R de [U563 et U564](#conditions-a-long-terme) est appliqué sur les 1 215 préparations testables. Les 737 branches de U560 sont reproduites intégralement, 478 sont ajoutées, une comporte un retour et reste exclue. Les 254 816 commandes publiques se répartissent entre 215 954 gestes de reconstruction, 32 356 d'alternatives et 6 506 gestes des références. L'examen de la suite complète intervient hors du pilote.
+
+| Série | Omission perdante | Omission gagnante | Détectées par L ou R | Fausses alertes | Moyenne des taux de détection des deux classes |
+|---|---:|---:|---:|---:|---:|
+| Diagnostic DC22, critère choisi après examen | 175 | 21 | 175 | 0 | 100 % |
+| U560, autre commande de mouvement immédiatement disponible et jouée | 736 | 1 | 719 | 0 | 98,85 % |
+| Autre opération avant le mouvement | 468 | 10 | 353 | 1 | 82,71 % |
+| Ensemble admis | 1 204 | 11 | 1 072 | 1 | 89,97 % |
+
+**Contre-exemple au transfert systématique.** Dans les 478 nouveaux cas, « le clic ou l'activation a changé l'image » donne 467 détections et trois fausses alertes, soit 84,89 % en moyenne équilibrée. Une différence immédiate de transformation sous une direction quelconque donne 384 détections et une fausse alerte. Les témoins de DC22 ne suffisent pas à rendre compte d'une chaîne d'opérations. Avec seulement onze omissions gagnantes sur les 24 univers, les estimations des fausses alertes sont très fragiles. Les univers sont admis au développement.
+
+<a id="suivre-les-modifications"></a>
+## U568 · Ce qui est vérifiable dans une seule partie
+
+[Protocole](evidence/U568a-protocol.json) · [Mémoire des changements](../../src/gsa/factors/use-of-edits.mjs) · [Comparaison](../../scripts/unified/locate-uses.mjs) · [Résultats](evidence/U568b-uses.json) et [détail](evidence/U568b-uses.json.gz) · [Tests](../../tests/unified/use-of-edits.test.mjs)
+
+À chaque modification de l'image, conserver l'auteur de la dernière écriture et la valeur qu'il a remplacée. Quand une commande de déplacement est choisie, projeter le déplacement déjà constaté pour la même partie ou tourner l'amplitude d'une direction apprise. Avant d'en observer le résultat, noter les lieux modifiés que la partie pourrait traverser. Après le geste, vérifier le mouvement réel. Ce lecteur n'a ni la suite attendue ni les essais d'omission. Les comparaisons avec le verdict ont lieu ensuite. L'inventaire coûte 7 030 étapes de relecture, avec 9 131 projections pouvant atteindre un site antérieurement modifié. Il s'agit d'une mesure sur des gestes choisis par le pilote de référence.
+
+| Type de lien observé | DC22, vrais liens sur 175 | Fausses alertes sur 21 | Admis, vrais liens sur 1 204 | Fausses alertes sur 11 |
+|---|---:|---:|---:|---:|
+| Une écriture ultérieure réutilise le lieu | 175 | 9 | 1 087 | 3 |
+| Une commande de direction réutilise le lieu | 67 | 4 | 747 | 1 |
+| Une traversée est prévue avant de voir le résultat du déplacement | 67 | 4 | 355 | 0 |
+| La traversée prévue se réalise | 60 | 4 | 206 | 0 |
+
+Un passage réel sur un emplacement modifié ne prouve pas l'utilité de la modification. Le passage prévu intervient alors que la commande a déjà été choisie. Aucun gain de jeu n'en découle. La distinction suivante porte sur la durée d'une dépendance. Quand une seconde écriture a remplacé la première, a-t-elle imposé une valeur indépendante ou a-t-elle transformé la valeur qu'elle a trouvée ? Au geste 29 du niveau 6, la première écriture est déjà partiellement recouverte au geste suivant. Une répétition restaure une partie de la matière quinze gestes plus tard. L'écart du témoin L n'apparaît qu'au geste 120.
+
+**Reproduction.** `choose-questions.mjs --save` sur U565. Puis `follow-responses.mjs <admis> <laboratoire> 0 1`, puis avec `-1 1`, et `locate-uses.mjs <laboratoire> --save`. Les 503 tests ciblés passent. Aucun accès supplémentaire au panel masqué.
