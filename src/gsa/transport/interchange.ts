@@ -1,3 +1,5 @@
+import { readWitness, fromCommands } from './plan-witness.ts';
+import type { PlanReplay } from './plan-audit.ts';
 import { readStates, formatSteps } from './event-replay.ts';
 import type { Diagnosis } from './path-diagnostic.ts';
 import { knownPath } from './known-path.ts';
@@ -23,6 +25,19 @@ export type Files = {
 };
 export function prepareFiles(w: World, cfg: Resolved, { read }: Pick<Files, 'read'>) {
   const data: LaneData & { seed?: number[] } = {};
+  if (cfg['plan4-replay']) {
+    const path = cfg['plan4-replay-sol'];
+    const commands = path ? decodeRoute(w.problem, read(path).trim(), w.solved(w.start.boxes)) : undefined;
+    if (path && !commands) throw Error('Invalid planner reference');
+    const rows = commands ? fromCommands(w, commands) : readWitness(w, read(cfg['plan4-replay']));
+    data.auditPlan = { kind: 'path', rows };
+  } else if (cfg['plan4-fest-all'] || cfg['plan4-cells']) {
+    const file = cfg['plan4-fest-all'] || cfg['plan4-cells'];
+    data.auditPlan = {
+      kind: cfg['plan4-fest-all'] ? 'tree' : 'cells',
+      rows: readWitness(w, read(file), true),
+    };
+  }
   if (cfg['fa2-replay']) data.frames = readStates(w, read(cfg['fa2-replay']));
   if (cfg.strategy === 'pathdiag') {
     if (!cfg['pd-sol'] || !cfg.nodes) throw Error('Path diagnosis requires -nodes and -pd-sol');
@@ -114,6 +129,13 @@ export function fileReporter(w: World, cfg: Resolved, files: Files, data: LaneDa
               .map(([k, v]) => k + '=' + v)
               .join(' '),
         );
+        break;
+      }
+      case 'plan-audit': {
+        const { kind, data } = value as { kind: string; data: { record?: PlanReplay; summary?: unknown } };
+        if (kind === 'path' && data.record && cfg['plan4-replay-out'])
+          append(cfg['plan4-replay-out'], JSON.stringify(data.record) + '\n');
+        log('PLAN4 ' + kind + ' ' + JSON.stringify(data.summary ?? data));
         break;
       }
       case 'fa2-replay':
