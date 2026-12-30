@@ -118,7 +118,7 @@ export function* hubPull(w: World, cfg: Resolved, t: Alternation = {}): Session 
         (!race || !reverse.tree || fwd >= ratio * pullTime || layers.entries.length === 0)
       ) {
         pullTime = race ? Math.max(slice, fwd / ratio) : tick;
-        const end = cfg.nodes ? Infinity : performance.now() + pullTime;
+        const end = performance.now() + pullTime;
         const back = yield* reverse.advance(Infinity, end, base?.used);
         fwd = 0;
         if (stop(back)) return finish(back!, 0);
@@ -146,7 +146,7 @@ export function* hubPull(w: World, cfg: Resolved, t: Alternation = {}): Session 
             time = base.ms;
           const out = yield* base.advance(
             race ? quota : Infinity,
-            race || cfg.nodes ? Infinity : performance.now() + tick * ratio,
+            race ? Infinity : performance.now() + tick * ratio,
             reverse.used,
           );
           fwd += base.ms - time;
@@ -185,7 +185,7 @@ export function* hubPull(w: World, cfg: Resolved, t: Alternation = {}): Session 
           if (
             out ||
             run.stop(true) ||
-            front.lastImprovement < front.work - window / 2 ||
+            front.lastImprovement < front.work - Math.floor(window / 2) ||
             front.work + 2 * window > maximum
           )
             break;
