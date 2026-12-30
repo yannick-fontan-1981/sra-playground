@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {read} from './harness.mjs';
+import {verify} from './meaning-transfer.mjs';
 import {review} from './admission-comparison.mjs';
 
 const root='docs/unified/';
@@ -50,6 +51,10 @@ export function render(tags){
   const p=record('U592p-effects.json');
   const paid=mode=>p.totals.find(x=>x.mode===mode).paid;
   const diff=paid('anonymousIndependent')-paid('anonymousExclusive');
+  const challenge=record('U593j-paired.json.gz');
+  verify(challenge);
+  const paired=challenge.results.totals.filter(t=>t.key==='retained');
+  const measured=k=>[...new Set(challenge.results.totals.filter(t=>t.key===k).map(t=>t.won))].join(' puis ');
   const out=[
     b,
     '<a id="avancement"></a>',
@@ -64,8 +69,8 @@ export function render(tags){
     '| [1. Modèles et principes](#filiation-u576) | '+tests.cards+' modèles et '+tests.cards+' principes recensés, '+Object.keys(tests.angles).length+' questions. Sur les '+base.M.links+' couples historiques, les fonctions de '+base.M.observedElsewhere+' modèles et '+base.P.observedElsewhere+' principes sont aussi appelées ailleurs dans le groupe étudié. | Pour '+base.dedicatedAtSourceAndElsewhere+' des '+base.dedicated+' couples à fonctions distinctes et propres, les deux sont appelées sur le jeu source et ensemble dans un autre. Quelle décision dépend des deux ? |',
     '| [2. Sous-objectif et reprise](#comparaison-u575) | M0R0, diagnostic ouvert, finit '+opened.won+'/6 en '+opened.count+' gestes au lieu de '+control.count+'. Sur le panel, la reprise économise '+number(-transport.effects.gestures.resumption)+' gestes. | Réussir un univers inédit grâce au sous-objectif. |',
     '| [3. Anticipation](#controle-u574) | '+saved.active.solved+'/'+saved.active.situations+' situations construites réservées réussies, '+saved.noRead.solved+' sans lecture, '+saved.immediate.solved+' en imposant une utilité immédiate. | '+saved.active.open+' situations restent ouvertes. Le bénéfice indépendant en jeu reste à mesurer. |',
-    '| [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent '+diff+' gestes sur deux admissions. | Retrouver les variables quand aucun organe ne dispose du même code de couleurs. |',
-    '| [5. Révision des méthodes](#signes-u593) | Le moteur peut reconnaître une remise à zéro implicite et écarter la dernière mesure incertaine. | Vérifier les changements de contexte et les interactions avec les autres compétences. |',
+    '| [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent '+diff+' gestes sur deux admissions. | Sur chacune des deux [palettes modifiées](#comparaison-u593), partir à la recherche de la cause donne '+measured('retained')+' niveaux sur 12, contre '+measured('retainedWait')+' en attendant un exemple. |',
+    '| [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit '+(paired[0].won-challenge.results.totals.find(t=>t.key==='joint').won)+' niveaux sur la première palette. | Vérifier les changements de contexte et les interactions avec les autres compétences. |',
     '| [6. Extension et coopération](#interaction-ht-u587) | HT intégré, '+number(transport.replayed)+' gestes contrôlés sur quatre passages. Interaction sur les niveaux de '+signed(transport.effects.won.interaction)+'. | Dans [U592s](#admissions-u592), '+ordinary.counts.meaningAssignment.calls+' appel au calcul des affectations sur les '+ordinary.summary.games+' admissions intactes. Distinguer apprentissage et autorisation de décider. |',
     '',
     '| Essai masqué | Jeux | Niveaux | Gains / pertes de jeux | Gains / pertes de niveaux | Gestes | CPU observé en s | Nouvelles réussites éligibles |',

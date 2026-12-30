@@ -13,8 +13,8 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [1. Modèles et principes](#filiation-u576) | 226 modèles et 226 principes recensés, 14 questions. Sur les 207 couples historiques, les fonctions de 86 modèles et 82 principes sont aussi appelées ailleurs dans le groupe étudié. | Pour 41 des 131 couples à fonctions distinctes et propres, les deux sont appelées sur le jeu source et ensemble dans un autre. Quelle décision dépend des deux ? |
 | [2. Sous-objectif et reprise](#comparaison-u575) | M0R0, diagnostic ouvert, finit 6/6 en 198 gestes au lieu de 202. Sur le panel, la reprise économise 48 gestes. | Réussir un univers inédit grâce au sous-objectif. |
 | [3. Anticipation](#controle-u574) | 12/16 situations construites réservées réussies, 8 sans lecture, 4 en imposant une utilité immédiate. | 4 situations restent ouvertes. Le bénéfice indépendant en jeu reste à mesurer. |
-| [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent 26 gestes sur deux admissions. | Retrouver les variables quand aucun organe ne dispose du même code de couleurs. |
-| [5. Révision des méthodes](#signes-u593) | Le moteur peut reconnaître une remise à zéro implicite et écarter la dernière mesure incertaine. | Vérifier les changements de contexte et les interactions avec les autres compétences. |
+| [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent 26 gestes sur deux admissions. | Sur chacune des deux [palettes modifiées](#comparaison-u593), partir à la recherche de la cause donne 12 niveaux sur 12, contre 7 en attendant un exemple. |
+| [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit 3 niveaux sur la première palette. | Vérifier les changements de contexte et les interactions avec les autres compétences. |
 | [6. Extension et coopération](#interaction-ht-u587) | HT intégré, 66 068 gestes contrôlés sur quatre passages. Interaction sur les niveaux de 0. | Dans [U592s](#admissions-u592), 0 appel au calcul des affectations sur les 60 admissions intactes. Distinguer apprentissage et autorisation de décider. |
 
 | Essai masqué | Jeux | Niveaux | Gains / pertes de jeux | Gains / pertes de niveaux | Gestes | CPU observé en s | Nouvelles réussites éligibles |
@@ -17492,3 +17492,28 @@ Les trois éditions U578d, U591n et U592s terminent les 60 jeux de développemen
 **Absence d'usage sur les réussites intactes.** Le raisonnement sur les obligations concurrentes compteur `jointPurpose` enregistre 7 482 passages où un choix protégé ou une commande déjà structurée écarte la proposition, et zéro ouverture d'enquête. Le calcul d'affectation `meaningAssignment` ne reçoit aucun appel. Le système sait donc récupérer certaines situations perturbées, mais la valeur d'apprendre pendant une action décidée ailleurs reste à isoler sur ces parcours.
 
 **À chaque point de reprise**, présenter les six lots et les variations réelles, y compris les résultats nuls, séparer jeux et niveaux, donner les coûts et le nombre de réussites indépendantes recevables. Signaler la prochaine expérience qui départagera deux interprétations. Pour vérifier, lancer `node scripts/unified/admission-comparison.mjs`, puis `node scripts/unified/archetype-progress.mjs --check U587w U587x U587y U587z` sur cette version. Pour actualiser le suivi, passer à `--write` avec les étiquettes des verdicts effectivement vérifiés. La commande ne consulte aucun jeu masqué individuellement.
+
+<a id="comparaison-u593"></a>
+### U593g–j · De deux alphabets visuels différents à une suite de commandes
+
+[Choix, prévisions et premiers écarts](evidence/U593j-paired.json.gz) · [Vérificateur](../../scripts/unified/meaning-transfer.mjs) · [Protocole amendé](evidence/U593a-protocol.json).
+
+**Périmètre.** Sept conditions, deux palettes, deux jeux de développement déjà gagnés, révision détachée `8200df236`. Les 28 parcours partent du premier niveau. Contrôle de 2 692 commandes physiques et de 18 166 images, dont les animations. L'agent reçoit les pixels transformés et conserve tous ses moyens de décision. Les deux palettes changent les ouvertures des douze niveaux. La seconde palette teste un changement de noms sur deux univers connus. L'hypothèse de conservation a été ajoutée après le premier diagnostic. Ces données n'établissent aucune réussite sur un jeu inédit.
+
+| Choix disponible | Première palette, niveaux et gestes | Seconde palette, niveaux et gestes |
+|---|---:|---:|
+| Témoin U592 | 7/12 en 366 | 7/12 en 378 |
+| Affectations indépendantes, abandon après retour | 7/12 en 259 | 10/12 en 271 |
+| Affectations exclusives, abandon après retour | 9/12 en 129 | 9/12 en 129 |
+| Affectations exclusives, attendre un exemple et abandonner après retour | 7/12 en 277 | 7/12 en 277 |
+| Affectations indépendantes et conservation | 10/12 en 135 | 10/12 en 135 |
+| Affectations exclusives, attendre un exemple et conserver | 7/12 en 117 | 7/12 en 117 |
+| Affectations exclusives, initiative et conservation | **12/12 en 51** | **12/12 en 51** |
+
+**Ce que l'agent construit.** Sur les deux palettes, mêmes gestes et mêmes effets physiques pour la méthode complète. Sur 51 commandes, 48 sont issues d'une lecture entre deux alphabets disjoints, les trois autres sont des annulations. Aucune limite de génération ou de projection atteinte ici. Sur 33 réponses hors transition terminale, 30 sont compatibles avec une projection en une seule affectation et trois démentent la prévision. Ces trois événements rétablissent le début du niveau, ce qui permet de reprendre l'enquête sans attribuer la remise à zéro à une valeur ordinaire. Douze crédits arrivent sur un plan dont le coût prévu restant est un.
+
+**Attribution sur RLAI.** Le premier clic passe de (38,9) à (54,37). Après le retour imprévu du quatrième geste, le retrait de la conservation envoie le cinquième en (6,42), contre (39,54) avec conservation. Cette dernière porte le résultat de 3/6 en 104 gestes à 6/6 en 26. Attendre un premier exemple puis conserver suffit aussi, en 31 gestes. L'initiative seule échoue plus tôt, la conservation la rend utile. L'interaction sur les niveaux entre initiative et conservation est de +3 sur les deux palettes. Entre exclusivité et conservation, elle est nulle puis de +3. Une somme positive peut correspondre au rattrapage d'une perte et ne suffit pas à établir une supériorité générale.
+
+**Attribution sur RSRV.** Le témoin et l'attente d'un exemple s'arrêtent à 1/6. Commencer par (40,8) au lieu de (5,34) mène à 6/6 en 25 gestes avec l'exclusivité. Le retrait de l'exclusivité modifie le premier clic en (40,23) et laisse 4/6 en 91 gestes. Conserver les mesures après retour implicite ne change aucune commande ici. Les interactions sur le nombre de niveaux sont nulles.
+
+**Reprise.** `node scripts/unified/meaning-transfer.mjs paired` vérifie les contrastes publiés. Pour recalculer à partir des reçus, utiliser `project-signs.mjs` comme indiqué en U593f avec les sept noms du protocole, les deux palettes `first` et `second` et les deux jeux. Puis indiquer ce répertoire après `paired`. Le contrôle suivant porte sur les jeux où cette lecture n'est pas attendue et sur les trajectoires natives.
