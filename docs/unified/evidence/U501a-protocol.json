@@ -1,0 +1,15 @@
+{
+  "phase": "U501",
+  "question": "Can a policy that observes one real response and compares it with the usual response pay for its reversal and preserve a winning continuation?",
+  "scope": "Only the declared teacher exercises U500. Exploratory choice of the conditional mean after partial results on 39 eligible development donors. No statement of autonomous discovery. Evaluate both first choices at half weight in case of an initial tie.",
+  "negativeControls": [
+    "Replace the chosen gesture's measured effect by a randomly reassigned one from the same world and pair category, without any sign or order information. Require distinct instances. Report unavailable matches. Repeat with the same number of changed facts where feasible. Compare to an empty effect and to the expectation itself. Keep the trained held-out models and reversal price fixed. These are diagnostics for the value of content, not independent tests."
+  ],
+  "protocol": [
+    "Replay all reversals requested by the prior-mean arm, including those that might spoil a correct order. Skip any request that cannot leave enough budget for both the reversal and the complete projected program. Issue the first operation, verify its public signature and film. Only use public undo if available, else allow a reset at the opening of the current level. Never count a laboratory prefix reconstruction as an agent recovery.",
+    "Require the restored observation to match the original prefix. Replay the reversed plan through first credit or failure with no crossing of level boundaries and verify its first response. If the mechanism cannot reverse, keep the original qualification when nothing has been done to the state. Treat a mismatched return or outcome as a loss of confidence, charge the attempt. Count recovery success, unmatched returns, extra gestures, credit changes and costs separately. The original command log is used only for measurement.",
+    "The unordered pair and remainder of the teacher continuation are supplied. Undo is one charged operation in addition to the discarded first step. Compare to the held order without reversal. Do not treat apparent order improvements as new solved levels."
+  ],
+  "permutations": 128,
+  "seed": 16207
+}

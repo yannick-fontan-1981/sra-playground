@@ -15548,3 +15548,21 @@ Sur les 1 323 paires dont l'inversion perd le crédit, donner le premier geste e
 | Même apprentissage, lecture en supposant les pixels inchangés | 329,9 | 740,0 | 934,5 |
 
 La distribution conditionnelle sur les concurrents fait gagner 33,4 points au premier choix à vocabulaire observé constant, 24 univers meilleurs et 13 moins bons. L'élargissement aux démonstrations où les deux ordres peuvent fonctionner aide aussi pour le premier choix. [U507](#plusieurs-lectures) vérifie la dépendance au nombre de propositions retenues. [U510](#choisir-le-bon-groupe) situe la perte dans le classement entre groupes.
+
+### U501 · Une prévision révisée est-elle exécutable après un vrai retour ?
+
+[Protocole](evidence/U501a-protocol.json) · [Échange des mesures](../../scripts/unified/reassign-readings.mjs) · [Résultats](evidence/U501b-reassigned.json) · [128 tirages](evidence/U501b-reassigned.json.gz) · [Rejeu des demandes](../../scripts/unified/test-review.mjs) · [Bilan](evidence/U501c-undo.json) · [Traces](evidence/U501c-undo.json.gz) · [Contrôles](../../tests/unified/test-review.test.mjs)
+
+**Réponse véritable ou interchangeable ?** Dans les mêmes univers et catégories de gestes, tirer la mesure d'une autre situation sans utiliser son ordre ni son verdict. Sur les 1 752 comparaisons pondérées qui ont un substitut, +109 points avec la vraie mesure contre −47,4 en moyenne avec un substitut. En imposant en plus le même nombre de prédicats modifiés, il reste 1 477,5 comparaisons, +118 points réels contre +113,7 en moyenne. Seules 59,5 décisions seraient sensibles à au moins un remplaçant de même taille. Les deux sous-ensembles diffèrent. Le second contrôle motive [un test direct du nombre de changements](#ordre-activite).
+
+**Contrôle physique.** Rejouer toutes les demandes de révision par la contribution adverse habituelle de U500. Considérer distinctement les deux gestes de départ en cas d'égalité. Vérifier le budget avant d'agir, effectuer le premier geste, payer le retour, comparer l'affichage, la progression et les commandes accessibles au préfixe, puis exécuter le programme concurrent. Huit demandes manquent de budget. Sur 274 retours par annulation, 258 permettent de vérifier la suite et 16 ne rétablissent pas exactement l'observation publique de départ. Aucun recours à une réinitialisation par la politique sur ces exemples. Aucun passage en crédit ajouté sur les retours non vérifiés. Les 258 cas vérifiables reproduisent tous la qualification prévue de la suite concurrente.
+
+| Décompte pondéré par les égalités initiales | Valeur |
+| --- | ---: |
+| Demandes | 271,5 |
+| Annulations tentées | 263,5 |
+| Gestes supplémentaires, essai et annulation | 527 |
+| Gains / pertes établis | 150,5 / 63,5 |
+| Solde après coût et retour admissible | **+87** points sur les ordres, 23 univers en hausse, 11 en baisse |
+
+**Coût du laboratoire.** 39 984 appels pour la campagne vérifiée, dont 27 250 répétitions de préfixe. Les reconstructions permettent de poser la question suivante au même départ. Elles ne restaurent pas un état du joueur. Une archive sans empreinte du film de référence pour certains gestes a fait échouer le premier contrôle. La campagne a été reprise en vérifiant ces films contre le passage de référence du même préfixe. Les exécutions de débogage ne sont pas comptées. Les deux gestes et une suite gagnante restent fournis. Ces gains ne sont ni 87 niveaux ni une démonstration de la nécessité des propriétés sémantiques.
