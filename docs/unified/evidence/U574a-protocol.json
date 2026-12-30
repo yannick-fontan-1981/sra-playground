@@ -1,0 +1,50 @@
+{
+  "lot": "3–5",
+  "source": "722e08415d1537e8f7855dc9c031a85dc219fed7",
+  "purpose": "Planifier quand une condition est encore modifiable, même si son premier usage vient après plusieurs gestes. Tenir compte des décisions qui changeraient suivant le résultat d’une expérience.",
+  "invariants": [
+    "Une seule décision pour les futurs indiscernables par le joueur",
+    "Un coût strictement positif pour chaque geste, y compris attente, mesure et restauration",
+    "Ne jamais supposer qu’une annulation restaure ce dont dépend le plan",
+    "Une coupure laisse la question ouverte. Aucun classement de jeu à partir d’une simulation.",
+    "Ne conserver en dehors du problème aucun couple, ordre, objet ou plan instancié."
+  ],
+  "arms": {
+    "active": "Déduire les conditions à la demande. Programme conditionné par les observations réalisables.",
+    "immediate": "Aucun bénéfice futur affecté à une préparation invisible",
+    "noRead": "La branche ultérieure doit être commune en l’absence du signal discriminant",
+    "noReview": "La première proposition de méthode reste seule accessible",
+    "noPreparation": "Contrôle par suppression d’une classe de moyens",
+    "noCharge": "Intentionnellement optimiste, rejeu obligatoire au prix réel, hors score"
+  },
+  "development": [
+    "effet différé, permission éphémère et fenêtre d’action",
+    "rôles concurrents assortis d’une enquête, retour observé ou échec",
+    "sous-objectif devenu superflu après une observation",
+    "déclenchement sans valeur pour la décision dans le contrôle DC22"
+  ],
+  "reserved": {
+    "seeds": [
+      217,
+      1367,
+      7349,
+      48211
+    ],
+    "families": [
+      "acquérir une ressource avant l’extinction de son producteur, consommation déclenchée par la demande",
+      "travail en deux phases dont le marquage retarde une autre opération, ordre concurrent",
+      "distinguer une référence révisable en présence d’un signal non discriminant et d’une restauration qui peut être incomplète"
+    ],
+    "independence": "Réserve symbolique séparée des développements. Aucun statut de victoire native."
+  },
+  "limits": {
+    "worlds": 8,
+    "depth": 12,
+    "offers": 16,
+    "nodes": 4096,
+    "predictions": 32768,
+    "alternatives": 2,
+    "cacheEntries": 4096
+  },
+  "acceptance": "Évaluer le coût maximum et la marge. Comparer les futurs à horizon et gestes égaux et vérifier chaque feuille par un interprète séparé. Compter les choix, réfutations, réemplois et abandons. Aucune décision ne dépend du numéro de variante."
+}
