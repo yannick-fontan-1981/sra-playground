@@ -1,3 +1,4 @@
+import { RowReach, type Region } from './row-reach.ts';
 import type { World } from './world.ts';
 import { regions } from './rooms.ts';
 
@@ -157,11 +158,11 @@ export function deletionCounts(w: World, blocked: Uint8Array, ignore?: Uint8Arra
 export function branchRegions(w: World, ignore?: Uint8Array) {
   let last = -1,
     counts: Int32Array | undefined;
-  return (occ: Uint8Array, from: number, to: number) => {
+  return (occ: Uint8Array, from: number, to: number, walk?: Region) => {
     if (from !== last) {
       last = from;
       counts = undefined;
-      return regions(w, occ, ignore);
+      return !ignore && walk instanceof RowReach ? walk.regions() : regions(w, occ, ignore);
     }
     if (!counts) {
       const free = occ.slice();

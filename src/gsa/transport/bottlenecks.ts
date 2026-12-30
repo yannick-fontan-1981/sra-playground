@@ -1,5 +1,5 @@
 import type { Geometry } from './geometry.ts';
-import type { Walk } from './world.ts';
+import type { Region } from './row-reach.ts';
 
 /** A pull needs both forward sites, unlike a push which needs one site
  * on either side. A recursion cutoff cannot certify a freeze. */
@@ -84,7 +84,7 @@ export class Bottlenecks {
     }
     return false;
   }
-  festival(occ: Uint8Array, t: number, reach: Walk, target?: Uint8Array) {
+  festival(occ: Uint8Array, t: number, reach: Region, target?: Uint8Array) {
     if (this.g.w.goal[t] || target?.[t]) return false;
     if (this.tunnels[t]) return true;
     const ring = this.around[t];

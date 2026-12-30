@@ -1,3 +1,4 @@
+import { RowReach } from './row-reach.ts';
 import type { State } from '../push-step.ts';
 import { Walk, World, ordered, type Shift } from './world.ts';
 import type { Resolved } from './options.ts';
@@ -105,7 +106,8 @@ export function* reverse(w: World, cfg: Resolved, t: ReverseTrial = {}): Session
   const q = schedule(cfg, run);
   const walk = new Walk(w),
     childWalk = new Walk(w);
-  const mask = new Uint8Array(w.size);
+  const mask = new Uint8Array(w.size),
+    rows = RowReach.create(w);
   let best = -1,
     bestH = Infinity,
     plainBest = -1,
@@ -132,12 +134,17 @@ export function* reverse(w: World, cfg: Resolved, t: ReverseTrial = {}): Session
     for (const p of boxes) h += cost[p]!;
     return h;
   }
-  const bytes = () => db.bytes + q.bytes() + (sp?.bytes() ?? 0) + w.size * (64 + 8 * home.length);
+  const bytes = () =>
+    db.bytes + q.bytes() + (rows?.bytes ?? 0) + (sp?.bytes() ?? 0) + w.size * (64 + 8 * home.length);
   function add(state: State, parent: number, actions: Shift[], prov = 0, base?: number) {
     const boxes = state.boxes.sort((a, b) => a - b);
-    mask.fill(0);
-    for (const b of boxes) mask[b] = 1;
-    const player = childWalk.visit(state.player, mask).anchor;
+    let player: number;
+    if (rows) player = rows.normalize(state.player, boxes);
+    else {
+      mask.fill(0);
+      for (const b of boxes) mask[b] = 1;
+      player = childWalk.visit(state.player, mask).anchor;
+    }
     const old = db.find(boxes, player);
     if (old >= 0) return old;
     const h = base ?? price(boxes);

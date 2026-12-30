@@ -1,3 +1,4 @@
+import { RowReach } from './row-reach.ts';
 import { Walk, ordered, type World } from './world.ts';
 import type { State } from '../push-step.ts';
 import type { ProofTable } from '../deadlock-proofs.ts';
@@ -52,6 +53,9 @@ export class DeadZones {
   private readonly cache = new Map<number, CacheRow>();
   private readonly shared?: LocalVerdicts;
   private readonly readOnly: boolean;
+  private readonly ownsShared: boolean;
+  private readonly bits?: PackedRegion;
+  private readonly rows?: RowReach;
   private readonly slot: LocalVerdicts['slot'];
   readonly stats = {
     attempts: 0,
@@ -82,8 +86,14 @@ export class DeadZones {
     this.w = g.w;
     const local = memo?.w === g.w ? memo : new LocalVerdicts(g.w);
     this.slot = local.slot;
-    this.shared =
-      cfg['corral-shared'] && mode !== 'private' && local === memo && local.accepts(dist) ? local : undefined;
+    this.shared = cfg['corral-shared'] && mode !== 'private' && local.accepts(dist) ? local : undefined;
+    // A standalone search also has a second-level cache. An attached
+    // worker already charges the shared table to its own reservation.
+    this.ownsShared = !!this.shared && this.shared !== memo;
+    if (cfg['dz-bits'] && cfg['corral-dead'] > 0) {
+      if (g.w.cells.length <= 64) this.bits = new PackedRegion(g.w);
+      else this.rows = RowReach.create(g.w);
+    }
     this.readOnly = mode === 'read';
     this.cfg = cfg;
     this.dist = dist;
@@ -91,7 +101,12 @@ export class DeadZones {
     this.certificates = cfg['corral-shared'] ? proofs : undefined;
   }
   get bytes() {
-    return this.cache.size * 216 + this.fixedMap.size * this.w.size * 72;
+    return (
+      this.cache.size * 216 +
+      this.fixedMap.size * this.w.size * 72 +
+      (this.ownsShared ? this.shared!.bytes : 0) +
+      (this.rows?.bytes ?? this.bits?.bytes ?? 0)
+    );
   }
   private feasible(boxes: number[], fixed: Uint8Array, permanent: number[]) {
     if (!permanent.length) return true;
@@ -271,7 +286,7 @@ export class DeadZones {
       return false;
     }
     this.stats.checks++;
-    const bits = this.cfg['dz-bits'] && w.cells.length <= 64 ? new PackedRegion(w) : undefined;
+    const { bits, rows } = this;
     const free = (q: number) => q >= 0 && !occ[q];
     const reduce = (boxes: number[], player: number): Projected => {
       for (;;) {
@@ -293,12 +308,15 @@ export class DeadZones {
           size = 0;
           for (let a = bits.low; a; a &= a - 1) size++;
           for (let b = bits.high; b; b &= b - 1) size++;
+        } else if (rows) {
+          first = rows.normalize(player, boxes, walls);
+          size = rows.count;
         } else {
           flood.visit(player, occ);
           first = flood.anchor;
           size = flood.count;
         }
-        const accessible = bits ?? flood;
+        const accessible = bits ?? rows ?? flood;
         const keep: number[] = [];
         for (const y of boxes) {
           let remove = !area[y] || !this.g.ring[y]!.some((p) => free(p) && !accessible.has(p));

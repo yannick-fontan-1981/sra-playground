@@ -1,15 +1,15 @@
 import type { GameObservation } from '../../runtime/browser-games.ts';
 import { readBoard } from './read.ts';
 
-type Reply =
-  | { status: 'budget' | 'exhausted' }
-  | { status: 'solved'; steps: { action: number; player: number; boxes: number[] }[] };
+import type { Reply } from './planner.ts';
 
 export function bindPlanner(
   button: HTMLButtonElement,
   status: HTMLElement,
   current: () => GameObservation | null,
   play: (action: number) => Promise<void>,
+  recover: (control: 'undo' | 'reset') => Promise<void>,
+  experimental = false,
 ) {
   let task: Worker | undefined;
   function stop(message = '') {
@@ -21,9 +21,13 @@ export function bindPlanner(
   }
   button.onclick = () => {
     if (task) return stop();
-    const start = current();
-    if (!start) return;
+    const initial = current();
+    if (!initial) return;
+    let start = initial;
+    let recovery: 'undo' | 'reset' | undefined;
     const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
+    const search = () =>
+      worker.postMessage({ frame: start.frame, enginePerceptions: start.enginePerceptions, experimental });
     task = worker;
     button.textContent = 'Stop';
     status.textContent = 'Searching…';
@@ -33,10 +37,23 @@ export function bindPlanner(
     worker.onmessage = async ({ data }: MessageEvent<Reply>) => {
       if (task !== worker) return;
       if (current() !== start) return stop('Position changed');
-      if (data.status !== 'solved')
-        return stop(data.status === 'budget' ? 'Search limit reached' : 'No solution');
-      let before = start;
       try {
+        if (data.status === 'deadlock') {
+          if (recovery === 'reset' || (!start.canUndo && recovery === 'undo')) return stop('No solution');
+          recovery = start.canUndo && !recovery ? 'undo' : 'reset';
+          status.textContent = recovery === 'undo' ? 'Undoing blocked move…' : 'Resetting blocked level…';
+          await recover(recovery);
+          if (task !== worker) return;
+          const retry = current();
+          if (!retry || retry === start || retry.level !== start.level || retry.state !== start.state)
+            return stop('Position changed');
+          start = retry;
+          status.textContent = 'Searching…';
+          return search();
+        }
+        if (data.status !== 'solved')
+          return stop(data.status === 'budget' ? 'Search limit reached' : 'Search failed');
+        let before = start;
         for (const [i, step] of data.steps.entries()) {
           if (task !== worker) return;
           if (current() !== before) return stop('Position changed');
@@ -56,7 +73,7 @@ export function bindPlanner(
         if (task === worker) stop('Playback interrupted');
       }
     };
-    worker.postMessage({ frame: start.frame, enginePerceptions: start.enginePerceptions });
+    search();
   };
   return (show: boolean, enabled: boolean) => {
     button.hidden = status.hidden = !show;

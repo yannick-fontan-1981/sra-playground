@@ -21,6 +21,9 @@ export class RouteStore extends Records {
     this.dist = dist;
     this.reverse = reverse;
   }
+  override get bytes() {
+    return super.bytes + this.routes.bytes + this.playback.bytes;
+  }
   cost(id: number) {
     return this.get(id, costField);
   }

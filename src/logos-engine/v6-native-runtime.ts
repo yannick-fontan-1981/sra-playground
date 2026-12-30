@@ -3079,7 +3079,7 @@ export async function loadNativeV6Declarations(): Promise<NativeV6Declarations> 
 }
 /** Identifies native declarations/version, not a Python runtime or source binary. */
 export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
-  options: { experimentalTransport?: boolean | 'relay' | 'portfolio'; now?: () => number; recovery?: import('../sic/active-recovery.ts').RecoveryPack; coherenceEvidence?: import('../sic/expected-coherence.ts').EvidenceMask; reviseLinkedSource?: boolean } = {}): Promise<NativeV6Runtime> {
+  options: { experimentalTransport?: boolean | 'relay' | 'portfolio'; transportNetwork?: import('../sic/native-transport.ts').NetworkObserver; now?: () => number; recovery?: import('../sic/active-recovery.ts').RecoveryPack; coherenceEvidence?: import('../sic/expected-coherence.ts').EvidenceMask; reviseLinkedSource?: boolean } = {}): Promise<NativeV6Runtime> {
   const recovery = compileRecoveryPack(options.recovery);
   const loaded = declarations ?? await loadNativeV6Declarations();
   const symmetry = loaded.strategy.declarations[0]?.configuration.regular_field_correspondence;
@@ -3101,7 +3101,7 @@ export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
     const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(manifest)));
     const sourceDigest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
     return new NativeV6Runtime({ sourceDigest, groups, families: [
-      options.experimentalTransport === 'relay' ? createRelayTeamPortfolio() : nativeTransport({ experimental: options.experimentalTransport === true }), createMeasureAndMatch(options.coherenceEvidence, options.reviseLinkedSource), createFrameContactTrial(), createCompositionTrials(), createPreparedEffects(recovery.informationPreference, recovery, routeIntervention.reviewCompletion), createCursorRoleMemory(), createObservedActorComposition(),
+      options.experimentalTransport === 'relay' ? createRelayTeamPortfolio() : nativeTransport({ experimental: options.experimentalTransport === true, network: options.transportNetwork }), createMeasureAndMatch(options.coherenceEvidence, options.reviseLinkedSource), createFrameContactTrial(), createCompositionTrials(), createPreparedEffects(recovery.informationPreference, recovery, routeIntervention.reviewCompletion), createCursorRoleMemory(), createObservedActorComposition(),
       createSicFieldRepair(symmetry), createSicVerifyContactOrder(policy, recovery), createSicVerifyContactOrder(policy, recovery, learnContactOrderId), createSicSupportTransfer(support), createSicLearnSupportMoves(), createSicLearnSupportMoves(learnObservedSupportsId),
       createSicVerifyParallelSymbolPrefixes(), createSicPeriodicProfileAlignment(),
       createSicLearnGridAccess(), createSicMoveMaskedPieces(learnSelectedAccessId), createSicTranslateCoupledPieces(learnContactAccessId),
