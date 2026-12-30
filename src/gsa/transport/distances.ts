@@ -1,5 +1,7 @@
 import { Walk, World, type Shift } from './world.ts';
 import type { State } from '../push-step.ts';
+import { match } from '../exclusive-resources.ts';
+export { match } from '../exclusive-resources.ts';
 import { assignmentFamily } from '../assignment-family.ts';
 
 export function relaxedDistances(w: World, seeds: readonly number[], reverse: boolean, blocked?: Uint8Array) {
@@ -160,40 +162,6 @@ export function forwardAssignment(w: World, targets: readonly number[], exact: b
     reachable.add(v.site * w.size + v.anchor);
   const maps = targets.map((p) => exactDistances(w, [p], true, undefined, sides, reachable));
   return assignmentFromMaps(w, targets, maps);
-}
-
-/** Maximum matching, including a Hall witness when matching fails.
- * Column labels are compact indices, not positions. */
-export function match(choices: readonly (readonly number[])[], columns: number) {
-  const rowOf = new Int32Array(columns).fill(-1),
-    slotOf = new Int32Array(choices.length).fill(-1);
-  const seen = new Uint32Array(columns);
-  let size = 0;
-  function assign(i: number, stamp: number): boolean {
-    for (const j of choices[i]!) {
-      if (seen[j] === stamp) continue;
-      seen[j] = stamp;
-      const other = rowOf[j]!;
-      if (other >= 0 && !assign(other, stamp)) continue;
-      rowOf[j] = i;
-      slotOf[i] = j;
-      return true;
-    }
-    return false;
-  }
-  for (let i = 0; i < choices.length; i++) if (assign(i, i + 1)) size++;
-  function witness() {
-    const rows = new Set<number>(),
-      slots = new Set<number>();
-    for (let i = 0; i < choices.length; i++) if (slotOf[i] === -1) rows.add(i);
-    for (const i of rows)
-      for (const j of choices[i]!) {
-        slots.add(j);
-        if (rowOf[j]! >= 0) rows.add(rowOf[j]!);
-      }
-    return { rows: [...rows], slots: [...slots] };
-  }
-  return { size, slotOf, rowOf, witness };
 }
 
 export function assignment(

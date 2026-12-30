@@ -1,7 +1,9 @@
 import { SiteCuts } from './articulation.ts';
 import { type Walk, ordered, type World } from './world.ts';
 import type { State } from '../push-step.ts';
-import { match, relaxedDistances } from './distances.ts';
+import { reserve } from '../exclusive-resources.ts';
+export { reserve } from '../exclusive-resources.ts';
+import { relaxedDistances } from './distances.ts';
 import { stepsFrom } from './rooms.ts';
 import { Extractions } from './extraction.ts';
 import { canonicalKey } from './run.ts';
@@ -111,42 +113,6 @@ export interface BaseOptions extends Planning {
   goalOrder?: boolean;
   onChoice?: (n: Layout, c: Proposal) => void;
 }
-/** A single maximum matching answers all leave-one-out queries. The
- * displaced row must reach the newly freed slot by an alternating path. */
-export function reserve(choices: number[][], count: number) {
-  const { slotOf, rowOf, size } = match(choices, count);
-  const exact = size === choices.length;
-  const possible = new Map<number, Uint8Array>();
-  function allowed(row: number, col: number) {
-    if (!exact)
-      return (
-        match(
-          choices.filter((_, i) => i !== row).map((a) => a.filter((c) => c !== col)),
-          count,
-        ).size ===
-        choices.length - 1
-      );
-    if (slotOf[row] === col || rowOf[col] === -1) return true;
-    let seen = possible.get(row);
-    if (!seen) {
-      seen = new Uint8Array(count);
-      const q = [slotOf[row]!];
-      seen[q[0]!] = 1;
-      for (const c of q)
-        for (let j = 0; j < choices.length; j++) {
-          const linked = slotOf[j]!;
-          if (!seen[linked] && choices[j]!.includes(c)) {
-            seen[linked] = 1;
-            q.push(linked);
-          }
-        }
-      possible.set(row, seen);
-    }
-    return !!seen[col];
-  }
-  return { exact, allowed };
-}
-
 export class BaseSearch {
   readonly w: World;
   readonly cfg: Resolved;
