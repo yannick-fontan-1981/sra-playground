@@ -15683,3 +15683,25 @@ La bonne orientation apporte de l'information. **Il reste à découvrir quand on
 **Quand l'utiliser ?** Évaluer le même menu avec la réponse observée puis avec les pixels antérieurs. Pour lever la préférence initiale, celle qui naît de l'effet doit être unique et payer son désavantage d'utilité. Les deux variantes locales partent sans aucun poids, l'une publie ses corrections à chaque niveau franchi, l'autre dès l'observation de la décision d'une autre compétence. Dans le troisième cas, commencer par U506 et corriger en continu. Pour mesurer les différences de préférence, le témoin U506 est calculé séparément, sans vote supplémentaire. Les protections de U506 et le pilote par défaut sont conservés.
 
 **Sur le diagnostic exposé**, trois trajectoires strictement identiques et rejouées jusqu'au sixième crédit en 524 gestes. Sur 518 transitions, 285 répétitions et 233 corrections parmi 19 347 options, réduites à 11 107 descriptions. Sur les 16 décisions ouvertes à cette comparaison, 14 ont une correction issue des niveaux antérieurs et 15 une correction disponible en continu. Dans chaque variante, zéro prise de décision et deux interventions que le témoin fixe aurait souhaité faire dans les situations rencontrées. Ce dernier chiffre est conditionné par le parcours en cours. Le témoin qui agit peut s'en écarter dès le premier changement. Le nombre de corrections ne donne aucune mesure de leur utilité.
+
+<a id="deplacer-le-moment"></a>
+### U493d · Dans quelle fenêtre cette préparation devient-elle utile ?
+
+[Protocole](evidence/U493a-protocol.json) · [Déplacements](../../scripts/unified/prepare-later.mjs) · [Bilan](evidence/U493b-schedules.json) · [Rejeux](evidence/U493b-schedules.json.gz) · [Raccord avec les échanges adjacents](evidence/U493c-replication.json)
+
+**Partir d'un résultat supposé nécessaire et faire varier son moment.** U451 avait constaté que dans 2 602 exercices supprimer une action faisait perdre la suite de référence. L'insérer successivement après une, deux, puis chacune des actions de la suite en conservant les mêmes commandes. Parmi 10 870 emplacements, les répétitions donnent des suites identiques au témoin ou déjà essayées. Dans 267 exercices il ne reste aucune variante. Parmi les autres, 8 118 séquences effectivement différentes, 251 arrêts avant terme, 1 450 suites toujours gagnantes et 6 417 échecs complets. Aucun crédit avant l'action déplacée. Ces exercices sont des portions de parcours réussis, avec le reste des actions fourni.
+
+| Propriété sur les 2 335 exercices déplaçables | Exercices | Univers |
+| --- | ---: | ---: |
+| Au moins un autre emplacement gagne | 572 | 43 |
+| Tous les autres emplacements gagnent | 358 | 28 |
+| Le premier déplacement distinct gagne | 563 | 43 |
+| Le dernier gagne | 361 | 30 |
+| Un échec exécuté est suivi d'un retour au succès pour un délai plus grand | 16 | 6 |
+| Parmi eux, succès seulement à l'intérieur des délais essayés | 7 | 3 |
+
+Sur 2 263 exercices déplaçables sans aucun arrêt anticipé, 569 admettent un succès plus tard. En s'arrêtant au premier échec de délai, on perdrait **neuf occasions supplémentaires de découvrir l'existence** d'un autre emplacement possible. Les sept autres retours au succès avaient aussi un emplacement gagnant plus précoce. La valeur de cette recherche dépend donc du coût de l'essai supplémentaire et de ce que les autres possibilités pourraient rendre accessible.
+
+**Distinguer la fonction de sa trace.** Pour 7 533 insertions non terminales avec comparaison complète, 642 retrouvent immédiatement l'observation de référence au même rang. Toutes conservent le succès et aucune ne diverge ensuite sur ce suffixe. Parmi les 6 891 observations différentes, 474 gagnent quand même, dont 264 retrouvent l'observation plus tard, avant le crédit. Cela justifie de prévoir plusieurs manières de rétablir les conditions d'une suite. Ce résultat ne garantit pas que deux états observables identiques soient toujours interchangeables.
+
+**Coût et vérification.** Pour une exécution retenue par univers, 535 725 gestes publics, dont 51 426 dans les variantes, 10 593 dans les références, 436 817 dans les reconstitutions et 36 889 essais d'annulation, dont 35 326 vérifiés. 3 013 reconstitutions depuis le départ. Les exécutions redondantes des travailleurs de secours et les 828 gestes du contrôle anticipé sont hors de ce coût de protocole. L'empreinte des 1 789 échanges adjacents est inchangée une fois les derniers parcours terminés. Les actions du suffixe et les retours de laboratoire ne sont jamais fournis au pilote autonome.
