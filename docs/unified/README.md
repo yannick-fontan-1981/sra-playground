@@ -16128,3 +16128,32 @@ Le facteur préparé autorise la recombinaison par familles. Le facteur local aj
 **Limite de décision.** Sur les 4 104 actions, les analogies entières avec réservation de leur réponse la plus fréquente obtiennent 2 322 points au premier rang. Le mélange qui réserve ce rang à la dernière observation quand elle est admissible tombe à 1 586. Sans réservation il atteint 2 337 contre 2 346 pour la recombinaison sans observation locale. Les premières places favorisent souvent l'absence d'effet. À 24 places, les scores avec réservation sont respectivement 2 360, 2 557,59 et 2 375,79 pour les analogies, le mélange et la recombinaison. Plus d'une réponse exacte sur deux reste hors des 720 premières propositions pour les effets visibles ordinaires. Les exercices réutilisent le même corpus. Le second a été conçu à partir des résultats du premier. Les 380 tests ciblés couvrent le calcul, les protections et les autres expériences de la série. Aucune nouvelle victoire n'est comptée.
 
 **Prochain critère.** Vérifier quelle partie de la réponse imaginée tranche entre deux futures décisions. Conserver explicitement l'hypothèse d'absence de changement, la fin et les désaccords de prévision. Une transformation des circonstances devrait aussi transformer ce qui rendrait sa prévision réfutable, comme lorsque l'un des participants prévus en cache un autre [sur DC22](#enrichir-le-raisonnement).
+
+<a id="moyen-deux-effets"></a>
+### U538 · Un moyen peut-il produire deux effets dont dépendrait la suite ?
+
+[Protocole](evidence/U538a-protocol.json) · [Calcul](../../src/gsa/factors/joint-requirements.mjs) · [Essai](../../scripts/unified/supply-joint-requirements.mjs) · [Tests](../../tests/unified/joint-requirements.test.mjs) · [Résultats](evidence/U538b-uses.json) · [Détail](evidence/U538b-uses.json.gz)
+
+**Élargir un usage, pas seulement une description.** Une suite pourrait par exemple exiger que l'on retrouve à la fois une nouvelle surface devant soi et le contact avec une autre partie. Pour chaque menu de U534, inventer toutes les paires de propriétés de familles différentes à partir des analogies et de la dernière réponse. Calculer pour chaque action la probabilité de satisfaire la paire. Pour deux familles indépendantes sous condition de changement, le calcul se réduit au produit des deux fréquences conditionnelles multiplié par la possibilité de changement. Les tests vérifient l'égalité avec la somme sur toutes les descriptions complètes de petits univers. Figer tous les votes et toutes les égalités avant la lecture des effets.
+
+**Comparer les choix possibles.** 112 053 questions imaginées, dont 77 065 sans aucun moyen et 2 276 où tout convient. Reste 32 712 occasions de départager les gestes dans 50 univers. L'examinateur seul sait dans quel groupe tombe une question. Chaque question qui départage vaut un point pour une action correcte, partagé en cas d'égalité. Lorsque les analogies ne montrent jamais les deux propriétés ensemble, 18 618 questions sont imaginées, dont 1 089 sélectives dans 45 univers. L'erreur quadratique porte sur chaque option de l'ensemble des questions, y compris les absences. Pour une prévision donnée, une plus petite erreur indique un meilleur accord avec les réalisations binaires.
+
+| Règle | Points sur 32 712 | Sur les 1 089 paires inédites | Erreur sur l'ensemble |
+| --- | ---: | ---: | ---: |
+| Tirage uniforme | 8 495,41 | 205,52 | — |
+| Activité seule | 13 772,78 | 250,58 | 0,26603 |
+| Compter les changements prévus | 14 335,50 | 281,00 | — |
+| Fréquence de la moins courante des deux propriétés | 14 780,30 | 268,26 | 0,06162 |
+| Fréquence conjointe dans les exemples entiers | 14 565,89 | 205,52 | 0,05947 |
+| Produit conditionnel préparé | 14 743,29 | 264,26 | 0,05907 |
+| Dernier exemple ajouté entier | 14 495,71 | 235,23 | 0,05861 |
+| Mélange U537 | 14 740,41 | **292,10** | **0,05710** |
+| Réviser ensemble les deux propriétés puis prendre le produit | 14 023,15 | 227,42 | 0,07773 |
+| Réviser séparément les preuves | **14 991,58** | 251,09 | 0,07247 |
+| Mêmes révisions séparées, liens avec le passé décalés | 13 435,68 | 252,48 | 0,06426 |
+
+**Effet du mélange sur la décision.** L'interaction vaut +67,29 points sur les 32 712. Le mélange perd 2,88 points par rapport au produit préparé seul. Sur les paires inédites, l'interaction est négative à −1,87. Le mélange y devance le simple décompte de changements de 11,10 points, dont 2,88 subsistent sans l'univers le plus favorable. Dans les 160 cas sélectifs où au moins une propriété vient exclusivement de l'exemple local, il perd 9,17 points face au décompte. Une synergie sur la production de possibilités peut s'éteindre au moment de les utiliser.
+
+**Que signifie « séparément » ?** Conserver trois groupes d'explications distincts, en accord avec le dernier geste sur l'activité et sur chacune des deux propriétés respectivement. À défaut de mesure exploitable pour un terme, revenir à son estimation initiale. Le choix s'améliore globalement face à la fréquence conjointe dans 27 univers et recule dans 23. L'erreur quadratique augmente et le témoin décalé égale pratiquement le score sur les paires inédites. Cette option ne justifie aucune prise de contrôle du pilote. L'expérience fournit des fins hypothétiques dont certaines sont utiles à une sélection. Elle ne dit pas si ces fins changent l'issue du jeu.
+
+**Reproduction.** Dans cette branche avec Node 24, les trois examens peuvent être reproduits à partir des données U534b et U28 par `node scripts/unified/combine-consequences.mjs`, `node scripts/unified/conserve-consequences.mjs` puis `node scripts/unified/supply-joint-requirements.mjs`. Leurs empreintes portent sur les décisions ou leurs résumés vérifiables. Les chronométrages en sont exclus. Les résultats U537 contiennent 60 signatures dans 27 univers qui satisfont simultanément trois conditions. Elles sont intégralement dans les 24 premières du mélange, hors de toutes les propositions de recombinaison préparée seule et hors de tous les exemples entiers même locaux. Cette comparaison se vérifie en filtrant les décisions visibles avec `hybrid.held[3] === 1`, `!static.possible` et `!paid.possible`.
