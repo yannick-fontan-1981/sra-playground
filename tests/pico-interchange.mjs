@@ -9,6 +9,7 @@ import { finish } from '../src/gsa/search-coordinator.ts';
 import { World, replay } from '../src/gsa/transport/world.ts';
 import { readGrid, decodeRoute } from '../src/gsa/transport/collection.ts';
 import { prepareFiles, fileReporter, describe } from '../src/gsa/transport/interchange.ts';
+import { Run } from '../src/gsa/transport/run.ts';
 import { EventOrder } from '../src/gsa/transport/placement.ts';
 import { readTargets } from '../src/gsa/transport/hub-io.ts';
 import { resolveOptions } from '../src/gsa/transport/options.ts';
@@ -134,4 +135,29 @@ test('Native command line searches in a worker, replays a solution and flushes b
   assert.equal(bad.status, 1);
   assert.match(bad.stderr, /Unknown engine/);
   assert.equal(bad.stdout, '');
+});
+
+test('Joined paths preserve the full diagnostic witness and stop play on the first win', () => {
+  const w = new World(readGrid(['#######', '#     #', '#@$.  #', '#     #', '#######']));
+  const [x] = w.start.boxes;
+  const y = w.next(x, 3),
+    z = w.next(y, 3);
+  const run = new Run(w, resolveOptions({}), 'novelty');
+  const outcome = run.win([
+    { from: x, dir: 3 },
+    { from: y, dir: 3 },
+    { from: z, dir: 2 },
+  ]);
+  assert.deepEqual(outcome.route.commands, [4]);
+  assert.ok(replay(w.problem, outcome.route.commands).solved);
+  const witness = outcome.route.witness.commands;
+  assert.equal(replay(w.problem, witness), undefined);
+  const report = describe('joined', w, outcome);
+  assert.equal(report.moves, 7);
+  assert.equal(report.playable_moves, 1);
+  assert.equal(report.playable_pushes, 1);
+  assert.equal(report.pushes, 3);
+  assert.equal(decodeRoute(w.problem, report.solution), undefined);
+  assert.deepEqual(decodeRoute(w.problem, report.solution, false, 'witness'), witness);
+  assert.equal(decodeRoute(w.problem, report.solution + 'LLL', false, 'witness'), undefined);
 });

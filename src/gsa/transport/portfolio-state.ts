@@ -397,9 +397,10 @@ export class PortfolioState {
     const { cfg } = this;
     let invalid = false;
     if (out.route) {
+      const candidate = out.route.witness ?? out.route;
       const result = s.picked
-        ? this.relay.bank.compose(s.picked, out.route.actions).route
-        : validated(this.w, out.route.actions);
+        ? this.relay.bank.compose(s.picked, candidate.actions).route
+        : validated(this.w, candidate.actions);
       if (!result || !this.win(result, asLabel(s), out)) {
         invalid = !result;
         out = { stats: out.stats, end: invalid ? 'exhausted' : 'observed' };

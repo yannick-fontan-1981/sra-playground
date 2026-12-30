@@ -9,7 +9,7 @@ export type KnownPath = { states: State[]; moves: Transfer[] };
  * Store the exact operator location and let each audit decide when two
  * endpoints that differ only by walking are equivalent. */
 export function knownPath(w: World, commands: readonly number[], split = false): KnownPath {
-  const valid = replay(w.problem, commands, w.solved(w.start.boxes));
+  const valid = replay(w.problem, commands, w.solved(w.start.boxes), 'witness');
   if (!valid?.solved) throw Error('The reference path does not solve this world');
   const boxes = w.start.boxes.slice(),
     states: State[] = [],

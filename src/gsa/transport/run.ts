@@ -61,7 +61,8 @@ export interface Metrics {
   extra: Record<string, number>;
   details?: Record<string, unknown>;
 }
-export type Route = { commands: number[]; actions: Shift[] };
+type Path = { commands: number[]; actions: Shift[] };
+export type Route = Path & { witness?: Path };
 export type Outcome = { end: End; stats: Metrics; route?: Route; best?: Witness<Shift> };
 export type Session = Search<Shift, Outcome>;
 export const canonicalKey = (boxes: readonly number[], anchor: number) => boxes.join(',') + '/' + anchor;
@@ -82,8 +83,11 @@ export function validated(w: World, actions: Shift[], circular = false): Route |
     boxes[a.from] = 0;
     boxes[to] = 1;
     count += w.goal[to]! - w.goal[a.from]!;
-    if (count === w.goals.length && i + 1 < actions.length)
-      return validated(w, actions.slice(0, i + 1), circular);
+    if (count === w.goals.length && i + 1 < actions.length) {
+      const route = validated(w, actions.slice(0, i + 1), circular);
+      if (!route || !replay(w.problem, commands, circular, 'witness')?.solved) return;
+      return { ...route, witness: { commands, actions } };
+    }
   }
 }
 
