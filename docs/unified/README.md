@@ -17765,3 +17765,24 @@ Après interruption de la session de calcul, le [nouveau témoin U597t](evidence
 Pour [l'attribution d'une suspension](../../scripts/unified/denial-attribution.mjs), si le nouveau pilote exerce son droit de différer une proposition, l'examinateur doit exécuter le panel entier sur la même révision avec le seul retrait de ce droit. Il vérifie les deux ensembles, les observations initiales, les mémoires, les empreintes des gestes et les témoins invoqués avant le premier choix. Un premier écart de commande au moment exact du premier arbitrage, une divergence tardive et une différence non attribuée sont comptés séparément. Les économies de gestes ne sont comparées qu'à niveau de réussite égal. Aucun détail individuel ne sort du banc. Dix-sept tests ciblés passent.
 
 La reproduction des deux sorties initiales sur développement est une condition de contrôle. La capacité de gagner sur un jeu indépendant doit encore être vérifiée. L'essai réservé reste sous le même U447z et la même politique d'exclusions.
+
+<a id="comparaison-u599"></a>
+### U599c–k · Une même erreur de révision corrigée de deux façons
+
+[Révision](https://github.com/yannick-fontan-1981/sra-playground/commit/2c31d45556ec48964c18e57efa803ef36bf28e27) · [Vérificateur](../../scripts/unified/denial-comparison.mjs) · [Mesures et décisions](evidence/U599k-scope.json.gz). Deux admissions, mêmes entrées publiques et mémoires, départ du premier niveau. Toutes les commandes sont rejouées. Les témoins des décisions sont reliés à leurs observations et aux prédictions effectivement réfutées. Les effectifs indiquent des jugements avant l'action. Un arbitrage peut accompagner une proposition qui aurait été sélectionnée par une autre voie.
+
+| Méthode | CATL, gestes | ISOS, gestes | Niveaux | Gestes | Suspensions actives | CPU observé en s |
+|---|---:|---:|---:|---:|---:|---:|
+| Observation passive | 61 | 43 | 12 | 104 | 0 | 27,563 |
+| Deux refus, oubli global | 61 | 12 | 7 | 73 | 7 | 12,657 |
+| A · Portée locale | 55 | 37 | 12 | 92 | 29 | 20,437 |
+| B · Continuité du concurrent | 55 | 37 | 12 | 92 | 30 | 20,406 |
+| A et B | 55 | 37 | 12 | 92 | 30 | 20,937 |
+| A et B, après un refus | 52 | 35 | 12 | 87 | 36 | 23,092 |
+| A et B, sans ressemblance des arguments | 54 | 37 | 12 | 91 | 36 | 31,671 |
+
+**Interprétation.** Sur 631 commandes et 14 parcours, aucune annulation ni réinitialisation hôte. La configuration d'oubli global échoue sur la deuxième ouverture d'ISOS. Les quatre niveaux en aval ne sont jamais ouverts dans cette condition. Les deux mécanismes corrigent séparément la même régression. L'interaction 12 − 12 − 12 + 7 vaut −5 niveaux par recouvrement des deux corrections. Aucune victoire supplémentaire n'exige leur coopération. Les deux mécanismes agissant ensemble donnent les trajectoires de B, tandis que le parcours de CATL avec A seul diffère à coût égal.
+
+**Choix pour la suite.** L'essai après un seul refus suspend provisoirement le droit de nomination. L'hypothèse n'est pas déclarée fausse pour tous les objets. L'agent économise 17 gestes sur 104, soit 16,35 %. La dépense est identique au raccourci de l'examinateur U598b et les trajectoires diffèrent. Ces deux réussites étaient déjà acquises. Vérifier d'abord les 60 réussites de développement, puis comparer le pilote au retrait de cette permission sur les 138 jeux. Mesures CPU isolées, aucune conclusion de vitesse. Les 14 tests ciblés passent.
+
+Pour reproduire, la constante `pairs` du vérificateur précise les éditions dans l'ordre. Utiliser le pilote `counted-factored` suivi du suffixe, le groupe `CATL,ISOS` en vue native, puis le rejeu intégral. Lancer `node scripts/unified/denial-comparison.mjs <racine-des-essais> <preuve.json.gz>` sur les sept dossiers vérifiés.
