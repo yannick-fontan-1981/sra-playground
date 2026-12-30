@@ -61,3 +61,21 @@ test('An intervention is compared with guessing success on the very same observa
   assert.equal(methods.predicted.refused,1);assert.equal(methods.predicted.falseAlarm,1);
   assert.equal(methods.chosen.answers,3);assert(!methods.recognized);
 });
+
+test('Recompute the two cohorts and keep the concentration of evidence visible',async()=>{
+  const {read}=await import('../../scripts/unified/harness.mjs');
+  const {subset}=await import('../../scripts/unified/condition-admissions.mjs');
+  const covered=[];
+  for(const k of ['a','b']){
+    const v=read('docs/unified/evidence/U604'+k+'-conduct.json.gz');
+    assert.deepEqual(v.data.map(r=>r.code),subset(v.part));
+    assert.deepEqual(grade(v.data.flatMap(x=>x.log)),v.summary);
+    assert.equal(v.summary.methods.predicted.flagged,0);
+    assert.equal(v.summary.methods.predictedAlways.right,v.summary.methods.predicted.right);
+    const {unresolved:n}=v.summary.methods;
+    assert(n.falseAlarm>n.refused);
+    const users=v.data.filter(t=>t.log.some(x=>typeof x.after?.value==='boolean'));
+    covered.push(users.length);
+  }
+  assert.deepEqual(covered,[3,1]);
+});

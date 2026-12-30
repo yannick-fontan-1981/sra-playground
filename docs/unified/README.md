@@ -17934,3 +17934,21 @@ La lecture comme indicateur de défaillance est une comparaison de diagnostic. E
 **Construction en ligne.** Dans chaque parcours, GSA peut apprendre les conditions antérieures qui annoncent le respect d'un engagement et les effets observables qui permettent ensuite de le reconnaître. Les deux calculateurs ne voient que les exemples passés de la même famille, de la même phase, de la même modalité et des mêmes relations. Ils réutilisent la recherche de conditions de U597. Les 13 prévisions formulées avant l'action sont justes, toutes positives comme le contrôle constant. Après l'action, le modèle reconnaît 31 cas sur 32 dont deux réfutations, avec une fausse alerte. Le contrôle constant en donne 30. L'étroitesse de cette couverture empêche toute conclusion de transfert.
 
 **Épreuve fixée.** Sur les 20 autres admissions U597, vérifier si une majorité d'absences d'effet correspond de nouveau à des engagements tenus, puis comparer chaque lecture apprise à la majorité et à l'attente de réussite sur exactement les mêmes gestes. Distinguer les fausses alertes, les refus reconnus et les abstentions. Aucune modification des décisions. Pour reproduire, utiliser `node scripts/unified/commitment-observations.mjs <U596d> <observations-publiques> development <preuve.json.gz>` puis `confirmation`. Les 31 tests ciblés passent et le relevé historique conserve la même empreinte.
+
+<a id="reconnaissance-u604"></a>
+### U604b · La distinction se confirme, son bénéfice se concentre sur une admission
+
+[Résultats de vérification](evidence/U604b-conduct.json.gz) · [Version du calcul](https://github.com/yannick-fontan-1981/sra-playground/commit/e94e912c2060931fb5b5a22a67761b6f8ff4d5aa). Sur les 3 271 transitions vérifiées, 3 204 donnent un verdict univoque et 45 démentent l'engagement principal. L'absence de l'effet privilégié signale 11 des 45 démentis avec 99 fausses alertes. Sur les 533 demandes sans explication ou à observations confondues, **les 56 absences de déplacement accompagnent toutes un engagement tenu**. La première attente comparative de U604a tient donc sur ce groupe.
+
+| Calcul | Cas pris en charge | Corrects | Démentis reconnus | Fausses alertes | Démentis manqués dans ces cas |
+|---|---:|---:|---:|---:|---:|
+| Prévision avant le geste | 11 | 10 | 0 | 0 | 1 |
+| Majorité sur les mêmes cas | 11 | 10 | 0 | 0 | 1 |
+| Lecture après le geste | 73 | 70 | 10 | 1 | 2 |
+| Attente de réussite sur les mêmes cas | 73 | 61 | 0 | 0 | 12 |
+| Majorité sur les mêmes cas | 73 | 61 | 0 | 0 | 12 |
+| Dernier résultat sur les mêmes cas | 73 | 51 | 1 | 11 | 11 |
+
+**Limite.** Les 73 réponses de la reconnaissance viennent toutes de PORT. Le lecteur retrouve notamment des relations de recoloration et d'avancement. Le meilleur résultat après le geste n'autorise pas à affirmer une anticipation ni un transfert. Un engagement pouvait jusqu'ici être manqué par le lecteur parce que le nom de sa mesure est différent de celui du plan, ou parce qu'une mesure latérale de position est confondue avec le but. La prochaine étape donne à chaque raisonnement la possibilité de déclarer sa propre conséquence vérifiable avant le geste.
+
+Sur les deux groupes, le coût hors perception au 95e centile vaut 0,279 puis 0,336 ms avant l'action, 0,172 puis 0,162 ms après. Maxima observés de 28,944 et 3,872 ms. La borne de 64 essais vaut par sens de la recherche, avec 67 développements observés au maximum pour les deux sens d'un même calcul. Les 32 tests ciblés passent. Aucun choix en jeu modifié par cette lecture.
