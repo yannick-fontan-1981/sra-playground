@@ -12,6 +12,7 @@ function traits(t){
 function identify(t){
   return t?['shape/'+t.shape,'color/'+t.color,'kind/'+t.kind,'area/'+t.area,'size/'+t.a+'x'+t.b]:[];
 }
+export {movement as projectedContacts};
 function movement(s,m,c){
   if(!move(c.d)||!m)return [];
   const {members,step}=m;

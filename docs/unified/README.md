@@ -14796,3 +14796,32 @@ Les 226 couples issus de HID fournissent 22 formes de calcul et 16 méthodes, av
 Les lignes se recouvrent. Une préparation stricte sélectionnée propose 335 fois une entrée absente du voisinage immédiat, 122 fois une entrée absente même après deux modifications. Seulement **trois questions** échappent aux deux voisinages et sont résolues grâce à une telle préparation. Toutes trois concernent le même destinataire. Sur 226, 34 couples n'ont pas de rival à égalité dans cette épreuve et 27 en ont sans aucune distinction obtenue. Le nombre de modèles effectivement débloqués reste donc nul.
 
 **Exemple reproductible W146 → W196.** Une loi candidate convertit le signal (x, y) en commande (2y, 6 − 2x). Les signaux (3, 0) et (0, 2) produisent respectivement (0, 0) et (4, 6). Après deux pas, la deuxième coordonnée de la réponse à la première commande vaut 2 sous quatre hypothèses. Pour la seconde commande les cycles de longueur 6, 7 et 8 donnent respectivement 2, 1 et 0. Un rebond sur sept positions donne 4. Une seule expérience bien préparée pourrait donc distinguer quatre hypothèses. Les quantités en entrée sont des commandes entières, réduites par la loi au moment du calcul. Les tests portent sur les fonctions symboliques réelles, dont 27 contrôles associés réussis. **Limite** — l'accès physique au signal et la loi productrice restent à établir en jeu. Il faut tester la préparation elle-même avant d'attribuer une erreur à la règle en aval.
+
+<a id="apprendre-ou-projeter"></a>
+### U469 et U471 · À quel moment la projection d'une action aide-t-elle l'analogie ?
+
+[Protocole U469](evidence/U469a-protocol.json) · [Mesures](evidence/U469b-directions.json) · [Essais](evidence/U469b-directions.json.gz) · [Protocole U471](evidence/U471a-protocol.json) · [Plan factoriel](evidence/U471b-factorial.json) · [Essais complémentaires](evidence/U471b-factorial.json.gz)
+
+**Unité.** Deux opérations proposées depuis un préfixe public fourni à deux gestes de la fin d'un niveau admis. L'examinateur connaît cet instant. Le programme apprend en chronologie et ignore la solution à venir. Une réussite est un niveau terminé sur l'un de ces deux gestes en rejeu natif. 60 jeux déjà réussis, 400 niveaux, dont 340 avec un résultat de niveau antérieur. Le premier geste B peut désormais être une direction, une action sans adresse ou un clic. Le second A l'était déjà. Chaque autre proposition physique est testée en restaurant le même préfixe. Le dernier geste est aussi testé seul si la paire gagne sur A. Le calcul antérieur limité à la préparation par clic est reproduit, 52 fins. Toutes variantes réunies U469 retrouvent 155 fins sur 400. Un agent ignore à l'avance laquelle choisir.
+
+| Représentation des deux opérations | 60 premiers niveaux, tout le passé récent | 340 suivants, tout le passé récent | Mêmes 340, exemples proches d'un progrès |
+| --- | ---: | ---: | ---: |
+| Commandes littérales | 10 | 90 | 79 |
+| Direction relative à la précédente | 10 | 88 | 92 |
+| Plus les contacts dans la direction envisagée | 10 | 81 | 96 |
+| Plus l'effet d'une translation libre sur le destinataire suivant | 9 | 83 | 99 |
+
+Le repère relatif utilise le produit scalaire et le déterminant des deux directions. Les contacts supposent la reconnaissance préalable d'un mouvement. La projection ne s'applique qu'en cas de translation compatible avec l'espace libéré et le pas observé. Le cas fournit au plus 96 exemples récents par mémoire, jusqu'à huit positions de préparation précédant chaque crédit pour la seconde. Sur les mêmes 340, le passage de la référence littérale au dernier bras en croisant le filtre par crédit donne 99 − 83 − 79 + 90 = **+27**. Dans 13 situations, le dernier bras est seul à gagner parmi ces quatre. Ces 13 exigent en ce sens les deux changements dans ce test. Les mémoires sont corrélées et la représentation finale cumule trois changements. Ces chiffres portent sur des décisions de fin de niveau. Aucun jeu inédit n'en découle.
+
+**Isoler le moment de la simulation.** Garder les contacts, autoriser la projection séparément pour encoder les exemples passés et pour proposer sur l'image courante. Les deux diagonales doivent reproduire chaque choix de U469 avant tout nouvel essai.
+
+| Projection appliquée | Tout le passé, 340 | Proche d'un crédit, 340 | Dont B nécessaire | Dont suites distinctes |
+| --- | ---: | ---: | ---: | ---: |
+| Aucune | 81 | 96 | 93 | 6 |
+| Lecture courante seule | 78 | 92 | 89 | 6 |
+| Mémoire seule | 84 | 100 | 97 | 7 |
+| Les deux | 83 | 99 | 96 | 7 |
+
+La projection à l'apprentissage seule apporte 7 gains et 3 pertes face aux contacts seuls. Les quatre gains nets viennent de situations où la projection actuelle est indisponible. La lecture courante seule change 5 choix et perd 4 fins. L'interaction globale dans la colonne proche d'un crédit vaut +3, **zéro cas** où seule la combinaison des deux projections gagne. Une interaction agrégée positive peut correspondre à une réduction d'interférences. Conserver les faits et les projections comme lectures indépendantes et vérifier le destinataire après B. Aucun remplacement automatique du pilote.
+
+U469 a payé 52 224 gestes, dont 40 854 répétitions, 1 048 tentatives de retour dont 942 annulations, 8 994 gestes de référence et 1 328 expérimentaux. U471 a réutilisé les branches déjà payées et vérifiées, puis payé 3 081 gestes supplémentaires dont 22 d'essai, 22 annulations et 3 037 gestes de référence. Les justificatifs conservent les propositions, les issues et les changements par bras. 28 contrôles ciblés réussis.

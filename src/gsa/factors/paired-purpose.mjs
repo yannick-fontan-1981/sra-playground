@@ -50,9 +50,10 @@ export function match(lesson,options){
   return {value,best};
 }
 export class PairedPurpose{
-  constructor({window=96,depth=8,representatives=24,nearest=5}={}){
+  constructor({window=96,depth=8,representatives=24,nearest=5,binding}={}){
     if(![window,depth,representatives,nearest].every(x=>Number.isInteger(x)&&x>=1))
       throw Error('Invalid bounds');
+    this.binding=binding;
     this.window=window;this.depth=depth;this.representatives=representatives;this.nearest=nearest;
     this.past=[];this.completed=[];this.index=0;this.cut();
   }
@@ -60,8 +61,10 @@ export class PairedPurpose{
   observe(s,c,changed,credit){
     if(!(c.d>0&&c.d<=6))return this.cut();
     const p=this.previous;
-    if(p?.c.p&&p.changed){
-      const q={input:p.input,body:p.body,left:p.left,index:p.index,next:example(p.scene,p.c,c)};
+    if(p?.changed&&(p.c.p||this.binding)){
+      const v=p.binding?.next(p.c,c);
+      const next=v?{...v,role:pairs(v.role),relation:pairs(v.relation)}:example(p.scene,p.c,c);
+      const q={input:p.input,body:p.body,left:p.left,index:p.index,next};
       this.past.push(q);
       if(this.past.length>this.window)this.past.shift();
       this.episode.push(q);
@@ -74,14 +77,19 @@ export class PairedPurpose{
       if(this.completed.length>this.window)this.completed.splice(0,this.completed.length-this.window);
       return this.cut();
     }
-    const {body,left}=terms(context(s,c,p?.c));
-    this.previous={scene:s,c,changed,input:pairs(situation(p,s)),body,left,index:this.index};
+    const binding=this.binding?.(s,p);
+    const view=binding?binding.facts(c):context(s,c,p?.c);
+    const {body,left}=binding?{body:pairs(view,k=>!k.startsWith('previous/')),
+      left:pairs(view,k=>k.startsWith('previous/'))}:terms(view);
+    this.previous={scene:s,c,changed,input:pairs(situation(p,s)),body,left,index:this.index,binding};
   }
   prepare(s,menu,extra=[]){
     const p=this.previous,input=situation(p,s);
     const destinations=support(s,menu.concat(extra),this.representatives);
-    const followers=destinations.map(a=>({role:operand(s,a),a,channel:a.p?'point':a.d}));
-    const proposals=menu.filter(t=>t.p).map(c=>{
+    const binding=this.binding?.(s,p);
+    const followers=binding?undefined:destinations.map(a=>({role:operand(s,a),a,channel:a.p?'point':a.d}));
+    const proposals=menu.filter(t=>this.binding||t.p).map(c=>{
+      if(binding)return {c,facts:binding.facts(c),options:destinations.map(a=>binding.next(c,a))};
       const facts=context(s,c,p?.c);
       const options=followers.map(t=>({...t,same:sameCommand(c,t.a),relation:succession(s,c,t.a)}));
       return {c,facts,options};
