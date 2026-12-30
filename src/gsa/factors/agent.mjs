@@ -18,6 +18,7 @@ import {ComparativeOrder,priorityCounts} from './compare-order.mjs';
 import {ReadEffect,responseArgumentCounts} from './read-effect.mjs';
 import {ApplyPurpose,purposeCounts} from './apply-purpose.mjs';
 import {OpenArgument,argumentCounts} from './open-argument.mjs';
+import {OccasionStudy,occasionCounts} from './occasion-study.mjs';
 import {CreditAgreement,agreementCounts} from './credit-agreement.mjs';
 import {placementCounts} from './placement-control.mjs';
 import {proofCounts} from './projected-witnesses.mjs';
@@ -402,6 +403,9 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    readOccasion:!!checkpoint.readOccasion&&!cut.includes('readoccasion'),
+    useOccasion:!!checkpoint.useOccasion&&!cut.includes('useoccasion'),
+    onlyPresence:!!checkpoint.onlyPresence&&!cut.includes('onlypresence'),
     deferReturn:!!checkpoint.deferReturn&&!cut.includes('deferreturn'),
     verifyReturn:!!checkpoint.verifyReturn&&!cut.includes('verifyreturn'),
     recordReturn:!!checkpoint.recordReturn&&!cut.includes('recordreturn'),
@@ -826,6 +830,9 @@ export class Reasoner{
     if(options.recallCredit)this.creditAgreement=new CreditAgreement({
       counts:this.stats.creditAgreement=agreementCounts(),weights:contributions,
       confirm:options.checkContribution,apply:options.applyCredit});
+    if(options.readOccasion&&this.creditAgreement)this.occasions=new OccasionStudy(
+      this.creditAgreement.memory,this.stats.occasionStudy=occasionCounts(),
+      {active:options.useOccasion,unsigned:options.onlyPresence});
     if(options.surveyScope&&options.scopeWitness&&options.projectWitness)this.survey=new ActiveSurvey(
       this.stats.scopeResearch=studyCounts(),options.widenSurvey?'explore':options.useSurvey?'useful':
         options.fixedSurvey?'same':'record');
@@ -934,7 +941,7 @@ export class Reasoner{
     this.semanticSearch?.boundary();
     this.recall?.boundary();this.receiver?.boundary();this.encounters?.boundary();
     this.world=episode();
-    this.prerequisites?.boundary();this.creditAgreement?.interrupt();this.argument?.boundary();this.purpose?.boundary();this.operand?.boundary();this.orderPair?.interrupt();this.planInventory?.clear();this.links?.clear();this.reuse?.clear();this.paid?.clear();this.participantStudy?.clear();
+    this.prerequisites?.boundary();this.creditAgreement?.interrupt();this.occasions?.interrupt();this.argument?.boundary();this.purpose?.boundary();this.operand?.boundary();this.orderPair?.interrupt();this.planInventory?.clear();this.links?.clear();this.reuse?.clear();this.paid?.clear();this.participantStudy?.clear();
     this.addresses?.boundary();
     this.meaningChoice?.boundary();
     this.recoveryWindow?.boundary();
@@ -1248,7 +1255,19 @@ export class Reasoner{
     if(experiment)return returnTo(experiment);
     let access=!test&&!continuation&&this.addresses?.propose(s.raw??s,menu,plan,left,c=>e.tried.has(opKey(c)));
     if(access)plan=accessPlan(e,s,menu,this.methods,this.predictor,access);
-    const exhausted=!plan||!test&&plan.utility<-.8;
+    const actualInput=(c,p)=>{
+      if(!this.meanings||!move(c.d)||!axes.every(d=>menu.includes(d)))return c;
+      const d=p.inputProjection?.control??(this.keyStudy??this.meanings).advise(c.d).key??c.d;
+      return {...c,d};
+    };
+    const exhaustedBefore=!plan||!test&&plan.utility<-.8;
+    const occasion=this.occasions?.consider(s.raw??s,menu,plan,c=>e.tried.has(opKey(c)),actualInput,
+      !!(access||test||continuation),exhaustedBefore);
+    if(occasion){
+      access=occasion;plan=accessPlan(e,s,menu,this.methods,this.predictor,access);
+      if(move(occasion.d))plan.inputProjection={control:occasion.d,observed:true};
+    }
+    const exhausted=!occasion&&exhaustedBefore;
     if(!access&&(exhausted||!test&&this.access?.repeated(o,plan))){
       access=this.access?.request(b,this.initial,this.history.at(-1));
       if(!access&&exhausted)access=this.frontier?.request(b,this.initial,this.history.at(-1));
@@ -1274,11 +1293,6 @@ export class Reasoner{
         if(move(q.d))plan.inputProjection={control:q.d,observed:true};
       }
     }
-    const actualInput=(c,p)=>{
-      if(!this.meanings||!move(c.d)||!axes.every(d=>menu.includes(d)))return c;
-      const d=p.inputProjection?.control??(this.keyStudy??this.meanings).advise(c.d).key??c.d;
-      return {...c,d};
-    };
     const open=access||test||continuation?undefined:available;
     const tried=c=>e.tried.has(opKey(c));
     const pulse=e.pulse?.propose(s,plan,open,left,
@@ -1592,7 +1606,7 @@ export class Reasoner{
       this.world.likeness?.interrupt();
       this.world.conditional?.restore();
       this.world.responseLearning?.restore();
-      this.prerequisites?.boundary();this.creditAgreement?.interrupt(true);this.argument?.boundary(true);this.purpose?.boundary(true);this.operand?.boundary(true);this.orderPair?.interrupt(true);this.planInventory?.clear();this.links?.clear(true);this.reuse?.clear(true);this.paid?.clear(true);this.participantStudy?.clear(true);
+      this.prerequisites?.boundary();this.creditAgreement?.interrupt(true);this.occasions?.interrupt(true);this.argument?.boundary(true);this.purpose?.boundary(true);this.operand?.boundary(true);this.orderPair?.interrupt(true);this.planInventory?.clear();this.links?.clear(true);this.reuse?.clear(true);this.paid?.clear(true);this.participantStudy?.clear(true);
       this.terminalChoice?.boundary();
       this.meaningChoice?.boundary(restored);
       this.recoveryWindow?.restore();
@@ -1658,6 +1672,7 @@ export class Reasoner{
     this.participantStudy?.observe(p.s.raw??p.s,observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,
       p.observation.available_action_refs.map(x=>Number(x.slice(6))),p.ref,ref);
     this.orderPair?.observe(p.s.raw??p.s,observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,o.frame_hash!==p.snapshot.hash);
+    this.occasions?.observe(p.s.raw??p.s,observedInput,credit,p.observation.available_action_refs.map(x=>Number(x.slice(6))));
     this.creditAgreement?.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit);
     this.argument?.observe(p.s.raw??p.s,observedInput,o.frame_hash!==p.snapshot.hash,credit);
     this.purpose?.observe(p.s.raw??p.s,observedInput,o.frame_hash!==p.snapshot.hash,credit);
