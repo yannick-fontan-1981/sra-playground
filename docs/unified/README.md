@@ -15985,3 +15985,44 @@ Faire voter les conséquences imaginées pour l'ordre qui les produirait, sans l
 | Activité d'abord, puis effets inédits | 777,5 | 390,5 |
 
 Le témoin qui compte les propriétés conserve 118 égalités sur les 732 et gagne face à la seule activité dans 29 univers, avec onze pertes. Il conserve +94 points de score hors du meilleur univers. Le nombre de propriétés dépend de la façon de décrire le même changement. Plusieurs noms peuvent désigner un seul phénomène. Il reste à distinguer l'étendue visuelle, le nombre de familles de conséquences et la valeur d'un changement pour l'autre opération. Ces épreuves bénéficient de la connaissance des deux commandes à comparer et du retour au point de départ. **Aucun gain de jeu n'en découle directement.**
+
+<a id="portee-de-la-preuve"></a>
+### U532 · Quelle partie d'une décision une observation autorise-t-elle à modifier ?
+
+[Protocole](evidence/U532a-protocol.json) · [Séparer la possibilité et le lieu](../../src/gsa/factors/revise-purpose.mjs) · [Mesure](../../scripts/unified/assign-evidence.mjs) · [Tests](../../tests/unified/revise-purpose.test.mjs) · [Comparaisons](evidence/U532b-scope.json) · [Détails](evidence/U532b-scope.json.gz)
+
+**Élargissement applicable à un raisonnement.** Une décision qui paraît unique peut répondre à plusieurs questions indépendantes. Par exemple « quelqu'un peut-il agir ? » et « qui peut agir ? ». Si trois hypothèses désignent trois lieux différents et deux n'en désignent aucun, le vote pour l'absence bat chacun des trois lieux, mais trois des cinq hypothèses maintiennent la possibilité. Énumérer séparément les raisons de réviser chaque réponse, puis croiser les acceptations et les refus de révision. Tester aussi la version où il suffit que la moitié des explications conservent une possibilité pour tenter l'action.
+
+Reprendre le test des paires incompatibles de U526 sur les 43 092 questions sans accord initial. La lecture fonctionnelle privilégie les réponses exactes et sinon les lois en accord sur la possibilité considérée. Seules les réponses au test sont visibles. Les rôles sont toujours transférés depuis les mêmes donneurs.
+
+| Choix de tenter l'effet | Désignation initiale | Désignation révisée selon la possibilité | Désignation révisée puis proximité |
+| --- | ---: | ---: | ---: |
+| Initial | 29 076 | 29 046 | 28 881 |
+| Révisé selon la possibilité | 30 744 | **30 912** | 30 444 |
+| Révisé puis proximité | 29 462 | 29 564 | 29 059 |
+| Au moins la moitié des lois retenues maintiennent une possibilité | 30 445 | 30 560 | 30 077 |
+
+**Attribution.** La révision du droit d'agir seule apporte 1 668 réponses. Changer seulement la désignation en perd trente. La combinaison apporte 1 836, interaction +198. Sur les 60 univers, 40 progressent et 15 reculent. Il reste +1 640 sans le meilleur. À l'échelle des questions on compte 4 614 corrections et 2 778 détériorations. On peut retenir l'existence d'une possibilité et manquer son adresse. Une meilleure détection de l'existence ne garantit donc pas un meilleur score final. Cette décomposition demeure un test sur des situations répétées du développement.
+
+**Limite de la révision.** Les 30 397 réponses absentes de la bibliothèque gagnent 2 244 décisions correctes. Les 12 695 prévues en perdent 408. Les questions sur les relations passent de 6 314 à 6 861 sur 10 493, celles de crédit de 239 à 237 sur 242. Parmi les 1 928 cas où toutes les commandes d'engagement appartiennent à une autre catégorie que le test, la révision complète perd 66 décisions. Les conséquences du geste essayé ne doivent pas devenir indistinctement une preuve sur les capacités d'un autre geste. La séparation des deux questions est réutilisable. Ces seuils et ces groupes n'ont pas été qualifiés comme règle de décision autonome.
+
+### U533 · Compter quoi pour choisir le premier geste ?
+
+[Protocole](evidence/U533a-protocol.json) · [Mesures](../../src/gsa/factors/consequence-size.mjs) · [Comparaison](../../scripts/unified/quantity-witnesses.mjs) · [Tests](../../tests/unified/consequence-size.test.mjs) · [Bilan](evidence/U533b-information.json) · [Détails](evidence/U533b-information.json.gz)
+
+Sur les 732 permutations de U531 où les deux réponses simples sont actives et où l'ordre est nécessaire pour la suite de référence, choisir en premier l'opération qui maximise chaque grandeur. Un demi-point en cas d'indécision. Calculs sur les deux effets isolés, sans accès aux effets combinés.
+
+| Grandeur | Points sur 732 | Sur les 132 cas avec le même nombre de pixels changés |
+| --- | ---: | ---: |
+| Nombre de pixels changés | 478 | 66 |
+| Aire du rectangle couvert par les changements | 465,5 | 61 |
+| Nombre de pigments distincts avant ou après sur les pixels modifiés | **488,5** | 76 |
+| Nombre de couples de pigments avant et après | 469,5 | 69,5 |
+| Nombre de propriétés modifiées selon U529 | 472 | 60,5 |
+| Nombre de familles de propriétés touchées | 388,5 | 64 |
+| Nombre de rôles modifiés pour l'autre commande | 398,5 | 65,5 |
+| Nombre de rôles modifiés pour la commande elle-même | 415,5 | 65 |
+
+Le contrôle de diversité des pigments inclut 219 égalités. Il avance face au hasard dans 30 univers et recule dans huit. Sans le meilleur univers, son avantage est encore de 110,5 points. La différence face au nombre brut de propriétés est de 16,5 points, 19 univers en gain et 13 en perte. Enlever les distinctions sur les parties et les classes d'objets fait tomber la somme des propriétés à 434,5. Les compter deux fois la porte à 473,5. Regrouper les termes qui ont exactement la même histoire de vérité sur les donneurs ne change pas le score de 472.
+
+Une propriété bien nommée n'ajoute pas forcément d'information. La comptabilisation de différences visuelles grossières constitue ici un contrôle plus exigeant que l'activité seule. L'exercice donne encore deux gestes déjà bien choisis et les deux réponses. Reste à tester l'inférence au moment où l'on ne dispose que du passé réellement payé.
