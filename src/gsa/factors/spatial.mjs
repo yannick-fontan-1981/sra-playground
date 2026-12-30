@@ -121,7 +121,7 @@ export class Spatial{
       }
     }
   }
-  bind(plan,graph,ask){
+  bind(plan,graph,ask,intended=ask){
     const {cell,receipt}=plan.field;
     this.page.transit?.use(receipt.extrapolation);
     if(receipt.comparison?.switched){
@@ -153,7 +153,7 @@ export class Spatial{
         ask('exhausted',x.t,true,'a support is reusable after the carrier leaves',n=>absent(plan.field.offer,n));
       const target=plan.field.redirect;
       if(target)graph.echo(graph.link('o'+cell.t.i,'twin','o'+(cell.counterpart??target).t.i));
-      ask(target?'link':'arrival',x.t,target?.source??cell.source,'another receiver or a different destination',
+      intended(target?'link':'arrival',x.t,target?.source??cell.source,'another receiver or a different destination',
         n=>arrival(plan.field,n));
       const {reading}=plan.field.offer;
       if(reading?.versions?.length)receipt.pairs=reading.versions;

@@ -55,6 +55,13 @@ export function redirect(p,s,n,c,left,ref){
   return proof;
 }
 
+// The promised observation must be the same during comparison and
+// when registering the actual test with the public evidence ledger.
+export function coursePledge(p){
+  if(p.live?p.live.terminal:p.steps.length===1&&!p.trial)return 'allObligations';
+  return p.live?p.live.predicate??'symbolProgress':'localEffect';
+}
+
 export class Courses{
   constructor(options){
     this.options=options;
@@ -135,7 +142,7 @@ export class Courses{
         {remaining:left,suffix:p.steps,limit:1600});
       const access=p.navigation&&alternativesAt(p.navigation,p.expected,menu,step,left);
       if(price?.feasible===false||access?.viable===false)continue;
-      const course={visit,alternate:access?.alternate,relation:'itinerary',command,terms:t?[t]:[],route,
+      const course={...this.options.readDenials&&{pledge:coursePledge(p)},visit,alternate:access?.alternate,relation:'itinerary',command,terms:t?[t]:[],route,
         utility:1+strength,course:p,receipt:{...p.proof,...journey&&{journey},
           ...price&&{price:priceSummary(price),afterInterruption:p.repaired},...access&&{access},
           ...p.process&&{flow:p.process.route[0].effect,correction:p.process.correction,
@@ -153,12 +160,13 @@ export class Courses{
     const p=plan.course;
     if(!p)return;
     const step=p.steps[0];
+    const claim=coursePledge(p);
     if(p.live?p.live.terminal:p.steps.length===1&&!p.trial){
-      ask('allObligations',plan.terms[0],true,'a different condition is still necessary',()=>false);
+      ask(claim,plan.terms[0],true,'a different condition is still necessary',()=>false);
       facts.at(-1).credit=true;
-    }else if(p.live)project(p.live.predicate??'symbolProgress',plan.terms[0],true,
+    }else if(p.live)project(claim,plan.terms[0],true,
       p.live.rival??'another symbol is requested or the position fails to advance',p.live.test);
-    else project('localEffect',plan.terms[0],true,
+    else project(claim,plan.terms[0],true,
       'the selected site stays put or another coordinate is changed',n=>effect(s,n,step)&&checkVisit(n,p.expected,plan.visit,step)?.compatible!==false);
   }
   observe(s,n,c,credit,ref,plan,film){

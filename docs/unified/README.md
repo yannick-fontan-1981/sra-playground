@@ -6,7 +6,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
 
-**Dernière évaluation vérifiée U592z** · 62/138 jeux, 455/931 niveaux, 16 493 commandes dont 27 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+**Dernière évaluation vérifiée U607z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 28 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
 | Lot | Preuve acquise | Question encore ouverte |
 |---|---|---|
@@ -14,8 +14,12 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [2. Sous-objectif et reprise](#comparaison-u575) | M0R0, diagnostic ouvert, finit 6/6 en 198 gestes au lieu de 202. Sur le panel, la reprise économise 48 gestes. | Réussir un univers inédit grâce au sous-objectif. |
 | [3. Anticipation](#controle-u574) | 12/16 situations construites réservées réussies, 8 sans lecture, 4 en imposant une utilité immédiate. | 4 situations restent ouvertes. Le bénéfice indépendant en jeu reste à mesurer. |
 | [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent 26 gestes sur deux admissions. | Sur chacune des deux [palettes modifiées](#comparaison-u593), partir à la recherche de la cause donne 12 niveaux sur 12, contre 7 en attendant un exemple. |
-| [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit 3 niveaux sur la première palette. | Vérifier les changements de contexte et les interactions avec les autres compétences. |
-| [6. Extension et coopération](#interaction-ht-u587) | HT intégré, 66 068 gestes contrôlés sur quatre passages. Interaction sur les niveaux de 0. | Dans [U594s](#questions-u595), 18 observations partagées sur les 60 admissions intactes, 0 geste en faisant usage. Examiner si le plan demande le même effet que celui appris. |
+| [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit 3 niveaux sur la première palette. | Sur les 60 [jeux déjà réussis](#developpement-u599), une révision locale modifie 2 trajectoires et économise 17 gestes. [U607z](#evaluation-u607) économise 17 gestes en changeant 5 parcours sur 138, avec 0 niveau gagné et 0 perdu. La variation de temps CPU observée sur une paire ne suffit pas à conclure sur la vitesse. |
+| [6. Extension et coopération](#retrait-u606) | Si le proposant dominant ne peut plus choisir, 6 jeux sur 40 restent terminés, avec 53/270 niveaux. | Sur 10 de ces jeux, [le nouveau proposant seul](#isole-u608) gagne 13 niveaux sur 80 quand il apprend en chemin et 11 quand il cherche d’abord une expérience. Quand ce détour est-il nécessaire ? |
+
+**Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour 16 473 commandes ordinaires. Il n’ouvre pas d’enquête dans 11 098 cas. Il interroge un effet dans 5 375 cas et formule 833 prévisions. Avec 684 effets corrects sur 791, il dépasse la dernière réponse (661) et la majorité (595). 700 propositions sont différées, 2 sont écartées et 112 coïncident avec le geste prévu. La permission d’intervenir coûte 5 gestes sur l’ensemble.
+
+**Utilité pour la suite.** Sur les [20 jeux de vérification](#utilite-u601), après un démenti, le retrait du geste préserve la réussite de 3 suites sur 34 si l’observation change et de 11 sur 11 si elle reste identique. Une observation inchangée peut masquer une préparation. Ces jeux sont exclus du transfert indépendant.
 
 | Essai masqué | Jeux | Niveaux | Gains / pertes de jeux | Gains / pertes de niveaux | Gestes | CPU observé en s | Nouvelles réussites éligibles |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -25,6 +29,11 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U587z](evidence/U587z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 3 555,533 | 0 |
 | [U591z](evidence/U591z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 3 655,312 | 0 |
 | [U592z](evidence/U592z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 2 940,002 | 0 |
+| [U593z](evidence/U593z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 2 303,23 | 0 |
+| [U594z](evidence/U594z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 2 957,536 | 0 |
+| [U596z](evidence/U596z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 498 | 3 349,031 | 0 |
+| [U599z](evidence/U599z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 3 315,594 | 0 |
+| [U607z](evidence/U607z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 2 638,386 | 0 |
 
 Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
 
@@ -17585,3 +17594,686 @@ Le [nouveau passage natif](evidence/U594u-native.json.gz) compare U593i et U594s
 Dans 7 391 décisions, l'inducteur émet 11 719 prévisions. Des règles de même complexité divergent 1 104 fois sur 920 décisions. Seulement trois divergences portent sur l'effet privilégié. Le module cherche notamment à savoir si un mobile va avancer ou dévier et le plan demande si quelque chose va bouger. Les prévisions de déplacement existent dans d'autres composants. Cette mesure localise une rupture de communication avec un inducteur particulier. Elle ne permet pas encore de décider si une nouvelle expérience serait rentable.
 
 Recalcul avec `node scripts/unified/question-fit.mjs <dossier-des-60-rejoués>`. La prochaine expérience comparera à contexte identique la question historique, la question posée à la demande, son utilisation passive et son éventuel pouvoir de décision. Conserver les désaccords pertinents séparés des autres, suivre les hypothèses invalidées, les gestes différents et le bénéfice après leur coût.
+
+<a id="interface-u595"></a>
+### U595c–e · Interface de développement avec Architecture des connaissances
+
+Accord AC0 sur [b0d0bd80d](https://github.com/yannick-fontan-1981/sra-playground/commit/b0d0bd80d7cf582320e78dea597777a0a79c33d1). AC étudie en lecture seule le trajet de la lecture des signes jusqu'à l'affectation, son index de connaissances et les préconditions. HID conserve l'intégration, les arbitrages du pilote, les contrôles de fidélité, le registre officiel et tous les examens masqués. HID traite aussi la demande d'un effet physique à apprendre par le raisonnement inductif. Aucune réattribution du travail de transport.
+
+Deux fichiers AC/v1 contiennent exclusivement des parcours de développement de RLAI et RSRV. Le [premier](evidence/U595c-public.json.gz) comprend les deux intacts et les quatre transformations des palettes de U593g, soit 136 transitions. Le [second](evidence/U595e-public.json.gz) comprend 234 transitions après retrait de l'initiative, conservation après retour maintenue. Chaque observation et chaque film du traitement ont été revérifiés lors du rejeu. Les six parcours intacts ou avec initiative et les quatre contrôles ne constituent que deux jeux connus.
+
+L'examinateur lit `samples[].audit`. La méthode ne reçoit que les `events` au fil de l'eau. Pour un identifiant local, `before` donne la grille publique, le menu, l'état et les droits d'observer et de prévoir. `chosen` donne la commande publique déjà fixée ou le retour hôte. Le pronostic doit être gelé avant `after` qui fournit l'observation et le crédit. Aucun accès à la solution, au nom ou au numéro du niveau. Aucune nomination, autorisation d'agir ou dépense de gestes. Budget de recherche AC, 32 branches et cible p95 de 2 ms hors capteurs.
+
+L'[exporteur](../../scripts/unified/public-questions.mjs) et la [comparaison des gardes](../../scripts/unified/assignment-gates.mjs) vérifient les réceptions et le premier blocage dans le code. Les deux modes de mesure restent hors du registre des politiques de qualification. Les 29 tests ciblés passent. La preuve des sorties anticipées impose une réexécution sur copie propre. Pour chaque décision, on retire le seul champ d'audit ajouté et on exige l'identité de la décision complète, de la commande et du rejeu par rapport à l'archive.
+
+<a id="gardes-u595"></a>
+### U595g–h · Séparer une abstention justifiée d'une lecture qui manque
+
+Sur [la révision commune de mesure](https://github.com/yannick-fontan-1981/sra-playground/commit/5b5f72cff55fb48a41024530629b6814df43ad57), les [six parcours avec initiative](evidence/U595g-gates.json.gz) et les [quatre sans initiative](evidence/U595h-gates.json.gz) sont rejoués. Les 370 commandes et les 370 décisions complètes sont identiques aux références après retrait du seul champ de mesure. Sept tests contrôlent les relevés. Les gardes figurent uniquement dans la preuve de l'examinateur. Elles n'entrent dans aucune requête AC.
+
+| Situation de développement | Commandes de jeu | Retours hôte | Appels au calcul | Gestes effectués sous cette responsabilité |
+|---|---:|---:|---:|---:|
+| Deux parcours intacts | 34 | 0 | 0 | 0 |
+| Deux palettes avec initiative | 96 | 6 | 96 | 96 |
+| Deux palettes en attendant un exemple | 172 | 62 | 130 | 58 |
+
+Le premier blocage des 34 commandes intactes est la protection de la méthode habituelle, avec un inventaire nominal présent. Sur les quatre parcours sans initiative, 42 commandes précèdent une lecture offerte alors qu'une lecture disjointe attend une première mesure. Des 130 calculs autorisés, 70 ne construisent pas de candidat, deux coïncident avec la commande déjà prévue et 58 prennent la main. Ces 72 absences d'activation se retrouvent à l'identique sur les deux palettes du même jeu. Les occurrences ne sont donc pas des transferts indépendants. Le partenaire AC peut maintenant comparer la valeur d'une mesure précoce à celle déjà conservée par `updateSigns`.
+
+Reproduire depuis le répertoire de développement ayant servi à U593g et U593i, avec `node scripts/unified/assignment-gates.mjs <racine> <sortie.json.gz>`, puis avec l'argument final `retainedWait`. La comparaison porte sur l'apprentissage possible au moment du geste. Aucun gain de score ne peut en être déduit.
+
+<a id="signes-natifs-u593"></a>
+### U593z · Quatre prévisions confirmées, aucune résolution supplémentaire
+
+Le [passage fermé](evidence/U593z-verdict.json) sur [29d58144a](https://github.com/yannick-fontan-1981/sra-playground/commit/29d58144aecca991f7ac6e7097d2a57bd7590d22) retrouve 62/138 jeux, 455/931 niveaux et les 138 mêmes scores que U447z. Les 16 493 commandes, dont 27 annulations et 5 réinitialisations, ont été revérifiées. Le parcours diffère de U592z. Temps CPU cumulé observé, 2 303,230 s. La charge n'étant pas fixe, aucune conclusion de vitesse.
+
+Le lecteur de signes examine 406 occasions, forme 16 lectures, recueille 10 observations et valide 4 anticipations. Les affectations passent de 21 à 26 appels et de 1 à 5 prises en charge. Ces unités ne donnent ni un taux de conversion ni le nombre exact de décisions qui auraient différé sans cette connaissance. Les quatre confirmations laissent le crédit natif inchangé. Aucun nouvel admis. La comparaison suivante isole la transmission des observations aux obligations communes sur la même révision.
+
+<a id="effet-u596"></a>
+### U596a · Apprendre directement l'effet privilégié par un plan
+
+Le [nouveau raisonnement](../../src/gsa/factors/effect-questions.mjs) réutilise la grammaire d'induction, les descriptions de contexte et la valeur des expériences déjà présentes. Seul le plan courant désigne une conséquence publique à prévoir. L'effet reste une hypothèse sur l'utilité du geste. Le reconnaître ne garantit aucune progression. Les prévisions de l'inducteur historique restent en place.
+
+La mémoire locale conserve au plus 32 interventions par modalité. Une même action donne plusieurs lectures, identifiées par la même observation. La demande naît si cette conséquence s'est déjà produite et a déjà manqué. Le calcul apprend alors les règles compatibles avec les observations, cherche une cause de désaccord et distingue les contextes indiscernables, les exemples insuffisants et les hypothèses qui n'entrent pas dans les limites de la recherche. Une cible qui n'a qu'une issue observée reste sans demande active. Ce choix pourra manquer un phénomène rare.
+
+Une prévision en désaccord n'autorise aucune modification d'un plan protégé. Sur les seuls choix ouverts, le pilote compare au plus dix commandes distinctes déjà proposées pour la même relation. Il garde une commande commune si les règles l'approuvent, préfère une autre commande si toutes les règles l'approuvent, sinon il cherche une expérience qui départage les choix. Coût de préférence inférieur à 0,05, au moins trois gestes disponibles pour intervenir, aucun retour gratuit supposé. La recherche examine au plus 96 propositions d'origine, 24 termes pour les combinaisons et 32 programmes de coût minimal. Une réponse indisponible ou une fin de niveau ne renseigne pas l'effet physique manquant.
+
+Les éditions distinguent l'observation du besoin (`questionregistry`), les deux cibles historiques (`usualfocus`), la demande étendue passive (`requestedfocus`), l'application d'un choix approuvé par toutes les règles (`measuredfocus`), les expériences susceptibles de départager les règles (`testedfocus`) et le retrait des compositions (`simplefocus`). L'activation reste facultative. Aucune modification de la référence. Contrôler la prévision face à la fréquence et à la dernière observation, puis le geste et le crédit face à la même édition passive. Une première sonde sur huit admissions conserve 50/50 niveaux. Les 786 tests ciblés passent. Aucun résultat sur le panel n'en est déduit.
+
+<a id="retrait-u596"></a>
+### U596b · Mesurer ce qui change grâce à une enquête
+
+Le [contrôle hors pilote](../../scripts/unified/effect-acquisition.mjs) suit la chaîne du besoin jusqu'au crédit. Une action sans capteur reste non observée. L'absence signifie que ce producteur est désactivé ou ne sait pas formuler cette question. L'absence d'enquête signifie que le producteur est disponible mais que la contradiction qui déclenche sa recherche ne s'est pas présentée. Si une question a été formulée sans règle utilisable, le rapport sépare échantillon insuffisant, description identique pour deux conséquences opposées, échec de la grammaire essayée et limite dépassée. Aucune de ces mesures n'établit à elle seule qu'une nouvelle méthode de raisonnement est nécessaire.
+
+Les niveaux sont répartis une seule fois selon l'étape la plus avancée atteinte. Les propositions écartées, celles qui approuvent le geste choisi et les décisions effectivement différentes restent séparées. Une intervention suivie d'un niveau réussi peut aussi réussir avec le pilote passif. La réutilisation d'une mesure est vérifiée par la suppression de cette seule observation au prochain calcul lisible et par comparaison des deux prévisions avant leur réponse.
+
+**Contrôle annoncé avant les essais masqués.** Si `testedfocus` ou `measuredfocus` intervient, le même examinateur doit exécuter et rejouer les 138 parcours de `requestedfocus` sur la même révision, avec les mêmes budgets et la même mémoire par univers. Exiger l'identité du préfixe avant le premier geste différent, des propositions et de leurs témoins. Compter gains et pertes séparément au niveau de cette première divergence, puis sur les suites et face à U447z. Écarter les admissions ouvertes du décompte supplémentaire. Si rien ne change, aucune seconde exécution superflue. Les résultats individuels des échecs ne sortent jamais de l'examinateur. Le panel historique reste distinct d'une validation sur de nouveaux univers.
+
+Dix-huit tests ciblés passent. La branche de comparaison à l'aveugle reste à exercer en situation. La remise [AC0 à AC3](https://github.com/yannick-fontan-1981/sra-playground/blob/478aa7cdb9d81ad7d01c118761e1f28bb40a9397/docs/knowledge/README.md) reste séparée. Son témoin local à injectivité égale fait aussi bien. Aucune autorité nouvelle n'est accordée à cet observateur.
+
+<a id="passages-u595"></a>
+### U595i–j · Deuxième domaine de comparaison en lecture seule
+
+Les [deux trajectoires publiques de M0R0](evidence/U595i-public.json.gz) proviennent de U575g sur la copie propre [940013161](https://github.com/yannick-fontan-1981/sra-playground/commit/940013161ba9f023f54f374fc5fadd50ffc6bc2b). Les 407 gestes ont été rejoués dans le moteur natif. La première divergence se produit au même état avant l'identifiant 158, soit le 159ᵉ geste. La version active utilise la direction 1, le témoin silencieux la direction 3. Un projet de contournement possède donc un effet réel sur le choix. Les deux versions gagnent les six niveaux en 198 et 209 gestes. La différence de onze gestes porte sur ce témoin précis. La différence de quatre gestes annoncée par ailleurs est relative à U447z en 202 gestes.
+
+Les [preuves de reprise](evidence/U595j-resumptions.json) restent exclusivement chez l'examinateur. Les quatre reprises de la politique active sont validées aux identifiants 64, 102, 159 et 169, celles de la politique silencieuse aux identifiants 64, 102, 170 et 180. Le geste suivant réutilise le plan. Chaque reprise associe une position de reprise prévue avant le changement, le changement public, la confirmation de la sélection et le prochain mode contrôlé. Les deux dernières reprises interviennent onze gestes plus tôt en actif. Il s'agit d'une comparaison de chronologie. Le crédit causal d'un niveau ne peut être attribué à aucune des huit reprises par cette comparaison seule.
+
+Reproduction avec `node scripts/unified/public-passages.mjs <scope-U575> <sortie.json.gz>` puis `node scripts/unified/passage-resumptions.mjs <scope-U575>`. Les dix tests de l'interface et des deux domaines passent. M0R0 reste exclu. Les conditions complètes sont réservées aux contrôles et ne sont pas transmises au lecteur AC5.
+
+**Continuité SIC.** La campagne `npm run test:sic-continuity` lancée après la fusion HT sur [53813e54e](https://github.com/yannick-fontan-1981/sra-playground/commit/53813e54e039750c70ec7f4171eb31379a6b154c) termine avec code 0, 36 démarrages et zéro réutilisation de campagne. Empreinte SHA-256 du journal local `49eb3d20b9a9342f28d40b6bd88c1f52f6be165e5d7214f7a2d8a630cb0309cf`. Le contrôle porte sur le périmètre SIC, séparé des 138 essais GSA sans aide. Il ne remplace pas les rejeux de chaque politique.
+
+<a id="observations-u594"></a>
+### U594z · Observer les commandes d'une autre compétence
+
+Sur la [même révision](https://github.com/yannick-fontan-1981/sra-playground/commit/29d58144aecca991f7ac6e7097d2a57bd7590d22), [U594z](evidence/U594z-verdict.json) partage avec [U593z](evidence/U593z-verdict.json) l'empreinte exacte des 16 493 gestes et les 138 scores. Les relectures natives confirment 62 jeux, 455 niveaux, 27 annulations, 5 réinitialisations. Aucun gain, aucune perte par rapport à U447z. Temps CPU cumulé observé de 2 957,536 s, contre 2 303,230 s dans l'autre passage sous charge variable.
+
+Sur 365 fenêtres, 5 enquêtes se sont ouvertes et 23 commandes ont fait l'objet d'un suivi. L'agent a reçu 19 observations dont 18 changements des valeurs visibles. Parmi les anticipations complètes vérifiables, 5 sont exactes et 3 erronées. Le compteur `altered` mesure un changement constaté, il ne mesure pas combien de prévisions auraient été différentes sans mémoire. Une enquête à un exemple a été transmise. Aucune proposition ultérieure n'en a fait usage. Il faut distinguer l'enregistrement, l'altération d'une croyance, le changement de décision et le gain de niveau.
+
+<a id="admissions-u596"></a>
+### U596d–e · Interroger la bonne conséquence ne suffit pas
+
+Le [relevé des admissions](evidence/U596e-admissions.json.gz) part du [pilote U596a](https://github.com/yannick-fontan-1981/sra-playground/commit/7df22d8173023cdd3e5eb3b989d28d1d10ed1e57). Les 60 succès connus conservent leurs entrées, leurs 400 niveaux et les empreintes des 10 557 gestes de U594s. Rejeu intégral. Les 3 annulations et 3 réinitialisations ne portent pas de question. Pour reproduire, lancer `node scripts/unified/effect-admissions.mjs <dossier-natif-vérifié>` sur le développement U596d. Le vérificateur refuse tout autre effectif, vérifie les identités, les entrées, les niveaux et les compteurs. Quatorze tests ciblés réussis.
+
+* Sur les 10 551 actions de jeu, le lecteur traite toutes les demandes éligibles. Dans 8 338 cas la règle d'éveil ne voit pas encore d'effets opposés. L'absence de demande ne prouve aucune connaissance.
+* 2 213 demandes se déclenchent. 834 disposent de trop peu de cas, 114 confondent des situations donnant des réponses opposées, 996 restent sans explication dans la grammaire et le budget choisis. Les 269 autres obtiennent des règles. Cinq fois, les règles de même coût s'opposent sur l'action courante.
+* 267 calculs portent sur un plan protégé ou ne relevant pas d'une enquête libre. Deux comparaisons restent possibles, une confirme le choix initial, l'autre s'abstient. Aucune substitution de commande. Une seule mesure retirée change de manière vérifiable une prévision ultérieure. Avec cette mesure, la prévision est fausse.
+
+| Questions jugées avant de voir le retour | Justes | Majorité des cas | Dernier effet |
+|---|---:|---:|---:|
+| Aussi accessibles à l'ancien sélecteur | 69/69 | 64/69 | 65/69 |
+| Supplémentaires | 163/182 | 160/182 | 165/182 |
+| Ensemble | 232/251 | 224/251 | 230/251 |
+
+Les groupes portent sur l'éligibilité de l'effet demandé. Aucun résultat contrefactuel du pilote entier ne se déduit de ces sous-totaux. Sur les 400 niveaux, le stade maximal est l'absence de question dans 303, une demande insatisfaite dans 67, une règle dans 29, un accord sur une action dans 1. Tous étaient déjà résolus. Les deux obstacles principaux sont la description du contexte et le lien d'une réponse avec un choix encore ouvert. La prochaine expérience doit vérifier la prédiction de la prochaine observation avant de donner du poids à une nouvelle distinction.
+
+<a id="protocole-u597"></a>
+### U597a · Distinguer les conditions qui modifient l'effet d'une opération
+
+Hypothèse de développement. Lorsqu'une même description annonce des conséquences incompatibles, les relations visibles en amont de la commande et l'histoire des opérations peuvent faire émerger une condition nouvelle. GSA doit décider de la question à partir de son propre plan. Les rôles, les valeurs attendues et les conjonctions sont ouverts. L'identité d'un jeu, ses numéros de niveau et les coordonnées ou couleurs absolues sont exclus du vocabulaire des règles.
+
+Le premier passage conserve les 60 parcours publics de [U596d](#admissions-u596). Trier les 60 identifiants par empreinte de la chaîne `U597/` suivie de l'identifiant, via `digest` du banc. Affecter les 40 premiers à la mise au point et les 20 suivants à la confirmation interne après gel. Ces deux ensembles ont déjà été résolus et étudiés. Aucun ne peut apporter de nouvelle victoire recevable. On ne consulte aucune autre trajectoire pour ce diagnostic.
+
+Une prévision précède son retour. Seuls les retours déjà mesurables alimentent les 32 cas précédents d'une même modalité. Un changement de niveau, un retour hôte ou une image non mesurable casse la continuité spatiale et temporelle. Exiger deux témoins de chaque polarité pour expliquer une différence. Chercher les conditions minimales dans les deux sens, jusqu'à trois conditions et 256 développements par sens. Conserver les conditions jusque-là indiscernables. En cas de lecture manquante, de désaccord ou de recherche inachevée, ne pas imposer de choix.
+
+Comparer mémoire récente seule, relations spatiales seules et ensemble, puis une condition seule contre la composition. Confronter les prévisions au dernier effet et à la majorité sur les mêmes occasions. Compter aussi les abstentions, les cas supplémentaires où U596 n'avait aucune prévision, les coûts, les jeux améliorés et dégradés. En complément, appliquer la persistance en cas d'abstention pour comparer tous les bras sur un dénominateur fixe. Une différence limitée à la description des observations ne justifie pas de prendre la main. Avant toute promotion, isoler une différence de décision sur un plan encore ouvert et comparer les gains nets en jeu.
+
+<a id="conditions-u597"></a>
+### U597b · Une condition explicative peut être une conjonction inventée pendant le parcours
+
+Le [test chronologique](../../scripts/unified/condition-admissions.mjs) opère sur les commandes déjà décidées en U596d. Le [lecteur](../../src/gsa/factors/effect-refinement.mjs) réutilise la recherche de conditions minimales de `requirements`. Le vocabulaire contient des relations au dernier opérande, aux déplacements constatés et à leurs effets. Le contenu des conditions est calculé à la demande, dans les deux sens, avec refus de conclure en cas d'ambiguïté. Les 117 commandes exprimées dans un repère différent ont été reprojetées et comparées au geste public. 7 153 commandes, 270 passages de niveau, 3 retours hôtes et 6 880 observations vérifiées. Aucun écart non expliqué entre les lectures publiques et le pilote.
+
+Les [40 jeux de mise au point](evidence/U597b-conditions.json.gz) donnent 1 311 demandes dont 1 270 sont mesurables. La dernière réponse est juste 1 096 fois, la réponse majoritaire 1 130 fois. Le contrôle U596 donne 97 réponses justes sur 103 et 1 099 sur 1 270 avec le dernier effet en cas d'abstention.
+
+| Conditions apprises | Justes / réponses | Dernier effet sur ces mêmes cas | Majorité sur ces mêmes cas | Justes avec dernier effet pour les abstentions |
+|---|---:|---:|---:|---:|
+| Historique | 142/156 | 141 | 149 | 1 097 |
+| Espace | 129/133 | 125 | 123 | 1 100 |
+| Une seule condition | 75/76 | 71 | 65 | 1 100 |
+| Composées si nécessaire | 169/176 | 163 | 163 | 1 102 |
+
+Le lecteur conjoint corrige 8 erreurs de persistance et en introduit 2. Le solde est positif sur 3 jeux, nul sur 37. L'interaction descriptive des deux sources vaut +1 réponse avec repli sur le dernier effet. Sur les 100 réponses demandant une conjonction, 94 sont exactes, contre 92 par persistance. Il subsiste 597 historiques trop courts, 383 échecs d'explication, 92 coupes de budget et 22 ambiguïtés. Le calcul conjoint a pris 1,81 ms au 95e centile et jusqu'à 39,40 ms sous charge, hors lecture des relations (0,25 ms et 20,00 ms). Aucun changement de geste dans cette mesure à parcours fixe.
+
+La comparaison initiale à dénominateur constant reste inférieure à la simple majorité. Avant l'ouverture des 20 confirmations, on ajoute une lecture secondaire avec la majorité en cas d'abstention pour chaque bras, sans modifier le code du lecteur. Elle donnerait 1 136/1 270 en développement pour le lecteur conjoint. Reproduire par `node scripts/unified/condition-admissions.mjs <U596d-natif> <captures-publiques> development`, puis remplacer le dernier argument par `confirmation` sur la même révision.
+
+<a id="confirmation-u597"></a>
+### U597c · Une règle simple résiste, la composition ne se confirme pas
+
+Sur les [20 jeux réservés parmi les réussites connues](evidence/U597c-conditions.json.gz) et la [révision gelée](https://github.com/yannick-fontan-1981/sra-playground/commit/217f04368f42a36fd52420263a04f4b62175d60c), 3 404 commandes dont 3 retours hôtes et 130 victoires de niveau. Les 3 271 autres observations correspondent toutes au retour public. 902 demandes, 879 mesurables. La majorité seule prédit 797 réponses justes, la persistance 781. Le calcul U596 assorti de la persistance en prédit 780.
+
+| Source | Justes / réponses | Dernier effet sur ces cas | Majorité sur ces cas | Total avec repli dernier | Total avec repli majorité |
+|---|---:|---:|---:|---:|---:|
+| Histoire | 84/97 | 88 | 91 | 777 | 790 |
+| Espace | 37/38 | 34 | 30 | 784 | 804 |
+| Un prédicat | 47/47 | 43 | 39 | 785 | 805 |
+| Conjonctions admises | 134/149 | 135 | 134 | 780 | 797 |
+
+L'interaction des deux sources est nulle avec chacun des replis. Les 102 réponses composées donnent 87 lectures exactes, contre 92 et 95. La condition unique ne se prononce que sur 47/879 cas, répartis entre **deux jeux**. Le lecteur complet améliore trois jeux face à la persistance et en dégrade un, pour un solde de −1 prévision. Deux recherches ont épuisé le budget. Coût conjoint observé de 2,07 ms au 95e centile, maximum 12,92 ms, hors capteur à 0,34 et 15,29 ms.
+
+Au total les 123 prévisions simples sur 2 149 retours mesurables ne concernent que quatre jeux. Les 17 réponses négatives sont toutes attachées à une intention de trajet. Une action peut préparer utilement la suite sans produire l'effet immédiat examiné. Avant un arbitrage, vérifier si le plan exige effectivement cet effet à cette étape. Le lecteur reste hors du pilote. Zéro gain de niveau attribuable à ce diagnostic. Les [tests de cohérence](../../tests/unified/condition-admissions.test.mjs) recalculent les tableaux à partir des demandes et des réponses, et les rapprochent des commandes de U596d.
+
+<a id="omission-u598"></a>
+### U598a–b · Un événement non prévu peut être inutile ou préparer autre chose
+
+**Question expérimentale.** Le [test natif](../../scripts/unified/effect-suffix.mjs) examine toutes les réponses du prédicat unique de U597 avant dévoilement du retour. Il inclut donc 11 réponses positives dont la mesure immédiate a été censurée par une victoire, en plus des 123 jugées. Les quatre jeux sont déjà connus. Depuis le même préfixe public, le banc garde la suite de commandes jusqu'à la limite du niveau. Il compare la commande d'origine à son omission et, si elle existe, à la dernière commande différente de même modalité du niveau. Une entrée indisponible ne peut compter pour un échec.
+
+| Effet prévu | Suites de référence réussies | Victoire en omettant l'action | Victoire en la remplaçant |
+|---|---:|---:|---:|
+| Présence | 117/117 | 1/117 | 5/107 |
+| Absence | 17/17 | 17/17 | 15/15 |
+
+Les [23 722 commandes de contrôle](evidence/U598a-suffix.json.gz) comprennent 18 158 commandes de préfixes et de vérification, dont le rejeu complet des quatre parcours. Ces interventions se chevauchent. L'omission d'un geste n'établit ni son inutilité dans tout plan ni l'inutilité du savoir que l'agent en a retiré. Une image identique ne certifie pas non plus la conservation des états cachés.
+
+En [omettant ensemble](../../scripts/unified/condition-batch.mjs) les 17 commandes négatives, [CATL et ISOS](evidence/U598b-batch.json.gz) terminent les 12 mêmes niveaux avec les mêmes signatures finales. CATL passe de 61 à 52 gestes, ISOS de 43 à 35. Vérification sur 191 commandes, références comprises. **L'examinateur disposait de la suite enregistrée.** Les 17 économies ne constituent ni une amélioration autonome ni un transfert. Les nouveaux cas sont à rechercher en reconnaissant pendant l'épisode la répétition d'une prémisse déjà contredite.
+
+Reproduire avec `node scripts/unified/effect-suffix.mjs <U596d-natif> <a.json.gz>` puis `node scripts/unified/condition-batch.mjs <U596d-natif> <a.json.gz> <b.json.gz>`. Cinq tests de cohérence et de contraste passent. Le cas contrôlé où une action sans changement d'image conditionne une réussite ultérieure interdit de déduire l'inutilité du seul silence perceptif.
+
+<a id="revisions-u598"></a>
+### U598c–e · Une révision trop brève interrompt le raisonnement utile
+
+L'[essai de suspension](../../src/gsa/factors/denial-scope.mjs) prend une prédiction principale du plan et attend deux contre-exemples visibles sur des commandes distinctes. Aucun succès partiel de la prédiction, aucune image manquante ou action remplacée ne peut servir de réfutation. Si l'état reste identique, le même type de proposition portant sur des arguments analogues est différé au profit d'une proposition indépendante. Un autre raisonnement peut toujours justifier la même commande. Sans alternative, si la route a raccourci ou s'il ne reste qu'un geste, le choix d'origine est préservé. La priorité est rétablie après un essai concurrent ou un changement d'image.
+
+La version passive `observeddenials` laisse inchangés les 104 gestes sur CATL et ISOS et reconnaît 13 occasions. Sur le premier essai de développement de `scopeddenials`, CATL reste à 6/6 en 61 gestes, ISOS tombe à 1/6 en 12 gestes. Les 73 gestes ont été rejoués. La baisse du coût total reflète l'arrêt de la résolution. Dans le deuxième niveau d'ISOS, le sixième geste de la partie modifie bien le réseau selon l'autre hypothèse. Le changement d'image rétablit aussitôt le raisonnement contredit et interrompt sa concurrence. Le raccourci de U598b ne démontrait donc aucune économie en autonomie.
+
+**Décision.** Ce bras expérimental est refusé. Aucune évaluation masquée de cette version. Rejouer le croisement sur une même révision, en isolant la conservation locale des prémisses et la poursuite d'une interprétation qui vient de progresser. Les témoins `earlydenials` et `broaddenials` testent aussi le nombre de réfutations et le rôle partagé. Les éditions précédentes gardent leur comportement. Les [sept tests du mécanisme](../../tests/unified/denial-scope.test.mjs) passent, avec 812 tests dans la suite élargie.
+
+<a id="revision-locale-u599"></a>
+### U599a–b · Deux raisons distinctes de différer une réouverture
+
+Le [même raisonnement](../../src/gsa/factors/denial-scope.mjs) peut conserver la portée d'une réfutation. **A** vérifie que chaque argument observé est encore visible à sa place avec la même composante. Une direction sans argument local ne peut pas apporter cette preuve. **B** laisse une autre interprétation se représenter lorsqu'elle a changé l'image sans contredire son engagement principal. La proposition doit être recalculée et provenir à nouveau de l'interprétation concurrente. Le seul changement de l'image ne valide aucune prédiction. Chaque autorisation reste provisoire. La mémoire borne les groupes, les témoins et les renouvellements à huit chacun. Les retours hôtes, une nouvelle manche, une confirmation ou un engagement plus court empêchent la poursuite automatique.
+
+La première comparaison de développement avec A et B ensemble rétablit les 12 niveaux sur 12 et prend 55 gestes sur CATL et 37 sur ISOS. Rejeu des 92 gestes. L'agent n'a accès ni aux omissions de U598 ni à la commande suivante de l'ancien parcours. Les comptes de U598b et de U599a ne permettent pas d'identifier les mêmes actions une à une. Ce résultat reste un diagnostic ouvert. Les 14 tests de suspension et d'interventions passent.
+
+**Protocole sur révision gelée.** Comparer l'observation passive puis les quatre combinaisons de A et B à deux refus distincts. Contrôler séparément une réfutation unique et une portée qui ignore la ressemblance des opérandes. Retenir en priorité la conservation des niveaux, puis la réduction du nombre de gestes. Si plusieurs mécanismes se valent, préférer le plus simple dont la portée est vérifiable. En cas de coût équivalent, conserver deux témoins et la distinction des rôles. Ne promouvoir aucun bras sans vérification des autres admissions et du panel autonome masqué.
+
+<a id="controle-u599"></a>
+### U597t et U599j · Séparer le premier choix, les effets différés et le score
+
+Après interruption de la session de calcul, le [nouveau témoin U597t](evidence/U597t-verdict.json) a été réexécuté depuis [la révision originale de U447z](https://github.com/yannick-fontan-1981/sra-playground/commit/2e7d29eeb5853d3f7f5eab5f7fd970ea69f2295c). Manifestes de code, trajectoires et 138 scores identiques. Le pilote termine 62 jeux et 455 niveaux en 16 541 gestes, dont 27 annulations et 5 réinitialisations. Les essais interrompus ne participent à aucun bilan.
+
+Pour [l'attribution d'une suspension](../../scripts/unified/denial-attribution.mjs), si le nouveau pilote exerce son droit de différer une proposition, l'examinateur doit exécuter le panel entier sur la même révision avec le seul retrait de ce droit. Il vérifie les deux ensembles, les observations initiales, les mémoires, les empreintes des gestes et les témoins invoqués avant le premier choix. Un premier écart de commande au moment exact du premier arbitrage, une divergence tardive et une différence non attribuée sont comptés séparément. Les économies de gestes ne sont comparées qu'à niveau de réussite égal. Aucun détail individuel ne sort du banc. Dix-sept tests ciblés passent.
+
+La reproduction des deux sorties initiales sur développement est une condition de contrôle. La capacité de gagner sur un jeu indépendant doit encore être vérifiée. L'essai réservé reste sous le même U447z et la même politique d'exclusions.
+
+<a id="comparaison-u599"></a>
+### U599c–k · Une même erreur de révision corrigée de deux façons
+
+[Révision](https://github.com/yannick-fontan-1981/sra-playground/commit/2c31d45556ec48964c18e57efa803ef36bf28e27) · [Vérificateur](../../scripts/unified/denial-comparison.mjs) · [Mesures et décisions](evidence/U599k-scope.json.gz). Deux admissions, mêmes entrées publiques et mémoires, départ du premier niveau. Toutes les commandes sont rejouées. Les témoins des décisions sont reliés à leurs observations et aux prédictions effectivement réfutées. Les effectifs indiquent des jugements avant l'action. Un arbitrage peut accompagner une proposition qui aurait été sélectionnée par une autre voie.
+
+| Méthode | CATL, gestes | ISOS, gestes | Niveaux | Gestes | Suspensions actives | CPU observé en s |
+|---|---:|---:|---:|---:|---:|---:|
+| Observation passive | 61 | 43 | 12 | 104 | 0 | 27,563 |
+| Deux refus, oubli global | 61 | 12 | 7 | 73 | 7 | 12,657 |
+| A · Portée locale | 55 | 37 | 12 | 92 | 29 | 20,437 |
+| B · Continuité du concurrent | 55 | 37 | 12 | 92 | 30 | 20,406 |
+| A et B | 55 | 37 | 12 | 92 | 30 | 20,937 |
+| A et B, après un refus | 52 | 35 | 12 | 87 | 36 | 23,092 |
+| A et B, sans ressemblance des arguments | 54 | 37 | 12 | 91 | 36 | 31,671 |
+
+**Interprétation.** Sur 631 commandes et 14 parcours, aucune annulation ni réinitialisation hôte. La configuration d'oubli global échoue sur la deuxième ouverture d'ISOS. Les quatre niveaux en aval ne sont jamais ouverts dans cette condition. Les deux mécanismes corrigent séparément la même régression. L'interaction 12 − 12 − 12 + 7 vaut −5 niveaux par recouvrement des deux corrections. Aucune victoire supplémentaire n'exige leur coopération. Les deux mécanismes agissant ensemble donnent les trajectoires de B, tandis que le parcours de CATL avec A seul diffère à coût égal.
+
+**Choix pour la suite.** L'essai après un seul refus suspend provisoirement le droit de nomination. L'hypothèse n'est pas déclarée fausse pour tous les objets. L'agent économise 17 gestes sur 104, soit 16,35 %. La dépense est identique au raccourci de l'examinateur U598b et les trajectoires diffèrent. Ces deux réussites étaient déjà acquises. Vérifier d'abord les 60 réussites de développement, puis comparer le pilote au retrait de cette permission sur les 138 jeux. Mesures CPU isolées, aucune conclusion de vitesse. Les 14 tests ciblés passent.
+
+Pour reproduire, la constante `pairs` du vérificateur précise les éditions dans l'ordre. Utiliser le pilote `counted-factored` suivi du suffixe, le groupe `CATL,ISOS` en vue native, puis le rejeu intégral. Lancer `node scripts/unified/denial-comparison.mjs <racine-des-essais> <preuve.json.gz>` sur les sept dossiers vérifiés.
+
+<a id="perception-u600"></a>
+### U600a · La révision d'un plan dépend-elle de la couleur ou du repère ?
+
+[Protocole fixé avant essai](evidence/U600a-design.json). Les quatre admissions de développement CATL, ISOS, LS20 et PORT proviennent du diagnostic U597. Chaque situation est jouée à partir du premier niveau, en vue initiale, avec permutation des couleurs, en quart de tour et avec les deux transformations. Les commandes retournent dans le repère du jeu pour le rejeu natif.
+
+Les deux pilotes de `2c31d4555` recueillent les mêmes indices jusqu'à la première divergence. Seul le droit de céder la décision à un plan concurrent est retiré au témoin. On attend une économie de gestes à score égal sur au moins une situation tournée et une situation recolorée. Chaque perte reste visible même si d'autres jeux progressent. On mesure l'interaction des deux transformations pour chaque pilote et la différence des interactions. Ces quatre jeux sont connus et exclus de toute validation d'une nouvelle résolution à l'aveugle.
+
+<a id="engagement-u601"></a>
+### U601a · Une erreur de prévision justifie-t-elle d'abandonner le raisonnement ?
+
+La [lecture de l'engagement](../../scripts/unified/revision-scope.mjs) reprend `planEvidence`. Une compétence qui simule son propre effet émet `predictedChange` dans `Inferences.bind`. La position calculée indépendamment peut être fausse même si cet effet est juste. Une première lecture exploratoire a omis le rôle de `study` dans la reconstitution et confondu les deux portées. Sur les 40 admissions U597 de mise au point, le premier décompte trouvait 16 confirmations sur 18 reprises après un démenti et une modification de l'écran. La lecture corrigée en trouve 34 sur 36. Une reprise désigne ici le retour de la même famille et des mêmes relations mesurables au geste suivant dans le niveau. Ce constat ne suffit pas à établir l'utilité du geste antérieur.
+
+**Épreuve.** Au premier comme à chaque autre démenti complet, rejouer depuis le début et comparer à suite de commandes fixe, une branche intacte, une omission et, si elle existe, la répétition du dernier geste différent de même modalité. Ne comparer que les commandes disponibles. Isoler les suites comportant un retour hôte. Inclure les échecs qui ont modifié l'observation publique et ceux qui l'ont laissée intacte. Le test concerne la nécessité du geste dans cette suite précise. Il ne tranche ni la valeur informative de l'expérience ni l'existence d'un meilleur plan.
+
+**Vérification sur les 20 autres admissions.** Geler la même lecture avant la comparaison. On attend que la part des suites encore gagnées après omission soit moindre lorsque l'observation a changé. Si l'un des groupes est vide, la différence reste indéterminée. Une autre prévision vérifiable est que la reprise de la même famille donne plus de confirmations que de démentis après une modification. Il s'agit de trajectoires de développement connues, distinctes du banc masqué. L'[export AC/v1](../../scripts/unified/public-revisions.mjs) est limité à la première partie. Les verdicts de nécessité ne figurent dans aucun événement. Les huit tests de contrat, de portée et de comparaison de suites passent.
+
+<a id="developpement-u599"></a>
+### U599m–p · La suspension du plan change deux trajectoires sur soixante
+
+[Contrôle et décisions](evidence/U599p-development.json.gz) · [Lecture](../../scripts/unified/denial-comparison.mjs). Les deux éditions de `2c31d4555` terminent **60 jeux et 400 niveaux**, avec trois annulations et trois réinitialisations chacune. Les parcours du témoin passif sont identiques aux 60 parcours U596d. Les 21 097 commandes des deux conditions sont rejouées.
+
+| Condition | Commandes | Premières divergences | Coût CPU en s |
+|---|---:|---:|---:|
+| Observation de deux réfutations | 10 557 | 0 | 2 465,862 |
+| Révision après une réfutation, portée locale et continuité | 10 540 | 2 | 2 550,189 |
+
+Les deux différences commencent au geste 2 de CATL et au geste 5 d'ISOS. Leur économie respective de 9 et 8 gestes explique les 17 gestes économisés sur l'ensemble, soit **0,16 %**. Les 58 autres parcours ont les mêmes empreintes. Le pilote actif a changé la proposition mise en tête à 36 reprises, dont 30 en conservant une réfutation antérieure. Ces 36 révisions concernent les trajectoires qu'il a lui-même produites. Seules les deux premières divergences se comparent à historique strictement égal. Quatre propositions révisées conduisent directement au franchissement d'un niveau déjà réussi. Aucun niveau gagné en plus et aucune accélération établie. Les temps CPU proviennent de passages concurrents.
+
+Le témoin de développement emploie deux réfutations. Pour isoler le **seul droit de réviser**, le banc masqué utilise le même nombre de réfutations et les mêmes règles de continuité dans les deux bras. Le comparateur sur les 60 se reproduit avec `node scripts/unified/denial-comparison.mjs - <preuve.json.gz> <dossier-observeddenials> <dossier-promptdenials>`. Les 18 tests ciblés de portée, d'attribution et de robustesse passent.
+
+<a id="utilite-u601"></a>
+### U601b–c · Un geste qui manque sa prévision peut rester indispensable à la suite
+
+[Développement, 40 jeux](evidence/U601a-revision.json.gz) · [Vérification, 20 autres](evidence/U601b-revision.json.gz) · [Protocole et code figés avant la seconde partie](https://github.com/yannick-fontan-1981/sra-playground/commit/83603974c19e547eb26c58c9014222bd778502f6). Les 60 faisaient déjà partie du développement. Parmi les plans ayant formulé une prévision principale par simulation, le plan tient sa prévision dans 1 999 cas sur 2 005 où une position annoncée par un autre calcul est démentie. La contradiction ne porte donc pas nécessairement sur le raisonnement qui a choisi la commande.
+
+| Groupe après démenti de l'engagement principal | Cas | Reprise confirmée au geste suivant / reprises | Même suite gagnante en omettant le geste | Même suite gagnante en remplaçant le geste |
+|---|---:|---:|---:|---:|
+| Mise au point, observation changée | 37 | 34/36 | 8/37 | 4/29 |
+| Mise au point, observation identique | 21 | 7/17 | 20/21 | 14/17 |
+| Vérification, observation changée | 35 | 18/23 | 3/34 | 0/31 |
+| Vérification, observation identique | 11 | 1/9 | 11/11 | 8/9 |
+
+**Conclusion.** Sur le second groupe, les deux prévisions comparatives tiennent. Une commande réfutée qui change l'observation se laisse omettre dans 3 suites sur 34 contre 11 sur 11 si l'observation reste identique. La reprise du même raisonnement est ensuite confirmée 18 fois et démentie 5 fois après un changement. Une suite contenant un retour hôte reste hors des interventions. Les 103 autres suites intactes franchissent le niveau. L'examinateur a joué 50 323 commandes dont 41 746 de préfixe ou de relecture intégrale. Les interventions sont corrélées au sein d'une même trajectoire.
+
+**Contre-exemple.** Le geste initial de SC25 dément l'engagement et laisse l'observation intacte. Sa répétition au même endroit change l'image. L'omission du premier geste empêche la suite fixe de gagner. La présence d'une préparation invisible est une hypothèse. Une période réfractaire initiale ou une attente indépendante de la commande restent plausibles. Il faut faire varier le premier geste et la cible du deuxième avant d'attribuer l'effet.
+
+**Remise AC/v1.** Les [5 438 transitions publiques](evidence/U601c-public.json.gz) comprennent les parcours entiers des 17 jeux du premier groupe pour lesquels l'épreuve s'applique. Seuls les événements sont admis comme entrées, dans l'ordre `before`, `chosen`, `after`. Les identifiants de provenance restent en dehors de l'observateur. Le [contrôle des commandes physiques et des niveaux](evidence/U601c-examiner.json) et les [hypothèses de l'examinateur](evidence/U601a-revision.json.gz) sont séparés. Les index de geste commencent à zéro. Aucune modification du pilote et aucun gain de résolution revendiqué.
+
+Pour reproduire, exécuter `node scripts/unified/revision-scope.mjs <U596d> development <preuve>` puis la même commande avec `confirmation`. L'expédition se vérifie par `node scripts/unified/public-revisions.mjs <U596d> <public.json.gz> <examinateur.json>`. Les deux contrôles de suites et les 5 438 transitions sérialisées ont été relus.
+
+<a id="evaluation-u596"></a>
+### U596z · Des prévisions plus justes, dix trajectoires différentes et aucun niveau supplémentaire
+
+[Verdict agrégé](evidence/U596z-verdict.json) · [Pilotes gelés](https://github.com/yannick-fontan-1981/sra-playground/commit/3271d52a416b70b7ded3e7befe986b07d8e62c0f). Le témoin U447z et les exclusions restent inchangés. Les deux bras apprennent la conséquence que vise le plan. Une seule permission change, celle de s'appuyer sur cet apprentissage pour choisir une autre commande. L'examinateur contrôle les mémoires, les sources, les deux relectures natives et le premier écart de chaque paire. Les deux conditions reproduisent les 138 scores de U447z. Aucun échec individuel consulté.
+
+| Condition | Jeux | Niveaux | Gestes | Annulations | Réinitialisations | CPU en s |
+|---|---:|---:|---:|---:|---:|---:|
+| Demander et mesurer | 62/138 | 455/931 | 16 493 | 27 | 5 | 4 276,523 |
+| Pouvoir changer la décision | 62/138 | 455/931 | 16 498 | 20 | 5 | 3 349,031 |
+
+Les trajectoires du témoin passif reproduisent U594z. Les 32 991 commandes ont été vérifiées. Les deux coûts CPU proviennent de passages à charge différente et ne permettent pas d'établir une accélération.
+
+**Le besoin est-il repéré ?** Sur les 16 473 commandes ordinaires, le lecteur est disponible dans tous les cas. Dans 11 098 cas il ne trouve pas de contraste à étudier. Il ouvre 5 375 questions. Pour 1 699, les exemples sont trop rares. Pour 186, les observations disponibles sont incompatibles sous la représentation choisie. Pour 2 657, aucune des règles essayées n'explique les mesures. Les 833 autres donnent une prévision. Ces compteurs qualifient la demande de cet organe, sans conclure que toutes les facultés nécessaires existent.
+
+**Que vaut le savoir acquis ?** Sur les 791 retours mesurables, les prévisions sont exactes 684 fois, contre 661 avec le dernier effet et 595 avec la majorité. Sur les 471 demandes étendues, 394, 382 et 352 respectivement. Onze réemplois décisifs pour la prévision, dont huit justes. Le calcul active des fonctions de 205 modèles et 194 principes parmi les 226 de chaque côté. Pour 124 couples, des fonctions distinctes des deux côtés s'exécutent dans une même décision. L'usage ne mesure pas leur causalité.
+
+**Quand la décision change-t-elle ?** Sur les 833 prévisions, 700 sont différées, 2 écartées par un contrôle, 112 coïncident avec la proposition et 19 changent la commande. Treize des 19 retours vont dans le sens attendu. Dix trajectoires divergent après un préfixe commun. Une des dix franchit le niveau de divergence dans les deux conditions. Aucun niveau ne change de verdict. Aucune nouvelle admission. Un meilleur pronostic local n'a pas suffi pour trouver une autre voie de résolution. Garder cette édition expérimentale.
+
+<a id="preparation-u602"></a>
+### U602a · Le premier geste a-t-il préparé une cible, une opération ou simplement le moment suivant ?
+
+[Plan des interventions](../../scripts/unified/hidden-prefix.mjs). Étendre U601 à toutes les commandes ordinaires qui laissent l'observation publique identique dans les 60 trajectoires U596d. L'égalité comprend les pixels, la position dans le parcours, l'état public et le menu. Depuis un même préfixe vérifié, comparer une commande seule à son emploi après chaque intervention silencieuse. Choisir jusqu'à trois sondes, dont le geste original et le prochain geste distinct de même modalité lorsqu'il existe. Ce recours à l'avenir n'est permis que chez l'examinateur. Chaque intervention redémarre au premier niveau et reconstitue le préfixe entier. S'il y a deux gestes initiaux silencieux, les comparer aussi à nombre égal de gestes.
+
+Un désaccord entre la sonde seule et la sonde précédée du geste établit une dépendance à l'histoire sur ces trajectoires. Pour attribuer l'effet à l'identité du premier geste, deux interventions initiales silencieuses de même durée doivent donner des suites différentes pour la même sonde. Si l'effet se retrouve après plusieurs interventions différentes, un délai ou une condition commune restent possibles. Si seule la répétition exacte change le résultat, l'hypothèse d'une confirmation ciblée reste ouverte. Aucune de ces comparaisons ne révèle directement un état privé. Les deux groupes U597 sont comptés séparément. Les 16 tests ciblés passent.
+
+<a id="resultats-u600"></a>
+### U600i · Même économie après permutation, quart de tour et combinaison
+
+[Protocole U600a](#perception-u600) · [Contrôles](../../scripts/unified/denial-robustness.mjs) · [Mesures](evidence/U600i-crossed.json.gz). Les 32 trajectoires des quatre jeux déjà connus ont été vérifiées par rejeu natif, soit 4 956 commandes. Les deux pilotes de `2c31d4555` conservent ici le seuil d'un seul refus et la même mémoire dans chaque paire. Le témoin perd uniquement le droit de suspendre une proposition.
+
+| Présentation | Niveaux dans chaque bras | Témoin, gestes | Révision, gestes | CPU témoin en s | CPU révision en s |
+|---|---:|---:|---:|---:|---:|
+| Native | 25/25 | 629 | 612 | 153,436 | 135,640 |
+| Permutation | 25/25 | 629 | 612 | 170,170 | 121,109 |
+| Quart de tour | 25/25 | 627 | 610 | 110,563 | 80,923 |
+| Les deux | 25/25 | 627 | 610 | 88,766 | 96,610 |
+
+Sur chaque présentation l'économie est de neuf gestes sur CATL et de huit sur ISOS. L'écart provient dès la première révision d'un choix différent après le même historique. Les deux autres parcours sont inchangés entre les bras. Les deux transformations ont une interaction nulle sur les scores et l'économie de gestes. Les temps CPU ne vont pas tous dans le même sens. Ces quatre succès étaient acquis, sans transfert indépendant établi. Trois tests protègent le calcul contre les régressions compensées, les parcours incomplets et les fausses économies. Pour reproduire sur les huit dossiers rejoués, utiliser `node scripts/unified/denial-robustness.mjs <racine> <preuve.json.gz>`.
+
+<a id="reponse-u602"></a>
+### U602b–d · Un geste sans effet visible peut rendre le suivant efficace
+
+[Plan figé](#preparation-u602) · [40 admissions](evidence/U602a-pairs.json.gz) · [20 autres](evidence/U602b-pairs.json.gz) · [Retour et suite](evidence/U602d-continuation.json.gz). Les 45 gestes ordinaires silencieux des parcours U596d donnent 32 contextes de mise au point et 13 de vérification. Dans 23 puis 9, plusieurs commandes initiales gardent l'observation identique et peuvent donc être comparées à nombre égal de gestes. Un seul contexte modifie la réponse d'une commande ultérieure, au début de SC25 dans le premier groupe. Aucun effet de l'identité du premier geste observé pour les sondes retenues. Les matrices ont coûté 19 926 commandes, dont 19 263 de préfixes. Une absence d'effet à cet horizon laisse les effets plus lointains ouverts.
+
+**Ce que montre le contre-exemple.** Chacun des trois premiers clics est sans effet visible. Deux clics distincts deviennent efficaces après chaque premier clic, même quand les cibles diffèrent. Le troisième reste sans effet. La répétition ciblée n'est donc pas nécessaire sur cette observation. Le [contrôle de la suite](../../scripts/unified/hidden-continuation.mjs) ajoute toutes les directions autorisées et vérifie les 16 commandes qui suivaient la première.
+
+| Préfixe avant les mêmes 16 commandes | Observation initiale retrouvée | Suite gagnante |
+|---|---:|---:|
+| Aucun geste | 1/1 | 0/1 |
+| Un geste parmi trois clics et quatre directions | 7/7 | 7/7 |
+| Un geste puis annulation | 7/7 | 0/7 |
+| Un geste puis réinitialisation | 7/7 | 0/7 |
+
+Les sept suites gagnantes ont les mêmes empreintes. Après annulation ou réinitialisation, les quatorze suites reproduisent exactement les retours de la branche sans geste. 387 commandes supplémentaires. Ce résultat isole une dépendance à l'histoire. Il ne permet pas de trancher entre un délai initial et une préparation commune. L'agent avait déjà réussi le niveau. La nouvelle preuve est celle de l'examinateur, pas celle d'une règle inventée par l'agent. Aucune condition de jeu n'est ajoutée au pilote.
+
+L'apprentissage doit garder la possibilité d'un état latent lorsque la même opération sur la même observation produit ensuite des effets incompatibles. Une restauration visuelle ne suffit pas pour réutiliser une prévision issue d'une autre histoire. L'incertitude doit rester explicite tant que le contraste n'est pas mesuré. Ne pas imposer une répétition systématique aux 44 autres situations. Les neuf tests ciblés passent.
+
+Pour reproduire, lancer `node scripts/unified/hidden-prefix.mjs <U596d> development <U602a>` et la même commande pour `confirmation` et U602b, puis `node scripts/unified/hidden-continuation.mjs <U596d> <preuve.json.gz>`. Les deux premiers fichiers suivent les chemins de preuve liés ci-dessus.
+
+<a id="contexte-u603"></a>
+### U603a–b · Construire un état latent quand la même commande donne deux réponses
+
+[Lecture chronologique](../../scripts/unified/history-diagnosis.mjs) · [Distinction en mémoire](../../src/gsa/factors/history-contrast.mjs) · [Choix de la sonde](../../src/gsa/factors/history-question.mjs) · [Preuve](evidence/U603b-reading.json.gz).
+
+**Forme générale préparée.** Si les réponses à une même opération diffèrent à observation publique identique, chercher ce qu'il faut retenir du passé pour les séparer. Le calcul réemploie `requirements` et `valueOfTests`. Les prédicats comptent des interventions, dont celles de même modalité ou de même opérande. Les seuils viennent des cardinalités observées. Les hypothèses compatibles restent concurrentes. Le maintien d'une image ne suffit pas pour créer une distinction. La recherche limite les observations à 32, l'histoire visible retenue à 8 gestes, les termes à 32, les essais à 64 et les alternatives développées à 32. Un dépassement provoque une abstention.
+
+**Ce que construit le lecteur.** Sur les 10 551 commandes ordinaires des parcours U596d, six réutilisent une même commande dans un état visuel déjà rencontré. Une seule opposition se présente, au deuxième geste de SC25. Le premier essai est silencieux, puis la même commande modifie la situation. Le lecteur construit trois explications compatibles. Un geste précédent suffit, un geste de même modalité est requis, ou exactement le même geste est requis. Aucune réponse mesurable ultérieure sur le parcours intact ne réemploie la distinction. Aucune nouvelle opposition dans le groupe de 20. Deux développements au maximum dans la recherche des conditions sur ces données.
+
+**Qui déclenche l'enquête ?** Le diagnostic automatique trouve le manque en relecture. La demande de vérifier l'interchangeabilité des premiers gestes vient de l'examinateur. Le moteur construit lui-même une expérience à trois commandes, retour compris. Il propose une direction puis le clic de la question si l'image est restée identique. Il s'abstient en l'absence de demande ou si le budget ne préserve pas au moins un autre geste. Le retour public est contrôlé avant de poursuivre. L'essai réfute l'exigence de même modalité et celle d'opérande identique parmi les explications disponibles.
+
+**Réemploi.** Sans fournir de résultat nouveau au lecteur, cinq prévisions suivantes se vérifient, dont quatre avec un premier geste encore non testé par le lecteur. Une règle directe imposant un délai d'un geste aurait obtenu le même résultat. Les 32 commandes de diagnostic incluent 13 gestes de reconstitution. Les essais n'ont pas modifié le pilote commun. Ce ne sont ni des niveaux gagnés par l'enquête, ni des univers indépendants. La sonde ne peut être justifiée en exploitation que si une décision future dépend de la distinction.
+
+Reproduction par `node scripts/unified/history-diagnosis.mjs <U596d> <preuve.json.gz>`. Les 25 tests ciblés passent. Le relevé des fonctions historiques conserve son empreinte.
+
+<a id="mesure-u604"></a>
+### U604a · L'effet le plus probable correspond-il à l'engagement du plan ?
+
+**Correction d'interprétation de U596.** La [prévision](../../src/gsa/factors/forecaster.mjs) utilisée par U596 choisit, parmi plusieurs effets de la commande, celui dont elle estime la probabilité la plus élevée. L'effet privilégié peut donc différer de l'engagement fonctionnel du raisonnement retenu. Les 684 prévisions correctes de U596z sont des prévisions d'effets. Leur signification pour le plan reste à vérifier. Le [même sélecteur](../../src/gsa/factors/plan-evidence.mjs) isole désormais les engagements dans le lecteur et dans la révision du plan.
+
+[Relecture des 40 admissions](evidence/U604a-conduct.json.gz) · [Analyse](../../scripts/unified/commitment-observations.mjs) · [Apprentissage](../../src/gsa/factors/commitment-effects.mjs). Rejouer le calcul des effets sur chaque paire d'images publiques et vérifier l'accord avec la mesure originale. Dans les 6 880 retours vérifiés, 6 329 permettent un verdict sur l'engagement principal, en excluant les signes mixtes, absents, les passages de niveau et les promesses spécifiques au crédit. 6 272 sont tenus et 57 réfutés.
+
+| Indicateur lu après l'action | Réponses | Déficits détectés sur les 57 | Fausses alertes | Déficits manqués |
+|---|---:|---:|---:|---:|
+| Absence de l'effet choisi | 6 329 | 23 | 149 | 34 |
+| Image inchangée | 6 329 | 20 | 9 | 37 |
+| Toujours prédire que le plan tient | 6 329 | 0 | 0 | 57 |
+
+La lecture comme indicateur de défaillance est une comparaison de diagnostic. Elle ne décrit pas une règle générale de rejet du pilote. Sur les 551 demandes sans explication ou à observations confondues où l'engagement est mesurable, l'effet privilégié est toujours un déplacement. Sur 103 déplacements absents, 102 engagements sont néanmoins tenus. Parmi les 483 demandes sans explication, 65 des 66 absences de déplacement accompagnent un engagement tenu.
+
+**Construction en ligne.** Dans chaque parcours, GSA peut apprendre les conditions antérieures qui annoncent le respect d'un engagement et les effets observables qui permettent ensuite de le reconnaître. Les deux calculateurs ne voient que les exemples passés de la même famille, de la même phase, de la même modalité et des mêmes relations. Ils réutilisent la recherche de conditions de U597. Les 13 prévisions formulées avant l'action sont justes, toutes positives comme le contrôle constant. Après l'action, le modèle reconnaît 31 cas sur 32 dont deux réfutations, avec une fausse alerte. Le contrôle constant en donne 30. L'étroitesse de cette couverture empêche toute conclusion de transfert.
+
+**Épreuve fixée.** Sur les 20 autres admissions U597, vérifier si une majorité d'absences d'effet correspond de nouveau à des engagements tenus, puis comparer chaque lecture apprise à la majorité et à l'attente de réussite sur exactement les mêmes gestes. Distinguer les fausses alertes, les refus reconnus et les abstentions. Aucune modification des décisions. Pour reproduire, utiliser `node scripts/unified/commitment-observations.mjs <U596d> <observations-publiques> development <preuve.json.gz>` puis `confirmation`. Les 31 tests ciblés passent et le relevé historique conserve la même empreinte.
+
+<a id="reconnaissance-u604"></a>
+### U604b · La distinction se confirme, son bénéfice se concentre sur une admission
+
+[Résultats de vérification](evidence/U604b-conduct.json.gz) · [Version du calcul](https://github.com/yannick-fontan-1981/sra-playground/commit/e94e912c2060931fb5b5a22a67761b6f8ff4d5aa). Sur les 3 271 transitions vérifiées, 3 204 donnent un verdict univoque et 45 démentent l'engagement principal. L'absence de l'effet privilégié signale 11 des 45 démentis avec 99 fausses alertes. Sur les 533 demandes sans explication ou à observations confondues, **les 56 absences de déplacement accompagnent toutes un engagement tenu**. La première attente comparative de U604a tient donc sur ce groupe.
+
+| Calcul | Cas pris en charge | Corrects | Démentis reconnus | Fausses alertes | Démentis manqués dans ces cas |
+|---|---:|---:|---:|---:|---:|
+| Prévision avant le geste | 11 | 10 | 0 | 0 | 1 |
+| Majorité sur les mêmes cas | 11 | 10 | 0 | 0 | 1 |
+| Lecture après le geste | 73 | 70 | 10 | 1 | 2 |
+| Attente de réussite sur les mêmes cas | 73 | 61 | 0 | 0 | 12 |
+| Majorité sur les mêmes cas | 73 | 61 | 0 | 0 | 12 |
+| Dernier résultat sur les mêmes cas | 73 | 51 | 1 | 11 | 11 |
+
+**Limite.** Les 73 réponses de la reconnaissance viennent toutes de PORT. Le lecteur retrouve notamment des relations de recoloration et d'avancement. Le meilleur résultat après le geste n'autorise pas à affirmer une anticipation ni un transfert. Un engagement pouvait jusqu'ici être manqué par le lecteur parce que le nom de sa mesure est différent de celui du plan, ou parce qu'une mesure latérale de position est confondue avec le but. La prochaine étape donne à chaque raisonnement la possibilité de déclarer sa propre conséquence vérifiable avant le geste.
+
+Sur les deux groupes, le coût hors perception au 95e centile vaut 0,279 puis 0,336 ms avant l'action, 0,172 puis 0,162 ms après. Maxima observés de 28,944 et 3,872 ms. La borne de 64 essais vaut par sens de la recherche, avec 67 développements observés au maximum pour les deux sens d'un même calcul. Les 32 tests ciblés passent. Aucun choix en jeu modifié par cette lecture.
+
+<a id="evaluation-u599"></a>
+### U599z · À quel coût écarter un plan après un seul démenti silencieux ?
+
+**Résultat du [double passage masqué](evidence/U599z-verdict.json).** Depuis `2c31d45556ec48964c18e57efa803ef36bf28e27`, les deux politiques partagent code, mémoire, ouvertures et budgets. `counted-factoredpromptdenials` autorise la révision locale. Le suffixe `withoutusedenials` en conserve la lecture et retire la permission de dévier. L’examinateur compare les 138 paires, contrôle les 32 969 commandes par rejeu natif et ne restitue aucune identité d’échec. L’empreinte des commandes du témoin reproduit celle de [U594z](evidence/U594z-verdict.json).
+
+| Politique | Jeux | Niveaux | Commandes | Undo / reset | CPU cumulé en secondes |
+|---|---:|---:|---:|---:|---:|
+| Lecture | 62/138 | 455/931 | 16 493 | 27 / 5 | 2 843,453 |
+| Révision autorisée | 62/138 | 455/931 | 16 476 | 27 / 5 | 3 315,594 |
+
+**Comment la décision change.** GSA rattache 8 démentis sans changement d’image à une proposition, conserve les preuves locales ou la continuité d’un concurrent et remplace 36 commandes. Les 2 parcours qui divergent le font dès la première intervention, après un préfixe commun et le même constat dans le témoin. Les 136 autres restent identiques. Quatre des 36 interventions coïncident avec une fin de niveau. Ces fins existent aussi chez le témoin. L’économie de 17 gestes reproduit intégralement celle du [développement](#developpement-u599). Le CPU cumulé augmente de 16,6 % sur cet ordre de passage. Une seule paire ne permet pas d’isoler le coût propre de la méthode.
+
+**Décision.** Aucun gain ni perte de niveau face à U447z, aucune admission nouvelle, 0/10. Les 205 modèles et 194 principes appelés sur 226 et les 124 couples de fonctions distinctes observés ensemble en décision ne démontrent pas un transfert. Garder le témoin inchangé. Tester le lien entre engagement du plan et retour visible, en conservant la possibilité d’une préparation cachée. La [vérification du rapport](../../scripts/unified/archetype-progress.mjs) contrôle la source commune, les agrégats appariés, les empreintes de rejeu et le bilan des gestes.
+
+<a id="engagement-u605"></a>
+### U605a · Déclarer l'effet attendu et réserver une vérification
+
+**Hypothèse et comparaison fixées avant les essais.** Lier les prévisions à l'opération qui les a produites peut lever les ambiguïtés de [U604](#reconnaissance-u604). Après un retour inchangé, une seule nouvelle tentative peut distinguer une préparation cachée d'une action inerte. Vérifier la décision ainsi modifiée, le coût et la fin du parcours. Une réponse différente signale une dépendance à l'histoire. Elle ne désigne pas la cause.
+
+1. `stateddenials` garde l'arbitrage U599z et enregistre ce que le plan veut produire. Les simulations, affectations, interventions, classifications, valeurs et destinations déclarent leurs propres attentes lors de la construction. Une prévision de position indépendante n'en fait pas automatiquement partie.
+2. `owneddenials` consulte ces déclarations avant de réviser la proposition. Une mesure manquante suspend la nouvelle conclusion. Une réussite partielle interdit d'assimiler l'ensemble à un échec. Les plans qui n'ont rien déclaré gardent la lecture antérieure.
+3. `checkeddenials` peut protéger l'offre encore prioritaire après un unique échec entièrement mesuré, sans changement de la scène ni du menu. Il faut une autre commande qui serait réellement proposée en remplacement et au moins deux gestes disponibles. La permission expire après un essai, un retour hôte ou une interruption. Elle ne crée aucune commande. GSA conserve en parallèle les hypothèses sur l'histoire introduites en U603.
+
+Le [lecteur](../../src/gsa/factors/intent-observer.mjs) prédit avant le geste et contrôle la satisfaction après le geste. Il n'utilise aucune liste de jeux. Garder la différence entre engagement jugé, démenti, concurrent disponible, proposition retenue, action exécutée et réussite attribuable. Le pilote de référence reste U447z. Contrôles de développement sur les admissions ouvertes, puis comparaison masquée seulement si le droit d'intervenir est utile à éprouver. 853 tests ciblés et de non-régression réussis avant la campagne. Ce lot ne revendique aucune résolution.
+
+<a id="retrait-u605"></a>
+### U605b–e · Protéger le deuxième essai évite une régression
+
+**Résultat net contre le pilote précédent.** Les [trois passages en développement](evidence/U605e-intent.json.gz) sur sept jeux ouverts proviennent du même code `f7800fa25`. Les 1 233 commandes ont été rejouées. La première et la troisième politique reproduisent commande pour commande les sept parcours déjà obtenus en U599p. Aucun nouveau jeu.
+
+| Droit du pilote | Jeux | Niveaux | Commandes | Premières divergences face à la lecture |
+|---|---:|---:|---:|---:|
+| Lire les engagements | 7/7 | 42/42 | 446 | 0 |
+| S'en servir dès le premier démenti | 6/7 | 36/42 | 341 | 1 |
+| Conserver une vérification concurrente | 7/7 | 42/42 | 446 | 0 |
+
+**La rupture.** Sur SC25, le premier geste laisse la même image et dément une écriture annoncée. Dans le deuxième bras, GSA écarte le clic qui reste proposé et prend la commande de direction concurrente. Il épuise les 22 gestes du premier niveau. Dans le troisième, GSA conserve la première offre pour vérifier s'il s'agit d'une préparation. Le clic produit l'effet prévu. GSA enregistre deux réponses différentes à la même intervention et finit les six niveaux en 127 commandes. Le retrait du droit de vérification isole une décision décisive au niveau 1. Les cinq niveaux suivants en dépendent par leur accès. Ce ne sont pas six confirmations indépendantes. Le [contrôle U602](#reponse-u602) montre que le premier geste pouvait être différent. Aucune loi générale du double clic n'en découle.
+
+**Ce que le lecteur sait faire.** Sur les 446 commandes de la troisième politique, 426 portent une déclaration. 396 engagements ont un verdict univoque, dont 157 auparavant indéterminés. 15 réponses précédemment négatives changent de signe sur PORT. La destination ou la liaison attendue est atteinte malgré une autre prévision géométrique démentie. Les 12 démentis étudiés en U604b portaient sur l'ancien critère. Les classifier ne prouve donc pas qu'on sait prévoir une erreur du plan. Le modèle de contexte ne produit encore aucune prévision ultérieure testable sur cette série.
+
+**Reproduction.** Exécuter les trois éditions de [U605a](#engagement-u605) sur les sept admissions de [l'examinateur](../../scripts/unified/intent-comparison.mjs), avec les repères U605d, U605c, U605b. Après chaque rejeu, `node scripts/unified/intent-comparison.mjs <racine> <preuve.json.gz>` reconstitue les verdicts à partir des déclarations faites avant le geste. 27 tests réussis. Étendre aux 60 admissions à budget identique avant toute promotion.
+
+<a id="dependance-u606"></a>
+### U606a · Quelle part de la réussite survit à l'absence d'un proposant ?
+
+Sur les [60 admissions de développement](evidence/U606a-owners.json.gz), 44 utilisent un seul nom de relation pour toutes les commandes ordinaires retenues. En choisissant dans chaque univers le nom le plus fréquent du parcours U599p, on couvre 10 241 des 10 534 commandes ordinaires, soit 97,2 %. Il y a 27 noms dominants dont 11 dominent plusieurs univers. Une même relation peut réunir plusieurs mécanismes. Cette concentration ne mesure donc ni la spécialisation du code ni la capacité à trouver un autre moyen.
+
+**Épreuve fixée avant les résultats.** Suspendre le seul droit de présenter au classement les offres de cette relation, de la première décision à la dernière. La fréquence sur U599p puis l'ordre de la première occurrence déterminent la relation retirée, dans le seul [examinateur de développement](../../scripts/unified/nomination-recovery.mjs). Aucune réponse, commande ou trajectoire n'est transmise à une solution de remplacement. Mémoire, budget, observation initiale et autres propositions restent comparables. L'organe privé de nomination peut encore observer et partager des indices. Un succès n'établira donc pas une redécouverte indépendante du modèle.
+
+- Conserver la séparation U597 en 40 admissions puis 20 contrôles. Aucun de ces univers ne redevient admissible à une nouvelle réussite. Aucune lecture des autres jeux.
+- Comparer à `counted-factoredcheckeddenials` de la même source. Rapporter séparément le nombre d'appels résiduels de la relation, les commandes changées, les niveaux et jeux conservés, les coûts et les situations sans substitut utile. Ne pas déduire une incapacité d'une seule trajectoire.
+- Pour les remplacements suivants, vérifier que le nouveau raisonnement ne reçoit ni le nom retiré, ni ses offres rejetées, ni un correctif propre à une admission. Réserver une comparaison entre offre déjà présente et construction nouvelle, une vérification dans le pilote intact, puis l'évaluation indépendante.
+
+**Reproduction.** Dans `scripts/unified/nomination-recovery.mjs`, `freeze` reçoit le répertoire U599n et la destination du recensement. `run` reçoit ce recensement, le groupe, la politique, une racine de sortie et le nombre de travailleurs. `audit` remplace ce nombre par le répertoire témoin et le chemin de la preuve. Les deux groupes utilisent des sorties séparées. La branche du pilote reste inchangée dans ce lot.
+
+<a id="operateur-u607"></a>
+### U607a · Deux commandes du même type peuvent exercer des effets opposés
+
+Le bras U605f termine les 60 jeux ouverts, 400 niveaux et 10 555 commandes vérifiées. Deux parcours diffèrent de U599p. Sur SS07, le geste 140 dément une prévision et GSA écarte une autre direction au geste 141. Le parcours coûte six commandes de plus. Sur SS10 le même enchaînement aux gestes 6 et 7 coûte neuf commandes. Dans les deux cas le comparateur avait confondu la famille d'entrées avec l'opération elle-même. Le témoin exact de même source et la comparaison complète restent en cours.
+
+**Changement.** Dans `operatordenials`, la [portée d'un refus](../../src/gsa/factors/denial-scope.mjs) dépend de l'opérateur public et du rôle visible de son argument. Deux opérateurs distincts ne partagent plus un refus par leur seule appartenance à un même canal. Si l'argument n'a aucun rôle lisible, le refus reste attaché à ce seul argument. Le pilote peut encore appliquer une même opération à un autre membre reconnu de la même classe. Cette égalité provisoire de rôle peut être démentie. Le droit à une vérification de U605 reste distinct.
+
+Comparer `withoutkeepoperator` au traitement sur les quatre parcours concernés par les nouvelles suspensions, SC25 et les deux admissions ayant bénéficié de la révision U599. Contrôler les commandes et l'effet du changement avec la même mémoire. Éprouver le résultat complet sous masque si cette correction épargne les gains antérieurs. 862 tests réussis. Aucune modification de la référence.
+
+<a id="controle-u607"></a>
+### U605f–i et U607b–d · La portée d’un refus dépend de la commande
+
+**[Trois lectures des 60 admissions](evidence/U605i-intent.json.gz).** Même source `f7800fa25`, mêmes ouvertures, mémoires et budgets. Les 31 545 gestes sont vérifiés. U605h reproduit les 60 parcours de U599p. La seule perte de U605g est celle de SC25. Le gain de U605f sur U605g restaure donc un résultat déjà atteint. Les six retours hôtes de chaque bras comprennent trois annulations et trois réinitialisations.
+
+| Bras | Jeux | Niveaux | Commandes | Verdicts univoques | CPU cumulé (s) |
+|---|---:|---:|---:|---:|---:|
+| U605h · Lecture | 60 | 400 | 10 540 | 10 058 | 1 781,594 |
+| U605g · Révision immédiate | 59 | 394 | 10 450 | 9 959 | 1 854,752 |
+| U605f · Vérification autorisée | 60 | 400 | 10 555 | 10 072 | 1 938,796 |
+
+Sur U605f, 10 166 déclarations accompagnent 10 549 commandes ordinaires. 541 verdicts deviennent possibles sur des situations auparavant mixtes ou indéterminées. 15 changent de signe. Parmi les verdicts connus, le prédicteur fournit 18 pronostics dont 14 corrects et 3 fausses alertes. Le lecteur rétrospectif a raison 8 fois sur 9. La seule expérience de répétition activée est justement celle de SC25. Aucun usage ultérieur de la nouvelle distinction d'histoire n'est observé.
+
+**[Retrait de l'identité de l'opérateur](evidence/U607d-operator.json.gz).** À la source `92517798b`, le retrait reproduit U605f sur les sept admissions retenues. Sur 40 substitutions, quatre étendent un refus entre opérateurs différents. Deux gardent la même commande. Les deux autres ajoutent six gestes sur SS07 et neuf sur SS10. La correction conserve les 36 substitutions entre arguments distincts d'une même opération. Les sept parcours reviennent à U599p, de 2 179 à 2 164 commandes, toujours 50/50 niveaux, 4 343 commandes rejouées. Temps CPU cumulés de 350,844 puis 380,953 s sur ces exécutions. Il n'y a pas d'amélioration de score ou de vitesse établie. Le contrôle sous masque est une question séparée.
+
+**Vérification.** Après les trois rejeux de U605f/g/h, lancer `node scripts/unified/intent-comparison.mjs <racine> <preuve.json.gz> full`. Après les deux de U607b/c, lancer `node scripts/unified/operator-comparison.mjs <racine> <preuve.json.gz>`. Les [18 tests ciblés](../../tests/unified/operator-comparison.test.mjs) comprennent la concordance des parcours avec et sans maintien de l'opérateur.
+
+<a id="retrait-u606"></a>
+### U606b · Six jeux survivent à la perte du proposant dominant
+
+**[Première vague de 40 admissions](evidence/U606b-nominations.json.gz).** Même source `f7800fa25` et même mémoire que U605f. Pour chaque admission, le [protocole U606a](#dependance-u606) suspend une famille au classement, sans toucher aux capteurs ni au menu public. Aucun geste retenu sous le nom retiré. Dans les 40 cas, la première divergence se produit face à une commande que le témoin attribue à ce nom. 3 131 commandes rejouées après retrait, dont 23 annulations et 7 réinitialisations. Temps CPU cumulé de 509,529 s. Le témoin complet sur les mêmes univers consomme 7 159 commandes. Les arrêts plus précoces rendent la différence de coût trompeuse.
+
+| Nom retiré selon l'admission | Jeux du groupe | Niveaux conservés | Jeux conservés |
+|---|---:|---:|---:|
+| Mouvement relatif | 10 | 1/80 | 0 |
+| Itinéraire | 7 | 8/42 | 1 |
+| Réconciliation | 4 | 24/24 | 4 |
+| Transformation | 2 | 2/15 | 0 |
+| Autres retraits | 17 | 18/109 | 1 |
+| **Ensemble** | **40** | **53/270** | **6** |
+
+GSA conserve DNOI, FT09, RLAI, SYME, LOGI et FITE. Neuf autres univers conservent une partie des niveaux. Vingt-cinq n'en conservent aucun. La présence d'un modèle dans le code ou dans la trace n'établit donc pas la capacité à reconstruire le plan. Inversement, un chemin de remplacement peut toujours recevoir de l'information des capteurs ou des calculs de l'ancien proposant. Aucune acquisition nouvelle attribuable à cette mesure.
+
+**Décision.** Traiter en premier la plus grande perte de cette vague. Donner au moteur le moyen de formuler plusieurs couplages d'effets, de simuler leurs préfixes communs et de poser une question seulement là où les conséquences diffèrent. Laisser les mécanismes de perception et de simulation existants accessibles. Interdire au nouveau proposant la lecture des offres écartées, de leurs règles déjà choisies et du nom de la famille suspendue. Garder les 20 autres admissions en réserve pour le contrôle de remplacement. Le panel natif masqué reste séparé.
+
+<a id="lecture-u608"></a>
+### U608a · À quelles conditions un déplacement en entraîne-t-il un autre ?
+
+U606b montrait une dépendance à la compétence dominante. Premier essai en lecture seule sur les 40 admissions ouvertes. Les 20 de confirmation restent réservées. Le lecteur partage les primitives de perception, de simulation et de lecture du retour. Il ne reçoit ni le nom de la compétence, ni sa loi, ni ses intentions. À partir du déplacement d'un participant, il construit localement des hypothèses concurrentes. Un voisin peut rester indépendant, copier le déplacement du référent ou occuper la place libérée. Il peut se trouver derrière, devant, à distance ou dans une zone apparente. Deux constructions produisant la même loi n'ont qu'une voix. Un même univers peut avoir plusieurs participants soumis à des lois différentes.
+
+Avant chaque geste public fixé, le programme construit les observations qui sépareraient ses hypothèses. Il suit à part les prémisses partagées démenties et les mesures absentes. Une prédiction commune se contrôle aussi quand elle ne départage rien. Une contradiction complète peut rouvrir une question. Le lecteur local conserve la comparaison sur les champs distinctifs si le tour et le participant actif restent cohérents. Sa variante stricte refuse la mesure dès qu'une prémisse commune échoue. Un second outil, encore testé sur des situations construites, cherche une approche dont toutes les prédictions sont identiques puis un geste discriminant en réservant de quoi agir ensuite.
+
+Sur 7 150 commandes ordinaires et 3 opérations de l'hôte, 75 débuts sur 273 sont reconnus dans 10 des 40 univers. 3 545 retours mesurés, 171 avec désaccord, 139 réductions dont 94 jusqu'à une hypothèse et 10 réouvertures. Sur les **3 374** réponses unanimes, **3 177** états reconstruits exacts contre 2 441 avec les mouvements indépendants (+740, −4), 2 817 avec le meilleur mécanisme fixe commun et 3 017 avec le meilleur mécanisme fixe admissible **choisi après coup séparément par jeu**. Le surcroît de 160 prévisions exactes face à ce dernier vient de cinq jeux. Pour la variante stricte, 3 175 sur 3 364, avec une sélection légèrement différente. Ces chiffres portent sur l'état symbolique relu par le même capteur. Ils n'établissent ni l'exactitude des pixels, ni une décision changée, ni une victoire autonome. Le comparateur rétrospectif choisit une seule loi parmi celles exprimables sur toutes les questions pertinentes du jeu.
+
+Reproduction sur les captures publiques U596 de développement avec vérification des empreintes, `node scripts/unified/operator-survey.mjs <captures> docs/unified/evidence/U608a-local.json.gz development` et `node --test tests/unified/common-probe.test.mjs` (7/7). [Résultats et révisions par préfixe](evidence/U608a-local.json.gz). Étape suivante, laisser le programme choisir ses expériences, consommer les vrais gestes et revenir au but avec les seules hypothèses survivantes.
+
+<a id="experience-u608"></a>
+### U608b · Choisir une expérience et reprendre le projet
+
+Éditions facultatives à partir de la même révision de la politique U607. `coupledroles` cherche un préfixe accepté par tous les modèles courants puis une expérience dont les retours séparent ces modèles. Le programme considère une arrivée commune, le coût du détour, les risques simulés et le geste à réserver après la lecture. Faute de question accessible ou si le doute est levé, il utilise le planificateur partagé avec un seul passage par sélection de lois. Chaque suite est remise en cause au moindre démenti, à une découverte sur le terrain, au changement de relation, à une restauration ou au choix d'un tiers. La lecture du geste d'un tiers reste possible. La mémoire des rôles sera vide au prochain niveau.
+
+Limites par tentative entre deux frontières publiques, 12 recherches de question, au total 12 288 simulations de sonde, 8 recherches de trajet et 60 000 états développés pour ces dernières. Une recherche sur une affectation provisoire demeure une conjecture. Les représentants sont échantillonnés en parallèle par participant. Des combinaisons mixtes peuvent manquer. Le budget des commandes du pilote reste inchangé.
+
+Avant les résultats, comparaison prévue sur les dix admissions de développement de U606 dont `relative` est le proposant dominant. Même mesure sans sa nomination avec et sans `coupledroles`, lecture silencieuse `passiveroles`, sans recherche de sonde `unaskedroles`, oubli des réductions locales `amnesicroles`. Vérification séparée à compétences intactes. Le moteur reçoit uniquement l'image, les commandes et le budget et n'apprend pas quelle proposition a été retirée. La perte temporaire d'une compétence est un diagnostic de suppléance. Seul le panel masqué à compétences intactes peut établir un gain externe. Les choix par défaut ne changent pas.
+
+Vérifications préalables, 873 tests de la suite ciblée et 5 essais supplémentaires du nouvel organe. Le compilateur conserve l’empreinte de ses 371 fonctions dans 103 fichiers.
+
+<a id="separation-u609"></a>
+### U609a · Une erreur globale peut masquer une prédiction locale correcte
+
+En développement, une action de SS06 au cinquième geste d'un parcours U596 déplace l'acteur et une charge, mais aussi une charge éloignée et un autre objet. Les quatre hypothèses de l'acteur ne prévoient aucune des listes complètes. Si l'on jette la réponse entière, une question pourtant tranchée demeure ouverte. Ce cas a orienté le développement.
+
+Nouvelle opération sur tout ensemble fini. Avant l'action, comparer les ensembles prédits élément par élément. Ne séparer que les appartenances sur lesquelles les hypothèses divergent. Conserver le reste de l'ensemble comme une prémisse commune vérifiable. Le démenti de cette prémisse interdit de revendiquer une bonne explication globale. Il peut laisser une lecture locale quand l'action, le tour et le participant sont compatibles. On ne conserve aucun indice dépendant de la réponse pour construire la mesure. Les ensembles contenant des doublons, mal formés ou dépassant la capacité de représentation ne servent pas à fabriquer une absence.
+
+Pour cette action, passage de quatre candidats à un avec deux contradictions conservées. [Même test que U608a](evidence/U609a-local.json.gz), mêmes 40 parcours publics. Sur les 3 374 prévisions communes, aucune correction et aucune détérioration. Deux nouvelles prévisions unanimes, toutes deux justes, une sur SS06 et une sur SS03. Le nombre de retours qui ont au moins une explication exacte ne change pas, 3 309 sur 3 545. Le résultat porte donc sur la disponibilité de la prévision. Le coût de son usage en jeu reste à mesurer.
+
+Reproduction par `node scripts/unified/operator-survey.mjs <captures> docs/unified/evidence/U609a-local.json.gz development separate`, 16 tests ciblés avec `memberships`, `common-probe` et `role-ensemble`. Ce changement est facultatif et désactivé dans U608.
+
+<a id="isole-u608"></a>
+### U608k · Faut-il payer une expérience avant de chercher un trajet ?
+
+Le nouveau proposant joue **seul** depuis chaque ouverture native des dix admissions de développement retenues par U606. L'examinateur s'arrête à la première abstention, dépense le budget ordinaire et rejoue intégralement les 40 parcours. Il n'y a ni conseil d'une autre compétence ni remplacement par un geste par défaut. Le programme reçoit l'image, le menu public, le nombre de gestes restant et les retours. Les conditions d'arrêt sont conservées. C'est un diagnostic d'organe. L'autre comparaison avec le pilote entier est traitée séparément, après correction d'une erreur de lecture des réflecteurs sous U608f.
+
+| Rétention des hypothèses locales | Recherche préalable d'expérience | Niveaux / 80 | Gestes | États de trajet développés | Simulations de sonde | CPU du processus en s |
+|---|---|---:|---:|---:|---:|---:|
+| Non | Non | 1 | 64 | 349 020 | 0 | 8,50 |
+| Non | Oui | 1 | 189 | 316 349 | 39 654 | 9,25 |
+| Oui | Non | **13** | 578 | 403 030 | 0 | 12,39 |
+| Oui | Oui | 11 | 614 | 116 997 | 20 634 | 7,42 |
+
+Les quatre bras conservent les mesures du terrain et les tentatives déjà faites. L'oubli ne porte que sur la réduction des hypothèses de couplage du participant. Sans recherche dédiée, la réalisation d'un projet conjectural peut elle-même séparer ces hypothèses. Avec rétention, SS03 et SS04 atteignent 6 et 5 niveaux dans les deux conditions. En apprenant sur le trajet, le proposant obtient en plus le premier niveau de SS05 et de SS08. L'interaction de −2 niveaux est une interférence. Le bénéfice de 12 niveaux de la rétention sans recherche dédiée porte sur un ensemble de développement. L'enquête préalable dépense moins de développements de trajet mais elle perd deux niveaux. Aucune conclusion générale sur la vitesse à partir d'une seule mesure. Aucun jeu terminé.
+
+[Quarante parcours, 1 445 commandes rejouées et questions avant retour](evidence/U608k-isolated.json.gz). Reproduction par `node scripts/unified/isolated-roles.mjs <sortie.json.gz>` et contrôle par `node --test tests/unified/isolated-roles.test.mjs`. Priorité à une enquête déclenchée par une impasse qui change les projets possibles ou par une conséquence coûteuse du prochain geste.
+
+<a id="faces-u608"></a>
+### U608l · Une prévision doit garder son référentiel
+
+Le bras sans recherche de sonde U608f s'est interrompu en développement sur SS09. Après disparition d'un réflecteur, le lecteur historique évaluait une hypothèse de mouvement de l'état antérieur en indexant les réflecteurs du nouvel état. Le décalage pouvait aussi attribuer une mauvaise orientation sans provoquer d'exception.
+
+Le capteur conserve maintenant la liste correspondant à l'état source pour la relecture du geste. La lecture des nouvelles positions et l'enregistrement du démenti concernent l'état courant. Aucun objet artificiel n'est substitué à celui qui disparaît. Les deux lecteurs utilisent la même mise à jour. Deux essais par occultation partielle et totale vérifient l'orientation de la déviation et la destination de la révision. 882 autres tests réussis. Le relevé interrompu reste exclu. Les sept conditions du pilote complet seront comparées sur la même révision corrigée en U610, à partir du premier geste.
+
+<a id="evaluation-u607"></a>
+### U607z · Un refus se transporte-t-il à une autre opération ?
+
+[Verdict agrégé](evidence/U607z-verdict.json) sur le pilote 92517798b79575d7176478b32084ba5ef5a89f35. Les deux passages masqués commencent au niveau 1. Les 32 969 commandes ont été rejouées. Les politiques actives et témoins diffèrent uniquement par le droit d'appliquer les refus enregistrés. Le témoin reproduit l'empreinte des parcours U594z.
+
+| Condition | Jeux / 138 | Niveaux / 931 | Gestes | Annulations | Réinitialisations | CPU du pilote en s |
+|---|---:|---:|---:|---:|---:|---:|
+| Lecture seule | 62 | 455 | 16 493 | 27 | 5 | 3 636,27 |
+| Refus appliqués à opération conservée | 62 | 455 | 16 476 | 28 | 5 | 2 638,39 |
+
+**0/10 nouveau jeu, aucun niveau gagné ou perdu sur chacune des 138 comparaisons à U447z.** La révision tient compte des opérations qui ont abouti à une observation défavorable. 67 substitutions sur ce passage. Cinq parcours divergent du témoin de même source, les cinq dès l'application de la révision. Dans deux des cinq premières divergences, le retour confirme la prévision ou marque la fin du niveau. La répartition des gestes économisés entre parcours reste masquée. Le total net reste 17 gestes économisés comme en U599z, malgré une empreinte de parcours différente. Quatre substitutions coïncident avec une fin de niveau atteinte dans les deux bras. Aucune preuve de nécessité pour la victoire. Les deux mesures CPU se font sous charge variable, une seule paire ne permet pas de conclure à une accélération.
+
+Sur les 207 couples historiques et 19 ajouts, 205 modèles et 194 principes ont au moins une fonction appelée. Pour 124 couples, des fonctions distinctes interviennent dans une même décision. Cette mesure d'exécution ne démontre pas leur nécessité. Le suivi sépare les résultats masqués des diagnostics de suppléance U606 et de l'apprentissage isolé U608k. La suite de la qualification garde séparée la correction de lecture U608l. Aucun des nouveaux proposants de U608 ne participe à U607z.
+
+<a id="memoire-u609"></a>
+### U609b–c · Que reprendre quand la disposition change ?
+
+**Proposant isolé, mêmes dix admissions déjà gagnées, 110 parcours depuis le premier niveau et 8 440 commandes rejouées.** La grille, les commandes publiques et le budget suffisent au proposant. En cas d'abstention, le parcours s'arrête. [Ajouts successifs](evidence/U609b-isolated.json.gz) et [contrôles croisés](evidence/U609c-isolated.json.gz).
+
+On distingue le repère perceptif réutilisable (pas, phase, aspect du sol, indices d'acteurs, de destinations et de matériaux) et les lois de déplacement compatibles avec les expériences d'un participant. Le proposant conserve ces informations si la fin du niveau est compatible avec sa projection. Les lois s'attachent aux propriétés visibles des acteurs. Elles peuvent être remises en question. Le nouvel état est reconstruit à partir de la nouvelle image. Aucune position de joueur, combinaison réalisée ni suite de commandes n'est transmise. Si un autre occupant paraît masquer une propriété du sol, le proposant peut émettre avant le geste une attribution rivale et en contrôler les positions après celui-ci. Il remet aussi en cause la portée d'un acteur lorsqu'un contour apparaît après le changement de contrôle.
+
+| Mémoire après franchissement | Niveaux / 80 | Gestes | SS04 | SS05 | SS08 |
+|---|---:|---:|---:|---:|---:|
+| Aucune | 14 | 646 | 5 | 1 | 1 |
+| Repère perceptif seul | 16 | 757 | 7 | 1 | 1 |
+| Lois des acteurs seules | 18 | 802 | 5 | 3 | 3 |
+| Les deux | **23** | 1 054 | 7 | 6 | 3 |
+
+Pour chaque jeu, la trajectoire du premier niveau est identique dans les quatre conditions. L'interaction vaut 23 − 16 − 18 + 14 = **+3 niveaux**. Elle se concentre entièrement sur SS05. Les contributions du repère sur SS04 et des lois sur SS08 sont indépendantes dans ce contrôle. Aucune perte de niveau entre les deux extrêmes. Les 23 arrivées ont été prévues avant le dernier geste. On mesure un réemploi entre niveaux d'un même univers. Aucune démonstration de transfert indépendant et aucun nouveau jeu terminé.
+
+Le choix du moment d'enquêter reste en cause. En autorisant les deux mémoires, l'enquête prioritaire atteint 14 niveaux. L'enquête après échec du trajet en atteint 23, comme l'apprentissage pendant les trajets sans recherche dédiée. Ce dernier économise 35 gestes (1 019 contre 1 054) sur les mêmes scores individuels. Sur cette série, les 16 gestes discriminants dédiés du bras différé n'ajoutent donc aucun niveau. Le moteur tente parfois l'enquête après avoir déjà consommé l'effort nécessaire à la reprise. Le simple report ne suffit pas. Le contrôle qui retire ensemble le découpage des mesures, la révision de portée et la réattribution atteint 22 niveaux.
+
+Reproduction, `node scripts/unified/isolated-roles.mjs <sortie-b.json.gz> layers` puis `node scripts/unified/isolated-roles.mjs <sortie-c.json.gz> retention`. `node scripts/unified/role-retention.mjs` vérifie les commandes, les empreintes et le croisement sur les résultats déposés. La prochaine recherche doit restreindre uniquement les hypothèses nécessaires à chaque étape pour éviter de sélectionner arbitrairement la loi de même rang chez tous les participants.
+
+<a id="composition-u611"></a>
+### U611a · Composer les hypothèses nécessaires à un trajet
+
+L'essai U608 attribuait provisoirement la loi de même rang aux différents participants. Cela pouvait manquer une solution mixte. Le nouveau calcul garde un ensemble de valeurs admissibles pour chaque variable. Une opération consulte uniquement la variable nécessaire pour la projeter. Les successeurs identiques partagent une branche. Deux états matériels identiques restent distincts si leur histoire impose des choix incompatibles. L'incertitude pèse dans le classement. À la première bifurcation, seule l'observation permet de reprendre le trajet. Une branche qui permettrait d'atteindre le but ne vaut jamais preuve que l'hypothèse est vraie.
+
+Tests, y compris recherche exhaustive des 12 affectations de 72 petits univers finis et vérification des solutions proposées. Un autre contrôle inclut 16 variables binaires et n'en lit que deux. Quatre transitions suffisent à isoler une combinaison mixte pour ce contrôle. Les hypothèses sont indépendantes au départ, une opération lit au plus une variable, les effets sont déterministes sous hypothèse. Le programme ne gère pas encore toutes les dépendances entre variables.
+
+[30 parcours et 2 370 gestes natifs rejoués](evidence/U611a-isolated.json.gz) sur les mêmes admissions. La composition en premier, avec retour au calcul antérieur si besoin, conserve les 23 niveaux de U609c sans enquête dédiée. Seuls deux parcours changent. SS04 conserve ses longueurs et SS18 finit le premier niveau en 33 au lieu de 41 gestes. Trois plans imposent des contraintes à plusieurs participants sur ce dernier jeu. Ces chiffres ne suffisent pas à attribuer l'économie aux seules combinaisons mixtes. Les tentatives de composition ont projeté 796 985 transitions. Le temps CPU total observé sur les dix parcours est de 40,13 s contre 25,28 s dans le contrôle U609c exécuté à un autre moment. L'effort consommé diffère.
+
+Limiter la recherche aux premières hypothèses puis à cette composition ramène le résultat à 14 niveaux. L'ajout d'une enquête après impasse en récupère un. Les plafonds restent communs, la répartition du calcul varie. Aucun jeu entièrement terminé. Le résultat justifie de cibler les occasions où une hypothèse manquante bloque le projet avant d'engager ce coût.
+
+Reproduction, `node scripts/unified/isolated-roles.mjs <sortie.json.gz> composition` et `node --test tests/unified/possible-plan.test.mjs`. Aucun changement par défaut.
+
+<a id="besoin-u612"></a>
+### U612a · Distinguer un besoin d'observation d'un besoin de décision
+
+Le résultat local de U608k et U609c motive un essai avant toute adoption. Le capteur peut suivre et réviser les hypothèses à partir de la commande effectivement envoyée, même quand il ne soumet aucune action. Si une proposition déjà admissible énonce une conséquence contrôlable au retour, le nouveau raisonnement n'entame pas de deuxième recherche. Un score isolé, une action inaccessible ou une intention retirée du concours ne suffisent pas. Le proposant reçoit uniquement la nécessité de chercher, sans nom, commande ni intention de l'autre. En cas d'écart avec la commande réellement exécutée, la prévision préparée n'entraîne aucune réduction de la banque de lois.
+
+Cet arbitrage précoce prend en compte les hypothèses avec retour vérifiable disponibles à cet instant. La présence d'un test ne garantit pas sa qualité, son adoption ni sa pertinence pour l'objectif. L'édition demandée ne cherche pas d'expérience dédiée, elle apprend sur le trajet. L'absence de régression pourrait résulter d'une absence totale d'intervention. On doit mesurer séparément les occasions, les abstentions devant une autre proposition testable, les besoins sans représentation, les propositions, les choix, les révisions tirées du geste d'un tiers et les résultats.
+
+Comparaisons prévues sur une même révision. Sur les dix admissions de déplacement, retrait de la seule nomination dominante avec le témoin, le proposant sur demande `requestedroles` et sa variante `composedroles`. Sur les 40 admissions de développement à compétences intactes, comparaison du témoin `operatordenials` et du proposant sur demande. Sur les dix premières admissions, contrôle sans condition de demande `retainedroles`. Le panel masqué reste réservé à des éditions sans retrait. Le pilote par défaut reste inchangé.
+
+898 tests de la suite ciblée et cinq contrôles propres à la demande ont réussi.
+
+<a id="interference-u610"></a>
+### U610h · La suppléance ne garantit pas la coopération
+
+[Sept conditions de développement](evidence/U610h-public.json.gz) sur la révision corrigée 4228a8efab03158e235dd0a97c1ccb46b2028a75. Les 70 parcours ont commencé au premier niveau, mêmes ouvertures publiques, mémoires et budgets. Les 13 590 commandes ont été rejouées. SS09 va maintenant au terme du contrôle sans recherche de sonde. Le retrait ne concerne que la possibilité de proposer une action. Le reste du pilote continue d'observer et d'intervenir.
+
+| Droit de proposer de la compétence dominante | Nouveau proposant | Jeux / 10 | Niveaux / 80 | Commandes | CPU en s |
+|---|---|---:|---:|---:|---:|
+| Retiré | Absent | 0 | 1 | 849 | 230,58 |
+| Retiré | Lecteur seul | 0 | 1 | 849 | 307,61 |
+| Retiré | Enquête prioritaire, oubli des réductions | 0 | 1 | 883 | 413,49 |
+| Retiré | Enquête prioritaire et rétention | 0 | 11 | 1 338 | 354,05 |
+| Retiré | Apprentissage en chemin | 0 | **15** | 1 575 | 614,44 |
+| Maintenu | Absent | 10 | 80 | 4 231 | 861,08 |
+| Maintenu | Enquête prioritaire et rétention | 8 | **69** | 3 865 | 1 096,31 |
+
+Le lecteur silencieux conserve les dix trajectoires. Avec le retrait, apprendre sur le trajet récupère 14 niveaux par rapport au témoin, cinq sur SS03, cinq sur SS04, trois sur SS05 et un sur SS08. L'agent avait prévu les 15 fins avant de jouer. Une question explicite et une prédiction discriminante en chemin sont deux choses différentes. Même sans recherche de sonde, 34 gestes choisis ont des conséquences différentes selon le modèle actif.
+
+Avec les deux proposants, 688 propositions du nouvel organe, 73 retenues, 91 réductions tirées de gestes d'un tiers et aucune arrivée finale portée par le nouvel organe. Huit trajectoires diffèrent. Deux baisses, SS06 de 8 à 0 et SS09 de 8 à 5. Au premier désaccord dans ces jeux, le nouvel organe entame une approche vers une expérience au lieu du test qu'avait choisi l'autre. Ces premières divergences ne suffisent pas à attribuer chaque perte ultérieure à un geste unique.
+
+Interaction du droit de proposer de la compétence dominante et de l'enquête prioritaire du nouveau proposant, 69 − 80 − 11 + 1 = **−21 niveaux**. Les deux sont des droits de décision dans une architecture où de nombreux autres organes restent présents. La comparaison à mémoire inter-niveaux U609c est distincte. Aucune promotion de cette politique. Les coûts bruts sont affectés par la charge et par les longueurs différentes des trajets.
+
+Reproduction sur la révision du pilote indiquée, pour chaque politique et groupe de `sourceArms` et `cohort` de `scripts/unified/coupling-comparison.mjs`, lancer `panel.mjs` sur les dix admissions natives dans `<racine>/<lot>-development` puis `replay.mjs` vers `checked.json.gz`. Sur les sept sorties complètes, `node scripts/unified/coupling-comparison.mjs <racine> <sortie.json.gz>`. Les deux tests du comparateur contrôlent la séparation des bras et les premières divergences.
+
+<a id="consequence-u613"></a>
+### U613a–b · Une condition peut-elle atteindre une place déjà occupée ?
+
+**Où la recherche s’arrête.** L’examinateur reprend les dix admissions de développement de U609c, bras `silent`. Il rejoue les choix autonomes depuis le premier niveau, vérifie chaque commande et rapproche l’empreinte de la première ouverture non résolue de la capture publique U596s. Sur cette ouverture, il impose ensuite les gestes d’une démonstration réussie. Le modèle fait sa prévision avant chaque retour, puis peut se corriger. Il ne reçoit ni le prochain geste ni le futur résultat. La démonstration sert au diagnostic de développement. Ces gestes ne sont pas des choix du pilote isolé.
+
+- DIM6 reste hors représentation, 53 commandes écartées. Pour huit des neuf autres ouvertures, au moins une recherche a atteint une limite. Pour SS05, les 63 développements s’arrêtent sans coupure. Il faut distinguer une lacune de représentation, un arrêt sur budget et une impasse dans le modèle disponible.
+- Sur les neuf segments représentés, 457 des 469 retours sont compatibles avec une hypothèse courante, dont neuf passages de niveau anticipés à l’unanimité au dernier geste. Sur SS09, toutes les étapes sont compatibles au fil des observations et le moteur isolé n’a payé qu’un geste. Prévoir chaque effet après indication de la commande ne suffit donc pas pour produire la suite.
+- Sur SS03, SS04, SS05, SS06, SS07 et SS08, le premier écart préserve la prévision du mouvement de l’acteur. Un autre objet change et dévoile une relation jusqu’alors masquée. La simple révision du mouvement de l’acteur manquerait ce phénomène.
+
+**Élargissement.** Lorsqu’une condition change de valeur, toute place occupée avant et après l’effet attendu peut cacher un récepteur supplémentaire. GSA construit sur une copie des liens possibles vers ces places, avec leurs directions libres, et recompose le même geste. Une conséquence peut en déclencher une seconde. Plafonds de deux liens et 96 projections supplémentaires par commande. Les variantes ne modifient ni la carte ni les lois admises. Le constat sur l’image suivante reste indépendant.
+
+**Verdict.** 705 essais à 29 occasions, dont deux plafonnées. Sept des douze retours manquants figurent dans les prévisions élargies, dont le premier écart des six cas. Il faut deux liens sur SS04, et autoriser un récepteur supplémentaire malgré des récepteurs déjà connus sur SS05 et SS06. Il reste cinq lacunes dont une lecture impossible. Les sept résultats observés correspondent chacun à une seule construction proposée, parmi 7 à 67 états distincts selon le geste. La présence de la bonne possibilité ne donne ni son rang avant le geste ni une preuve de causalité. Aucun choix changé, aucune résolution supplémentaire démontrée par ce test.
+
+**Reproduction.** Exécuter `node scripts/unified/role-impasses.mjs <captures-U596s> <sortie.json.gz>` puis avec `extend` en dernier argument. Les traces [U613a](evidence/U613a-boundary.json.gz) et [U613b](evidence/U613b-boundary.json.gz) sont identiques dès qu’on retire les prévisions supplémentaires. Les tests de `tests/unified/latent-receiver.test.mjs` contrôlent aussi une conséquence en chaîne, une lecture absente, la copie du graphe, un budget épuisé et une prévision périmée. Suite prévue en autonomie sans trajectoire imposée, avec un témoin qui cherche le changement d’une condition sans en simuler les récepteurs.
+
+<a id="experience-u613"></a>
+### U613c–d · À quel moment reprendre une enquête ?
+
+**Question.** Le pilote isolé peut-il provoquer seul une des conséquences de U613b et poursuivre après avoir appris autre chose en chemin ? U613c est une exploration locale. U613d refait les contrôles depuis la première image, dix jeux de développement, sans autre proposant, sans démonstration, objectif fourni, accès privilégié, mémoire d’un autre jeu ou annulation. Même budget de commandes natif, plafonds de 60 000 développements, huit recherches et 300 000 transitions de composition par épisode. Les projets d’enquête ont au plus quatre recherches de 1 800 développements et 24 000 transitions chacune, imputées à ces mêmes plafonds. Au moins un geste doit rester disponible après le changement prévu. Une limite laisse le problème ouvert.
+
+**Ce qui est préparé.** La possibilité qu’une condition ait des conséquences supplémentaires même si elle a déjà un rôle établi. L’enquête vise un changement de sa valeur, cherche les gestes d’approche sous les lois encore compatibles et laisse au lecteur d’image la détection de ce qui a été dévoilé. Le pilote peut apprendre une loi en se déplaçant vers son expérience. Il doit alors distinguer ce qu’il vient d’apprendre de la question initiale encore ouverte, recalculer l’approche depuis l’état observé et conserver la possibilité d’abandonner. Une commande de préparation seule ne valide aucune intervention.
+
+| Comparaison autonome | Jeux / 10 | Niveaux / 80 | Gestes | Développements | Transitions de composition, simulations supplémentaires comprises |
+|---|---:|---:|---:|---:|---:|
+| Plan seul | 0 | 23 | 1 019 | 438 997 | 0 |
+| Changer une condition après échec du plan | 1 | 24 | 1 125 | 551 573 | 46 604 |
+| Idem avec prévision des récepteurs avant retour | 1 | 24 | 1 125 | 551 573 | 47 564 |
+| Idem et reprendre une question interrompue | 1 | **25** | 1 155 | 601 411 | 47 592 |
+| Reprise limitée aux conditions sans récepteur connu, sans prévision supplémentaire | 1 | 24 | 1 106 | 488 717 | 25 785 |
+| Enquêter dès le premier échec, sans reprise | 1 | 16 | 823 | 445 913 | 68 553 |
+
+**Choix et effets vérifiés.** Sur SS04 au dernier niveau, le plan direct s’abstient. GSA construit une approche de deux gestes. Il provoque et lit deux changements liés puis calcule les 71 commandes suivantes, jusqu’au résultat final. L’ensemble des dix trajectoires reste strictement identique quand on lui retire les 960 projections des récepteurs. Le gain vient ici du sous-objectif d’enquête. Une prévision disponible qui ne participe pas au choix reste une capacité passive.
+
+Sur SS06 au premier niveau, le troisième geste ramène de cinq à quatre le nombre de relations possibles pour l’acteur concerné. Sans reprise, l’enquête cesse avant le quatrième geste. Avec reprise, le quatrième dévoile une conséquence supplémentaire d’une condition déjà reliée. Le nouveau plan obtient le niveau 29 gestes plus tard. Le retrait du calcul de reprise à réglages identiques retire ce niveau. L’enquête anticipée dès le premier échec donne aussi ce niveau, mais perd six niveaux sur SS05 et trois sur SS08. Elle est rejetée en l’état.
+
+**Limite et suite.** Dans le bras avec reprise, 14 recherches produisent 11 approches et dix modifications de condition constatées au terme d’une enquête. Cinq montrent des effets cachés envisagés mais absents du modèle ordinaire. Deux conduisent à un plan gagnant. Sur SS03, SS05 et SS08 l’enquête dévoile un effet mais aucun plan n’aboutit. Sur ces trois impasses, la disposition immédiatement après l’intervention correspond à celle rencontrée dans la démonstration de développement. Un nouvel effet possible doit maintenant pouvoir guider le choix de la suite. Aucun transfert indépendant revendiqué. Le bras étudié ne remplace pas le pilote commun.
+
+**Contrôles.** [6 353 gestes rejoués](evidence/U613d-isolated.json.gz) dans les six conditions. Refaire `node scripts/unified/isolated-roles.mjs <sortie.json.gz> exposure`, puis `node scripts/unified/condition-interventions.mjs <sortie.json.gz>`. Les tests de `tests/unified/condition-approach.test.mjs` comprennent une intervention sans retour, un geste différent du geste préparé et une scène construite où changer une condition suffit à libérer la destination.
+
+<a id="evaluation-u610"></a>
+### U610z · Contrôle masqué de la correction de suivi optique
+
+Le [passage sur 138 jeux](evidence/U610z-verdict.json) et son contrôle passif partagent la source [4228a8efa](https://github.com/yannick-fontan-1981/sra-playground/commit/4228a8efab03158e235dd0a97c1ccb46b2028a75). Les deux empreintes de trajectoire reproduisent respectivement celles de U607z. 32 969 gestes rejoués au total. **62 jeux terminés, 455 niveaux, aucun niveau ni jeu gagné ou perdu face à U447z.** Le calcul actif emploie 16 476 gestes dont 28 annulations et 5 réinitialisations. Son contrôle en emploie 16 493 dont 27 annulations et 5 réinitialisations. Les 17 gestes économisés sur cinq parcours étaient déjà acquis. La correction de représentation ne change donc aucune trajectoire dans ce test. Temps CPU observés de 4 162,47 et 4 010,61 secondes sur cette paire. Les fonctions de 205 modèles et de 194 principes sont appelées. Deux fonctions distinctes participent à la même décision pour 124 couples sur 226. Leur nécessité ne se déduit pas de ces appels.
+
+<a id="sollicitation-u612"></a>
+### U612b–h · Un autre proposant est-il nécessaire ?
+
+Six exécutions sur [08a211546](https://github.com/yannick-fontan-1981/sra-playground/commit/08a21154687aaf4f18aa14a05185b36140ea871b), 23 308 gestes rejoués. Distinguer le droit de choisir une commande de la possibilité d’apprendre des commandes des autres. Avec le droit conditionnel, le raisonnement sur les mouvements couplés n’entre en concurrence que si aucune autre étude autorisée n’apporte de commande vérifiable à cet instant.
+
+| Condition | Jeux | Niveaux | Gestes | Commandes du nouveau proposant |
+|---|---:|---:|---:|---:|
+| Dix admissions, proposant dominant suspendu | 0/10 | 1/80 | 849 | absent |
+| Même suspension, suppléance à la demande | 0/10 | 23/80 | 1 956 | 1 021 |
+| Même suspension, composition conditionnelle des lois | 0/10 | 23/80 | 1 948 | 1 014 |
+| Dix admissions intactes, sans suppléant | 10/10 | 80/80 | 4 231 | absent |
+| Dix admissions intactes, suppléance à la demande | 10/10 | 80/80 | 4 231 | 0 |
+| Dix admissions intactes, concurrence libre avec mémoire | 10/10 | 80/80 | 4 267 | 100 |
+| Quarante admissions intactes, sans puis avec suppléance à la demande | 40/40 dans chaque bras | 270/270 | 7 144 dans chaque bras | 0 |
+
+Les deux lignes de dix admissions intactes avec et sans suppléance proviennent des quarante, sans double comptage. La concurrence libre avec mémoire modifie huit parcours et coûte 36 gestes. Elle conserve cette fois les scores. Plusieurs propriétés ont changé depuis U610h, ce qui ne permet pas d’attribuer à la seule mémoire la disparition de ses pertes. L’interaction de la présence du proposant dominant et de la suppléance vaut 80 − 80 − 23 + 1 = **−22 niveaux**. Les compétences se recouvrent. Les deux ensemble reproduisent le meilleur résultat, sans nouvelle victoire ni perte.
+
+**Diagnostic sur les quarante admissions.** Pour 7 141 occasions, 4 809 disposent déjà d’une proposition vérifiable et 2 332 justifient la consultation. Sur ces dernières, 2 019 sont sans représentation disponible pour ce raisonnement, les 313 autres ne fournissent aucune commande. Sur 273 débuts d’épisode, il construit 80 représentations et s’abstient sur 193. Il apprend néanmoins 46 fois en observant une action choisie par un tiers. Les 7 144 gestes sont identiques au témoin, donc aucune attribution de score. La composition des lois, avec le proposant dominant suspendu, change trois parcours et économise huit gestes sans niveau supplémentaire.
+
+**Reproduction.** [Résultats et comparaisons](evidence/U612h-public.json.gz). `node scripts/unified/requested-couplings.mjs <racine-des-six-passages> <sortie.json.gz>` vérifie les sources, les répertoires, les budgets, les échantillons inclus et les preuves de rejeu. Les variantes restent expérimentales. La prochaine question est de savoir si la suppléance peut agir sur des demandes réellement laissées sans réponse dans des univers inédits.
+
+<a id="reprise-u614"></a>
+### U614a–c · Continuer à chercher après une première précondition réalisable
+
+**Diagnostic.** Dans trois cas de U613d, l’expérience atteint la même disposition que la démonstration. Allonger la seule recherche du but final reste insuffisant. La carte révisée permet déjà d’isoler des conditions capables de couper l’accès aux destinations. Deux décisions restent ouvertes, celle de l’ordre dans lequel explorer les états et celle du résultat intermédiaire qu’on accepte faute de solution complète.
+
+**Construction en jeu.** Après la découverte d’une nouvelle conséquence, GSA réexamine ce qui bloque les destinations présumées. Il classe les états en tenant compte des places nécessaires pour agir sur ces conditions. Il peut conserver dans la même recherche une première manière d’établir ces préconditions avec des objets, tout en continuant à chercher une suite complète. Si une meilleure suite est trouvée, elle prévaut. Sinon, le pilote peut tenter l’étape intermédiaire, lire le retour et reconstruire la suite. Une étape intermédiaire ne certifie jamais la résolution du niveau. La recherche utilise la même représentation des places et des obligations que le planificateur existant. Les protections sur les gestes déjà tentés sont conservées.
+
+| Raisonnement isolé, dix admissions déjà réussies | Jeux / 10 | Niveaux / 80 | Gestes | Développements |
+|---|---:|---:|---:|---:|
+| [U613d](#experience-u613), reprise d’enquête | 1 | 25 | 1 155 | 601 411 |
+| Recherche longue du seul but, jusqu’à 48 000 par appel après découverte | 1 | 26 | 1 200 | 709 365 |
+| Orienter la recherche sur les conditions | 1 | 27 | 1 256 | 652 323 |
+| S’arrêter à la première étape intermédiaire ou au but | 2 | 28 | 1 332 | 612 807 |
+| Conserver l’étape et poursuivre avec le classement existant | 2 | 28 | 1 330 | 633 343 |
+| Conserver l’étape, continuer et orienter la recherche | **2** | **29** | 1 352 | 641 866 |
+
+**Ce qui a changé.** Tous les calculs restent sous le plafond de 60 000 développements par épisode, 12 000 par recherche sauf contrôle long. La stratégie combinée trouve quatre étapes intermédiaires suivies jusqu’au choix. Trois sont remplacées par une suite gagnante complète, sur SS03, SS04 et SS08. Sur SS05 au niveau 7, l’étape gardée est exécutée. Après le premier effet découvert au geste 3, le moteur réunit les trois contacts nécessaires à une même condition au geste 36, découvre une autre conséquence, puis atteint le but en 27 gestes. Il résout aussi le niveau suivant. SS04 et SS05 sont les deux jeux terminés par ce proposant seul. Les 29 gestes qui déclenchent un passage de niveau ont tous une prévision terminale. Le gain de quatre niveaux sur U613d ne retire aucun niveau à un autre jeu.
+
+**Retrait et coût.** La même stratégie sans les 1 981 simulations explicites de récepteurs produit les mêmes dix trajectoires. La plus simple est donc retenue pour les essais dans le moteur commun. La capacité de prévoir ces conséquences reste un instrument expérimental. Le progrès observé vient de la construction des préconditions et du choix de poursuivre la recherche. Il reste à départager l’effet du classement et celui de la conservation dans d’autres domaines. Aucun nouveau jeu du panel masqué n’est compté ici.
+
+**Reproduction.** 9 154 gestes de plus rejoués sur les sept bras [U614a](evidence/U614a-isolated.json.gz) et [U614b](evidence/U614b-isolated.json.gz). Utiliser `node scripts/unified/isolated-roles.mjs <sortie.json.gz> restart` puis `staging` et vérifier avec `node --test tests/unified/prefer-completion.test.mjs`. U614c ouvre les éditions optionnelles `seekingroles`, `stagedroles` et `independentroles` pour isoler la reprise d’enquête, l’étape gardée et la permission de concurrence. Le pilote par défaut est inchangé.

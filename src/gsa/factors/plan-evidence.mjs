@@ -16,16 +16,21 @@ export function controlEvidence(study,completion,counts){
   return true;
 }
 
+export function ownsClaim(plan,facts){
+  if(plan.declared&&facts.some(t=>t.intended))return t=>t.intended||t.credit;
+  const direct=t=>t.relation===plan.relation||t.credit||!!plan.study&&t.relation==='predictedChange';
+  return facts.some(direct)?direct:t=>t.projection||t.position;
+}
+
 export function planEvidence(plan,facts,observed){
   if(!plan||facts.length!==observed.length)throw Error('Unpaired forecasts');
-  const direct=t=>t.relation===plan.relation||t.credit||!!plan.study&&t.relation==='predictedChange';
-  const stated=facts.some(direct);
+  const declared=ownsClaim(plan,facts);
   const primary=[],other=[];
   for(const [i,t]of facts.entries()){
     const out=observed[i];
     if(out.id!==t.id)throw Error('Forecast mismatch');
     if(out.matched==null)continue;
-    const pledged=stated?direct(t):t.projection||t.position;
+    const pledged=declared(t);
     (pledged?primary:other).push({relation:t.relation,satisfied:out.matched});
   }
   const failed=primary.some(x=>!x.satisfied);

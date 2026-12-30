@@ -39,3 +39,45 @@ test('Different admissions and unverified counts are refused',()=>{
   b.trials[0].results.pop();
   assert.throws(()=>review(b));
 });
+
+test('Demand, use and changed decisions only follow a checked, paired experiment',async()=>{
+  const {mobilization}=await import('../../scripts/unified/archetype-progress.mjs');
+  const v=get('U596z-verdict.json');
+  const x=mobilization(v);
+  assert(x.asked<x.trials&&x.models<x.asked&&x.changed<x.models);
+  assert.equal(x.divergent,10);assert.equal(x.gained,0);assert.equal(x.lost,0);
+  for(const bad of [t=>t.questionControl.replay=[],t=>t.questionControl.source='stale',
+    t=>t.acquisition.status.changed++,t=>t.acquisition.paired.paired--,
+    t=>t.acquisition.qualities.truePositive++,t=>t.acquisition.responses.veto++]){
+    const z=structuredClone(v);bad(z);assert.throws(()=>mobilization(z));
+  }
+});
+
+test('A local deferral is charged to a same-source replay and cannot manufacture a level gain',async()=>{
+  const {denialGain}=await import('../../scripts/unified/archetype-progress.mjs');
+  const v=get('U599z-verdict.json');
+  const x=denialGain(v);
+  assert.equal(x.saved,17);
+  assert.equal(x.gains,0);
+  assert.equal(x.diverged,x.immediate);
+  assert.throws(()=>denialGain({...v,denialControl:{...v.denialControl,source:'other'}}));
+  assert.throws(()=>denialGain({...v,denialPair:{...v.denialPair,saved:x.saved+1}}));
+  assert.throws(()=>denialGain({...v,denialPair:{...v.denialPair,gains:1}}));
+  assert.throws(()=>denialGain({...v,denialControl:{...v.denialControl,replay:[]}}));
+});
+
+test('The progress report separates active transfer, same-source savings and development learning',async()=>{
+  const {localAcquisition,denialGain}=await import('../../scripts/unified/archetype-progress.mjs');
+  const d=localAcquisition();
+  assert.equal(d.total,40);
+  assert.equal(d.finished,6);
+  assert.equal(d.possible,80);
+  assert.deepEqual(d.scores,[1,1,13,11]);
+  assert.equal(d.interaction,-2);
+  const a=get('U607z-verdict.json'),b=denialGain(a);
+  assert.equal(a.source,'92517798b79575d7176478b32084ba5ef5a89f35');
+  assert.equal(a.denialControl.trajectory,get('U594z-verdict.json').trajectory);
+  assert.deepEqual([b.paired,b.diverged,b.saved,b.gains,b.losses],[138,5,17,0,0]);
+  assert.equal(a.baseline.key,'U447z');
+  assert.equal(a.baseline.unchanged,138);
+});

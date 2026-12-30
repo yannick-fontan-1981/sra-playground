@@ -24,7 +24,9 @@ function summarize(rows){
 }
 function compressDecision(t){
   const q=t.modeling?.question;
-  return q?{relation:q.relation,...q.course?.activation&&{activation:q.course.activation},...q.referenceFrame&&{frame:q.referenceFrame},...q.inference&&{inference:q.inference,response:t.modelReceipt?.inference},length:q.steps?.length,margin:q.margin,terms:q.terms?.map(x=>x.id),
+  return q?{...q.denial&&{denial:q.denial,denialReading:t.modelReceipt?.denialReading},
+    ...q.effectRequest&&{effectRequest:q.effectRequest,effectAnswer:t.modelReceipt?.effectAnswer},
+    relation:q.relation,...q.course?.activation&&{activation:q.course.activation},...q.referenceFrame&&{frame:q.referenceFrame},...q.inference&&{inference:q.inference,response:t.modelReceipt?.inference},length:q.steps?.length,margin:q.margin,terms:q.terms?.map(x=>x.id),
     outcome:t.outcome}: {method:t.strategy,outcome:t.outcome};
 }
 export function collect(folder){

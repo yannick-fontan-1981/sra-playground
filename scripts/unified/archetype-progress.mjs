@@ -30,6 +30,83 @@ export function aggregate(v,anchor){
   return {finished:t.finished,won:t.won,steps:t.gestures,cpu:cost.cpuUs/1e6,undo:cost.undo,reset:cost.reset,
     games:[c.additions.length,c.lost],levels:[c.gains,c.losses],eligible:q.eligible.length,accepted:q.accepted};
 }
+export function mobilization(v){
+  const {status:s,responses:d,qualities:q,paired:p}=v.acquisition;
+  const c=v.questionControl;
+  assert.equal(v.source,c.source);assert.equal(c.examined,v.examined);
+  assert.equal(v.examined,p.paired);assert.equal(p.paired,p.same+p.diverged);
+  assert.equal(p.diverged,p.directGains+p.directLosses+p.passedBoth+p.failedBoth);
+  assert.equal(p.steps,v.totals.gestures-c.totals.gestures);
+  assert.equal(v.totals.won-c.totals.won,p.gains-p.losses);
+  assert.equal(v.totals.finished-c.totals.finished,p.gamesGained-p.gamesLost);
+  assert.equal(c.code.literalMatches.length,0);
+  assert(c.replay.length&&c.replay.every(t=>/^[a-f0-9]{64}$/.test(t)));
+  assert.equal(s.commands,v.totals.gestures);
+  assert.equal(s.consulted+s.untested,s.commands);
+  assert.equal(s.asked,d.sparse+d.alias+d.unexplained+d.limited+s.models);
+  assert.equal(s.models,d.deferred+d.veto+d.passive+d.aligned+d.changed);
+  assert.equal(s.changed,d.changed);
+  assert.equal(s.asked+d['no-contrast']+d.absent,s.consulted);
+  const correct=q.truePositive+q.trueNegative;
+  assert.equal(correct,v.effectQuestions.accurate);assert.equal(q.total,v.effectQuestions.measured);
+  assert(correct<=q.total&&q.total<=s.models&&v.acquisition.referenceChecked);
+  return {trials:s.consulted,absent:d.absent,unasked:d['no-contrast'],asked:s.asked,
+    sparse:d.sparse,ambiguous:d.alias,unexplained:d.unexplained,limited:d.limited,
+    models:s.models,deferred:d.deferred,veto:d.veto,aligned:d.aligned,changed:d.changed,
+    measured:q.total,correct,last:q.last,majority:q.majority,
+    divergent:p.diverged,gained:p.gains,lost:p.losses,additional:p.additionalGames,steps:p.steps};
+}
+
+export function denialGain(v){
+  const p=v.denialPair,c=v.denialControl;
+  assert.equal(c.source,v.source);
+  assert.deepEqual(c.code,v.code);
+  assert.equal(c.examined,v.examined);
+  assert.equal(c.policy,v.policy+'withoutusedenials');
+  assert.equal(c.totals.games,v.totals.games);
+  assert.equal(c.totals.levels,v.totals.levels);
+  assert.equal(c.totals.won+p.gains-p.losses,v.totals.won);
+  assert.equal(c.totals.finished+p.gamesWon-p.gamesLost,v.totals.finished);
+  assert.equal(c.examined,p.paired);assert.equal(p.paired,p.same+p.diverged);
+  assert.equal(p.diverged,p.immediate+p.delayed+p.unattributed);
+  assert(c.replay.length&&c.replay.every(t=>/^[a-f0-9]{64}$/.test(t)));
+  const saved=p.saved-p.spent;
+  if(p.diverged===p.unaffected)assert.equal(c.totals.gestures-v.totals.gestures,saved);
+  return {saved,diverged:p.diverged,paired:p.paired,immediate:p.immediate,
+    gains:p.gains,losses:p.losses,invoked:v.denials.invoked,cpu:(v.cost.cpuUs/c.cost.cpuUs-1)*100};
+}
+
+export function localAcquisition(){
+  const withdrawal=record('U606b-nominations.json.gz');
+  const choice=record('U608k-isolated.json.gz');
+  const [bare,questions,incidental,deliberate]=choice.summaries;
+  assert.equal(withdrawal.part,'development');
+  const codes=withdrawal.records.filter(t=>t.owner==='relative');
+  assert.deepEqual(choice.roster,codes.map(t=>t.code).sort());
+  assert.deepEqual(choice.summaries.map(t=>t.name),['unlearned','questions','passiveLearning','activeLearning']);
+  for(const t of choice.summaries){
+    assert.deepEqual(t.records.map(x=>x.code),choice.roster);
+    assert.equal(t.won,t.records.reduce((n,r)=>n+r.proof.won,0));
+    assert.equal(t.moves,t.records.reduce((n,r)=>n+r.proof.count,0));
+  }
+  return {...withdrawal.summary,sample:codes.length,possible:codes.reduce((s,t)=>s+t.levels,0),
+    scores:[bare.won,questions.won,incidental.won,deliberate.won],asked:deliberate.won,
+    retained:incidental.won,interaction:deliberate.won-incidental.won-questions.won+bare.won};
+}
+
+export function milestones(){
+  const f=mobilization(record('U596z-verdict.json'));
+  const [p,a]=record('U599p-development.json.gz').summaries;
+  assert.equal(p.won,a.won);assert.equal(p.finished,a.finished);
+  assert.equal(p.finished,p.results.length);assert.equal(p.finished,a.results.length);
+  const changed=a.results.filter(t=>p.results.find(o=>o.code===t.code).hash!==t.hash);
+  assert.equal(changed.length,a.changes.length);
+  const saved=p.gestures-a.gestures;
+  assert.equal(a.changes.reduce((s,t)=>s-t.cost,0),saved);
+  const {changed:d,unchanged:h}=record('U601b-revision.json.gz').summary;
+  return {f,acquisition:localAcquisition(),denial:denialGain(record('U607z-verdict.json')),saved,total:p.finished,changes:changed.length,changed:d,unchanged:h};
+}
+
 export function render(tags){
   assert(tags.length>0&&new Set(tags).size===tags.length);
   for(const t of tags)assert(/^U\d+[a-z]+$/.test(t));
@@ -47,7 +124,6 @@ export function render(tags){
   const transport=record('U587z-comparison.json');
   const unaltered=record('U594u-native.json.gz');
   review(unaltered);
-  const ordinary=unaltered.trials.at(-1);
   const p=record('U592p-effects.json');
   const paid=mode=>p.totals.find(x=>x.mode===mode).paid;
   const diff=paid('anonymousIndependent')-paid('anonymousExclusive');
@@ -55,6 +131,7 @@ export function render(tags){
   verify(challenge);
   const paired=challenge.results.totals.filter(t=>t.key==='retained');
   const measured=k=>[...new Set(challenge.results.totals.filter(t=>t.key===k).map(t=>t.won))].join(' puis ');
+  const {f,denial,acquisition:g,saved:reduction,total,changes,changed,unchanged}=milestones();
   const out=[
     b,
     '<a id="avancement"></a>',
@@ -70,8 +147,12 @@ export function render(tags){
     '| [2. Sous-objectif et reprise](#comparaison-u575) | M0R0, diagnostic ouvert, finit '+opened.won+'/6 en '+opened.count+' gestes au lieu de '+control.count+'. Sur le panel, la reprise économise '+number(-transport.effects.gestures.resumption)+' gestes. | Réussir un univers inédit grâce au sous-objectif. |',
     '| [3. Anticipation](#controle-u574) | '+saved.active.solved+'/'+saved.active.situations+' situations construites réservées réussies, '+saved.noRead.solved+' sans lecture, '+saved.immediate.solved+' en imposant une utilité immédiate. | '+saved.active.open+' situations restent ouvertes. Le bénéfice indépendant en jeu reste à mesurer. |',
     '| [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent '+diff+' gestes sur deux admissions. | Sur chacune des deux [palettes modifiées](#comparaison-u593), partir à la recherche de la cause donne '+measured('retained')+' niveaux sur 12, contre '+measured('retainedWait')+' en attendant un exemple. |',
-    '| [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit '+(paired[0].won-challenge.results.totals.find(t=>t.key==='joint').won)+' niveaux sur la première palette. | Vérifier les changements de contexte et les interactions avec les autres compétences. |',
-    '| [6. Extension et coopération](#interaction-ht-u587) | HT intégré, '+number(transport.replayed)+' gestes contrôlés sur quatre passages. Interaction sur les niveaux de '+signed(transport.effects.won.interaction)+'. | Dans [U594s](#questions-u595), '+ordinary.counts.guardedLearning.received+' observations partagées sur les '+ordinary.summary.games+' admissions intactes, '+ordinary.counts.guardedLearning.fromOther+' geste en faisant usage. Examiner si le plan demande le même effet que celui appris. |',
+    '| [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit '+(paired[0].won-challenge.results.totals.find(t=>t.key==='joint').won)+' niveaux sur la première palette. | Sur les '+total+' [jeux déjà réussis](#developpement-u599), une révision locale modifie '+changes+' trajectoires et économise '+reduction+' gestes. [U607z](#evaluation-u607) économise '+denial.saved+' gestes en changeant '+denial.diverged+' parcours sur '+denial.paired+', avec '+denial.gains+' niveau gagné et '+denial.losses+' perdu. La variation de temps CPU observée sur une paire ne suffit pas à conclure sur la vitesse. |',
+    '| [6. Extension et coopération](#retrait-u606) | Si le proposant dominant ne peut plus choisir, '+g.finished+' jeux sur '+g.total+' restent terminés, avec '+g.won+'/'+g.levels+' niveaux. | Sur '+g.sample+' de ces jeux, [le nouveau proposant seul](#isole-u608) gagne '+g.retained+' niveaux sur '+g.possible+' quand il apprend en chemin et '+g.asked+' quand il cherche d’abord une expérience. Quand ce détour est-il nécessaire ? |',
+    '',
+    '**Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour '+number(f.trials)+' commandes ordinaires. Il n’ouvre pas d’enquête dans '+number(f.unasked)+' cas. Il interroge un effet dans '+number(f.asked)+' cas et formule '+number(f.models)+' prévisions. Avec '+f.correct+' effets corrects sur '+f.measured+', il dépasse la dernière réponse ('+f.last+') et la majorité ('+f.majority+'). '+f.deferred+' propositions sont différées, '+f.veto+' sont écartées et '+f.aligned+' coïncident avec le geste prévu. La permission d’intervenir coûte '+f.steps+' gestes sur l’ensemble.',
+    '',
+    '**Utilité pour la suite.** Sur les [20 jeux de vérification](#utilite-u601), après un démenti, le retrait du geste préserve la réussite de '+changed.omitWin+' suites sur '+changed.omit+' si l’observation change et de '+unchanged.omitWin+' sur '+unchanged.omit+' si elle reste identique. Une observation inchangée peut masquer une préparation. Ces jeux sont exclus du transfert indépendant.',
     '',
     '| Essai masqué | Jeux | Niveaux | Gains / pertes de jeux | Gains / pertes de niveaux | Gestes | CPU observé en s | Nouvelles réussites éligibles |',
     '|---|---:|---:|---:|---:|---:|---:|---:|'];

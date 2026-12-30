@@ -308,14 +308,14 @@ export function images(g,s,observe=false){
 function signature(s,pairs){
   return pairs.map(({from,to,i})=>[i,from,to,groups.findIndex(k=>s[k].includes(from))].join('/')).join('|');
 }
-export function challenge(g,s,n){
-  const pairs=images(g,s);
+export function challenge(g,s,n,source=g){
+  const pairs=images(source,s);
   if(pairs.length&&identify(s)===identify(n)){
     // Another source can have an obstructed image. If a joint update
     // predicts exactly this refusal, revise the synchronization model
     // rather than vetoing a locally valid pair in every future context.
     if(!g.noJointRefusal&&!g.simultaneous&&s.mirrors.length>1&&
-       !images({...g,simultaneous:true},s).length){
+       !images({...source,simultaneous:true},s).length){
       g.simultaneous=true;
       g.jointRefusal={proposed:pairs.length,blocked:true};
       return;
@@ -323,7 +323,7 @@ export function challenge(g,s,n){
     (g.disproved??=new Set()).add(signature(s,pairs));
   }
   if(s.agents.length<2)return;
-  const moved=images(g,s,true).filter(t=>!occupied(n,t.from)&&
+  const moved=images(source,s,true).filter(t=>!occupied(n,t.from)&&
     (occupied(n,t.to)||n.bridges.includes(t.to)&&!s.bridges.includes(t.to)));
   if(moved.some(p=>moved.some(q=>p.i===q.i&&p.radius<q.radius)))g.simultaneous=true;
 }

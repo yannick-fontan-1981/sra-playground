@@ -31,7 +31,7 @@ export function context(s,c,past){
   }
   return result;
 }
-function within(examples){
+export function within(examples){
   const sorted=new Map();
   // Resolve at most one instance per intervention. Duplicated fields do
   // not make a new type of evidence for a binary distinction.

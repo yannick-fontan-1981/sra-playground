@@ -27,11 +27,11 @@ import {prefixCounts} from './plan-prefix.mjs';
 import {preserveSuffix} from './condition-validation.mjs';
 import {RelationStudy,differentConditions} from './relation-study.mjs';
 import {siteCounts} from './vacant-sites.mjs';
-import {survey,skeleton} from './grounds.mjs';
+import {survey,skeleton,remember} from './grounds.mjs';
 import {terrain} from './terrain.mjs';
 import {mechanisms} from './relativity.mjs';
 import {retrospective,challenge,transition,identify,wins,indexWorld,configure,compare} from './processes.mjs';
-import {readOccupants,uncover,equal,simultaneous} from './disclosures.mjs';
+import {readOccupants,uncover,equal,simultaneous,receiveFaces} from './disclosures.mjs';
 import {distances,route,consensusProbe,topology} from './routes.mjs';
 
 export function interpret(s,menu,roles,memory={},flags={}){
@@ -50,12 +50,6 @@ export function fromView(f,menu,roles,memory={},flags={}){
 }
 
 const mechanics=s=>s.crates.concat(s.threats,s.mirrors);
-function remember(g){
-  const {m:{stride,phase},floor,tones,goal,ink,signal,border}=g;
-  const q=g.frame.outline;
-  return {d:stride,phase,floor,tones,goal,cargo:ink,signal,border,
-    ...q&&{outline:{tone:q.tone,radius:q.radius}}};
-}
 // Work in the local frame of the currently selected body. Another
 // actor can itself be a passenger of this intervention.
 const passengers=(s,j)=>mechanics(s).concat(s.agents.filter((_,i)=>i!==j),s.bridges);
@@ -559,10 +553,7 @@ export class Relative{
     }
     if(counts&&test.future&&equal(test.future,next))counts.observed++;
     if(question)this.queryCounts[equal(test.future,next)?'expected':'adverse']++;
-    if(r.faces){
-      if(r.faces.length<g.reflectors.length)g.catalog??=g.reflectors;
-      g.reflectors=r.faces;
-    }
+    const priorScene=receiveFaces(g,r.faces);
     // A carried block can mask a previously established support.
     for(const p of old.bridges){
       if(!g.barrier[p]?.submerged||!next.crates.includes(p)||next.bridges.includes(p))continue;
@@ -592,7 +583,7 @@ export class Relative{
     }
     for(const t of next.agents.concat(mechanics(next)))this.probed.add(t);
     const forecasts=test?.forecasts??(ring?
-      scopeTest(g,old,c.d,ring.radius):undefined);
+      scopeTest(priorScene,old,c.d,ring.radius):undefined);
     const contest=discriminate(forecasts,next);
     if(contest){
       const shifted=old.agents[old.turn]!==next.agents[old.turn];
@@ -604,7 +595,7 @@ export class Relative{
         this.path=undefined;
       }
     }
-    const rule=explained(g,old,c.d,next,contest);
+    const rule=explained(priorScene,old,c.d,next,contest);
     let induced;
     let contradicted=0;
     if(move(c.d)&&g.tones.length>1){
@@ -616,9 +607,9 @@ export class Relative{
       for(const t of this.foreign){
         if(excluded.has(t))continue;
         const hypothetical=g.tones.map(()=>t);
-        const forecast=transition(g,old,c.d,hypothetical)??old;
+        const forecast=transition(priorScene,old,c.d,hypothetical)??old;
         if(forecast.agents[old.turn]===next.agents[old.turn])continue;
-        const common=transition(g,old,c.d,g.tones.map(()=>({})))??old;
+        const common=transition(priorScene,old,c.d,g.tones.map(()=>({})))??old;
         if(common.agents[old.turn]!==next.agents[old.turn])continue;
         if(resisted&&t.translation&&t.from[0]>0){
           this.single.add(id);
@@ -629,7 +620,7 @@ export class Relative{
       const previous=this.confirmed.get(id);
       if(previous?.translation&&previous.from[0]>0&&previous.chain==null&&equal(old,next)){
         if(resisted&&
-          transition(g,old,c.d,g.tones.map(()=>previous))){
+          transition(priorScene,old,c.d,g.tones.map(()=>previous))){
           this.confirmed.set(id,{...previous,chain:false});
         }
       }
@@ -654,7 +645,7 @@ export class Relative{
     compare(g,old,r,this.connections);
     const added=uncover(g,r,this.options.noVacated?undefined:old);
     const hypothesis=forecasts?{area:ring.radius}:this.confirmed.get(g.tones[old.turn]);
-    const reconstruction=retrospective(g,old,c.d,hypothesis,next,added);
+    const reconstruction=retrospective(priorScene,old,c.d,hypothesis,next,added);
     const shared=this.fixedRelation??this.connections.relation();
     let proposal=this.activation?this.activation.apply(g,shared):shared;
     if(scenario&&g===baseline){
@@ -672,7 +663,7 @@ export class Relative{
     this.recent=!!added.length;
     const expected=test?.future;
     const ok=expected?equal(expected,next):!equal(old,next);
-    if(!ok&&expected&&c.d===5)challenge(g,old,next);
+    if(!ok&&expected&&c.d===5)challenge(g,old,next,priorScene);
     this.state=next;
     if(test?.proof.phase==='projection'&&this.path&&test.model&&(reconstruction||changed||this.planTrace&&added.length)){
       let updated=[],q=next;

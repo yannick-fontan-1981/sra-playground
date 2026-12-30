@@ -85,6 +85,22 @@ export function firstGoal(accept){
   };
 }
 
+// A useful intermediate result may be discovered long before a
+// solution. Retain it in the very same frontier without declaring it
+// terminal or spending a second search budget on the same states.
+export function preferCompletion(complete,progress){
+  return {
+    search(state,actions,options){
+      let finished=false,staged=false;
+      const final=costGoal(s=>complete(s)&&(finished=true));
+      const stage=costGoal(s=>!staged&&progress(s)&&(staged=true));
+      const r=alternatives(state,actions,[final,stage],{...options,complete:()=>finished});
+      const preferred=r.paths.find(p=>p.goal===final);
+      return {...r,intermediate:staged,settled:!!preferred,paths:preferred?[preferred]:r.paths};
+    }
+  };
+}
+
 export function alternatives(initial,operators,goals,{identify,remaining,limit=1800,avoid,eligible,estimate,complete,dominates}){
   const start={state:initial,cost:0,risk:0},queue=Array.isArray(estimate)?new Competing(estimate):estimate?new Open(estimate):[start],best=new Map(),reached=new Map();
   if(estimate)queue.push(start);

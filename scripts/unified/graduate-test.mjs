@@ -64,6 +64,10 @@ export function codeAudit(cwd,sha,modules){
 // per-case trace. Names, nested values and vector counters cannot be
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
+  ['coupled','coupled','begun missed framed constructed ambiguous limited solved plans attempted tests projected predictions clear contrasts offered used approved selected approached asked read confirmed refused eliminated fixed reopened missing ended forgotten resumed broken observed foreign contributed tentative repeated goal onPlan inherited restored rivals replaced recalibrated renewed deferred blocked explicit exposed partial branches composed merged splits mixed opportunities covered needed unavailable mismatch seeking approachedCondition formulated performed competing imagined recovered propagated unexpected relaunched openedGoal'],
+  ['intentReadings','intentReadings','prepared stated none unidentified judged held mixed refuted oldOpen oldMixed recovered contrary silent challenged disputed limited offers eligible tried rejected solved changed paid live proved forecast correct alarm recognized accurate measured'],
+  ['denials','denials','inspected proposed denied held expiring diverted invoked avoided interrupted noPeer shorter total issued unmeasured contradicted silent distinct supported win changed kept reopened sustained knownBindings eligibleBindings stableBindings sameAlternative changedAlternative alternateOnly localOnly together stale expired'],
+  ['effectQuestions','effectQuestions','decisions available historical missing mixed absent unasked requested sparse conflicted fitted composed truncated forecast divided supported protected compared alternatives comparable useful agreed vetoed passive suggested switched issued observed unresolved measured accurate majority recent corrected worsened split refuted hits missed changedRead changedHit changedMiss changedCredit credit occupied learned revisited retested decisive decisiveRight decisiveWrong unseen'],
   ['guardedLearning','guardedLearning','windows opened watched received altered partial exact wrong lost closed exhausted available accepted used fromOther denied transferred'],
   ['distantSigns','distantSigns','inspected drained parsed capped offered pending recorded unresponsive invalid duplicate predicted mismatched bounded reappeared retained'],
   ['meaningAssignment','meaningAssignment','calls examined aligned latent refused capacity conflicts screened guaranteed possible rejected costed evaluated capped checks binding uncertain selected verified active learned suspended'],
@@ -271,6 +275,8 @@ export function panelFingerprints(rows){
   }
   return {footprint:digest(results),trajectory:digest(runs)};
 }
+export const pairedPolicy=policy=>['counted-factoredmeasuredfocus','counted-factoredtestedfocus'].includes(policy)?
+  'counted-factoredrequestedfocus':undefined;
 function quiet(cwd,args,families=false){
   const env={...process.env};
   delete env.SRA_FAMILY_METER;
@@ -319,6 +325,42 @@ export async function evaluate(cwd,policy,tag,workers=3,families=false,session){
       const {wholePanel}=await import('./family-activity.mjs');
       const {bindings}=await import('./compile-family-spans.mjs');
       diagnostics.families=wholePanel(folder,arm.rows,bindings());
+    }
+    if(diagnostics.effectQuestions||diagnostics.denials){
+      stage='comparison';
+      const {passivePolicy,maskedDenials}=await import('./denial-attribution.mjs');
+      const compareScope=diagnostics.denials?.diverted&&passivePolicy(policy);
+      const compareQuestions=diagnostics.effectQuestions?.switched&&pairedPolicy(policy);
+      assert(!(compareScope&&compareQuestions));
+      const paired=compareScope||compareQuestions;
+      let control;
+      if(paired){
+        // Rerun every member, including the cases whose actions coincide.
+        // No names from a particular outcome or trace enter the command.
+        const target=join(scratch,'native',paired);
+        quiet(cwd,['scripts/unified/panel.mjs',scratch,paired,'native','all',String(workers)],families);
+        quiet(cwd,['scripts/unified/replay.mjs',join(target,'panel.json.gz'),join(target,'checked.json.gz')]);
+        frozen();assert.equal(git(cwd,'rev-parse','HEAD'),source);
+        [control]=joint([collect(target)]).arms;
+        assert.equal(control.manifest.source,source);
+        assert.equal(control.manifest.policy,paired);
+        assert.equal(control.manifest.fingerprint,arm.manifest.fingerprint);
+        const records=verifyArm(control);
+        for(const r of records.values()){
+          assert.equal(digest(await trainingPacket(paired,r.code)),r.memoryDigest);
+          assert.equal(digest(control.modules[r.modules]),r.modules);
+        }
+        const audit=codeAudit(cwd,source,Object.values(control.modules).flat());
+        assert.equal(audit.literalMatches.length,0);
+        diagnostics[compareScope?'denialControl':'questionControl']={policy:paired,source,code:audit,examined:records.size,
+          replay:control.proof,...panelFingerprints(control.rows),totals:totals(control.rows),
+          cost:{cpuUs:control.summary.cpuUs,undo:control.summary.undo,reset:control.summary.reset}};
+      }
+      if(compareScope)diagnostics.denialPair=maskedDenials(arm.rows,control.rows);
+      if(diagnostics.effectQuestions){
+        const {examine}=await import('./effect-acquisition.mjs');
+        diagnostics.acquisition=examine(arm.rows,compareQuestions?control.rows:undefined,session);
+      }
     }
     const result=outcomes(ref.rows,arm.rows,prior);
     assert.equal(digest(loadRegister()),digest(prior));
