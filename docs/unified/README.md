@@ -15928,3 +15928,60 @@ Quand aucune prévision exacte ne convient, conserver les lois qui avaient annon
 | Utiliser directement le classement transféré des actions | **11 139** |
 
 La correspondance entre des rôles et des gestes contient une information exploitable. Une première mesure peut améliorer le choix de poursuivre tout en détériorant la sélection du moyen. **Question à appliquer au raisonnement lui-même.** Quand une observation me fait changer d'avis, de quelle conclusion est-elle réellement une preuve ? Un même calcul de révision peut être approprié pour estimer si un moyen existe et inapproprié pour décider auquel s'adresser. Il faut croiser séparément les deux lectures. Les départs sont issus de jeux déjà admis et les retours sont fournis par le laboratoire. Aucun résultat du panel masqué n'entre dans cette analyse.
+
+<a id="choisir-un-ordre"></a>
+## U529 à U531 · Que peut produire une composition qu'aucune de ses parties ne produit ?
+
+### Un même besoin, quatre réponses
+
+[Protocole U529](evidence/U529a-protocol.json) · [Propositions](../../src/gsa/factors/order-conditions.mjs) · [Épreuve](../../scripts/unified/conditions-for-order.mjs) · [Propriétés](evidence/U529b-anonymous.json.gz) · [Résultats](evidence/U529c-conditions.json) · [Détail](evidence/U529c-conditions.json.gz) · [Tests](../../tests/unified/order-conditions.test.mjs)
+
+**Exercice.** Le laboratoire fournit deux commandes d'une démonstration et la possibilité de revenir au départ. Un ordre canonique des commandes masque le sens de la démonstration. On dispose de 1 472 paires de U514 dans 57 univers avec cinq images publiques comparables, hors fin du niveau. On peut essayer les commandes séparément, puis choisir leur ordre. La différence considérée porte sur une propriété entre le départ et l'arrivée. On évite d'expliquer une différence par le seul fait d'avoir appuyé sur une autre touche en dernier. Une propriété peut être une disparition, une nouvelle catégorie, un rapprochement jusqu'au contact, un déplacement, une modification du terrain à venir. Ce vocabulaire peut confondre des différences physiques ou rater des relations cachées.
+
+**Fabrication de la question.** Des paires de rôles analogues provenant d'autres univers, hors du groupe U28 et des variantes, proposent des effets possibles dans chaque ordre. Chacun fournit une raison hypothétique de préférer un ordre. Deux gestes seuls peuvent n'avoir aucun effet pertinent et néanmoins révéler par leurs différences quelle composition essayer. Le programme demande quelles réponses de ces tests rendraient un ordre commun possible. On traite aussi l'hypothèse qu'aucun des deux ordres ne convient.
+
+Sur les 1 472 paires, 1 005 ont une propriété qui différencie les ordres et 647 au moins une telle propriété absente des deux réponses isolées. Les ordres diffèrent sur 4 066 propriétés au total, dont 1 656 de ce dernier type. Le répertoire imaginé contient 1 615 de ces 1 656 propriétés. Il a produit **29 955** questions en tout. Cette large couverture s'obtient en imaginant beaucoup de possibilités souvent inapplicables. Sur les 5 925 décisions initiales unanimes, 5 704 sont justes. Sur les 24 030 autres, 12 021 ont un moyen réalisable et 3 706 exactement un ordre valable pour la propriété demandée.
+
+| Dans ces 3 706 cas seulement, départage forcé des deux ordres | Score avec demi-point par égalité | Dont sur les 1 522 effets inédits |
+| --- | ---: | ---: |
+| Avant essai | 1 778 | 723 |
+| Premier test disponible | 1 916,5 | 813,5 |
+| Maximiser l'information | 1 919,5 | 793,5 |
+| Tester selon la décision qu'il faudra prendre | 1 923,5 | 801,5 |
+| Deux essais, proximité seule | 1 899,5 | 788,5 |
+| Deux essais, respect du verdict fonctionnel puis proximité | 2 000 | **836,5** |
+| Si une des réponses isolées réalise déjà l'effet, l'employer en dernier | **2 179** | 761 |
+
+La dernière ligne est un témoin calculé après l'essai avec U530. Les 2 000 points incluent 2 884 égalités, dont 1 235 sur les effets inédits. Sur ces derniers 219 des 287 choix tranchés sont justes. Le groupe où seul un geste isolé produit déjà la propriété donne l'avantage à l'hypothèse simple du dernier effet, 1 253 contre 998 sur 1 854. L'interprétation dépend du cas d'emploi. Les 3 706 cas sont sélectionnés par l'examinateur, pas accessibles d'avance au décideur.
+
+### Une distinction est-elle la raison pour laquelle l'ordre compte ?
+
+[Protocole U530](evidence/U530a-protocol.json) · [Contrôles](../../scripts/unified/check-emergence.mjs) · [Comparaisons](evidence/U530b-contrasts.json) · [Détail](evidence/U530b-contrasts.json.gz)
+
+Apparier à U493 les deux gestes effectivement échangés, vérifier les images et les films puis conserver la suite publique de la démonstration. Sur 1 472 permutations, 1 119 ne permettent plus d'obtenir le crédit sur cette suite, dont onze avec un blocage ultérieur. Les 220 retours au même état public après les deux gestes préservent tous le crédit. Cette observation est limitée aux essais considérés.
+
+| Risque de perdre le crédit en inversant les gestes | Effet inédit propre à un ordre | Sans cet indice | Écart |
+| --- | ---: | ---: | ---: |
+| Toutes les paires | 615/647 | 504/825 | +34,0 points |
+| Images finales distinctes, mêmes univers et niveaux, mêmes familles d'actions et activité des gestes isolés | 89,35 % | 88,62 % | +0,73 point |
+| Même comparaison, mêmes touches directionnelles ou même type de pointage | 88,82 % | 87,76 % | +1,05 point |
+
+Les strates appariées prennent le poids du plus petit groupe, respectivement 205 et 158 par côté, 46 et 44 univers. Le résultat brut est largement expliqué par la composition des cas. La nouveauté n'est pas un critère fiable pour décider si l'ordre compte. Elle pourrait cependant aider à choisir **lequel**. Dans les 634 cas où un seul ordre crée de telles propriétés, cet ordre est celui de la démonstration 549 fois. Il faut pouvoir l'anticiper.
+
+### Choisir sans disposer du résultat combiné ni d'un but fourni
+
+[Protocole U531](evidence/U531a-protocol.json) · [Invention de la préférence](../../src/gsa/factors/imagine-order.mjs) · [Test symétrique](../../scripts/unified/forecast-emergence.mjs) · [Prévisions figées avant notation](evidence/U531b-predictions.json.gz) · [Résultats](evidence/U531c-order.json) · [Tests](../../tests/unified/imagine-order.test.mjs)
+
+Faire voter les conséquences imaginées pour l'ordre qui les produirait, sans leur indiquer d'objectif. On compare l'ensemble des propriétés et celles qu'aucune opération seule n'a montrées. Chaque inversion de la présentation doit inverser le signe de chaque préférence. Les seules informations disponibles au calcul des choix sont les rôles initiaux, les hypothèses des autres univers et les réponses isolées autorisées. La comparaison aux démonstrations intervient ensuite.
+
+| Ordre choisi, demi-point par indécision | 1 119 permutations qui perdent le crédit | Dont 732 où les deux gestes isolés changent l'écran |
+| --- | ---: | ---: |
+| Commencer par le geste actif si l'autre est inerte | 753 | 366 |
+| Commencer par le geste qui change le plus de propriétés | **859** | **472** |
+| Effets inédits imaginés avant essai | 579,5 | 401,5 |
+| Toutes les propriétés après les deux essais | 628,5 | 371,5 |
+| Effets inédits après les deux essais | 684 | 390,5 |
+| Même recherche en donnant autant de poids aux deux orientations des donneurs | 721 | 392 |
+| Activité d'abord, puis effets inédits | 777,5 | 390,5 |
+
+Le témoin qui compte les propriétés conserve 118 égalités sur les 732 et gagne face à la seule activité dans 29 univers, avec onze pertes. Il conserve +94 points de score hors du meilleur univers. Le nombre de propriétés dépend de la façon de décrire le même changement. Plusieurs noms peuvent désigner un seul phénomène. Il reste à distinguer l'étendue visuelle, le nombre de familles de conséquences et la valeur d'un changement pour l'autre opération. Ces épreuves bénéficient de la connaissance des deux commandes à comparer et du retour au point de départ. **Aucun gain de jeu n'en découle directement.**
