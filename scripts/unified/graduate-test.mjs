@@ -324,12 +324,15 @@ export async function evaluate(cwd,policy,tag,workers=3,families=false,session){
       const {bindings}=await import('./compile-family-spans.mjs');
       diagnostics.families=wholePanel(folder,arm.rows,bindings());
     }
-    if(diagnostics.effectQuestions){
-      stage='effect-questions';
-      const {examine}=await import('./effect-acquisition.mjs');
+    if(diagnostics.effectQuestions||diagnostics.denials){
+      stage='comparison';
+      const {passivePolicy,maskedDenials}=await import('./denial-attribution.mjs');
+      const compareScope=diagnostics.denials?.diverted&&passivePolicy(policy);
+      const compareQuestions=diagnostics.effectQuestions?.switched&&pairedPolicy(policy);
+      assert(!(compareScope&&compareQuestions));
+      const paired=compareScope||compareQuestions;
       let control;
-      const paired=pairedPolicy(policy);
-      if(paired&&diagnostics.effectQuestions.switched){
+      if(paired){
         // Rerun every member, including the cases whose actions coincide.
         // No names from a particular outcome or trace enter the command.
         const target=join(scratch,'native',paired);
@@ -347,11 +350,15 @@ export async function evaluate(cwd,policy,tag,workers=3,families=false,session){
         }
         const audit=codeAudit(cwd,source,Object.values(control.modules).flat());
         assert.equal(audit.literalMatches.length,0);
-        diagnostics.questionControl={policy:paired,source,code:audit,examined:records.size,
+        diagnostics[compareScope?'denialControl':'questionControl']={policy:paired,source,code:audit,examined:records.size,
           replay:control.proof,...panelFingerprints(control.rows),totals:totals(control.rows),
           cost:{cpuUs:control.summary.cpuUs,undo:control.summary.undo,reset:control.summary.reset}};
       }
-      diagnostics.acquisition=examine(arm.rows,control?.rows,session);
+      if(compareScope)diagnostics.denialPair=maskedDenials(arm.rows,control.rows);
+      if(diagnostics.effectQuestions){
+        const {examine}=await import('./effect-acquisition.mjs');
+        diagnostics.acquisition=examine(arm.rows,compareQuestions?control.rows:undefined,session);
+      }
     }
     const result=outcomes(ref.rows,arm.rows,prior);
     assert.equal(digest(loadRegister()),digest(prior));
