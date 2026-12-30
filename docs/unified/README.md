@@ -17008,3 +17008,42 @@ U447z offre des observations utilisables avant une commande, sur son argument, s
 **Verdict.** Dans 231 des 340 cas, une action ordinaire possédait déjà tous les attributs positifs communs aux fins précédentes. Aucune conjonction plus longue de ces attributs ne peut alors distinguer toutes les fins passées. Une coupure de recherche ou une lecture vide restent comptées séparément. L'enrichissement naïf nuit même à la reconnaissance sous le plafond fixé. La prochaine expérience doit isoler des fins hétérogènes, un besoin de négation ou une condition du monde absente. La demande d'une propriété manquante est exécutable. L'arbitre ne reçoit encore aucun choix de ce diagnostic. Zéro score autonome attribué.
 
 Reconstituer les observations par `node scripts/unified/observed-repertoire.mjs <parcours-native-U573f> <vues>`, puis lancer `node scripts/unified/criterion-evaluation.mjs <vues> <sortie.json.gz>`. Seuls les 60 parcours initiaux authentifiés sont admis.
+
+<a id="cout-u576"></a>
+### U576e · Le premier geste peut réussir et la suite échouer
+
+[Mesure des parcours](evidence/U576e-native.json.gz) · [Comparateur](../../scripts/unified/functional-comparison.mjs). Sur 6ab4d5b5e, `counted-factoredreturneffect`, les 60 admissions initiales conservent 400 niveaux en 10 559 gestes, tous rejoués en natif. Référence U573f de mêmes trajectoires que U559d, 10 594 gestes. **11 parcours raccourcis, un allongé, 48 identiques.** Sur les douze premiers écarts entre trajectoires, l'éditeur a effectivement proposé le geste différent. Autres effets possibles aux étapes ultérieures.
+
+| Moins de gestes | Gain | Moins de gestes | Gain |
+|---|---:|---|---:|
+| HDL2 | 2 | HDLE | 2 |
+| SS02 | 2 | SS04 | 1 |
+| SS06 | 5 | SS09 | 11 |
+| SS10 | 3 | SS11 | 3 |
+| SS12 | 2 | SS15 | 6 |
+| SS18 | 3 | SS08, trajet allongé | −5 |
+
+139 questions de reprise dont une projection d'origine périmée. 184 294 nouvelles transitions simulées, 239 288 réutilisations. 131 recherches coupées à un plafond, maximum 4 096 projections et 2 048 propositions. Une réponse démontrée avant la coupure reste utilisable. 20 plans modifiés, 49 gestes d'économie prévus contre 35 réellement économisés. Les décisions sélectionnées changent en 19 endroits par rapport au plan qui se présentait à l'éditeur. Les 19 retours de l'organe de déplacement ou de formation concordent sur ce premier geste. Les autres prévisions de chaque geste peuvent être fausses. Sur 895 gestes joués des plans modifiés, l'organe qui propose reçoit 892 confirmations et trois contradictions. Les changements de plan et les appels à une autre méthode empêchent d'assimiler ces comptes aux gains natifs.
+
+**Contre-exemple sur une admission.** SS08, premier niveau en 29 gestes contre 31. Au deuxième niveau, un raccourci de 26 à 25 gestes omet une action et rend la main à l'autre acteur. Au geste 40, la commande est reçue comme prévu. Au 45, les positions prévues [153, 152] restent [154, 153]. Les deux explications encore à égalité étaient la poussée simple et la poussée en chaîne. La dernière est réfutée. La révision provoque une nouvelle recherche et le niveau coûte 33 gestes au lieu de 26. Le retrait de la perception concurrente ne serait pas justifié. La prochaine expérience soumet chaque nouveau besoin de la suite aux explications encore compatibles. Les essais ciblés restent du développement.
+
+<a id="plafond-u577"></a>
+### U577d-f · Qu'est-ce qui manque au vocabulaire de fin ?
+
+[Observation](../../scripts/unified/criterion-cache.mjs) · [Critère exact](../../scripts/unified/criterion-bound.mjs) · [Mesures](evidence/U577e-ceiling.json.gz) · [Interventions](../../scripts/unified/criterion-native.mjs) et [résultats](evidence/U577f-interventions.json.gz).
+
+Pour chacun des 340 historiques disponibles au début d'un niveau après le premier, calculer si une règle de taille libre pourrait distinguer **les actions déjà observées**. Une seule conjonction positive existe si aucune action infructueuse ne contient tous les indices communs aux victoires. Autoriser les indices non détectés ajoute la possibilité de distinguer un événement par ce qu'on n'y relève jamais. Autoriser plusieurs fins permet une explication différente pour chaque réussite. Avec les deux, une description exactement identique pour un succès et une action ordinaire reste indécidable. Les quatre critères reproduisent l'énumération par tables de vérité sur 4 096 jeux de données miniatures.
+
+| Indices disponibles avant le geste | Conjonction positive | Avec négation | Plusieurs fins | Plusieurs fins et négation |
+|---|---:|---:|---:|---:|
+| Geste et relations locales | 109 | 158 | 175 | 208 |
+| Avec quantités du monde | 198 | 327 | 338 | 338 |
+| Avec tendances | 206 | 328 | 335 | 335 |
+| Avec équilibres | 126 | 257 | 302 | 333 |
+| Avec les trois familles | 216 | 338 | 340 | 340 |
+
+Sans état du monde, 132 historiques sur 340 restent ambigus malgré les deux élargissements. Avec l'état, les 340 peuvent être séparés a posteriori. Ce dernier chiffre inclut la possibilité de mémoriser les scènes. Il ne mesure pas l'identification de la fin suivante. Une condition du monde peut indiquer **quand** un geste est utile tout en restant muette sur **lequel** choisir.
+
+L'examinateur a exécuté les 31 premières offres uniques distinctes non choisies dans U577b, sous le même préfixe public. 11 titres concernés, 2 108 gestes de référence, 31 essais et 31 annulations restaurées, 2 170 commandes. **Aucun essai ne franchit le niveau.** Le geste prévu par les trois lectures combinées donne finalement trois crédits sur 24 premières propositions uniques, quatre échecs déjà connus et 17 nouvellement testés. Pour un indice seul, huit crédits sur 32. Pour le rôle seul, sept sur 31. La lecture d'une victoire à travers l'ordre naturel du parcours a surestimé l'utilité de cette prédiction. Les essais n'enseignent rien au pilote.
+
+Reproduire après U577b avec `node scripts/unified/criterion-cache.mjs <vues> <observations>`, puis `node scripts/unified/criterion-bound.mjs <observations> <sortie.json.gz>`. Les interventions se rejouent avec `node scripts/unified/criterion-native.mjs <parcours-native-U573f> <sortie.json.gz>`. La suite doit comparer les prévisions hors historique, y compris un témoin de contexte non pertinent, et réévaluer la nécessité d'une nouvelle représentation.
