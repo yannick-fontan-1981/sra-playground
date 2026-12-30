@@ -1,0 +1,19 @@
+{
+  "scope": "Predict the sign of credit interaction between two preparations B,C and two subsequent inputs A,D. Cross-fitting on the original 60 solved games and 5 frozen folds. Training excludes the test universe, its entire fold and matching normalized opening images under scale, palette change and square symmetries. This does not rule out semantic variants with different openings.",
+  "claims": [
+    "In each 2×2 table, fit the signed interaction of visible predicates to the signed interaction of the credit. No targets, IDs, coordinates, literal colors or shape names in transferred rules.",
+    "A predicate varying only with the first or only with the second intervention cannot teach a signed interaction on its own. Their conjunction may become informative. Count positive and negative votes per donor universe and give each at most one vote on a condition.",
+    "Use single predicates and pairwise conjunctions, tested with and without projection. Direct signs based on counts are not estimated effect sizes. Ties are averaged. Complemented predicates may be redundant. Count one change of sign only per pattern of predictions on the training sample up to sign and scaling.",
+    "Order of the arms, kind of substitution and observed credit are absent from the proposer. Verify permutation equivariance and check the effect of breaking the link between learned signs and outcomes.",
+    "The four-way comparison is retrospective. A subsequent independent, prefix-only test uses the published menu constructed without knowledge of the next gesture."
+  ],
+  "measures": [
+    "Interaction sign average among complete tests with a nonzero interaction, globally and averaged by test game",
+    "Expected credits when choosing one of the four alternatives",
+    "Direction of transfer relative to chance and recognition-only model"
+  ],
+  "risks": [
+    "Alternative menus from teacher interventions and matched tests are selected. No claim of new games, unsupervised goal acquisition or true independence from development.",
+    "A canonical opening cannot identify all related variants. Repeated tasks within a game are correlated. Report their influence separately."
+  ]
+}

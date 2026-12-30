@@ -1,0 +1,27 @@
+{
+  "scope": "Prequential development control. Within each of the 60 historical HID sessions, replay public choices chronologically. A model can learn only from earlier actions in its own successful prefix. Its inputs contain no roster, hidden state, label of the demonstrated branch or later outcome.",
+  "task": "Given two measured intermediate states reached from a common start and the same two possible next actions in each state, distinguish which pair could produce credit. The two preparations have already been tried for this test. They are not free observations in a live game. Labels are evaluated at the end of each comparison. Ties average their returns.",
+  "baselines": [
+    "uniform among four",
+    "recognition of the command and target of previous credited gestures",
+    "change of the same command under its preceding intervention",
+    "comparative reading using role and context together"
+  ],
+  "checks": [
+    "all complete panels",
+    "distinct A and B",
+    "unique new success when A and B differ",
+    "same with four positive activity signs and an already active A",
+    "repetition",
+    "first scene without prior local credit",
+    "later scenes",
+    "different actions involving a click"
+  ],
+  "limits": [
+    "A demonstration and alternatives suggest the menu. Agreement within this menu is not the ability to propose it.",
+    "Within a game earlier decisions are correlated. Count per game as well as per decision.",
+    "The benchmark was constructed before the present study. The matched effects are known in aggregate. This control is exploratory.",
+    "Only the original 60 admitted trajectories. Both deliberately opened diagnostics are excluded.",
+    "A gain in recognition is not a gain in live play. Future tests require the same proposer without the supplied menus."
+  ]
+}
