@@ -60,6 +60,8 @@ export interface Settings {
   types?: number;
   novelty?: number;
   root?: number;
+  traceNode?: Policy['onNode'];
+  traceCandidate?: (node: SearchNode, step: Proposal) => void;
   traceOpen?: Policy['onOpen'];
   perimeter?: (n: SearchNode, m: Proposal) => void;
 }
@@ -85,6 +87,7 @@ export class TransportPolicy implements Policy {
   readonly routes: Routes;
   readonly options: Settings;
   readonly onOpen?: Policy['onOpen'];
+  readonly onNode?: Policy['onNode'];
   constructor(run: Run, options: Settings) {
     const { cfg } = run,
       { pf, hf = false, pull = false, target } = options;
@@ -93,6 +96,7 @@ export class TransportPolicy implements Policy {
     this.run = run;
     this.w = w;
     this.onOpen = options.traceOpen;
+    this.onNode = options.traceNode;
     this.flavor = {
       pull,
       pf: !!pf,
@@ -305,6 +309,7 @@ export class TransportPolicy implements Policy {
       if (!cfg['transactional-open'] && run.stop(true)) break;
       for (const route of this.routes.enumerate(state, from, f.pull, dist, area, occ)) {
         const { to, dir, walk, occ: used, anchor, side, player, via } = route;
+        options.traceCandidate?.(node, { index, from, to, dir, via, anchor });
         if (!cfg['clean-perimeter'] && options.perimeter)
           options.perimeter(node, { index, from, to, dir, via, anchor });
         if (to === from && f.hf && cfg['hf-no-return']) {

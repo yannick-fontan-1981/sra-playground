@@ -3,13 +3,14 @@
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname } from 'node:path';
 import { finish } from '../src/gsa/search-coordinator.ts';
-import { readCollection, readGrid } from '../src/gsa/transport/collection.ts';
+import { readCollection, readGrid, decodeRoute } from '../src/gsa/transport/collection.ts';
 import { defaults } from '../src/gsa/transport/defaults.ts';
 import { describe, prepareFiles, fileReporter } from '../src/gsa/transport/interchange.ts';
 import { readOptions, resolveOptions } from '../src/gsa/transport/options.ts';
 import { parallelPortfolio } from '../src/gsa/transport/portfolio.ts';
 import { refuteOne } from '../src/gsa/transport/refute.ts';
 import { World } from '../src/gsa/transport/world.ts';
+import { meetingAudit } from '../src/gsa/transport/meet-audit.ts';
 import { thread } from './transport-pool.mjs';
 
 const output = (fn) => (file, data) => {
@@ -64,6 +65,21 @@ async function main(args) {
     basename(file, extname(file)).replace(/_\d+$/, '').toLowerCase().replace(/[ _]/g, '-') + '-' + index;
   if (cfg['refute-root']) {
     console.log(JSON.stringify(finish(refuteOne(w, cfg))));
+    return 0;
+  }
+  if (cfg['meet-audit']) {
+    const pathFile = cfg['meet-audit-path'],
+      targetFile = cfg['meet-audit-targets'];
+    const path = pathFile ? decodeRoute(w.problem, files.read(pathFile).trim()) : undefined;
+    if (pathFile && !path) throw Error('Invalid reference path');
+    // Preserve unsigned 64-bit identifiers beyond Number.MAX_SAFE_INTEGER.
+    const targets = targetFile
+      ? JSON.parse(files.read(targetFile), (name, v, context) =>
+          name === 'key' ? BigInt(context.source) : v,
+        ).audit.balanced_hits
+      : undefined;
+    const census = finish(meetingAudit(w, cfg, { path, targets }));
+    console.log(JSON.stringify(census, (_, v) => (typeof v === 'bigint' ? JSON.rawJSON(String(v)) : v)));
     return 0;
   }
   const data = prepareFiles(w, cfg, files);

@@ -132,7 +132,7 @@ export class Journal {
 }
 
 /** Four slots per bucket, with bounded growth and deterministic replacement. */
-class Side {
+export class PerimeterIndex {
   private cells: Uint32Array;
   private size: number;
   private readonly max: number;
@@ -183,12 +183,12 @@ export class Meetings {
   readonly w: World;
   private readonly pending = new Map<number, Attempt>();
   private readonly mail = new Map<number, Box>();
-  private readonly sides: [Side, Side];
+  private readonly sides: [PerimeterIndex, PerimeterIndex];
   private next = 0;
   private readonly stats = { posted: 0, confirmed: 0, rejected: 0, dropped: 0, expired: 0 };
   constructor(w: World, bytes: number) {
     this.w = w;
-    this.sides = [new Side(bytes / 32), new Side(bytes / 32)];
+    this.sides = [new PerimeterIndex(bytes / 32), new PerimeterIndex(bytes / 32)];
   }
   get bytes() {
     return this.sides[0].bytes + this.sides[1].bytes;
