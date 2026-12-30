@@ -17836,3 +17836,21 @@ Le témoin de développement emploie deux réfutations. Pour isoler le **seul dr
 **Remise AC/v1.** Les [5 438 transitions publiques](evidence/U601c-public.json.gz) comprennent les parcours entiers des 17 jeux du premier groupe pour lesquels l'épreuve s'applique. Seuls les événements sont admis comme entrées, dans l'ordre `before`, `chosen`, `after`. Les identifiants de provenance restent en dehors de l'observateur. Le [contrôle des commandes physiques et des niveaux](evidence/U601c-examiner.json) et les [hypothèses de l'examinateur](evidence/U601a-revision.json.gz) sont séparés. Les index de geste commencent à zéro. Aucune modification du pilote et aucun gain de résolution revendiqué.
 
 Pour reproduire, exécuter `node scripts/unified/revision-scope.mjs <U596d> development <preuve>` puis la même commande avec `confirmation`. L'expédition se vérifie par `node scripts/unified/public-revisions.mjs <U596d> <public.json.gz> <examinateur.json>`. Les deux contrôles de suites et les 5 438 transitions sérialisées ont été relus.
+
+<a id="evaluation-u596"></a>
+### U596z · Des prévisions plus justes, dix trajectoires différentes et aucun niveau supplémentaire
+
+[Verdict agrégé](evidence/U596z-verdict.json) · [Pilotes gelés](https://github.com/yannick-fontan-1981/sra-playground/commit/3271d52a416b70b7ded3e7befe986b07d8e62c0f). Le témoin U447z et les exclusions restent inchangés. Les deux bras apprennent la conséquence que vise le plan. Une seule permission change, celle de s'appuyer sur cet apprentissage pour choisir une autre commande. L'examinateur contrôle les mémoires, les sources, les deux relectures natives et le premier écart de chaque paire. Les deux conditions reproduisent les 138 scores de U447z. Aucun échec individuel consulté.
+
+| Condition | Jeux | Niveaux | Gestes | Annulations | Réinitialisations | CPU en s |
+|---|---:|---:|---:|---:|---:|---:|
+| Demander et mesurer | 62/138 | 455/931 | 16 493 | 27 | 5 | 4 276,523 |
+| Pouvoir changer la décision | 62/138 | 455/931 | 16 498 | 20 | 5 | 3 349,031 |
+
+Les trajectoires du témoin passif reproduisent U594z. Les 32 991 commandes ont été vérifiées. Les deux coûts CPU proviennent de passages à charge différente et ne permettent pas d'établir une accélération.
+
+**Le besoin est-il repéré ?** Sur les 16 473 commandes ordinaires, le lecteur est disponible dans tous les cas. Dans 11 098 cas il ne trouve pas de contraste à étudier. Il ouvre 5 375 questions. Pour 1 699, les exemples sont trop rares. Pour 186, les observations disponibles sont incompatibles sous la représentation choisie. Pour 2 657, aucune des règles essayées n'explique les mesures. Les 833 autres donnent une prévision. Ces compteurs qualifient la demande de cet organe, sans conclure que toutes les facultés nécessaires existent.
+
+**Que vaut le savoir acquis ?** Sur les 791 retours mesurables, les prévisions sont exactes 684 fois, contre 661 avec le dernier effet et 595 avec la majorité. Sur les 471 demandes étendues, 394, 382 et 352 respectivement. Onze réemplois décisifs pour la prévision, dont huit justes. Le calcul active des fonctions de 205 modèles et 194 principes parmi les 226 de chaque côté. Pour 124 couples, des fonctions distinctes des deux côtés s'exécutent dans une même décision. L'usage ne mesure pas leur causalité.
+
+**Quand la décision change-t-elle ?** Sur les 833 prévisions, 700 sont différées, 2 écartées par un contrôle, 112 coïncident avec la proposition et 19 changent la commande. Treize des 19 retours vont dans le sens attendu. Dix trajectoires divergent après un préfixe commun. Une des dix franchit le niveau de divergence dans les deux conditions. Aucun niveau ne change de verdict. Aucune nouvelle admission. Un meilleur pronostic local n'a pas suffi pour trouver une autre voie de résolution. Garder cette édition expérimentale.
