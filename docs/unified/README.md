@@ -16026,3 +16026,57 @@ Sur les 732 permutations de U531 où les deux réponses simples sont actives et 
 Le contrôle de diversité des pigments inclut 219 égalités. Il avance face au hasard dans 30 univers et recule dans huit. Sans le meilleur univers, son avantage est encore de 110,5 points. La différence face au nombre brut de propriétés est de 16,5 points, 19 univers en gain et 13 en perte. Enlever les distinctions sur les parties et les classes d'objets fait tomber la somme des propriétés à 434,5. Les compter deux fois la porte à 473,5. Regrouper les termes qui ont exactement la même histoire de vérité sur les donneurs ne change pas le score de 472.
 
 Une propriété bien nommée n'ajoute pas forcément d'information. La comptabilisation de différences visuelles grossières constitue ici un contrôle plus exigeant que l'activité seule. L'exercice donne encore deux gestes déjà bien choisis et les deux réponses. Reste à tester l'inférence au moment où l'on ne dispose que du passé réellement payé.
+
+<a id="choisir-apres-un-essai"></a>
+## U534 et U535 · Une découverte peut-elle changer ce que l'on fait à l'étape suivante ?
+
+**Règle pour le travail d'élargissement.** Quand deux compétences se suivent, l'une paie déjà pour une observation. Chercher quelles conclusions de la seconde cette observation pourrait réviser. Exiger une prévision sur **une autre action à partir de l'état qui en résulte**, avant de disposer du résultat de celle-ci. Comparer à la même prévision sans l'observation et avec des liens faux entre passé et avenir. Laisser ouvertes les explications en accord sur le point utile même si aucune n'a prévu l'image complète.
+
+### Sur les parcours admis
+
+[Protocole](evidence/U534a-protocol.json) · [Données](evidence/U534b-available.json.gz) · [Transfert](../../src/gsa/factors/paired-menus.mjs) · [Examen](../../scripts/unified/paid-observation.mjs) · [Bilan](evidence/U534c-past.json) · [Détails](evidence/U534c-past.json.gz) · [Tests](../../tests/unified/paired-menus.test.mjs)
+
+U525 fournit les résultats des options publiques. Les retenir pour la notation. Après six ou dix-huit décisions, reprendre le dernier geste de la trajectoire, ses deux images publiques et les autres commandes envisageables. Pour chaque donneur, hors famille U28 et variantes, rattacher indépendamment les offres des deux instants aux situations analogues. Ne conserver que les donneurs couvrant les deux. Parmi leurs prévisions sur les actions encore à jouer, proposer chaque effet différent comme fin possible. Il est légitime de répondre qu'aucun moyen ne convient. La prévision ne connaît ni le choix du démonstrateur ni la réponse à venir.
+
+**478 situations, 470 réponses précédentes sans correspondance exacte**, 12 042 questions, y compris les unanimes. Les réponses réelles contiennent 7 082 types d'effets comptés par situation dont 89 absents des questions. Pour les 6 993 effets proposés et effectivement réalisables, une réponse est juste si l'action choisie réalise l'effet. Pour les 5 049 autres, il faut reconnaître l'absence de moyen.
+
+| Usage de la réponse précédente | Bons gestes | Absences justes | Total |
+| --- | ---: | ---: | ---: |
+| Aucun | 3 039 | 4 528 | 7 567 |
+| Réviser la possibilité seule | 3 547 | 4 120 | 7 667 |
+| Réviser la désignation seule | 3 145 | 4 528 | 7 673 |
+| Réviser les deux | 3 756 | 4 120 | **7 876** |
+| Même révision, appariement des donneurs décalé | 2 941 | 4 458 | 7 399 |
+| Garder l'accord sur la propriété même si une correspondance exacte existe | 3 757 | 4 137 | 7 894 |
+
+Comme en [U532](#portee-de-la-preuve), les deux révisions se renforcent. L'interaction vaut +103, le gain net +309, avec 32 univers en progrès et 19 en recul. Il reste +241 sans le plus favorable. Le bénéfice vient de 717 bons gestes supplémentaires contre 408 absences mal reconnues en plus. Quand toutes les propositions sont de la même famille que le geste précédent, le total passe de 3 000 à 3 234 sur 4 678. Si toutes sont d'une autre famille, il tombe de 287 à 260 sur 426.
+
+**Que vaut une action supposée active ?** Parmi les 477 cas qui laissent au moins deux alternatives, partager les points en cas d'égalité. Les scores d'activité observée sont de 247,53 pour un choix uniforme, 369,33 en visant le geste prévu le plus actif et 390,64 en révisant cette prévision d'après l'activité précédente. Les crédits immédiats passent respectivement par 3,08, 5,17 et 2,45. Le nombre de crédits est faible. On peut apprendre à faire réagir l'univers tout en perdant de vue la progression.
+
+### Dans le pilote
+
+[Protocole](evidence/U535a-protocol.json) · [Compilation](../../scripts/unified/compile-action-roles.mjs) · [Répertoire](evidence/U535b-lessons.json.gz) · [Intervention](../../src/gsa/factors/paid-inquiry.mjs) · [Comparaison](../../scripts/unified/paid-diagnostic.mjs) · [Tests du choix](../../tests/unified/paid-inquiry.test.mjs) et [des écarts](../../tests/unified/paid-diagnostic.test.mjs)
+
+Préserver les plans et enquêtes prioritaires. Comparer des options simples et non encore essayées, de même nature que le geste précédent, avec un plafond de huit. Demander un choix unique qui compense le désavantage initial et qui n'aurait pas été retenu sans l'observation. Effacer la transition en cas de retour ou de frontière. Le répertoire transmet des propriétés publiques et des rôles, sans choix du démonstrateur ni solution.
+
+| DC22, diagnostic exposé, même empreinte de code et même départ | Interventions | Longueurs des six niveaux | Gestes rejoués |
+| --- | ---: | --- | ---: |
+| [Lecture sans intervention](evidence/U535e-diagnostic.json) | 0 | 26, 46, 46, 80, 134, 192 | 524 |
+| [Prévision avant révision](evidence/U535f-diagnostic.json) · [écarts](evidence/U535j-diagnostic-pair.json) | 5 | 26, 46, 46, 80, 135, 191 | 524 |
+| [Prévision révisée du nombre de propriétés](evidence/U535g-diagnostic.json) · [écarts](evidence/U535k-diagnostic-pair.json) | 2 | 26, 46, 46, 80, 134, 192 | 524 |
+| [Avantage d'activité né de la réponse](evidence/U535c-diagnostic.json) · [écarts](evidence/U535h-diagnostic-pair.json) | 1 | 26, 46, 46, 80, **132**, 192 | **522** |
+
+Les 199 premières étapes sont identiques au témoin sans intervention. Au cinquième niveau, après la première commande, aucune des 22 explications n'avait prévu simultanément le changement visible, la création d'une partie, l'augmentation du nombre de parties et de classes et l'apparition d'une couleur. Dix-neuf avaient prévu un changement visible. Avant cette lecture, 19 sur 22 annonçaient une activité pour chacune des deux options. Avec elle, 18 sur 19 la prévoient vers la gauche et 17 sur 19 vers le bas. L'écart de 1/19 dépasse le désavantage de 0,01897. Le pilote va à gauche au lieu de descendre. **Les deux gestes changent l'image.** La trajectoire choisie économise deux gestes. Les 305 dernières commandes coïncident, les 192 dernières étapes complètes aussi. Il est établi que la révision a fait changer ce choix dans ce parcours. Elle n'a pas démontré que l'activité physique est la bonne raison de le préférer. Cette économie ne compte pour aucune découverte à l'aveugle.
+
+### Verdicts masqués de U515
+
+[Capitaliser après crédit](evidence/U515z-verdict.json) · [Apprendre en continu](evidence/U515y-verdict.json) · [Transmettre puis apprendre](evidence/U515x-verdict.json)
+
+| Apprentissage des décisions des autres compétences | Interventions | Jeux sur 138 | Niveaux sur 931 | Niveaux gagnés et perdus face à U447z | Gestes | CPU pilote en secondes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Référence](evidence/U447z-verdict.json) | 0 | 62 | 455 | 0 et 0 | 16 541 | 3 224 |
+| Après crédit | 53 | 62 | 454 | 0 et 1 | 16 494 | 4 300 |
+| En continu | 164 | 60 | 444 | 0 et 11 | 16 188 | 4 309 |
+| Avec acquis transmis puis corrigé en continu | 223 | 61 | 454 | 2 et 3 | 16 645 | 4 051 |
+
+Trois essais rejetés, aucun nouveau jeu admissible. Les gains de deux niveaux coexistent avec une perte d'un jeu. Le calcul compare des trajectoires qui divergent dès les premières interventions. Un choix imité peut avoir servi un objectif que l'imitateur ignore. Conserver U447z. Les verdicts agrégés n'ouvrent aucun dossier individuel d'échec.

@@ -9,6 +9,7 @@ import {boundaryCounts} from './domain-transfer.mjs';
 import {supportCounts} from './participant-support.mjs';
 import {participationCounts} from './participation-experiment.mjs';
 import {peerCounts} from './peer-preferences.mjs';
+import {PaidInquiry,offerCounts as paidCounts} from './paid-inquiry.mjs';
 import {ConditionalReuse,reuseCounts} from './conditional-reuse.mjs';
 import {ConnectPlans,linkCounts} from './connect-plans.mjs';
 import {PlanInventory} from './plan-inventory.mjs';
@@ -397,6 +398,12 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    readPaid:!!checkpoint.readPaid&&!cut.includes('readpaid'),
+    usePaid:!!checkpoint.usePaid&&!cut.includes('usepaid'),
+    priorPaid:!!checkpoint.priorPaid&&!cut.includes('priorpaid'),
+    freePaid:!!checkpoint.freePaid&&!cut.includes('freepaid'),
+    mixedPaid:!!checkpoint.mixedPaid&&!cut.includes('mixedpaid'),
+    sizePaid:!!checkpoint.sizePaid&&!cut.includes('sizepaid'),
     forecastReuse:!!checkpoint.forecastReuse&&!cut.includes('forecastreuse'),
     allowReuse:!!checkpoint.allowReuse&&!cut.includes('allowreuse'),
     pastReuse:!!checkpoint.pastReuse&&!cut.includes('pastreuse'),
@@ -668,7 +675,7 @@ export function configuration(policy){
 const lessonFields=[
   'conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout',
   'partners','mobility','effects','relationship','judges','contacts','discrimination','autonomy',
-  'credence','orientation','transport','coupling','entry','identity','inferences','change','classes','preconditions','peers','votes','directions','meanings','responsePrior','meaningPrior','pairedPrior','receiving','destinations','encounters','approaches','contributions','orderWeights','recipientWeights','reuseTrees'
+  'credence','orientation','transport','coupling','entry','identity','inferences','change','classes','preconditions','peers','votes','directions','meanings','responsePrior','meaningPrior','pairedPrior','receiving','destinations','encounters','approaches','contributions','orderWeights','recipientWeights','reuseTrees','roleMenus'
 ];
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
@@ -690,7 +697,7 @@ function justification(models,t){
   return {id:t.i,box:t.bbox,clauses,...t.assumed&&{assumed:true}};
 }
 export class Reasoner{
-  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes,preconditions,peers,votes,directions,meanings,responsePrior,meaningPrior,pairedPrior,receiving,destinations,encounters,approaches,contributions,orderWeights,recipientWeights,reuseTrees){
+  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes,preconditions,peers,votes,directions,meanings,responsePrior,meaningPrior,pairedPrior,receiving,destinations,encounters,approaches,contributions,orderWeights,recipientWeights,reuseTrees,roleMenus){
     if(options.reservationLaws)options={...options,reservations:{
       examined:0,alternatives:0,replaced:0,fragments:0,assignments:0,trials:0,reassigned:0,
       delayed:0,compared:0,decisive:0}};
@@ -751,6 +758,8 @@ export class Reasoner{
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
+    if(options.readPaid)this.paid=new PaidInquiry({models:roleMenus,stats:this.stats.paidInquiry=paidCounts(),
+      apply:options.usePaid,control:options.priorPaid,broad:options.mixedPaid,count:options.sizePaid,free:options.freePaid});
     if(options.forecastReuse)this.reuse=new ConditionalReuse({trees:reuseTrees,stats:this.stats.reuse=reuseCounts(),
       apply:options.allowReuse,control:options.pastReuse,reverse:options.oppositeReuse,dispute:options.changedReuse});
     if(options.connectPlans)this.links=new ConnectPlans({models:recipientWeights,stats:this.stats.links=linkCounts(),
@@ -870,7 +879,7 @@ export class Reasoner{
     this.semanticSearch?.boundary();
     this.recall?.boundary();this.receiver?.boundary();this.encounters?.boundary();
     this.world=episode();
-    this.prerequisites?.boundary();this.creditAgreement?.interrupt();this.argument?.boundary();this.purpose?.boundary();this.operand?.boundary();this.orderPair?.interrupt();this.planInventory?.clear();this.links?.clear();this.reuse?.clear();
+    this.prerequisites?.boundary();this.creditAgreement?.interrupt();this.argument?.boundary();this.purpose?.boundary();this.operand?.boundary();this.orderPair?.interrupt();this.planInventory?.clear();this.links?.clear();this.reuse?.clear();this.paid?.clear();
     this.addresses?.boundary();
     this.meaningChoice?.boundary();
     this.recoveryWindow?.boundary();
@@ -1147,9 +1156,9 @@ export class Reasoner{
     this.inferences?.intentStudy?.share(e.companion);
     const test=this.study?.next(b);
     let available,records,catalog;
-    if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall||this.receiver||this.encounters||this.prerequisites||this.frontier||this.orderPair||this.planInventory||this.links||this.reuse||this.options.contextTrials||this.options.branchAccess&&this.access)e.registerExperiments=plans=>{
+    if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall||this.receiver||this.encounters||this.prerequisites||this.frontier||this.orderPair||this.planInventory||this.links||this.reuse||this.paid||this.options.contextTrials||this.options.branchAccess&&this.access)e.registerExperiments=plans=>{
       if(this.options.contextTrials)catalog=plans;
-      if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall||this.receiver||this.encounters||this.prerequisites||this.orderPair||this.planInventory||this.links||this.reuse)available=plans;
+      if(e.pulse||e.likeness||this.circuits||this.authority||this.semanticSearch||this.recall||this.receiver||this.encounters||this.prerequisites||this.orderPair||this.planInventory||this.links||this.reuse||this.paid)available=plans;
       if(this.options.branchAccess&&this.access)this.access.catalogue(o,plans);
       if(this.frontier)records=plans;
     };
@@ -1296,6 +1305,11 @@ export class Reasoner{
       semantic?.proof.switched||finishing?.proof.changed||responseChoice?.proof.switched||conditional?.proof.switched||
       signalTrial?.proof.changed||likeness?.proof.switched||pulse?.proof.switched);
     if(reuseChoice)plan={...reuseChoice.choice,bodies:plan.bodies,options:plan.options,margin:reuseChoice.proof.gain};
+    const paidChoice=this.paid?.decide(s.raw??s,menu,plan,open,actualInput,tried,
+      reuseChoice||linked||orderPair||creditChoice||requirement||encounter||receiver||echo||departure||vote||handover||learnedTest||
+      semantic?.proof.switched||finishing?.proof.changed||responseChoice?.proof.switched||conditional?.proof.switched||
+      signalTrial?.proof.changed||likeness?.proof.switched||pulse?.proof.switched);
+    if(paidChoice)plan={...paidChoice.choice,bodies:plan.bodies,options:plan.options,margin:paidChoice.proof.gain};
     const c=plan.command,a=action(c);
     const review=this.recoveryWindow?.propose(plan,actualInput(c,plan));
     if(this.stats.marginals&&plan.course){
@@ -1445,6 +1459,7 @@ export class Reasoner{
     if(orderPair)question.orderPair=orderPair.proof;
     if(linked)question.recipient=linked.proof;
     if(reuseChoice)question.reuse=reuseChoice.proof;
+    if(paidChoice)question.paidInquiry=paidChoice.proof;
     if(conditional)question.conditional=conditional.proof;
     if(responseChoice)question.responseChoice=responseChoice.proof;
     if(finishing)question.finishing=finishing.proof;
@@ -1504,7 +1519,7 @@ export class Reasoner{
       this.world.likeness?.interrupt();
       this.world.conditional?.restore();
       this.world.responseLearning?.restore();
-      this.prerequisites?.boundary();this.creditAgreement?.interrupt(true);this.argument?.boundary(true);this.purpose?.boundary(true);this.operand?.boundary(true);this.orderPair?.interrupt(true);this.planInventory?.clear();this.links?.clear(true);this.reuse?.clear(true);
+      this.prerequisites?.boundary();this.creditAgreement?.interrupt(true);this.argument?.boundary(true);this.purpose?.boundary(true);this.operand?.boundary(true);this.orderPair?.interrupt(true);this.planInventory?.clear();this.links?.clear(true);this.reuse?.clear(true);this.paid?.clear(true);
       this.terminalChoice?.boundary();
       this.meaningChoice?.boundary(restored);
       this.recoveryWindow?.restore();
@@ -1564,6 +1579,8 @@ export class Reasoner{
     const observedInput=p.meaning?{...p.c,d:p.meaning.pressed}:p.c;
     this.links?.observe(p.s.raw??p.s,observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,o.frame_hash!==p.snapshot.hash,
       this.options.learnRecipient?p.observation.available_action_refs.map(x=>Number(x.slice(6))):undefined);
+    this.paid?.observe(p.s.raw??p.s,observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,
+      o.frame_hash!==p.snapshot.hash,p.observation.available_action_refs.map(x=>Number(x.slice(6))));
     this.reuse?.observe(p.s.raw??p.s,observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,o.frame_hash!==p.snapshot.hash);
     this.orderPair?.observe(p.s.raw??p.s,observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,o.frame_hash!==p.snapshot.hash);
     this.creditAgreement?.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit);
