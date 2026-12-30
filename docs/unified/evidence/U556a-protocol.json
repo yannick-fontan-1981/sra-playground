@@ -1,0 +1,9 @@
+{
+  "phase": "U556",
+  "question": "Does an apparent change in a stationary participant survive controls for a common drift, for its immediate vicinity, and for whether the participant could have been anticipated from recent observations?",
+  "scope": "Post hoc diagnostic of U553 and U554. Examine all offered B with a change in translation of an unchanged, unique visible component despite an unchanged floor under its apparent trajectory. No attribution of purpose. Use separate controls before designing an expanded search.",
+  "design": [
+    "Require that both movements be unambiguously measurable before and after preparation A. Measure the difference of the two displacements for B, and for every other measurable direction C from the very same pair of conditions. A difference between the B and C changes rejects an additive drift shared by these directions, not every alternative cause. Require a second direction with no change for a stronger control, and test parallelism, a one-cell margin and a margin as wide as one observed displacement around the swept mask. Count queries, preparations and sources separately.",
+    "Intersect with the exact offers issued by U555 before the outcomes were read, separating missing participant, missing projection and missing prediction. Count first translations of a kind in the public episode. Test the stronger control that the whole mapping is available and that the support for B is unchanged. Appearance is an operational identity assumption, not privileged correspondence."
+  ]
+}

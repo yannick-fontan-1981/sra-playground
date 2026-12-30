@@ -16512,3 +16512,29 @@ Le mélange corrige 480 prévisions binaires et en dégrade 268, un bilan de +21
 **Choisir l'essai.** Sur 2 499 occasions de poser plus d'une question, 529 offrent une différence binaire pour au moins un participant déjà anticipé. Choisir une direction uniformément rapporterait 191 réponses distinctives en espérance. Choisir la plus grande différence entre les deux estimations préparées en rapporte 365,67, avec mémoire locale 387,08. Les ex æquo sont partagés et chaque question non lue compte pour zéro. Lorsque A et B diffèrent, les valeurs sont 153,75, 243,58 et 265,50 sur 2 429 occasions. Il s'agit d'un classement sur des réponses mesurées, sans geste autonome ni gain de jeu. Les changements de vecteur ou de destinataire hors de la représentation initiale échappent à cette note.
 
 **Les deux évaluations masquées déjà disponibles.** [U546z](evidence/U546z-verdict.json) retrouve l'empreinte entière de U447z, 16 541 gestes. [U552z](evidence/U552z-verdict.json) paie exactement les seize gestes d'enquête supplémentaires, 16 557 gestes, 35 annulations et cinq remises à zéro. Une seule enquête déclenchée, celle du diagnostic. Les deux évaluations terminent 62 jeux et 455 niveaux après rejeu des 138 parcours, sans perte et sans nouveau jeu recevable. Conserver U447z. Les expériences U553 à U555 utilisent uniquement le corpus de développement, sans consulter de nouvel échec individuel.
+
+<a id="distinguer-les-entrees"></a>
+## U556 · Quand une variation supplémentaire ne pourra jamais suffire
+
+[Protocole](evidence/U556a-protocol.json) · [Comparaison](../../scripts/unified/directional-contrast.mjs) · [Tests](../../tests/unified/directional-contrast.test.mjs) · [Bilan](evidence/U556b-direction.json) et [détail des déplacements](evidence/U556b-direction.json.gz)
+
+**Contrôle avec une autre commande.** La partie reste en place lors de A et l'apparence des cellules balayées par ses mouvements observés reste identique. B lui donne pourtant deux déplacements différents. Une animation, un déplacement spontané ou le simple passage du temps pourraient l'expliquer. Reprendre une direction C disponible avant et après A. Mesurer la différence de déplacement due à A pour B puis pour C. Quand elles diffèrent, une dérive additive commune aux deux directions ne peut suffire. Une horloge dont l'effet dépend de la commande, une transformation cachée ou une mauvaise identification restent possibles. Ce test n'établit ni la cause physique, ni le but.
+
+| Comparaisons présentant au moins un témoin | Après un déplacement | Après un clic ou une activation |
+| --- | ---: | ---: |
+| Position et corridor de déplacement inchangés | 94 | 246 |
+| Différence entre B et au moins une direction C | 93 dans 21 univers | **215 dans 17 univers** |
+| Dont C inchangée | 93 | 169 |
+| Dont aucune modification à une distance inférieure ou égale à la longueur du déplacement | 27 | 47 |
+| Dont tous les contrôles mesurables, mouvement dans la direction demandée et zone élargie intacte | 10 dans 7 univers | 13 dans 5 univers |
+| Dont aucun déplacement de ce type de partie encore observé sous une direction dans cet épisode | 46 | 102 |
+
+Les restrictions après le contrôle de direction sont mesurées séparément. Le voisinage utilise la distance maximale sur les deux axes. Dans la colonne de droite, les 215 comparaisons impliquent 152 préparations différentes et 258 couples participant et direction. Les 102 comparaisons sans précédent concernent 16 univers. L'observation d'une forme et d'une couleur communes ne prouve pas la permanence d'un objet individuel.
+
+### Trois endroits où élargir le raisonnement
+
+1. **Qui pourrait réagir ?** Sur 215 comparaisons, 98 possèdent au moins un participant concerné annoncé par U555. Dans 117 le lecteur attend un déplacement antérieur qui lui permettrait de formuler sa question. Une partie peut précisément n'avoir jamais pu bouger jusque-là. Il faut proposer la capacité de se déplacer sous condition avant la première manifestation du déplacement.
+2. **Que va-t-il faire ?** Dans 80 comparaisons parmi les 98, la translation d'un participant pertinent est représentable par l'alternative mouvement prévu ou immobilité aux deux instants. Les 18 autres demandent de revoir la grandeur, l'orientation ou la nature de la réponse.
+3. **Qu'est-ce qui doit distinguer les situations ?** Ces 80 comparaisons donnent 94 couples participant et direction mesurables. **Dans 93 des 94, le lecteur reçoit exactement la même entrée pour les deux instants**, point visé, vecteur, historique et prédicats compris. Toute fonction déterministe appliquée séparément aux deux mêmes entrées donnera la même réponse. Ajouter davantage de règles sur ces entrées inchangées ne peut lever cette indétermination. L'hybride de U555 anticipe zéro changement ici. Une prévision directe du changement qui reçoit également le type de préparation en détecte sept sur les 80 comparaisons. Après les préparations de déplacement, 33 des 35 couples mesurables ont le même défaut. Ces constats portent sur le lecteur U555. D'autres programmes du moteur représentent déjà des effets à distance.
+
+**Procédure d'enrichissement à conserver.** Avant d'augmenter le nombre de variations, rechercher deux observations de même représentation qui exigent des réponses opposées. Localiser la première perte entre le choix des participants, l'éventail des effets, la description des conditions, le contrôle de la réponse et le choix de la suite. Proposer de nouvelles variables qui séparent ces cas. À coût égal, vérifier si elles aident aussi ailleurs, en excluant les proches parents. Pour le test suivant, [ouvrir les participants restés en place](evidence/U557a-protocol.json), puis croiser le lien avec le changement en cours et l'histoire locale. La décision de jouer un coup exigera une expérience distincte.
