@@ -16469,3 +16469,46 @@ Même ouverture, même plan de 50 actions, même empreinte du code exécuté ff9
 La profondeur deux est le meilleur résultat exploratoire parmi les trois profondeurs étudiées. Dans les cinq groupes, les deux premières questions choisies concernent le sol déjà révélé et la ressemblance du prochain terrain avec celui qu'on vient de traverser. Par rapport à répéter systématiquement, 114 modifications donnent 37 gains, 25 pertes, 52 égalités, onze univers progressent et quatre reculent. Gain net de douze, huit sans le meilleur univers. Sur les 983 nouveaux essais seuls, 28 gains, dix pertes, 44 égalités. Face à l'imitation avec anticipation de profondeur quatre, 271 gains et 152 pertes. Les 296 répétitions ajoutées qui conservent une réussite restent payantes en gestes. Le geste supplémentaire est parfois sans effet, ce qui favorise artificiellement sa sélection dans ce protocole à suite fixée. Un pilote répétant sans arrêt ferait une intervention très différente.
 
 **Conclusion pour l'enrichissement.** Une trace réussie suggère un emploi possible. Pour en tirer une condition, il faut au moins lui opposer une autre suite, conserver plusieurs choix quand ils fonctionnent et pouvoir réviser l'anticipation par des constats locaux. Le classement seul ne démontre aucune amélioration du pilote. Les pertes et l'asymétrie des coûts interdisent de promouvoir automatiquement cette politique. Les résultats suivants doivent séparer une prévision de déplacement, un effet sur une autre opération et une prévision de réussite finale.
+
+<a id="memes-commandes"></a>
+## U553 à U555 · Une opération A change-t-elle l'effet de B ?
+
+**Passage de l'exemple à une question systématique.** Pour chaque préparation A, poser la même question pour chaque autre commande B. Comparer la réponse de chaque participant en autorisant d'abord la situation à changer. Puis restreindre la comparaison aux participants restés en place. Enfin exiger en plus que la matière qu'ils traverseraient soit la même. Les deux dernières restrictions testent ce qui échappe à une permission locale de déplacement.
+
+[Protocole après déplacement](evidence/U553a-protocol.json) · [Protocole après clic ou activation](evidence/U554a-protocol.json) · [Exécution et retours](../../scripts/unified/sample-motion-contrasts.mjs) · [U553](evidence/U553b-motions.json) · [U554](evidence/U554b-motions.json) · [Mesure](../../scripts/unified/changed-responses.mjs) · [Tests](../../tests/unified/changed-responses.test.mjs)
+
+**Exécution sur les 60 trajectoires admises.** Deux collections pouvant se recouper. Les 1 283 mouvements de U550 dans 29 univers. Puis les 1 216 clics ou activations, y compris les réponses apparemment silencieuses, qui remplissent les critères de disponibilité dans 24 univers. Pour chacune des directions offertes aux deux instants, mesurer B et A puis B. Un même contexte peut terminer une comparaison et en commencer une autre. Garder les observations publiques, leur empreinte et celle de l'animation visible. Contrôler la restauration de chaque départ et l'intégralité du trajet de référence. Les 674 réponses communes avec U550 coïncident.
+
+| Mesure | [Après déplacement](evidence/U553c-contrasts.json) | [Après clic ou activation](evidence/U554c-contrasts.json) |
+| --- | ---: | ---: |
+| Paires de réponses | 4 992 | 4 776 |
+| Appels B distincts, dont appels du parcours | 8 702 dont 2 104 | 7 846 dont 738 |
+| Gestes exécutés, dont annulations vérifiées | 97 382 dont 6 285 | 214 419 dont 6 518 |
+| Réponses toutes deux ordinaires | 4 912 | 4 731 |
+| Différence des pixels modifiés, couleur de départ ou d'arrivée | 4 721 | 3 896 |
+| Au moins une translation différente d'une même partie suivie | 1 438 | 1 201 |
+| Dont au moins une partie restée en place pendant A | 162 | 324 |
+| Dont centre d'arrivée inchangé | 115 | 299 |
+| Dont empreinte d'arrivée inchangée | 103 | 258 |
+| Dont empreinte balayée inchangée | 94 | 246 |
+
+[Mesures détaillées U553](evidence/U553c-contrasts.json.gz) et [U554](evidence/U554c-contrasts.json.gz). Une partie est un composant borné de couleur et de forme uniques dans chacune des quatre observations. Sa continuité est supposée. Une réapparition pourrait imiter son déplacement. Elle ne reçoit aucune identité interne. Un déplacement peut faire apparaître des modifications de pixels à un autre endroit sans que la loi de mouvement ait changé. Les résultats extraordinaires, les disparitions et les doublons ne comptent jamais comme un refus. La zone balayée désigne le masque translaté sur les positions entières du segment reliant les deux poses. Elle ignore les positions intermédiaires éventuelles hors de ce segment.
+
+### U555 · Combiner une anticipation préparée et une mémoire active dans l'épisode
+
+[Protocole](evidence/U555a-protocol.json) · [Lecteur commun](../../src/gsa/factors/movement-changes.mjs) · [Construction avant accès aux réponses](../../scripts/unified/bind-motion-changes.mjs) · [Prévisions disponibles U553](evidence/U555b-requests.json.gz) et [U554](evidence/U555c-requests.json.gz) · [Comparaison](../../scripts/unified/compare-motion-changes.mjs) · [Résultats](evidence/U555d-conditional.json) et [prévisions](evidence/U555d-conditional.json.gz) · [Tests de lecture](../../tests/unified/movement-changes.test.mjs) et [d'exclusion](../../tests/unified/compare-motion-changes.test.mjs)
+
+**Proposition.** À chaque déplacement observé, émettre une hypothèse de transformation du vecteur quand la commande change de direction. Elle reste révisable. Mémoriser pour ce participant les réussites et les refus par ensemble de matières rencontrées. Une perte de correspondance interrompt ce suivi. Une remise à zéro, une annulation ou un changement de niveau séparent deux épisodes. Pour chaque B possible, demander si le déplacement imaginé aurait eu lieu avant A et s'il peut avoir lieu après A. Les deux estimations se font juste après avoir vu la réponse de A. Séparer les cas B = A pour lesquels cette première réponse est donc déjà disponible. L'arbre appris ne reçoit que des prédicats anonymes sur la relation de la commande au dernier mouvement et sur l'apparence du terrain, avec exclusion U28 des sources apparentées. Le vote local ajoute ses observations à un poids initial de un pour cette prévision. Aucun essai alternatif local ne rentre dans la mémoire du pilote.
+
+**Couverture.** Sur 9 768 comparaisons possibles, le modèle émet 11 394 prévisions par participant dans 5 830 comparaisons. 2 622 déplacements conformes et 5 272 immobilités permettent de noter la permission. Les 1 517 déplacements différents, 1 814 pertes de correspondance, 156 crédits et treize terminaisons restent hors de la notation binaire. Les cas multiples d'une même scène sont dépendants. Privilégier la moyenne des taux de détection des deux classes, compte tenu du déséquilibre.
+
+| Prévision de mouvement après A | Réponses correctes sur 7 894 | Dont départs détectés sur 2 622 | Moyenne des taux de détection des deux classes |
+| --- | ---: | ---: | ---: |
+| Anticipation apprise dans les autres familles | 6 386 | 2 199 | 81,64 % |
+| Même anticipation et observations locales | 6 598 | 2 423 | 85,80 % |
+
+Le mélange corrige 480 prévisions binaires et en dégrade 268, un bilan de +212, +122 sans le meilleur univers. 18 univers progressent et huit reculent. Quand B est distinct de A, le gain est de 196 sur 5 951. Sous les seuls clics, 900 prévisions justes contre 920, malgré davantage de départs détectés. Cette combinaison ne peut donc pas être imposée uniformément.
+
+**Choisir l'essai.** Sur 2 499 occasions de poser plus d'une question, 529 offrent une différence binaire pour au moins un participant déjà anticipé. Choisir une direction uniformément rapporterait 191 réponses distinctives en espérance. Choisir la plus grande différence entre les deux estimations préparées en rapporte 365,67, avec mémoire locale 387,08. Les ex æquo sont partagés et chaque question non lue compte pour zéro. Lorsque A et B diffèrent, les valeurs sont 153,75, 243,58 et 265,50 sur 2 429 occasions. Il s'agit d'un classement sur des réponses mesurées, sans geste autonome ni gain de jeu. Les changements de vecteur ou de destinataire hors de la représentation initiale échappent à cette note.
+
+**Les deux évaluations masquées déjà disponibles.** [U546z](evidence/U546z-verdict.json) retrouve l'empreinte entière de U447z, 16 541 gestes. [U552z](evidence/U552z-verdict.json) paie exactement les seize gestes d'enquête supplémentaires, 16 557 gestes, 35 annulations et cinq remises à zéro. Une seule enquête déclenchée, celle du diagnostic. Les deux évaluations terminent 62 jeux et 455 niveaux après rejeu des 138 parcours, sans perte et sans nouveau jeu recevable. Conserver U447z. Les expériences U553 à U555 utilisent uniquement le corpus de développement, sans consulter de nouvel échec individuel.
