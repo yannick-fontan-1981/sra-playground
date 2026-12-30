@@ -17126,3 +17126,24 @@ Les 18 sur 20 de la sixième ligne comprennent 17 décisions déjà prises par l
 L'expérience U581 part de quatre erreurs à l'ouverture sur ZIPP quand les deux questions reposent sur des présences. Exiger un changement vers une propriété du moment de réussite ou attendre simplement une action décale toutes les quatre d'une action. Elles restent sans effet. Remplacer les mesures absolues par les mesures nouvellement apparues dans le raisonnement temporel laisse encore les descriptions de l'événement suffire à ces quatre alertes. Le total passe de 18/26 à 18/25. Avec le rôle acceptant aussi les absences, les trois contrôles restent à 18/20. Nous retenons la nécessité d'examiner quelle transformation rend le geste utile. Le simple passage du temps et un changement de la scène sont insuffisants.
 
 Les trois séries représentent 180, 163 et 88 essais natifs. Après dédoublonnage du quadruplet admission, niveau, indice et commande, 219 alternatives distinctes, une seule franchit le niveau. Les 212 répétitions ont les mêmes empreintes avant et après. Les trois examens facturent 28 809 gestes en incluant les retours et les reconstructions de préfixes. Les restaurations vérifiées comprennent 418 annulations, une réinitialisation et 12 reconstructions depuis le départ. Aucune observation du panel réservé. Pour reproduire, reprendre le cache et les images U577, lancer `scripts/unified/occasion-evaluation.mjs <cache> <images> <prévisions.json.gz>` sans option, avec `factorial` puis avec `acquired`. Pour chaque fichier lancer `scripts/unified/criterion-native.mjs <parcours U573f> <réponses.json.gz> <prévisions.json.gz>`. La fonction `score` contrôle l'association entre demandes et réponses.
+
+<a id="reprise-u576z"></a>
+## U576h–i et U576z · Verdict de la reprise par effet
+
+[Quatre conditions et témoin des admissions](evidence/U576i-native.json.gz) · [Évaluation masquée](evidence/U576z-verdict.json) · [Témoin U447z rejoué](evidence/U573z-verdict.json) · [Examinateur des admissions](../../scripts/unified/functional-comparison.mjs).
+
+Un plan propose une continuation et une propriété terminale. Le moteur construit une partie de remplacement à partir des transitions du simulateur de cet épisode puis essaie la suite. Les transitions non justifiées, les changements qui ne raccourcissent pas la solution et les états dont la continuation échoue ne suffisent pas. Ces tests disent si le plan peut être modifié une fois disponible. La perception du but reste à la charge de la compétence qui a proposé ce plan.
+
+| Condition sur les 60 admissions | Gestes natifs | Plus courts | Plus longs | Identiques | Réductions simulées | CPU mesuré en secondes |
+|---|---:|---:|---:|---:|---:|---:|
+| Trajectoires U573f | 10 594 | 0 | 0 | 60 | — | 2 334,1 |
+| U576i passif | 10 594 | 0 | 0 | 60 | 49 | 1 975,2 |
+| U576g même état imposé | 10 594 | 0 | 0 | 60 | 0 | 2 352,5 |
+| U576h omission seule | 10 567 | 10 | 1 | 49 | 41 | 1 853,7 |
+| U576e fonction conservée | 10 559 | 11 | 1 | 48 | 49 | 2 011,2 |
+
+Les cinq séries ont chacune 400 franchissements confirmés. Le témoin de cette cohorte est U573f, les quatre éditions expérimentales sont issues de 6ab4d5b5e. L'omission économise 27 gestes. La possibilité d'insérer de nouveaux gestes en apporte huit de plus, deux sur HDL2, quatre sur SS06 et deux sur SS10. Les 49 gestes de réduction annoncés par les simulateurs deviennent 35 dans le jeu. Trois démentis ont été reçus après engagement. Le surcoût de cinq gestes sur SS08 est conservé au bilan. Les temps des exécutions concurrentes ne permettent pas d'établir un gain de vitesse.
+
+**Sur les 138 jeux**, `counted-factoredreturneffect` termine 62 jeux et 455 niveaux sur 931. Les 138 scores sont identiques à U447z. 16 499 gestes vérifiés, 42 de moins, dont 27 annulations et cinq réinitialisations sur le total du parcours. 3 388,1 s CPU avec mesures contre 3 828,8 s pour la reproduction du témoin et 3 223,7 s dans l'archive U447z. 161 demandes, 22 plans installés, 20 différences exécutées, 17 crédits et quatre contradictions enregistrés par le mécanisme. 221 532 projections, 276 229 réutilisations, 151 limites de recherche atteintes, maximum 4 096 propositions. Le total des crédits après intervention n'est pas un nombre de niveaux acquis grâce à elle.
+
+Le mécanisme change des décisions et réduit le nombre de gestes. La résolution supplémentaire reste à zéro, aucune régression de score, 0/10 nouvelle admission. La suite vérifie si les lois alternatives encore crédibles peuvent écarter la régression de coût sans perdre les économies. U447z reste le pilote de référence.
