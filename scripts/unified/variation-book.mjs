@@ -145,8 +145,17 @@ export function detail(row,variation,side){
     constant:c.constant,measure:c.readout,tests,study,binding,observedInPlay:null};
 }
 
-export function examineBook(keys){
-  const book=subjects(),ideas=patterns(keys);
+// Published ledgers use the exact ordered set of contracts recorded when
+// they were built. A fresh run uses every admission, including later ones.
+export function archivedSubjects(ids){
+  const all=subjects();
+  assert(Array.isArray(ids)&&ids.length>0&&ids.length<=all.length);
+  const bound=all.slice(0,ids.length);
+  assert.deepEqual(bound.map(t=>t.id),ids,'Archived enrollment order changed');
+  return bound;
+}
+export function examineBook(keys,book=subjects()){
+  const ideas=patterns(keys);
   const field=[...new Set(ideas.map(t=>t.key))];
   // Do not run a million identical controls. Share the exact law tests
   // and method checks, then bind every individual context and response.
@@ -191,7 +200,8 @@ if(import.meta.main){
     if(mode)assert.match(name,/^U\d+[a-z]*$/);
     const file='docs/unified/evidence/'+name+'-variations.json.gz';
     const ref=mode==='--check'?JSON.parse(gunzipSync(readFileSync(file))):undefined;
-    const result=examineBook(ref?.fields??(args.length?args:undefined));
+    const result=examineBook(ref?.fields??(args.length?args:undefined),
+      ref?archivedSubjects(ref.matrix.map(t=>t.id)):undefined);
     if(mode==='--save')writeFileSync(file,gzipSync(JSON.stringify(result)),{flag:'wx'});
     if(ref)assert.equal(digest(result),digest(ref));
     console.log({authored:result.authored,initial:result.initial,total:result.total,digest:digest(result)});

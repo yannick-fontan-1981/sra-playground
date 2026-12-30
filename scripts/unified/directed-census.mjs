@@ -90,7 +90,15 @@ export function census(book=lessons()){
 }
 if(import.meta.main){
   const [mode,name]=process.argv.slice(2);
-  const result=census();
+  let book=lessons();
+  if(mode==='--check'){
+    assert.match(name,/^U\d+[a-z]*$/);
+    const prev=JSON.parse(gunzipSync(readFileSync('docs/unified/evidence/'+name+'-directions.json.gz')));
+    assert(prev.nodes.length>0&&prev.nodes.length%2===0&&prev.nodes.length<=book.length*2);
+    book=book.slice(0,prev.nodes.length/2);
+    assert.deepEqual(prev.nodes.map(t=>t.id),book.flatMap(t=>[t.id+'M',t.id+'P']));
+  }
+  const result=census(book);
   console.log(JSON.stringify(result.stats));
   if(mode){
     assert.match(name,/^U\d+[a-z]*$/);

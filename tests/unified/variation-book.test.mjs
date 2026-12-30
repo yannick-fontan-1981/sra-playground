@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {mechanisms,response,cells,trialSequence,nextControl} from '../../src/gsa/factors/variation-programs.mjs';
-import {patterns,criteria,criterion,subjects,methodTest,lawTest,detail,examineBook} from '../../scripts/unified/variation-book.mjs';
+import {archivedSubjects,patterns,criteria,criterion,subjects,methodTest,lawTest,detail,examineBook} from '../../scripts/unified/variation-book.mjs';
 
 test('all coupled binary laws have two effective factors and distinct signed interactions',()=>{
   const codes=Object.keys(mechanisms);
@@ -32,7 +32,10 @@ test('recover even simple rivals without the answer, treat blocked or absent rea
 });
 test('individual model and principle cards keep one idea and four separate counterfactual controls',()=>{
   const book=subjects(),ideas=patterns();
-  assert.equal(book.length*2,428);
+  const archive=archivedSubjects(book.slice(0,214).map(x=>x.id));
+  assert.equal(archive.length*2,428);
+  assert.equal(book.length*2,452);
+  assert.throws(()=>archivedSubjects([book[1].id,book[0].id]));
   for(const r of book)methodTest(r);
   for(const v of ideas){
     assert.equal(cells.map(([a,b])=>response(v.bits,a,b)).join(''),v.bits);
@@ -52,8 +55,11 @@ test('individual model and principle cards keep one idea and four separate count
 test('the initial denominator is explicitly frozen and excludes extensions',()=>{
   const snapshot=examineBook(['temporality']);
   assert.equal(snapshot.initial.applications,41400);
-  assert.equal(snapshot.total.applications,42800);
-  assert.equal(snapshot.total.conditions,171200);
+  const prior=examineBook(['temporality'],subjects().slice(0,214));
+  assert.equal(prior.total.applications,42800);
+  assert.equal(prior.total.conditions,171200);
+  assert.equal(snapshot.total.applications,45200);
+  assert.equal(snapshot.total.conditions,180800);
   assert(snapshot.matrix.every(t=>t.ideasPerSide===100&&t.conditionsPerSide===400));
 });
 

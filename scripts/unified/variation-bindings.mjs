@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
-import {subjects,patterns} from './variation-book.mjs';
+import {archivedSubjects,subjects,patterns} from './variation-book.mjs';
 import {bindRelation,transportOutcome} from '../../src/gsa/factors/relation-transport.mjs';
 import {reconsider} from '../../src/gsa/factors/contrast-experiments.mjs';
 import {observe} from '../../src/gsa/factors/variations/collection.mjs';
@@ -168,9 +168,10 @@ if(import.meta.main){
   const [mode,tag]=process.argv.slice(2);
   if(mode)assert.match(tag,/^U\d+[a-z]+$/);
   const path='docs/unified/evidence/'+tag+'-bindings.json.gz';
-  const report=campaign();
+  const ref=mode==='--check'?JSON.parse(gunzipSync(readFileSync(path))):undefined;
+  const report=campaign(ref?archivedSubjects(Object.keys(ref.rows)):undefined);
   if(mode==='--save')writeFileSync(path,gzipSync(JSON.stringify(report)),{flag:'wx'});
-  else if(mode==='--check')assert.deepEqual(JSON.parse(gunzipSync(readFileSync(path))),report);
+  else if(mode==='--check')assert.equal(digest(report),digest(ref));
   else assert.equal(mode,undefined);
   console.log(JSON.stringify({all:report.all,primary:report.primary,challenges:report.challenges,hash:digest(report)}));
 }

@@ -10,7 +10,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Aucune proportion de la généralité totale n’est connue.** On peut rouvrir un couple, le combiner à d’autres ou ajouter une dimension. Les inventaires et expériences bornés ci-dessous ont chacun leur unité. Leur épuisement ne clôt pas la recherche.
 
-**Registre U344a** · [Détail des réponses, croisements et fonctions exercées](evidence/U344a-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
+**Registre U448e** · [Détail des réponses, croisements et fonctions exercées](evidence/U448e-questions.json.gz) · [Attributions relues](distillation/codex-questions.json) · [Formulation des quatorze questions](#elargissement)
 
 **Candidat intégral [U340z](evidence/U340z-verdict.json)** · 61 / 138 jeux, 447 / 931 niveaux et 16028 gestes. Référence [U313z](evidence/U313z-verdict.json) avec 61 / 138 jeux, 447 / 931 niveaux et 16028 gestes. Aucune perte de jeu ou de niveau. Aucune nouvelle admission.
 
@@ -39,25 +39,25 @@ Le dénominateur compte les familles dont l’essai porte explicitement sur la q
 
 </details>
 
-Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 7 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 214 couples. Pour 214 d’entre eux, dont 207 historiques, les deux tests ont exercé leur fonction annoncée.
+Sur les 207 couples historiques, 2051 contrastes sont séparés, 212 aboutissent à une égalité, 0 sont illisibles et 635 n’ont pas deux réponses à comparer. Les 19 ajouts ultérieurs n’ont pas participé à cette expérience. Le suivi du code porte sur 226 couples. Pour 226 d’entre eux, dont 207 historiques, les deux tests ont exercé leur fonction annoncée.
 
-Parmi les 2898 liens possibles avec une question de ce registre, 488 sont documentés côté modèle et 523 côté principe. Les deux côtés traitent la même question dans 163 cas. Ces liens comptent des questions traitées explicitement dans les essais du code. Les 7 familles ajoutées sont isolées dans leur propre colonne.
+Parmi les 2898 liens possibles avec une question de ce registre, 488 sont documentés côté modèle et 523 côté principe. Les deux côtés traitent la même question dans 163 cas. Ces liens comptent des questions traitées explicitement dans les essais du code. Les 19 familles ajoutées sont isolées dans leur propre colonne.
 
-| Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | M / P / les deux sur 207 | M / P / les deux sur 7 | Croisements simulés / en jeu |
+| Question | Contrastes | Formes | Égaux | Sans paire | Réfutations / couples éprouvés | M / P / les deux sur 207 | M / P / les deux sur 19 | Croisements simulés / en jeu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Abstraction | 207 | 104 | 0 | 0 | — | 26 / 1 / 0 | 0 / 0 / 0 | 0 / 0 |
-| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 16 / 38 / 8 | 2 / 1 / 1 | 0 / 1 |
-| Quantification | 207 | 118 | 0 | 0 | — | 53 / 22 / 14 | 4 / 0 / 0 | 3 / 0 |
-| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 23 / 16 / 2 | 2 / 0 / 0 | 0 / 0 |
-| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 6 / 41 / 5 | 0 / 0 / 0 | 0 / 0 |
-| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 49 / 62 / 18 | 2 / 3 / 1 | 1 / 0 |
-| Décomposition | 207 | 37 | 0 | 0 | — | 65 / 22 / 6 | 0 / 0 / 0 | 1 / 0 |
-| Conditionnalité | 207 | 104 | 0 | 0 | — | 66 / 101 / 32 | 3 / 6 / 3 | 2 / 0 |
-| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 93 / 81 / 54 | 1 / 1 / 0 | 5 / 0 |
-| Variabilité | 179 | 78 | 0 | 28 | — | 25 / 14 / 2 | 0 / 0 / 0 | 1 / 0 |
-| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 7 / 87 / 4 | 0 / 0 / 0 | 0 / 0 |
-| Échelle | 82 | 54 | 0 | 125 | — | 24 / 4 / 3 | 0 / 0 / 0 | 0 / 0 |
-| Transposition | 207 | 104 | 0 | 0 | — | 24 / 15 / 10 | 0 / 2 / 0 | 1 / 0 |
+| Abstraction | 207 | 104 | 0 | 0 | — | 26 / 1 / 0 | 2 / 0 / 0 | 0 / 0 |
+| Substitution | 200 | 78 | 0 | 7 | 200 / 204 | 16 / 38 / 8 | 4 / 2 / 2 | 0 / 1 |
+| Quantification | 207 | 118 | 0 | 0 | — | 53 / 22 / 14 | 6 / 0 / 0 | 3 / 0 |
+| Réciprocité | 77 | 55 | 0 | 130 | 77 / 144 | 23 / 16 / 2 | 4 / 0 / 0 | 0 / 0 |
+| Inversion | 112 | 31 | 95 | 0 | 143 / 207 | 6 / 41 / 5 | 1 / 0 / 0 | 0 / 0 |
+| Composition | 28 | 19 | 0 | 179 | 28 / 38 | 49 / 62 / 18 | 2 / 10 / 1 | 1 / 0 |
+| Décomposition | 207 | 37 | 0 | 0 | — | 65 / 22 / 6 | 2 / 0 / 0 | 1 / 0 |
+| Conditionnalité | 207 | 104 | 0 | 0 | — | 66 / 101 / 32 | 6 / 12 / 5 | 2 / 0 |
+| Temporalité | 41 | 15 | 0 | 166 | 41 / 50 | 93 / 81 / 54 | 2 / 6 / 1 | 5 / 0 |
+| Variabilité | 179 | 78 | 0 | 28 | — | 25 / 14 / 2 | 1 / 1 / 0 | 1 / 0 |
+| Contrôlabilité | 90 | 43 | 117 | 0 | 90 / 207 | 7 / 87 / 4 | 1 / 2 / 1 | 0 / 0 |
+| Échelle | 82 | 54 | 0 | 125 | — | 24 / 4 / 3 | 4 / 0 / 0 | 0 / 0 |
+| Transposition | 207 | 104 | 0 | 0 | — | 24 / 15 / 10 | 3 / 4 / 2 | 1 / 0 |
 | Récursivité | 207 | 104 | 0 | 0 | — | 11 / 19 / 5 | 0 / 1 / 0 | 0 / 1 |
 
 Une forme désigne les deux vecteurs de sortie, à translation, unité positive et permutation des deux propositions près. Des explications différentes peuvent partager une forme. Pour 201 des 207 couples comparables, abstraction et transposition ont produit la même forme. Ne pas additionner les questions pour compter des inventions.
@@ -130,8 +130,10 @@ Les 7 expériences construites dans [le banc de croisements](../../scripts/unifi
 | [U340u](evidence/U340u-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U340z](evidence/U340z-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
 | [U340m](evidence/U340m-verdict.json) | 61 / 138 | 447 / 931 | 16028 | 0 / 0 | 0 |
+| [U350p](evidence/U350p-verdict.json) | 61 / 138 | 448 / 931 | 16036 | 0 / 0 | 0 |
+| [U442z](evidence/U442z-verdict.json) | 62 / 138 | 454 / 931 | 16533 | 0 / 0 | 0 |
 
-Depuis la racine, `node scripts/unified/codex-review.mjs --pair U344a W016` lit un dossier, `--check U344a` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
+Depuis la racine, `node scripts/unified/codex-review.mjs --pair U448e W016` lit un dossier, `--check U448e` rejoue les tests à la révision du registre. Pour une nouvelle vague, conserver les anciens relevés, ajouter les axes justifiés, puis lancer `--save Uxxx U264z …` avec les verdicts à comparer.
 
 <!-- /codex-questions -->
 
@@ -14300,3 +14302,37 @@ Sur 779 comparaisons qui distinguent deux changements de crédit, l’addition d
 **Essai prospectif gelé.** Deux variantes de la politique d’U442z. [La première](../../src/gsa/factors/credit-agreement.mjs), `creditmatch`, propose un geste ordinaire à la place d’un autre si son rôle et son contexte concordent avec les succès antérieurs. Le gagnant doit être unique, dépasser les exemples négatifs effectivement joués et laisser en place les trajets, les expériences en cours et les conclusions prioritaires. `creditagreement` exige de plus que la préparation observée favorise ce choix davantage que le choix initial. Les annulations et redémarrages interrompent le lien immédiat. Ils conservent les exemples d’épisodes passés. En cours de partie, un geste sans crédit n’est un contre-exemple que pour la réussite immédiate. Les contrôles hors panel ne valent aucune victoire nouvelle.
 
 **Vérifications locales.** Les 550 tests retenus passent. Avec la double condition, les trois premiers témoins conservent leurs 21 niveaux en 173 gestes et le cas de développement ouvert ses 6 niveaux en 524 gestes. Les 697 gestes sont rejoués nativement. Les essais masqués doivent mesurer le nombre de propositions réellement appliquées, les gains, les pertes et le coût.
+
+<a id="controle-des-choix"></a>
+### U448 · Quand le volume des variations cache la répétition d’un choix
+
+**Registre actuel.** Les [interventions](../../tests/unified/expansion-interventions.test.mjs), [relations modifiables](../../tests/unified/expansion-relationships.test.mjs) et [placements](../../tests/unified/expansion-placements.test.mjs) ajoutent 24 contrôles à la grille. Exemples vérifiés en dehors du cas initial, la largeur de la lacune à traverser varie avec la longueur du support, le premier retour visuel d’un cycle peut tromper, une association reste indécidable si deux destinataires demeurent compatibles. [501 vérifications](evidence/U448e-expansion.json). Chacun des 226 modèles et des 226 principes dispose d’un contrôle qui [exerce la fonction déclarée](evidence/U448e-questions.json.gz). 371 fonctions ou constructeurs distincts, 207 couples historiques, 7 puis 12 extensions. Un constructeur exercé ne prouve pas l’usage de sa décision dans le pilote.
+
+**Deux épreuves différentes.** Le [catalogue](evidence/U448g-variations.json.gz) propose 100 variations pour chacune des 14 questions. Elles sont partagées par les 226 sujets. 316 400 applications côté modèle et autant côté principe, soit 632 800 applications et 2 531 200 conditions symboliques. Chaque proposition conserve une lecture positive et une lecture concurrente. Le [contrôle de liaison](evidence/U448g-bindings.json.gz) teste le sens direct et le sens inverse du même couple. Dans le tableau, M et P comptent les fiches dont un test de fonction vérifie spécifiquement l’axe, « ensemble » leur intersection. Les trois dernières colonnes dénombrent des liaisons construites, par question sur 22 600. « Direct » signifie que l’intervention choisie fait varier la conséquence de la relation liée. « Inverse » indique que les réponses de la fiche peuvent être distinguées par la mesure. Aucun de ces comptes ne mesure le nombre de stratégies distinctes en partie.
+
+| Question | M / 226 | P / 226 | Ensemble | Liaisons | Direct | Inverse | Deux sens |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Abstraction | 28 | 1 | 0 | 22600 | 22600 | 19662 | 19662 |
+| Substitution | 20 | 40 | 10 | 22600 | 22600 | 18758 | 18758 |
+| Quantification | 59 | 22 | 14 | 22600 | 22600 | 21696 | 21696 |
+| Réciprocité | 27 | 16 | 2 | 22600 | 22600 | 19888 | 19888 |
+| Inversion | 7 | 41 | 5 | 22600 | 22600 | 18984 | 18984 |
+| Composition | 51 | 72 | 19 | 22600 | 22600 | 20114 | 20114 |
+| Décomposition | 67 | 22 | 6 | 22600 | 22600 | 21244 | 21244 |
+| Conditionnalité | 72 | 113 | 37 | 22600 | 22600 | 17176 | 17176 |
+| Temporalité | 95 | 87 | 55 | 22600 | 22600 | 19436 | 19436 |
+| Variabilité | 26 | 15 | 2 | 22600 | 22600 | 19888 | 19888 |
+| Contrôlabilité | 8 | 89 | 5 | 22600 | 22600 | 18984 | 18984 |
+| Échelle | 28 | 4 | 3 | 22600 | 22600 | 21018 | 21018 |
+| Transposition | 27 | 19 | 12 | 22600 | 22600 | 21922 | 21922 |
+| Récursivité | 11 | 20 | 5 | 22600 | 21922 | 19662 | 19436 |
+
+**Résultat critique.** Le [contrôle des choix](../../scripts/unified/intervention-profiles.mjs) compare les deux interventions sélectionnées pour chaque proposition aux deux échelles et sous les deux polarités. Les profils sont [identiques sur 213 fiches](evidence/U448j-choice-profiles.json), les 13 qui mobilisent la reprise partagent le second profil. Une fois conservée seulement la disponibilité d’un test, il reste un profil unique. Dans l’autre sens, les 1 400 propositions ne donnent que 22 vecteurs de choix différents sur les 226 fiches. Les tests adverses enregistrés ne changent pas le nombre de groupes de fiches. Ce diagnostic porte sur les indices des expériences. Les conséquences, l’éligibilité des gestes en situation et les trajectoires peuvent varier.
+
+**Origine dans le code.** [predictControls](../../src/gsa/factors/variation-interventions.mjs) transmet la valeur binaire du critère à une alternative sur deux. [distinguish](../../src/gsa/factors/contrast-experiments.mjs) recherche souvent la première distinction. Si toute alternative change la réponse, cette représentation masque précisément *ce qui* a changé, *pour quel destinataire*, *dans quel état* et *avec quelle utilité pour la suite*. La correspondance des deux profils avec les méthodes est observée. Elle ne démontre pas que cette réduction explique à elle seule les échecs autonomes.
+
+**Autre restriction mesurée.** Le [recensement dirigé](evidence/U448g-directions.json.gz) éprouve 204 304 couples ordonnés d’unités, dont 977 liens directs, 26 486 liaisons indirectes seules et 176 841 sans liaison dans ces exemples finis. Parmi 51 076 paires principe → principe, 49 034 ont des rôles qui ne s’enchaînent pas directement, 1 293 des formats distincts, 662 des prémisses incompatibles, 30 une sortie constante. Des 87 restantes, 50 n’ont qu’une branche reliée, 6 gardent le même résultat et une seule, W126P → W132P, change de résultat entre deux transmissions attestées. L’expérience [demande](../../src/gsa/factors/dual-composition.mjs) que la valeur du premier réponde littéralement à l’entrée connue du second. Elle ignore notamment la possibilité d’envoyer au second une condition à obtenir, un désaccord à départager ou une décision à préparer.
+
+**Prochaine hypothèse.** Partir de la différence qui changerait la suite. Conserver les effets détaillés de la première action. Chercher une action susceptible de rendre la distinction observable et utile, comparer au geste courant, prévoir la réponse attendue et celle qui réfuterait le lien, puis contrôler le résultat public. Une diversité accrue de choix n’a de valeur que si les choix répondent mieux au problème. Les actes de développement sont séparés du panel masqué.
+
+**Reproductibilité.** U271a, U272h, U295a et les trois nouveaux registres U448g ont été recalculés et vérifiés. L’ancien rapport interactif reste attaché à U344a, aux 214 couples et au choix historique de 360 000 compositions pour lesquels il possède des mesures. Les 12 nouvelles fiches n’héritent d’aucun de ces résultats. Le registre actif et les commandes de calcul sans archive prennent en compte les 226 entrées pour les variations et les contrôles de liaison.

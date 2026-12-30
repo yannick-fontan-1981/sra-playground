@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {gzipSync,gunzipSync} from 'node:zlib';
-import {subjects,patterns,axes,criterion} from './variation-book.mjs';
+import {archivedSubjects,patterns,axes,criterion} from './variation-book.mjs';
 import {demonstrate} from '../../src/gsa/factors/variation-links.mjs';
 
 export const LIMIT=360000;
@@ -43,7 +43,8 @@ const match=(s,book)=>{
 export function loadTransmission(){
   return JSON.parse(readFileSync(path,'utf8'));
 }
-export function catalogue({book=subjects(),ideas=patterns(),transmission=loadTransmission()}={}){
+// A selection is defined over its reviewed transmission contracts.
+export function catalogue({transmission=loadTransmission(),book=archivedSubjects(Object.keys(transmission.bindings)),ideas=patterns()}={}){
   const {types,bindings}=transmission;
   assert.equal(Object.keys(bindings).length,book.length);
   const map=new Map(ideas.map(t=>[number(t),t]));

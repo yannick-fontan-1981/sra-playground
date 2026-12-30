@@ -6,7 +6,7 @@ import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {reviewExceptions} from './variation-exceptions.mjs';
 import {questionGroups,contrasts,interactions,familyCandidate,compareUnitSteps} from './review-subsets.mjs';
-import {subjects,questions,patterns,lawTest} from './variation-book.mjs';
+import {archivedSubjects,questions,patterns,lawTest} from './variation-book.mjs';
 import {transportOutcome} from '../../src/gsa/factors/relation-transport.mjs';
 import {prepareIntervention} from '../../src/gsa/factors/variation-interventions.mjs';
 import {review as codingReview,slim} from './variation-coding.mjs';
@@ -226,7 +226,10 @@ export function routeTable(review,tag){
   return {tag,entries:result.entries};
 }
 export function packet(){
-  const book=subjects();
+  // The dashboard joins specific frozen meter and decision campaigns.
+  // Do not silently treat a newly admitted card as part of those runs.
+  const edition='U344a';
+  const book=archivedSubjects(evidence(edition,'questions').rows.map(t=>t.id));
   const ideas=patterns();
   const bindings=book.map(r=>({id:r.id,origin:r.origin,initial:r.initial,
     title:r.description,m:r.model,p:r.principle,c:r.context,contract:r.contract,
@@ -235,7 +238,7 @@ export function packet(){
   const spans=Object.fromEntries(axes.map((axis,i)=>[i,ideas.filter(t=>t.axis===i)]));
   const fields=axes.filter((t,i)=>spans[i].length);
   const structures=Object.fromEntries([...new Set(ideas.map(t=>t.bits))].map(k=>[k,lawTest(k)]));
-  const review=scopeOf(book);
+  const review=scopeOf(book,edition);
   const releases=review.panels.map(tag=>{
     const {source,policy,totals,lostLevels,lostGames,candidates}=evidence(tag);
     return {tag,source,policy,...totals,lostGames,lostLevels,new:candidates.length};

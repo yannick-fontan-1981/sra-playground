@@ -212,5 +212,17 @@
   "W211": {"M":{"entry":"factors/participant-outcomes#bindOutcomes","axes":["substitution","conditionality"]},"P":{"entry":"factors/participant-plans#composeMotion","axes":["composition","conditionality"]}},
   "W212": {"M":{"entry":"factors/participant-motion#satisfied","axes":["quantification","composition"]},"P":{"entry":"factors/participant-revision#repairMotion","axes":["conditionality","recursion"]}},
   "W213": {"M":{"entry":"factors/role-field#compileField","axes":["reciprocity","conditionality"]},"P":{"entry":"factors/participant-revision#repairMotion","axes":["conditionality","transposition"]}},
-  "W214": {"M":{"entry":"factors/participant-motion#satisfied","axes":["quantification","composition"]},"P":{"entry":"factors/participant-plans#composeMotion","axes":["composition","conditionality"]}}
+  "W214": {"M":{"entry":"factors/participant-motion#satisfied","axes":["quantification","composition"]},"P":{"entry":"factors/participant-plans#composeMotion","axes":["composition","conditionality"]}},
+  "W215": {"M":{"entry":"factors/intervention-field#identifyReceiver","axes":["scale","transposition"]},"P":{"entry":"factors/domain-transfer#Boundaries","axes":["conditionality","transposition"]}},
+  "W216": {"M":{"entry":"factors/intervention-field#consequence","axes":["reciprocity","conditionality"]},"P":{"entry":"factors/intervention-field#problemOf","axes":["composition","conditionality"]}},
+  "W217": {"M":{"entry":"factors/instrument-discovery#markedPlaces","axes":["abstraction","quantification"]},"P":{"entry":"factors/instrument-discovery#investigateVisit","axes":["composition","temporality"]}},
+  "W218": {"M":{"entry":"factors/role-substitution#alternativesOf","axes":["substitution","quantification"]},"P":{"entry":"factors/role-substitution#means","axes":["composition","conditionality"]}},
+  "W219": {"M":{"entry":"factors/observed-channels#inferOrbit","axes":["temporality","variability"]},"P":{"entry":"factors/observed-channels#conditioned","axes":["temporality","conditionality"]}},
+  "W220": {"M":{"entry":"factors/conditional-means#combinedConsequences","axes":["decomposition","conditionality"]},"P":{"entry":"factors/conditional-means#examine","axes":["composition","conditionality"]}},
+  "W221": {"M":{"entry":"factors/controlled-relations#controlledRelations","axes":["substitution","reciprocity"]},"P":{"entry":"factors/variable-participants#reviseRelations","axes":["substitution","temporality"]}},
+  "W222": {"M":{"entry":"factors/participation-change#changeInParticipation","axes":["inversion","controllability"]},"P":{"entry":"factors/participant-support#MovingSupport","axes":["composition","controllability"]}},
+  "W223": {"M":{"entry":"factors/contact-alignment#pairedCues","axes":["abstraction","transposition"]},"P":{"entry":"factors/instrument-conditions#surveyNext","axes":["controllability","temporality"]}},
+  "W224": {"M":{"entry":"factors/relative-alignment#enclosedBy","axes":["scale","conditionality"]},"P":{"entry":"factors/indirect-move#situatedRoute","axes":["composition","variability"]}},
+  "W225": {"M":{"entry":"factors/movable-conditions#symmetryOf","axes":["transposition","scale"]},"P":{"entry":"factors/placement-plan#placementPlan","axes":["composition","transposition"]}},
+  "W226": {"M":{"entry":"factors/placement-control#readPlacement","axes":["decomposition","scale"]},"P":{"entry":"factors/placement-control#PlacementControl","axes":["conditionality","temporality"]}}
 }
