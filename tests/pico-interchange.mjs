@@ -91,6 +91,45 @@ test('Isolated hub generation exports the actual ranked positions and directiona
   assert.equal(io.events.length, 0);
 });
 
+test('A time slice retains the approach budget across the four Festival rankings', () => {
+  for (const [festx, stored] of [
+    ['B', 144],
+    ['D', 143],
+    ['E', 143],
+    ['F', 144],
+  ]) {
+    const out = search(sandbox(), {
+      strategy: 'hub-pull',
+      trace: true,
+      festx,
+      nodes: 500,
+      'no-meet': true,
+      'hub-race': false,
+      'lane-revive': false,
+      'festb-unit': 20000,
+    });
+    const back = out.stats.portfolio['hub-pull'],
+      fwd = out.stats.portfolio['hub-pull-fwd'];
+    assert.deepEqual([out.reason, out.stats.stored, out.nodes_expanded], ['festb ended', 0, 500]);
+    assert.deepEqual([back.nodes, fwd.nodes, fwd.stored, fwd.extra.runs], [500, 500, stored, 1]);
+    assert.deepEqual(back.extra.cfg_end, ['festb ended']);
+  }
+});
+test('The generator alias keeps its public name and records its ranking separately', () => {
+  const out = search(sandbox(), {
+    strategy: 'hub',
+    'hub-gen-only': true,
+    trace: true,
+    'lane-revive': false,
+    nodes: 500,
+  });
+  const r = out.stats.portfolio;
+  assert.deepEqual([out.strategy, out.reason, r.hub.nodes, out.stats.stored], ['hub', 'hub ended', 0, 0]);
+  assert.deepEqual(r.hub.extra.cfg_end, ['hub ended']);
+  assert.equal(r['hub-gen-fwd'].extra.hubgen_gen_expanded, 500);
+  assert.equal(r['hub-gen-fwd'].extra.hub_list, null);
+  assert.equal(r['hub-gen-fwd'].extra.hubgen_gen_nodes, 678);
+});
 test('Optional reverse and full measurements are local to the requested run', () => {
   const io = sandbox();
   const opts = { strategy: 'reverse', nodes: 500, 'lane-revive': false };
@@ -113,6 +152,9 @@ test('Strata export and TFWD diagnostics preserve component, board and plan unde
   });
   assert.equal(r.solved, false);
   assert.equal(r.nodes_expanded, 100);
+  assert.equal(r.reason, 'hub-strata done');
+  assert.equal(r.stats.stored, 0);
+  assert.equal(r.stats.portfolio['hub-strata'].nodes, 0);
   const rows = readTargets(game, io.read('clusters'));
   assert.ok(rows.length > 3);
   assert.match(rows[0].header, /^HUB strata=base k=0 sig=0 /);
@@ -137,6 +179,15 @@ test('Strata export and TFWD diagnostics preserve component, board and plan unde
     'hub-line': 'chain',
   });
   assert.equal(probe.solved, false);
+  assert.equal(probe.reason, 'tfwd done');
+  assert.equal(probe.stats.portfolio.tfwd.end, '');
+  const char = search(io, {
+    strategy: 'tfwd',
+    'target-file': 'clusters',
+    'target-index': 0,
+    'hub-char': true,
+  });
+  assert.deepEqual([char.solved, char.reason, char.nodes_expanded], [false, 'char only', 0]);
   assert.match(io.events[0], /^HUBWALLDIFF 0$/);
   const summary = JSON.parse(io.events[1].slice(5));
   assert.equal(summary.header, rows[0].header);

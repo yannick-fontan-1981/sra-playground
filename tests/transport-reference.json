@@ -483,6 +483,76 @@
         [1,"timeout",3071,2048,2048,0,0,-1,347,93,"0a36223303b31b57ac93737576bbf21d68154989516e42b0fc0201dc06a586f7"],
         [17,"solved",10984,3816,3817,0,0,-1,838,181,"3477048e6010b5ee046ee1ed664a05d55879b6be7af7eae293e6d2db86bd63a1"]
       ]
+    },
+    {
+      "name": "hub-pull-b",
+      "flags": ["-nodes","500","-strategy","hub-pull","-no-meet","-lane-revive=false","-hub-race=false","-festx","B","-festb-unit","20s","-t","3"],
+      "fields": ["hub-pull-fwd.nodes","hub-pull-fwd.stored","hub-pull-fwd.h0","hub-pull-fwd.best_h","hub-pull-fwd.best_packed","hub-pull-fwd.extra.cells","hub-pull-fwd.extra.max_cell_queue","hub-pull-fwd.extra.retarget_runs"],
+      "checks": [
+        [1,"timeout",500,500,251,3,1,2,0,0,null,500,144,3,3,5,7,41,1],
+        [13,"timeout",500,500,278,2,1,2,0,0,null,500,156,1,1,5,4,57,1],
+        [17,"timeout",500,500,218,3,3,1,0,0,null,500,137,11,7,6,9,86,1]
+      ]
+    },
+    {
+      "name": "hub-pull-d",
+      "flags": ["-nodes","500","-strategy","hub-pull","-no-meet","-lane-revive=false","-hub-race=false","-festx","D","-festb-unit","20s","-t","3"],
+      "fields": ["hub-pull-fwd.nodes","hub-pull-fwd.stored","hub-pull-fwd.h0","hub-pull-fwd.best_h","hub-pull-fwd.best_packed","hub-pull-fwd.extra.cells","hub-pull-fwd.extra.max_cell_queue","hub-pull-fwd.extra.retarget_runs"],
+      "checks": [
+        [1,"timeout",500,500,254,3,1,2,0,0,null,500,143,3,3,4,5,35,1],
+        [13,"timeout",500,500,281,2,1,2,0,0,null,500,161,1,1,6,5,64,1],
+        [17,"timeout",500,500,224,3,3,2,0,0,null,500,169,11,7,5,7,112,1]
+      ]
+    },
+    {
+      "name": "hub-pull-e",
+      "flags": ["-nodes","500","-strategy","hub-pull","-no-meet","-lane-revive=false","-hub-race=false","-festx","E","-festb-unit","20s","-t","3"],
+      "fields": ["hub-pull-fwd.nodes","hub-pull-fwd.stored","hub-pull-fwd.h0","hub-pull-fwd.best_h","hub-pull-fwd.best_packed","hub-pull-fwd.extra.cells","hub-pull-fwd.extra.max_cell_queue","hub-pull-fwd.extra.retarget_runs"],
+      "checks": [
+        [1,"timeout",500,500,254,3,1,2,0,0,null,500,143,3,3,4,5,35,1],
+        [13,"timeout",500,500,274,2,1,2,0,0,null,500,156,1,1,5,4,57,1],
+        [17,"timeout",500,500,184,3,3,1,0,0,null,500,165,11,7,6,6,137,1]
+      ]
+    },
+    {
+      "name": "hub-pull-f",
+      "flags": ["-nodes","500","-strategy","hub-pull","-no-meet","-lane-revive=false","-hub-race=false","-festx","F","-festb-unit","20s","-t","3"],
+      "fields": ["hub-pull-fwd.nodes","hub-pull-fwd.stored","hub-pull-fwd.h0","hub-pull-fwd.best_h","hub-pull-fwd.best_packed","hub-pull-fwd.extra.cells","hub-pull-fwd.extra.max_cell_queue","hub-pull-fwd.extra.retarget_runs"],
+      "checks": [
+        [1,"timeout",500,500,251,3,1,2,0,0,null,500,144,3,3,5,7,41,1],
+        [13,"timeout",500,500,301,2,1,2,0,0,null,500,156,1,1,5,4,57,1],
+        [17,"timeout",500,500,184,3,3,1,0,0,null,500,165,11,7,6,6,137,1]
+      ]
+    },
+    {
+      "name": "hub-gen",
+      "flags": ["-nodes","500","-strategy","hub-gen","-no-meet","-lane-revive=false","-hub-gen-only"],
+      "fields": ["hub-gen-fwd.extra.hubgen_gen_expanded","hub-gen-fwd.extra.hubgen_gen_created","hub-gen-fwd.extra.hubgen_gen_nodes","hub-gen-fwd.extra.hubgen_gen_dupes","hub-gen-fwd.extra.hubgen_pool","hub-gen-fwd.extra.hubgen_eligible","hub-gen-fwd.extra.hubgen_scanned"],
+      "checks": [
+        [1,"",0,0,0,0,0,0,0,0,null,500,676,678,695,64,496,617],
+        [13,"",0,0,0,0,0,0,0,0,null,500,1349,1350,684,31,1074,1275],
+        [17,"",0,0,0,0,0,0,0,0,null,500,632,634,919,5,453,632]
+      ]
+    },
+    {
+      "name": "hub-alias",
+      "flags": ["-nodes","500","-strategy","hub","-no-meet","-lane-revive=false","-hub-gen-only","-hub-gen-macro","12","-hub-gen-cells=false"],
+      "fields": ["hub-gen-fwd.extra.hubgen_gen_expanded","hub-gen-fwd.extra.hubgen_gen_created","hub-gen-fwd.extra.hubgen_gen_nodes","hub-gen-fwd.extra.hubgen_gen_dupes","hub-gen-fwd.extra.hubgen_pool","hub-gen-fwd.extra.hubgen_eligible","hub-gen-fwd.extra.hubgen_scanned"],
+      "checks": [
+        [1,"",0,0,0,0,0,0,0,0,null,500,1250,1252,1370,64,1038,1247],
+        [13,"",0,0,0,0,0,0,0,0,null,500,2555,2556,2096,35,2184,2555],
+        [17,"",0,0,0,0,0,0,0,0,null,500,1367,1369,1266,6,1001,1367]
+      ]
+    },
+    {
+      "name": "hub-gen-light",
+      "flags": ["-nodes","500","-strategy","hub-gen","-no-meet","-lane-revive=false","-hub-gen-only","-hub-gen-bic=false","-hub-gen-reach=false"],
+      "fields": ["hub-gen-fwd.extra.hubgen_gen_expanded","hub-gen-fwd.extra.hubgen_gen_created","hub-gen-fwd.extra.hubgen_gen_nodes","hub-gen-fwd.extra.hubgen_gen_dupes","hub-gen-fwd.extra.hubgen_pool","hub-gen-fwd.extra.hubgen_eligible","hub-gen-fwd.extra.hubgen_scanned"],
+      "checks": [
+        [1,"",0,0,0,0,0,0,0,0,null,500,660,662,682,64,500,606],
+        [13,"",0,0,0,0,0,0,0,0,null,500,1147,1148,683,32,863,1058],
+        [17,"",0,0,0,0,0,0,0,0,null,500,686,688,825,5,525,685]
+      ]
     }
   ]
 }

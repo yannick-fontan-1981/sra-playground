@@ -40,7 +40,9 @@ export class Slice {
       stopped: run.trial.stopped,
       lease: this.lease,
       pauseAt: () => this.stopAt,
-      horizon: () => this.stopAt,
+      // A timed slice can have an unbounded handoff while the engine
+      // itself still has a finite expansion budget.
+      horizon: () => Math.min(this.stopAt, trial.maxNodes || Infinity),
       onTree: (tree, policy) => {
         this.tree = tree;
         this.policy = policy;
