@@ -25,10 +25,32 @@ export function contrast(row,receipt,checked){
         predicted:digest(q[i].witness),
         followed:digest(q[i].witness)===digest(steps.slice(i,i+q[i].cost).map(actionOf))}));
     const witness=first!=null?q[first].witness:undefined;
+    const proposals=guided.filter(i=>q[i].means);
+    const attempts=proposals.filter(i=>q[i].means.after===0);
+    const causes=attempts.map(i=>{
+      const {proposal}=q[i].means;
+      assert.equal(actionOf(steps[i]),proposal.input);
+      const same=j=>q[j]?.means?.proposal.input===proposal.input&&q[j].means.proposal.from===proposal.from&&
+        q[j].means.proposal.to===proposal.to;
+      let since=i;
+      while(since>indices[0]&&same(since-1))since--;
+      const predicted=q[since].witness;
+      let followed=0;
+      for(const part of predicted){
+        if(since+followed>indices.at(-1)||actionOf(steps[since+followed])!==part)break;
+        followed++;
+      }
+      const arrival=q[i+1]?.actor;
+      return {after:i-indices[0],proposedAfter:since-indices[0],preparation:i-since,
+        predicted:predicted.length,followed,
+        changed:steps[i].changed,specified:proposal.to!=null,
+        ...proposal.to!=null&&arrival&&{nextDecisionConfirmsPosition:arrival.join(',')===proposal.to},
+        digest:digest(predicted)};
+    });
     const continuation=indices.filter(i=>i>=first).map(i=>actionOf(steps[i]));
     return {level,credit:level<=won,gestures:indices.length,budget:receipt.budgets[level-1],
       directed:guided.length,probes:guided.filter(i=>q[i].question==='probe').length,
-      ...investigations.length&&{investigations},planned:planned.length,changed:guided.filter(i=>q[i].initial!==q[i].selected).length,
+      ...investigations.length&&{investigations},...causes.length&&{causes},planned:planned.length,changed:guided.filter(i=>q[i].initial!==q[i].selected).length,
       joint:planned.filter(i=>q[i].conditional).length,
       ...witness&&{firstPlan:{after:first-indices[0],length:witness.length,
         changes:q[first].conditional,witness:digest(witness),matchesEntireSuffix:digest(continuation)===digest(witness)}}};
@@ -36,7 +58,8 @@ export function contrast(row,receipt,checked){
   assert(levels.every(t=>t.gestures<=t.budget));
   return {policy,hash,view,source,fingerprint,opening,won,levels,physical:proof.physical,
     steps:steps.length,cpuUs,ms,measures:receipt.unified.knowledge.factored.prerequisites,
-    acquisitions:receipt.unified.knowledge.factored.acquisition};
+    acquisitions:receipt.unified.knowledge.factored.acquisition,
+    substitution:receipt.unified.knowledge.factored.substitution};
 }
 export function study(dir,definitions){
   const {code,opening}=read(evidence+'U423d-comparison.json');

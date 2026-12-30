@@ -5,6 +5,7 @@ import {consumerCounts} from './consumer-relations.mjs';
 import {ProjectedChoice} from './forecast-debate.mjs';
 import {RelativeEdits} from './relative-edits.mjs';
 import {PreferenceRecall} from './preference-recall.mjs';
+import {substitutionCounts} from './conditional-means.mjs';
 import {acquisitionCounts} from './instrument-discovery.mjs';
 import {Prerequisites,prerequisiteCounts} from './prerequisites.mjs';
 import {commitmentCounts} from './experiment-memory.mjs';
@@ -380,6 +381,9 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    checkCalibration:!!checkpoint.checkCalibration&&!cut.includes('checkcalibration'),
+    reopenContext:!!checkpoint.reopenContext&&!cut.includes('reopencontext'),
+    imagineMeans:!!checkpoint.imagineMeans&&!cut.includes('imaginemeans'),
     reuseCompletion:!!checkpoint.reuseCompletion&&!cut.includes('reusecompletion'),
     seekCapability:!!checkpoint.seekCapability&&!cut.includes('seekcapability'),
     acquireCapability:!!checkpoint.acquireCapability&&!cut.includes('acquirecapability'),
@@ -660,6 +664,8 @@ export class Reasoner{
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
     if(options.discoverPreconditions||options.composePreconditions)this.prerequisites=new Prerequisites({
       counts:this.stats.prerequisites=prerequisiteCounts(),probe:options.discoverPreconditions,compose:options.composePreconditions,
+      substitution:(options.reopenContext||options.imagineMeans)&&(this.stats.substitution=substitutionCounts()),
+      imagine:options.imagineMeans,checkCalibration:options.checkCalibration,
       visit:options.seekCapability,rebind:options.acquireCapability,reuse:options.reuseCompletion,
       acquisition:(options.seekCapability||options.acquireCapability)&&(this.stats.acquisition=acquisitionCounts())
     });

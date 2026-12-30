@@ -40,6 +40,9 @@ export function asCompletion({sites,start,goal,facts=[],inputs=[],transitions=[]
   if(!options.length)return {status:'empty',expanded:0};
   const objectives=[{...costGoal(()=>false),at:goal.at,...guard(goal)}];
   const {paths,expanded,cut}=assemble({start,flags,options,laws,goals:objectives,remaining:horizon,limit});
-  if(paths.length)return {status:'found',expanded,steps:paths[0].path.map(e=>e.command)};
+  if(paths.length){
+    const path=paths[0].path;
+    return {status:'found',expanded,steps:path.map(e=>e.command),arrivals:path.map(e=>e.edge.state.at)};
+  }
   return {status:cut||Number.isFinite(horizon)?'bounded':'impossible',expanded};
 }

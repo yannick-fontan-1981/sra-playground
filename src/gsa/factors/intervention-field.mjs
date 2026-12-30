@@ -60,6 +60,14 @@ export function identifyReceiver(s,n,command){
   if(cases.length&&(!cases[1]||cases[0].channels>cases[1].channels||cases[0].mass>cases[1].mass))return cases[0];
 }
 
+// The model for admissible sites must explain its own calibration pair.
+// A failure here limits the right to *replace* a decision. It does not
+// prove that the departed site is in fact inaccessible.
+export function explainsDeparture(binding,field){
+  const origin=field.items.get(key(binding.departure));
+  return !!origin&&origin.id!==field.start&&origin.open;
+}
+
 export function refresh(s,binding){
   const actor=s.kinds.get(binding.actor.kind),goal=s.label(binding.goal.point);
   if(actor?.length!==1||goal?.signature!==binding.goal.signature||
@@ -105,7 +113,7 @@ export function consequence(before,after){
   return changes;
 }
 
-export function reach(field,menu,links,blocked,horizon,limit=4096){
+export function problemOf(field,menu,links,blocked){
   const {items,start,target,stride}=field,conditions=new Set();
   const inputs=[];
   for(const [input,effects] of links){
@@ -119,15 +127,20 @@ export function reach(field,menu,links,blocked,horizon,limit=4096){
     }else if(open)sites.push({id});
   }
   const admitted=new Set(sites.map(s=>s.id));
-  if(!admitted.has(start)||!admitted.has(target))return {status:'empty',expanded:0};
+  if(!admitted.has(start)||!admitted.has(target))return;
   const directions=menu.filter(move);
   for(const {id:from} of sites)for(const input of directions){
     const to=key(at(items.get(from).p,unit[input],stride));
     if(!admitted.has(to)||blocked.has(from+'/'+to))continue;
     transitions.push({from,to,input});
   }
-  const problem={sites,start,goal:{at:target},facts,transitions,inputs,
+  return {sites,start,goal:{at:target},facts,transitions,inputs,
     coherences:['C05','C08','C09','C11','C14','C21','C26','C28']};
+}
+
+export function reach(field,menu,links,blocked,horizon,limit=4096){
+  const problem=problemOf(field,menu,links,blocked);
+  if(!problem)return {status:'empty',expanded:0};
   if(field.reuse)return asCompletion(problem,{limit,horizon});
   return investigate(permissions(problem),{limit,horizon});
 }
