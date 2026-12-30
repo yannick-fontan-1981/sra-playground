@@ -15529,3 +15529,22 @@ Le dernier contrôle change simultanément l'accès à l'information et la repr�
 | Donner les deux mesures à la révision | 312 | 191,5 | 70,5 | 901,5 |
 
 **Précaution décisive.** La comparaison à la moyenne paraît apporter 110 points dans 25 univers, avec recul dans huit. [Le contrôle des gestes sans changement visible](#ordre-activite) montre pourquoi l'attribution de ce gain à la compréhension des rôles serait fausse. Le coût de 543 gestes pour les retours reste théorique ici. U501 vérifie ce que le joueur peut réellement récupérer.
+
+### U503 et U505 · Choisir une suite lorsque les deux ordres ne se valent pas
+
+[Mesure U503](evidence/U503c-ranks.json) · [Classements](evidence/U503c-ranks.json.gz) · [Mesure U505](evidence/U505b-choice.json) · [Comparaisons](evidence/U505b-choice.json.gz)
+
+Sur les 1 323 paires dont l'inversion perd le crédit, donner le premier geste et sa réponse, conserver la seconde commande cachée. Le premier geste, le moment et l'existence d'un geste différent sont encore donnés. Les propositions publiques contiennent cette seconde commande 1 287 fois sur 111 074 candidats. 1 221 étaient déjà repérables sur l'image précédente, 66 se rajoutent après le geste. Six questions ont une seule proposition. Le critère est le rang du geste exact. Chaque représentation est comparée avec les mêmes listes à chaque question, y compris dans le contrôle à pixels inchangés.
+
+| Informations utilisées et classement | Une place | Trois places | Huit places |
+| --- | ---: | ---: | ---: |
+| Hasard uniforme | 113,1 | 327,2 | 399,4 |
+| Nombre de changements | 131,1 | 339,9 | 430,2 |
+| Votes des propriétés de l'objet présent | 280,1 | 652,5 | 793,7 |
+| Votes des rôles et relations observés | 336,0 | 682,8 | 846,4 |
+| Choix conditionnel, mêmes rôles observés | 369,4 | 726,2 | 939,8 |
+| Ajouter aussi tous les états précédents et écarts | 330,3 | 729,5 | 920,8 |
+| Choix conditionnel des rôles, entraînement élargi à toutes les paires U503 | 394,2 | 722,9 | 933,7 |
+| Même apprentissage, lecture en supposant les pixels inchangés | 329,9 | 740,0 | 934,5 |
+
+La distribution conditionnelle sur les concurrents fait gagner 33,4 points au premier choix à vocabulaire observé constant, 24 univers meilleurs et 13 moins bons. L'élargissement aux démonstrations où les deux ordres peuvent fonctionner aide aussi pour le premier choix. [U507](#plusieurs-lectures) vérifie la dépendance au nombre de propositions retenues. [U510](#choisir-le-bon-groupe) situe la perte dans le classement entre groupes.
