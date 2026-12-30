@@ -23,15 +23,35 @@ export interface Layout extends State {
   parent?: Layout;
   via?: Proposal;
   choices: Proposal[];
-  buffer?: Int32Array;
+  buffer?: Int32Array | Uint32Array;
 }
 /** Scores and endpoints account for most of a wide planning frontier.
  * Store an ordered list once, materializing only the active proposal.
- * Cell IDs remain full signed words. Region and occupancy counts have
- * already been bounded by priority(). */
+ * For small worlds, the three sites, the region count and the removal
+ * bit occupy a single word. The second word holds distance and occupancy.
+ * The remaining count follows from the parent and the removal bit. */
 const words = 6;
-function compact(n: Layout) {
+function fits(m: Proposal, count: number) {
+  return (
+    (m.from | m.to | m.player) >>> 8 === 0 &&
+    m.key[0] === count - Number(m.remove) &&
+    m.key[1] <= 127 &&
+    m.key[3] <= 0
+  );
+}
+export function compactOffers(n: Layout) {
   if (n.choices.length < 3) return;
+  if (n.choices.every((m) => fits(m, n.boxes.length))) {
+    const data = (n.buffer = new Uint32Array(n.choices.length * 2));
+    let i = 0;
+    for (const m of n.choices) {
+      data[i++] = m.from | (m.to << 8) | (m.player << 16) | (m.key[1] << 24) | (Number(m.remove) << 31);
+      data[i++] = -m.key[3] | (m.key[2] << 24);
+    }
+    n.choices = [];
+    return;
+  }
+  // Large or sparse graphs retain the full signed identifiers.
   const data = (n.buffer = new Int32Array(n.choices.length * words));
   let j = 0;
   for (const m of n.choices) {
@@ -45,11 +65,25 @@ function compact(n: Layout) {
   n.choices = [];
 }
 export function countOffers(n: Layout) {
-  return n.buffer ? n.buffer.length / words : n.choices.length;
+  return n.buffer ? n.buffer.length / (n.buffer instanceof Uint32Array ? 2 : words) : n.choices.length;
 }
 export function offerAt(n: Layout, index: number): Proposal | undefined {
   const a = n.buffer;
   if (!a) return n.choices[index];
+  if (a instanceof Uint32Array) {
+    const i = 2 * index;
+    if (i < 0 || i >= a.length) return;
+    const pos = a[i]!,
+      scores = a[i + 1]!,
+      removed = pos >>> 31;
+    return {
+      from: pos & 255,
+      to: (pos >>> 8) & 255,
+      player: (pos >>> 16) & 255,
+      remove: !!removed,
+      key: [n.boxes.length - removed, (pos >>> 24) & 127, scores >>> 24, -(scores & 0xffffff)],
+    };
+  }
   const j = index * words;
   if (j < 0 || j >= a.length) return;
   const info = a[j + 4]!;
@@ -285,7 +319,7 @@ export class BaseSearch {
     }
     this.order(n, remove, park, area, mask);
     this.retained += n.choices.length;
-    if (!this.t.onChoice) compact(n);
+    if (!this.t.onChoice) compactOffers(n);
     this.offerStorage += offerBytes(n);
     this.expanded++;
     this.enqueue(n);
