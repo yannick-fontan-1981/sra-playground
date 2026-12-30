@@ -49,12 +49,14 @@ export class RelayBank implements RelaySource {
   private readonly seen = new Set<string>();
   readonly start: number;
   private readonly write?: Writer;
+  private readonly backDump?: string;
   private back = 0;
-  constructor(w: World, cfg: Resolved, write?: Writer, start = performance.now()) {
+  constructor(w: World, cfg: Resolved, write?: Writer, start = performance.now(), backDump?: string) {
     this.w = w;
     this.cfg = cfg;
     this.start = start;
     this.write = write;
+    this.backDump = backDump;
   }
   full = () => this.boards.length >= 64;
   backFull = () => this.back >= 12 || this.full();
@@ -150,8 +152,17 @@ export class RelayBank implements RelaySource {
     };
     this.boards.push(entry);
     this.seen.add(key);
-    if (backward) this.back++;
-    else this.dump(entry);
+    if (backward) {
+      this.back++;
+      if (this.backDump && this.write) {
+        const source = post.source.replace(/[^a-zA-Z0-9_-]/g, '_');
+        const id = String(entry.id).padStart(2, '0');
+        this.write(
+          `${this.backDump}/back-${id}-${source}-d${depth}-end${w.labels[state.player]}.xsb`,
+          derivedGrid(w, w.start, [], boxes),
+        );
+      }
+    } else this.dump(entry);
     return true;
   };
   private dump(b: Delivery) {

@@ -4,6 +4,8 @@ import { Walk, World } from '../src/gsa/transport/world.ts';
 import { readGrid } from '../src/gsa/transport/collection.ts';
 import { deletionCounts, branchRegions, SiteCuts } from '../src/gsa/transport/articulation.ts';
 import { Extractions } from '../src/gsa/transport/extraction.ts';
+import { BlockerIndex } from '../src/gsa/transport/blockers.ts';
+import { forwardAssignment, assignment } from '../src/gsa/transport/distances.ts';
 import { Rooms, regions } from '../src/gsa/transport/rooms.ts';
 import { Plan, EventOrder } from '../src/gsa/transport/placement.ts';
 import { rankPrefix } from '../src/gsa/transport/features.ts';
@@ -89,6 +91,47 @@ test('Every port after a deletion keeps the exact anchor and the order of extrac
       assert.deepEqual(indexed, original);
     }
   }
+});
+
+test('Incremental blocker repair cannot cross sites excluded by side-aware costs', () => {
+  const roll = samples();
+  const corridor = new World(readGrid(['########', '#@ $  .#', '########']), false);
+  for (const w of [hall, loop, corridor])
+    for (const pull of [false, true]) {
+      const base = pull ? assignment(w, w.goals, false) : forwardAssignment(w, w.goals, true);
+      for (let trial = 0; trial < 8; trial++) {
+        const allow = base.maps.map((a, j) =>
+          Int32Array.from(a, (x, i) => (trial && i !== w.goals[j] && roll(7) === 0 ? -1 : x)),
+        );
+        const index = new BlockerIndex(w, pull, allow);
+        // Independent reference: recompute each reach set from scratch,
+        // comparing removal of either the destination or the transfer support.
+        function reach(j, blocked) {
+          const root = w.goals[j];
+          const visited = new Set(blocked === root ? [] : [root]);
+          for (const p of visited)
+            for (let d = 0; d < w.degree; d++) {
+              const q = w.next(p, d),
+                at = pull ? w.back(p, d) : w.next(q, d);
+              if (q >= 0 && at >= 0 && q !== blocked && at !== blocked && allow[j][q] >= 0) visited.add(q);
+            }
+          return visited;
+        }
+        const initial = w.goals.map((_, j) => reach(j, -1));
+        for (const p of w.cells) {
+          const expected = new Uint8Array(w.size);
+          for (const [j, prior] of initial.entries()) {
+            const reachable = reach(j, p);
+            for (const x of prior) if (x !== p && !reachable.has(x)) expected[x] = 1;
+          }
+          assert.deepEqual(index.row(p, false), expected);
+          assert.deepEqual(
+            index.row(p, true),
+            expected.map((v, x) => (w.goal[x] || w.goal[p] ? 0 : v)),
+          );
+        }
+      }
+    }
 });
 
 test('Moving endpoints preserve doorway counts, plan progress and event credit', () => {

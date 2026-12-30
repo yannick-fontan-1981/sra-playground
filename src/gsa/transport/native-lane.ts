@@ -32,6 +32,7 @@ import type { FourOptions } from './plan-four.ts';
 import type { SearchTree } from './tree.ts';
 
 export interface LaneData {
+  diagnostics?: import('./diagnostics.ts').Diagnostics;
   eventPhase?: import('./event-ring.ts').RingPhase;
   frames?: State[];
   inspection?: TraceInput;
@@ -85,6 +86,10 @@ function add(out: Outcome, key: string, data: unknown) {
 }
 
 export function* nativeLane(engine: Engine, w: World, cfg: Resolved, t: LaneTrial = {}): Session {
+  if (t.diagnostics && t.report && !t.diagnose) {
+    const send = t.report;
+    t = { ...t, diagnose: (text) => send('diagnostic', text) };
+  }
   if (t.inspection && t.report && !t.original) {
     const trace = new SearchTrace(w, cfg, engine, t.inspection, t.report);
     const out = yield* execute(engine, w, cfg, { ...t, trace });
@@ -182,6 +187,7 @@ function* execute(engine: Engine, w: World, cfg: Resolved, t: LaneTrial): Sessio
         ...t,
         shared: t.ledger,
         onCommit: (c, target) => t.report?.('commit', { c, target }),
+        onSelection: t.diagnostics?.hubDump ? (states) => t.report?.('hub-ranking', states) : undefined,
       });
     case 'hub-pull':
       return yield* hubPull(w, cfg, { ...t, shared: t.ledger, onTarget: targets('hub-pull') });

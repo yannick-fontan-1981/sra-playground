@@ -27,6 +27,21 @@ const suffix = [
 const state = w.follow(w.start, prefix);
 const forward = { source: 'macro', actions: prefix, state, on: 1, expanded: 32 };
 const backward = { source: 'hub-pull', actions: suffix, state, depth: 2, on: 1, expanded: 500 };
+test('An inverse relay dump restores the child with the required final operator side', () => {
+  const files = new Map();
+  const bank = new RelayBank(w, cfg, (f, body) => files.set(f, body), 0, 'back');
+  assert.ok(!bank.submit({ ...backward, actions: suffix.slice(0, 1) }));
+  assert.equal(files.size, 0);
+  assert.ok(bank.submit(backward));
+  const body = files.get('back/back-00-hub-pull-d2-end' + w.labels[state.player] + '.xsb');
+  const child = new World(readGrid(body.trimEnd().split('\n')), false);
+  assert.deepEqual(child.start, w.start);
+  assert.deepEqual(
+    child.goals,
+    [...state.boxes].sort((a, b) => a - b),
+  );
+  assert.ok(child.solved(child.follow(child.start, prefix).boxes));
+});
 test('Workers post physical prefixes and inverse suffixes to separate indexes', () => {
   const bank = new RelayBank(w, cfg);
   assert.ok(bank.submit(forward));
