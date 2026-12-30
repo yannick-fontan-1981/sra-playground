@@ -14616,3 +14616,26 @@ Le score est la somme de la part des ex æquo gagnants. Sur les listes initiales
 [Verdict autonome U455z](evidence/U455z-verdict.json). Source `c223bdb2f`. 138 jeux rejoués, 62 terminés, 455 niveaux sur 931, 16 487 gestes, 26 annulations et 5 réinitialisations. Un niveau gagné et un perdu face à U447z, aucun nouveau jeu. **Refus de la modification**, malgré la baisse de 54 gestes. Sur 202 décisions remplacées, 159 sans effet visible, 42 réponses ordinaires et une progression immédiate. Un autre crédit survient après le geste suivant. Ces coïncidences temporelles ne suffisent pas à attribuer le gain.
 
 [Protocole U461](evidence/U461a-protocol.json). Le mécanisme U455z faisait deux choses en même temps. Dans 54 cas il réordonnait le choix de points déjà représentants de composantes. Dans 148 autres il ouvrait la possibilité d’une adresse différente. On sépare les deux permissions au moment d’émettre le geste, **après le même classement**. Un veto laisse la décision initiale en place. Il n’autorise pas le candidat suivant. L’intersection des deux classes est vide pour un état identique. Les trajectoires peuvent ensuite interagir. Les [contrôles de séparation](../../tests/unified/open-argument.test.mjs) et les suites de non-régression associées passent, 108 tests. Les conditions expérimentales restent isolées du pilote de référence.
+
+<a id="successeur-possible"></a>
+### U460 · Inventer le destinataire suivant à partir du passé
+
+[Protocole](evidence/U460a-protocol.json) · [Raisonnement](../../src/gsa/factors/paired-purpose.mjs) · [Étude](../../scripts/unified/purpose-analogy.mjs) · [Mesures](evidence/U460b-purpose.json) · [Prévisions avant évaluation](evidence/U460b-purpose.json.gz)
+
+**Question d’enrichissement.** Dans quelles circonstances une action déjà pratiquée pourrait-elle redevenir utile avec un autre destinataire ? Conserver ce que l’objet suivant avait l’air d’être **avant** la préparation. Par exemple, si B active une zone qui reçoit A, la bonne analogie cherchera aussi une zone encore inactive. Cette relation est disponible dès qu’une compétence a observé une autre réaliser une paire. On peut aussi partir d’un résultat et marquer les huit préparations précédentes, à condition que le parcours n’ait pas été interrompu. Cette proximité ne prouve pas une dépendance.
+
+Le moteur commence chaque univers sans exemple. Les cinq précédents les plus compatibles peuvent être différents pour chaque proposition. On compare les propriétés du premier destinataire, sa relation au geste précédent, la similitude de la circonstance et la possibilité de lier le second geste. Le second geste est recherché parmi les commandes et adresses de la scène courante, y compris des représentants extérieurs aux huit choix du premier geste. Les prévisions sont figées pour les 60 univers avant de leur appliquer les résultats d’U459.
+
+| Classement des clics, sur 199 | Réponses visibles ou crédits | Réussites avec W | Gains / pertes face au premier |
+|---|---:|---:|---:|
+| Premier clic U454 | 166 | 58 | 0 / 0 |
+| Ressemblance des gestes du passé | 176 | 58 | 17 / 17 |
+| Ajouter la circonstance | 179 | 65 | 20 / 13 |
+| Ajouter aussi une relation au geste suivant | 176 | 61 | 24 / 21 |
+| Proximité d’un crédit antérieur | 175 | 62 | 18 / 14 |
+| Proximité et circonstance | 179 | 66 | 20 / 12 |
+| Proximité, circonstance et geste suivant | 178 | 62 | 21 / 17 |
+
+**Interprétation.** Là où les deux mémoires sont disponibles, soit 164 questions, le contexte seul et le contexte proche d’un crédit réussissent chacun 56 fois, contre 48 pour le premier clic. La proximité d’un crédit n’apporte donc pas de gain net dans cette comparaison appariée. L’interaction globale de cette proximité avec la recherche d’un destinataire suivant vaut zéro, avec huit contributions positives, huit négatives et une réussite exigeant les deux dans ce croisement.
+
+Sur 164 prévisions effectuées à partir des résultats antérieurs, 33 coïncident avec le geste suivant de W, ex æquo pondérés, contre 3,83 pour une sélection uniforme parmi les mêmes candidats. Parmi ces 33 points, 20 correspondent à une préparation qui permet effectivement de réussir avec W. Les prévisions restent distinctes d’une victoire obtenue en exécutant la paire inventée. Une autre continuation peut fonctionner aussi. [25 tests ciblés passent](../../tests/unified/paired-purpose.test.mjs), dont la modification complète du futur caché et le transfert d’une paire entre deux configurations décalées.

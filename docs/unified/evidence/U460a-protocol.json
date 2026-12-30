@@ -1,0 +1,17 @@
+{
+  "phase": "U460",
+  "question": "Can the agent invent a useful relation to a following action before knowing the requested continuation? Does it help to derive that relation backward from an achieved result?",
+  "scope": "Same U459 admitted prefix and tested menu, 60 development games. Each world starts with no remembered command. Only the historical public prefix supplies examples. All prepared choices and proposed followers are frozen before the judge opens the suffix. No online adoption from developmental scores without an independent masked check.",
+  "method": [
+    "Record a prior operation B, a context available before it, and a candidate successor A observed later in the same uninterrupted episode. Ask how both operands and their relation looked before B, including when A was not yet an active object. This records an example, not a proof of necessity.",
+    "First read all locally successful public changes in the bounded memory. Independently mark examples at most eight actions before an observed level credit. A restoration severs unverified chains. Do not use the distance to the future credit or the supplied continuation at prediction time.",
+    "Rebind B to a new offered click, then solve for an A in the current public menu, including earlier, missing and context-dependent addresses. Compare explicit analogical projection with and without requiring A. Contrast every prior response versus only previous credited sequences. Compare with the unmodified order and U459 response prediction. Independently audit prediction of the next operand, absence of a precedent, and cases where the original click is not a witness.",
+    "Evaluate every ranking on the actual public trials. Include losses. The existence of an analogue or prediction does not imply that B caused the continuation to win. Commitments and pilot decisions require separate controls."
+  ],
+  "limits": {
+    "window": 96,
+    "depth": 8,
+    "representatives": 24,
+    "nearest": 5
+  }
+}
