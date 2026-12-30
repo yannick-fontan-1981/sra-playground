@@ -4,7 +4,9 @@ import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 import {read,digest,save,evidence} from './harness.mjs';
 
-export function series(reference,first,last){
+// A lower-numbered run can finish after the last requested receipt.
+export function series(reference,first,last,asOf=read(evidence+last+'-verdict.json').recordedAt){
+  assert(Number.isFinite(Date.parse(asOf)));
   const base=read(evidence+reference+'-verdict.json');
   const rows=[];
   for(const name of readdirSync(evidence).sort()){
@@ -13,6 +15,8 @@ export function series(reference,first,last){
     const verdict=read(evidence+name);
     const state=verdict.baseline?.incumbent;
     if(state?.key!==reference)continue;
+    assert(Number.isFinite(Date.parse(verdict.recordedAt)));
+    if(Date.parse(verdict.recordedAt)>Date.parse(asOf))continue;
     assert.equal(state.base,base.footprint);
     assert.equal(state.baseSteps,base.trajectory);
     assert.equal(verdict.examined,base.examined);
@@ -32,7 +36,7 @@ export function series(reference,first,last){
       gainsWithoutLoss:count(t=>t.gains&&!t.losses),newCompletions:count(t=>t.additions)},rows};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
-  const [reference,first,last,out]=process.argv.slice(2);
-  const result=series(reference,first,last);
+  const [reference,first,last,out,asOf]=process.argv.slice(2);
+  const result=series(reference,first,last,asOf);
   console.log(result.totals);save(out,result);
 }

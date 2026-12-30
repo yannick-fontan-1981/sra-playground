@@ -306,6 +306,8 @@ export async function evaluate(cwd,policy,tag,workers=3,families=false,session){
     if(session){
       const {compareArms}=await import('./factorial-floor.mjs');
       verdict.baseline=compareArms(verdict,arm.rows,read(evidence+'U340z-verdict.json'),session,tag);
+      const {auditAdditions}=await import('./audit-additions.mjs');
+      verdict.qualification=auditAdditions(verdict.baseline);
     }
     save(log,verdict);
     return verdict;
