@@ -63,7 +63,10 @@ export function offerAt(n: Layout, index: number): Proposal | undefined {
 function offerBytes(n: Layout) {
   return n.buffer ? 112 + n.buffer.byteLength : n.choices.length * 188;
 }
+export const layoutKey = (n: State, free: readonly number[]) =>
+  canonicalKey(ordered(n.boxes), n.player) + '/' + free.join(',');
 export interface BaseOptions extends Planning {
+  onLayout?: (n: Layout) => void;
   maxBytes?: number;
   beam?: number;
   matching?: boolean;
@@ -319,7 +322,7 @@ export class BaseSearch {
     via?: Proposal,
     weight = 0,
   ) {
-    const identity = canonicalKey(ordered(boxes), player) + '/' + free.join(',');
+    const identity = layoutKey({ boxes, player }, free);
     if (this.visited.has(identity)) return;
     const id = this.visited.size;
     this.visited.add(identity);
@@ -338,6 +341,7 @@ export class BaseSearch {
       preferred: 0,
       choices: [],
     };
+    this.t.onLayout?.(n);
     if (!this.best || compare(key, this.best.key) < 0) this.best = n;
     if (this.complete(n)) {
       this.best = n;

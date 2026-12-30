@@ -1,3 +1,5 @@
+import type { PlanAuditInput } from './plan-witness.ts';
+import { checkPlan, checkTree, compareCells } from './plan-audit.ts';
 import { replayEvents } from './event-replay.ts';
 import { EventPolicy } from './event-policy.ts';
 import type { State } from '../push-step.ts';
@@ -28,6 +30,7 @@ import type { SearchTree } from './tree.ts';
 
 export interface LaneData {
   frames?: State[];
+  auditPlan?: PlanAuditInput;
   reference?: number[];
   savedPlan?: SavedPlan;
   targets?: TargetBoard[];
@@ -116,6 +119,20 @@ export function* nativeLane(engine: Engine, w: World, cfg: Resolved, t: LaneTria
     case 'toward':
       return yield* toward(w, cfg, { ...t, targets: t.manual, listen: t.listen });
     case 'fa2':
+      if (t.auditPlan) {
+        const run = new Run(w, cfg, 'fa2', t);
+        const { kind, rows } = t.auditPlan;
+        const stop = () => !!t.stopped?.() || performance.now() >= run.deadline;
+        const data =
+          kind === 'path'
+            ? checkPlan(w, cfg, rows, stop)
+            : kind === 'tree'
+              ? checkTree(w, cfg, rows, stop)
+              : compareCells(w, cfg, rows, stop);
+        report?.('plan-audit', { kind, data });
+        run.stats.details = { audit: data };
+        return run.end(stop() ? 'timeout' : 'observed');
+      }
       if (t.frames) {
         const run = new Run(w, cfg, 'fa2', t);
         const rows = replayEvents(new EventPolicy(run, eventPlan(run, t)), t.frames);
