@@ -5,6 +5,9 @@ import { ordered, replay, World, type Shift } from './world.ts';
 import type { Engine, Resolved } from './options.ts';
 
 export interface Trial {
+  /** A partial problem must retain the entire macro. Reaching its goals
+   * halfway through a move does not end the parent problem. */
+  projected?: boolean;
   phase?: number;
   local?: LocalVerdicts;
   /** In inverse search one may have to end on a specific side of the targets. */
@@ -187,6 +190,12 @@ export class Run {
     return this.end('solved', route);
   }
   win(actions: Shift[], circular = false): Outcome {
+    if (this.trial.projected) {
+      const commands: number[] = [];
+      const end = this.w.follow(this.w.start, actions, commands);
+      if (!end || !this.w.solved(end.boxes)) throw Error('Invalid projected route');
+      return this.end('solved', { actions, commands });
+    }
     const route = validated(this.w, actions, circular);
     if (!route) throw Error('Unreplayable route in ' + this.stats.engine);
     return this.end('solved', route);
