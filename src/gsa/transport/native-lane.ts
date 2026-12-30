@@ -1,3 +1,4 @@
+import { renewable } from './renewal.ts';
 import { SearchTrace, type TraceInput } from './search-trace.ts';
 import { planChain } from './plan-witness.ts';
 import type { PlanAuditInput } from './plan-witness.ts';
@@ -56,13 +57,26 @@ function diversify(t: LaneTrial, cfg: Resolved): FessTrial {
 }
 function* share(w: World, cfg: Resolved, t: LaneTrial): Session {
   const run = new Run(w, cfg, 'pull', t);
-  const out = yield* interleave(run, [
-    {
-      label: 'pull',
-      start: (trial) => pull(w, cfg, { ...diversify(t, cfg), ...trial, sliceMask: cfg['dive-share-mask'] }),
-    },
-    { label: 'dive', start: (trial) => diveLane(w, cfg, { ...t, ...trial, shared: true }) },
-  ]);
+  const out = yield* interleave(
+    run,
+    [
+      {
+        label: 'pull',
+        start: (trial) =>
+          renewable(w, cfg, trial, 'pull', true, (root, epoch) =>
+            pull(root, cfg, { ...diversify({ ...t, ...epoch }, cfg), sliceMask: cfg['dive-share-mask'] }),
+          ),
+      },
+      {
+        label: 'dive',
+        start: (trial) =>
+          renewable(w, cfg, trial, 'dive', true, (root, epoch) =>
+            diveLane(root, cfg, { ...t, ...epoch, shared: true }),
+          ),
+      },
+    ],
+    { divide: 'fixed', preferPrimary: true },
+  );
   if (out.route && out.stats.extra.slot === 1) out.stats.extra.dive_shared_solved = 1;
   return out;
 }

@@ -1,3 +1,4 @@
+import { renewable } from './renewal.ts';
 import type { World } from './world.ts';
 import type { State } from '../push-step.ts';
 import type { Resolved } from './options.ts';
@@ -331,12 +332,18 @@ export function* dive(w: World, cfg: Resolved, t: DiveTrial = {}): Session {
   if (!cfg['dive-pair'] || t.shared) return yield* diveLane(w, cfg, t);
   const run = new Run(w, cfg, 'dive', t),
     maxNodes = Math.max(1, Math.floor(run.limit / 2));
-  return yield* interleave(
+  const out = yield* interleave(
     run,
     [false, true].map((crowd) => ({
-      start: (child) => diveLane(w, cfg, { ...t, ...child, crowd, shared: true }),
+      start: (child) =>
+        renewable(w, cfg, child, 'dive', true, (root, epoch) =>
+          diveLane(root, cfg, { ...t, ...epoch, crowd, shared: true }),
+        ),
       maxNodes,
       label: crowd ? 'crowd' : 'base',
     })),
+    { divide: 'fixed', preferPrimary: true },
   );
+  if (out.route && out.stats.extra.slot === 1) (out.stats.details ??= {}).dive_pair_solved = 'a';
+  return out;
 }

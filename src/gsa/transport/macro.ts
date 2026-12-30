@@ -1,3 +1,5 @@
+import { renewable } from './renewal.ts';
+import { revivalSeed } from './strata.ts';
 import type { World } from './world.ts';
 import type { Resolved } from './options.ts';
 import type { Checkpoint } from '../search-coordinator.ts';
@@ -163,7 +165,8 @@ export function* macro(w: World, cfg: Resolved, t: MacroTrial = {}): Session {
     shift = Math.min(30, Math.max(1, cfg['macro-alt-shift']));
   function next(id: number, live: number[], pulses: (Checkpoint<Shift> | undefined)[]) {
     if (!live.includes(id) || live.length < 2) return live[0]!;
-    if (!pulses[id]?.expanded) return id;
+    const pulse = pulses[id] as (Checkpoint<Shift> & { restart?: boolean }) | undefined;
+    if (!pulse?.expanded || pulse.restart) return id;
     quota[id] = quota[id]! - 1;
     if (quota[id]! > 0) return id;
     turns[id] = turns[id]! + 1;
@@ -173,12 +176,31 @@ export function* macro(w: World, cfg: Resolved, t: MacroTrial = {}): Session {
   const out = yield* interleave(
     run,
     [false, true].map((alternative) => ({
-      start: (child) => macroLane(w, cfg, { ...t, ...child, alternative, sliceMask: cfg['dive-share-mask'] }),
+      start: (child) =>
+        renewable(
+          w,
+          cfg,
+          child,
+          alternative ? 'macro-alt' : 'macro',
+          cfg['revive-root'] || (!alternative && cfg['macro-revive']),
+          (root, epoch) =>
+            macroLane(root, cfg, {
+              ...t,
+              ...epoch,
+              alternative,
+              sliceMask: cfg['dive-share-mask'],
+              ...(epoch.original ? { publishPlan: undefined, prePlan: undefined } : {}),
+              ...(!alternative && epoch.phase && cfg['macro-revive'] && !cfg['revive-root']
+                ? { sampleSeed: revivalSeed(epoch.phase), types: cfg['pf-types'] }
+                : {}),
+            }),
+        ),
       maxNodes,
       label: alternative ? 'alternate' : 'base',
     })),
-    { next, finishFirstTurn: true, preferPrimary: true },
+    { next, finishFirstTurn: true, preferPrimary: true, divide: 'live' },
   );
+  out.stats.extra.macro_alt_nodes = out.stats.extra.work_alternate ?? 0;
   out.stats.extra.macro_alt_won = Number(!!out.route && out.stats.extra.slot === 1);
   return out;
 }
