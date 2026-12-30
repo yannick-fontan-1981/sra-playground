@@ -43,12 +43,13 @@ export function readPlacement(scene,prior,place,pose,recover){
 }
 
 export class PlacementControl{
-  constructor(stats=placementCounts(),{positions=true,cover=true,recover=true,reader,mode='infer',scope,policy}={}){
-    Object.assign(this,{stats,positions,cover,recover,reader,mode,scope,policy});this.boundary();
+  constructor(stats=placementCounts(),{positions=true,cover=true,recover=true,reader,mode='infer',scope,policy,study}={}){
+    Object.assign(this,{stats,positions,cover,recover,reader,mode,scope,policy,study});this.boundary();
   }
   boundary(){
     this.disabled=false;
     if(this.scope)this.context=new ScopeMemory(this.scope,this.policy);
+    this.study?.boundary();
     this.pending=this.program=this.projection=this.memory=undefined;
   }
   fail(){
@@ -93,7 +94,7 @@ export class PlacementControl{
     }
     return {choice,proof};
   }
-  observe({prior,n,c,credit,over,temporal}){
+  observe({prior,n,c,credit,over,temporal,before}){
     const q=this.program,p=this.pending,m=this.stats;
     this.pending=this.projection=undefined;
     if(!p||opKey(c)!==p.proposal){this.fail();return}
@@ -129,5 +130,7 @@ export class PlacementControl{
     if(q.uses.some(t=>t.index===q.index))m.substitutions++;
     if(obs.partial){this.projection={place:p.place,pose:p.pose,view:p.view};m.overlaps++}
     m.verified++;q.index++;
+    if(p.view&&this.study)this.study.sample({before,prior:prior.binding,command:c,
+      scheduled:p,observed:obs.verdict,program:q});
   }
 }

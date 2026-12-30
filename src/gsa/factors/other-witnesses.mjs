@@ -28,7 +28,7 @@ export function widerContact(context,position,mode){
   return {position,cells,portion,features,votes,split,others:extra.map(t=>t.i),
     newMaterial:extra.filter(t=>pair.every(p=>p.color!==t.color)).length};
 }
-export function broaden(context,origin,motions,mode,depth=4){
+export function broaden(context,origin,motions,mode,depth=4,includeControls=false){
   if(!Number.isInteger(depth)||depth<1||depth>8)throw Error('Invalid depth');
   const choices=new Map(),all=[];
   for(let y=0;y<context.source.h;y++)for(let x=0;x<context.source.w;x++){
@@ -47,7 +47,7 @@ export function broaden(context,origin,motions,mode,depth=4){
         const contact=by.get(name);
         if(bounded&&!contact)continue;
         const next=route.concat({position,action,...contact});
-        if(select&&contact&&(contact.split||!route.length&&contact.portion!==by.get(key(origin))?.portion)){
+        if(select&&contact&&(includeControls||contact.split||!route.length&&contact.portion!==by.get(key(origin))?.portion)){
           const id=name+'/'+action;
           if(!choices.has(id))choices.set(id,next);
         }

@@ -1,22 +1,8 @@
 import assert from 'node:assert/strict';
 import {digest,evidence,read,save,sum} from './harness.mjs';
 import {uniformCuts,fits,distinguishable,experiments,resolve,inferTest} from '../../src/gsa/factors/contrast-catalogue.mjs';
-import {extent} from '../../src/gsa/factors/witness-scope.mjs';
-
-export function* parts(n,minimum=1){
-  if(n===0){yield [];return}
-  for(let i=minimum;i<=n;i++)for(const rest of parts(n-i,i))yield [i,...rest];
-}
-export function allocations(max,full=false){
-  const out=[];
-  for(let n=2;n<=max;n++)for(let x=1;x<n+Number(full);x++){
-    for(const other of parts(n-x)){
-      const numbers=[x,...other];
-      out.push({x,n,other,features:extent(x,n,numbers)});
-    }
-  }
-  return out;
-}
+import {allocations} from '../../src/gsa/factors/support-allocations.mjs';
+export {parts,allocations} from '../../src/gsa/factors/support-allocations.mjs';
 export function firstDispute(events){
   const seen=new Map();
   for(const row of events)for(const {scope,features,answer}of row.responses){

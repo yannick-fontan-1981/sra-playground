@@ -172,7 +172,7 @@ export class Prerequisites{
       if(prior.binding.revised)this.domains.counts[terminal?'confirmed':'wrong']++;
     }
     if(this.placement?.pending){
-      this.placement.observe({prior,n,c,credit,over,temporal:this.temporal});
+      this.placement.observe({prior,n,c,credit,over,temporal:this.temporal,before:s});
       return;
     }
     if(this.align?.pending){

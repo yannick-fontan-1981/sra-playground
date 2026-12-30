@@ -21,6 +21,7 @@ import {CreditAgreement,agreementCounts} from './credit-agreement.mjs';
 import {placementCounts} from './placement-control.mjs';
 import {proofCounts} from './projected-witnesses.mjs';
 import {scopeCounts} from './witness-scope.mjs';
+import {ActiveSurvey,studyCounts} from './active-survey.mjs';
 import {alignmentCounts} from './relative-alignment.mjs';
 import {instrumentCounts} from './instrument-conditions.mjs';
 import {temporalCounts} from './temporal-uses.mjs';
@@ -400,6 +401,10 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    surveyScope:!!checkpoint.surveyScope&&!cut.includes('surveyscope'),
+    fixedSurvey:!!checkpoint.fixedSurvey&&!cut.includes('fixedsurvey'),
+    useSurvey:!!checkpoint.useSurvey&&!cut.includes('usesurvey'),
+    widenSurvey:!!checkpoint.widenSurvey&&!cut.includes('widensurvey'),
     scopeWitness:!!checkpoint.scopeWitness&&!cut.includes('scopewitness'),
     noneWitness:!!checkpoint.noneWitness&&!cut.includes('nonewitness'),
     requireReading:!!checkpoint.requireReading&&!cut.includes('requirereading'),
@@ -791,6 +796,9 @@ export class Reasoner{
     if(options.recallCredit)this.creditAgreement=new CreditAgreement({
       counts:this.stats.creditAgreement=agreementCounts(),weights:contributions,
       confirm:options.checkContribution,apply:options.applyCredit});
+    if(options.surveyScope&&options.scopeWitness&&options.projectWitness)this.survey=new ActiveSurvey(
+      this.stats.scopeResearch=studyCounts(),options.widenSurvey?'explore':options.useSurvey?'useful':
+        options.fixedSurvey?'same':'record');
     if(options.discoverPreconditions||options.composePreconditions)this.prerequisites=new Prerequisites({
       counts:this.stats.prerequisites=prerequisiteCounts(),probe:options.discoverPreconditions,compose:options.composePreconditions,
       appearance:options.reviseAppearance,renew:options.renewMeans,trackVisits:options.shareArrivals,
@@ -805,6 +813,7 @@ export class Reasoner{
       positioning:{positions:options.testPositions,cover:options.includeOverlay,recover:options.preserveActor&&!options.projectWitness,
         reader:options.projectWitness&&(this.stats.witnesses=proofCounts()),
         scope:options.projectWitness&&options.scopeWitness&&(this.stats.scopes=scopeCounts()),
+        study:this.survey,
         policy:options.noneWitness?'empty':options.recallReading?'recall':options.requireReading?'require':'learn',
         mode:options.strictWitness?'strict':options.fixedWitness?'fixed':options.reverseWitness?'reverse':
           options.storeWitness?'keep':'infer'},
@@ -1082,6 +1091,9 @@ export class Reasoner{
     return release(this.translate(inFrame(b,this.frame)),this.frame,b.rows);
   }
   translate(b){
+    const investigation=this.survey?.propose(b);
+    if(investigation)return investigation;
+    if(this.survey?.invalid)this.boundary();
     const trial=this.keyStudy?.propose(b);
     if(trial)return trial;
     if(this.keyStudy?.replan)this.boundary();
@@ -1503,6 +1515,12 @@ export class Reasoner{
   }
   feedback(next){
     if(this.frame)next=inFrame(next,this.frame);
+    if(this.survey?.trial){
+      const report=this.survey.observe(next);
+      if(this.survey.invalid)this.boundary();
+      this.last={scopeResearch:report};
+      return report.outcome;
+    }
     if(this.keyStudy?.trial){
       const inquiry=this.keyStudy.learn(next);
       if(inquiry.restart&&!inquiry.continuing)this.boundary();
