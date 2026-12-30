@@ -17915,3 +17915,22 @@ Pour reproduire, lancer `node scripts/unified/hidden-prefix.mjs <U596d> developm
 **Réemploi.** Sans fournir de résultat nouveau au lecteur, cinq prévisions suivantes se vérifient, dont quatre avec un premier geste encore non testé par le lecteur. Une règle directe imposant un délai d'un geste aurait obtenu le même résultat. Les 32 commandes de diagnostic incluent 13 gestes de reconstitution. Les essais n'ont pas modifié le pilote commun. Ce ne sont ni des niveaux gagnés par l'enquête, ni des univers indépendants. La sonde ne peut être justifiée en exploitation que si une décision future dépend de la distinction.
 
 Reproduction par `node scripts/unified/history-diagnosis.mjs <U596d> <preuve.json.gz>`. Les 25 tests ciblés passent. Le relevé des fonctions historiques conserve son empreinte.
+
+<a id="mesure-u604"></a>
+### U604a · L'effet le plus probable correspond-il à l'engagement du plan ?
+
+**Correction d'interprétation de U596.** La [prévision](../../src/gsa/factors/forecaster.mjs) utilisée par U596 choisit, parmi plusieurs effets de la commande, celui dont elle estime la probabilité la plus élevée. L'effet privilégié peut donc différer de l'engagement fonctionnel du raisonnement retenu. Les 684 prévisions correctes de U596z sont des prévisions d'effets. Leur signification pour le plan reste à vérifier. Le [même sélecteur](../../src/gsa/factors/plan-evidence.mjs) isole désormais les engagements dans le lecteur et dans la révision du plan.
+
+[Relecture des 40 admissions](evidence/U604a-conduct.json.gz) · [Analyse](../../scripts/unified/commitment-observations.mjs) · [Apprentissage](../../src/gsa/factors/commitment-effects.mjs). Rejouer le calcul des effets sur chaque paire d'images publiques et vérifier l'accord avec la mesure originale. Dans les 6 880 retours vérifiés, 6 329 permettent un verdict sur l'engagement principal, en excluant les signes mixtes, absents, les passages de niveau et les promesses spécifiques au crédit. 6 272 sont tenus et 57 réfutés.
+
+| Indicateur lu après l'action | Réponses | Déficits détectés sur les 57 | Fausses alertes | Déficits manqués |
+|---|---:|---:|---:|---:|
+| Absence de l'effet choisi | 6 329 | 23 | 149 | 34 |
+| Image inchangée | 6 329 | 20 | 9 | 37 |
+| Toujours prédire que le plan tient | 6 329 | 0 | 0 | 57 |
+
+La lecture comme indicateur de défaillance est une comparaison de diagnostic. Elle ne décrit pas une règle générale de rejet du pilote. Sur les 551 demandes sans explication ou à observations confondues où l'engagement est mesurable, l'effet privilégié est toujours un déplacement. Sur 103 déplacements absents, 102 engagements sont néanmoins tenus. Parmi les 483 demandes sans explication, 65 des 66 absences de déplacement accompagnent un engagement tenu.
+
+**Construction en ligne.** Dans chaque parcours, GSA peut apprendre les conditions antérieures qui annoncent le respect d'un engagement et les effets observables qui permettent ensuite de le reconnaître. Les deux calculateurs ne voient que les exemples passés de la même famille, de la même phase, de la même modalité et des mêmes relations. Ils réutilisent la recherche de conditions de U597. Les 13 prévisions formulées avant l'action sont justes, toutes positives comme le contrôle constant. Après l'action, le modèle reconnaît 31 cas sur 32 dont deux réfutations, avec une fausse alerte. Le contrôle constant en donne 30. L'étroitesse de cette couverture empêche toute conclusion de transfert.
+
+**Épreuve fixée.** Sur les 20 autres admissions U597, vérifier si une majorité d'absences d'effet correspond de nouveau à des engagements tenus, puis comparer chaque lecture apprise à la majorité et à l'attente de réussite sur exactement les mêmes gestes. Distinguer les fausses alertes, les refus reconnus et les abstentions. Aucune modification des décisions. Pour reproduire, utiliser `node scripts/unified/commitment-observations.mjs <U596d> <observations-publiques> development <preuve.json.gz>` puis `confirmation`. Les 31 tests ciblés passent et le relevé historique conserve la même empreinte.
