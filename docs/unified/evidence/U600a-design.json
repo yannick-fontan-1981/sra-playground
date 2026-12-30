@@ -1,0 +1,68 @@
+{
+  "source": "2c31d45556ec48964c18e57efa803ef36bf28e27",
+  "scope": "public-development-only",
+  "trainingApproval": "U597",
+  "roster": [
+    "CATL",
+    "ISOS",
+    "LS20",
+    "PORT"
+  ],
+  "modes": [
+    {
+      "tag": "U600a",
+      "policy": "counted-factoredpromptdenialswithoutusedenials",
+      "view": "shift"
+    },
+    {
+      "tag": "U600b",
+      "policy": "counted-factoredpromptdenials",
+      "view": "shift"
+    },
+    {
+      "tag": "U600c",
+      "policy": "counted-factoredpromptdenialswithoutusedenials",
+      "view": "clockwise"
+    },
+    {
+      "tag": "U600d",
+      "policy": "counted-factoredpromptdenials",
+      "view": "clockwise"
+    },
+    {
+      "tag": "U600e",
+      "policy": "counted-factoredpromptdenialswithoutusedenials",
+      "view": "combined"
+    },
+    {
+      "tag": "U600f",
+      "policy": "counted-factoredpromptdenials",
+      "view": "combined"
+    },
+    {
+      "tag": "U600g",
+      "policy": "counted-factoredpromptdenialswithoutusedenials",
+      "view": "native"
+    },
+    {
+      "tag": "U600h",
+      "policy": "counted-factoredpromptdenials",
+      "view": "native"
+    }
+  ],
+  "axes": {
+    "shift": "(color+7)%16",
+    "clockwise": "one quarter turn",
+    "combined": "shift together with clockwise"
+  },
+  "invariant": "Same competence, budgets, seed, memory and public prefix up to the first different decision in each pair.",
+  "controls": "Ask and record on both arms. Only the right to yield to a rival bid is removed on the passive arm.",
+  "predictions": [
+    "No loss on any native member compared to the passive arm.",
+    "The pilot saves commands on at least one turned situation and on at least one recolored situation, at an equal number of won levels.",
+    "A path difference requires a prior rejection and a competing command after an identical prefix."
+  ],
+  "harms": "Report each per-game regression for each view. Compare command costs on iso-score runs only. Show coverage changes separately.",
+  "interaction": "Y(combined)-Y(clockwise)-Y(shift)+Y(native) within arm. Contrast interactions across arms, counting damage separately from recoveries.",
+  "exclusion": "No blind transfer claim from this panel or from any view of it."
+}

@@ -17786,3 +17786,10 @@ La reproduction des deux sorties initiales sur développement est une condition 
 **Choix pour la suite.** L'essai après un seul refus suspend provisoirement le droit de nomination. L'hypothèse n'est pas déclarée fausse pour tous les objets. L'agent économise 17 gestes sur 104, soit 16,35 %. La dépense est identique au raccourci de l'examinateur U598b et les trajectoires diffèrent. Ces deux réussites étaient déjà acquises. Vérifier d'abord les 60 réussites de développement, puis comparer le pilote au retrait de cette permission sur les 138 jeux. Mesures CPU isolées, aucune conclusion de vitesse. Les 14 tests ciblés passent.
 
 Pour reproduire, la constante `pairs` du vérificateur précise les éditions dans l'ordre. Utiliser le pilote `counted-factored` suivi du suffixe, le groupe `CATL,ISOS` en vue native, puis le rejeu intégral. Lancer `node scripts/unified/denial-comparison.mjs <racine-des-essais> <preuve.json.gz>` sur les sept dossiers vérifiés.
+
+<a id="perception-u600"></a>
+### U600a · La révision d'un plan dépend-elle de la couleur ou du repère ?
+
+[Protocole fixé avant essai](evidence/U600a-design.json). Les quatre admissions de développement CATL, ISOS, LS20 et PORT proviennent du diagnostic U597. Chaque situation est jouée à partir du premier niveau, en vue initiale, avec permutation des couleurs, en quart de tour et avec les deux transformations. Les commandes retournent dans le repère du jeu pour le rejeu natif.
+
+Les deux pilotes de `2c31d4555` recueillent les mêmes indices jusqu'à la première divergence. Seul le droit de céder la décision à un plan concurrent est retiré au témoin. On attend une économie de gestes à score égal sur au moins une situation tournée et une situation recolorée. Chaque perte reste visible même si d'autres jeux progressent. On mesure l'interaction des deux transformations pour chaque pilote et la différence des interactions. Ces quatre jeux sont connus et exclus de toute validation d'une nouvelle résolution à l'aveugle.
