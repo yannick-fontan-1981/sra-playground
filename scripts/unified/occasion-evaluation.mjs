@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {observations} from './criterion-bound.mjs';
 import {read,save,digest} from './harness.mjs';
-import {actionRoles,timing,situation,decisions} from '../../src/gsa/factors/criterion-profiles.mjs';
+import {actionRoles,timing,situation,decisions,progress,preparation,changes} from '../../src/gsa/factors/criterion-profiles.mjs';
 import {tokens} from '../../src/gsa/factors/effect-criteria.mjs';
 import {scan} from '../../src/gsa/factors/scene.mjs';
 import {representatives} from '../../src/gsa/factors/credited-relations.mjs';
@@ -14,9 +14,16 @@ import {opKey} from '../../src/gsa/factors/effects.mjs';
 
 const arms={role:{only:true},events:{state:false},world:{},lagged:{lag:true},
   positive:{negative:false},separate:{group:false}};
+const factorial={positiveRole:{only:true,negative:false},positiveEvent:{state:false,negative:false},
+  positiveLag:{lag:true,negative:false},positiveSeparate:{group:false,negative:false},
+  positiveTime:{time:{negative:false}},positiveChoice:{choice:{negative:false}}};
+const acquired={newState:{negative:false,relative:true},
+  newTiming:{time:{negative:false,relative:true}},
+  prepared:{negative:false,phase:true},preparedTiming:{time:{negative:false},phase:true},
+  started:{negative:false,started:true},startedTiming:{time:{negative:false},started:true}};
 const thresholds=['possible','majority','certain'];
-function describe(){
-  return Object.fromEntries(Object.keys(arms).map(k=>[k,
+function describe(variants){
+  return Object.fromEntries(Object.keys(variants).map(k=>[k,
     {available:0,interrupted:0,unresolved:0,roles:0,contexts:0,
       ...Object.fromEntries(thresholds.map(m=>[m,{selected:0,hit:0,earlier:0,unknown:0,last:0}]))}]));
 }
@@ -25,8 +32,8 @@ function keys(view){
   return [...new Set(cases.map(opKey))];
 }
 
-export function predict(root,pictures){
-  const counts=describe(),log=[],requests=[];
+export function predict(root,pictures,variants=arms){
+  const counts=describe(variants),log=[],requests=[];
   let warm=0;
   for(const {code,source,episodes} of observations(root)){
     const data=read(join(pictures,code+'.json.gz'));
@@ -38,10 +45,12 @@ export function predict(root,pictures){
       warm++;
       const fields=episode.map(()=>undefined),choices=episode.map(()=>undefined);
       const level=k+1;
-      for(const [name,opts] of Object.entries(arms)){
-        const row=counts[name],role=actionRoles(history,opts);
-        const clock=opts.only?undefined:timing(history,opts);
-        if(role.log.cut||clock?.log.cut){row.interrupted++;continue}
+      for(const [name,opts] of Object.entries(variants)){
+        const row=counts[name],role=actionRoles(history,opts.choice??opts);
+        const clock=opts.only?undefined:timing(history,opts.time??opts);
+        const phase=opts.phase&&preparation(history);
+        if(role.log.cut||clock?.log.cut||phase&&phase.log.cut){row.interrupted++;continue}
+        if(phase&&!phase.rules.length){row.unresolved++;continue}
         if(!role.rules.length||clock&&!clock.rules.length){row.unresolved++;continue}
         row.available++;
         row.roles+=role.rules.length;
@@ -52,7 +61,10 @@ export function predict(root,pictures){
           const context=opts.state===false||opts.only?undefined:
             fields[u]??=situation(episode[u].measured);
           const offered=choices[index]??=current.choices.map(v=>tokens(v));
-          const answer=decisions(role,clock,offered,context);
+          if(opts.started&&!index&&history.every(x=>x.length>1))continue;
+          if(phase&&!progress(phase,fields[0],context))continue;
+          const world=(opts.time??opts).relative?changes(context,fields[0]):context;
+          const answer=decisions(role,clock,offered,world);
           for(const m of thresholds){
             const i=answer[m],v=row[m];
             if(i==null)continue;
@@ -72,7 +84,7 @@ export function predict(root,pictures){
             else v.earlier++;
           }
         }
-        log.push({code,level,name,first,role:role.log,timing:clock?.log});
+        log.push({code,level,name,first,role:role.log,timing:clock?.log,...phase&&{phase:phase.log}});
       }
       history.push(episode);
     }
@@ -96,8 +108,9 @@ export function score(prediction,native){
 }
 
 if(process.argv[1]===fileURLToPath(import.meta.url)){
-  const [root,pictures,file]=process.argv.slice(2);
-  const result=predict(root,pictures);
+  const [root,pictures,file,kind]=process.argv.slice(2);
+  assert(!kind||['factorial','acquired'].includes(kind));
+  const result=predict(root,pictures,kind==='acquired'?acquired:kind?factorial:arms);
   save(file,result);
   console.log(result.warm,result.requests.length);
   for(const [k,v] of Object.entries(result.counts))console.log(k,v.available,v.interrupted,v.unresolved,

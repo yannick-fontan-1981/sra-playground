@@ -17102,3 +17102,27 @@ Les résultats sont obtenus chronologiquement sur les 60 admissions. Trois crit�
 | Sans regroupement des lectures | 0 | 340 | 0 | 0 | 0 |
 
 Cinq tests de cette procédure et cinq autres sur la construction et les bornes passent. Les négations rendent les histoires passées beaucoup plus faciles à séparer mais le coût de l'espace de descriptions croît. Retirer leur emploi simultanément dans les deux enquêtes donne un candidat à approfondir. Il reste à isoler chaque apport. Les 496 propositions encore sans résultat correspondent à 180 interventions distinctes dans 43 jeux de développement. Aucune décision du pilote autonome n'a été modifiée par cette mesure.
+
+<a id="occasions-u581"></a>
+### U580c–U581d · Une condition absente et un effet à produire
+
+[Interventions U580c](evidence/U580c-interventions.json.gz) · [Croisement U580d](evidence/U580d-occasions.json.gz) · [Réponses U580e](evidence/U580e-interventions.json.gz) · [Protocole suivant](evidence/U581a-protocol.json) · [Nouvelles prévisions](evidence/U581b-occasions.json.gz) · [Réponses U581c](evidence/U581c-interventions.json.gz).
+
+Le même historique donne deux problèmes différents. Une lecture absente peut être pertinente pour identifier un argument parmi des concurrents. Pour prévoir le moment d'agir, les absences de lectures sont nombreuses et souvent contingentes. Les réintroduire fait ici surtout dépasser les limites de calcul. Les bornes restent identiques. Les résultats incluent les premiers choix différents du geste historique après leur vérification dans le jeu.
+
+| Rôle | Occasion | Deux règles disponibles sur 340 | Recherche interrompue | Premières propositions unanimes | Niveaux franchis immédiatement |
+|---|---|---:|---:|---:|---:|
+| Présence ou absence | Aucune exigence | 148 | 53 | 78 | 7 |
+| Présence | Événement seul | 87 | 0 | 33 | 8 |
+| Présence | Événement et état décalé | 117 | 1 | 24 | 6 |
+| Présence | Présence, sans regroupement | 59 | 103 | 20 | 16 |
+| Présence | Présence | 128 | 5 | 26 | 18 |
+| Présence ou absence | Présence | 125 | 58 | 20 | 18 |
+| Présence | Présence ou absence | 67 | 200 | 7 | 7 |
+| Présence ou absence | Présence ou absence | 67 | 210 | 8 | 7 |
+
+Les 18 sur 20 de la sixième ligne comprennent 17 décisions déjà prises par le témoin et une autre commande, au quatrième niveau de FITE. Son résultat public est identique au résultat du témoin. Les deux fausses alertes ont lieu avant la réussite sur HANO et LS19. Les premières propositions ne constituent jamais 18 gains. Les sous-ensembles diffèrent selon les lignes. Parmi les 340 occasions de transférer l'expérience d'au moins un niveau, 320 restent sans première prédiction unanime avec cette variante.
+
+L'expérience U581 part de quatre erreurs à l'ouverture sur ZIPP quand les deux questions reposent sur des présences. Exiger un changement vers une propriété du moment de réussite ou attendre simplement une action décale toutes les quatre d'une action. Elles restent sans effet. Remplacer les mesures absolues par les mesures nouvellement apparues dans le raisonnement temporel laisse encore les descriptions de l'événement suffire à ces quatre alertes. Le total passe de 18/26 à 18/25. Avec le rôle acceptant aussi les absences, les trois contrôles restent à 18/20. Nous retenons la nécessité d'examiner quelle transformation rend le geste utile. Le simple passage du temps et un changement de la scène sont insuffisants.
+
+Les trois séries représentent 180, 163 et 88 essais natifs. Après dédoublonnage du quadruplet admission, niveau, indice et commande, 219 alternatives distinctes, une seule franchit le niveau. Les 212 répétitions ont les mêmes empreintes avant et après. Les trois examens facturent 28 809 gestes en incluant les retours et les reconstructions de préfixes. Les restaurations vérifiées comprennent 418 annulations, une réinitialisation et 12 reconstructions depuis le départ. Aucune observation du panel réservé. Pour reproduire, reprendre le cache et les images U577, lancer `scripts/unified/occasion-evaluation.mjs <cache> <images> <prévisions.json.gz>` sans option, avec `factorial` puis avec `acquired`. Pour chaque fichier lancer `scripts/unified/criterion-native.mjs <parcours U573f> <réponses.json.gz> <prévisions.json.gz>`. La fonction `score` contrôle l'association entre demandes et réponses.

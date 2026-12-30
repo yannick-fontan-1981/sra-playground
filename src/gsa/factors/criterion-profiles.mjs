@@ -97,15 +97,32 @@ export function actionRoles(episodes,options){
   return profileRules(rows.map(t=>t.positive),rows.flatMap(t=>t.alternatives),options);
 }
 
+// A timing question can use state facts already true at the start,
+// require a new fact, or ask explicitly which difference separated
+// the start and the successful occasion. These are distinct claims.
+export function changes(current,start){
+  return new Set([...current].filter(k=>!start.has(k)));
+}
+export function preparation(episodes){
+  const rows=episodes.slice(-criterionLimits.episodes);
+  return profileRules(rows.map(t=>situation(t.at(-1).measured)),
+    rows.map(t=>situation((t.origin??t[0]).measured)),{negative:false});
+}
+export function progress(model,start,now){
+  const before=response(model,start),after=response(model,now);
+  return !!(before&&after&&after.support>before.support);
+}
+
 export function timing(episodes,opts={}){
   const {state=true,lag=false}=opts;
   const positives=[],ordinary=[];
   for(const episode of episodes.slice(-criterionLimits.episodes)){
-    const n=episode.length;
+    const n=episode.length,origin=state&&opts.relative&&situation((episode.origin??episode[0]).measured);
     for(let i=Math.max(0,n-1-criterionLimits.episodeUses);i<n;i++){
       const row=episode[i];
       const before=lag?episode[Math.floor(i/2)]:row;
-      const f=combined(tokens(row.desc),state?situation(before.measured):undefined);
+      const measure=state?situation(before.measured):undefined;
+      const f=combined(tokens(row.desc),origin?changes(measure,origin):measure);
       if(i+1===n)positives.push(f);
       else ordinary.push(f);
     }

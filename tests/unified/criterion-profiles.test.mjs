@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {tokens} from '../../src/gsa/factors/effect-criteria.mjs';
-import {profileRules,response,decisions,actionRoles,timing,situation} from '../../src/gsa/factors/criterion-profiles.mjs';
+import {profileRules,response,decisions,actionRoles,timing,situation,preparation,progress,changes} from '../../src/gsa/factors/criterion-profiles.mjs';
 const f=(...attributes)=>new Set(attributes);
 const item=(...role)=>({role,delta:[],relation:[]});
 const world=(...local)=>({local,trend:[],balance:[]});
@@ -54,4 +54,26 @@ test('Open questions, missing predictions and bounded memory',()=>{
   assert.equal(response(m,f('x')),undefined);
   assert.deepEqual(decisions(m,undefined,options),{possible:undefined,certain:undefined,
     majority:undefined,supported:0,complete:0});
+});
+
+test('A witnessed change is stronger than simply reaching a later observation',()=>{
+  const before=situation(world('closed','still')),middle=situation(world('closed','late'));
+  const after=situation(world('open','still'));
+  const phase=preparation([episode]);
+  assert.deepEqual(changes(after,before),f('local/open'));
+  assert(!progress(phase,before,middle));
+  assert(progress(phase,before,after));
+  assert(!progress(phase,after,after));
+  assert(!progress(preparation([[episode[1]]]),before,after));
+});
+
+test('Static membership is ineligible as evidence for the relative clock',()=>{
+  const fresh=timing([episode],{negative:false,relative:true});
+  const initial=situation(world('closed'));
+  const final=situation(world('open'));
+  assert.equal(decisions(actionRoles([episode]),fresh,options,changes(final,initial)).certain,1);
+  assert.equal(decisions(actionRoles([episode]),fresh,options,changes(final,final)).certain,undefined);
+  const clipped=episode.slice();
+  clipped.origin=row('marked','open');
+  assert.equal(timing([clipped],{negative:false,relative:true}).log.ambiguous,true);
 });

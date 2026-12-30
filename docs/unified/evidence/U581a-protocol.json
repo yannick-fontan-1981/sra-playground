@@ -1,0 +1,22 @@
+{
+  "question": "Does an observed change relative to the initial scene improve the timing of an invented action? Which of the earlier achievements can support a new goal on a different occasion?",
+  "scope": "Initial 60 admissions, chronological public prefixes only. U580 revealed early misfires. Same budgets, predictions before trying any missing responses. No held-out feedback.",
+  "comparisons": [
+    "U580b positive occurrence versus U580d timing with signed roles",
+    "Likewise counting only measurable state features not already true initially for time",
+    "Require a distinct state change inferred from demonstrated contrasts at the beginning and at the end, without requiring it to separate all previous uses",
+    "Keep the first condition always as a temporal control after histories with nontrivial beginnings"
+  ],
+  "native": "Compare unknown proposed commands in separate native rollouts. A better ability to predict commands at the end does not demonstrate a gain on earlier actions. Preserve the reservation of unseen games, keep initial policies separate.",
+  "bounds": {
+    "roles": 128,
+    "levels": 12,
+    "uses": 160,
+    "vocabulary": 2048,
+    "profiles": 192,
+    "clauses": 32,
+    "length": 3,
+    "cuts": 1024,
+    "changes": 2048
+  }
+}
