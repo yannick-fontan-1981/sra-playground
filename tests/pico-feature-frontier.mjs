@@ -108,6 +108,30 @@ test('Novelty credit is limited per expansion without consuming the next unseen 
   assert.equal(groups.size(32), 1);
 });
 
+test('Legacy novelty consumes the full batch and ignores new access facts and reopened windows', () => {
+  const cfg = resolveOptions({ 'fix-invariants': false, novelty2: false });
+  const novelty = new Novelty();
+  const node = { cell: 2, state: { boxes: [2] } };
+  function score(positions, offset = 0) {
+    const moves = positions.map((p) => ({ ...move(p), facts: ['passage'] }));
+    weigh(
+      { ...node, offset },
+      { parent: zero(), phase: 0, moves },
+      { ...flavor, novelty: 1 },
+      cfg,
+      novelty,
+      new Set(),
+      false,
+    );
+    return moves.map((m) => m.weight);
+  }
+  assert.deepEqual(score([3, 4]), [0, 1]);
+  assert.deepEqual(score([3, 4]), [1, 1]);
+  assert.deepEqual(score([5], 1), [1]);
+  assert.deepEqual(score([5]), [0]);
+  assert.equal(novelty.count, 2);
+});
+
 test('Reparenting invalidates stale tickets. A cheaper direct arc cannot create an ancestry cycle', () => {
   const w = new World(readGrid(['########', '#@ $  .#', '########']), false);
   const run = new Run(w, resolveOptions({ 'move-window': 1 }), 'macro');
