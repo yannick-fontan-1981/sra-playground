@@ -4,6 +4,8 @@
 
 Le [premier compte rendu](../README.md) suit une compétence du capteur à la décision. [AC5](../AC5-structure.md) traite du rôle d’un obstacle. [AC6](../AC6-amplitude.md) sépare la durée des prémisses, le patrimoine hérité et la charge artificielle. [L’expérience conditionnelle AC7](conditional.md) montre comment une question qui n’apporte aucune amélioration immédiate peut rendre la suivante décisive.
 
+**Complément AC8** · [Interactions et enquête sur une conclusion](interactions.md). Les 771 formes à plusieurs rôles ont un témoin à deux facteurs. La même procédure d’enquête peut prendre 899 formes pour objet en simulation assistée. La dernière lit les droits imposés.
+
 ## 1 · Une même scène, trois objets de connaissance
 
 Devant deux mobiles et une butée, **le monde** dit où chacun s’arrêterait. **Le raisonnement** compare ces positions à ce qui se passerait en l’absence de la butée. **La mobilisation** détermine s’il faut s’en préoccuper pour le but encore ouvert, et si le prochain geste permet déjà de départager deux explications.

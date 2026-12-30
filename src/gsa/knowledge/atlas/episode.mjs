@@ -1,6 +1,7 @@
 import {equal,normalize} from './contracts.mjs';
 import {record} from './catalogue.mjs';
 import {query} from './resolve.mjs';
+import {investigate} from './investigation.mjs';
 
 export const readOnly=Object.freeze({observe:true,predict:true,propose:false,act:false});
 const special=k=>k.startsWith('rights.')||k.startsWith('public.');
@@ -25,7 +26,8 @@ export function episode(catalogue,options={}){
 }
 
 function open(catalogue,rights,initialFixed,simulation){
-  const data=new Map(),tickets=new Map(),observers=new Map();
+  const data=new Map(),tickets=new Map(),observers=new Map(),modified=new Map();
+  let revision=0;
   let current=0,serial=0,generation=0,watched=0,pending,fixed=initialFixed;
   const empty=Object.freeze([]);
   const read=key=>data.get(key)??empty;
@@ -95,6 +97,8 @@ function open(catalogue,rights,initialFixed,simulation){
       ticket('public.fixed',fixed,'authority',null);
     }
     const issued=fresh.map(t=>ticket(t.term,t.value,t.kind,t.until,t.deny));
+    revision++;
+    for(const term of affected)modified.set(term,revision);
     const revised=[],preserved=[];
     for(const [id,t] of observers){
       const reasons=t.result.dependencies.filter(k=>affected.has(k));
@@ -142,19 +146,32 @@ function open(catalogue,rights,initialFixed,simulation){
   function branch(){
     if(!rights.observe||pending)throw Error('Cannot fork in this phase');
     // A simulation cannot post an observation back to the parent.
-    const child=open(catalogue,rights,false,true);
+    // The command, if already chosen, remains public in the same scope.
+    // A simulated episode still cannot register a real prediction.
+    const child=open(catalogue,rights,fixed,true);
     const add=[...tickets.values()].filter(t=>!special(t.term)).map(t=>
       ({term:t.term,value:t.value,deny:t.deny,kind:t.kind,until:t.until-current}));
     const issued=child.revise({add}).issued;
     const local=new Map([...tickets.values()].filter(t=>!special(t.term)).map((t,i)=>[t.handle,issued[i]]));
     return {child,issued,translate:handle=>local.get(handle)};
   }
+  // A question survives an unrelated change within the same occasion.
+  // Even a visually identical replacement invalidates a withdrawn support.
+  function lease(terms){
+    const at=current,scope=generation,version=revision,keys=[...terms];
+    return ()=>!pending&&at===current&&scope===generation&&
+      keys.every(k=>(modified.get(k)??0)<=version);
+  }
+  function investigateGoal(task,options={}){
+    if(!rights.predict||pending)throw Error('Investigation forbidden');
+    return freeze(investigate(catalogue,{branch,lease},task,options));
+  }
   function reset(){
     if(pending)throw Error('Record the missing measurement before reset');
     generation++;current=0;fixed=false;
-    tickets.clear();observers.clear();data.clear();authority();
+    tickets.clear();observers.clear();data.clear();modified.clear();authority();
   }
-  return Object.freeze({ask,watch,revise,predict,judge,branch,reset,
+  return Object.freeze({ask,watch,revise,predict,judge,branch,reset,investigate:investigateGoal,
     release:id=>observers.delete(id),
     status:()=>({at:current,generation,simulation,fixed,pending:!!pending,
       observed:tickets.size-5,watched:observers.size})});
