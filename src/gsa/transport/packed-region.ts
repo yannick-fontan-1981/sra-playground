@@ -39,6 +39,9 @@ export class PackedRegion {
       this.hi[i] = h;
     });
   }
+  get bytes() {
+    return 3 * this.index.byteLength + 2 * this.lo.byteLength;
+  }
   has(p: number) {
     return !!(this.low & this.bitLo[p]! || this.high & this.bitHi[p]!);
   }
@@ -86,6 +89,17 @@ export class PackedProbe {
   private stored = 0;
   constructor(w: World) {
     this.area = new PackedRegion(w);
+  }
+  get bytes() {
+    return (
+      this.area.bytes +
+      this.table.byteLength +
+      this.stamp.byteLength +
+      this.players.byteLength +
+      this.cells.byteLength +
+      this.depth.byteLength +
+      this.child.byteLength
+    );
   }
   private remember(player: number, depth: number) {
     const { index, cells } = this.area;

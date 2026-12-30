@@ -53,6 +53,7 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
   const measure = () =>
     tree.bytes() +
     policy.hot.bytes +
+    policy.routes.bytes +
     policy.checks.local.bytes +
     policy.checks.zones.bytes +
     w.size * 256 +
@@ -70,8 +71,10 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
   const complete = (n: SearchNode) => {
     contacts?.record(n.id, n.state);
     if (pull) {
-      if (policy.w.solved(n.state.boxes) && w.walk(n.state).has(w.start.player))
+      if (policy.w.solved(n.state.boxes) && w.walk(n.state).has(w.start.player)) {
+        run.pathVotes([]);
         return run.win(tree.path(n.id));
+      }
     } else {
       if (w.solved(n.state.boxes) && (!t.allowGoal || t.allowGoal(tree, n)))
         return run.win(tree.path(n.id, true));

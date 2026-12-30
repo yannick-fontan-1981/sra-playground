@@ -326,7 +326,7 @@ export class TransportPolicy implements Policy {
           continue;
         }
         run.count('generated');
-        const all = childRegions(used, from, to);
+        const all = childRegions(used, from, to, walk);
         const conn = relevant && all > 1 ? relevant(used, from, to) : all;
         if (conn !== all) this.run.count('regrel_adjusted');
         const room = fragments?.child(used, from, to) ?? this.rooms.score(used);

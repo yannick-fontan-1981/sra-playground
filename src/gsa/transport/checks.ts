@@ -9,9 +9,9 @@ import { Bottlenecks, pullFreeze } from './bottlenecks.ts';
 import { hallLevel } from './hall.ts';
 import type { Resolved } from './options.ts';
 import type { RouteEnd } from './routes.ts';
-import type { Walk } from './world.ts';
+import type { Region } from './row-reach.ts';
 
-export type TestEnd = RouteEnd & { occ: Uint8Array; walk: Walk };
+export type TestEnd = RouteEnd & { occ: Uint8Array; walk: Region };
 export const reasons = [
   'live',
   'pull-freeze',

@@ -1,3 +1,4 @@
+import { RowReach } from './row-reach.ts';
 import { Walk, type World, type Shift } from './world.ts';
 import type { State } from '../push-step.ts';
 
@@ -20,13 +21,21 @@ export class Routes {
   private readonly previous: Int32Array;
   private readonly posted: Uint8Array;
   private readonly queue: Int32Array;
-  private readonly walk: Walk;
-  constructor(w: World) {
+  private readonly walk: Walk | RowReach;
+  constructor(w: World, packed = true) {
     this.w = w;
-    this.walk = new Walk(w);
+    this.walk = (packed ? RowReach.create(w) : undefined) ?? new Walk(w);
     this.previous = new Int32Array(w.size * w.degree);
     this.queue = new Int32Array(this.previous.length);
     this.posted = new Uint8Array(this.previous.length);
+  }
+  get bytes() {
+    return (
+      this.previous.byteLength +
+      this.queue.byteLength +
+      this.posted.byteLength +
+      (this.walk instanceof RowReach ? this.walk.bytes : this.w.size * 16)
+    );
   }
   *enumerate(
     state: State,
@@ -42,6 +51,7 @@ export class Routes {
     posted.fill(0);
     let count = 0;
     occ[from] = 0;
+    if (walk instanceof RowReach) walk.prepare(occ);
     for (let d = 0; d < w.degree; d++) {
       const stance = inverse ? w.next(from, d) : w.back(from, d);
       if (!area.has(stance)) continue;
@@ -59,7 +69,8 @@ export class Routes {
       const player = inverse ? w.next(to, dir) : site;
       if (player < 0 || occ[player]) continue;
       occ[to] = 1;
-      const anchor = walk.visit(player, occ).anchor;
+      const anchor =
+        walk instanceof RowReach ? walk.visit(player, to).anchor : walk.visit(player, occ).anchor;
       let side = -1;
       for (let d = 0; d < w.degree; d++) {
         if (side < 0 && walk.has(w.back(to, d))) side = d;
