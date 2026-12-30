@@ -4,7 +4,7 @@
 import {instrument,answer,memberships} from './common-probe.mjs';
 import {mechanisms} from './relativity.mjs';
 import {transition,identify,compare,configure,indexWorld} from './processes.mjs';
-import {readOccupants,uncover} from './disclosures.mjs';
+import {readOccupants,uncover,receiveFaces} from './disclosures.mjs';
 import {Connections} from './cohorts.mjs';
 import {survey,skeleton} from './grounds.mjs';
 import {terrain} from './terrain.mjs';
@@ -149,10 +149,7 @@ export class RoleDynamics{
     result.revised=g.relation.op!==law.op;
     configure(g,s,law);
     this.state=s;
-    if(observed.faces){
-      if(observed.faces.length<g.reflectors.length)g.catalog??=g.reflectors;
-      g.reflectors=observed.faces;
-    }
+    receiveFaces(g,observed.faces);
     return result;
   }
   read(n,prior){return n&&readOccupants(this.g,n,prior)}

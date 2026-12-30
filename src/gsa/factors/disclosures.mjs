@@ -12,6 +12,17 @@ const all=(a,c)=>a.every(v=>v===c);
 const most=a=>a.slice().sort((x,y)=>a.filter(t=>t===y).length-a.filter(t=>t===x).length)[0];
 const present=(s,p)=>s.agents.includes(p)||s.crates.includes(p)||s.mirrors.includes(p)||s.threats.includes(p);
 
+// A compacted reflector list belongs to the new observation. Earlier
+// mirror indices still refer to the old list, including an item that
+// has just disappeared. Both perspectives share the terrain evidence.
+export function receiveFaces(g,faces){
+  if(!faces||faces.length===g.reflectors.length&&faces.every((x,i)=>g.reflectors[i]===x))return g;
+  const prior={...g};
+  if(faces.length<g.reflectors.length)g.catalog??=g.reflectors;
+  g.reflectors=faces;
+  return prior;
+}
+
 export function readOccupants(g,s,prior){
   const map=tiles(s,g.m.stride,g.m.phase);
   if(!map||map.cells.length!==g.count)return;
