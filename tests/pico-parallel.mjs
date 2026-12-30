@@ -319,6 +319,8 @@ test('Feature workers exchange paths on a real observed board without either com
   });
   assert.equal(stats.failed, 0);
   assert.ok(stats.forwarded > 0);
+  assert.ok(stats.proofsSent > 0);
+  assert.equal(stats.proofsRejected, 0);
   assert.equal(result?.status, 'solved');
   let o = first;
   for (const actionId of result.moves) o = game.dispatch({ type: 'action', actionId });

@@ -41,7 +41,7 @@ export function revivingService<
         throw Error('Invalid phase accounting');
       if (!reply.done) {
         request = reply.value.request;
-        return { done: false, value: { ...reply.value, expanded } };
+        return { ...reply, value: { ...reply.value, expanded } };
       }
       const next =
         reply.value.status === 'budget' && denied && phase < retries && expanded < original.limit
@@ -49,7 +49,7 @@ export function revivingService<
           : undefined;
       if (!next) {
         original = undefined;
-        return { done: true, value: { ...reply.value, expanded } };
+        return { ...reply, value: { ...reply.value, expanded } };
       }
       spent = expanded;
       phase++;
@@ -59,7 +59,11 @@ export function revivingService<
       begun = now();
       request = 0;
       denied = false;
-      reply = advance({ job: { ...next, limit: original.limit - spent }, lease: command.lease });
+      reply = advance({
+        job: { ...next, limit: original.limit - spent },
+        lease: command.lease,
+        exchange: command.exchange,
+      });
     }
   };
 }

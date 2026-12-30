@@ -2,6 +2,7 @@ import { selectCorral, sideTable, zoneProofs, type CorralMode } from './transpor
 import { sinkOrder } from './sink-order.ts';
 import { displacement, passages } from './transport-landmarks.ts';
 import { probeProjection } from './projection.ts';
+import type { ProofTable } from './deadlock-proofs.ts';
 import { minimumAssignment } from '../sic/minimum-assignment.ts';
 import type { Push, PushSpace } from './push-portfolio.ts';
 import type { State } from './push-step.ts';
@@ -20,6 +21,9 @@ export type TransportExperiments = Experiments & {
   sideMatching?: boolean;
   lazyCluster?: boolean;
   linkedZones?: boolean;
+  adaptiveProbes?: boolean;
+  pullBarrier?: boolean;
+  clusterCorners?: boolean;
 };
 type Maps = ReadonlyMap<number, number>[];
 type Access = (s: State) => { parent: Map<number, number>; anchor: number };
@@ -104,6 +108,7 @@ export function pushFeatures(
   single: (s: State, r: boolean) => Iterable<[Push, State]>,
   frozen: (xs: number[], player?: number) => boolean,
   experiments?: TransportExperiments,
+  table?: ProofTable,
 ): FeatureModel<State, Push> {
   const { goals, floor, directions } = b,
     live = new Set(sites);
@@ -143,7 +148,7 @@ export function pushFeatures(
   const sides = experiments?.sideMatching
     ? [sideTable(b, goals), sideTable(b, start.boxes, start.player)]
     : undefined;
-  const proofs = zoneProofs(b, start, live, reach, single, sides?.[0]);
+  const proofs = zoneProofs(b, start, live, reach, single, sides?.[0], table, experiments);
   const direct = experiments?.corridorFlow || experiments?.inefficient ? passages(b, goals) : undefined;
   const inverse = experiments?.inefficient ? passages(b, start.boxes) : undefined;
   const mustMove = experiments?.displacement ? displacement(b, goals) : undefined;
@@ -167,7 +172,8 @@ export function pushFeatures(
     const distance = minimumAssignment(boxes, maps);
     if (!Number.isFinite(distance)) return null;
     const parent = reach(s).parent;
-    if (r && experiments?.pullZone && proofs.inverse(s, parent, bound)) return null;
+    if (r && (experiments?.pullZone || experiments?.pullBarrier) && proofs.inverse(s, parent, bound))
+      return null;
     const free = (p: number) => floor.has(p) && !boxes.includes(p);
     const counted = new Set(parent.keys());
     let regions = 1,

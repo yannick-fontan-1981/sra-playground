@@ -1,0 +1,112 @@
+// A proof describes a closed set in a relaxation, never an opinion about
+// a heuristic score. Scope is assigned by the coordinator, not by senders.
+export type ClosedSet = { rule: string; states: string[] };
+export type ProofMode = 'read' | 'write' | 'exchange';
+export const batchSize = 8;
+export function validProof(p: ClosedSet) {
+  if (
+    !p ||
+    typeof p.rule !== 'string' ||
+    !p.rule.length ||
+    p.rule.length > 128 ||
+    !Array.isArray(p.states) ||
+    !p.states.length ||
+    p.states.length > 64
+  )
+    return false;
+  let size = 0;
+  for (const s of p.states) if (typeof s !== 'string' || !s.length || (size += s.length) > 2048) return false;
+  return true;
+}
+
+export function proofTable(mode: ProofMode, capacity = 512) {
+  const incoming = new Map<string, ClosedSet>(),
+    known = new Set<string>();
+  const out: ClosedSet[] = [];
+  let accepted = 0,
+    hits = 0,
+    rejected = 0;
+  const id = (rule: string, s: string) => rule.length + ':' + rule + s;
+  function remember(key: string) {
+    if (known.size >= capacity) known.delete(known.values().next().value!);
+    known.add(key);
+  }
+  return {
+    known(rule: string, key: string) {
+      if (!known.has(id(rule, key))) return false;
+      hits++;
+      return true;
+    },
+    publish(rule: string, states: ReadonlySet<string>) {
+      if (mode === 'read' || out.length >= batchSize || states.size > 64) return;
+      const p = { rule, states: [...states] };
+      if (validProof(p)) out.push(p);
+    },
+    receive(batch: readonly ClosedSet[]) {
+      if (mode === 'write') return;
+      for (const p of batch.slice(0, batchSize)) {
+        if (!validProof(p)) {
+          rejected++;
+          continue;
+        }
+        // Index by the proved root only. The other states will become
+        // independently usable once reached by the local verification.
+        const k = id(p.rule, p.states[0]!);
+        if (known.has(k)) continue;
+        if (incoming.size >= Math.min(64, capacity)) incoming.delete(incoming.keys().next().value!);
+        incoming.set(k, p);
+      }
+    },
+    blocked<S>(
+      rule: string,
+      initial: S,
+      key: (s: S) => string,
+      escaped: (s: S) => boolean,
+      next: (s: S) => Iterable<S>,
+    ) {
+      if (mode === 'write') return false;
+      const root = key(initial),
+        k = id(rule, root);
+      if (known.has(k)) {
+        hits++;
+        return true;
+      }
+      const proof = incoming.get(k);
+      if (!proof) return false;
+      incoming.delete(k);
+      const allowed = new Set(proof.states),
+        seen = new Set([root]),
+        queue = [initial];
+      // Reject forged terminals, omitted exits and proofs from weaker
+      // transition models. Extra disconnected keys never acquire credit.
+      for (const s of queue) {
+        if (escaped(s)) {
+          rejected++;
+          return false;
+        }
+        for (const t of next(s)) {
+          const label = key(t);
+          if (!allowed.has(label)) {
+            rejected++;
+            return false;
+          }
+          if (!seen.has(label)) {
+            seen.add(label);
+            queue.push(t);
+          }
+        }
+      }
+      for (const label of seen) remember(id(rule, label));
+      accepted++;
+      hits++;
+      return true;
+    },
+    flush() {
+      const update = { proofs: out.splice(0), accepted, hits, rejected };
+      accepted = hits = rejected = 0;
+      return update;
+    },
+  };
+}
+export type ProofTable = ReturnType<typeof proofTable>;
+export type ProofUpdate = ReturnType<ProofTable['flush']>;

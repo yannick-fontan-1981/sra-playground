@@ -24,12 +24,16 @@ export function transportLanes(
   maxCommands?: number,
 ): Lane<PushJob>[] {
   const data = { floor: [...b.floor], goals: b.goals, directions: [...b.directions], start };
+  // No truncated hash. Job identity includes the original stance, all
+  // targets and the movement rules, even when another trial reuses a map.
+  const scope = JSON.stringify(['push/v1', data]);
   const lanes: Lane<PushJob>[] = [];
   function add(mode: TransportMode, limit: number, share: number, tuning?: PushJob['tuning']) {
     lanes.push({
       job: { ...data, mode, limit, tuning },
       share,
-      channel: mode === 'features' ? 'push' : undefined,
+      channel: mode === 'features' ? scope : undefined,
+      proofScope: mode === 'features' ? scope : undefined,
     });
   }
   // Small graphs get two exact searches. A large graph cannot use their
@@ -49,6 +53,7 @@ export function transportLanes(
         vicinity: true,
         corral: 'grow',
         linkedZones: true,
+        adaptiveProbes: true,
         sideMatching: true,
         diagonal: true,
         projectionLimit: 32,
@@ -66,6 +71,8 @@ export function transportLanes(
         vicinity: true,
         corral: 'frontier',
         lazyCluster: true,
+        clusterCorners: true,
+        pullBarrier: true,
         sideMatching: true,
         pullZone: true,
         projectionLimit: 24,
@@ -129,6 +136,7 @@ export function parallelTransport(
     worker?: () => Worker;
     threads?: number;
     experimentalOnly?: boolean;
+    proofSharing?: boolean | 'read' | 'write' | 'exchange';
     bytes?: number;
     signal?: AbortSignal;
   } = {},
@@ -140,6 +148,9 @@ export function parallelTransport(
   const lanes = options.experimentalOnly
     ? experimentalLanes(b, start, remaining)
     : transportLanes(b, start, threads, remaining);
+  if (options.proofSharing === false) for (const lane of lanes) delete lane.proofScope;
+  if (typeof options.proofSharing === 'string')
+    for (const lane of lanes) lane.proofMode = options.proofSharing;
   return coordinate<PushJob, Push, PushReply>({
     lanes,
     bytes: options.bytes ?? 192 * 1024 * 1024,

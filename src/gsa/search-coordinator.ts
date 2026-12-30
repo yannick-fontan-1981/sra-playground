@@ -1,7 +1,16 @@
-// Only a complete prefix from the initial state or a complete suffix to a
-// goal may cross a worker boundary. Keys must describe equivalent futures.
+import {
+  batchSize,
+  proofTable,
+  validProof,
+  type ClosedSet,
+  type ProofMode,
+  type ProofTable,
+  type ProofUpdate,
+} from './deadlock-proofs.ts';
+// Path mail contains complete prefixes or suffixes. Negative information
+// uses a separate, explicitly scoped channel and a local verifier.
 export type Witness<A> = { key: string; reverse: boolean; actions: A[] };
-export type Lease<A> = { bytes: number; mail: Witness<A>[] };
+export type Lease<A> = { bytes: number; mail: Witness<A>[]; proofs?: ProofTable };
 export type Checkpoint<A> = { stored: number; request: number; expanded: number; witnesses: Witness<A>[] };
 export type Search<A, R> = Generator<Checkpoint<A>, R, void>;
 export function finish<A, R>(steps: Search<A, R>): R {
@@ -10,8 +19,14 @@ export function finish<A, R>(steps: Search<A, R>): R {
     if (step.done) return step.value;
   }
 }
-export type Command<J, A> = { job?: J; lease: Lease<A> };
-export type Reply<A, R> = { done: false; value: Checkpoint<A> } | { done: true; value: R };
+export type Command<J, A> = {
+  job?: J;
+  lease: Omit<Lease<A>, 'proofs'>;
+  exchange?: { mode: ProofMode; proofs: ClosedSet[] };
+};
+export type Reply<A, R> = ({ done: false; value: Checkpoint<A> } | { done: true; value: R }) & {
+  exchange?: ProofUpdate;
+};
 
 // A generator suspends with its open queues intact. No shared memory,
 // polling, serialization of closures or cross-origin isolation required.
@@ -20,17 +35,22 @@ export function serveSearch<J, A, R>(run: (job: J, lease: Lease<A>) => Search<A,
   let iterator: Search<A, R> | undefined;
   return (message: Command<J, A>): Reply<A, R> => {
     Object.assign(lease, message.lease);
-    if (message.job !== undefined) iterator = run(message.job, lease);
+    if (message.job !== undefined) {
+      lease.proofs = message.exchange ? proofTable(message.exchange.mode) : undefined;
+      iterator = run(message.job, lease);
+    }
+    if (message.exchange) lease.proofs?.receive(message.exchange.proofs);
     if (!iterator) throw Error('Missing search job');
     const step = iterator.next();
+    const extra = lease.proofs ? { exchange: lease.proofs.flush() } : {};
     if (step.done) {
       iterator = undefined;
-      return { done: true, value: step.value };
+      return { done: true, value: step.value, ...extra };
     }
-    return { done: false, value: step.value };
+    return { done: false, value: step.value, ...extra };
   };
 }
-export type Lane<J> = { job: J; share: number; channel?: string };
+export type Lane<J> = { job: J; share: number; channel?: string; proofScope?: string; proofMode?: ProofMode };
 export type Report = {
   started: number;
   finished: number;
@@ -40,6 +60,10 @@ export type Report = {
   peak: number;
   forwarded: number;
   timeouts: number;
+  proofsSent: number;
+  proofsAccepted: number;
+  proofHits: number;
+  proofsRejected: number;
 };
 export type PoolOptions<J, A, R> = {
   lanes: Lane<J>[];
@@ -75,8 +99,19 @@ export async function coordinate<J, A, R>(options: PoolOptions<J, A, R>) {
     peak: 0,
     forwarded: 0,
     timeouts: 0,
+    proofsSent: 0,
+    proofsAccepted: 0,
+    proofHits: 0,
+    proofsRejected: 0,
   };
-  type Entry = { id: number; worker: Worker; reserved: number; mail: Witness<A>[]; pending?: number };
+  type Entry = {
+    id: number;
+    worker: Worker;
+    reserved: number;
+    mail: Witness<A>[];
+    pending?: number;
+    inbox: ClosedSet[];
+  };
   const live = new Map<number, Entry>();
   let free = bytes,
     answer: R | undefined,
@@ -105,6 +140,11 @@ export async function coordinate<J, A, R>(options: PoolOptions<J, A, R>) {
     function send(e: Entry, initial = false) {
       const msg: Command<J, A> = { lease: { bytes: e.reserved, mail: e.mail.splice(0) } };
       if (initial) msg.job = lanes[e.id]!.job;
+      const lane = lanes[e.id]!;
+      if (lane.proofScope) {
+        msg.exchange = { mode: lane.proofMode ?? 'exchange', proofs: e.inbox.splice(0) };
+        stats.proofsSent += msg.exchange.proofs.length;
+      }
       e.pending = undefined;
       try {
         e.worker.postMessage(msg);
@@ -142,6 +182,26 @@ export async function coordinate<J, A, R>(options: PoolOptions<J, A, R>) {
     }
     function receive(e: Entry, message: Reply<A, R>) {
       if (!live.has(e.id)) return;
+      const lane = lanes[e.id]!,
+        update = message.exchange;
+      if (lane.proofScope && update) {
+        stats.proofsAccepted += update.accepted;
+        stats.proofHits += update.hits;
+        stats.proofsRejected += update.rejected;
+        if (lane.proofMode !== 'read' && Array.isArray(update.proofs))
+          for (const proof of update.proofs.slice(0, batchSize)) {
+            if (!validProof(proof)) {
+              stats.proofsRejected++;
+              continue;
+            }
+            for (const peer of live.values()) {
+              const dest = lanes[peer.id]!;
+              if (peer === e || dest.proofScope !== lane.proofScope || dest.proofMode === 'write') continue;
+              if (peer.inbox.length === batchSize) peer.inbox.shift();
+              peer.inbox.push(proof);
+            }
+          }
+      }
       if (message.done) {
         stats.finished++;
         retire(e);
@@ -189,7 +249,7 @@ export async function coordinate<J, A, R>(options: PoolOptions<J, A, R>) {
       const reserved = Math.floor((bytes * 0.8 * lane.share) / total);
       try {
         const worker = options.worker(id);
-        const e: Entry = { worker, id, reserved, mail: [] };
+        const e: Entry = { worker, id, reserved, mail: [], inbox: [] };
         live.set(id, e);
         stats.started++;
         free -= reserved;

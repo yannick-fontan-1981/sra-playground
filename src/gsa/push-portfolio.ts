@@ -205,7 +205,19 @@ function* route(
       };
     used += trial.expanded;
   }
-  const model = pushFeatures(b, start, sites, to, from, reach, roots, edges, frozen, tuning.experiments);
+  const model = pushFeatures(
+    b,
+    start,
+    sites,
+    to,
+    from,
+    reach,
+    roots,
+    edges,
+    frozen,
+    tuning.experiments,
+    tuning.lease?.proofs,
+  );
   const policies = mode === 'auto' || mode === 'features' || mode === 'factor' ? undefined : [mode];
   const result = yield* featureSteps(
     model,
