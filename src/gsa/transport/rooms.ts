@@ -1,3 +1,4 @@
+import { roomLosses } from './room-fragments.ts';
 import { roomPairs, RoomUse } from './room-pairs.ts';
 import { BlockerIndex } from './blockers.ts';
 import { Walk, type World } from './world.ts';
@@ -120,41 +121,16 @@ export class Rooms {
     const missed = this.groups.flatMap((_, i) => this.gaps(i, occ, festival && includeOccupied));
     return festival ? new Set(missed).size : missed.length;
   }
-  /** Only the source and destination fragments can change for interior
-   * transfers. An entrance may affect all neighbouring rooms, so a move
-   * through a doorway falls back to a full traversal. */
+  /** Count each fragment for FESS or each unordered pair for Festival.
+   * Keep the traversal path for exceptionally large sparse networks
+   * where a quadratic bit matrix would overrun the lane's budget. */
   changing(occ: Uint8Array, festival = false) {
     if (this.groups.length < 2) return { parent: 0, child: () => 0 };
-    // Bounding the matrix keeps very large sparse networks on the
-    // traversal path without limiting the number of rooms a model may use.
-    if (festival && this.groups.length <= 2048) {
-      this.use ??= new RoomUse(this.groups.length);
-      return roomPairs(this, occ, this.use);
-    }
-    const gaps = this.groups.map((_, i) => this.gaps(i, occ, festival));
-    const parent = festival ? new Set(gaps.flat()).size : gaps.reduce((n, list) => n + list.length, 0);
-    const internal = (p: number, i: number) =>
-      i >= 0 &&
-      (festival ||
-        this.w.opposite.every((_, d) => {
-          const q = this.w.next(p, d);
-          return q < 0 || this.labels[q] === i;
-        }));
-    const child = (updated: Uint8Array, from: number, to: number) => {
-      if (from === to) return parent;
-      const a = this.labels[from]!,
-        b = this.labels[to]!;
-      if (!internal(from, a) || !internal(to, b)) return this.score(updated, festival);
-      const left = this.gaps(a, updated, festival);
-      const right = a === b ? [] : this.gaps(b, updated, festival);
-      if (!festival)
-        return parent - gaps[a]!.length - (a === b ? 0 : gaps[b]!.length) + left.length + right.length;
-      const links = new Set([...left, ...right]);
-      for (const [i, missing] of gaps.entries())
-        if (i !== a && i !== b) for (const k of missing) links.add(k);
-      return links.size;
-    };
-    return { parent, child };
+    if (!festival) return roomLosses(this, occ);
+    if (this.groups.length > 2048)
+      return { parent: this.score(occ, true), child: (mask: Uint8Array) => this.score(mask, true) };
+    this.use ??= new RoomUse(this.groups.length);
+    return roomPairs(this, occ, this.use);
   }
   target(goal: number) {
     const w = this.w;

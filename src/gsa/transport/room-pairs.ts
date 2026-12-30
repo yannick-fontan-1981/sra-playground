@@ -1,3 +1,4 @@
+import { fragments, nearby, passages, passageEdits, type Passages } from './room-fragments.ts';
 import { SiteCuts } from './articulation.ts';
 import type { Rooms } from './rooms.ts';
 
@@ -10,36 +11,6 @@ const has = (bits: Row, id: number) => !!(bits[id >>> 5]! & (1 << id));
 function each(word: number, offset: number, visit: (k: number) => void) {
   for (; word; word &= word - 1) visit(offset + 31 - Math.clz32(word & -word));
 }
-
-/** A corridor is contracted to its neighbouring room cells. Store occupied
- * boundary cells too. An occupied boundary identifies a neighbouring room
- * but cannot join two fragments of the room being evaluated. */
-function passages({ w, labels }: Rooms, occ: Uint8Array) {
-  const links: (number[] | undefined)[] = Array(w.size);
-  for (const p of w.cells) {
-    if (occ[p] || labels[p]! >= 0 || links[p]) continue;
-    const edge: number[] = [],
-      seen = new Set<number>(),
-      queue = [p];
-    links[p] = edge;
-    for (const x of queue)
-      for (let d = 0; d < w.degree; d++) {
-        const y = w.next(x, d);
-        if (y < 0) continue;
-        if (labels[y]! >= 0) {
-          if (!seen.has(y)) {
-            edge.push(y);
-            seen.add(y);
-          }
-        } else if (!occ[y] && !links[y]) {
-          links[y] = edge;
-          queue.push(y);
-        }
-      }
-  }
-  return links;
-}
-type Passages = ReturnType<typeof passages>;
 
 /** Slot statistics persist across parents, but no board-dependent row
  * can escape the expansion that produced it. */
@@ -59,52 +30,6 @@ export class RoomUse {
     }
     this.built[i] = this.built[i]! + 1;
     return true;
-  }
-}
-
-type Patch = { cells: number[]; touch: Set<number> };
-/** Evaluate a room once per affected transfer. A fragment consists of
- * free cells connected inside the room or via a shared open corridor. */
-function fragments({ w, groups, labels }: Rooms, room: number, occ: Uint8Array, links: Passages) {
-  const seen = new Set<number>(),
-    used = new Set<number[]>(),
-    parts: Patch[] = [];
-  for (const p of groups[room]!) {
-    if (occ[p] || seen.has(p)) continue;
-    const cells = [p],
-      touch = new Set<number>();
-    seen.add(p);
-    const visit = (q: number) => {
-      const r = labels[q]!;
-      if (r !== room) touch.add(r);
-      else if (!seen.has(q) && !occ[q]) {
-        cells.push(q);
-        seen.add(q);
-      }
-    };
-    for (const x of cells)
-      for (let d = 0; d < w.degree; d++) {
-        const y = w.next(x, d);
-        if (y < 0) continue;
-        if (labels[y]! >= 0) visit(y);
-        else {
-          const edge = links[y];
-          if (!edge || used.has(edge)) continue;
-          used.add(edge);
-          for (const q of edge) visit(q);
-        }
-      }
-    parts.push({ cells, touch });
-  }
-  return parts;
-}
-
-function nearby({ w, labels }: Rooms, links: Passages, p: number, out: Set<number>) {
-  for (let d = 0; d < w.degree; d++) {
-    const y = w.next(p, d);
-    if (y < 0) continue;
-    if (labels[y]! >= 0) out.add(labels[y]!);
-    else for (const q of links[y] ?? []) out.add(labels[q]!);
   }
 }
 
@@ -154,7 +79,8 @@ export function roomPairs(layout: Rooms, occupied: Uint8Array, use: RoomUse) {
   const { groups, adjacent, labels } = layout,
     n = groups.length,
     words = Math.ceil(n / 32);
-  const parentLinks = passages(layout, occupied);
+  const parentLinks = passages(layout, occupied),
+    edit = passageEdits(layout, parentLinks);
   function evaluate(x: number, mask: Uint8Array, links: Passages) {
     const row = new Uint32Array(words);
     if (!adjacent[x]!.size) return row;
@@ -233,7 +159,7 @@ export function roomPairs(layout: Rooms, occupied: Uint8Array, use: RoomUse) {
       const site = a < 0 && b < 0 ? -1 : a < 0 ? from : to;
       if (affected.size) {
         if (site < 0 || anchor !== site || !alternate) {
-          alternate = passages(layout, mask);
+          alternate = edit(mask, from, to);
           anchor = site;
         }
         for (const room of affected) update(room, room === a || room === b ? -1 : site, alternate);
