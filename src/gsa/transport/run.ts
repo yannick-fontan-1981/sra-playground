@@ -34,6 +34,7 @@ export interface Trial {
   elastic?: boolean;
   stopped?: () => boolean;
   onMail?: (post: Witness<Shift>) => void;
+  history?: SearchHistory;
   onExpand?: (state: State, h: number, k: number) => void;
 }
 export type End =
@@ -93,6 +94,66 @@ export function validated(w: World, actions: Shift[], circular = false): Route |
   }
 }
 
+type Measures = Pick<Metrics, 'improvements' | 'best_h' | 'best_packed' | 'samples'>;
+
+/** A series of searches can report to a single recorder. Node numbers reset
+ * on a new tree, while improvements and samples share the original clock. */
+export class SearchHistory {
+  readonly stats: Measures;
+  private readonly started: number;
+  private offset = 0;
+  private sampleFrom = 0;
+  private stepMs = 500;
+  constructor(started: number, stats: Measures = { improvements: [] }) {
+    this.started = started;
+    this.stats = stats;
+  }
+  /** Each resumed FESS call starts a new expansion counter. */
+  begin(completed: number) {
+    this.offset = completed;
+  }
+  step(nodes: number, h: number, k: number) {
+    const s = this.stats;
+    if (s.best_h === undefined || s.best_h > h || s.best_packed === undefined || k > s.best_packed) {
+      s.best_h = Math.min(s.best_h ?? Infinity, h);
+      s.best_packed = Math.max(s.best_packed ?? -Infinity, k);
+      const events = s.improvements;
+      events.push([
+        Math.trunc(performance.now() - this.started),
+        nodes - this.offset,
+        s.best_h,
+        s.best_packed,
+      ]);
+      // Keep both endpoints when compacting the history of improvements.
+      if (events.length > 24)
+        s.improvements = events.filter((_, i) => !i || i === events.length - 1 || i % 2 === 1);
+    }
+  }
+  sample(nodes: number, stored: number, estimate: number) {
+    const ms = performance.now() - this.started;
+    if (ms >= this.sampleFrom) {
+      this.sampleFrom = ms + this.stepMs;
+      const samples = (this.stats.samples ??= []);
+      samples.push([Math.trunc(ms), nodes - this.offset, stored, Math.floor(estimate / 1048576)]);
+      if (samples.length >= 48) {
+        this.stats.samples = samples.filter((_, i) => i % 2 === 0);
+        this.stepMs *= 2;
+      }
+    }
+  }
+  snapshot(latest: Metrics, solved: boolean): Metrics {
+    const x = this.stats;
+    return {
+      ...latest,
+      ms: Math.trunc(performance.now() - this.started),
+      best_h: solved ? 0 : (x.best_h ?? latest.h0),
+      best_packed: x.best_packed ?? -1,
+      improvements: x.improvements.slice(),
+      samples: x.samples?.slice(),
+    };
+  }
+}
+
 export class Run {
   readonly w: World;
   readonly cfg: Resolved;
@@ -105,8 +166,7 @@ export class Run {
   private readonly mail = [new Map<string, Shift[]>(), new Map<string, Shift[]>()] as const;
   private pending: Witness<Shift>[] = [];
   private lastWork = 0;
-  private sampleFrom = 0;
-  private stepMs = 500;
+  private readonly progress: SearchHistory;
   private local?: LocalVerdicts;
   get verdicts() {
     return (this.local ??= this.trial.local?.w === this.w ? this.trial.local : new LocalVerdicts(this.w));
@@ -131,6 +191,7 @@ export class Run {
       improvements: [],
       extra: {},
     };
+    this.progress = new SearchHistory(this.started, this.stats);
   }
   count(name: string, n = 1) {
     const e = this.stats.extra;
@@ -153,15 +214,8 @@ export class Run {
     s.nodes++;
     s.work += work;
     if (state) this.trial.onExpand?.(state, h, k);
-    if (s.best_h === undefined || s.best_h > h || s.best_packed === undefined || k > s.best_packed) {
-      s.best_h = Math.min(s.best_h ?? Infinity, h);
-      s.best_packed = Math.max(s.best_packed ?? -Infinity, k);
-      const events = s.improvements;
-      events.push([Math.trunc(performance.now() - this.started), s.nodes, s.best_h, s.best_packed]);
-      // Keep both endpoints when compacting the history of improvements.
-      if (events.length > 24)
-        s.improvements = events.filter((_, i) => !i || i === events.length - 1 || i % 2 === 1);
-    }
+    this.progress.step(s.nodes, h, k);
+    this.trial.history?.step(s.nodes, h, k);
   }
   /** Work includes exploratory walks or nested searches even when they
    * have their own expansion counters. */
@@ -179,6 +233,11 @@ export class Run {
   due(interval = 256) {
     return this.stats.work - this.lastWork >= interval;
   }
+  sample(estimate: number) {
+    const { nodes, stored } = this.stats;
+    this.progress.sample(nodes, stored, estimate);
+    this.trial.history?.sample(nodes, stored, estimate);
+  }
   *checkpoint(
     estimate: number,
     reserve: number,
@@ -187,16 +246,7 @@ export class Run {
   ): Generator<Checkpoint<Shift> & { wakeAt?: number }, End | undefined, void> {
     this.lastWork = this.stats.work;
     if (this.cfg.trace) {
-      const ms = performance.now() - this.started;
-      if (ms >= this.sampleFrom) {
-        this.sampleFrom = ms + this.stepMs;
-        const samples = (this.stats.samples ??= []);
-        samples.push([Math.trunc(ms), this.stats.nodes, this.stats.stored, Math.floor(estimate / 1048576)]);
-        if (samples.length >= 48) {
-          this.stats.samples = samples.filter((_, i) => i % 2 === 0);
-          this.stepMs *= 2;
-        }
-      }
+      this.sample(estimate);
     }
     if (this.bytes(estimate) && !(this.trial.elastic && this.trial.lease)) return 'memory';
     // A baton can pass after the expansion was counted and before it was

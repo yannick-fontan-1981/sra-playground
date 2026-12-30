@@ -161,6 +161,7 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
         if (!candidate) continue;
         const target = injected ?? gen.endpoint(candidate.id);
         const front = approach(run, target, {
+          history: trace?.history,
           regRel: cfg['hub-reg-rel'],
           onExpand: t.onExpand,
           onTree: t.onTree,

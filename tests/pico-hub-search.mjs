@@ -9,6 +9,7 @@ import { LocalVerdicts } from '../src/gsa/transport/local-verdicts.ts';
 import { DeadZones } from '../src/gsa/transport/zones.ts';
 import { Geometry } from '../src/gsa/transport/geometry.ts';
 import { assignment } from '../src/gsa/transport/distances.ts';
+import { SearchHistory } from '../src/gsa/transport/run.ts';
 import { describe } from '../src/gsa/transport/interchange.ts';
 import { hubGen } from '../src/gsa/transport/hub-gen.ts';
 import { hubPull } from '../src/gsa/transport/hub-pull.ts';
@@ -203,4 +204,53 @@ test('The generated target report records the search for that target separately 
     end: 'end',
   });
   assert.ok(replay(w.problem, out.route.commands).solved);
+});
+
+test('Successive target attempts keep global progress alongside the final tree counters', () => {
+  const w = world(18);
+  const out = finish(
+    hubGen(w, options('hub-gen', { trace: true }), {
+      initialExpansions: 7200,
+      nextExpansions: 2048,
+      maxNodes: 48000,
+    }),
+  );
+  assert.ok(replay(w.problem, out.route.commands).solved);
+  const row = describe('targets', w, out).stats.portfolio['hub-gen-fwd'];
+  assert.deepEqual(
+    row.extra.hub_list.map((x) => x.fwd_exp),
+    [8192, 1861],
+  );
+  assert.deepEqual([row.nodes, row.stored, row.best_packed], [1861, 470, 7]);
+  assert.deepEqual(
+    row.improvements.map((x) => x.slice(1)),
+    [
+      [1, 1, 3],
+      [50, 1, 4],
+      [56, 1, 5],
+      [110, 1, 6],
+      [163, 1, 7],
+    ],
+  );
+  assert.deepEqual(row.samples[0].slice(1, 3), [0, 1]);
+});
+
+test('Resume counters reset per window without losing earlier improvements', () => {
+  const history = new SearchHistory(performance.now());
+  history.step(11, 8, 3);
+  history.begin(4096);
+  history.step(4325, 8, 4);
+  history.sample(4325, 231, 1000);
+  history.begin(0);
+  history.step(1, 9, 1);
+  history.step(8, 2, 2);
+  assert.deepEqual(
+    history.stats.improvements.map((x) => x.slice(1)),
+    [
+      [11, 8, 3],
+      [229, 8, 4],
+      [8, 2, 4],
+    ],
+  );
+  assert.deepEqual(history.stats.samples[0].slice(1), [229, 231, 0]);
 });
