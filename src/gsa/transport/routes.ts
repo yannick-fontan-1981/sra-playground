@@ -46,20 +46,25 @@ export class Routes {
     fixed = this.w.mask(state.boxes),
   ) {
     const { previous, posted, queue, walk, w } = this;
-    const occ = fixed.slice();
-    previous.fill(-2);
-    posted.fill(0);
     let count = 0;
-    occ[from] = 0;
-    if (walk instanceof RowReach) walk.prepare(occ);
     for (let d = 0; d < w.degree; d++) {
       const stance = inverse ? w.next(from, d) : w.back(from, d);
       if (!area.has(stance)) continue;
-      if (inverse && (w.next(stance, d) < 0 || occ[w.next(stance, d)])) continue;
-      const k = from * w.degree + d;
-      queue[count++] = k;
-      previous[k] = -1;
+      const target = w.next(from, d);
+      if (target < 0 || fixed[target] || dist[target]! < 0) continue;
+      if (inverse) {
+        const after = w.next(stance, d);
+        if (after < 0 || (after !== from && fixed[after])) continue;
+      }
+      queue[count++] = from * w.degree + d;
     }
+    if (!count) return;
+    const occ = fixed.slice();
+    occ[from] = 0;
+    previous.fill(-2);
+    posted.fill(0);
+    for (let i = 0; i < count; i++) previous[queue[i]!] = -1;
+    if (walk instanceof RowReach) walk.prepare(occ);
     for (let head = 0; head < count; head++) {
       const k = queue[head]!,
         site = Math.floor(k / w.degree),

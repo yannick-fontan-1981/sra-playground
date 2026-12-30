@@ -4,6 +4,7 @@ import { readCollection, readGrid, encodeRoute, decodeRoute } from '../src/gsa/t
 import { World, replay, observeGraph } from '../src/gsa/transport/world.ts';
 import { readOptions, resolveOptions, engineShares } from '../src/gsa/transport/options.ts';
 import { assignment, forwardAssignment } from '../src/gsa/transport/distances.ts';
+import { sideAccess } from '../src/gsa/transport/geometry.ts';
 import { seededRank } from '../src/gsa/transport/frontier.ts';
 import { board } from '../src/games/pico/board.ts';
 import { boards } from '../src/games/pico/levels.ts';
@@ -38,6 +39,17 @@ test('Each real push and each inverse have a replayable counterpart', () => {
     }
     const p = readGrid(text.split('\n'));
     assert.equal(new World(p).cells.length, world.cells.length);
+  }
+});
+
+test('Each cached side agrees with a directed target lookup from every free station', () => {
+  for (const text of boards.slice(0, 5)) {
+    const w = new World(readGrid(text.split('\n')));
+    for (const side of [sideAccess(w), sideAccess(w, w.start.boxes, false, w.start.player)]) {
+      for (const p of w.cells)
+        for (const at of w.cells)
+          if (p !== at) assert.equal(side.dead(p, at), side.choices(p, at).length === 0);
+    }
   }
 });
 

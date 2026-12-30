@@ -37,6 +37,10 @@ function compare(w, rows, mask, source, extra) {
   const want = new Walk(w).visit(source, occ);
   const got = rows.visit(source, extra);
   assert.equal(got.anchor, want.anchor);
+  let contacts = 0;
+  for (const p of w.cells)
+    if (occ[p]) for (let d = 0; d < w.degree; d++) if (want.has(w.back(p, d))) contacts++;
+  assert.equal(got.occupiedSides(), contacts);
   assert.equal(got.regions(), regions(w, occ));
   for (const p of w.cells) assert.equal(got.has(p), want.has(p));
   for (const edge of [-1, w.size, w.size + 1]) assert.equal(got.has(edge), false);

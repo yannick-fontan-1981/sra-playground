@@ -189,9 +189,10 @@ export class Hotspots {
   private readonly skipGoals: boolean;
   private readonly base: Int32Array[];
   private index?: BlockerIndex;
-  private readonly rows = new Map<number, Uint8Array>();
+  private readonly rows: (Uint8Array | undefined)[] = [];
+  private computed = 0;
   get bytes() {
-    return this.rows.size * this.w.size + (this.index?.bytes ?? 0);
+    return this.computed * this.w.size + (this.index?.bytes ?? 0);
   }
   constructor(w: World, pull: boolean, aware = false, goalFree = false, base?: Int32Array[]) {
     this.w = w;
@@ -206,13 +207,14 @@ export class Hotspots {
       );
   }
   row(p: number) {
-    const old = this.rows.get(p);
+    const old = this.rows[p];
     if (old) return old;
+    this.computed++;
     const w = this.w;
     if (!this.exact) {
       this.index ??= new BlockerIndex(w, this.pull, this.base);
       const row = this.index.row(p, this.skipGoals);
-      this.rows.set(p, row);
+      this.rows[p] = row;
       return row;
     }
     const out = new Uint8Array(w.size);
@@ -225,7 +227,7 @@ export class Hotspots {
           if (x !== p && (!this.skipGoals || !w.goal[x]) && base[x]! >= 0 && d[x]! < 0) out[x] = 1;
       }
     }
-    this.rows.set(p, out);
+    this.rows[p] = out;
     return out;
   }
   counts(boxes: number[]) {
@@ -239,12 +241,13 @@ export class Hotspots {
       own = 0;
     const row = this.row(t),
       from = boxes[i]!;
-    for (const [j, x] of boxes.entries())
-      if (i !== j) {
-        const other = this.row(x);
-        if (counts[j]! - other[from]! + other[t]! > 0) count++;
-        own += row[x]!;
-      }
+    for (let j = 0; j < boxes.length; j++) {
+      if (i === j) continue;
+      const x = boxes[j]!;
+      const other = this.rows[x] ?? this.row(x);
+      if (counts[j]! - other[from]! + other[t]! > 0) count++;
+      own += row[x]!;
+    }
     return count + Number(own > 0);
   }
 }

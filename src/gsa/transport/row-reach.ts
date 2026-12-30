@@ -144,7 +144,27 @@ export class RowReach implements Region {
     return !!(this.free[this.word[site]!]! & this.bit[site]!);
   }
   has(site: number) {
-    return this.anchor >= 0 && !!(this.reached[this.word[site]!]! & this.bit[site]!);
+    return site >= 0 && this.anchor >= 0 && !!(this.reached[this.word[site]!]! & this.bit[site]!);
+  }
+  /** Count contacts with the operator component. A load with several
+   * exposed sides contributes once per side, including across words. */
+  occupiedSides() {
+    const { free, reached, usable, active, pitch } = this;
+    let count = 0;
+    for (let j = 0; j < active.length; j++) {
+      const i = active[j]!;
+      const loads = usable[i]! & ~free[i]!;
+      if (!loads) continue;
+      const row = reached[i]!;
+      const left = (row << 1) | (reached[i - 1]! >>> 31);
+      const right = (row >>> 1) | (reached[i + 1]! << 31);
+      count +=
+        popcount(loads & left) +
+        popcount(loads & right) +
+        popcount(loads & reached[i - pitch]!) +
+        popcount(loads & reached[i + pitch]!);
+    }
+    return count;
   }
   /** Propagate only changed words. Horizontal closure is computed before
    * offering new vertical seeds or carrying across a word boundary. */

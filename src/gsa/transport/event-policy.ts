@@ -1,6 +1,6 @@
 import { branchRegions } from './articulation.ts';
 import type { State } from '../push-step.ts';
-import type { Region } from './row-reach.ts';
+import { RowReach, type Region } from './row-reach.ts';
 import type { World } from './world.ts';
 import type { Run } from './run.ts';
 import { Routes, replaced, type RouteEnd } from './routes.ts';
@@ -80,6 +80,7 @@ export class EventPolicy {
   private mobility(boxes: number[], walk: Region) {
     const { w } = this;
     if (this.run.cfg['fa2-lastkey'] === 'dist') return boxes.reduce((n, b) => n + this.dist[b]!, 0);
+    if (walk instanceof RowReach) return walk.occupiedSides();
     let count = 0;
     for (const p of boxes) for (let d = 0; d < w.degree; d++) if (walk.has(w.back(p, d))) count++;
     return count;
@@ -132,16 +133,25 @@ export class EventPolicy {
       );
     return rank;
   }
-  private explores(state: State, b: number, before: Region, after: Region, occ: Uint8Array) {
+  // Only currently unreachable, empty stance sites can be new access
+  // for a stationary load. Its opposite port can become free or occupied
+  // in the child, so keep that check on the child mask.
+  private openings(boxes: number[], before: Region, occupied: Uint8Array) {
     const { w } = this;
-    for (const p of state.boxes)
-      if (p !== b)
-        for (let d = 0; d < w.degree; d++) {
-          const q = w.next(p, d),
-            to = w.back(p, d);
-          if (q !== b && to >= 0 && !occ[to] && !before.has(q) && after.has(q)) return true;
-        }
-    return false;
+    const candidates: number[] = [];
+    for (const p of boxes)
+      for (let d = 0; d < w.degree; d++) {
+        const q = w.next(p, d);
+        if (q < 0 || occupied[q] || before.has(q)) continue;
+        const to = w.back(p, d);
+        if (to >= 0) candidates.push(p, q, to);
+      }
+    return (from: number, area: Region, occ: Uint8Array) => {
+      for (let i = 0; i < candidates.length; i += 3) {
+        if (from !== candidates[i] && !occ[candidates[i + 2]!] && area.has(candidates[i + 1]!)) return true;
+      }
+      return false;
+    };
   }
   dead(parent: State, m: Edge) {
     const state = { boxes: replaced(parent.boxes, m.index, m.to), player: m.player };
@@ -160,6 +170,9 @@ export class EventPolicy {
       area = w.walk(state);
     if (seen) area.exclude(seen);
     const counts = this.hot.counts(boxes);
+    const opens = cfg['fa2-explorer'] ? this.openings(boxes, area, occ) : undefined;
+    const child = boxes.slice();
+    const missing = boxes.reduce((n, b) => n + 1 - w.goal[b]!, 0);
     const changed = this.run.cfg['fa2-rooms'] ? this.rooms.changing(occ, true) : undefined;
     const nextRegions = branchRegions(w);
     const gate = this.hall?.parent(boxes, player);
@@ -171,7 +184,6 @@ export class EventPolicy {
       for (const end of this.routes.enumerate(state, from, false, dist, area, occ)) {
         const { to, dir, side, via, walk, anchor, player } = end;
         if (cfg['fa2-noreturn'] && from === to) continue;
-        const child = boxes.slice();
         child[index] = to;
         const reason = checks.forward(child, end, false, undefined, this.plan?.required);
         if (reason) {
@@ -189,10 +201,7 @@ export class EventPolicy {
           nextRegions(end.occ, from, to, walk),
         );
         const explores =
-          cfg['fa2-explorer'] &&
-          score[0] <= rank[0] &&
-          this.reversible(from, to) &&
-          this.explores(state, from, area, walk, end.occ);
+          !!opens && score[0] <= rank[0] && this.reversible(from, to) && opens(from, walk, end.occ);
         candidates.push({
           from,
           to,
@@ -204,11 +213,12 @@ export class EventPolicy {
           score,
           index,
           explores,
-          solved: w.solved(child),
+          solved: missing + w.goal[from]! === w.goal[to]!,
           votes: 0,
           checked: false,
         });
       }
+      child[index] = from;
     }
     for (;;) {
       const chosen = this.advise(rank, candidates, opener);
