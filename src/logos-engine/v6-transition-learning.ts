@@ -292,7 +292,7 @@ function shapeView(entity: TransitionRecord): TransitionRecord {
   if (cacheable) { frozenRecord(result); shapes.set(entity, result); } return result;
 }
 function shape(entity: TransitionRecord): TransitionRecord { return copy(shapeView(entity)); }
-function literalEffect(before: TransitionObservation, after: TransitionObservation): TransitionRecord {
+function literalEffect(before: TransitionObservation, after: TransitionObservation, retained: boolean): TransitionRecord {
   const a = observedStateView(before), b = observedStateView(after), used = new Set<number>();
   const updates: TransitionRecord[] = [], removed: number[] = [];
   for (const [index, old] of (a.entities as TransitionRecord[]).entries()) {
@@ -303,21 +303,23 @@ function literalEffect(before: TransitionObservation, after: TransitionObservati
       if (!same(delta, [0, 0])) updates.push({ before_index: index, translation: delta });
     } else removed.push(index);
   }
+  const additions = (b.entities as TransitionRecord[]).filter((_, i) => !used.has(i));
   return { entity_translations: updates, remove_indices: removed,
-    add_entities: copy((b.entities as TransitionRecord[]).filter((_, i) => !used.has(i))), metadata_after: copy(b.metadata), coordinate_basis_after: b.coordinate_basis };
+    add_entities: retained && deeplyFrozen(after) ? additions : copy(additions), metadata_after: copy(b.metadata), coordinate_basis_after: b.coordinate_basis };
 }
 function applyLiteralEffect(state: TransitionRecord, effect: TransitionRecord): TransitionRecord {
-  const out = copy(state), removed = new Set(effect.remove_indices), moves = new Map<number, Point>(effect.entity_translations.map((update: TransitionRecord) => [update.before_index, update.translation]));
+  // Used only by the immediate equality check. The observed state and
+  // additions remain untouched, including when the inputs are mutable.
+  const removed = new Set(effect.remove_indices), moves = new Map<number, Point>(effect.entity_translations.map((update: TransitionRecord) => [update.before_index, update.translation]));
   const entities: TransitionRecord[] = [];
-  for (const [index, entity] of (out.entities as TransitionRecord[]).entries()) {
+  for (const [index, entity] of (state.entities as TransitionRecord[]).entries()) {
     if (removed.has(index)) continue;
     const delta = moves.get(index);
-    if (delta) entity.position = [entity.position[0] + delta[0], entity.position[1] + delta[1]];
-    entities.push(entity);
+    entities.push(delta ? { ...entity, position: [entity.position[0] + delta[0], entity.position[1] + delta[1]] } : entity);
   }
-  entities.push(...copy(effect.add_entities));
+  entities.push(...effect.add_entities);
   const ordered = entities.map(value => ({ value, key: canonical(value) })).sort((a, b) => compareUnicode(a.key, b.key));
-  out.entities = ordered.map(item => item.value); out.metadata = copy(effect.metadata_after); out.coordinate_basis = effect.coordinate_basis_after; return out;
+  return { ...state, entities: ordered.map(item => item.value), metadata: effect.metadata_after, coordinate_basis: effect.coordinate_basis_after };
 }
 function bindVariables(conditions: TransitionRecord, observation: TransitionObservation, action: TransitionAction): TransitionRecord | null {
   if (!same(conditions.action, action) || !same(conditions.coordinate_basis, observation.coordinate_basis)) return null;
@@ -355,7 +357,7 @@ async function constructRule(before: TransitionObservation, after: TransitionObs
     same(before.coordinate_basis, after.coordinate_basis) && before.coordinate_basis != null;
   let conditions: TransitionRecord, effect: TransitionRecord, scope: TransitionRecord, kind: string, status: string;
   if (structural) {
-    const variables = rigid.map(({ a }, index) => ({ name: `v${index}`, measured_shape: shape(a), unique: true }));
+    const variables = rigid.map(({ a }, index) => ({ name: `v${index}`, measured_shape: retained && deeplyFrozen(a) ? shapeView(a) : shape(a), unique: true }));
     const relations: TransitionRecord[] = [];
     for (const [i, { a }] of rigid.entries()) for (const [j, { a: c }] of rigid.slice(0, i).entries()) {
       const sa = support(a), sc = support(c);
@@ -371,7 +373,7 @@ async function constructRule(before: TransitionObservation, after: TransitionObs
       unmodeled_before_entities: before.entities.length - rigid.length, unresolved_correspondences: unresolved.length };
   } else {
     conditions = literalConditions(before, action, !retained || !deeplyFrozen(before));
-    effect = literalEffect(before, after); kind = 'observed_transition'; status = 'empirical_transition_candidate';
+    effect = literalEffect(before, after, retained); kind = 'observed_transition'; status = 'empirical_transition_candidate';
     if (!same(applyLiteralEffect(observedStateView(before), effect), observedStateView(after))) throw new TypeError('Observed transition delta does not reproduce supplied evidence');
     scope = { kind: 'literal_observed_features_only', generalized_mechanism_construction: 'not_implemented_for_this_effect', predictive_acquisition: 'forbidden_for_transition_replay' };
   }
@@ -381,17 +383,28 @@ async function constructRule(before: TransitionObservation, after: TransitionObs
 }
 
 export async function predictCandidateRule(rule: TransitionRecord, observation: TransitionObservation, action: TransitionAction): Promise<TransitionRecord> {
+  return projectCandidate(rule, observation, action, false);
+}
+
+// Only internal callers holding a retained rule may share its immutable
+// conditions. Each prediction owns a new position. A fresh or mutable
+// measurement still takes the detached path, as do public callers.
+async function projectCandidate(rule: TransitionRecord, observation: TransitionObservation, action: TransitionAction,
+  retained: boolean): Promise<TransitionRecord> {
   if (rule.rule_family !== 'translation_relation' || rule.status === 'refuted') return { status: 'unknown', rule_id: rule.rule_id, reason: 'no_operational_nonrefuted_structural_rule' };
   const bindings = bindVariables(rule.conditions, observation, action);
   if (bindings === null) return { status: 'not_applicable', rule_id: rule.rule_id, reason: 'measured_shape_action_mode_or_relation_condition_differs' };
   const predicted: TransitionRecord[] = [];
   for (const name of sortedStrings(Object.keys(bindings))) {
-    const entity = neutralEntity(bindings[name]), delta = rule.effect.variable_translations[name];
+    const binding = bindings[name];
+    const entity = retained && deeplyFrozen(binding) ? { ...neutralView(binding) } : neutralEntity(binding);
+    const delta = rule.effect.variable_translations[name];
     entity.position = [entity.position[0] + delta[0], entity.position[1] + delta[1]]; predicted.push({ variable: name, entity });
   }
   return { status: 'conditional_prediction', rule_id: rule.rule_id, rule_digest: await digest(rule), observation_ref: transitionObservationRef(observation),
-    predicted_entities: predicted, position_context: positionContext(bindings), conditions: copy(rule.conditions), scope: copy(rule.scope),
-    predictive_use_allowed: truth(rule.predictive_use_allowed), uncertainty: copy(rule.uncertainty) };
+    predicted_entities: predicted, position_context: positionContext(bindings),
+    conditions: retained ? rule.conditions : copy(rule.conditions), scope: retained ? rule.scope : copy(rule.scope),
+    predictive_use_allowed: truth(rule.predictive_use_allowed), uncertainty: retained ? rule.uncertainty : copy(rule.uncertainty) };
 }
 
 export interface ReleasedRuleProjections {
@@ -408,7 +421,7 @@ const releasedProjections = new WeakMap<ReleasedRuleProjections, {
 export async function captureReleasedRuleProjections(priorRules: readonly TransitionRecord[], observation: TransitionObservation,
   action: TransitionAction): Promise<ReleasedRuleProjections> {
   const rules = retainNativeJson(priorRules), command = retainNativeJson(action);
-  const predictions = frozenRecord(await Promise.all(rules.map(rule => predictCandidateRule(rule, observation, command))));
+  const predictions = frozenRecord(await Promise.all(rules.map(rule => projectCandidate(rule, observation, command, true))));
   const capture = Object.freeze({ predictions });
   let reusable: Map<TransitionRecord, TransitionRecord> | undefined;
   for (const [index, prediction] of predictions.entries()) {
@@ -426,9 +439,13 @@ function predictionMatches(prediction: TransitionRecord, after: TransitionObserv
   return prediction.predicted_entities.every((item: TransitionRecord) => actual.filter(entity => same(entity, item.entity)).length === 1);
 }
 export async function applyEmpiricalRule(rule: TransitionRecord, observation: TransitionObservation, action: TransitionAction): Promise<TransitionRecord> {
+  return application(rule, observation, action, false);
+}
+async function application(rule: TransitionRecord, observation: TransitionObservation, action: TransitionAction,
+  retained: boolean): Promise<TransitionRecord> {
   if (rule.status !== 'mechanism_acquired' || !truth(rule.predictive_use_allowed)) return { status: 'unknown', rule_id: rule.rule_id ?? null,
     reason: 'independent_changed_context_validation_required' };
-  const prediction = await predictCandidateRule(rule, observation, action);
+  const prediction = await projectCandidate(rule, observation, action, retained);
   if (prediction.status === 'conditional_prediction') prediction.status = 'prediction';
   return prediction;
 }
@@ -519,7 +536,7 @@ async function assessTransitionState(before: TransitionObservation, after: Trans
       const existing = projections.get(rule);
       if (existing) return existing;
       const prepared = priorProjections?.get(rule);
-      const pending = (prepared ? Promise.resolve(prepared) : predictCandidateRule(rule, before, action)).then(prediction => {
+      const pending = (prepared ? Promise.resolve(prepared) : projectCandidate(rule, before, action, true)).then(prediction => {
         let matched: boolean | undefined;
         return { prediction, matches: () => matched ??= predictionMatches(prediction, after) };
       });
@@ -551,7 +568,7 @@ async function assessTransitionState(before: TransitionObservation, after: Trans
     updated.set(candidate.rule_id, candidate);
   }
   const rules = [...updated.values()], applications = [];
-  for (const rule of rules) if (rule.status === 'mechanism_acquired') applications.push(await applyEmpiricalRule(rule, before, action));
+  for (const rule of rules) if (rule.status === 'mechanism_acquired') applications.push(await application(rule, before, action, retained));
   const assessment = { schema: MECHANISM_SCHEMA, evidence_refs: [observed.before, observed.after], library, empirical_rules: rules,
     construction: { status: updated.get(candidate.rule_id)!.status, rule_id: candidate.rule_id, catalog_absence_does_not_discard_transition: true,
       generalized_induction_beyond_translation: 'not_implemented' }, predictive_applications: applications, release_authority: false,
