@@ -6,11 +6,35 @@ Les actions 1 à 4 déplacent le pion bleu vers le haut, le bas, la gauche ou la
 
 Annuler restaure le dernier déplacement du niveau. Recommencer le niveau conserve le crédit des niveaux précédents. Recommencer la série repart de 1. La dernière poussée crédite le niveau et affiche le plateau terminé avant le passage automatique au suivant. En entraînement par sélection directe ou en fin de série, le plateau terminé reste affiché avec WIN.
 
-## Recherche et transfert
+## Résoudre depuis le lecteur
 
-En mode manuel, Solve calcule depuis la position visible et Stop interrompt la recherche ou la lecture. Le worker lit les pixels et la géométrie. Chaque commande passe par le lecteur habituel. Une observation inattendue interrompt le plan. Aucun parcours du fichier YASC n’est chargé. Ce bouton ne mesure pas une réussite autonome de SIC.
+Ouvrir [PicoKosmos au niveau 1](/?game=PICO&level=1). Dans **SRA Agent**, **Run to next level** s’arrête au crédit suivant. **Solve All** poursuit la même session jusqu’au dernier crédit. La sélection directe d’un autre niveau sert à l’entraînement manuel. Les marches comptent dans les actions.
 
-La recherche TypeScript est une adaptation indépendante de techniques présentées par [Andrew Healey](https://healeycodes.com/introducing-the-worlds-strongest-sokoban-solver) pour [soksolv](https://github.com/healeycodes/soksolv/tree/8664be2fd3c16f2334b25fd86a42aaf3fe57b850). Les recherches peuvent travailler en parallèle dans SRA Agent. Le mode manuel utilise le même noyau séquentiel.
+| Accès | Planification |
+| --- | --- |
+| [Native TS](/?game=PICO&level=1) | Portefeuille natif. Plusieurs stratégies peuvent concourir et coopérer. |
+| [Experimental TS](/?game=PICO&level=1&transport=experimental) | FA2 isolé. Les variantes internes partagent le budget FA2. Les autres stratégies du portefeuille sont exclues. |
+| [Relay TS](/?game=PICO&level=1&transport=relay) | Famille de relais historique pour comparaison. |
+
+### Du plateau aux commandes
+
+Le [lecteur visuel](../../gsa/observed-transport.ts) recherche une grille régulière, un opérateur distinct, des destinations et des charges dans les pixels publics. Il reconnaît le bord visible sous une charge placée. Les motifs de bord et de remplissage restent une hypothèse visuelle spécialisée. Une observation incompatible ou ambiguë laisse la main aux autres familles. Le décideur ignore le code du jeu et le numéro du niveau.
+
+[La famille de transport](../../sic/native-transport.ts) soumet le graphe visible au [moteur TypeScript](../../gsa/transport/README.md). Une proposition doit tenir dans le nombre de commandes restant et son rejeu doit atteindre toutes les destinations. Le [contrôleur de série](../../sic/transport-portfolio.ts) engage jusqu’à 16 commandes, contrôle chaque retour et reprend le suffixe si la géométrie, les commandes et les positions mesurées sont encore compatibles. Une contradiction clôt la série. Seul le jeu crédite un niveau.
+
+Dans **Manual**, [Solve](control.ts) lance le [même moteur](planner.ts) depuis la position courante, avec une limite de 600 commandes pour la proposition. Le worker prépare les positions attendues. Le lecteur rejoue les actions et vérifie les observations. **Stop** interrompt le calcul ou la lecture. Le bouton manuel et SRA Agent n’ont besoin ni d’un service HTTP de résolution ni d’un exécutable Go. Le fichier de niveaux n’alimente aucune liste de solutions.
+
+### Impasses
+
+Une charge figée hors cible, une destination sans fournisseur possible, une composante incompatible ou l’épuisement vérifié des états atteignables peuvent établir une impasse. SRA Agent demande une réinitialisation du niveau et évite de répéter une reprise infructueuse sur la même position. En mode manuel, Solve essaie d’abord d’annuler le dernier déplacement si l’historique le permet. Une nouvelle impasse ou l’absence d’historique peut conduire à une réinitialisation. Les crédits acquis sont conservés. Une limite de travail, un budget de mémoire épuisé ou une interruption ne prouvent aucune impasse.
+
+### Réutilisation
+
+Un autre jeu peut exposer un réseau de ports réciproques et ses commandes publiques à travers `NetworkObserver`. Le [contrat](../../gsa/transport/README.md) décrit les hypothèses sur les charges, les transitions et les buts. Les [vérifications](verification.md) distinguent les résultats du lecteur, les essais de transfert et les comparaisons avec [soksolv](https://github.com/healeycodes/soksolv/tree/8664be2fd3c16f2334b25fd86a42aaf3fe57b850), présenté par [Andrew Healey](https://healeycodes.com/introducing-the-worlds-strongest-sokoban-solver).
+
+## Autres interfaces de recherche et relais
+
+Les sections suivantes documentent les bibliothèques génériques antérieures au moteur natif et les essais spécifiques de Relay TS. Leurs priorités, plafonds, stratégies de secours et mesures de performance sont propres à ces interfaces.
 
 ### Déclarer un autre modèle
 
@@ -23,16 +47,6 @@ Pour explorer depuis le but, fournir des états terminaux et des prédécesseurs
 - [Transferts entre supports](../../gsa/transport.mjs). Passer `{ portfolio: true }` dans les options. Ici les actions alignent des supports, les liens déclenchent des échanges et le budget restant fait partie de la clé. Aucune poussée ou marche n’est supposée. Le convoyeur peut réessayer les commandes élémentaires si les transferts groupés échouent.
 
 Vérification ciblée avec Node 22.18 ou supérieur via `node --test tests/pico-portfolio.mjs`.
-
-## Utilisation par SRA Agent
-
-Depuis le niveau 1, choisir **SRA Agent**, puis **Run to next level**. La famille de planification [transport-portfolio](../../sic/transport-portfolio.ts) travaille dans le worker de raisonnement avec les images publiques et les quatre commandes de déplacement. Le bouton manuel Solve est indépendant.
-
-Le [lecteur visuel](../../gsa/observed-transport.ts) recherche une grille régulière, un pion distinct, des emplacements et des charges. Il reconnaît le bord encore visible sous une charge placée. Les numéros de couleurs, les coordonnées absolues, le code du jeu, le numéro du niveau et les grilles du catalogue ne lui sont pas fournis comme critères de sélection. Les motifs de bord et de remplissage sont une hypothèse visuelle spécialisée. Une grille incompatible ou ambiguë laisse la main aux autres familles. Les actions directionnelles utilisent la convention publique haut, bas, gauche, droite.
-
-Le plan entier est simulé dans le modèle TypeScript avant la première offre. Les séries sont limitées à 16 commandes, avec contrôle de la position du pion et des charges avant et après chaque action. Un retour contradictoire ferme la série et invalide le modèle pour cette disposition. Seul le crédit du jeu confirme la réussite.
-
-Une impasse démontrée par épuisement des possibilités dans ce modèle demande au moteur de réinitialiser le niveau. Si la même position de reprise reste impossible, la famille refuse de boucler. Un arrêt sur limite de recherche ou de mémoire laisse la question ouverte.
 
 ### Stratégies TypeScript
 
@@ -77,7 +91,7 @@ Le [réordonnancement des tâches](../../gsa/improve-schedule.ts) essaie de dép
 
 La réussite par recherche compacte ne mesure pas les autres stratégies. Les preuves bornées sur les paires et diagonales ont une couverture différente des tables et règles spécialisées amont. Les workers échangent des chemins vérifiés et gardent leurs caches de preuves séparés. La parité avec toutes les variantes amont reste à établir.
 
-### Coordination de SRA Agent
+### Coordination des portefeuilles historiques
 
 #### Preuves d’impasse partagées
 
@@ -99,15 +113,9 @@ Les recherches guidées d’un même problème peuvent échanger un préfixe dep
 
 La réservation par défaut est de 192 Mio, dont 20 % restent initialement disponibles. Les files et les chemins sont estimés en octets par enregistrement. Une voie suspendue conserve sa frontière et demande une extension. Les voies qui terminent rendent leur réservation. Une voie qui utilise moins que prévu peut aussi restituer son excédent lors d’un point de contrôle. Si toutes attendent, le coordinateur refuse une demande pour permettre une reprise ou un arrêt sur budget. Une limite de stockage ne démontre jamais une impasse. Ces réservations ne bornent pas la mémoire totale de Chrome, qui inclut aussi les workers, les messages, les données temporaires et le graphe de connaissances.
 
-### Variantes expérimentales
+### Essais des priorités historiques
 
-Le [bilan de vérification](verification.md) détaille les essais indépendants du niveau 17, le parcours continu et les écarts de portage encore ouverts.
-
-Pour exclure les deux recherches compactes, charger [PicoKosmos en mode expérimental](/?game=PICO&level=1&transport=experimental). Vérifier la mention **Experimental TS**, puis choisir **SRA Agent** et **Solve All**. Une nouvelle session de raisonnement commence obligatoirement au niveau 1. Le choix d’un niveau isolé dans le lecteur sert à l’entraînement manuel. Pour revenir au portefeuille standard, recharger sans le paramètre `transport`.
-
-Ce paramètre sélectionne la famille de recherche au démarrage du worker. Il fonctionne pour tout jeu reconnu par le modèle de transport. Les deux voies sur les petits graphes disposent chacune de 48 000 développements dans ce mode, réoptimisation comprise. Leurs 96 000 développements cumulés restent sous le budget du portefeuille standard. Elles s’échangent des chemins. Si elles ne renvoient aucun plan admissible, la famille décline la proposition sans lancer le solveur compact. Les autres familles indépendantes de SRA restent disponibles. Avec les quatre voies standard, les réservations sont de 324 000, 232 000, 22 000 et 22 000 développements.
-
-Le test `node --test --test-name-pattern "independently earn level 17" tests/pico-parallel.mjs` lance chaque voie expérimentale **seule** dans un thread distinct. Il charge l’image publique du niveau 17, reconstruit les commandes et les exécute dans le jeu. Le test exige un crédit, WIN et au maximum 600 commandes, marches comprises. Les deux voies ne peuvent alors échanger aucun chemin.
+Les tests de [recherche parallèle](../../../tests/pico-parallel.mjs) isolent chaque groupe de priorités historiques dans un thread distinct. Les essais sur le niveau 17 utilisent le plafond de 600 commandes, marches comprises. Pour le contrôle du mode FA2 actuel, consulter le [bilan de vérification](verification.md).
 
 #### Réduire le coût d’un plan
 
@@ -183,7 +191,7 @@ Les workers peuvent aussi partager un surcoût pour un groupe de charges interd�
 
 Dans Relay TS, le worker `retarget` dispose d’un cinquième de son budget pour les cibles intermédiaires. En cas d’échec ou de trajet trop long, il libère ce graphe puis consacre les quatre cinquièmes restants à la recherche directe expérimentale. Son résultat porte alors le nom `retarget-base`. Cette répartition séquentielle évite que les essais de cibles immobilisent de la mémoire pendant toute la recherche.
 
-Ces adaptations ne reproduisent pas encore toutes les politiques du programme Go. En particulier, les essais de relais sont cadencés en développements dans un seul processus et les variantes de planification, de course entre cibles et de redémarrage n’ont pas toutes un équivalent vérifié. Les diagnostics et réglages propres au runtime Go ne sont pas utilisés dans le navigateur.
+Les relais historiques sont cadencés en développements. Pour étudier les stratégies du moteur natif et les diagnostics en ligne de commande, se reporter au [guide du moteur](../../gsa/transport/README.md).
 
 Les variantes sont combinables et certaines ne sont activées que sur des graphes de plus grande taille. Une solution trouvée par une autre voie peut interrompre leur travail.
 

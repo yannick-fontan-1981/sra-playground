@@ -292,7 +292,7 @@ export class SearchTree {
     this.moveCount += node.open.length;
     // A cutoff while replenishing the parent window leaves the last
     // successor unconfirmed. It must not trigger a chain of retirements.
-    if (node !== this.interrupted) this.retire(node);
+    if (!a.interrupted && node !== this.interrupted) this.retire(node);
   }
   private lazy(node: SearchNode, op: number, weight = node.weight) {
     const score = this.policy.lazy?.(node) ?? node.actual;

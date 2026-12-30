@@ -147,7 +147,8 @@ export function* hf(w: World, cfg: Resolved, t: HFTrial = {}): Session {
   const run = new Run(w, cfg, 'hf', t);
   const total = run.limit;
   const count = cfg['hf-pull-nodes'] > 0 ? cfg['hf-pull-nodes'] : Math.max(1, Math.floor(total / 3));
-  if (!Number.isFinite(count) || count >= total) return run.end('inapplicable');
+  if (!Number.isFinite(count) || count >= total)
+    return run.inapplicable('hf needs a positive pull and forward budget');
   const back = new Perimeter(true, Math.floor(run.lease.bytes / 512));
   const front = new Perimeter(false, Math.floor(run.lease.bytes / 512));
   const index = cfg['no-meet'] ? undefined : new PullIndex(w, cfg);
@@ -169,7 +170,7 @@ export function* hf(w: World, cfg: Resolved, t: HFTrial = {}): Session {
   const reverse = yield* fess(w, cfg, cfg['no-meet'] ? prep : exchange(w, back, [], prep));
   if (reverse.route || reverse.end === 'canceled') return reverse;
   const target: Endpoint | undefined = back.tree && endpoint(back.tree);
-  if (!target) return run.end('exhausted');
+  if (!target) return run.inapplicable('no backward state');
   const mail = index
     ? new PullMailbox(w, back, front, t.mailClock ?? (() => performance.now()), index)
     : undefined;

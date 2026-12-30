@@ -79,7 +79,7 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
       if (w.solved(n.state.boxes) && (!t.allowGoal || t.allowGoal(tree, n)))
         return run.win(tree.path(n.id, true));
       if (target && n.state.boxes.every((p) => policy.target[p])) {
-        const route = validated(w, [...tree.path(n.id), ...target.actions]);
+        const route = validated(w, [...tree.path(n.id, true), ...target.actions]);
         if (route) return run.end('solved', route);
       }
     }

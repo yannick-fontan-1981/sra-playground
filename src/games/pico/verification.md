@@ -1,81 +1,58 @@
-# Vérification du port TypeScript
+# Vérifier le solveur de PicoKosmos
 
-La comparaison technique prend pour référence [soksolv, révision 8664be2](https://github.com/healeycodes/soksolv/tree/8664be2fd3c16f2334b25fd86a42aaf3fe57b850). Les contrôles ci-dessous exécutent uniquement le TypeScript. Ils établissent le résultat dans PicoKosmos. La comparaison détaillée des arbres de recherche Go et TypeScript reste à faire.
+## Résultats observés dans le lecteur
+
+Ouvrir le [niveau 1](/?game=PICO&level=1) et passer à **SRA Agent**. Avec **Run to next level**, le lecteur a crédité le niveau 1 et sélectionné le 2 en 364 actions et 23 plans. Repartir du niveau 1 dans une nouvelle session pour chaque essai de **Solve All**. Un seul lancement doit suffire. Le compteur de niveaux et le message du jeu font foi.
+
+Les deux parcours ci-dessous ont été exécutés dans Chrome en local à partir de la révision de travail `5f5762f82b`. La colonne Native TS utilise le portefeuille par défaut. [Experimental TS](/?game=PICO&level=1&transport=experimental) n’engage que FA2, avec ses générateurs de plans. Les coûts sont les différences du compteur d’actions entre deux crédits successifs, marches comprises.
+
+| Niveau | Native TS | Experimental TS |
+| ---: | ---: | ---: |
+| 1 | 364 | 347 |
+| 2 | 182 | 224 |
+| 3 | 337 | 465 |
+| 4 | 421 | 446 |
+| 5 | 218 | 258 |
+| 6 | 301 | 371 |
+| 7 | 333 | 333 |
+| 8 | 214 | 328 |
+| 9 | 345 | 575 |
+| 10 | 376 | 468 |
+| 11 | 398 | 258 |
+| 12 | 592 | 508 |
+| 13 | 409 | 437 |
+| 14 | 383 | 467 |
+| 15 | 300 | 447 |
+| 16 | 495 | 235 |
+| 17 | 494 | 494 |
+| 18 | 307 | 297 |
+| 19 | 416 | 404 |
+| 20 | 384 | 384 |
+| **Total** | **7 269** | **7 746** |
+| Plans terminés | 461 | 493 |
+| Crédits | 20 | 20 |
+| Message du jeu | WIN | WIN |
+
+Le portefeuille peut rendre un autre trajet selon le premier worker qui aboutit. Aucun appel au service de résolution Go n’a été relevé. Les tests automatisés du moteur sont distincts de ces deux parcours.
 
 ## Niveau 17
 
-Sous Node 24, exécuter `node scripts/check-pico-policies.mjs 17`. Chaque essai commence sur une nouvelle partie isolée du niveau 17. Il reconstruit le problème depuis l’image publique, calcule un plan sans solution fournie, puis rejoue les commandes dans le moteur du jeu. Le plafond de 600 comprend les marches. Un essai n’est validé que si le moteur accorde le crédit et renvoie WIN.
+`npm run gsa:check-pico -- 17 experimental` lit le plateau public, lance la voie FA2 et rejoue son plan dans le jeu avec un plafond de 600 commandes. Le [test de recherche](../../../tests/pico-event-search.mjs) distingue deux mesures. En recherche isolée, la sortie brute de FA2 comporte 838 commandes et 181 poussées. Le [raffinement générique](../../gsa/transport/refinement.ts) cherche ensuite des raccourcis dont les extrémités peuvent se raccorder au reste du plan. Dans le lecteur, le compteur expérimental est passé de 6 167 à 6 661. Le jeu a donc crédité le niveau en 494 commandes. Cette mesure n’établit aucune optimalité.
 
-Les nombres suivants décrivent la campagne de référence. Chaque recherche a reçu 96 Mio de réservation estimée. Les développements incluent le raffinement du trajet et ne correspondent pas au nombre d’actions jouées.
+## Comparer les stratégies
 
-| Priorité demandée | Développements | Actions | Résultat |
-| --- | ---: | ---: | --- |
-| macro | 48 000 | 494 | WIN |
-| novelty | 46 909 | 494 | WIN |
-| fa2 | 37 836 | 494 | WIN |
-| full | 42 838 | 494 | WIN |
-| pull | 41 204 | 494 | WIN |
-| reverse | 48 000 | 494 | WIN |
-| toward | 39 355 | 494 | WIN |
-| hf | 38 664 | 494 | WIN |
-| hub-gen | 40 261 | 494 | WIN |
-| hub-pull | 40 335 | 494 | WIN |
-| dive | 36 731 | 494 | WIN |
+La [référence Go](https://github.com/healeycodes/soksolv/tree/8664be2fd3c16f2334b25fd86a42aaf3fe57b850) est figée. Le [guide du moteur](../../gsa/transport/README.md) décrit les stratégies, leurs spécialisations et les commandes sous Node 24. Les niveaux, les plafonds, les paramètres et les empreintes attendues figurent dans le [jeu de comparaisons](../../../tests/transport-reference.json). Il n’y a aucun trajet préenregistré à fournir au moteur.
 
-Une priorité peut exiger un mécanisme complémentaire. Les variantes de hub emploient une approche directe, et les variantes de rapprochement ont besoin d’un périmètre inverse. Toutes ont accès au même optimiseur local. Les valeurs identiques ne prouvent pas que les trajectoires sont identiques ni optimales.
+- `npm run gsa:parity` rejoue 241 recherches sur 40 profils. Les contrôles comparent les motifs d’arrêt, le travail annoncé, le stockage, la progression, les actions, les poussées et l’empreinte du trajet intégral. Ils vérifient les solutions par simulation. Les recherches courtes à 500 expansions servent à comparer les décisions. Sur l’ensemble des 241 essais, dix sont des solutions. Les trois refus du profil `macro-3` testent une configuration incompatible. Les profils `macro-5` et `macro-6` exercent ses deux variantes valides.
+- Avec `--reports`, les rapports archivés de la référence servent aussi à comparer les compteurs internes et les améliorations successives. Les champs d’horloge, de mémoire physique et d’échantillonnage temporel dépendent de l’environnement. Pour une égalité de progression, les deux noms annoncés doivent atteindre le même maximum. La comparaison sur les 241 rapports de référence a rencontré 239 champs distincts et deux égalités à progression nulle, aux niveaux 11 et 13 en HF. Une recherche interrompue n’apporte aucune preuve d’impasse.
+- `npm run gsa:check-pico -- 1-20 both` vérifie le décodage public et le crédit de chaque grille en exécutant les propositions du portefeuille puis de FA2 isolé. `npm run test:transport` lance les contrôles de stratégies, de coordination, de transfert et de récupération.
 
-| Configuration composée | Développements | Actions | Résultat |
-| --- | ---: | ---: | --- |
-| relay | 53 273 | 494 | WIN |
-| hub-race | 56 525 | 494 | WIN |
-| plan-stream | 53 385 | 494 | WIN |
-| factor-relay | 50 156 | 494 | WIN |
-| supply | 53 966 | 494 | WIN |
-| supply-ring | 51 798 | 494 | WIN |
-| hub-beam | 52 170 | 494 | WIN |
-| anytime | 53 330 | 494 | WIN |
-| retarget | 51 786 | 494 | WIN |
-| fest-B | 52 170 | 494 | WIN |
-| fest-D | 52 170 | 494 | WIN |
-| fest-E | 52 170 | 494 | WIN |
-| fest-F | 52 170 | 494 | WIN |
+Des comparaisons de développement sur 146 autres grilles ont porté sur `reverse`, `full`, `macro`, `novelty`, `pull`, `dive` et `fa2` à 500 expansions. Les 1 022 essais ont donné les mêmes résultats, trajets éventuels et compteurs de recherche déterministes. Les expériences dépendantes du temps, en particulier les appels de cibles intermédiaires et la relève des recherches, exigent de contrôler les instants des échanges pour comparer l’ordre des décisions. La course réelle entre workers n’a pas d’ordre unique. Ces grilles tierces et ces archives de développement ne font pas partie du jeu.
 
-Ces treize configurations sont appelées directement. Une branche du portefeuille peut gagner avant que les autres ne produisent un plan. La recherche sélective de cibles seule n’a pas résolu la grille 17 dans le budget de 60 000 développements. Les configurations hub-beam, retarget et fest-B/D/E/F maintiennent en parallèle une recherche directe avec quatre cinquièmes du budget. Les quatre valeurs identiques pour fest-B/D/E/F ne démontrent donc pas une victoire de chaque générateur seul. Les tests pico-hubs, pico-retarget, pico-anytime et pico-ring isolent les mécanismes concernés.
+## Preuves, reprises et transfert
 
-## Relay TS
+Le [contrôle des impasses](../../../tests/pico-deadlock-audit.mjs) couvre aussi les réseaux dont plusieurs ports aboutissent au même sommet. Un worker receveur contrôle le périmètre, les transitions et la clôture d’une preuve. L’[historique](../../gsa/transport/proof-history.ts) permet de remettre les preuves aux recherches démarrées plus tard. Les pénalités de préférence restent distinctes des impasses établies.
 
-Un second contrôle direct dans Chrome a rejoué les propositions de `relayTeam` depuis les observations publiques, sans solution préalable et sans moteur compact. Le moteur a crédité les 20 grilles en 5 967 actions, avec 578 envois de preuves, 217 validations et 21 670 consultations positives. Le niveau 10 a nécessité la libération du graphe des cibles intermédiaires pour que la recherche directe dispose de toute la réservation. Il a été crédité en 332 actions, le 17 en 494. Ce contrôle ne mesure pas le temps d’affichage des plans dans le lecteur.
+Dans le [test de reprise SRA](../../../tests/pico-agent.mjs), une poussée vers la gauche au début du niveau 1 bloque une charge. L’agent demande une seule réinitialisation du niveau, puis soumet ses commandes par lots de seize au plus. En mode manuel, [Solve](control.ts) exploite aussi l’historique d’annulation. Une expiration seule ne commande aucune reprise.
 
-## Partage des preuves
-
-Un contrôle séparé dans Chrome a lancé deux workers expérimentaux pour chaque grille, depuis les observations du moteur. Les 20 grilles ont été créditées. Les compteurs cumulés donnent 1 687 envois, 106 validations, 15 090 consultations positives et aucun rejet. Une preuve peut être consultée plusieurs fois. Un envoi dont la racine n’est jamais visitée ne nécessite aucune validation. Ces nombres varient selon l’ordre d’exécution. Les tests pico-proofs et pico-revive contrôlent aussi le rejet des preuves incorrectes, le cloisonnement entre recherches et la conservation des validations lors d’une reprise.
-
-## Parcours dans SRA Agent
-
-Charger la première grille en [Experimental TS](/?game=PICO&level=1&transport=experimental) ou [Relay TS](/?game=PICO&level=1&transport=relay), ouvrir **SRA Agent** puis cliquer une seule fois sur **Solve All**. Le lecteur doit avancer sans intervention et annoncer WIN avec 20 crédits.
-
-Deux parcours locaux ont abouti à WIN. Le navigateur a démarré 40 workers de transport par campagne et aucune requête vers le service Go n’a été enregistrée. Les coûts dépendent de l’ordre d’arrivée des workers. Chaque ligne indique les actions du parcours observé, marches comprises.
-
-| Niveaux | Experimental TS | Relay TS |
-| --- | --- | --- |
-| 1 à 5 | 231, 142, 201, 205, 154 | 213, 114, 209, 372, 154 |
-| 6 à 10 | 229, 239, 202, 389, 332 | 221, 335, 180, 567, 332 |
-| 11 à 15 | 264, 308, 213, 373, 242 | 264, 487, 505, 267, 212 |
-| 16 à 20 | 223, 494, 195, 304, 235 | 203, 494, 195, 408, 235 |
-| Total | 5 175 actions, 332 plans | 5 967 actions, 383 plans |
-
-La campagne Experimental TS accompagnait le développement des options supplémentaires. Le parcours Relay TS a été relancé intégralement après les derniers changements de code (2b8f921288, intégré dans 89cd9c22a1). Les 20 décomptes de cette dernière exécution correspondent au contrôle direct. Le compteur est passé de 4 635 à 5 129 au niveau 17. Le test **Run to next level** du build de production Relay TS a fait avancer la sélection au niveau 2 en 213 actions.
-
-Le premier essai avait atteint la limite de temps au niveau 17 après 544 actions. Le raffinement itératif a raccourci le trajet avant exécution, sans changer le plafond d’actions ni le temps de jeu.
-
-## Portée des vérifications
-
-| Famille amont | Ce qui est testé | Écart à vérifier |
-| --- | --- | --- |
-| FESS, HF, FA2 et plongée inverse | Crédits de jeu, classement, nouveauté et reprise de recherche | Ordre exact des ex æquo, poids et fenêtres sur le corpus amont |
-| Plan4 et plans concurrents | Évacuation, groupes éligibles, tractions multiples, dépendances temporaires et déduplication | Reproduction des voies de repli et des traces de planification externes |
-| Zones et impasses | Exploration exhaustive de petites grilles, cycles, placements figés, certificats inter-workers et refus des sorties oubliées | Équivalence des tables spécialisées et du choix des sondes sur le corpus amont |
-| Cibles intermédiaires et relais | Validité des raccords, priorité des nouvelles cibles, reprise plafonnée | Ordonnancement complet des échanges entre processus et injection à chaud |
-| Mémoire | Réservations par worker, redistribution et temporisation des échecs rapides | Les mesures de mémoire système et le contrôle du ramasse-miettes Go ne sont pas disponibles dans un navigateur ordinaire |
-
-Les options d’analyse de traces Go et les commandes de profilage ne sont pas des preuves de résolution. Les tests TypeScript ne constituent pas une certification de parité intégrale.
+Les rôles sont ceux d’un opérateur, de charges transférables et de destinations. Le [test visuel](../../../tests/pico-native-transfer.mjs) modifie l’échelle, les positions et les couleurs. Les [essais dans le moteur SRA natif](../../../tests/pico-network-agent.mjs) fournissent deux interfaces publiques synthétiques. Sur un réseau de 23 stations, les commandes renumérotées donnent 21 actions en deux décisions. Sur un réseau à six ports, cinq clics adressés atteignent le but. Les tickets contrôlent la première commande utile, les retours physiques et les clôtures. Deux commandes indiscernables, un second opérateur ou une donnée manquante empêchent la proposition. Un contrôle modifié ou un retour contradictoire invalide la suite prévue. Le décodeur d’un autre jeu doit exposer des transitions compatibles avec le [modèle de transport](../../gsa/transport/world.ts).

@@ -38,6 +38,7 @@ type Slot = {
   work: number;
   job?: Session;
   reason?: Outcome['end'];
+  counters?: Outcome['stats']['extra'];
 };
 function identity(p: EventOrder) {
   return p.initial + '|' + p.entries.map((e) => [e.from, e.to, e.until].join(',')).join('/');
@@ -215,9 +216,10 @@ export class EventRing {
       deadline: run.deadline,
       shared: true,
       lease: slot.lease,
-      onCredit: (n: number, at: number, stored: number) => {
+      onCredit: (n: number, at: number, stored: number, counters: Outcome['stats']['extra']) => {
         slot.stored = stored;
-        t.onCredit?.(n, at, stored);
+        slot.counters = counters;
+        t.onCredit?.(n, at, stored, counters);
         slot.credit = Math.max(slot.credit, n);
         slot.stale = slot.work + 1024 - at;
       },
@@ -262,6 +264,10 @@ export class EventRing {
   }
   private annotate(out: Outcome, slot?: Slot) {
     const { stats } = out;
+    // A cutoff returns the primary result even if other slots were live.
+    // Preserve its counters before releasing the suspended search.
+    const primary = this.slots[this.single ? 1 : 0]!;
+    if (!slot && primary.counters) Object.assign(stats.extra, primary.counters);
     const details = (stats.details ??= {});
     for (const s of this.slots) {
       if (this.single || (!s.live && !s.reason)) continue;
@@ -292,8 +298,8 @@ export class EventRing {
       details.fa2_revive_end = out.route ? '' : out.end;
       if (out.route) details.fa2_won = 'revive';
     }
-    stats.nodes = this.slots[this.single ? 1 : 0]!.work;
-    stats.stored = this.slots[this.single ? 1 : 0]!.stored;
+    stats.nodes = primary.work;
+    stats.stored = primary.stored;
     stats.extra.fa2_turns = this.turns;
     stats.work = this.slots.reduce((v, s) => v + s.work, 0);
     if (out.stats !== this.run.stats) Object.assign(stats.extra, this.run.stats.extra);
@@ -321,6 +327,7 @@ export class EventRing {
         if (!this.single && (!slot.index || !slots[0]!.live)) this.receive();
         if (step.done) {
           slot.reason = step.value.end;
+          slot.counters = step.value.stats.extra;
           slot.stored = step.value.stats.stored;
           this.release(slot);
           if (step.value.route || step.value.end === 'canceled') return this.annotate(step.value, slot);

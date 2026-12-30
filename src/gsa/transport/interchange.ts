@@ -252,7 +252,8 @@ function searchCounts(extra: Metrics['extra'], stored: number) {
 function counters(s: Metrics) {
   const local = searchCounts(s.extra, s.stored);
   if (s.engine === 'full' || s.engine === 'reverse') return { ...searchCounts({}, 0), native: local };
-  if (s.engine === 'fa2') return { ...searchCounts({}, s.stored), native: local };
+  if (s.engine === 'hf' && s.details?.pull_phase) return { ...searchCounts({}, 0), native: local };
+  if (s.engine === 'fa2') return { ...searchCounts({}, s.extra.winner_stored ?? s.stored), native: local };
   return local;
 }
 
@@ -289,15 +290,20 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
   const strategy = winner || s.engine;
   const edges = meet as { posted: number; confirmed: number } | undefined;
   const peak = (memory as { peak?: number } | undefined)?.peak ?? 0;
+  const pairedHF = s.engine === 'hf' && !!pull_phase;
   const reason =
-    out.end === 'memory' && Array.isArray(errors) && errors.includes('memory (fuse)')
-      ? 'memory (fuse)'
-      : generation && out.end === 'exhausted'
-        ? 'hub ended'
-        : out.end === 'observed'
-          ? s.engine + ' done'
-          : endText(s, out.end);
-  const extra = s.extra;
+    pairedHF && (out.end === 'timeout' || out.end === 'exhausted')
+      ? 'hf ended'
+      : out.end === 'memory' && Array.isArray(errors) && errors.includes('memory (fuse)')
+        ? 'memory (fuse)'
+        : generation && out.end === 'exhausted'
+          ? 'hub ended'
+          : out.end === 'observed'
+            ? s.engine + ' done'
+            : endText(s, out.end);
+  // A two-phase HF driver reports the forward expansion count. Its
+  // feature votes and dead-end counters belong to the toward recorder.
+  const extra: Metrics['extra'] = pairedHF ? {} : s.extra;
   const summaries: Record<string, unknown> = {};
   let leader = '',
     maximum = -1;
@@ -324,13 +330,13 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
   }
   if (rows.hf?.stats || (s.engine === 'hf' && pull_phase)) {
     const metrics = rows.hf?.stats ?? s;
-    const pull = pull_phase as { end: string; stats: Metrics } | undefined;
+    const pull = metrics.details?.pull_phase as { end: string; stats: Metrics } | undefined;
     const base: Summary = rows.hf ?? { end: out.end, nodes: metrics.nodes, work: metrics.work, phases: [] };
     const { pull_phase: _, forward_ms: __, ...detail } = metrics.details ?? {};
     if (pull) {
       const result = {
         ...metrics,
-        ms: Number(forward_ms),
+        ms: Number(metrics.details?.forward_ms),
         work: metrics.work - pull.stats.work,
         details: detail,
       };
@@ -344,6 +350,11 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
       rows.toward = { ...base, work: result.work, stats: result };
     } else if (metrics.engine === 'pull') rows.pull = base;
     delete rows.hf;
+    if (pairedHF) {
+      leader = 'hf';
+      maximum = 0;
+      delete other.path_advisors;
+    }
     // HF is an umbrella in the reference report. Only the two actual
     // search phases own expansions, samples and stored nodes.
     summaries.hf = {
@@ -503,7 +514,7 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
       improvements: s.improvements,
       nodes_per_sec: elapsed > 0 ? Math.round((expanded * 1000) / elapsed) : 0,
       portfolio: summaries,
-      furthest: winner || leader || undefined,
+      furthest: route ? strategy : leader || undefined,
       meet_posted: edges?.posted || extra.meet_posted || undefined,
       meet_confirmed: edges?.confirmed || extra.meet_confirmed || undefined,
       memory,
