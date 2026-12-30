@@ -8,6 +8,7 @@ import {PreferenceRecall} from './preference-recall.mjs';
 import {boundaryCounts} from './domain-transfer.mjs';
 import {supportCounts} from './participant-support.mjs';
 import {participationCounts} from './participation-experiment.mjs';
+import {ReadEffect,responseArgumentCounts} from './read-effect.mjs';
 import {ApplyPurpose,purposeCounts} from './apply-purpose.mjs';
 import {OpenArgument,argumentCounts} from './open-argument.mjs';
 import {CreditAgreement,agreementCounts} from './credit-agreement.mjs';
@@ -391,6 +392,11 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    studyOperand:!!checkpoint.studyOperand&&!cut.includes('studyoperand'),
+    applyOperand:!!checkpoint.applyOperand&&!cut.includes('applyoperand'),
+    inputOperand:!!checkpoint.inputOperand&&!cut.includes('inputoperand'),
+    agreeOperand:!!checkpoint.agreeOperand&&!cut.includes('agreeoperand'),
+    earlyOperand:!!checkpoint.earlyOperand&&!cut.includes('earlyoperand'),
     widePurpose:!!checkpoint.widePurpose&&!cut.includes('widepurpose'),
     projectPurpose:!!checkpoint.projectPurpose&&!cut.includes('projectpurpose'),
     markerPurpose:!!checkpoint.markerPurpose&&!cut.includes('markerpurpose'),
@@ -721,6 +727,8 @@ export class Reasoner{
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
+    if(options.studyOperand)this.operand=new ReadEffect({counts:this.stats.operands=responseArgumentCounts(),
+      apply:options.applyOperand,command:options.inputOperand,consensus:options.agreeOperand,early:options.earlyOperand});
     if(options.purposeStudy)this.purpose=new ApplyPurpose({counts:this.stats.purpose=purposeCounts(),
       apply:options.applyPurpose,bootstrap:options.bootstrapPurpose,unrestricted:options.unrestrictedPurpose,
       extended:options.widePurpose,project:options.projectPurpose,marker:options.markerPurpose});
@@ -829,7 +837,7 @@ export class Reasoner{
     this.semanticSearch?.boundary();
     this.recall?.boundary();this.receiver?.boundary();this.encounters?.boundary();
     this.world=episode();
-    this.prerequisites?.boundary();this.creditAgreement?.interrupt();this.argument?.boundary();this.purpose?.boundary();
+    this.prerequisites?.boundary();this.creditAgreement?.interrupt();this.argument?.boundary();this.purpose?.boundary();this.operand?.boundary();
     this.addresses?.boundary();
     this.meaningChoice?.boundary();
     this.recoveryWindow?.boundary();
@@ -1142,6 +1150,7 @@ export class Reasoner{
       access=this.access?.request(b,this.initial,this.history.at(-1));
       if(!access&&exhausted)access=this.frontier?.request(b,this.initial,this.history.at(-1));
       if(!access&&exhausted)access=this.argument?.ask(s.raw??s,menu,plan,left,c=>e.tried.has(opKey(c)),true,test||continuation);
+      if(!access&&exhausted)access=this.operand?.ask(s.raw??s,menu,plan,left,c=>e.tried.has(opKey(c)),true,test||continuation);
       if(!access&&exhausted)return;
       if(access?.host)return returnTo({...access,ref,
         rationale:'a verified earlier branch still offers a new experiment',question:access.proof});
@@ -1149,6 +1158,10 @@ export class Reasoner{
     }
     if(!access&&!exhausted&&this.argument){
       access=this.argument.ask(s.raw??s,menu,plan,left,c=>e.tried.has(opKey(c)),false,test||continuation);
+      if(access)plan=accessPlan(e,s,menu,this.methods,this.predictor,access);
+    }
+    if(!access&&!exhausted&&this.operand){
+      access=this.operand.ask(s.raw??s,menu,plan,left,c=>e.tried.has(opKey(c)),false,test||continuation);
       if(access)plan=accessPlan(e,s,menu,this.methods,this.predictor,access);
     }
     if(this.purpose){
@@ -1439,7 +1452,7 @@ export class Reasoner{
       this.world.likeness?.interrupt();
       this.world.conditional?.restore();
       this.world.responseLearning?.restore();
-      this.prerequisites?.boundary();this.creditAgreement?.interrupt(true);this.argument?.boundary(true);this.purpose?.boundary(true);
+      this.prerequisites?.boundary();this.creditAgreement?.interrupt(true);this.argument?.boundary(true);this.purpose?.boundary(true);this.operand?.boundary(true);
       this.terminalChoice?.boundary();
       this.meaningChoice?.boundary(restored);
       this.recoveryWindow?.restore();
@@ -1500,6 +1513,7 @@ export class Reasoner{
     this.creditAgreement?.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit);
     this.argument?.observe(p.s.raw??p.s,observedInput,o.frame_hash!==p.snapshot.hash,credit);
     this.purpose?.observe(p.s.raw??p.s,observedInput,o.frame_hash!==p.snapshot.hash,credit);
+    this.operand?.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit,o.frame_hash!==p.snapshot.hash);
     if(this.prerequisites)this.prerequisites.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit,
       o.state==='GAME_OVER',p.observation.available_action_refs.map(x=>Number(x.slice(6))));
     this.authority?.observe(observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,o.state==='GAME_OVER');
