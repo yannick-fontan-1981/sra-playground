@@ -14278,3 +14278,25 @@ Un contrôle de l’index vivant après l’admission de DC22 a révélé que le
 **Lorsqu’il faut proposer ses propres gestes.** [U445c](evidence/U445c-menu.json) propose les directions, les actions simples et un représentant par composante bornée, avant lecture du geste historique. Sur d’autres parcours autonomes des mêmes 60 univers, 400 gestes crédités, dont 340 précédés d’au moins un niveau réussi. Parmi ces 340, 318 figurent exactement dans les choix, 165,25 arrivent en tête en moyenne (48,6 %) et 243,27 parmi les quatre premiers (71,5 %). Le premier choix retrouve en moyenne 47,25 gestes sur 131 clics et 118 sur 209 autres actions. Sur les 60 premiers niveaux le modèle local seul est indifférent. Sur 9 289 gestes non terminaux après une réussite, 1 828 choix uniques correspondent au geste joué sans produire de crédit. Cette mesure d’accord n’est donc ni une condition suffisante d’exécution ni une nouvelle victoire.
 
 **Reprise et limite.** [Examen local](../../scripts/unified/anticipate-preparations.mjs), [offres autonomes](../../scripts/unified/independent-menu.mjs), [transfert](../../scripts/unified/transfer-preparations.mjs), [composition](../../scripts/unified/compose-preparations.mjs). Douze tests ciblés. Les deux images préparées ne sont jamais fournies gratuitement au pilote natif. Le prochain test doit déterminer si, après une seule action réellement effectuée, une autre préparation peut être imaginée ou remémorée assez justement pour décider. Les résultats restent des prévisions sur le développement. Aucun nouveau crédit du panel ne leur est attribué.
+
+<a id="une-seule-preparation"></a>
+### U447a–U447e · Quelle expérience imaginer après une seule préparation ?
+
+Le calcul rétrospectif compare deux préparations et quatre suites. En jeu, le pilote n’a d’abord observé qu’une préparation. Avant son prochain geste, le pilote peut construire l’hypothèse « le premier geste n’aurait rien changé ». Il compare le gain de préférence prédit pour deux actions selon que l’état retenu est l’état observé ou l’état initial. L’intervention passée et ses attributs restent identiques dans les deux calculs. **Cette hypothèse peut être fausse.** La comparaison ne remplace jamais une seconde expérience réalisée.
+
+[Compilation](../../scripts/unified/compile-contributions.mjs) des cinq groupes de transfert U446. Les 38 à 54 donneurs par groupe font partie des 60 réussites historiques. Le banc sélectionne le groupe qui exclut le sujet. Les seules données transmises au pilote pour ce test sont les triplets numériques correspondant à deux prédicats du vocabulaire public et leur poids, 2 096 à 3 441 par groupe. Les tests vérifient la reconstruction des votes et rejettent les identifiants locaux.
+
+[Contrôle U447b](evidence/U447b-one-context.json) sur [les choix d’U436b](../../scripts/unified/one-preparation.mjs) avant lecture du geste suivant. 223 menus non vides, 59 univers, 1 896 offres, 89 occasions d’obtenir immédiatement un crédit. L’échantillon privilégie les fins d’épisode. Nombre de crédits attendus à égalités partagées.
+
+| Commandes | Menus | Maximum | Uniforme | Mémoire locale | Transfert brut | Effet face à l’identité | Somme des rangs local et effet | Répéter le geste si possible |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Sans clic | 45 | 23 | 6,15 | 10,20 | 15 | 15 | 15,50 | 10 |
+| Clic seul | 66 | 17 | 2,90 | 5,23 | 4 | 2 | 3 | 5 |
+| Mixte | 112 | 49 | 6,48 | 15,93 | 9 | 8 | 7,33 | 21 |
+| Ensemble | 223 | 89 | 15,53 | 31,36 | 28 | 25 | 25,83 | 36 |
+
+Sur 779 comparaisons qui distinguent deux changements de crédit, l’addition des rangs donne 467,5 réponses correctes et la répétition 477. **Le classement de dépendances ne suffit pas à désigner une action**. Après au moins un crédit, la mémoire locale atteint 24 sur 45 occasions, contre 17 pour la répétition. Sur les premiers épisodes, elle ne sait encore rien départager.
+
+**Essai prospectif gelé.** Deux variantes de la politique d’U442z. [La première](../../src/gsa/factors/credit-agreement.mjs), `creditmatch`, propose un geste ordinaire à la place d’un autre si son rôle et son contexte concordent avec les succès antérieurs. Le gagnant doit être unique, dépasser les exemples négatifs effectivement joués et laisser en place les trajets, les expériences en cours et les conclusions prioritaires. `creditagreement` exige de plus que la préparation observée favorise ce choix davantage que le choix initial. Les annulations et redémarrages interrompent le lien immédiat. Ils conservent les exemples d’épisodes passés. En cours de partie, un geste sans crédit n’est un contre-exemple que pour la réussite immédiate. Les contrôles hors panel ne valent aucune victoire nouvelle.
+
+**Vérifications locales.** Les 550 tests retenus passent. Avec la double condition, les trois premiers témoins conservent leurs 21 niveaux en 173 gestes et le cas de développement ouvert ses 6 niveaux en 524 gestes. Les 697 gestes sont rejoués nativement. Les essais masqués doivent mesurer le nombre de propositions réellement appliquées, les gains, les pertes et le coût.

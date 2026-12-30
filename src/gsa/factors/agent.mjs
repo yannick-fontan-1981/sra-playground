@@ -8,6 +8,7 @@ import {PreferenceRecall} from './preference-recall.mjs';
 import {boundaryCounts} from './domain-transfer.mjs';
 import {supportCounts} from './participant-support.mjs';
 import {participationCounts} from './participation-experiment.mjs';
+import {CreditAgreement,agreementCounts} from './credit-agreement.mjs';
 import {placementCounts} from './placement-control.mjs';
 import {alignmentCounts} from './relative-alignment.mjs';
 import {instrumentCounts} from './instrument-conditions.mjs';
@@ -388,6 +389,9 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    recallCredit:!!checkpoint.recallCredit&&!cut.includes('recallcredit'),
+    applyCredit:!!checkpoint.applyCredit&&!cut.includes('applycredit'),
+    checkContribution:!!checkpoint.checkContribution&&!cut.includes('checkcontribution'),
     placeSupport:!!checkpoint.placeSupport&&!cut.includes('placesupport'),
     includeOverlay:!!checkpoint.includeOverlay&&!cut.includes('includeoverlay'),
     testPositions:!!checkpoint.testPositions&&!cut.includes('testpositions'),
@@ -619,7 +623,7 @@ export function configuration(policy){
 const lessonFields=[
   'conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout',
   'partners','mobility','effects','relationship','judges','contacts','discrimination','autonomy',
-  'credence','orientation','transport','coupling','entry','identity','inferences','change','classes','preconditions','peers','votes','directions','meanings','responsePrior','meaningPrior','pairedPrior','receiving','destinations','encounters','approaches'
+  'credence','orientation','transport','coupling','entry','identity','inferences','change','classes','preconditions','peers','votes','directions','meanings','responsePrior','meaningPrior','pairedPrior','receiving','destinations','encounters','approaches','contributions'
 ];
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
@@ -641,7 +645,7 @@ function justification(models,t){
   return {id:t.i,box:t.bbox,clauses,...t.assumed&&{assumed:true}};
 }
 export class Reasoner{
-  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes,preconditions,peers,votes,directions,meanings,responsePrior,meaningPrior,pairedPrior,receiving,destinations,encounters,approaches){
+  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes,preconditions,peers,votes,directions,meanings,responsePrior,meaningPrior,pairedPrior,receiving,destinations,encounters,approaches,contributions){
     if(options.reservationLaws)options={...options,reservations:{
       examined:0,alternatives:0,replaced:0,fragments:0,assignments:0,trials:0,reassigned:0,
       delayed:0,compared:0,decisive:0}};
@@ -702,6 +706,9 @@ export class Reasoner{
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
+    if(options.recallCredit)this.creditAgreement=new CreditAgreement({
+      counts:this.stats.creditAgreement=agreementCounts(),weights:contributions,
+      confirm:options.checkContribution,apply:options.applyCredit});
     if(options.discoverPreconditions||options.composePreconditions)this.prerequisites=new Prerequisites({
       counts:this.stats.prerequisites=prerequisiteCounts(),probe:options.discoverPreconditions,compose:options.composePreconditions,
       appearance:options.reviseAppearance,renew:options.renewMeans,trackVisits:options.shareArrivals,
@@ -801,7 +808,7 @@ export class Reasoner{
     this.semanticSearch?.boundary();
     this.recall?.boundary();this.receiver?.boundary();this.encounters?.boundary();
     this.world=episode();
-    this.prerequisites?.boundary();
+    this.prerequisites?.boundary();this.creditAgreement?.interrupt();
     this.addresses?.boundary();
     this.meaningChoice?.boundary();
     this.recoveryWindow?.boundary();
@@ -1190,6 +1197,11 @@ export class Reasoner{
     if(encounter)plan={...encounter.choice,bodies:plan.bodies,options:plan.options,margin:encounter.proof.margin};
     const requirement=this.prerequisites?.decide(s.raw??s,menu,plan,open,left,actualInput,graph);
     if(requirement)plan={...requirement.choice,bodies:plan.bodies,options:plan.options,margin:plan.margin};
+    const creditChoice=this.creditAgreement?.decide(s.raw??s,plan,open,actualInput,tried,
+      requirement||encounter||receiver||echo||departure||vote||handover||learnedTest||
+      semantic?.proof.switched||finishing?.proof.changed||conditional?.proof.switched||
+      signalTrial?.proof.changed||likeness?.proof.switched||pulse?.proof.switched);
+    if(creditChoice)plan={...creditChoice.choice,bodies:plan.bodies,options:plan.options,margin:plan.margin};
     const c=plan.command,a=action(c);
     const review=this.recoveryWindow?.propose(plan,actualInput(c,plan));
     if(this.stats.marginals&&plan.course){
@@ -1334,6 +1346,7 @@ export class Reasoner{
     if(receiver)question.receiver=receiver.proof;
     if(encounter)question.encounter=encounter.proof;
     if(requirement)question.precondition=requirement.proof;
+    if(creditChoice)question.creditAgreement=creditChoice.proof;
     if(conditional)question.conditional=conditional.proof;
     if(responseChoice)question.responseChoice=responseChoice.proof;
     if(finishing)question.finishing=finishing.proof;
@@ -1393,7 +1406,7 @@ export class Reasoner{
       this.world.likeness?.interrupt();
       this.world.conditional?.restore();
       this.world.responseLearning?.restore();
-      this.prerequisites?.boundary();
+      this.prerequisites?.boundary();this.creditAgreement?.interrupt(true);
       this.terminalChoice?.boundary();
       this.meaningChoice?.boundary(restored);
       this.recoveryWindow?.restore();
@@ -1451,6 +1464,7 @@ export class Reasoner{
     if(e.precursors&&p.plan.movement?.depth&&credit)e.precursors.credit++;
     const event=transition(p.s,p.c,n,p.ref);
     const observedInput=p.meaning?{...p.c,d:p.meaning.pressed}:p.c;
+    this.creditAgreement?.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit);
     if(this.prerequisites)this.prerequisites.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit,
       o.state==='GAME_OVER',p.observation.available_action_refs.map(x=>Number(x.slice(6))));
     this.authority?.observe(observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,o.state==='GAME_OVER');
