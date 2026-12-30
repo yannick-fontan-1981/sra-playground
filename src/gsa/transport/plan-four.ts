@@ -48,6 +48,7 @@ export class FourSearch extends BaseSearch {
       n.free.map((i) => this.w.start.boxes[i]!),
       occ,
     );
+    this.t.planLog?.gate(this, n, eligible, area);
     if (eligible.some((p) => !area.has(p))) {
       this.count('veto');
       return new Set<number>();

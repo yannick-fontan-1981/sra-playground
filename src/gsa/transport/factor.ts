@@ -136,6 +136,10 @@ class FactorSearch {
             if (differs(this.cache.get(g.key), next)) {
               this.cache.set(g.key, next);
               this.run.count('variant_repairs');
+              if (this.run.trial.diagnostics?.factors)
+                this.run.trial.diagnose?.(
+                  `factor: ${lane} re-planned a ${g.boxes.length}-box group (${moves.length} pushes)`,
+                );
               return true;
             }
           }
@@ -172,6 +176,10 @@ class FactorSearch {
           both(g.goals, h.goals),
           this.run.cfg['factor-free'],
         );
+        if (this.run.trial.diagnostics?.factors)
+          this.run.trial.diagnose?.(
+            `factor: merge ${g.boxes.length} + ${h.boxes.length} boxes (trivial ${this.trivial.includes(h)})`,
+          );
         this.trivial = this.trivial.filter((x) => x !== h);
         this.groups = this.groups.filter((x) => x !== g && x !== h);
         this.groups.push(combined);
@@ -199,7 +207,11 @@ class FactorSearch {
       for (const g of this.groups)
         if (!g.free) {
           const p = this.cache.get(g.key);
-          if (!p) return false;
+          if (!p) {
+            if (this.run.trial.diagnostics?.factors)
+              this.run.trial.diagnose?.(`factor: no plan for a ${g.boxes.length}-box group`);
+            return false;
+          }
           live.set(g.key, p);
         }
       const tried = new Set<string>();
@@ -207,6 +219,10 @@ class FactorSearch {
         if (w.solved(this.state.boxes)) return true;
         this.run.count('rounds');
         const path = yield* schedule(this.run, this.state, this.groups, this.trivial, live, jobs.bytes);
+        if (this.run.trial.diagnostics?.factors)
+          this.run.trial.diagnose?.(
+            `factor: schedule round ${round} ok=${path.complete} pushes=${path.moves.length} groups=${this.groups.length}`,
+          );
         if (path.stop) {
           jobs.halted = path.stop;
           return false;

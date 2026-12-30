@@ -18,10 +18,13 @@ export class LexQueue<T> {
     this.data.push({ value, score, serial: this.serial++ }, score[0] ?? 0);
     this.size++;
   }
-  pop() {
+  popEntry() {
     const x = this.data.pop();
     if (x) this.size--;
-    return x?.value;
+    return x;
+  }
+  pop() {
+    return this.popEntry()?.value;
   }
 }
 

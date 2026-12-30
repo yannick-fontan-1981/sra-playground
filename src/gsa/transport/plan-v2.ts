@@ -67,6 +67,7 @@ function offerBytes(n: Layout) {
 export const layoutKey = (n: State, free: readonly number[]) =>
   canonicalKey(ordered(n.boxes), n.player) + '/' + free.join(',');
 export interface BaseOptions extends Planning {
+  planLog?: import('./plan-log.ts').PlanLog;
   onLayout?: (n: Layout) => void;
   maxBytes?: number;
   beam?: number;
@@ -210,6 +211,7 @@ export class BaseSearch {
     const mask = w.mask(boxes),
       area = w.walk(n);
     const eligible = this.permitted(n, mask, area);
+    const log = four && this.expanded < 40 ? this.t.planLog : undefined;
     const demand = new Int32Array(this.reach.length);
     const choices = boxes.map((b) => free.filter((i) => this.reach[i]![b]! >= 0));
     for (const a of choices) for (const c of a) demand[c] = demand[c]! + 1;
@@ -243,6 +245,7 @@ export class BaseSearch {
         dist = distance - this.dist[from]!;
       for (const { to, player, regions: reg } of this.routes.placements(from, area.anchor, this.cuts)) {
         const t = this.baseAt[to]!;
+        if (t >= 0 && log?.debug) log.visit(n, t, to);
         if (eligible.has(t)) {
           found.push(t);
           if (!four) continue;
@@ -261,11 +264,16 @@ export class BaseSearch {
       for (const [j, base] of found.entries()) {
         if (!four && j >= 64) break;
         const to = w.start.boxes[base]!;
-        if (!this.sinkOK(from, to)) {
+        const separated = this.sinkOK(from, to);
+        const ok =
+          separated && (!this.matching || (check ??= reserve(choices, this.reach.length)).allowed(i, base));
+        if (log && this.expanded < 3)
+          log.debug?.(`  cand box ${w.labels[from]} to ${w.labels[to]} sep ${separated} ok ${ok}`);
+        if (!separated) {
           this.count('separation');
           continue;
         }
-        if (this.matching && !(check ??= reserve(choices, this.reach.length)).allowed(i, base)) {
+        if (!ok) {
           this.count('match');
           continue;
         }
@@ -322,7 +330,10 @@ export class BaseSearch {
     weight = 0,
   ) {
     const identity = layoutKey({ boxes, player }, free);
-    if (this.visited.has(identity)) return;
+    const seen = this.visited.has(identity);
+    if (this.four && parent && via)
+      this.t.planLog?.pick(this, this.best!, parent, via, weight, seen ? -1 : this.visited.size);
+    if (seen) return;
     const id = this.visited.size;
     this.visited.add(identity);
     const past = parent && compare(parent.past, key) < 0 ? parent.past : key;
