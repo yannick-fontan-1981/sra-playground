@@ -34,11 +34,21 @@ for(const r of forms){
 }
 Object.freeze(forms);
 
-export function compile(source=forms){
-  const byEffect=new Map(), indexes={effect:byEffect,condition:new Map(),question:new Map(),family:new Map()};
-  const ids=new Set();
+// The same four lookups also serve grounded questions with episode-local roles.
+export function indexForms(validated){
+  const indexes={effect:new Map(),condition:new Map(),question:new Map(),family:new Map()};
   const add=(map,key,item)=>map.set(key,[...(map.get(key)??[]),item]);
-  for(const r of structuredClone(source)){
+  for(const r of validated){
+    for(const k of ['effect','question','family'])add(indexes[k],r[k],r);
+    for(const k of [...r.roles,...r.guards])add(indexes.condition,k,r);
+  }
+  return (axis,key)=>Object.hasOwn(indexes,axis)?[...(indexes[axis].get(key)??[])]:[];
+}
+
+export function compile(source=forms){
+  const ids=new Set();
+  const validated=structuredClone(source);
+  for(const r of validated){
     const sig=Object.hasOwn(signatures,r.operator)&&signatures[r.operator];
     if(!r||Object.keys(r).sort().join()!=='effect,family,guards,id,operator,question,roles,scope,verify,version'||
       !sig||r.version!==1||r.scope!=='transition'||ids.has(r.id)||
@@ -50,10 +60,8 @@ export function compile(source=forms){
       throw Error('Invalid AC/v1 declaration');
     ids.add(r.id);
     Object.freeze(r.roles);Object.freeze(r.guards);Object.freeze(r);
-    for(const k of ['effect','question','family'])add(indexes[k],r[k],r);
-    for(const k of [...r.roles,...r.guards])add(indexes.condition,k,r);
   }
-  const find=(axis,key)=>Object.hasOwn(indexes,axis)?[...(indexes[axis].get(key)??[])]:[];
+  const find=indexForms(validated);
   function query(goal,facts,operators){
     const memo=new Map(),proof=[];
     function solve(key){
