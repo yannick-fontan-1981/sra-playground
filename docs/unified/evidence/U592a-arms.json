@@ -1,0 +1,42 @@
+[
+  {
+    "tag": "U592g",
+    "mode": "intact",
+    "policy": "counted-factoredcreditagreement"
+  },
+  {
+    "tag": "U592h",
+    "mode": "degraded",
+    "policy": "counted-factoredrelationalexchangewithoutnominationreconciliation"
+  },
+  {
+    "tag": "U592i",
+    "mode": "named",
+    "policy": "counted-factorednamedbindingwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U592j",
+    "mode": "adaptive",
+    "policy": "counted-factoredjointbindingwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U592k",
+    "mode": "anonymousIndependent",
+    "policy": "counted-factoredloosebindingwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U592l",
+    "mode": "anonymousExclusive",
+    "policy": "counted-factoredlatentbindingwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U592m",
+    "mode": "anonymousRenamed",
+    "policy": "counted-factoredreversedbindingwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U592n",
+    "mode": "full",
+    "policy": "counted-factoredbindinghandover"
+  }
+]

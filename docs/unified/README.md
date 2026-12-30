@@ -17385,3 +17385,18 @@ L'édition `relationalhandover` combine ces hypothèses avec `sharedrecovery`. L
 **Contrôle du contrôle.** Quand la reprise est désactivée, retirer aussi le vérificateur de HT laisse les mêmes gestes. On économise alors 214 contrôles comprenant 502 transitions évaluées, tout en perdant les 40 possibilités de suite vérifiées. Une suite bien projetée n'est donc pas en soi un gain de résolution. Aucun gain global de temps établi. Seules des admissions déjà réussies ont servi à ce diagnostic.
 
 Pour reproduire les différences, lancer `node scripts/unified/factor-recovery.mjs`. Aucune lecture de trajectoire individuelle du panel masqué.
+
+<a id="correspondances-u592"></a>
+### U592a–f · Transférer les réservations de HT à la signification des commandes
+
+[Question et limites](evidence/U592a-protocol.json) · [Relations et projections](../../src/gsa/factors/meaning-assignment.mjs) · [Accès aux seules mesures](../../src/gsa/factors/assignment-questions.mjs) · [Contrôle fini](evidence/U592e-finite.json) · [Bras du diagnostic](evidence/U592a-arms.json).
+
+**Ce qui est préparé.** Si les rôles sont distincts et complets, deux variables ne doivent pas mobiliser le même rôle dans une explication. Une association localement plausible peut empêcher une autre association indispensable. Réutiliser la réservation de HT pour conserver les correspondances possibles, et son vérificateur de suite pour contrôler une intervention et son coût. À chaque plan, distinguer réussite dans toutes les affectations encore possibles, réussite dans certaines et impossibilité conditionnelle. L'exclusivité est une hypothèse à vérifier et peut être retirée. La recherche ne traite ici que des usages uniques à contributions positives ou nulles, sous saturation ou retour cyclique. Un dépassement de budget suspend la question.
+
+**Ce qui se construit.** Les variables, les signes, les contrôles, les quantités et les essais déjà observés proviennent des mesures publiques du moteur. L'agent recalcule les correspondances, les ensembles d'interventions et le coût de commencer par chacun, sans recevoir les choix de l'ancien planificateur. La recherche porte sur des sous-ensembles d'opérations commutatives et évite d'énumérer les permutations de sens. Les domaines dont les effets restent compatibles sont conservés. En cas de désaccord entre deux objectifs actifs, aucun ne prend la main sur l'autre par l'ordre des appels.
+
+**Épreuves du mécanisme.** L'examinateur indépendant énumère directement les affectations sur 4 674 petits domaines et retrouve 349 pénuries invisibles ligne par ligne. Il vérifie ensuite les 9 216 conditions de fin sur des capacités inégales. Parmi les 7 124 impossibilités, 234 ne se voient qu'en examinant la compatibilité d'ensemble. Les 926 conditions garanties et les 1 166 conditions possibles sans garantie sont distinguées. Reproduction par `node scripts/unified/assignment-study.mjs`.
+
+**Premières mesures ouvertes.** Dans le diagnostic avec nomination suspendue, 34 gestes suffisent pour les 12 niveaux de RLAI et RSRV lorsque les noms restent disponibles. La réinterprétation des noms ne s'y déclenche pas. En masquant la correspondance nominale pour ce mécanisme, le calcul indépendant requiert 76 gestes et le calcul conjoint 50. Les 160 gestes de ces trois sondes sont rejoués. Ce retrait ne masque pas les pixels pour les autres organes. Il ne s'agit ni d'un jeu inédit ni d'une nouvelle victoire. Geler le pilote puis répéter les comparaisons avec et sans renommage des rôles d'entrée.
+
+Sur une même révision, lancer `node scripts/unified/cohort-diagnostic.mjs <racine-vide> <résultat.json.gz> docs/unified/evidence/U592a-arms.json --run`. Les contrôles à noms masqués ne doivent jamais modifier le pilote autonome de référence.

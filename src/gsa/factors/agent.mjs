@@ -18,6 +18,8 @@ import {ComparativeOrder,priorityCounts} from './compare-order.mjs';
 import {ReadEffect,responseArgumentCounts} from './read-effect.mjs';
 import {ApplyPurpose,purposeCounts} from './apply-purpose.mjs';
 import {OpenArgument,argumentCounts} from './open-argument.mjs';
+import {MeaningAssignment,concur} from './assignment-questions.mjs';
+import {assignmentCounts as roleFitCounts} from './meaning-assignment.mjs';
 import {RelationalPurpose,obligationCounts} from './relational-purpose.mjs';
 import {PeerPurpose,peerCounts as peerPurposeCounts} from './peer-purpose.mjs';
 import {CohortPurpose,purposeCounts as cohortCounts} from './cohort-purpose.mjs';
@@ -408,6 +410,12 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    reverseAlphabet:!!checkpoint.reverseAlphabet&&!cut.includes('reversealphabet'),
+    anonymousRoles:!!checkpoint.anonymousRoles&&!cut.includes('anonymousroles'),
+    studyAssignment:!!checkpoint.studyAssignment&&!cut.includes('studyassignment'),
+    useAssignment:!!checkpoint.useAssignment&&!cut.includes('useassignment'),
+    independentEdges:!!checkpoint.independentEdges&&!cut.includes('independentedges'),
+    namedEdges:!!checkpoint.namedEdges&&!cut.includes('namededges'),
     bypassCheck:!!checkpoint.bypassCheck&&!cut.includes('bypasscheck'),
     shareEdits:!!checkpoint.shareEdits&&!cut.includes('shareedits'),
     readObligation:!!checkpoint.readObligation&&!cut.includes('readobligation'),
@@ -848,6 +856,9 @@ export class Reasoner{
     if(options.recallCredit)this.creditAgreement=new CreditAgreement({
       counts:this.stats.creditAgreement=agreementCounts(),weights:contributions,
       confirm:options.checkContribution,apply:options.applyCredit});
+    if(options.studyAssignment)this.roleFit=new MeaningAssignment(this.stats.meaningAssignment=roleFitCounts(),
+      {active:options.useAssignment,identity:options.namedEdges,joint:!options.independentEdges,unbound:options.anonymousRoles,
+        reverse:options.reverseAlphabet});
     if(options.readObligation)this.cohort=new RelationalPurpose(this.stats.jointPurpose=obligationCounts(),
       {active:options.useObligation,examples:options.testExamples,revise:options.updateScope,reuse:options.resumeEffects,listen:options.shareEdits,
         bypass:options.bypassCheck});
@@ -966,7 +977,7 @@ export class Reasoner{
     this.semanticSearch?.boundary();
     this.recall?.boundary();this.receiver?.boundary();this.encounters?.boundary();
     this.world=episode();
-    this.prerequisites?.boundary();this.creditAgreement?.interrupt();this.occasions?.interrupt();this.cohort?.interrupt();this.argument?.boundary();this.purpose?.boundary();this.operand?.boundary();this.orderPair?.interrupt();this.planInventory?.clear();this.links?.clear();this.reuse?.clear();this.paid?.clear();this.participantStudy?.clear();
+    this.prerequisites?.boundary();this.creditAgreement?.interrupt();this.occasions?.interrupt();this.cohort?.interrupt();this.roleFit?.interrupt();this.argument?.boundary();this.purpose?.boundary();this.operand?.boundary();this.orderPair?.interrupt();this.planInventory?.clear();this.links?.clear();this.reuse?.clear();this.paid?.clear();this.participantStudy?.clear();
     this.addresses?.boundary();
     this.meaningChoice?.boundary();
     this.recoveryWindow?.boundary();
@@ -1292,8 +1303,11 @@ export class Reasoner{
       access=occasion;plan=accessPlan(e,s,menu,this.methods,this.predictor,access);
       if(move(occasion.d))plan.inputProjection={control:occasion.d,observed:true};
     }
-    const cohort=this.cohort?.consider(s.raw??s,menu,plan,c=>e.tried.has(opKey(c)),actualInput,
+    const fitRoles=this.roleFit?.consider(e.inventories,s,menu,plan,c=>e.tried.has(opKey(c)),actualInput,
       !!(access||test||continuation),exhaustedBefore,left);
+    const estimate=this.cohort?.consider(s.raw??s,menu,plan,c=>e.tried.has(opKey(c)),actualInput,
+      !!(access||test||continuation),exhaustedBefore,left);
+    const cohort=fitRoles?concur(estimate,fitRoles):estimate;
     if(cohort){
       access=cohort;plan=accessPlan(e,s,menu,this.methods,this.predictor,access);
     }
@@ -1636,7 +1650,7 @@ export class Reasoner{
       this.world.likeness?.interrupt();
       this.world.conditional?.restore();
       this.world.responseLearning?.restore();
-      this.prerequisites?.boundary();this.creditAgreement?.interrupt(true);this.occasions?.interrupt(true);this.cohort?.interrupt();this.argument?.boundary(true);this.purpose?.boundary(true);this.operand?.boundary(true);this.orderPair?.interrupt(true);this.planInventory?.clear();this.links?.clear(true);this.reuse?.clear(true);this.paid?.clear(true);this.participantStudy?.clear(true);
+      this.prerequisites?.boundary();this.creditAgreement?.interrupt(true);this.occasions?.interrupt(true);this.cohort?.interrupt();this.roleFit?.interrupt();this.argument?.boundary(true);this.purpose?.boundary(true);this.operand?.boundary(true);this.orderPair?.interrupt(true);this.planInventory?.clear();this.links?.clear(true);this.reuse?.clear(true);this.paid?.clear(true);this.participantStudy?.clear(true);
       this.terminalChoice?.boundary();
       this.meaningChoice?.boundary(restored);
       this.recoveryWindow?.restore();
@@ -1702,6 +1716,7 @@ export class Reasoner{
     this.participantStudy?.observe(p.s.raw??p.s,observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,
       p.observation.available_action_refs.map(x=>Number(x.slice(6))),p.ref,ref);
     this.orderPair?.observe(p.s.raw??p.s,observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,o.frame_hash!==p.snapshot.hash);
+    this.roleFit?.observe(observedInput,o.state==='NOT_FINISHED'?n:undefined,credit);
     this.cohort?.observe(p.s.raw??p.s,observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit);
     this.occasions?.observe(p.s.raw??p.s,observedInput,credit,p.observation.available_action_refs.map(x=>Number(x.slice(6))));
     this.creditAgreement?.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit);

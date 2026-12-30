@@ -41,17 +41,20 @@ export async function audit(root,variants=policies){
       assert.deepEqual(condition,inputs.get(code));
       const group=initial.open.includes(code)?'open':'reserved';
       const counts=q.unified.knowledge.factored.jointPurpose??q.unified.knowledge.factored.peerPurpose??q.unified.knowledge.factored.cohortPurpose;
-      const choices=[];
+      const roles=q.unified.knowledge.factored.meaningAssignment;
+      const choices=[],assignments=[];
       for(const [i,t]of q.unified.decisions.entries()){
-        const proof=t.modeling?.question?.access?.cohort;
+        const {cohort:proof,assignment}=t.modeling?.question?.access??{};
+        if(assignment)assignments.push({i,level:steps[i].level,...assignment});
         if(!proof)continue;
         const r=steps[i];
         choices.push({i,level:r.level,prior:proof.prior,actual:[r.action,r.point?.x,r.point?.y],
           remaining:proof.remaining,hypothesis:proof.goal,expected:proof.expected,before:i?steps[i-1].after:opening,after:r.after});
       }
+      if(roles)assert.equal(assignments.length,roles.active);
       if(counts)assert.equal(choices.length,counts.acted);
       results.push({code,group,hash,physical:evidence.physical,won,levels,finished,paid:steps.length,
-        reached:evidence.reached,counts,choices});
+        reached:evidence.reached,counts,choices,...roles&&{roles,assignments}});
     }
     assert.equal(summary.gestures,results.reduce((n,t)=>n+t.paid,0));
     assert.equal(summary.won,results.reduce((n,t)=>n+t.won,0));
