@@ -123,7 +123,7 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
       offer();
       return run.end(requested);
     }
-    if (!cfg['no-meet']) offer();
+    if (!cfg['no-meet'] || (pull && cfg.toward)) offer();
     const end = yield* run.checkpoint(measure(), Math.max(1048576, w.goals.length * 262144));
     if (end) {
       offer();

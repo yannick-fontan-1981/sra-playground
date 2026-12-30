@@ -181,10 +181,12 @@ export class World {
   readonly cells: number[];
   readonly stride?: number;
   readonly problem: TransportProblem;
+  readonly close: boolean;
   constructor(problem: TransportProblem, close = true) {
     validateProblem(problem);
     const { edges, opposite, start, goals } = problem;
     this.problem = problem;
+    this.close = close;
     this.size = edges.length;
     this.degree = opposite.length;
     this.ports = new Int32Array(this.size * this.degree).fill(-1);
