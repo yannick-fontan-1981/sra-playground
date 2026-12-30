@@ -14,6 +14,7 @@ export interface Choice extends RouteEnd, Score {
   stored?: boolean;
   bad?: boolean;
   repeated?: boolean;
+  credited?: boolean;
   exit?: string;
   skip?: boolean;
   weight: number;
@@ -33,6 +34,7 @@ export interface SearchNode extends Queued, Evaluation {
   history: History;
   offset: number;
   open?: Choice[];
+  marks?: Uint8Array;
   next: number;
   left: number;
   total: number;
@@ -195,6 +197,7 @@ export class Novelty {
       }
       if (!credit) continue;
       m.weight = 0;
+      m.credited = true;
       n++;
       if (!cfg['stable-windows']) continue;
       if (cfg['access-novelty']) for (const x of m.facts) seen.add(x);
@@ -259,13 +262,33 @@ export function weigh(
       }
     }
     if (best) {
+      if (node.marks) node.marks[moves.indexOf(best)] = 2;
       best.weight = 0;
       exits.add(best.exit!);
       if (budget > 0)
         best.tier = best.packed > parent.packed || best.conn < parent.conn || best.room < parent.room ? 0 : 1;
     }
   }
-  if (budget > 0) novel.apply(node, a, budget, cfg);
+  if (node.offset && node.marks) {
+    for (const [i, m] of moves.entries()) {
+      const flag = node.marks[i] ?? 0;
+      if (flag & 1) m.bad = true;
+      if (flag & 2) {
+        m.weight = 0;
+        if (budget > 0)
+          m.tier = m.packed > parent.packed || m.conn < parent.conn || m.room < parent.room ? 0 : 1;
+      }
+      if (flag >> 2 > 0 && cfg['stable-windows']) {
+        m.weight = 0;
+        m.tier = cfg['access-novelty'] ? (flag >> 2) - 1 : 2;
+      }
+    }
+  }
+  if (budget > 0 && (!node.offset || !cfg['stable-windows'])) novel.apply(node, a, budget, cfg);
+  if (!node.offset && node.marks)
+    for (const [i, m] of moves.entries()) {
+      node.marks[i] = node.marks[i]! | Number(!!m.bad) | (m.credited ? (m.tier + 1) << 2 : 0);
+    }
   if (free) for (const m of moves) m.weight = 0;
   return votes;
 }

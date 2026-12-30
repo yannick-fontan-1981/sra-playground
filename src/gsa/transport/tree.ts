@@ -248,18 +248,33 @@ export class SearchTree {
     const { cfg, w, limit, stats } = this.run,
       flavor = this.policy.flavor;
     const a = this.policy.analyze(node);
-    for (const m of a.moves) this.classify(node, m);
+    if (!node.offset) {
+      const win = cfg['move-window'];
+      if (win > 0 && a.moves.length > win) node.marks = new Uint8Array(a.moves.length);
+      for (const m of a.moves) this.classify(node, m);
+    } else if (this.reused)
+      for (const m of a.moves) {
+        const visited = this.seen.get(canonicalKey(replaced(node.state.boxes, m.index, m.to), m.anchor));
+        m.stored = !!visited;
+        if (visited && visited.id < this.reused) {
+          const improves =
+            flavor.hf && cfg['hf-fest-sched'] && compare(node.history.rank, visited.history.rank) < 0;
+          m.skip = visited.dead || (!improves && node.depth + m.via.length >= visited.depth);
+        }
+      }
     const free = flavor.hf && cfg['hf-unweighted'] && stats.work < Math.trunc((limit * 3) / 4);
     const votes = weigh(node, a, flavor, cfg, this.novel, this.groups.exits, free);
     for (const [j, k] of votes.entries()) if (k >= 0) this.run.count('advisor_' + j);
     const moves = ranked(w, a.moves, cfg, flavor);
     this.policy.onOpen?.(node, moves, votes);
-    node.open = moves;
+    const win = cfg['move-window'];
+    this.moveCount -= node.open?.length ?? 0;
+    node.open = win > 0 ? moves.slice(node.offset, node.offset + win) : moves;
     node.next = 0;
-    node.offset = 0;
     node.total = moves.length;
-    node.left = moves.reduce((sum, m) => sum + Number(!m.skip), 0);
-    this.moveCount += moves.length;
+    node.left = 0;
+    for (let i = node.offset; i < moves.length; i++) if (!moves[i]!.skip) node.left++;
+    this.moveCount += node.open.length;
     this.retire(node);
   }
   private lazy(node: SearchNode, op: number, weight = node.weight) {
@@ -267,13 +282,10 @@ export class SearchTree {
     this.frontier.push(node, op, weight - node.weight, score);
   }
   private enqueue(node: SearchNode, defer = false) {
-    const moves = node.open;
-    if (!moves || node.dead || !node.left) return;
-    const n = this.run.cfg['move-window'];
-    while (node.next < moves.length) {
-      const end = n > 0 ? Math.min(node.offset + n, moves.length) : moves.length;
-      while (node.next < end && moves[node.next]!.skip) node.next++;
-      if (node.next < end) {
+    while (node.open && node.left && !node.dead) {
+      const moves = node.open;
+      while (node.next < moves.length && moves[node.next]!.skip) node.next++;
+      if (node.next < moves.length) {
         const m = moves[node.next]!;
         this.frontier.push(node, node.next, m.weight, m);
         return;
@@ -286,10 +298,10 @@ export class SearchTree {
     }
   }
   private resume(node: SearchNode) {
-    const n = this.run.cfg['move-window'];
-    node.offset += n > 0 ? n : node.total;
-    node.next = node.offset;
+    if (node.dead || !node.open || !node.left) return;
+    node.offset += node.open.length;
     this.run.count('reopens');
+    this.open(node);
   }
   root(state: State) {
     const n = this.add(state);
@@ -353,6 +365,7 @@ export class SearchTree {
       Object.assign(node, policy.evaluate(node.state));
       node.dead = false;
       node.open = undefined;
+      node.marks = undefined;
       node.offset = node.total = node.next = node.left = node.live = 0;
       node.parents = [];
       node.version++;
