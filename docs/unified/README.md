@@ -17400,3 +17400,25 @@ Pour reproduire les différences, lancer `node scripts/unified/factor-recovery.m
 **Premières mesures ouvertes.** Dans le diagnostic avec nomination suspendue, 34 gestes suffisent pour les 12 niveaux de RLAI et RSRV lorsque les noms restent disponibles. La réinterprétation des noms ne s'y déclenche pas. En masquant la correspondance nominale pour ce mécanisme, le calcul indépendant requiert 76 gestes et le calcul conjoint 50. Les 160 gestes de ces trois sondes sont rejoués. Ce retrait ne masque pas les pixels pour les autres organes. Il ne s'agit ni d'un jeu inédit ni d'une nouvelle victoire. Geler le pilote puis répéter les comparaisons avec et sans renommage des rôles d'entrée.
 
 Sur une même révision, lancer `node scripts/unified/cohort-diagnostic.mjs <racine-vide> <résultat.json.gz> docs/unified/evidence/U592a-arms.json --run`. Les contrôles à noms masqués ne doivent jamais modifier le pilote autonome de référence.
+
+<a id="affectations-u592"></a>
+### U592g–p · Distinguer l'indice de couleur de l'effet de l'exclusivité
+
+[Huit conditions figées](evidence/U592o-diagnostic.json.gz) · [Premières divergences et retraits](evidence/U592p-effects.json) · [Calcul des différences](../../scripts/unified/assignment-effects.mjs).
+
+**Expérience.** Même source `324d71726`, même démarrage au premier niveau, mêmes souvenirs autorisés, mêmes budgets. Un premier passage dans le dossier de développement puis un second dans un répertoire Git détaché et propre donnent les mêmes décisions d'affectation et les mêmes trajectoires sur les 40 parcours. Les données conservées sont celles du second passage. Chaque passage a été vérifié par 2 283 commandes natives, retours compris. Les cinq jeux sont déjà dans les admissions de développement.
+
+| Condition | Niveaux | Gestes | Annulations | Réinitialisations |
+|---|---:|---:|---:|---:|
+| Portefeuille intact, avant puis après | 30/30 | 246 | 0 | 0 |
+| Nomination de la réconciliation suspendue, U591 | 22/30 | 477 | 38 | 17 |
+| Avec correspondances de noms, fixes puis révisables | 30/30 | 248 | 0 | 0 |
+| Noms masqués, correspondances indépendantes | 30/30 | 290 | 9 | 3 |
+| Noms masqués, correspondances exclusives | 30/30 | 264 | 3 | 1 |
+| Même exclusivité, alphabet d'entrée inversé | 30/30 | 264 | 3 | 1 |
+
+**Attribution.** La récupération de huit niveaux après suspension s'explique déjà par l'hypothèse simple de noms identiques. Les deux conditions avec noms ont la même trajectoire. Quand on ôte l'identité à ce seul raisonnement, l'exclusivité de HT change le premier clic de RLAI de (9,37) à (54,37) et de RSRV de (40,23) à (40,8). Les parcours passent de 41 à 26 gestes et de 35 à 24, respectivement. Les 7 122 refus pour incompatibilité d'ensemble portent sur des prévisions concurrentes et ne comptent pas comme des essais physiques. Aucun abandon sur la limite de recherche des affectations. Inverser l'ordre des colonnes anonymes conserve tous les gestes et leurs résultats.
+
+**Limite.** Le premier découpage des rôles et les autres raisonnements ont toujours accès aux couleurs originales. Il reste à tester si la perception seule peut fournir les deux ensembles de rôles quand les symboles et les objets n'ont aucune teinte commune. Le portefeuille intact conserve ses cinq parcours et ne cède aucun geste à cette méthode. Zéro gain de résolution native attribuable ici.
+
+Vérification des résultats publiés par `node scripts/unified/assignment-effects.mjs`. Pour réexaminer les reçus individuels des seules admissions, reproduire U592o sur la source indiquée avec la commande U592f puis passer le dossier d'essai au calcul des différences.
