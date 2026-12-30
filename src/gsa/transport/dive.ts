@@ -154,6 +154,7 @@ export function* diveLane(real: World, cfg: Resolved, t: DiveTrial = {}): Sessio
     queue = new LexQueue<number>(),
     r1 = new Axis(),
     r2 = new Axis();
+  const contacts = t.contacts?.open(real, true, (id) => table.transfers(id));
   const { evaluate, land, crowd } = landmarks(w, g);
   const rank1 = cfg['dive-ret'] !== 'r2',
     rank2 = cfg['dive-ret'] !== 'r1';
@@ -190,6 +191,7 @@ export function* diveLane(real: World, cfg: Resolved, t: DiveTrial = {}): Sessio
   for (const player of live) {
     const root = { boxes: w.start.boxes, player };
     const id = table.addRoot(root);
+    contacts?.record(id, root);
     add(
       id,
       root,
@@ -293,6 +295,7 @@ export function* diveLane(real: World, cfg: Resolved, t: DiveTrial = {}): Sessio
             h = backwardCosts ? backwardCosts.replace(i, to) : (back.family(childBoxes)?.total ?? infinity);
           }
           const child = { boxes: childBoxes, player: r.anchor };
+          contacts?.record(next, child);
           add(next, child, r.occ, left, placed, d, h);
           if (left < best) {
             best = left;
@@ -310,6 +313,7 @@ export function* diveLane(real: World, cfg: Resolved, t: DiveTrial = {}): Sessio
       }
     }
   } finally {
+    contacts?.close();
     s.stored = table.count;
     s.bytes = bytes();
     Object.assign(s.extra, {

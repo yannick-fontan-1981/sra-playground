@@ -58,6 +58,7 @@ export function* full(w: World, cfg: Resolved, trial: Trial = {}): Session {
     regionWalk = new Walk(w);
   const global = new LexQueue<number>();
   const bins = Array.from({ length: 16 * (w.goals.length + 1) }, () => new LexQueue<number>());
+  const contacts = trial.contacts?.open(w, false, path);
   const nodes: Entry[] = [],
     seen = new Map<string, number>();
   let cursor = 0,
@@ -142,6 +143,7 @@ export function* full(w: World, cfg: Resolved, trial: Trial = {}): Session {
     const id = nodes.length,
       parts = r ?? regions(occ);
     seen.set(key, id);
+    contacts?.record(id, { boxes, player });
     nodes.push({ state: { boxes, player }, parent, via, depth, weight, regions: Math.min(127, parts) });
     s.stored++;
     enqueue(id, -1, h, weight);
@@ -314,6 +316,7 @@ export function* full(w: World, cfg: Resolved, trial: Trial = {}): Session {
       }
     }
   } finally {
+    contacts?.close();
     s.bytes = bytes();
     s.extra.cluster_probes = local.checked;
   }

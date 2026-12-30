@@ -31,8 +31,20 @@ export function endpoint(tree: SearchTree, node = tree.best): Endpoint | undefin
 export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
   const run = new Run(w, cfg, t.engine ?? cfg.strategy, t),
     s = run.stats;
-  const policy = new TransportPolicy(run, t);
-  const tree = t.reuse ?? new SearchTree(run, policy, t.sampleSeed);
+  const contacts = t.contacts?.open(w, !!t.pull, (id) => tree.path(id));
+  const policy = new TransportPolicy(
+    run,
+    contacts
+      ? {
+          ...t,
+          perimeter: (n, m) => {
+            contacts.record(n.id, n.state, m.via, m.index, m.to, m.anchor);
+            t.perimeter?.(n, m);
+          },
+        }
+      : t,
+  );
+  const tree: SearchTree = t.reuse ?? new SearchTree(run, policy, t.sampleSeed);
   t.onTree?.(tree, policy);
   const observe = t.observer?.attach(tree, policy);
   const pull = policy.flavor.pull,
@@ -54,6 +66,7 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
   }
   const target = t.target;
   const complete = (n: SearchNode) => {
+    contacts?.record(n.id, n.state);
     if (pull) {
       if (policy.w.solved(n.state.boxes) && w.walk(n.state).has(w.start.player))
         return run.win(tree.path(n.id));
@@ -174,6 +187,7 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
       if (added) tree.schedule(added);
     }
   } finally {
+    contacts?.close();
     observe?.end();
     s.bytes = measure();
     s.extra.cells = tree.frontier.cells.length;
