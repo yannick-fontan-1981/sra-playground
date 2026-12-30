@@ -37,6 +37,7 @@ export interface PlacementGuide {
 }
 export interface Settings {
   pull?: boolean;
+  connectivityFirst?: boolean;
   pf?: PullStyle;
   target?: Endpoint;
   hf?: boolean;
@@ -227,6 +228,7 @@ export class TransportPolicy implements Policy {
       hot: counts.filter((x) => x > 0).length,
       mobility: 0,
     };
+    if (options.connectivityFirst) parent.oop = reg;
     if (f.hf) {
       parent.room = targetObstacles(w, boxes, occ, this.targets, this.target);
       parent.hot = previousFrozen ? infeasible : (match?.total ?? infeasible);
@@ -264,6 +266,7 @@ export class TransportPolicy implements Policy {
           run.count(reasons[reason]!);
           continue;
         }
+        run.count('generated');
         const conn = regions(w, used, this.ignore);
         const room = this.rooms.score(used);
         const { phase: advance, packed: nextPacked } = this.packing(child, used);
@@ -290,6 +293,7 @@ export class TransportPolicy implements Policy {
           mobility,
           oop: this.oop(child, advance),
         };
+        if (options.connectivityFirst) score.oop = conn;
         if (f.hf || this.pf) {
           let d = match && cfg['hf-incremental-match'] ? match.replace(index, to) : this.matchCost(child);
           if (!Number.isFinite(d) || d >= infeasible) d = infeasible;
@@ -311,7 +315,7 @@ export class TransportPolicy implements Policy {
         }
         if (pins?.single.has(from) && !pins.single.has(to) && conn <= parent.conn) {
           score.packed = Math.max(parent.packed, score.packed);
-          score.oop = Math.min(parent.oop, score.oop);
+          if (!options.connectivityFirst) score.oop = Math.min(parent.oop, score.oop);
         }
         const move: Choice = {
           ...score,

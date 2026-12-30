@@ -344,7 +344,7 @@ export class SearchTree {
       this.frontier.retry();
     }
     this.retire(node);
-    this.enqueue(node);
+    this.enqueue(node, !!this.run.stop());
     if (added) this.note(added);
     return added;
   }

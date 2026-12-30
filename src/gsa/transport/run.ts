@@ -15,6 +15,7 @@ export interface Trial {
   deadline?: number;
   lease?: Lease<Shift>;
   stopped?: () => boolean;
+  onMail?: (post: Witness<Shift>) => void;
   onExpand?: (state: State, h: number, k: number) => void;
 }
 export type End =
@@ -26,7 +27,8 @@ export type End =
   | 'canceled'
   | 'inapplicable'
   | 'stalled'
-  | 'replan';
+  | 'replan'
+  | 'observed';
 export interface Metrics {
   engine: Engine;
   phase: number;
@@ -152,6 +154,7 @@ export class Run {
       };
       this.pending = [];
       for (const post of this.lease.mail.splice(0)) {
+        this.trial.onMail?.(post);
         const book = this.mail[post.reverse ? 1 : 0];
         if (book.size >= 4096) book.delete(book.keys().next().value!);
         book.set(post.key, post.actions);

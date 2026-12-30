@@ -22,6 +22,7 @@ export function readGrid(rows: readonly string[]): TransportProblem {
   const width = rows.reduce((w, s) => Math.max(w, s.length), 0) + 2;
   const labels: number[] = [],
     boxes: number[] = [],
+    alternateFloor: number[] = [],
     goals: number[] = [];
   let player = -1;
   for (const [y, row] of rows.entries()) {
@@ -30,6 +31,7 @@ export function readGrid(rows: readonly string[]): TransportProblem {
       if (c === '#') continue;
       if (!' -_@.$+*'.includes(c)) throw Error('Unexpected grid character');
       const p = labels.length;
+      if (c === '-' || c === '_') alternateFloor.push(p);
       if ('@+'.includes(c)) {
         if (player !== -1) throw Error('Multiple operators');
         player = p;
@@ -47,6 +49,7 @@ export function readGrid(rows: readonly string[]): TransportProblem {
     labels,
     stride: width,
     height: rows.length + 2,
+    alternateFloor,
     start: { player, boxes },
     goals,
   };

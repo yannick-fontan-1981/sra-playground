@@ -16,7 +16,9 @@ export interface FessTrial extends Trial, Settings {
   sliceMask?: number;
   roots?: number[];
   onTree?: (tree: SearchTree, policy: TransportPolicy) => void;
+  onApplied?: (tree: SearchTree, child: SearchNode) => End | undefined;
   onStep?: (tree: SearchTree, node: SearchNode, move: Choice) => void;
+  allowGoal?: (tree: SearchTree, n: SearchNode) => boolean;
   onBest?: (best: Endpoint) => void;
   onStore?: (tree: SearchTree, n: SearchNode) => Shift[] | undefined;
   afterApply?: (tree: SearchTree) => Shift[] | undefined;
@@ -42,7 +44,7 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
     (t.reserved?.() ?? 0);
   if (initial.boxes.some((x) => policy.dist[x]! < 0)) return run.end('unreachable');
   s.h0 = policy.scoreH(initial.boxes);
-  if (w.solved(w.start.boxes)) return run.win([]);
+  if (w.solved(w.start.boxes) && !t.allowGoal) return run.win([]);
   let roots = t.roots ?? (pull ? w.regions(w.goals) : [w.walk(w.start).anchor]);
   if (t.pf && pull) {
     const available = liveRoots(policy.w, roots, policy.dist, cfg['pf-zone-dead']);
@@ -55,7 +57,7 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
       if (policy.w.solved(n.state.boxes) && w.walk(n.state).has(w.start.player))
         return run.win(tree.path(n.id));
     } else {
-      if (w.solved(n.state.boxes)) return run.win(tree.path(n.id));
+      if (w.solved(n.state.boxes) && (!t.allowGoal || t.allowGoal(tree, n))) return run.win(tree.path(n.id));
       if (target && n.state.boxes.every((p) => policy.target[p])) {
         const route = validated(w, [...tree.path(n.id), ...target.actions]);
         if (route) return run.end('solved', route);
@@ -150,6 +152,11 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
       // The selected successor has priority over candidates generated
       // during the preceding open. Duplicates still drain the mailbox.
       if (added) {
+        const verdict = t.onApplied?.(tree, added);
+        if (verdict) {
+          if (verdict === 'observed') tree.schedule(added);
+          return run.end(verdict);
+        }
         const solved = complete(added);
         if (solved) return solved;
       }
