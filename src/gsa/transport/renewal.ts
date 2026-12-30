@@ -101,7 +101,7 @@ export function* renewable(
     let rejected = false;
     if (selected) {
       if (out.route) {
-        const route = validated(w, selected.prefix.concat(out.route.actions));
+        const route = validated(w, selected.prefix.concat((out.route.witness ?? out.route).actions));
         if (route) out.route = route;
         else {
           rejected = true;

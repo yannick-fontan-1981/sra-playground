@@ -5,6 +5,7 @@ import { World, ordered } from '../src/gsa/transport/world.ts';
 import { readGrid } from '../src/gsa/transport/collection.ts';
 import { assignment } from '../src/gsa/transport/distances.ts';
 import { resolveOptions } from '../src/gsa/transport/options.ts';
+import { LocalVerdicts } from '../src/gsa/transport/local-verdicts.ts';
 import { Checks } from '../src/gsa/transport/checks.ts';
 import { inward } from '../src/gsa/transport/packing.ts';
 import { Geometry } from '../src/gsa/transport/geometry.ts';
@@ -60,4 +61,23 @@ test('Alternating Hall paths give the same deficit as a full matching after a ro
       assert.equal(update(state.boxes[index], state.player), level.deficit(state.boxes, state.player));
     }
   }
+});
+
+test('An immovable support behind a wall is retained by the two-cell corral halo', () => {
+  const w = new World(readGrid(['########', '#     ##', '#  ## ##', '#@$.#*##', '########']));
+  const [load, fixed] = w.start.boxes;
+  const memo = new LocalVerdicts(w);
+  const c = new Checks(
+    new Geometry(w),
+    assignment(w, w.goals, true).nearest,
+    resolveOptions({ 'corral-shared': true, 'dz-fastkey': true }),
+    undefined,
+    false,
+    'share',
+    memo,
+  );
+  assert.equal(c.zones.dead(w.start), false);
+  const anchor = w.walk(w.start).anchor;
+  assert.equal(memo.entries.get(memo.slot([load], anchor, [fixed]))?.verdict, 'open');
+  assert.equal(memo.entries.has(memo.slot([load], anchor, [])), false);
 });

@@ -305,7 +305,15 @@ export class World {
   }
 }
 
-export function replay(problem: TransportProblem, commands: readonly number[], circular = false) {
+/** Game playback stops on the first win. Diagnostic witnesses may revisit
+ * a solved position while joining two independently generated paths. */
+export type Playback = 'game' | 'witness';
+export function replay(
+  problem: TransportProblem,
+  commands: readonly number[],
+  circular = false,
+  mode: Playback = 'game',
+) {
   validateProblem(problem);
   const { start, goals, edges, opposite } = problem;
   const boxes = start.boxes.slice(),
@@ -314,7 +322,7 @@ export function replay(problem: TransportProblem, commands: readonly number[], c
   const shifts: Shift[] = [];
   let player = start.player;
   for (const command of commands) {
-    if (done() && (!circular || shifts.length)) return;
+    if (mode === 'game' && done() && (!circular || shifts.length)) return;
     const dir = command - 1;
     if (!integerIndex(dir, opposite.length)) return;
     const to = edges[player]![dir]!;

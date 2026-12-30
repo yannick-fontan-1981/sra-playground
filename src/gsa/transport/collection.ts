@@ -1,4 +1,4 @@
-import { replay, validateProblem, type TransportProblem } from './world.ts';
+import { replay, validateProblem, type Playback, type TransportProblem } from './world.ts';
 
 /** XSB is an interchange format for regression runs. The agent uses observeGraph. */
 export function readCollection(text: string) {
@@ -58,10 +58,15 @@ export function readGrid(rows: readonly string[]): TransportProblem {
   return problem;
 }
 
-export function encodeRoute(problem: TransportProblem, commands: readonly number[], circular = false) {
+export function encodeRoute(
+  problem: TransportProblem,
+  commands: readonly number[],
+  circular = false,
+  mode: Playback = 'game',
+) {
   if (problem.stride === undefined || problem.opposite.length !== 4)
     throw Error('A grid is required for LURD');
-  const path = replay(problem, commands, circular);
+  const path = replay(problem, commands, circular, mode);
   if (!path) return;
   let position = problem.start.player;
   const loads = new Set(problem.start.boxes);
@@ -76,8 +81,13 @@ export function encodeRoute(problem: TransportProblem, commands: readonly number
     .join('');
 }
 
-export function decodeRoute(problem: TransportProblem, line: string, circular = false) {
+export function decodeRoute(
+  problem: TransportProblem,
+  line: string,
+  circular = false,
+  mode: Playback = 'game',
+) {
   const commands = Array.from(line, (c) => 'udlr'.indexOf(c.toLowerCase()) + 1);
-  if (encodeRoute(problem, commands, circular) !== line) return;
+  if (encodeRoute(problem, commands, circular, mode) !== line) return;
   return commands;
 }

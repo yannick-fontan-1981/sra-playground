@@ -28,7 +28,7 @@ export function prepareFiles(w: World, cfg: Resolved, { read }: Pick<Files, 'rea
   if (cfg['fx-sol'] || cfg['fx-replay'] || cfg['fx-trace']) {
     data.inspection = {};
     if (cfg['fx-sol']) {
-      const commands = decodeRoute(w.problem, read(cfg['fx-sol']).trim(), w.solved(w.start.boxes));
+      const commands = decodeRoute(w.problem, read(cfg['fx-sol']).trim(), w.solved(w.start.boxes), 'witness');
       if (!commands) throw Error('Invalid trace path');
       knownPath(w, commands);
       data.inspection.path = commands;
@@ -52,7 +52,9 @@ export function prepareFiles(w: World, cfg: Resolved, { read }: Pick<Files, 'rea
   }
   if (cfg['plan4-replay']) {
     const path = cfg['plan4-replay-sol'];
-    const commands = path ? decodeRoute(w.problem, read(path).trim(), w.solved(w.start.boxes)) : undefined;
+    const commands = path
+      ? decodeRoute(w.problem, read(path).trim(), w.solved(w.start.boxes), 'witness')
+      : undefined;
     if (path && !commands) throw Error('Invalid planner reference');
     const rows = commands ? fromCommands(w, commands) : readWitness(w, read(cfg['plan4-replay']));
     data.auditPlan = { kind: 'path', rows };
@@ -66,7 +68,7 @@ export function prepareFiles(w: World, cfg: Resolved, { read }: Pick<Files, 'rea
   if (cfg['fa2-replay']) data.frames = readStates(w, read(cfg['fa2-replay']));
   if (cfg.strategy === 'pathdiag') {
     if (!cfg['pd-sol'] || !cfg.nodes) throw Error('Path diagnosis requires -nodes and -pd-sol');
-    const commands = decodeRoute(w.problem, read(cfg['pd-sol']).trim(), w.solved(w.start.boxes));
+    const commands = decodeRoute(w.problem, read(cfg['pd-sol']).trim(), w.solved(w.start.boxes), 'witness');
     if (!commands) throw Error('Invalid reference path');
     knownPath(w, commands);
     data.reference = commands;
@@ -199,7 +201,11 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
   const { stats: s, route } = out;
   const { winner, portfolio, memory, meet, exchange, relay, errors, ...other } = s.details ?? {};
   const circular = w.solved(w.start.boxes);
-  const solution = route && encodeRoute(w.problem, route.commands, circular);
+  const solution =
+    route &&
+    (route.witness
+      ? encodeRoute(w.problem, route.witness.commands, circular, 'witness')
+      : encodeRoute(w.problem, route.commands, circular));
   if (route && !solution) throw Error('Solution failed verification');
   const strategy = winner || s.engine;
   const edges = meet as { posted: number; confirmed: number } | undefined;
@@ -249,6 +255,9 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
     ...(!route ? { reason } : {}),
     time_ms: Math.round(elapsed * 10) / 10,
     moves: solution?.length ?? 0,
+    ...(route?.witness
+      ? { playable_moves: route.commands.length, playable_pushes: route.actions.length }
+      : {}),
     pushes: solution?.match(/[UDLR]/g)?.length ?? 0,
     nodes_expanded: expanded,
     peak_memory_mb: Math.ceil(Math.max(s.bytes, peak, measured) / 104857.6) / 10,
