@@ -1,0 +1,27 @@
+{
+  "phase": "U517",
+  "question": "Which parts of a transported edit must be preserved to believe it? Can the same procedure learn when to use a reasoning transformation instead of merely accumulating new transformations?",
+  "observation": "U516 identified a directional advantage with low absolute precision. Exploratory extension. Reuse all strict U514 exercises including the cases without a useful difference. Distinguish a real changed colour under the chosen orientation from the correct location, and an effect common to both orders. No policy input or credit objective supplied.",
+  "method": [
+    "Name the places occupied by prior value, new value, bearer, location read after the first operation and location reached by transport. Enumerate equality relations and relative geometric facts without absolute coordinates, action labels, level information, desired order or colour literals. Keep each directed site and proposed colour once. An edit predicting no change at the new site is logically ineligible, irrespective of training.",
+    "Using only eligible facts, induce a small branching condition to predict when this directed value really appears, differing from the opposite order. Compare unconditional, role equality, structure and both. Evaluate on disjoint U28 cohorts excluding identities, family folds, related source groups and equivalent openings transitively. Equal total weight per teaching universe, per eligible pair within a universe and per proposal within a pair. Count support by distinct training universes in each child. No training histories or identity in the rule.",
+    "Report error of probabilities and how frequently the predicted values are right for the full inventory, fixed confidence thresholds and a fixed budget per pair. Score by world as well as by pixel and pair, including abstentions. Distinguish mixed motions and click pairs. Do not turn feature importance or correlations into a claim of autonomous victory."
+  ],
+  "depths": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "minSources": 3,
+  "cutoffs": [
+    0.1,
+    0.25,
+    0.5
+  ],
+  "budgets": [
+    1,
+    4,
+    16
+  ]
+}

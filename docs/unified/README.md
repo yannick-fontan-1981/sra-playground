@@ -15705,3 +15705,24 @@ Sur 2 263 exercices déplaçables sans aucun arrêt anticipé, 569 admettent un 
 **Distinguer la fonction de sa trace.** Pour 7 533 insertions non terminales avec comparaison complète, 642 retrouvent immédiatement l'observation de référence au même rang. Toutes conservent le succès et aucune ne diverge ensuite sur ce suffixe. Parmi les 6 891 observations différentes, 474 gagnent quand même, dont 264 retrouvent l'observation plus tard, avant le crédit. Cela justifie de prévoir plusieurs manières de rétablir les conditions d'une suite. Ce résultat ne garantit pas que deux états observables identiques soient toujours interchangeables.
 
 **Coût et vérification.** Pour une exécution retenue par univers, 535 725 gestes publics, dont 51 426 dans les variantes, 10 593 dans les références, 436 817 dans les reconstitutions et 36 889 essais d'annulation, dont 35 326 vérifiés. 3 013 reconstitutions depuis le départ. Les exécutions redondantes des travailleurs de secours et les 828 gestes du contrôle anticipé sont hors de ce coût de protocole. L'empreinte des 1 789 échanges adjacents est inchangée une fois les derniers parcours terminés. Les actions du suffixe et les retours de laboratoire ne sont jamais fournis au pilote autonome.
+
+<a id="apprendre-la-condition"></a>
+### U517 · Une règle peut-elle découvrir ses propres conditions d'emploi ?
+
+[Protocole](evidence/U517a-protocol.json) · [Générateur de propriétés](../../src/gsa/factors/carried-edits.mjs) · [Apprentissage commun](../../src/gsa/factors/learn-circumstances.mjs) · [Essai](../../scripts/unified/condition-transports.mjs) · [Caractéristiques](evidence/U517b-conditions.json.gz) · [Comparaison](evidence/U517c-validity.json) · [Arbres et observations](evidence/U517c-validity.json.gz) · [Tests](../../tests/unified/learn-circumstances.test.mjs)
+
+**Opération réutilisable.** Pour chaque transformation proposée, nommer ses participants, énumérer les égalités entre les valeurs occupant ces rôles et produire les relations structurelles des participants. Un témoin peut établir plusieurs faits. Si plusieurs témoins proposent la même valeur au même endroit dans le même ordre, les prédicats indiquent l'existence d'au moins un témoin, potentiellement différent pour chaque prédicat. Avant d'essayer de classer, éliminer les impossibilités logiques. Chaque source exerce au total la même influence. Ses questions se partagent ce poids, puis les propositions de chaque question se partagent le leur. Une branche doit conserver au moins trois univers de chaque côté. La règle enregistrée contient les tests choisis, des effectifs et des fréquences. Cinq groupes d'essai séparés par les exclusions transitives U28. Aucun retour des cas testés vers les arbres.
+
+**Dans le cas du déplacement d'un effet**, la couleur initiale, celle laissée par le mouvement, la couleur à transporter, celle du mobile et celle du lieu d'arrivée peuvent s'accorder. Les 7 214 prévisions de couleur déjà présente ne pourraient satisfaire le critère de changement. Sur 29 984 autres propositions, 1 462 donnent la bonne couleur au bon endroit dans un ordre différent de l'autre. Elles couvrent 218 des 977 exercices dont 671 offrent au moins une proposition recevable. La première comparaison de valeurs oppose dans les cinq plis la couleur laissée par le mouvement à celle de l'arrivée. La première question structurelle porte quatre fois sur l'unicité du mobile et une fois sur l'appartenance à la même région.
+
+| Lecture disponible | Premier choix exact attendu sur 671 | Avec quatre places au plus | Avec seize places au plus | Erreur quadratique moyenne par univers |
+| --- | ---: | ---: | ---: | ---: |
+| Fréquence sans condition | 60,6 | 234,6 | 695,3 | 0,0808 |
+| Égalités, une question | 58,5 | 233,8 | 624,6 | **0,0773** |
+| Égalités, profondeur 4 | 62,6 | 245,6 | 661,5 | 0,0789 |
+| Structure, profondeur 4 | 83,2 | 322,4 | 893,3 | 0,0903 |
+| Les deux, profondeur 4 | **102,1** | **354,3** | **920,1** | 0,0886 |
+
+Les trois budgets représentent 671, 2 477 et 7 873 propositions. Espérance en cas d'égalité de rang. Avec quatre questions successives au plus, le premier choix passe de 30,7 à 55,8 sur les paires de mouvements et de 30 à 46,3 ailleurs. Mais l'erreur de probabilité augmente dans 29 des 47 univers éligibles. Sur les 1 606 propositions auxquelles le modèle combiné accorde au moins 50 %, seules **180** sont correctes. Un seuil de confiance appris sur d'autres univers serait trompeur.
+
+**Pour enrichir un principe de décision**, distinguer « laquelle de mes inventions examiner en premier ? » et « y en a-t-il seulement une à laquelle je peux me fier ? ». La première question peut tirer profit des différences internes. La seconde exige des circonstances communes et une vérification dans le monde courant. Les deux opérations isolées et leur ordre inverse servent ici au laboratoire. La réussite d'un choix de cellule ne prouve aucune progression autonome.
