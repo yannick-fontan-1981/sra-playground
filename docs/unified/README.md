@@ -17660,3 +17660,20 @@ Reproduction avec `node scripts/unified/public-passages.mjs <scope-U575> <sortie
 Sur la [même révision](https://github.com/yannick-fontan-1981/sra-playground/commit/29d58144aecca991f7ac6e7097d2a57bd7590d22), [U594z](evidence/U594z-verdict.json) partage avec [U593z](evidence/U593z-verdict.json) l'empreinte exacte des 16 493 gestes et les 138 scores. Les relectures natives confirment 62 jeux, 455 niveaux, 27 annulations, 5 réinitialisations. Aucun gain, aucune perte par rapport à U447z. Temps CPU cumulé observé de 2 957,536 s, contre 2 303,230 s dans l'autre passage sous charge variable.
 
 Sur 365 fenêtres, 5 enquêtes se sont ouvertes et 23 commandes ont fait l'objet d'un suivi. L'agent a reçu 19 observations dont 18 changements des valeurs visibles. Parmi les anticipations complètes vérifiables, 5 sont exactes et 3 erronées. Le compteur `altered` mesure un changement constaté, il ne mesure pas combien de prévisions auraient été différentes sans mémoire. Une enquête à un exemple a été transmise. Aucune proposition ultérieure n'en a fait usage. Il faut distinguer l'enregistrement, l'altération d'une croyance, le changement de décision et le gain de niveau.
+
+<a id="admissions-u596"></a>
+### U596d–e · Interroger la bonne conséquence ne suffit pas
+
+Le [relevé des admissions](evidence/U596e-admissions.json.gz) part du [pilote U596a](https://github.com/yannick-fontan-1981/sra-playground/commit/7df22d8173023cdd3e5eb3b989d28d1d10ed1e57). Les 60 succès connus conservent leurs entrées, leurs 400 niveaux et les empreintes des 10 557 gestes de U594s. Rejeu intégral. Les 3 annulations et 3 réinitialisations ne portent pas de question. Pour reproduire, lancer `node scripts/unified/effect-admissions.mjs <dossier-natif-vérifié>` sur le développement U596d. Le vérificateur refuse tout autre effectif, vérifie les identités, les entrées, les niveaux et les compteurs. Quatorze tests ciblés réussis.
+
+* Sur les 10 551 actions de jeu, le lecteur traite toutes les demandes éligibles. Dans 8 338 cas la règle d'éveil ne voit pas encore d'effets opposés. L'absence de demande ne prouve aucune connaissance.
+* 2 213 demandes se déclenchent. 834 disposent de trop peu de cas, 114 confondent des situations donnant des réponses opposées, 996 restent sans explication dans la grammaire et le budget choisis. Les 269 autres obtiennent des règles. Cinq fois, les règles de même coût s'opposent sur l'action courante.
+* 267 calculs portent sur un plan protégé ou ne relevant pas d'une enquête libre. Deux comparaisons restent possibles, une confirme le choix initial, l'autre s'abstient. Aucune substitution de commande. Une seule mesure retirée change de manière vérifiable une prévision ultérieure. Avec cette mesure, la prévision est fausse.
+
+| Questions jugées avant de voir le retour | Justes | Majorité des cas | Dernier effet |
+|---|---:|---:|---:|
+| Aussi accessibles à l'ancien sélecteur | 69/69 | 64/69 | 65/69 |
+| Supplémentaires | 163/182 | 160/182 | 165/182 |
+| Ensemble | 232/251 | 224/251 | 230/251 |
+
+Les groupes portent sur l'éligibilité de l'effet demandé. Aucun résultat contrefactuel du pilote entier ne se déduit de ces sous-totaux. Sur les 400 niveaux, le stade maximal est l'absence de question dans 303, une demande insatisfaite dans 67, une règle dans 29, un accord sur une action dans 1. Tous étaient déjà résolus. Les deux obstacles principaux sont la description du contexte et le lien d'une réponse avec un choix encore ouvert. La prochaine expérience doit vérifier la prédiction de la prochaine observation avant de donner du poids à une nouvelle distinction.
