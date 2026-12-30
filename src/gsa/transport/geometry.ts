@@ -166,15 +166,23 @@ export class Locks {
   }
   /** Both ends of every axis are needed to initiate a transfer. An item
    * already on this recursion path cannot be the first to break a cycle. */
-  frozen(occ: Uint8Array, p: number): boolean {
+  frozen(occ: Uint8Array, p: number, walls?: Uint8Array): boolean {
     const w = this.w;
     this.stack[p] = 1;
     for (const d of this.g.axes) {
       const a = w.back(p, d),
         b = w.next(p, d);
-      if (a < 0 || b < 0 || this.stack[a] || this.stack[b] || (this.dist[a]! < 0 && this.dist[b]! < 0))
+      if (
+        a < 0 ||
+        b < 0 ||
+        walls?.[a] ||
+        walls?.[b] ||
+        this.stack[a] ||
+        this.stack[b] ||
+        (this.dist[a]! < 0 && this.dist[b]! < 0)
+      )
         continue;
-      if ((occ[a] && this.frozen(occ, a)) || (occ[b] && this.frozen(occ, b))) continue;
+      if ((occ[a] && this.frozen(occ, a, walls)) || (occ[b] && this.frozen(occ, b, walls))) continue;
       this.stack[p] = 0;
       return false;
     }
@@ -182,9 +190,9 @@ export class Locks {
     if (!w.goal[p]) this.bad = true;
     return true;
   }
-  dead(occ: Uint8Array, p: number) {
+  dead(occ: Uint8Array, p: number, walls?: Uint8Array) {
     this.bad = false;
-    return this.frozen(occ, p) && this.bad;
+    return this.frozen(occ, p, walls) && this.bad;
   }
   /** Lift a target load as soon as there is a free pull in the operator
    * component. The least fixed point is independent of removal order. */

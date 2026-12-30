@@ -96,6 +96,7 @@ export function singleRoute(
 export function inward(w: World, occ: Uint8Array, reach: Walk, live: (p: number) => boolean) {
   const seen = new Uint8Array(w.size);
   let best: number[] | undefined;
+  let width = Infinity;
   for (const p of w.cells) {
     if (occ[p] || reach.has(p) || seen[p]) continue;
     const pocket = [p],
@@ -119,7 +120,7 @@ export function inward(w: World, occ: Uint8Array, reach: Walk, live: (p: number)
       }
       if (touches && occ[x]) border.push(x);
     }
-    if (!needed || (best && border.length >= best.length)) continue;
+    if (!needed || border.length >= width) continue;
     const inwardOnly = border.every((b) => {
       let can = false;
       for (let d = 0; d < w.degree; d++) {
@@ -130,7 +131,10 @@ export function inward(w: World, occ: Uint8Array, reach: Walk, live: (p: number)
       }
       return can;
     });
-    if (inwardOnly) best = border;
+    if (inwardOnly) {
+      width = border.length;
+      best = pocket.filter((p) => occ[p]);
+    }
   }
   return best;
 }
