@@ -1,0 +1,20 @@
+{
+  "phase": "U508",
+  "question": "If two candidate actions are indistinguishable to the current description, how could a missing relation be invented systematically without seeing a new game?",
+  "hypothesis": "An anonymous property of a single participant often loses its meaning relative to a previous intervention, a displaced participant or a group. Convert a unary predicate into equivalent, different, closer, farther, or jointly supported readings relative to another role. Generate this family uniformly over roles and compare the two orders and times without selecting a target.",
+  "scope": "Same U503 solved demonstrations and U506 isolated folds. First operation, moment and its observed response supplied. A held-out donor and its U28 companions are excluded from training. Never use exact coordinates, identities, screen signatures, absolute directions, integers encoding colour or shape, or the answer to propose features. No masked failures. This is exploratory work after U507.",
+  "method": [
+    "Keep every proposal and its multiplicity fixed. Rebuild candidates solely from public records. Verify each matches the frozen U503 description before appending any feature. For movement, sample projected positions of the most recently visibly displaced participants only. Directional relation to a prior movement can exist before a participant is identified. Treat an unbound recipient as unknown.",
+    "Compare each possible command location to the preceding command, the previously visible moving participants, newly moved participants, sites of the effect, and visible groups. Lift the same family of relative tests over these possible anchors, comparing alignment, coincidence, identity by appearance, rank of proximity and the sign of a directed change. Apply the relation family on old and new scenes or both. Use only symmetric distinctions under exchange of axes or recolouring. Avoid absolute feature values and unbounded collections.",
+    "First compute the best possible exact-command score if only identical symbolic descriptions forced ties. Require monotonic splitting of classes across the expanded signature. Then fit the same held-out conditional choice on identical menus and report top 1, 3 and 8. Compare baseline, extra direction and previous command, visible groups alone, previous and new motion, changed locations alone, and their joint reading. Include the same joint features alone, and separate their contributions on formerly tied versus already distinguished targets. Count worlds with losses. A higher mathematical ceiling alone is insufficient for promotion.",
+    "Distinguish a normalized spatial relation from any previous role. Confirm on constructed witnesses, translations and recolouring permutations, axis exchange and missing actors. Validate generality by testing the same rule without a single game or level condition. Keep extraction cost and distinguish model reach from retrieval and end-to-end progress."
+  ],
+  "regularization": 0.0125,
+  "steps": 36,
+  "rate": 0.095,
+  "top": [
+    1,
+    3,
+    8
+  ]
+}

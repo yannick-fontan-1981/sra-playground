@@ -15409,3 +15409,24 @@ Sur les 1 789 questions U503, laisser le même modèle U506 estimer quelle comma
 Les six premières lignes attribuent aux égalités leur valeur fractionnaire exacte. Pour la réservation, chaque menu est départagé 64 fois avec les mêmes tirages que ses témoins. Choisir une première commande d'après le résultat, conserver la meilleure commande distincte de l'autre lecture, puis reprendre la moyenne des probabilités. Départager d'abord les ex æquo par le second score donne ici les mêmes résultats. Sur trois places, écart de +19,9 face à la seule lecture du résultat, progression dans 18 univers, recul dans 13. En enlevant le plus grand gain, l'écart reste de +11,1. Mais la lecture sans changement fait mieux à ce budget. Sur une seule place la lecture du résultat apporte +77,8 face à la lecture sans changement, dans 33 univers contre 14, avec 13 autres à égalité.
 
 **Déduction pour l'enrichissement.** Appliquer la même question à la procédure de recherche. Quel renseignement justifierait de changer d'avis si je ne peux essayer qu'un seul geste ? Quelle autre explication dois-je conserver si je peux en tester plusieurs ? L'information récente peut améliorer le premier choix tout en rapprochant les autres choix au point de perdre des alternatives utiles. L'essai documente un changement de classement selon le budget. Il ne prouve pas la cause de ce changement. Un taux de récupération de gestes démontrés ne mesure aucune victoire autonome. Les U493 et U496 traiteront à part les paires réellement sensibles à l'ordre.
+
+<a id="relier-les-proprietes"></a>
+### U508 · De « cet objet est particulier » à « particulier par rapport à quoi ? »
+
+[Protocole](evidence/U508a-protocol.json) · [Générateur](../../src/gsa/factors/lift-roles.mjs) · [Mesures](evidence/U508b-roles.json.gz) · [Tests comparatifs](../../scripts/unified/test-role-lifts.mjs) · [Résultats](evidence/U508c-tests.json) · [Tables et témoins](evidence/U508c-tests.json.gz) · [Contrôles](../../tests/unified/lift-roles.test.mjs)
+
+Transformer la propriété d'un candidat en relation avec un autre participant. Rendre variables le participant de référence, l'instant de la lecture, l'échelle individuelle ou collective et le sens du changement. Pour chaque référence, demander si le candidat est dedans, plus proche, aligné, seul le plus proche, semblable ou différent. Demander aussi si l'affirmation devient vraie, si elle cesse de l'être et ce qu'un déplacement ferait à sa véracité. La relation peut exister alors qu'aucune des parties n'est remarquable isolément. Un rapprochement d'un groupe ne prouve pas la permanence de ses membres.
+
+**Exercice.** Donner le premier geste et son effet. Reconstituer les 159 843 propositions et vérifier, pour chacune, l'identité des descriptions U503. Ajouter 6 832 647 faits relationnels, 24,7 secondes de calcul CPU mesurées dans l'extracteur, sans la reconstruction des scènes ni les apprentissages. Les cinq ajustements de référence reproduisent les empreintes des tables U506. Former les autres classements sur les mêmes donneurs et garder les mêmes 1 789 questions et budgets. Les cas construits couvrent changement de palette, translation, échange des axes, ordre des concurrents, déplacement et absence de mobile connu.
+
+| Relations ajoutées | Cibles dans une classe réduite | Cibles devenues ou restées seules | Plafond à une place | Score à une place | Trois places | Huit places |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Aucune | 0 | 1 240 | 1 430,4 | **490,3** | 926,5 | 1 199,5 |
+| Geste précédent et orientation relative | 103 | 1 280 | 1 460,6 | 474,2 | 909,4 | 1 165,3 |
+| Groupes visibles | 293 | 1 453 | 1 565,7 | 470,8 | 948,5 | 1 177,4 |
+| Éléments déplacés | 87 | 1 311 | 1 471,9 | 479,1 | **960,6** | 1 183,3 |
+| Emplacements modifiés | 152 | 1 326 | 1 485,2 | 487,8 | 952,4 | **1 200,1** |
+| Ensemble | 335 | **1 505** | **1 598,7** | 469,8 | 930,3 | 1 158,2 |
+| Nouvelles relations seules | 313 | 1 310 | 1 483,4 | 445,0 | 923,6 | 1 147,4 |
+
+Le plafond suppose que le bon groupe passe toujours devant, puis répartit la première place entre les descriptions identiques. Il utilise la bonne réponse. Il est inaccessible comme politique. Sur 489 cibles initialement confondues avec d'autres, 265 deviennent identifiables sans ambiguïté dans la nouvelle description complète. Le score à une place de ce sous-ensemble passe de 67,3 à 69,8. Sur les 1 240 autres il passe de 423 à 400. Bilan de la lecture conjointe, +21 univers et −27 en termes de récupération du geste en tête. À trois places, les seuls repères mobiles améliorent 25 univers et en dégradent neuf, pour +34,1 points. Sans le meilleur gain il en reste +26,3. Ces classements sont des diagnostics sur des démonstrations déjà gagnées. Aucun candidat promu sur ce constat.

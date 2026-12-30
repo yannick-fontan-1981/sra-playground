@@ -1,17 +1,20 @@
 import {factors,linear,dimensions} from '../../src/gsa/factors/recipient-model.mjs';
 export {factors,linear,dimensions};
 export function groupOptions(options,label,mode,flat=false){
+  return groupFeatures(options.map(q=>factors(q.record,mode,flat)),label);
+}
+export function groupFeatures(vectors,label){
   const grouped=new Map();
   let target;
-  for(const [j,q]of options.entries()){
-    const row=factors(q.record,mode,flat),key=row.join(',');
+  for(const [j,row]of vectors.entries()){
+    const key=row.join(',');
     if(!grouped.has(key))grouped.set(key,{row,count:0});
     const t=grouped.get(key);t.count++;
     if(j===label)target=t;
   }
   if(label>=0&&!target)throw Error('Missing demonstration');
   const choices=[...grouped.values()];
-  return {choices,target,n:options.length};
+  return {choices,target,n:vectors.length};
 }
 export function readGroup(g,weights){
   if(!g.target)return {rank:null,bound:null};
@@ -53,10 +56,10 @@ export function objective(worlds,weights,gradient,penalty){
   }
   return cost;
 }
-export function fit(worlds,{regularization,steps,rate}){
+export function fit(worlds,{regularization,steps,rate},width=dimensions){
   if(!Number.isInteger(steps)||steps<1||!Number.isFinite(rate)||rate<=0)throw Error('Bad optimizer');
   const active=worlds.filter(w=>w.length);
-  const vec=()=>new Float64Array(dimensions);
+  const vec=()=>new Float64Array(width);
   const w=vec(),m=vec(),v=vec(),d=vec(),model=vec();
   let best=Infinity,start,taken=0;
   for(let j=0;j<=steps;j++){
@@ -66,7 +69,7 @@ export function fit(worlds,{regularization,steps,rate}){
     if(value<best){model.set(w);best=value;taken=j}
     if(j===steps)break;
     const scale=rate*Math.sqrt(1-.999**(j+1))/(1-.9**(j+1));
-    for(let i=0;i<dimensions;i++){
+    for(let i=0;i<width;i++){
       m[i]=.9*m[i]+.1*d[i];v[i]=.999*v[i]+.001*d[i]**2;
       w[i]-=scale*m[i]/(Math.sqrt(v[i])+1e-8);
     }
