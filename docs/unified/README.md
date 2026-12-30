@@ -15566,3 +15566,24 @@ La distribution conditionnelle sur les concurrents fait gagner 33,4 points au pr
 | Solde après coût et retour admissible | **+87** points sur les ordres, 23 univers en hausse, 11 en baisse |
 
 **Coût du laboratoire.** 39 984 appels pour la campagne vérifiée, dont 27 250 répétitions de préfixe. Les reconstructions permettent de poser la question suivante au même départ. Elles ne restaurent pas un état du joueur. Une archive sans empreinte du film de référence pour certains gestes a fait échouer le premier contrôle. La campagne a été reprise en vérifiant ces films contre le passage de référence du même préfixe. Les exécutions de débogage ne sont pas comptées. Les deux gestes et une suite gagnante restent fournis. Ces gains ne sont ni 87 niveaux ni une démonstration de la nécessité des propriétés sémantiques.
+
+<a id="effets-croises"></a>
+### U509 · Que produit la combinaison que ses parties ne produisent pas ?
+
+[Protocole](evidence/U509a-protocol.json) · [Mesures](../../scripts/unified/compare-swaps.mjs) · [Calcul](../../scripts/unified/interference.mjs) · [Comparaison](../../scripts/unified/measure-interference.mjs) · [Égalités par case](evidence/U509b-effects.json.gz) · [Résultats](evidence/U509c-interference.json) · [Décisions](evidence/U509c-interference.json.gz) · [Tests](../../tests/unified/order-interference.test.mjs)
+
+**Procédé réutilisable.** Depuis la même situation X, comparer les effets de A seul, B seul, A puis B et B puis A. Éprouver trois lois élémentaires. La dernière écriture l'emporte. Ou chaque changement ne s'applique que si la couleur de départ est encore présente. Ou la commande échange les deux couleurs sur son propre support. Considérer séparément les deux sens. Une correspondance sur quelques pixels n'est jamais une validation du reste de la grille. Aucune soustraction entre les numéros de couleur.
+
+1 762 paires adjacentes, 47 266 opérations publiques dont 29 868 gestes de répétition, 3 295 retours tentés et 3 212 annulations vérifiées. 184 reconstructions. Vérification des références, des deux premiers gestes de l'autre ordre et des films. Restent 1 472 situations où les cinq états sont dans le même niveau, après exclusion de 189 fins de référence, 87 fins de l'autre ordre et 14 arrêts précoces de cette seconde branche. Le même ordre n'est comparé à la fin d'une suite que lorsque cette suite a réellement pu être évaluée.
+
+| Les deux gestes agissent visiblement dans les deux ordres | L'inversion fait perdre la suite | Les deux ordres réussissent |
+| --- | ---: | ---: |
+| Situations | 624 | 353 |
+| Résultats publics différents juste après les deux gestes | 624 | 133 |
+| Trois lois insuffisantes pour au moins un sens | 624 | 306 |
+| Trois lois insuffisantes pour les deux sens | 444 | 300 |
+| Un effet à un endroit inchangé par chacun des deux gestes seuls | 578 | 262 |
+
+Le dernier indicateur peut compter une animation sans rapport avec l'ordre, par exemple un compteur. La vérification suivante exige des réponses différentes entre les deux ordres au même endroit. Même alors, une nouvelle case peut simplement être la troisième position d'un mobile. On ne peut en déduire l'existence d'un troisième objet.
+
+**Si le calculateur avait déjà essayé les deux ordres.** Sur les 624 décisions utiles, opposer les deux orientations de chaque calcul, puis ajuster les préférences sur d'autres univers avec les exclusions U28. La simple activité est à égalité partout, soit 312 points. Les tailles relatives des modifications seules donnent 420,5. Les écarts aux trois lois donnent 388,5, et la combinaison 387,5. Les informations mesurées rendent des distinctions possibles sans garantir une meilleure sélection. Ces scores utilisent des observations futures par rapport au choix du premier geste. Aucun gain autonome déduit.
