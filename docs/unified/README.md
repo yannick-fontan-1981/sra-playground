@@ -17722,3 +17722,19 @@ Sur les [20 jeux réservés parmi les réussites connues](evidence/U597c-conditi
 L'interaction des deux sources est nulle avec chacun des replis. Les 102 réponses composées donnent 87 lectures exactes, contre 92 et 95. La condition unique ne se prononce que sur 47/879 cas, répartis entre **deux jeux**. Le lecteur complet améliore trois jeux face à la persistance et en dégrade un, pour un solde de −1 prévision. Deux recherches ont épuisé le budget. Coût conjoint observé de 2,07 ms au 95e centile, maximum 12,92 ms, hors capteur à 0,34 et 15,29 ms.
 
 Au total les 123 prévisions simples sur 2 149 retours mesurables ne concernent que quatre jeux. Les 17 réponses négatives sont toutes attachées à une intention de trajet. Une action peut préparer utilement la suite sans produire l'effet immédiat examiné. Avant un arbitrage, vérifier si le plan exige effectivement cet effet à cette étape. Le lecteur reste hors du pilote. Zéro gain de niveau attribuable à ce diagnostic. Les [tests de cohérence](../../tests/unified/condition-admissions.test.mjs) recalculent les tableaux à partir des demandes et des réponses, et les rapprochent des commandes de U596d.
+
+<a id="omission-u598"></a>
+### U598a–b · Un événement non prévu peut être inutile ou préparer autre chose
+
+**Question expérimentale.** Le [test natif](../../scripts/unified/effect-suffix.mjs) examine toutes les réponses du prédicat unique de U597 avant dévoilement du retour. Il inclut donc 11 réponses positives dont la mesure immédiate a été censurée par une victoire, en plus des 123 jugées. Les quatre jeux sont déjà connus. Depuis le même préfixe public, le banc garde la suite de commandes jusqu'à la limite du niveau. Il compare la commande d'origine à son omission et, si elle existe, à la dernière commande différente de même modalité du niveau. Une entrée indisponible ne peut compter pour un échec.
+
+| Effet prévu | Suites de référence réussies | Victoire en omettant l'action | Victoire en la remplaçant |
+|---|---:|---:|---:|
+| Présence | 117/117 | 1/117 | 5/107 |
+| Absence | 17/17 | 17/17 | 15/15 |
+
+Les [23 722 commandes de contrôle](evidence/U598a-suffix.json.gz) comprennent 18 158 commandes de préfixes et de vérification, dont le rejeu complet des quatre parcours. Ces interventions se chevauchent. L'omission d'un geste n'établit ni son inutilité dans tout plan ni l'inutilité du savoir que l'agent en a retiré. Une image identique ne certifie pas non plus la conservation des états cachés.
+
+En [omettant ensemble](../../scripts/unified/condition-batch.mjs) les 17 commandes négatives, [CATL et ISOS](evidence/U598b-batch.json.gz) terminent les 12 mêmes niveaux avec les mêmes signatures finales. CATL passe de 61 à 52 gestes, ISOS de 43 à 35. Vérification sur 191 commandes, références comprises. **L'examinateur disposait de la suite enregistrée.** Les 17 économies ne constituent ni une amélioration autonome ni un transfert. Les nouveaux cas sont à rechercher en reconnaissant pendant l'épisode la répétition d'une prémisse déjà contredite.
+
+Reproduire avec `node scripts/unified/effect-suffix.mjs <U596d-natif> <a.json.gz>` puis `node scripts/unified/condition-batch.mjs <U596d-natif> <a.json.gz> <b.json.gz>`. Cinq tests de cohérence et de contraste passent. Le cas contrôlé où une action sans changement d'image conditionne une réussite ultérieure interdit de déduire l'inutilité du seul silence perceptif.
