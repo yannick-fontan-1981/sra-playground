@@ -99,7 +99,8 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
   const exhausted = () => !gen.pending || gen.full;
   const controlled = t.initialExpansions !== undefined || t.nextExpansions !== undefined;
   let lastRound = 1000,
-    backoff = 0;
+    backoff = 0,
+    cappedRounds = 0;
   try {
     const only = cfg['hub-gen-only'];
     const duration = Number.isFinite(total)
@@ -136,11 +137,12 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
       const stop = run.stop(true);
       if (stop) return run.end(stop);
       const start = performance.now(),
-        previous = s.work;
-      pool.harvest(!round ? 1500 : backoff ? 500 : lastRound / 20, run.deadline);
+        previous = gen.expanded;
+      pool.harvest(!round ? 1500 : pool.revisiting ? 500 : lastRound / 20, run.deadline);
       for (let i = 0; i < active.length; i++) {
         if (active[i] || (i && (!active[0] || active[0].window === window))) continue;
         const injected = injections.shift();
+        if (injected) pool.nominated++;
         const candidate: Candidate | undefined = injected
           ? { id: -1, tier: 0, cut: 0, pinned: 0, trapped: 0, distance: 0, pocket: false, signature: '' }
           : pool.nominate();
@@ -158,9 +160,11 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
         if (candidate.pocket) run.count('hub_enclosed');
         t.onCommit?.(candidate, target);
       }
-      let forward = 0;
+      let forward = 0,
+        ranForward = false;
       for (const [i, c] of active.entries()) {
         if (!c) continue;
+        ranForward = true;
         const { front, candidate } = c,
           before = front.ms;
         const q = race ? c.window - front.work : Infinity;
@@ -180,7 +184,13 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
           return finish(out);
         }
         if (out) {
-          run.count(out.end === 'memory' ? 'hub_memfull' : 'hub_exhausted');
+          run.count(
+            out.end === 'memory'
+              ? 'hub_memfull'
+              : out.end === 'unreachable'
+                ? 'hub_tail_fail'
+                : 'hub_exhausted',
+          );
           drop(i, c, out.end);
         } else if ((race ? front.work : front.ms) >= c.window) {
           const threshold = race
@@ -197,7 +207,8 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
         }
         if (run.stop(true)) break;
       }
-      if (!exhausted() && fixed() < run.lease.bytes / 2 && !run.stop(true)) {
+      const paused = !exhausted() && fixed() >= run.lease.bytes / 2;
+      if (!exhausted() && !paused && !run.stop(true)) {
         const amount = t.nextExpansions ?? Infinity;
         const result = yield* generate(
           amount === Infinity ? (forward ? forward / 2 : unit / 4) : Infinity,
@@ -207,22 +218,43 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
       }
       lastRound = performance.now() - start;
       run.count('hub_rounds');
-      if (s.work === previous && pool.caughtUp && !active.some(Boolean)) {
+      if (!ranForward && gen.expanded === previous && pool.caughtUp) {
         run.count('hub_idle');
+        e.hub_idle_first_ms ??= Math.trunc(performance.now() - run.started);
+        if (exhausted()) run.count('hub_idle_done');
+        if (paused) run.count('hub_idle_paused');
         if (pool.rescan()) {
-          backoff = 1;
+          backoff = cappedRounds = 0;
           continue;
         }
         if (injections.length) continue;
-        // An idle worker yields its lease so peers can claim the space.
-        // No timer or spinning is necessary for a locally exhausted tree.
-        if (exhausted() || !t.lease || ++backoff >= Math.max(1, cfg['hub-idle-k']))
-          return run.end(gen.full ? 'memory' : 'stalled');
-        if (cfg['hub-nospin'] || cfg['hub-idle-ring']) {
-          const end = yield* run.checkpoint(reserved(), Math.min(64, 2 ** backoff) * 1048576);
-          if (end) return run.end(end);
+        if (!pool.pool.length && exhausted()) return run.end(gen.full ? 'memory' : 'exhausted');
+        // A worker can be short of its share while a sibling releases
+        // memory. Request just enough for the next burst. Yield the slot
+        // during backoff so other strategies and mail drains can run.
+        const ring = cfg['hub-idle-ring'];
+        if (!ring && !t.lease && paused) return run.end('memory');
+        if (cfg['hub-nospin'] || ring) {
+          backoff = Math.min(64, Math.max(1, 2 * backoff));
+          if (backoff === 64) cappedRounds++;
         }
-      } else backoff = 0;
+        const now = performance.now(),
+          wait = Math.max(0, Math.min(backoff, run.deadline - now));
+        const used = reserved();
+        if (t.lease && wait) run.count('hub_idle_sleep_ms', Math.trunc(wait));
+        const end = yield* run.checkpoint(
+          used,
+          paused ? Math.max(0, 2 * fixed() + 1 - used) : 0,
+          false,
+          wait ? now + wait : undefined,
+        );
+        if (end) return run.end(end);
+        if (ring && cappedRounds >= Math.max(1, cfg['hub-idle-k'])) return run.end('stalled');
+        if (!ring && paused && !Number.isFinite(run.deadline) && fixed() >= run.lease.bytes / 2)
+          return run.end('memory');
+      } else backoff = cappedRounds = 0;
+      if (exhausted() && pool.caughtUp && !active.some(Boolean) && !pool.pool.length && !injections.length)
+        return run.end(gen.full ? 'memory' : 'exhausted');
     }
   } finally {
     s.bytes = reserved();

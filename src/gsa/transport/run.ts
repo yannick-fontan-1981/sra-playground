@@ -183,7 +183,8 @@ export class Run {
     estimate: number,
     reserve: number,
     beforeApply = false,
-  ): Generator<Checkpoint<Shift>, End | undefined, void> {
+    wakeAt?: number,
+  ): Generator<Checkpoint<Shift> & { wakeAt?: number }, End | undefined, void> {
     this.lastWork = this.stats.work;
     if (this.cfg.trace) {
       const ms = performance.now() - this.started;
@@ -208,6 +209,7 @@ export class Run {
         request: Math.max(estimate, estimate + reserve),
         expanded: this.stats.work,
         witnesses: this.pending.splice(0, 8),
+        ...(wakeAt === undefined ? {} : { wakeAt }),
       };
       this.pending = [];
       if (this.trial.elastic && estimate > this.lease.bytes) return 'memory';

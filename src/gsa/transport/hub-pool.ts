@@ -74,7 +74,17 @@ export class HubPool {
   private visited = new Set<number>();
   private cursor = 0;
   private rescanning = false;
+  get revisiting() {
+    return this.rescanning;
+  }
+  get examined() {
+    return this.visited.size;
+  }
+  get position() {
+    return this.cursor;
+  }
   scanned = 0;
+  minBlocked = Infinity;
   eligible = 0;
   nominated = 0;
   infeasible = 0;
@@ -149,6 +159,7 @@ export class HubPool {
   private consider(id: number) {
     const { regions, distance, blocked } = this.gen.nodes[id]!;
     this.scanned++;
+    this.minBlocked = Math.min(this.minBlocked, blocked);
     let tier = hubTier(1, 0, blocked, distance);
     this.seen[tier] = this.seen[tier]! + 1;
     if (tier > 3) return;
@@ -240,8 +251,17 @@ export class HubPool {
       }
       if (!best || order(c, best, true) < 0) best = c;
     }
-    for (let i = pool.length - 1; i >= 0; i--)
-      if (reject.has(pool[i]!) || pool[i] === best) pool.splice(i, 1);
+    // Fill holes from the end. When a later candidate resembles two
+    // retained states, the first matching slot controls replacement.
+    const remove = (i: number) => {
+      const last = pool.pop()!;
+      if (i < pool.length) pool[i] = last;
+    };
+    for (let i = 0; i < pool.length;) {
+      if (reject.has(pool[i]!)) remove(i);
+      else i++;
+    }
+    if (best) remove(pool.indexOf(best));
     if (!best) {
       const id = g.best;
       if (id < 0 || this.duplicate(id)) return;

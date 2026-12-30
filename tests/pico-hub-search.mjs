@@ -124,3 +124,38 @@ test('Disabling challenger trials leaves the base search running through later w
   assert.equal(route.commands.length, 425);
   assert.ok(replay(w.problem, route.commands).solved);
 });
+
+test('A paused generator yields its slot until the cap, and resumes when a sibling returns memory', () => {
+  const w = new World(
+    readGrid(['############', '# $  @   . #', '####  ###  #', '####       #', '############']),
+    false,
+  );
+  const cfg = options('hub-gen', { 'hub-gen-cap': 0.95, 'hub-gen-reach': false, 'hub-idle-k': 2 });
+  function start() {
+    const lease = { bytes: 5000, mail: [] };
+    const session = hubGen(w, cfg, { lease, initialExpansions: 2, nextExpansions: 2, maxNodes: 100 });
+    return { lease, session };
+  }
+  const delayed = start();
+  for (let i = 0; i < 8; i++) {
+    const x = delayed.session.next();
+    assert.equal(x.done, false);
+    assert.equal(x.value.expanded, 2);
+    assert.ok(x.value.request > delayed.lease.bytes);
+    assert.ok(Number.isFinite(x.value.wakeAt));
+  }
+  const ended = delayed.session.next();
+  assert.ok(ended.done);
+  assert.equal(ended.value.end, 'stalled');
+  assert.equal(ended.value.stats.extra.hub_idle_sleep_ms, 1 + 2 + 4 + 8 + 16 + 32 + 64 + 64);
+  const granted = start();
+  const first = granted.session.next().value;
+  granted.lease.bytes = first.request;
+  const later = granted.session.next().value;
+  assert.ok(later.expanded > first.expanded);
+  granted.lease.bytes = 1 << 20;
+  const complete = finish(granted.session);
+  assert.equal(complete.end, 'exhausted');
+  assert.equal(complete.stats.extra.gen_expanded, 5);
+  assert.equal(complete.stats.extra.hub_idle_sleep_ms, 2);
+});
