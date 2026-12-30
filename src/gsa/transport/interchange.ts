@@ -11,7 +11,7 @@ import type { Resolved } from './options.ts';
 import { EventOrder } from './placement.ts';
 import type { Writer } from './refute.ts';
 import type { Summary } from './portfolio-state.ts';
-import type { Outcome } from './run.ts';
+import type { Outcome, Metrics } from './run.ts';
 import type { strataSnapshot } from './strata.ts';
 import type { Endpoint, World } from './world.ts';
 
@@ -199,7 +199,8 @@ export function fileReporter(w: World, cfg: Resolved, files: Files, data: LaneDa
 
 export function describe(level: string, w: World, out: Outcome, elapsed = out.stats.ms, measured = 0) {
   const { stats: s, route } = out;
-  const { winner, portfolio, memory, meet, exchange, relay, errors, ...other } = s.details ?? {};
+  const { winner, portfolio, memory, meet, exchange, relay, errors, pull_phase, forward_ms, ...other } =
+    s.details ?? {};
   const circular = w.solved(w.start.boxes);
   const solution =
     route &&
@@ -220,7 +221,41 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
   const summaries: Record<string, unknown> = {};
   let leader = '',
     maximum = -1;
-  for (const [name, item] of Object.entries((portfolio ?? {}) as Record<string, Summary>)) {
+  const rows = { ...(portfolio as Record<string, Summary> | undefined) };
+  if (rows.hf?.stats || (s.engine === 'hf' && pull_phase)) {
+    const metrics = rows.hf?.stats ?? s;
+    const pull = pull_phase as { end: string; stats: Metrics } | undefined;
+    const base: Summary = rows.hf ?? { end: out.end, nodes: metrics.nodes, work: metrics.work, phases: [] };
+    const { pull_phase: _, forward_ms: __, ...detail } = metrics.details ?? {};
+    if (pull) {
+      const result = {
+        ...metrics,
+        ms: Number(forward_ms),
+        work: metrics.work - pull.stats.work,
+        details: detail,
+      };
+      rows.pull = {
+        end: pull.end,
+        nodes: pull.stats.nodes,
+        work: pull.stats.work,
+        phases: [],
+        stats: pull.stats,
+      };
+      rows.toward = { ...base, work: result.work, stats: result };
+    } else if (metrics.engine === 'pull') rows.pull = base;
+    delete rows.hf;
+    // HF is an umbrella in the reference report. Only the two actual
+    // search phases own expansions, samples and stored nodes.
+    summaries.hf = {
+      nodes: 0,
+      end: '',
+      ms: 0,
+      extra: Object.fromEntries(
+        Object.entries(metrics.extra).filter(([k]) => k.startsWith('target_') || k.startsWith('meet_')),
+      ),
+    };
+  }
+  for (const [name, item] of Object.entries(rows)) {
     const { stats, ...meta } = item;
     if (!stats) {
       summaries[name] = meta;
@@ -298,8 +333,8 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
       nodes_per_sec: elapsed > 0 ? Math.round((expanded * 1000) / elapsed) : 0,
       portfolio: summaries,
       furthest: winner || leader || undefined,
-      meet_posted: edges?.posted || undefined,
-      meet_confirmed: edges?.confirmed || undefined,
+      meet_posted: edges?.posted || extra.meet_posted || undefined,
+      meet_confirmed: edges?.confirmed || extra.meet_confirmed || undefined,
       memory,
       meet,
       exchange,
