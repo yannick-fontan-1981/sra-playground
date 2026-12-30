@@ -18,7 +18,7 @@ const fmt=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:1});
 const fraction=(n,d)=>d?fmt(n)+' / '+fmt(d)+' · '+fmt(n*100/d)+' %':'—';
 const tr=(cells,active=false)=>'<tr'+(active?' class="strong"':'')+'>'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
 const meter=(name,n,d,legend)=>'<div class="measure"><div class="label">'+html(name)+'</div><b>'+fmt(n)+'<span> / '+fmt(d)+'</span></b><div class="track" aria-hidden="true"><i style="width:'+100*n/d+'%"></i></div><small>'+html(legend)+'</small></div>';
-const names={U587w:'Témoin',U587x:'Transport',U587y:'Reprise',U587z:'Transport et reprise',U591z:'Obligations',U592z:'Affectations',U593z:'Signes distincts',U594z:'Observation',U596z:'Effet recherché',U599z:'Révision locale',U607z:'Révision par opération',U610z:'Suivi des réflecteurs'};
+const names={U587w:'Témoin',U587x:'Transport',U587y:'Reprise',U587z:'Transport et reprise',U591z:'Obligations',U592z:'Affectations',U593z:'Signes distincts',U594z:'Observation',U596z:'Effet recherché',U599z:'Révision locale',U607z:'Révision par opération',U610z:'Suivi des réflecteurs',U612z:'Suppléance à la demande',U614z:'Reprise et préconditions'};
 const choices={base:'Témoin',local:'Rôles indépendants',joint:'Rôles exclusifs',wait:'Attente initiale',retainedLocal:'Mémoire et rôles indépendants',retainedWait:'Mémoire et attente',retained:'Mémoire, exclusivité et initiative'};
 
 export function currentTags(){
@@ -38,7 +38,7 @@ export function briefing(tags=currentTags()){
   const initial=q.initial,x=q.extra,paired=get('U593j-paired.json.gz'),controls=get('U593k-controls.json.gz');
   verify(paired);verify(controls);
   const native=get('U593l-native.json.gz');review(native);
-  const {f,denial,acquisition:g,changed,unchanged}=milestones();
+  const {f,denial,conditions:c,acquisition:g,changed,unchanged}=milestones();
   const counts=get('U448e-questions.json.gz'),axes=Object.keys(counts.angles);
   const n=initial.pairs+x.pairs,observed=initial.model+x.model,activated=initial.principle+x.principle;
   assert.equal(n,counts.cards);assert.equal(axes.length,14);
@@ -63,7 +63,7 @@ export function briefing(tags=currentTags()){
     future.solved+' situations construites réussies sur '+future.situations,
     pilot.reduce((n,t)=>n+t.won,0)+' niveaux sur '+pilot.reduce((n,t)=>n+t.levels,0)+' sur deux jeux transformés',
     denial.saved+' gestes économisés sur '+denial.diverged+' des '+denial.paired+' parcours appariés',
-    g.retained+'/'+g.possible+' niveaux en apprenant en chemin, '+g.asked+' avec enquête préalable'
+    c.recovered+'/'+g.possible+' niveaux et '+c.completed+'/'+g.sample+' jeux de développement avec le raisonnement isolé'
   ];
   const chapters=head.map((s,i)=>{
     const [,title,detail,question]=s.split('|').map(x=>x.trim());
@@ -84,7 +84,7 @@ export function briefing(tags=currentTags()){
       meter('Nouvelles réussites',a.eligible,10,'Éligibles sur cette édition'),
     status,chapters,question,decisions,suffix,blind:benchmarks,views:treatments,axes:table,
     controls:'Sur les neuf jeux de contrôle, le témoin et la nouvelle lecture ont les mêmes parcours. Ils gagnent '+u.won+'/'+u.levels+' niveaux avec la transformation complète et '+v.won+'/'+v.levels+' avec la transformation réduite. Ces jeux sont exclus des nouvelles réussites.',
-    links:[link('README.md#avancement','Rapport du chantier'),proof('U587z-comparison.json','Intégration de HT'),proof('U593j-paired.json.gz','Rejeux des deux palettes'),proof('U593k-controls.json.gz','Neuf contrôles'),proof('U594u-native.json.gz','Trajectoires de développement'),link('README.md#evaluation-u596','Les effets demandés par le plan'),link('README.md#evaluation-u599','Le coût de la révision locale'),link('README.md#utilite-u601','Le contrôle par omission')].join('')
+    links:[link('README.md#avancement','Rapport du chantier'),proof('U587z-comparison.json','Intégration de HT'),proof('U593j-paired.json.gz','Rejeux des deux palettes'),proof('U593k-controls.json.gz','Neuf contrôles'),proof('U594u-native.json.gz','Trajectoires de développement'),link('README.md#evaluation-u596','Les effets demandés par le plan'),link('README.md#evaluation-u599','Le coût de la révision locale'),link('README.md#utilite-u601','Le contrôle par omission'),link('README.md#sollicitation-u612','La suppléance à la demande'),link('README.md#experience-u613','La reprise de l’enquête'),link('README.md#reprise-u614','Conserver un sous-objectif')].join('')
   };
   return source.replace(/\{\{([a-z]+)\}\}/g,(_,k)=>{assert(Object.hasOwn(values,k));return values[k]});
 }

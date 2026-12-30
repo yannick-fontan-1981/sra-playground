@@ -6,16 +6,16 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
 
-**Dernière évaluation vérifiée U607z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 28 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+**Dernière évaluation vérifiée U610z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 28 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
 | Lot | Preuve acquise | Question encore ouverte |
 |---|---|---|
 | [1. Modèles et principes](#filiation-u576) | 226 modèles et 226 principes recensés, 14 questions. Sur les 207 couples historiques, les fonctions de 86 modèles et 82 principes sont aussi appelées ailleurs dans le groupe étudié. | Pour 41 des 131 couples à fonctions distinctes et propres, les deux sont appelées sur le jeu source et ensemble dans un autre. Quelle décision dépend des deux ? |
-| [2. Sous-objectif et reprise](#comparaison-u575) | M0R0, diagnostic ouvert, finit 6/6 en 198 gestes au lieu de 202. Sur le panel, la reprise économise 48 gestes. | Réussir un univers inédit grâce au sous-objectif. |
-| [3. Anticipation](#controle-u574) | 12/16 situations construites réservées réussies, 8 sans lecture, 4 en imposant une utilité immédiate. | 4 situations restent ouvertes. Le bénéfice indépendant en jeu reste à mesurer. |
-| [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent 26 gestes sur deux admissions. | Sur chacune des deux [palettes modifiées](#comparaison-u593), partir à la recherche de la cause donne 12 niveaux sur 12, contre 7 en attendant un exemple. |
+| [2. Sous-objectif et reprise](#comparaison-u575) | M0R0, diagnostic ouvert, finit 6/6 en 198 gestes au lieu de 202. Sur le panel, la reprise économise 48 gestes. | Sur 10 admissions déjà réussies, le [raisonnement isolé](#reprise-u614) progresse de 23 à 29 niveaux sur 80, dont 2 jeux complets. Le transfert indépendant reste à établir. |
+| [3. Anticipation](#controle-u574) | 12/16 situations construites réservées réussies, 8 sans lecture, 4 en imposant une utilité immédiate. | 4 situations restent ouvertes. Sur gestes imposés, 7 des 12 effets manquants figurent [parmi les prévisions](#consequence-u613), parfois avec 67 possibilités. Le retrait de 1 981 simulations sur le parcours autonome laisse les gestes inchangés. |
+| [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent 26 gestes sur deux admissions. | Sur chacune des deux [palettes modifiées](#comparaison-u593), partir à la recherche de la cause donne 12 niveaux sur 12, contre 7 en attendant un exemple. Dans [l’enquête sur les conditions](#experience-u613), reprendre après une découverte donne 25 niveaux contre 24 sans reprise et 16 en enquêtant trop tôt. |
 | [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit 3 niveaux sur la première palette. | Sur les 60 [jeux déjà réussis](#developpement-u599), une révision locale modifie 2 trajectoires et économise 17 gestes. [U607z](#evaluation-u607) économise 17 gestes en changeant 5 parcours sur 138, avec 0 niveau gagné et 0 perdu. La variation de temps CPU observée sur une paire ne suffit pas à conclure sur la vitesse. |
-| [6. Extension et coopération](#retrait-u606) | Si le proposant dominant ne peut plus choisir, 6 jeux sur 40 restent terminés, avec 53/270 niveaux. | Sur 10 de ces jeux, [le nouveau proposant seul](#isole-u608) gagne 13 niveaux sur 80 quand il apprend en chemin et 11 quand il cherche d’abord une expérience. Quand ce détour est-il nécessaire ? |
+| [6. Extension et coopération](#retrait-u606) | Si le proposant dominant ne peut plus choisir, 6 jeux sur 40 restent terminés, avec 53/270 niveaux. | Sur 10 de ces jeux, la [suppléance à la demande](#sollicitation-u612) donne 23 niveaux sur 80 contre 1 sans elle. Avec tous les raisonnements, les 7 144 commandes des 40 jeux sont inchangées malgré 46 réductions des hypothèses en observant les autres. |
 
 **Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour 16 473 commandes ordinaires. Il n’ouvre pas d’enquête dans 11 098 cas. Il interroge un effet dans 5 375 cas et formule 833 prévisions. Avec 684 effets corrects sur 791, il dépasse la dernière réponse (661) et la majorité (595). 700 propositions sont différées, 2 sont écartées et 112 coïncident avec le geste prévu. La permission d’intervenir coûte 5 gestes sur l’ensemble.
 
@@ -34,6 +34,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U596z](evidence/U596z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 498 | 3 349,031 | 0 |
 | [U599z](evidence/U599z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 3 315,594 | 0 |
 | [U607z](evidence/U607z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 2 638,386 | 0 |
+| [U610z](evidence/U610z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 4 162,465 | 0 |
 
 Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
 
@@ -18277,3 +18278,79 @@ Les deux lignes de dix admissions intactes avec et sans suppléance proviennent 
 **Retrait et coût.** La même stratégie sans les 1 981 simulations explicites de récepteurs produit les mêmes dix trajectoires. La plus simple est donc retenue pour les essais dans le moteur commun. La capacité de prévoir ces conséquences reste un instrument expérimental. Le progrès observé vient de la construction des préconditions et du choix de poursuivre la recherche. Il reste à départager l’effet du classement et celui de la conservation dans d’autres domaines. Aucun nouveau jeu du panel masqué n’est compté ici.
 
 **Reproduction.** 9 154 gestes de plus rejoués sur les sept bras [U614a](evidence/U614a-isolated.json.gz) et [U614b](evidence/U614b-isolated.json.gz). Utiliser `node scripts/unified/isolated-roles.mjs <sortie.json.gz> restart` puis `staging` et vérifier avec `node --test tests/unified/prefer-completion.test.mjs`. U614c ouvre les éditions optionnelles `seekingroles`, `stagedroles` et `independentroles` pour isoler la reprise d’enquête, l’étape gardée et la permission de concurrence. Le pilote par défaut est inchangé.
+
+<a id="disponibilite-u615"></a>
+### U615a · La destination est-elle indispensable pour repérer le mobile ?
+
+La consultation de U612h échoue souvent faute de représentation disponible. Cela inclut des situations où cette compétence n’est pas pertinente. Pour les distinguer, retrait de l’exigence d’une destination dans le seul observateur de mouvement. 40 jeux de développement et 270 niveaux, commandes fixées des captures publiques U596s. Les 7 153 gestes ne constituent pas une nouvelle exécution du pilote de U612. Aucun échec masqué consulté.
+
+- 104 ouvertures n’offrent pas les quatre commandes de direction. Sur 166 autres, sans mémoire d’un niveau antérieur, 75 permettent d’emblée de formuler un acteur et une destination. Pour 78, le détecteur initial ne construit pas de référentiel avec acteur. Pour 13, la disposition candidate ne fournit pas de destination acceptable.
+- Sur les 91 ouvertures écartées, 67 comportent au moins un geste de direction avant le passage de niveau. Dans 52 niveaux de douze jeux, le détecteur de déplacement déjà présent dans GSA trouve ensuite un repère mobile. Dans 49 de ces cas, sa description apparente ne suffit toujours pas à fournir une destination au lecteur ordinaire.
+- Après découverte, sur 1 360 gestes de direction, un déplacement d’une case dans le sens de la commande est constaté 1 024 fois, une immobilité 38 fois et un autre déplacement 49 fois. La lecture est indisponible 249 fois. Les mouvements qui ont servi à choisir le repère ne sont pas dans ce compte. Après une opération hôte, le repérage doit recommencer.
+- Sur LS19 la correspondance vaut 310/311, sur LS20 356/383, sur SKBN 92/92. Sur DIM6, seulement 61/237 sont lisibles et correspondent. Sur AS66, une seule des 22 tentatives correspond. Un objet animé peut se déplacer comme prévu sans répondre au geste. Il faut distinguer les mouvements spontanés, le changement d’acteur, l’occultation et les effets périphériques. Ces comptes décrivent une correspondance de positions, sans preuve de contrôle ni de résolution.
+
+**Suite.** Construire la connaissance du mobile et de ce qu’il modifie avant d’exiger une destination. Comparer les prévisions acquises avec l’immobilité, la dérive indépendante de la commande et la répétition du dernier effet. Réserver la prise de décision à des interventions vérifiables. Refaire [la mesure](evidence/U615a-availability.json.gz) avec `node scripts/unified/role-availability.mjs <captures-U596s> <sortie.json.gz>` et `node --test tests/unified/role-availability.test.mjs`.
+
+<a id="porteur-u615"></a>
+### U615b–c · Conserver un rôle quand son porteur change
+
+**Hypothèse.** Une partie du motif d’un mobile peut désigner ce qui est actuellement contrôlé alors qu’une autre appartient à l’objet ou à son support. Ces propriétés peuvent cesser de voyager ensemble. Au lieu de fixer une couleur, GSA retient les parties observées ensemble pendant au moins deux déplacements distincts. Il compare les ensembles de formes visibles par inclusion. Il peut reconnaître une composition complète malgré un changement de pigment. En cas de conflit, la continuité avec le dernier déplacement mesuré peut départager des porteurs encore possibles. Elle expire lors d’une commande intermédiaire ou d’une restauration. La position et les pigments témoins du déplacement sont fixés **avant** de voir la réponse. L’observation suivante ne peut pas proposer un autre témoin.
+
+| Lecture à entrée identique | Prévisions de déplacement justes | Immobilité | Autre mouvement | Abstention avant | Illisible après |
+|---|---:|---:|---:|---:|---:|
+| Fragment de départ | 3 318 | 57 | 91 | 1 281 | 27 |
+| Parties communes de couleur inchangée | 4 246 | 67 | 113 | 310 | 38 |
+| Accepter aussi une forme seule en dernier recours | 4 254 | 126 | 113 | 241 | 40 |
+| Composition de formes avant les couleurs | 4 386 | 69 | 114 | 162 | 43 |
+| Composition et continuité vérifiée | **4 402** | 65 | 114 | 149 | 44 |
+
+**Portée réelle.** Sur 4 774 gestes fixés après repérage, l’augmentation de 1 084 correspondances vient d’abord de la couverture. Les deux lectures extrêmes concordent sur les 3 462 retours qu’elles savent toutes deux lire. La dernière rend 1 119 retours supplémentaires mesurables, dont 1 088 déplacements attendus et 31 autres réponses. Elle perd quatre lectures correctes du témoin, une sur SS03 et trois sur SS08. La forme seule en dernier recours est fragile, avec huit déplacements justes de plus et 59 immobilités supplémentaires. Une abstention reste préférable à une attribution forcée.
+
+Sur DIM6, 61/237 avec le fragment initial, 78/237 avec les parties communes, 210/237 par composition et 214/237 avec continuité. Sur tous les épisodes sans représentation initiale de U615a, 1 024/1 360 deviennent 1 197/1 360. Après au moins deux directions différentes déjà conformes dans la même séquence d’observation, la dernière méthode anticipe 4 022 déplacements sur 4 124 retours lisibles. Le meilleur déplacement constant choisi après coup par séquence en explique 1 717 sur 4 581, l’immobilité 65 sur 4 581 et la répétition du dernier déplacement lisible 2 205 sur 4 459 avec historique. Les périmètres diffèrent. Ces associations ne prouvent pas le contrôle causal d’un objet ni la bonne identification de sa fonction.
+
+**Reproduction.** [Trois lectures](evidence/U615b-bearer.json.gz), [composition et continuité](evidence/U615c-bearer.json.gz). `node scripts/unified/bearer-comparison.mjs <captures-U596s> <sortie.json.gz>` puis ajouter `compound` pour les cinq traitements. Les tests `tests/unified/role-bearer.test.mjs` vérifient les conflits, l’ancrage avant retour, l’égalité des trois premières lectures et une dérive systématique. Aucun geste de jeu n’a été choisi par cette analyse. Suite prévue sur la valeur d’une observation de contact pour construire une intention ou une expérience.
+
+<a id="contribution-u614"></a>
+### U614d–j · Quand le nouveau raisonnement a-t-il réellement la main ?
+
+[Comparaison et empreintes](evidence/U614j-public.json.gz) sur une seule révision `685ec2d1f`, 24 709 commandes rejouées nativement. Les dix admissions appartiennent aux quarante univers ouverts de développement. Les vingt confirmations et tous les échecs masqués restent hors analyse.
+
+| Conditions | Jeux | Niveaux | Gestes | CPU pilote |
+|---|---:|---:|---:|---:|
+| Proposeur habituel retiré, hypothèses concurrentes seules | 0/10 | 23/80 | 1 956 | 752 s |
+| Même retrait et recherche d’une condition à modifier | 1/10 | 25/80 | 1 964 | 770 s |
+| Même retrait, reprise de l’étape intermédiaire et réorientation | 2/10 | 29/80 | 2 230 | 841 s |
+| Pilote complet, témoin | 40/40 | 270/270 | 7 144 | 1 161 s |
+| Pilote complet, même reprise | 40/40 | 270/270 | 7 144 | 1 193 s |
+
+**Décision.** En l’absence de la compétence habituelle, 15 recherches de condition produisent 14 approches. GSA réalise alors 29 fins de niveau sur plan. La nouvelle procédure récupère six niveaux sans en perdre, dont la fin de SS04 puis SS05. Les 29 niveaux incluent les 23 déjà obtenus. Les six fins comptabilisées après réorientation ne suffisent pas, à elles seules, à identifier les six gains. La preuve de différence vient des comparaisons par parcours. Coût et nombre de gestes incluent les niveaux supplémentaires atteints.
+
+**Limite.** Avec le pilote complet, les trajectoires restent identiques. Sur 7 141 occasions, la nouvelle faculté observe 4 277 gestes de tiers et réduit ses hypothèses 46 fois. Sur 2 332 appels en l’absence de couverture, 2 019 n’ont pas de représentation exploitable et les autres ne produisent aucune offre. Sur les dix admissions seules, un seul besoin reste découvert en 4 231 occasions. Une autre politique de concurrence indépendante fait retenir 104 gestes et modifie huit parcours, conserve 80 niveaux, coûte 40 gestes supplémentaires. La différence de différences vaut −6 niveaux. Il y a recouvrement des services rendus, aucun gain indépendant démontré. L’expérience suivante laisse la modélisation former son besoin dès la première observation et se réviser sur les gestes d’autrui.
+
+**Reproduction.** Depuis les six couples révision et politique de `stagedArms`, `node scripts/unified/requested-couplings.mjs <dossier-essais> <sortie.json.gz> staged`. Les 20 tests sur les comparaisons de rôles, les conditions et les récepteurs passent. Les contrôles empêchent un changement de commande compté comme un gain ou une divergence entre les dix dossiers et leur inclusion dans les quarante.
+
+<a id="effets-u616"></a>
+### U616a–b · Quelles conséquences le mouvement a-t-il ailleurs ?
+
+Sur les mêmes 40 parcours ouverts que U615, 18 jeux fournissent 4 625 retours lisibles pour une localisation proposée, parmi 4 774 occasions. Un retour lisible ne garantit pas que le bon objet a été repéré. L’observateur décrit le voisinage relativement à la direction envisagée et au dernier événement mesuré. Il cherche parmi ses 32 derniers exemples des conditions expliquant les différences, avec au plus trois prémisses, des contre-exemples des deux côtés et un accord des explications les plus courtes. Toute prévision précède le retour. L’historique est local au niveau et au repère.
+
+| Effet demandé | Événements observés | Prévisions | Justes | Répéter le dernier | Majorité | Corrections / erreurs introduites face au dernier |
+|---|---:|---:|---:|---:|---:|---:|
+| Changement hors départ et arrivée | 2 355 | 1 135 | 1 016 | 840 | 764 | 248 / 72 |
+| Loin des deux emplacements | 1 631 | 673 | 599 | 586 | 552 | 56 / 43 |
+| Dans le prolongement du geste | 989 | 1 229 | 1 126 | 967 | 932 | 220 / 61 |
+
+Les questions se recouvrent. Les deux témoins sont mesurés sur les mêmes gestes que chaque prévision émise, y compris les absences prévues. La couverture n’est que de 24,5 %, 14,6 % et 26,6 % des 4 625 retours. Sur les 347 changements annoncés dans le prolongement, 279 sont effectivement visibles. Autoriser des conjonctions au lieu de termes isolés porte la couverture de cette question de 608 à 1 229. Les 621 prévisions qui mobilisent une conjonction comprennent 560 réponses justes. Le contexte spatial sans histoire suffit déjà à 1 122 réponses justes sur 1 223 prévisions, sur un ensemble différent.
+
+**Répartition.** Face au dernier résultat, le premier test progresse dans 11 jeux et recule dans un, le deuxième dans 7 contre 2, le troisième dans 9 contre 2. SS02 apporte à lui seul 79 des 176 corrections nettes du premier test et 73 des 159 du troisième. Les effets lointains restent fragiles. Un changement simultané peut aussi venir d’un compteur ou d’un déplacement de caméra. Aucun contrôle causal ni gain en jeu ne découle de cette relecture.
+
+**Reproduction.** [Descriptions datées](evidence/U616a-observed.json.gz) puis [prévisions et détail par univers](evidence/U616b-forecasts.json.gz). `node scripts/unified/contact-forecasts.mjs observe <captures-U596s> <descriptions.json.gz>` puis `node scripts/unified/contact-forecasts.mjs grade <descriptions.json.gz> <prévisions.json.gz>`. Les 16 tests sur la lecture, l’inférence et le porteur passent, dont la réfutation d’une règle, le maintien de l’information avant retour et la rupture de l’historique.
+
+<a id="continu-u617"></a>
+### U617a · De l’observation au choix sans question fournie
+
+**Décision de méthode avec AC9.** Tout lecteur reçoit les pixels, les commandes possibles et le budget restant avant chaque décision. Il lui revient de reconnaître un monde, un but plausible et ce qui manque pour agir. Il peut proposer, s’abstenir, être écarté ou infléchir la décision. Avant le retour, il apprend seulement le geste public retenu. Le premier écran du niveau suivant ne lui est jamais donné comme effet du geste gagnant. Un crédit, une annulation ou une réinitialisation ferment la séquence locale. Le banc distingue réinitialisation de la séquence et construction d’un lecteur neuf pour mesurer l’héritage.
+
+**Contrôle.** Deux instances de la même méthode U614b, mémoires séparées, traitent les dix admissions. Une seule peut agir. Sur 1 352 gestes on retrouve exactement les engagements antérieurs, commandes, retours et empreintes physiques du témoin. 29 niveaux, dont SS04 et SS05 finis en 397 et 379 gestes. L’autre instance se prononce sur les mêmes 1 352 commandes, en impose zéro et reçoit les 1 352 retours. Huit arrêts par abstention. Aucune compétence supplémentaire qualifiée par cet essai.
+
+**Reproduction.** [Empreintes et compteurs](evidence/U617a-channel.json.gz), `node scripts/unified/channel-audit.mjs <résultat.json.gz>`. Les 14 tests de l’interface et de ses deux témoins vérifient la séparation des entrées, les frontières et la sélection. `scripts/unified/continuous-play.mjs` limite les essais aux 40 admissions de développement et permet les régimes témoin, observation, suppléance, priorité et autonomie seule. Le banc natif autonome peut s’arrêter faute de geste. Il ne déclenche pas lui-même d’annulation. Les coûts par appel incluent copie et capteurs. Le pilote masqué n’importe pas ce banc.

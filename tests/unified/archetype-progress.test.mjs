@@ -81,3 +81,11 @@ test('The progress report separates active transfer, same-source savings and dev
   assert.equal(a.baseline.key,'U447z');
   assert.equal(a.baseline.unchanged,138);
 });
+
+test('A recovered development level and a passive forecast have separate evidence',async()=>{
+  const {conditionEvidence}=await import('../../scripts/unified/archetype-progress.mjs');
+  const t=conditionEvidence();
+  assert.deepEqual([t.predicted,t.missing,t.alternatives,t.skipped],[7,12,67,1981]);
+  assert.deepEqual([t.baseline,t.change,t.renew,t.early,t.recovered,t.completed],[23,24,25,16,29,2]);
+  assert.deepEqual([t.without,t.with,t.same,t.unchanged,t.learned,t.used],[1,23,270,7144,46,0]);
+});
