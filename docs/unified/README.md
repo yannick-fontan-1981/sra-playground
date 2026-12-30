@@ -17544,3 +17544,18 @@ Les trois éditions U578d, U591n et U592s terminent les 60 jeux de développemen
 **Perception avant décision.** Sur les 60 admissions intactes, U593i conserve les 10 557 commandes et les 400 crédits de U592s. La voie supplémentaire examine 295 scènes, forme 14 lectures, les soumet 69 fois et note 10 mesures d'action. Onze lectures sont invalidées. Aucune ne conduit à appeler le planificateur d'affectation. La présence de la connaissance dans l'agent ne suffit donc pas à expliquer le comportement.
 
 **Reproduction.** `node scripts/unified/meaning-transfer.mjs controls` puis `node --test tests/unified/archetype-briefing.test.mjs`. Pour actualiser le suivi hors ligne, utiliser `node scripts/unified/archetype-briefing.mjs <destination.html>` après la mise à jour du tableau en tête du document. Il s'agit d'une vue dérivée du document unique. Aucun service réseau, aucune publication du site.
+
+<a id="observation-u594"></a>
+### U594q–r · Une mesure peut accompagner une décision sans la modifier
+
+Les [neuf essais natifs](evidence/U594q-checked.json.gz) sur [8c476a643](https://github.com/yannick-fontan-1981/sra-playground/commit/8c476a64302ff5dcb57b02dd89daca6a0c9e96c3) partagent version, ouverture, mémoire, budget et graine par admission. Chaque ligne croise trois possibilités. La compétence est absente, elle observe puis abandonne ce qu'elle a mesuré, ou elle peut reprendre ces mesures au moment de décider. Les 2 370 gestes ont été rejoués. À l'intérieur de chacune des trois lignes, les empreintes de tous les parcours et de leurs rejeux sont identiques pour les cinq jeux.
+
+| Nomination de la méthode habituelle | Niveaux par essai | Gestes par essai | Transitions lues | Passages de relais | Gestes utilisant des mesures antérieures | Gestes différents |
+|---|---:|---:|---:|---:|---:|---:|
+| Intacte | 30/30 | 246 | 18 | 0 | 0 | 0 |
+| Suspendue après une commande | 30/30 | 247 | 4 | 4 | 16 | 0 |
+| Suspendue après deux commandes | 28/30 | 297 | 8 | 4 | 13 | 0 |
+
+Au naturel, la lecture autonome s'ouvre quatre fois. Sur les 18 retours utilisables, 5 prévisions exactes, 3 réfutations et 10 prévisions incomplètes. La compétence qui pourrait décider ne reçoit jamais la main avec cette information. Dans les deux diagnostics, ses mesures antérieures accompagnent 9 actes sur DNOI, 5 sur FT09 et 15 sur SYME. Après deux commandes, la perte de deux niveaux sur DNOI est commune aux trois variantes. Elle dépend du moment où l'on retire la méthode, sans effet détectable de la transmission. Ces cinq admissions servent au développement.
+
+Recalcul du [contraste](evidence/U594r-effects.json) avec `node scripts/unified/observer-effects.mjs docs/unified/evidence/U594q-checked.json.gz`. Dix contrôles passent sur la fenêtre d'observation et la comparaison. Le prochain essai devra distinguer une incertitude réellement bloquante, l'enquête qui pourrait la résoudre et l'usage du résultat par le raisonnement qui décide.
