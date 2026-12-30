@@ -1,6 +1,10 @@
 import { V6AgentError } from './v6-agent-protocol.ts';
 import type { V6AgentOperation, V6AgentResult, V6AgentTransport, V6WorkerResponse } from './v6-agent-protocol.ts';
 
+// Capture at page load, before navigation can update the level URL.
+const transport = new URLSearchParams(globalThis.location?.search).get('transport');
+export const experimentalTransport = transport === 'relay' || transport === 'portfolio' ? transport : transport === 'experimental';
+
 interface Pending {
   operation: V6AgentOperation;
   resolve: (result: V6AgentResult) => void;
@@ -52,7 +56,7 @@ export class BrowserV6WorkerClient implements V6AgentTransport {
       const id = ++this.nextId;
       const timer = setTimeout(() => this.fail(new V6AgentError('timeout', 'The V6 solver exceeded its response deadline. Start a new session to retry.')), this.timeoutMs);
       this.pending.set(id, { operation, resolve, reject, timer });
-      try { worker.postMessage({ id, operation }); }
+      try { worker.postMessage({ id, operation, ...(experimentalTransport ? { experimentalTransport } : {}) }); }
       catch (error) {
         this.pending.delete(id); clearTimeout(timer);
         reject(error instanceof Error ? error : new Error(String(error)));

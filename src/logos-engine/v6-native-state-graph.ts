@@ -110,6 +110,13 @@ function encodedCanonical(node: Encoded): string {
   // separate weak-cache entries as part of a larger cached collection.
   if (node.kind === 'float64') return `{"bits":${JSON.stringify(node.bits)},"kind":"float64"}`;
   if (node.kind === 'ref') return `{"id":${JSON.stringify(node.id)},"kind":"ref"}`;
+  // Tiny coordinate tuples occur thousands of times inside a measured
+  // shape. Cache the enclosing shape or chunk once. Separate LRU entries
+  // for the tuples used to evict that shape before the next transition.
+  if (node.kind === 'array' && node.items.length <= 8) {
+    const flat = denseIntegerText(node.items);
+    if (flat !== null) return `{"items":[${flat}],"kind":"array"}`;
+  }
   const cached = encodedText.get(node); if (cached !== undefined) return cached;
   let result: string;
   switch (node.kind) {
@@ -121,7 +128,8 @@ function encodedCanonical(node: Encoded): string {
       .map(key => `${JSON.stringify(key)}:${encodedCanonical(node.members[key]!)}`).join(',')}}}`; break;
     case 'concat': case 'merge': result = `{"kind":"${node.kind}","parts":[${node.parts.map(encodedCanonical).join(',')}]}`; break;
   }
-  encodedText.set(node, result, 2 * result.length + 96); return result;
+  if (result.length >= 256) encodedText.set(node, result, 2 * result.length + 96);
+  return result;
 }
 
 /**
