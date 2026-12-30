@@ -105,15 +105,28 @@ export class Frontier {
   private turn = 0;
   lastTurn: 'T' | 'R' | 'B' = 'R';
   count = 0;
+  bestCell?: number[];
+  private rank?: number[];
   constructor(cfg: Resolved, seed?: bigint) {
     this.cfg = cfg;
     if (seed !== undefined) this.draw = randomSequence(seed);
   }
-  project(history: History) {
+  project(history: History, pull = false) {
     const name = history.cell.join('/');
     const known = this.ids.get(name);
     if (known !== undefined) return known;
     const id = this.cells.length;
+    // History may include extra decision criteria within a projected cell.
+    // The recorder compares the four projected features only.
+    const c = history.cell;
+    const cell = c.length === 4 ? c : pull ? [c[0]!, 0, c[1]!, 0] : [c[1]!, c[0]!, 0, 0];
+    const rank = this.cfg['fx-festorder']
+      ? [-cell[1]!, cell[2]!, cell[3]!, cell[0]!]
+      : [cell[0]!, -cell[1]!, cell[2]!, cell[3]!];
+    if (!this.rank || compare(rank, this.rank) < 0) {
+      this.bestCell = cell;
+      this.rank = rank;
+    }
     this.ids.set(name, id);
     this.cells.push(new RandomHeap((a, b) => compare(a.rank, b.rank) < 0));
     if (this.cfg['fess-jump']) this.cursor = id;

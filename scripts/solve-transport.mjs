@@ -161,7 +161,7 @@ async function main(args) {
       shutdownGraceMs: 250,
       onLate: (lanes) =>
         files.log('shutdown: lanes still running 0.25s past the deadline: [' + lanes.join(' ') + ']'),
-      log: cfg.trace ? files.log : undefined,
+      log: cfg.trace || cfg['fa2-debug'] ? files.log : undefined,
       write: files.write,
       report,
       trace: cfg.memtrace ? (sample) => files.append(cfg.memtrace, JSON.stringify(sample) + '\n') : undefined,

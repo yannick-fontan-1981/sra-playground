@@ -58,13 +58,19 @@ export class SearchTree {
       this.novel.count * 256
     );
   }
-  path(id: number) {
+  private interrupted?: SearchNode;
+  path(id: number, final = false) {
     const blocks: Shift[][] = [];
+    const votes = final ? ([] as number[]) : undefined;
     for (let p = id; p >= 0; p = this.nodes[p]!.parent) {
       if (blocks.length > this.nodes.length) throw Error('Cycle in transport ancestry');
       const via = this.nodes[p]!.via;
-      if (via) blocks.push(via.via);
+      if (via) {
+        blocks.push(via.via);
+        votes?.push(via.advisors);
+      }
     }
+    if (votes) this.run.pathVotes(votes);
     if (!this.policy.flavor.pull) blocks.reverse();
     return blocks.flat();
   }
@@ -74,7 +80,7 @@ export class SearchTree {
   }
   private project(value: Evaluation, parent?: SearchNode) {
     const history = parent && compare(value.own.rank, parent.history.rank) >= 0 ? parent.history : value.own;
-    return { history, cell: this.frontier.project(history) };
+    return { history, cell: this.frontier.project(history, this.policy.flavor.pull) };
   }
   private better(node: SearchNode, other: SearchNode) {
     return compare(node.bestRank ?? node.history.rank, other.bestRank ?? other.history.rank) < 0;
@@ -267,6 +273,11 @@ export class SearchTree {
     const window = this.run.trial.horizon?.() ?? limit;
     const free = flavor.hf && cfg['hf-unweighted'] && stats.work < Math.trunc((window * 3) / 4);
     const votes = weigh(node, a, flavor, cfg, this.novel, this.groups.exits, free);
+    if (a.prepare) this.run.count('packing_prep_queries');
+    if (a.prepared) {
+      this.run.count('packing_prep_picks');
+      if (a.prepared === 'clear') this.run.count('packing_prep_clears');
+    }
     for (const [j, k] of votes.entries()) if (k >= 0) this.run.count('advisor_' + j);
     const win = cfg['move-window'];
     const need = cfg['lazy-child'] && win > 0 && !this.policy.onOpen ? node.offset + win : a.moves.length;
@@ -279,7 +290,9 @@ export class SearchTree {
     node.left = 0;
     for (let i = node.offset; i < moves.length; i++) if (!moves[i]!.skip) node.left++;
     this.moveCount += node.open.length;
-    this.retire(node);
+    // A cutoff while replenishing the parent window leaves the last
+    // successor unconfirmed. It must not trigger a chain of retirements.
+    if (node !== this.interrupted) this.retire(node);
   }
   private lazy(node: SearchNode, op: number, weight = node.weight) {
     const score = this.policy.lazy?.(node) ?? node.actual;
@@ -296,7 +309,7 @@ export class SearchTree {
       }
       if (defer) {
         if (this.run.cfg['resume-window-fix']) this.lazy(node, -2);
-        return;
+        return true;
       }
       this.resume(node);
     }
@@ -347,7 +360,7 @@ export class SearchTree {
       this.frontier.retry();
     }
     this.retire(node);
-    this.enqueue(node, !!this.run.stop());
+    this.interrupted = this.enqueue(node, !!this.run.stop()) ? added : undefined;
     if (added) this.note(added);
     return added;
   }

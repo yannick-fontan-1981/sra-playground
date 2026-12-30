@@ -321,6 +321,12 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
     const { nodes, stored, h0 } = trace ?? original;
     const end = trace?.end ?? rows.dive?.end ?? out.end;
     const values = { ...original.extra, ...trace?.extra };
+    if (trace) {
+      // In paired mode the final recorder can belong to a different
+      // participant than the reported solution.
+      values.dive_free_dist = trace.extra.dive_free_dist ?? 0;
+      values.dive_free_depth = trace.extra.dive_free_depth ?? 0;
+    }
     const stats: Metrics = {
       ...original,
       nodes,
@@ -350,6 +356,20 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
       maximum = progress;
       leader = name;
     }
+    const records = { ...stats.extra, ...stats.details };
+    if (
+      ['pull', 'dive', 'novelty', 'hub-pull', 'hub-gen'].includes(name) &&
+      !(name === 'pull' && rows.toward)
+    ) {
+      const history = meta.phases.filter((entry) => entry.end !== undefined);
+      const ends = history.length ? history.map((p) => p.end!) : [meta.end];
+      if (name === 'dive') ends[ends.length - 1] = meta.end;
+      records.cfg_end = ends.map((end) => (end === 'solved' ? '' : end));
+      if (history.length > 1) {
+        records.revives = history.length - 1;
+        records.revive_ms = history.slice(1).map((p) => p.start);
+      }
+    }
     summaries[name] = {
       ...meta,
       ms,
@@ -362,7 +382,7 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
       progress,
       last_improve_ms: improvements.at(-1)?.[0] ?? 0,
       tracked_mb: Math.round(stats.bytes / 104857.6) / 10,
-      extra: { ...stats.extra, ...stats.details },
+      extra: records,
     };
   }
   const advisors = Array.from({ length: 8 }, (_, i) => extra['advisor_' + i] ?? 0);
@@ -386,6 +406,7 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
       duplicates: 0,
       ...extra,
       stored: s.stored,
+      path_advisors: other.path_advisors ?? Array<number>(8).fill(0),
       plan_complete: extra.plan_complete === undefined ? undefined : !!extra.plan_complete,
       plan4_exp: extra.plan4_expanded,
       pruned_dead_square: extra.dead_square ?? 0,
@@ -396,7 +417,7 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
       pruned_cluster: extra.cluster ?? 0,
       regrel_targets: extra.regrel_targets ?? 0,
       regrel_adjusted: extra.regrel_adjusted ?? 0,
-      pruned_freeze: extra.freeze ?? 0,
+      pruned_freeze: (extra.freeze ?? 0) + (extra['pull-freeze'] ?? 0),
       pruned_assignment: extra.assignment ?? 0,
       pruned_corridor_flow: extra['corridor-flow'],
       pruned_frozen_hall: extra['frozen-hall'],

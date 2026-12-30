@@ -146,6 +146,7 @@ export function* diveLane(real: World, cfg: Resolved, t: DiveTrial = {}): Sessio
     g = new Geometry(w);
   const back = assignment(w, w.goals, false);
   const reach = cfg['pf-reach'] ? assignment(w, w.goals, false, true, real.start.player) : back;
+  if (reach !== back) s.extra.pf_reach = 1;
   const forward = assignment(w, w.start.boxes, true, cfg['pf-exact-dist']);
   const dist = back.nearest;
   if (w.start.boxes.some((x) => dist[x]! < 0)) return run.end('unreachable');
@@ -274,12 +275,16 @@ export function* diveLane(real: World, cfg: Resolved, t: DiveTrial = {}): Sessio
       const area = w.walk(state),
         forwardCosts = forward.family(boxes);
       let backwardCosts: ReturnType<typeof back.family>;
+      let solved = -1;
       for (const [i, from] of boxes.entries()) {
         for (const r of table.routes.enumerate(state, from, true, dist, area, occ)) {
           if (checks.inverse(r, cfg['dive-ineff'])) {
             run.count('freeze');
             continue;
           }
+          run.count('generated');
+          // Finish counting the batch, without storing children after the winning endpoint.
+          if (solved >= 0) continue;
           const { to } = r,
             childBoxes = replaced(boxes, i, to);
           if (replay) {
@@ -320,13 +325,19 @@ export function* diveLane(real: World, cfg: Resolved, t: DiveTrial = {}): Sessio
             );
           if (placed === boxes.length && r.walk.has(real.start.player)) {
             s.extra.dive_solved_depth = table.depth(next);
-            return run.win(table.transfers(next));
+            solved = next;
+            continue;
           }
           if (run.inbox(true).size) {
             const joined = run.meet(true, canonicalKey(childBoxes, r.anchor), () => table.transfers(next));
             if (joined) return joined;
           }
         }
+      }
+      if (solved >= 0) {
+        // Dive has no advisory branching, even when it wins in a paired lane.
+        run.pathVotes([]);
+        return run.win(table.transfers(solved));
       }
     }
   } finally {

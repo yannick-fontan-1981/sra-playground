@@ -1,0 +1,94 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { finish } from '../src/gsa/search-coordinator.ts';
+import { boards } from '../src/games/pico/levels.ts';
+import { World, replay } from '../src/gsa/transport/world.ts';
+import { readGrid } from '../src/gsa/transport/collection.ts';
+import { resolveOptions } from '../src/gsa/transport/options.ts';
+import { nativeLane } from '../src/gsa/transport/native-lane.ts';
+import { describe } from '../src/gsa/transport/interchange.ts';
+
+// Independent recorder snapshots from 8664be2. No solution enters the search.
+function trial(strategy, level, nodes, flags = {}) {
+  const w = new World(readGrid(boards[level - 1].split('\n')));
+  const cfg = resolveOptions({
+    strategy,
+    nodes,
+    mem: 512,
+    trace: true,
+    procs: 1,
+    'macro-alt-plan': false,
+    ...flags,
+  });
+  const out = finish(nativeLane(strategy, w, cfg));
+  if (out.route) assert.equal(replay(w.problem, out.route.commands)?.solved, true);
+  return describe('test', w, out);
+}
+
+test('A cutoff preserves plan, proof and projected cell counters from distinct phases', () => {
+  const { solved, stats: s } = trial('macro', 1, 500);
+  assert.equal(solved, false);
+  assert.deepEqual(
+    [s.plan4_complete, s.plan4_exp, s.plan_compile_visits, s.plan_dependencies, s.plan_events],
+    [true, 21, 1840, 12, 11],
+  );
+  assert.deepEqual(
+    [s.generated, s.duplicates, s.frontier_corrals, s.max_cell_queue, s.best_cell],
+    [1580, 241, 51, 109, [0, 4, 2, 4]],
+  );
+  assert.deepEqual(s.dz, {
+    Calls: 487,
+    Matching: 0,
+    Corrals: 554,
+    Searches: 135,
+    CacheHits: 419,
+    Rechecks: 0,
+    Dead: 110,
+    Frozen: 0,
+    Unknown: 0,
+    Opened: 101,
+    States: 907,
+  });
+  const { stats: t } = trial('macro', 1, 500, {
+    'plan4-anytime': true,
+    'plan4-init-exp': 1,
+    'plan4-anytime-ratio': 2,
+    'plan4-anytime-restart': false,
+  });
+  assert.deepEqual(
+    [
+      t.plan4_complete,
+      t.plan4_pending,
+      t.plan4_anytime_start,
+      t.plan4_anytime_swap,
+      t.plan4_exp,
+      t.plan4_swap,
+    ],
+    [true, true, 2, 9, 21, 9],
+  );
+  assert.deepEqual(
+    [t.generated, t.duplicates, t.frontier_corrals, t.max_cell_queue, t.best_cell],
+    [1370, 271, 48, 29, [1, 6, 2, 4]],
+  );
+  assert.deepEqual([t.dz.Calls, t.dz.Searches, t.dz.CacheHits, t.dz.States], [474, 114, 458, 811]);
+});
+test('The output path uses the advisor votes of the final ancestry for each search family', () => {
+  for (const [strategy, count, votes] of [
+    ['macro', 43, [18, 8, 0, 3, 17, 11, 3, 5]],
+    ['fa2', 33, [4, 8, 0, 9, 10, 11, 6, 0]],
+  ]) {
+    const { solved, stats } = trial(strategy, 2, 48000);
+    assert.equal(solved, true);
+    assert.equal(stats.path_moves, count);
+    assert.deepEqual(stats.path_advisors, votes);
+  }
+});
+test('Stopped inverse expansions have distinct duplicate, frontier and dead-end counts', () => {
+  const { stats: p } = trial('pull', 1, 500);
+  assert.deepEqual(
+    [p.dead_ends, p.generated, p.duplicates, p.best_cell, p.max_cell_queue],
+    [100, 1926, 220, [0, 3, 2, 4], 73],
+  );
+  const { stats: d } = trial('dive', 1, 500);
+  assert.deepEqual([d.generated, d.duplicates, d.portfolio.dive.extra.cfg_end], [1759, 974, ['timeout']]);
+});

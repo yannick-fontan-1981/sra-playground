@@ -136,6 +136,15 @@ export class Run {
     const e = this.stats.extra;
     e[name] = (e[name] ?? 0) + n;
   }
+  /** Count votes only on the final ancestry, including any reparenting.
+   * Candidate paths sent to other workers never contribute here. */
+  pathVotes(masks: number[]) {
+    const advisors = Array<number>(8).fill(0);
+    for (const mask of masks)
+      for (let j = 0; j < advisors.length; j++) if (mask & (1 << j)) advisors[j] = advisors[j]! + 1;
+    this.stats.extra.path_moves = masks.length;
+    (this.stats.details ??= {}).path_advisors = advisors;
+  }
   scale(ms: number) {
     return this.cfg['stall-scale'] && this.cfg.t > 0 && this.cfg.t < 600 ? (ms * this.cfg.t) / 600 : ms;
   }
