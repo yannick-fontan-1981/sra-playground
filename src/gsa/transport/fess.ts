@@ -8,6 +8,9 @@ import type { Choice, SearchNode } from './features.ts';
 
 export interface FessTrial extends Trial, Settings {
   engine?: Engine;
+  sampleSeed?: bigint;
+  reuse?: SearchTree;
+  pauseAt?: () => number;
   beforeStep?: (tree: SearchTree) => End | undefined;
   reserved?: () => number;
   sliceMask?: number;
@@ -27,7 +30,7 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
   const run = new Run(w, cfg, t.engine ?? cfg.strategy, t),
     s = run.stats;
   const policy = new TransportPolicy(run, t);
-  const tree = new SearchTree(run, policy);
+  const tree = t.reuse ?? new SearchTree(run, policy, t.sampleSeed);
   t.onTree?.(tree, policy);
   const pull = policy.flavor.pull,
     initial = policy.w.start;
@@ -69,14 +72,25 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
     if (run.inbox(pull).size)
       return run.meet(pull, canonicalKey(n.state.boxes, n.state.player), () => tree.path(n.id));
   };
-  for (const player of roots) {
-    if (pull && t.end !== undefined && !w.walk({ boxes: w.goals, player }).has(t.end)) continue;
-    const root = tree.root({ boxes: initial.boxes, player });
-    if (root) {
-      const solved = complete(root);
-      if (solved) return solved;
+  if (t.reuse) {
+    if (!target || pull) throw Error('Retargeting requires a forward endpoint');
+    tree.retarget(policy, run);
+    s.stored = tree.nodes.length;
+    run.count('reused', s.stored);
+    for (const n of tree.nodes) {
+      if (!n.state.boxes.every((p) => policy.target[p])) continue;
+      const solution = complete(n);
+      if (solution) return solution;
     }
-  }
+  } else
+    for (const player of roots) {
+      if (pull && t.end !== undefined && !w.walk({ boxes: w.goals, player }).has(t.end)) continue;
+      const root = tree.root({ boxes: initial.boxes, player });
+      if (root) {
+        const solved = complete(root);
+        if (solved) return solved;
+      }
+    }
   let published = -1;
   function offer() {
     const n = tree.best;
@@ -114,7 +128,7 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
         offer();
         return run.end(stop);
       }
-      if (t.sliceMask === undefined && run.due(128)) {
+      if (t.sliceMask === undefined && (run.due(128) || (t.pauseAt && s.work >= t.pauseAt()))) {
         const result = yield* pulse();
         if (result) return result;
       }

@@ -5,6 +5,7 @@ import { Locks, type Geometry } from './geometry.ts';
 import { match, relaxedDistances } from './distances.ts';
 import type { Resolved } from './options.ts';
 import { PackedRegion } from './packed-region.ts';
+import { LocalVerdicts, type ZoneResult as Verdict, type CacheRow } from './local-verdicts.ts';
 import { canonicalKey } from './run.ts';
 import { components } from './corrals.ts';
 
@@ -34,7 +35,7 @@ interface Zone {
   loads: number[];
   area: Uint8Array;
 }
-type Verdict = 'blocked' | 'open' | 'unknown';
+
 type Projected = State & { done: boolean };
 
 /** Relaxation of an enclosed area. Unrelated loads disappear, immovable
@@ -48,10 +49,15 @@ export class DeadZones {
   private readonly dist: Int32Array;
   private readonly certificates?: ProofTable;
   private readonly fixedMap = new Map<string, number[][]>();
-  private readonly cache = new Map<string, { verdict: Verdict; visits: number }>();
+  private readonly cache = new Map<number, CacheRow>();
+  private readonly shared?: LocalVerdicts;
+  private readonly readOnly: boolean;
+  private readonly slot: LocalVerdicts['slot'];
   readonly stats = {
     attempts: 0,
     checks: 0,
+    shared: 0,
+    evictions: 0,
     unknown: 0,
     rechecks: 0,
     blocked: 0,
@@ -59,9 +65,21 @@ export class DeadZones {
     frozen: 0,
     groups: 0,
   };
-  constructor(g: Geometry, dist: Int32Array, cfg: Resolved, proofs?: ProofTable) {
+  constructor(
+    g: Geometry,
+    dist: Int32Array,
+    cfg: Resolved,
+    proofs?: ProofTable,
+    memo?: LocalVerdicts,
+    mode = 'share',
+  ) {
     this.g = g;
     this.w = g.w;
+    const local = memo?.w === g.w ? memo : new LocalVerdicts(g.w);
+    this.slot = local.slot;
+    this.shared =
+      cfg['corral-shared'] && mode !== 'private' && local === memo && local.accepts(dist) ? local : undefined;
+    this.readOnly = mode === 'read';
     this.cfg = cfg;
     this.dist = dist;
     this.locks = new Locks(g, dist);
@@ -201,7 +219,19 @@ export class DeadZones {
     for (const x of loads) occ[x] = 1;
     if (!this.cfg['dz-fastkey']) anchor = flood.visit(anchor, occ).anchor;
     const name = canonicalKey(loads, anchor) + '|' + walls.join(',');
-    const old = this.cache.get(name);
+    const bucket = this.slot(loads, anchor, walls);
+    const index = bucket & 65535;
+    const previous = this.cache.get(index);
+    const old = previous?.name === name ? previous : undefined;
+    if (previous && !old) this.stats.evictions++;
+    if (!old && this.shared) {
+      const prior = this.shared.entries.get(bucket);
+      if (prior?.name === name) {
+        this.stats.shared++;
+        this.cache.set(index, prior);
+        return prior.verdict === 'blocked';
+      }
+    }
     if (old) {
       if (old.verdict !== 'unknown') return old.verdict === 'blocked';
       old.visits++;
@@ -308,8 +338,9 @@ export class DeadZones {
     };
     const verdict = search();
     if (verdict !== 'open') this.stats[verdict]++;
-    if (this.cache.size >= 65536) this.cache.clear();
-    this.cache.set(name, { verdict, visits: old?.visits ?? 0 });
+    const row = { name, verdict, visits: old?.visits ?? 0 };
+    this.cache.set(index, row);
+    if (this.shared && !this.readOnly && verdict !== 'unknown') this.shared.entries.set(bucket, row);
     return verdict === 'blocked';
   }
 }

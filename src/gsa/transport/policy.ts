@@ -90,7 +90,15 @@ export class TransportPolicy implements Policy {
     this.prices = assignment(w, w.goals, !pull, !pull && cfg['exact-reach']);
     if (pf && cfg['pf-reach']) this.reachPrices = assignment(w, w.goals, false, true, run.w.start.player);
     this.dist = this.prices.nearest;
-    this.checks = new Checks(this.g, this.dist, cfg, run.lease.proofs, pull);
+    this.checks = new Checks(
+      this.g,
+      this.dist,
+      cfg,
+      run.lease.proofs,
+      pull,
+      'share',
+      pull ? undefined : run.trial.local,
+    );
     this.rooms = new Rooms(w);
     this.routes = new Routes(w);
     this.hot = new Hotspots(w, pull, false, false, this.prices.maps);

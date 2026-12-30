@@ -1,3 +1,4 @@
+import type { LocalVerdicts } from './local-verdicts.ts';
 import type { State } from '../push-step.ts';
 import type { ProofTable } from '../deadlock-proofs.ts';
 import { Geometry, Locks, sideAccess } from './geometry.ts';
@@ -45,6 +46,7 @@ export class Checks {
     proofs?: ProofTable,
     pull = false,
     zoneMode = 'share',
+    local?: LocalVerdicts,
   ) {
     this.geometry = g;
     this.cfg = cfg;
@@ -59,7 +61,7 @@ export class Checks {
         : zoneMode === 'read' && proofs
           ? { ...proofs, publish: () => {} }
           : proofs;
-    this.zones = new DeadZones(g, dist, cfg, shared);
+    this.zones = new DeadZones(g, dist, cfg, shared, local, zoneMode);
     this.narrow = new Bottlenecks(g);
   }
   deficient(occ: Uint8Array, boxes: number[], p: number, operator: number) {
