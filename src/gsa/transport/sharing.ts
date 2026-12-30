@@ -1,5 +1,6 @@
 import {
   batchSize,
+  inboxSize,
   validProof,
   type ProofUpdate,
   type ClosedSet,
@@ -12,6 +13,8 @@ import type { Shift, World } from './world.ts';
 import type { EventOrder } from './placement.ts';
 import type { RaceLedger } from './hub-pool.ts';
 import { readTarget } from './witness.ts';
+import { ProofHistory } from './proof-history.ts';
+import { MiB } from './memory.ts';
 
 export type PublishedOrder = Pick<EventOrder, 'entries' | 'initial' | 'mode' | 'sites' | 'parks'>;
 export type Mark = [string, number];
@@ -103,10 +106,13 @@ function direction(n: Engine) {
   if (hub(n)) return 0;
   return 1;
 }
+const receivesProofs = (engine: Engine) =>
+  engine !== 'reverse' && engine !== 'pull' && engine !== 'dive' && engine !== 'factor';
 
 /** The coordinator assigns addresses from the actual models. Workers
  * supply candidate proofs, never a scope or a trusted deadlock verdict. */
 export class Sharing {
+  readonly history: ProofHistory;
   readonly w: World;
   readonly cfg: Resolved;
   private readonly addresses = new Map<number, Address>();
@@ -132,6 +138,7 @@ export class Sharing {
   constructor(w: World, cfg: Resolved) {
     this.w = w;
     this.cfg = cfg;
+    this.history = new ProofHistory(Math.min(2 * MiB, Math.floor((cfg.mem * MiB) / 128)));
   }
   enter(id: number, engine: Engine, w: World, prefix: Shift[] = []) {
     let idx = this.scopes.findIndex((x) => sameModel(x, w));
@@ -140,6 +147,11 @@ export class Sharing {
       original = sameModel(this.w, w);
     const a = { engine, scope: String(idx), original, prefix, incoming };
     this.addresses.set(id, a);
+    if (receivesProofs(engine))
+      Object.assign(
+        incoming,
+        this.history.recent(a.scope, this.cfg['verdict-salt'], (p) => this.allowed(engine, p, false)),
+      );
     if (original && engine === 'fa2') incoming.plan = this.plan;
     if (original && engine === 'toward' && this.last) incoming.mail.push(this.last);
     if (hub(engine)) incoming.marks.push(...(this.races.get(a.scope) ?? []));
@@ -230,35 +242,38 @@ export class Sharing {
       }
     }
   }
+  private allowed(engine: Engine, p: ClosedSet, send: boolean) {
+    const cfg = this.cfg;
+    if (!p.rule.startsWith('zone/')) return cfg['cluster-dead'];
+    if (!cfg['corral-shared']) return false;
+    return engine !== 'fa2' || cfg['fa2-dz'] === 'share' || (!send && cfg['fa2-dz'] === 'read');
+  }
   private proofs(a: Address, t: ProofUpdate) {
     const { stats, cfg } = this;
     stats.accepted += t.accepted;
     stats.hits += t.hits;
     stats.rejected += t.rejected;
     if (!t.proofs.length && !t.hints?.length) return;
-    const allowed = (from: Address, p: ClosedSet, send: boolean) => {
-      if (!p.rule.startsWith('zone/')) return cfg['cluster-dead'];
-      if (!cfg['corral-shared']) return false;
-      if (from.engine !== 'fa2') return true;
-      return cfg['fa2-dz'] === 'share' || (!send && cfg['fa2-dz'] === 'read');
-    };
-    const valid = t.proofs.slice(0, batchSize).filter((p) => validProof(p) && allowed(a, p, true));
+    const valid = t.proofs
+      .slice(0, batchSize)
+      .filter((p) => validProof(p) && this.allowed(a.engine, p, true));
     const hints = cfg.penalties ? (t.hints ?? []).slice(0, batchSize).filter(validPenalty) : [];
     stats.filtered += t.proofs.length - valid.length;
     stats.sent += valid.length;
+    this.history.remember(a.scope, valid, hints);
     for (const b of this.addresses.values()) {
       if (a === b || (a.scope !== b.scope && cfg['verdict-salt'])) continue;
-      if (['reverse', 'pull', 'dive', 'factor'].includes(b.engine)) continue;
+      if (!receivesProofs(b.engine)) continue;
       const q = b.incoming;
       for (const p of valid)
-        if (allowed(b, p, false)) {
-          if (q.proofs.length >= 64) q.proofs.shift();
+        if (this.allowed(b.engine, p, false)) {
+          if (q.proofs.length >= inboxSize) q.proofs.shift();
           q.proofs.push(p);
           stats.proofs++;
         }
       if (a.scope === b.scope)
         for (const h of hints) {
-          if (q.hints.length >= 64) q.hints.shift();
+          if (q.hints.length >= inboxSize) q.hints.shift();
           q.hints.push(h);
           stats.hints++;
         }
