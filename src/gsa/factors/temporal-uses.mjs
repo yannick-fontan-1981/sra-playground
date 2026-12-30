@@ -1,6 +1,7 @@
 // When a projected decision has erased a visible effect, keep an
 // alternative reading of the affected variables. Look for an operation
 // under which the distinction matters and use it as an experiment.
+import {repeatedSubjects} from './repeated-subjects.mjs';
 import {consistent} from './participant-support.mjs';
 import {at,key,unit,move,contains} from './scene.mjs';
 import {opKey} from './effects.mjs';
@@ -37,18 +38,18 @@ export function siblings(scene,binding,input){
 }
 
 export function orderedUses({field,menu,links,blocked,background,channels,dormant,barred,refused,local=new Set(),
-  remaining,chart,limit=chart?131072:16384}){
+  remaining,chart,simultaneous=false,grouped,limit=chart?131072:16384}){
   const processes=chart?[...channels,chart]:channels;
   const states=new Set(processes.flatMap(c=>c.ids));
   const allowed=v=>typeof v==='boolean'?v:!barred.has(v)&&!v.split('.').every(s=>Number(s)===background);
   const items=new Map(field.items);
   const values=markedPlaces(field,background,new Set())
-    .filter(t=>!chart||!chart.excluded.some(v=>t.inks.includes(v))).map(t=>describe(items.get(t.id)));
+    .filter(t=>!grouped?.has(t.id)&&(!chart||!chart.excluded.some(v=>t.inks.includes(v)))).map(t=>describe(items.get(t.id)));
   const {out,cut}=alternativesOf({values,instruments:dormant,refuted:refused});
   if(cut)return {cut:true};
   const prospective=new Set(out.flatMap(t=>[t.from,t.to]));
   for(const [k,t]of items){
-    const open=k===field.start||k===field.target||states.has(k)||prospective.has(k)||t.open&&allowed(code(t))&&
+    const open=k===field.start||k===field.target||states.has(k)||prospective.has(k)||(grouped?.has(k)||t.open)&&allowed(code(t))&&
       (!chart||!t.samples.every(x=>x===chart.surface));
     items.set(k,{...t,open});
   }
@@ -56,7 +57,7 @@ export function orderedUses({field,menu,links,blocked,background,channels,dorman
   if(!world)return {impossible:true};
   const problem=conditioned(world,processes,allowed,(v,e)=>!local.has(scope(e.from,e.to,v)));
   if(!problem)return {conflict:true};
-  const solve=examine(problem);
+  const solve=examine(problem,simultaneous);
   const baseline=solve([],field.target,remaining,limit);
   const first={expanded:baseline.expanded,simulations:1};
   if(baseline.status==='found')return {...first,best:baseline};
@@ -81,14 +82,34 @@ export function orderedUses({field,menu,links,blocked,background,channels,dorman
   return {...test,expanded:first.expanded+test.expanded,simulations:Math.max(1,test.simulations)};
 }
 
+// A changed repertoire may only allow a further experiment. Seek a
+// route to an unaccounted observation before giving up on the plan.
+// Each proposed destination still needs a full witness and a reserve.
+export function investigationRoute(options,visited){
+  const main=orderedUses(options);
+  if(main.best||main.cut||main.conflict)return main;
+  const {field,channels,links,background,remaining}=options;
+  const used=new Set([...channels.flatMap(t=>t.ids),...[...links.values()].flat(),...options.grouped??[]]);
+  const candidates=markedPlaces(field,background,visited).filter(t=>!used.has(t.id));
+  let expanded=main.expanded??0,simulations=main.simulations??0;
+  let left=options.limit??16384;
+  for(const t of candidates){
+    if(expanded>=left||remaining<2)return {cut:true,expanded,simulations};
+    const route=orderedUses({...options,field:{...field,target:t.id},remaining:remaining-1,limit:left-expanded});
+    expanded+=route.expanded??0;simulations+=route.simulations??0;
+    if(route.best)return {best:{...route.best,interest:t.id},expanded,simulations};
+  }
+  return {expanded,simulations,cut:expanded>=left};
+}
+
 export class TemporalUses{
-  constructor(stats=temporalCounts(),{other=true,compose=true,induce=true,reclassify=false,scopeBlocks=false}={}){
-    Object.assign(this,{stats,other,compose,induce,reclassify,scopeBlocks});this.boundary();
+  constructor(stats=temporalCounts(),{other=true,compose=true,induce=true,reclassify=false,scopeBlocks=false,group=false}={}){
+    Object.assign(this,{stats,other,compose,induce,reclassify,scopeBlocks,group});this.boundary();
   }
   boundary(){
     this.pending=this.active=this.queue=this.program=this.series=undefined;
     this.channels=[];this.dormant=[];this.excluded=new Set();this.local=new Set();this.barred=new Set();this.good=new Set();
-    this.disabled=false;this.chart=this.lesson=undefined;
+    this.disabled=false;this.chart=this.lesson=this.visit=undefined;
   }
   // Acquiring a new means can change the relevance of earlier questions.
   // Carry confirmed transitions and their constraints across the inquiry.
@@ -106,6 +127,23 @@ export class TemporalUses{
     this.chart={...supply.chart,moves:supply.chart.moves.filter(t=>!supply.forbidden.has(t.from+'@'+t.input))};
     this.active=true;this.stats.claimed++;this.stats.siblings+=this.queue.length;
     this.good.add(binding.example.join('.'));
+    return true;
+  }
+  extend(scene,binding,acquisition,contexts){
+    if(!acquisition?.extensions?.size||this.disabled||this.visit||this.active||this.chart)return;
+    if(![...acquisition.extensions].some(k=>acquisition.tested.has(k)))return;
+    const assigned=new Set(binding.signatures.map(t=>t.role));
+    const list=siblings(scene,binding,binding.signatures[0].role)
+      .filter(t=>!assigned.has(t.input)&&!binding.field.extra?.has(t.input));
+    this.queue=list;
+    this.visit=acquisition.visited;
+    this.dormant=binding.signatures.map(t=>({input:t.role,signs:[t.subject.color]}));
+    for(const marker of contexts?.tested??[]){
+      const [role,from]=JSON.parse(marker);
+      this.excluded.add(role+'@'+from);
+    }
+    this.stats.claimed++;this.stats.siblings+=list.length;
+    this.good.add(binding.example.join('.'));this.active=true;
     return true;
   }
   begin(scene,binding,input,before,after){
@@ -144,11 +182,13 @@ export class TemporalUses{
         input=t.input;question='sibling';steps=[input];arrival=field.start;extra={candidate:t};break;
       }
       if(!steps){
-        if(!this.compose||!this.channels.length&&!this.chart){this.abandon();return}
+        if(!this.compose||!this.channels.length&&!this.chart&&!this.visit){this.abandon();return}
         if(!this.program){
-          const simulation=orderedUses({field,menu,links,blocked,background:binding.field.color,
+          const options={field,menu,links,blocked,background:binding.field.color,
             channels:this.channels,chart:this.chart,dormant:this.dormant,barred:this.barred,local:this.local,remaining:left,
-            refused:(input,from)=>this.excluded.has(input+'@'+from)});
+            refused:(input,from)=>this.excluded.has(input+'@'+from)};
+          const grouped=this.visit&&this.group?repeatedSubjects(scene,binding,field):undefined;
+          const simulation=this.visit?investigationRoute({...options,grouped,simultaneous:true},this.visit):orderedUses(options);
           m.simulations+=simulation.simulations??0;m.expanded+=simulation.expanded??0;
           if(simulation.cut)m.bounded++;
           if(simulation.conflict)m.conflicts++;
@@ -162,7 +202,7 @@ export class TemporalUses{
         steps=program.steps.slice(program.index);
         if(steps.length>left){this.abandon();return}
         input=steps[0];arrival=program.arrivals[program.index];question='interleave';
-        extra={uses:program.uses.filter(t=>t.index>=program.index).map(t=>({...t.relation,after:t.index-program.index}))};
+        extra={...program.interest&&{interest:program.interest},uses:program.uses.filter(t=>t.index>=program.index).map(t=>({...t.relation,after:t.index-program.index}))};
       }
     }
     const choice=candidates.get(input);
@@ -263,6 +303,10 @@ export class TemporalUses{
     if(before.start!==after.start&&!move(input))m.shifted++;
     m.verified++;
     if(++this.program.index===this.program.steps.length){
+      if(this.program.interest===after.start){
+        this.active=false;this.program=undefined;
+        return {opportunity:after.start};
+      }
       // A projected terminal observation without public credit rejects
       // this goal interpretation, even when its location was correct.
       if(p.terminal)m.conflicts++;

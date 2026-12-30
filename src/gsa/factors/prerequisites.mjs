@@ -7,6 +7,7 @@ import {Participation} from './participation-experiment.mjs';
 import {TemporalUses} from './temporal-uses.mjs';
 import {PersistentTerms} from './persistent-terms.mjs';
 import {Contexts} from './conditional-means.mjs';
+import {newParticipants} from './acquisition-roles.mjs';
 import {Acquisition} from './instrument-discovery.mjs';
 import {opKey} from './effects.mjs';
 import {at,key,move,unit} from './scene.mjs';
@@ -18,14 +19,16 @@ const equal=(a,b)=>a.length===b.length&&a.every((t,i)=>t===b[i]);
 const changes=steps=>steps.filter(k=>typeof k==='string');
 const physical=(plan,actual)=>actual(plan.command,plan);
 export class Prerequisites{
-  constructor({counts=prerequisiteCounts(),probe=true,compose=true,visit=false,rebind=false,reuse=false,acquisition,substitution,imagine,avoidRepeat,checkCalibration=false,checkPersistence=false,checkHistory=false,temporal,timing,participation,support,sharing,resurvey,domains,adopt,simultaneous}={}){
+  constructor({counts=prerequisiteCounts(),probe=true,compose=true,visit=false,rebind=false,reuse=false,acquisition,substitution,imagine,avoidRepeat,checkCalibration=false,checkPersistence=false,checkHistory=false,temporal,timing,participation,support,sharing,resurvey,domains,adopt,simultaneous,appearance,renew,trackVisits}={}){
+    this.trackVisits=trackVisits;
+    this.renew=renew;
     if(domains)this.domains=new Boundaries(domains,{adopt});
     if(support){this.supply=new MovingSupport(support,sharing);this.resurvey=resurvey}
     if(participation)this.participation=new Participation(participation);
     if(temporal)this.temporal=new TemporalUses(temporal,timing);
     if(checkHistory)this.unique=new PersistentTerms();
     if(substitution)this.contexts=new Contexts(substitution,{imagine,avoidRepeat,simultaneous});
-    if(visit||rebind){this.acquisition=new Acquisition(acquisition);this.visit=visit;this.rebind=rebind}
+    if(visit||rebind){this.acquisition=new Acquisition(acquisition,appearance?newParticipants:undefined);this.visit=visit;this.rebind=rebind}
     Object.assign(this,{counts,probe,compose,reuse,checkCalibration,checkPersistence});this.boundary();
   }
   boundary(){
@@ -84,8 +87,9 @@ export class Prerequisites{
       control=tests[0];
       if(!control){
         if(!this.visit||!this.links.size)return;
-        if(this.resurvey&&this.supply?.completedInquiry&&this.temporal?.reconsider(
-            scene,binding,this.participation.lesson,this.supply,this.contexts?.inactive)){
+        const reconsider=this.resurvey&&this.supply?.completedInquiry&&this.temporal?.reconsider(
+            scene,binding,this.participation.lesson,this.supply,this.contexts?.inactive);
+        if(reconsider||this.renew&&this.temporal?.extend(scene,binding,this.acquisition,this.contexts)){
           const offer=this.temporal.decide(scene,binding,field,candidates,menu,links,this.blocked,left,
             opKey(physical(main,actual)),actual);
           if(offer)return offer;
@@ -159,6 +163,13 @@ export class Prerequisites{
     if(this.temporal?.active){
       const change=this.temporal.observe(prior,c,n,credit,over);
       if(change?.blocked)this.blocked.add(change.blocked);
+      if(change?.opportunity&&this.acquisition){
+        const after=refresh(n,this.binding);
+        if(!after)return;
+        this.acquisition.focus=change.opportunity;
+        this.binding=this.acquisition.after(s,n,prior.binding,after,change.opportunity);
+        this.contexts?.arrive(prior.field,change.opportunity,after.field.color);
+      }
       return;
     }
     const asked=pending&&pending.proposal===opKey(c)?pending:undefined;
@@ -226,6 +237,11 @@ export class Prerequisites{
     if(!current.signatures.some(t=>t.role===role))return;
     if(this.contexts&&asked?.means?.index===0){
       const match=this.contexts.confirm(asked.means,role,start,end);
+      if(match&&this.trackVisits&&this.acquisition){
+        // A jump and a direct approach can answer the same question.
+        const updated=this.acquisition.after(s,n,current,binding,end,asked);
+        if(this.rebind)this.binding=updated;
+      }
       if(match)m.verified++;else m.contradicted++;
       return;
     }

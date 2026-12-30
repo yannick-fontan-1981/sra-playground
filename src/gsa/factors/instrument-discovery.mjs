@@ -61,8 +61,8 @@ function previousMark(s,binding,end){
   return !cells.includes(undefined)&&!cells.includes(binding.field.color)&&new Set(cells).size>1;
 }
 export class Acquisition{
-  constructor(counts=acquisitionCounts()){this.counts=counts;this.boundary()}
-  boundary(){this.focus=undefined;this.visited=new Set();this.acquired=new Set();this.tested=new Set()}
+  constructor(counts=acquisitionCounts(),detect=newAlternatives){this.counts=counts;this.detect=detect;this.boundary()}
+  boundary(){this.focus=undefined;this.visited=new Set();this.acquired=new Set();this.tested=new Set();this.extensions=new Set()}
   choose(field,binding,menu,links,blocked,left){
     const q=investigateVisit(field,binding.field.color,menu,links,blocked,left,this.visited,this.focus,this.counts);
     this.focus=q?.id;
@@ -73,10 +73,13 @@ export class Acquisition{
     const mark=previousMark(s,current,end);
     if(end===this.focus||mark&&!this.visited.has(end)){
       this.visited.add(end);this.focus=undefined;this.counts.visits++;
-      const added=newAlternatives(s,n,current);
+      const added=this.detect(s,n,current,binding);
       if(added.length){
         this.counts.novelties+=added.length;
-        for(const item of added)this.acquired.add(item.role);
+        for(const item of added){
+          this.acquired.add(item.role);
+          if(item.revision?.length)this.extensions.add(item.role);
+        }
         return {...binding,channels:binding.channels+added.length,signatures:[...binding.signatures,...added]};
       }
       this.counts.unchanged++;
