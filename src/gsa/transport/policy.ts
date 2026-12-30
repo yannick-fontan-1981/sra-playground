@@ -306,7 +306,10 @@ export class TransportPolicy implements Policy {
         audit?.reject(audit.barrier!, from);
         continue;
       }
-      if (!cfg['transactional-open'] && run.stop(true)) break;
+      if (!cfg['transactional-open'] && run.stop(true)) {
+        a.interrupted = true;
+        break;
+      }
       for (const route of this.routes.enumerate(state, from, f.pull, dist, area, occ)) {
         const { to, dir, walk, occ: used, anchor, side, player, via } = route;
         options.traceCandidate?.(node, { index, from, to, dir, via, anchor });

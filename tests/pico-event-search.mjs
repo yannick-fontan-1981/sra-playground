@@ -30,6 +30,7 @@ test('The FA2 streams alternate with the fixed searches until an independently p
   const { w, stats, route } = solve(1, { 'fa2-lane-solo': true });
   const report = describe('ring', w, { end: 'solved', route, stats });
   const recorder = report.stats.portfolio.fa2;
+  assert.deepEqual([report.stats.stored, recorder.stored], [1024, 2048]);
   assert.deepEqual(
     [report.solved, report.nodes_expanded, recorder.end, recorder.nodes],
     [true, 3071, 'timeout', 2048],

@@ -3,7 +3,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseArgs } from 'node:util';
+import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { boards } from '../src/games/pico/levels.ts';
 import { finish } from '../src/gsa/search-coordinator.ts';
 import { readCollection, readGrid, decodeRoute } from '../src/gsa/transport/collection.ts';
@@ -55,6 +55,55 @@ function summary(level, w, engine, report) {
   ];
 }
 
+// Archived reports allow a stricter check than the small committed table.
+// The clocks of the two processes, heap accounting and timed samples differ.
+// A node improvement still has to occur at the same step with the same score.
+const checked = new Set();
+const tied = [];
+const variable = new Set([
+  'level',
+  'ms',
+  'mem_mb',
+  'tracked_mb',
+  'peak_memory_mb',
+  'tracked_peak_mb',
+  'samples',
+  'nodes_per_sec',
+  'bytes',
+  'memo_mb',
+  'peak_mb',
+]);
+function compareReport(archive, actual, id) {
+  function visit(expected, result, prefix) {
+    for (const [field, value] of Object.entries(expected)) {
+      if (variable.has(field) || field.includes('_ms')) continue;
+      const key = prefix + field;
+      const observed = result?.[field];
+      if (value && typeof value === 'object' && !Array.isArray(value)) {
+        visit(value, observed, key + '.');
+        continue;
+      }
+      checked.add(key);
+      if (key === 'stats.furthest' && value !== observed && !archive.solved) {
+        // The Go recorder breaks ties in map iteration order.
+        const rows = archive.stats.portfolio;
+        const best = Math.max(...Object.values(rows).map((row) => row.progress ?? 0));
+        if (
+          [value, observed].every((name) => Object.hasOwn(rows, name) && (rows[name].progress ?? 0) === best)
+        ) {
+          tied.push([id, value, observed, best]);
+          continue;
+        }
+      }
+      if (value === 0 && observed === undefined) continue; // sparse numeric counters
+      const comparable = (v) => (field === 'improvements' ? v?.map((entry) => entry.slice(1)) : v);
+      if (!isDeepStrictEqual(comparable(value), comparable(observed)))
+        throw Error('Archive differs from TypeScript at ' + key);
+    }
+  }
+  visit(archive, actual, '');
+}
+
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: { suite: { type: 'string' }, collection: { type: 'string' }, reports: { type: 'string' } },
@@ -102,9 +151,14 @@ for (const { name, flags, checks } of suite.profiles) {
         );
         if (diff.length) throw Error(source + ' ' + diff.join(', '));
       };
-      compare('TypeScript', describe(String(level), w, out));
-      if (values.reports)
-        compare('archive', JSON.parse(read(join(values.reports, name + '-' + level + '.json'))));
+      const result = describe(String(level), w, out);
+      compare('TypeScript', result);
+      if (values.reports) {
+        const id = name + '-' + level;
+        const archive = JSON.parse(read(join(values.reports, id + '.json')));
+        compare('archive', archive);
+        compareReport(archive, result, id);
+      }
       ok++;
       if (out.route) solved++;
     } catch (error) {
@@ -116,5 +170,6 @@ for (const { name, flags, checks } of suite.profiles) {
 }
 for (const name of requested) if (!seen.has(name)) throw Error('Unknown profile ' + name);
 if (!runs) throw Error('No runs');
+if (values.reports) console.log({ fields: checked.size, tied });
 console.log({ runs, solved, failures });
 if (failures) process.exitCode = 1;
