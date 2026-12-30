@@ -222,6 +222,34 @@ test('Native command line searches in a worker, replays a solution and flushes b
   assert.equal(bad.stdout, '');
 });
 
+test('CLI watchdogs return a single report for a missing lane or a stalled startup', (t) => {
+  const folder = mkdtempSync(join(tmpdir(), 'transport watchdog '));
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  const path = join(folder, 'sample.xsb');
+  writeFileSync(path, '#######\n#@ $ .#\n#######\n');
+  const script = fileURLToPath(new URL('../scripts/solve-transport.mjs', import.meta.url));
+  for (const hook of ['pre', 'full']) {
+    const result = spawnSync(
+      process.execPath,
+      [script, '-strategy', 'full', '-t', '0.5', '-mem', '128', path],
+      {
+        encoding: 'utf8',
+        timeout: 15000,
+        env: { ...process.env, SOKSOLV_TEST_HANG: hook },
+      },
+    );
+    assert.equal(result.status, 1, result.stderr);
+    const row = JSON.parse(result.stdout);
+    assert.equal(row.level, 'sample-1');
+    assert.equal(row.solved, false);
+    assert.equal(row.reason, hook === 'pre' ? 'timeout (watchdog)' : 'timeout');
+    assert.ok(row.time_ms >= (hook === 'pre' ? 1499 : 749));
+    if (hook === 'full') {
+      assert.equal(row.stats.portfolio.full.end, 'stopped');
+      assert.match(result.stderr, /shutdown: .*\[full\]/);
+    }
+  }
+});
 test('Joined paths preserve the full diagnostic witness and stop play on the first win', () => {
   const w = new World(readGrid(['#######', '#     #', '#@$.  #', '#     #', '#######']));
   const [x] = w.start.boxes;

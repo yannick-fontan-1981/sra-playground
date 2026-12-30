@@ -334,6 +334,7 @@ export class PortfolioState {
       d.resume = {
         bytes,
         remaining: Math.max(0, this.deadline - now),
+        until: performance.timeOrigin + this.deadline,
         letters: this.sharing.take(s.id),
         roots: s.roots,
         full: bank.full(),
