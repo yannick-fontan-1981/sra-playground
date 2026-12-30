@@ -18085,3 +18085,19 @@ Nouvelle opération sur tout ensemble fini. Avant l'action, comparer les ensembl
 Pour cette action, passage de quatre candidats à un avec deux contradictions conservées. [Même test que U608a](evidence/U609a-local.json.gz), mêmes 40 parcours publics. Sur les 3 374 prévisions communes, aucune correction et aucune détérioration. Deux nouvelles prévisions unanimes, toutes deux justes, une sur SS06 et une sur SS03. Le nombre de retours qui ont au moins une explication exacte ne change pas, 3 309 sur 3 545. Le résultat porte donc sur la disponibilité de la prévision. Le coût de son usage en jeu reste à mesurer.
 
 Reproduction par `node scripts/unified/operator-survey.mjs <captures> docs/unified/evidence/U609a-local.json.gz development separate`, 16 tests ciblés avec `memberships`, `common-probe` et `role-ensemble`. Ce changement est facultatif et désactivé dans U608.
+
+<a id="isole-u608"></a>
+### U608k · Faut-il payer une expérience avant de chercher un trajet ?
+
+Le nouveau proposant joue **seul** depuis chaque ouverture native des dix admissions de développement retenues par U606. L'examinateur s'arrête à la première abstention, dépense le budget ordinaire et rejoue intégralement les 40 parcours. Il n'y a ni conseil d'une autre compétence ni remplacement par un geste par défaut. Le programme reçoit l'image, le menu public, le nombre de gestes restant et les retours. Les conditions d'arrêt sont conservées. C'est un diagnostic d'organe. L'autre comparaison avec le pilote entier est traitée séparément, après correction d'une erreur de lecture des réflecteurs sous U608f.
+
+| Rétention des hypothèses locales | Recherche préalable d'expérience | Niveaux / 80 | Gestes | États de trajet développés | Simulations de sonde | CPU du processus en s |
+|---|---|---:|---:|---:|---:|---:|
+| Non | Non | 1 | 64 | 349 020 | 0 | 8,50 |
+| Non | Oui | 1 | 189 | 316 349 | 39 654 | 9,25 |
+| Oui | Non | **13** | 578 | 403 030 | 0 | 12,39 |
+| Oui | Oui | 11 | 614 | 116 997 | 20 634 | 7,42 |
+
+Les quatre bras conservent les mesures du terrain et les tentatives déjà faites. L'oubli ne porte que sur la réduction des hypothèses de couplage du participant. Sans recherche dédiée, la réalisation d'un projet conjectural peut elle-même séparer ces hypothèses. Avec rétention, SS03 et SS04 atteignent 6 et 5 niveaux dans les deux conditions. En apprenant sur le trajet, le proposant obtient en plus le premier niveau de SS05 et de SS08. L'interaction de −2 niveaux est une interférence. Le bénéfice de 12 niveaux de la rétention sans recherche dédiée porte sur un ensemble de développement. L'enquête préalable dépense moins de développements de trajet mais elle perd deux niveaux. Aucune conclusion générale sur la vitesse à partir d'une seule mesure. Aucun jeu terminé.
+
+[Quarante parcours, 1 445 commandes rejouées et questions avant retour](evidence/U608k-isolated.json.gz). Reproduction par `node scripts/unified/isolated-roles.mjs <sortie.json.gz>` et contrôle par `node --test tests/unified/isolated-roles.test.mjs`. Priorité à une enquête déclenchée par une impasse qui change les projets possibles ou par une conséquence coûteuse du prochain geste.
