@@ -352,6 +352,7 @@ export function configuration(policy){
     journeys:!!checkpoint.journeys&&!cut.includes('journeys'),
     sampleLaws:!!checkpoint.sampleLaws&&!cut.includes('samples'),
     vectorLaws:!!checkpoint.vectorLaws&&!cut.includes('vectors'),
+    ...checkpoint.exclusive&&!cut.includes('exclusive')&&{exclusive:{prefer:!cut.includes('rankproof')}},
     networkLaws:!!checkpoint.networkLaws&&!cut.includes('compoundlimits'),
     visitLaws:!!checkpoint.visitLaws&&!cut.includes('accesslaws'),
     roundLaws:!!checkpoint.roundLaws&&!cut.includes('rounds'),

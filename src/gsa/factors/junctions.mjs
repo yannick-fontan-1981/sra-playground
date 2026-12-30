@@ -6,6 +6,7 @@ import {total as full} from './collections.mjs';
 import {meshes} from './mesh.mjs';
 import {by} from './scene.mjs';
 import {solve,minimize} from './balance.mjs';
+import {reservePrefixes} from './reserved-prefixes.mjs';
 import {prefixDomain,marginalPlan,marginTotals} from './marginal-plan.mjs';
 import {cornerFocus,viaFocus} from './propagation.mjs';
 import {closure,spin,conduit,operate,delta,reading,feedback} from './propagation.mjs';
@@ -129,7 +130,7 @@ function margins(s,g,axis){
   return bands;
 }
 
-export function branches(s,g,{sides,ports,leaks,mass},left,observe=false,widen=false){
+export function branches(s,g,{sides,ports,leaks,mass},left,observe=false,widen=false,exclusive){
   if(leaks||ports.some(a=>full(a)>2))return;
   const domains=[];
   for(const path of closure(sides,ports).groups){
@@ -157,10 +158,15 @@ export function branches(s,g,{sides,ports,leaks,mass},left,observe=false,widen=f
     const x=horizontal.quota,y=vertical.quota;
     if(!marginTotals([x,y]).possible)continue;
     const limits=x.concat(y).map(k=>[k]);
-    const result=widen?marginalPlan(domains,limits,left):solve(domains,[...limits,[0,left]]);
+    const reduced=widen&&exclusive?reservePrefixes(domains,g.coord,x,y,exclusive):undefined;
+    if(reduced?.impossible)continue;
+    const result=widen?marginalPlan(reduced?.open??domains,limits,left):solve(domains,[...limits,[0,left]]);
     if(!result?.choice)continue;
     const {choice,nodes,reductions,balances}=result;
-    const steps=choice.flatMap(({prefix})=>{
+    const priority=reduced?.proof.priority;
+    const order=choice.slice();
+    if(priority)order.unshift(...order.splice(priority.k,1));
+    const steps=order.flatMap(({prefix})=>{
       if(!prefix.length)return [];
       const i=prefix.at(-1),{p,bbox}=g.cells[i];
       return [{command:{d:6,p},to:i,box:bbox,sites:prefix.map(j=>g.cells[j].p)}];
@@ -169,7 +175,7 @@ export function branches(s,g,{sides,ports,leaks,mass},left,observe=false,widen=f
       ...observe&&{structure:{x,y,paths:domains.map(a=>a.at(-1).prefix),
         marks:horizontal.points.concat(vertical.points)}},proof:{
       law:'marginals',box:g.box,step:g.step,x,y,chains:domains.length,nodes,reductions,balances,
-      ...widen&&{margins:result.proof}}};
+      ...reduced&&{exclusive:reduced.proof},...widen&&{margins:result.proof}}};
   }
 }
 
@@ -214,7 +220,8 @@ export function proposals(s,menu,left,options={}){
       out.push(p);
     };
     if(!options.noMargins){
-      add(branches(s,g,net,left,enabled,widen));
+      add(branches(s,g,net,left,enabled,widen,
+        options.exclusive&&{prefer:options.exclusive.prefer&&menu.includes(6)&&enabled}));
     }
     if(!options.noPortAgreement){
       for(const sense of [1,-1]){

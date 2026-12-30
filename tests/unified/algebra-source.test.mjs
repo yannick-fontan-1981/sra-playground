@@ -8,10 +8,10 @@ test('only named executables from the nested variation directory enter the auton
   for(const name of ['program.json','report.mjs','answers.mjs','../case.mjs','pulse.mjs?query','core.mjs/x']){
     assert.equal(algebraSource('gsa/factors/variations/'+name),false);
   }
-  for(const name of ['game.mjs','gsa/factors/data.json','scripts/unified/harness.mjs','gsa/teacher.mjs',
+  for(const name of ['gsa/transport/observed.ts','gsa/transport/world.ts','gsa/exclusive-resources.ts?fixture','game.mjs','gsa/factors/data.json','scripts/unified/harness.mjs','gsa/teacher.mjs',
     'logos-engine/v6-native-runtime.ts','sic/agent.mjs','gsa/factors/other/order.mjs','gsa/factors/Agent.mjs'])
     assert.equal(algebraSource(name),false);
-  for(const name of ['gsa/factors/agent.mjs','gsa/factors/finite-relations.mjs',
+  for(const name of ['gsa/exclusive-resources.ts','gsa/incidence-capacity.ts','gsa/factors/agent.mjs','gsa/factors/finite-relations.mjs',
     'logos-engine/v6-native-observer.ts','gsa/world-schema.mjs'])assert.equal(algebraSource(name),true);
 });
 

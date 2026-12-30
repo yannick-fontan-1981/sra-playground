@@ -9,4 +9,7 @@ const experiments=new Set([
   'composition','decomposition','conditionality','temporality','variability',
   'controllability','scale','transposition','recursion'
 ].map(name=>'gsa/factors/variations/'+name+'.mjs'));
-export const algebraSource=path=>typeof path==='string'&&(common.test(path)||experiments.has(path));
+// Pure finite relations only. Neither a transport world nor a game
+// reader may enter the isolated pilot via these TypeScript modules.
+const assignments=new Set(['gsa/exclusive-resources.ts','gsa/incidence-capacity.ts']);
+export const algebraSource=path=>typeof path==='string'&&(common.test(path)||experiments.has(path)||assignments.has(path));

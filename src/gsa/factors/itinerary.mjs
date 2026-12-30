@@ -1,8 +1,9 @@
+import {reserveRoute} from './reserved-route.mjs';
 import {obligations} from './continuations.mjs';
 // Path relations use local vertex indices. An edge may be a movement,
 // a click, or a change of one coordinate of a product. The only actions
 // returned are projections of edges, not their internal indices.
-export function tour({edges,start,goal,required=[],limit=edges.length,budget=80000,propagate=false}){
+export function tour({edges,start,goal,required=[],limit=edges.length,budget=80000,propagate=false,exclusive}){
   if(!edges[start]||goal!=null&&!edges[goal]||limit<0)return;
   const all=new Set(required);
   all.delete(start);
@@ -30,6 +31,7 @@ export function tour({edges,start,goal,required=[],limit=edges.length,budget=800
   for(let i=0;i<n;i++)for(const e of edges[i])inward[e.to].push(i);
   let cuts=0,eliminations=0,forced=0;
   const coverage=propagate&&goal!=null&&all.size===edges.length-1;
+  const audit=coverage&&exclusive?{checks:0,blocked:0,refused:0,forced:0,ranked:0}:undefined;
   function remaining(i){
     const reachable=new Set([i]);
     for(const j of reachable){
@@ -58,7 +60,34 @@ export function tour({edges,start,goal,required=[],limit=edges.length,budget=800
       if(inferred?.successor!=null)forced++;
     }
     const options=edges[i].filter(e=>!seen.has(e.to)&&(!need.length||e.to===need[0])&&(!inferred||inferred.options.includes(e.to)));
-    const score=e=>edges[e.to].filter(t=>!seen.has(t.to)).length;
+    let ranked=edges;
+    if(audit&&options.length>1){
+      const proof=reserveRoute(edges,i,goal,all);
+      if(proof){
+        audit.checks++;
+        if(proof.impossible){
+          audit.blocked++;
+          audit.cut??={at:i,...proof.impossible};
+          return false;
+        }
+        audit.refused+=proof.refused;
+        if(proof.example)audit.example??={at:i,...proof.example};
+        if(proof.refused){
+          const refined=obligations(proof.supported,i,goal,all);
+          if(refined?.impossible){audit.blocked++;return false}
+          const allowed=new Set(refined.options);
+          for(let j=options.length-1;j>=0;j--)if(!allowed.has(options[j].to))options.splice(j,1);
+          if(options.length===1)audit.forced++;
+          if(exclusive.prefer)ranked=proof.supported;
+        }
+      }
+    }
+    const score=e=>ranked[e.to].filter(t=>!seen.has(t.to)).length;
+    if(ranked!==edges&&options.length>1){
+      const cheapest=options.slice().sort((a,b)=>edges[a.to].filter(t=>!seen.has(t.to)).length-
+        edges[b.to].filter(t=>!seen.has(t.to)).length)[0];
+      if(options.some(e=>score(e)<score(cheapest)))audit.ranked++;
+    }
     options.sort((a,b)=>score(a)-score(b));
     for(const e of options){
       const wanted=all.delete(e.to);
@@ -70,7 +99,7 @@ export function tour({edges,start,goal,required=[],limit=edges.length,budget=800
     }
     return false;
   }
-  if(solve(start))return {path,expanded,cuts,...coverage&&{eliminations,forced}};
+  if(solve(start))return {path,expanded,cuts,...coverage&&{eliminations,forced},...audit&&{exclusive:audit}};
 }
 
 // Direction is read from the imbalance of ink on the two sides of a
