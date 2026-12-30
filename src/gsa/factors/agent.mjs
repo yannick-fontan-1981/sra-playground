@@ -8,6 +8,7 @@ import {PreferenceRecall} from './preference-recall.mjs';
 import {boundaryCounts} from './domain-transfer.mjs';
 import {supportCounts} from './participant-support.mjs';
 import {participationCounts} from './participation-experiment.mjs';
+import {instrumentCounts} from './instrument-conditions.mjs';
 import {temporalCounts} from './temporal-uses.mjs';
 import {substitutionCounts} from './conditional-means.mjs';
 import {acquisitionCounts} from './instrument-discovery.mjs';
@@ -385,6 +386,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    compareContacts:!!checkpoint.compareContacts&&!cut.includes('comparecontacts'),
+    discriminateAxes:!!checkpoint.discriminateAxes&&!cut.includes('discriminateaxes'),
     knownControls:!!checkpoint.knownControls&&!cut.includes('knowncontrols'),
     variablePartners:!!checkpoint.variablePartners&&!cut.includes('variablepartners'),
     moreQuestions:!!checkpoint.moreQuestions&&!cut.includes('morequestions'),
@@ -699,6 +702,8 @@ export class Reasoner{
       support:options.projectSupport&&(this.stats.projectedSupport=supportCounts()),
       sharing:{coupled:options.usePartner,substitution:options.joinTransfers,retain:!options.forgetVisit},
       participation:options.participantTrial&&(this.stats.participation=participationCounts()),
+      instruments:options.compareContacts&&(this.stats.instruments=instrumentCounts()),
+      discriminate:options.discriminateAxes,
       temporal:options.trackPeriods&&(this.stats.temporal=temporalCounts()),
       timing:{relations:options.variablePartners,distinct:options.knownControls,informative:options.moreQuestions,
         group:options.groupSubjects,scopeBlocks:options.scopeBlocks,reclassify:options.keepMembership,other:options.testPeers,compose:options.composePeriods,induce:options.inferMaterial},
