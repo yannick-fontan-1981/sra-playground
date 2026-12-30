@@ -17559,3 +17559,8 @@ Les [neuf essais natifs](evidence/U594q-checked.json.gz) sur [8c476a643](https:/
 Au naturel, la lecture autonome s'ouvre quatre fois. Sur les 18 retours utilisables, 5 prévisions exactes, 3 réfutations et 10 prévisions incomplètes. La compétence qui pourrait décider ne reçoit jamais la main avec cette information. Dans les deux diagnostics, ses mesures antérieures accompagnent 9 actes sur DNOI, 5 sur FT09 et 15 sur SYME. Après deux commandes, la perte de deux niveaux sur DNOI est commune aux trois variantes. Elle dépend du moment où l'on retire la méthode, sans effet détectable de la transmission. Ces cinq admissions servent au développement.
 
 Recalcul du [contraste](evidence/U594r-effects.json) avec `node scripts/unified/observer-effects.mjs docs/unified/evidence/U594q-checked.json.gz`. Dix contrôles passent sur la fenêtre d'observation et la comparaison. Le prochain essai devra distinguer une incertitude réellement bloquante, l'enquête qui pourrait la résoudre et l'usage du résultat par le raisonnement qui décide.
+
+<a id="compteur-u594"></a>
+### U594t · Vérifier séparément le pilote et le compteur
+
+Les révisions de `inventory` puis `interventions` ont déplacé deux emplacements mesurés. Une vérification sur la copie propre a détecté les deux empreintes périmées avant le passage instrumenté. Les essais locaux sans compteur et leurs rejeux restent valides. Les deux politiques U593 et U594 seront comparées sur le même commit avec le compteur régénéré. Les 371 adresses des 103 fichiers sont vérifiées par `node scripts/unified/compile-family-spans.mjs`.
