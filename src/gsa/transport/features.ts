@@ -3,7 +3,8 @@ import type { Resolved } from './options.ts';
 import { compare } from './ordering.ts';
 import { bounded, priority, seededRank, type Score, type History, type Queued } from './frontier.ts';
 import type { RouteEnd } from './routes.ts';
-import type { Walk, World } from './world.ts';
+import { RowReach, type Region } from './row-reach.ts';
+import type { World } from './world.ts';
 
 export interface Choice extends RouteEnd, Score {
   index: number;
@@ -67,8 +68,8 @@ export function access(
   index: number,
   to: number,
   dist: Int32Array,
-  before: Walk,
-  after: Walk,
+  before: Region,
+  after: Region,
   occ: Uint8Array,
   pull: boolean,
   record: boolean,
@@ -76,6 +77,7 @@ export function access(
   pinned: boolean,
 ) {
   const from = state.boxes[index]!;
+  if (after instanceof RowReach) return after.access(before, dist, from, to, pull, record, unpacked, pinned);
   const facts: string[] = [];
   const vacated = record && (pinned || (w.goal[from] && !w.goal[to]));
   let explorer = false,

@@ -1,3 +1,4 @@
+import { RowReach } from './row-reach.ts';
 import { PackedProbe } from './packed-region.ts';
 import type { State } from '../push-step.ts';
 import type { ProofTable } from '../deadlock-proofs.ts';
@@ -20,6 +21,7 @@ export class Subsets {
   readonly proofs?: ProofTable;
   private readonly area: Walk;
   private readonly arena?: PackedProbe;
+  private readonly childReach?: RowReach;
   private readonly visit: Walk;
   private readonly used: Uint8Array;
   private readonly cache = new Map<string, number>();
@@ -38,9 +40,10 @@ export class Subsets {
     this.visit = new Walk(g.w);
     this.cap = capacity;
     if (g.w.cells.length <= 64) this.arena = new PackedProbe(g.w);
+    else this.childReach = RowReach.create(g.w);
   }
   get bytes() {
-    return this.cache.size * 160 + this.pairs.size * 56;
+    return this.cache.size * 160 + this.pairs.size * 56 + (this.arena?.bytes ?? this.childReach?.bytes ?? 0);
   }
   search(boxes: readonly number[], player: number, limit = 1000): Probe {
     const w = this.w;
@@ -96,13 +99,18 @@ export class Subsets {
       for (const p of items) missing += 1 - w.goal[p]!;
       for (let i = 0; i < items.length; i++) {
         const p = items[i]!;
+        if (this.childReach) {
+          occ[p] = 0;
+          this.childReach.prepare(occ);
+          occ[p] = 1;
+        }
         for (let d = 0; d < w.degree; d++) {
           const q = w.next(p, d);
           if (q < 0 || occ[q] || dist[q]! < 0 || !area.has(w.back(p, d))) continue;
           if (missing === 1 && !w.goal[p] && w.goal[q]) return { dead: false, cost: depth };
           occ[p] = 0;
           occ[q] = 1;
-          const anchor = walk.visit(p, occ).anchor;
+          const anchor = this.childReach ? this.childReach.visit(p, q).anchor : walk.visit(p, occ).anchor;
           occ[q] = 0;
           occ[p] = 1;
           const after = items.slice();

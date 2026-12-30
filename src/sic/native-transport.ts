@@ -1,117 +1,72 @@
-import { finish, type Report } from '../gsa/search-coordinator.ts';
-import type { PushSpace } from '../gsa/push-portfolio.ts';
-import type { State } from '../gsa/push-step.ts';
-import { World, observeGraph } from '../gsa/transport/world.ts';
-import { resolveOptions, type Selection } from '../gsa/transport/options.ts';
-import { parallelPortfolio, portfolio, type ParallelOptions } from '../gsa/transport/portfolio.ts';
-import type { Outcome } from '../gsa/transport/run.ts';
-import type { Summary } from '../gsa/transport/portfolio-state.ts';
-import type { Sharing } from '../gsa/transport/sharing.ts';
-import type { MemoryGovernor } from '../gsa/transport/memory.ts';
-import { hasSuppliers, immobilized } from '../gsa/transport/residual.ts';
-import { createTransportPortfolio, type TransportDecision } from './transport-portfolio.ts';
+import { createTransportPortfolio, createTransferFamily, type TransferView } from './transport-portfolio.ts';
+import { searchGraph, searchObserved, type NativeTransportOptions } from '../gsa/transport/observed.ts';
+import { validateProblem, type TransportProblem } from '../gsa/transport/world.ts';
+import type { NativeCommand, NativeRows } from '../logos-engine/v6-native-types.ts';
 
-export interface NativeTransportOptions {
-  experimental?: boolean;
-  settings?: Selection;
-  worker?: ParallelOptions['worker'];
-  signal?: AbortSignal;
-  observe?: (outcome: Outcome) => void;
-}
+export {
+  closedRoot,
+  searchGraph,
+  searchObserved,
+  type NativeTransportOptions,
+} from '../gsa/transport/observed.ts';
 
-function report(out: Outcome): Report {
-  const { extra, details } = out.stats;
-  const memory = details?.memory as ReturnType<MemoryGovernor['report']>;
-  const exchange = details?.exchange as Sharing['stats'];
-  const results = Object.values(details?.portfolio as Record<string, Summary>);
+/** An observer supplies only the current vertices and controls. In
+ * particular, it has no way to hand a solution or a future state to the
+ * planner. A port number is local to this observation. */
+export type NetworkObserver = (
+  rows: NativeRows,
+) => { problem: TransportProblem; commands: readonly NativeCommand[] } | undefined;
+
+function readNetwork(
+  observe: NetworkObserver,
+  rows: NativeRows,
+): (TransferView & { problem: TransportProblem }) | undefined {
+  const result = observe(rows);
+  if (!result) return;
+  const { problem, commands } = result;
+  try {
+    validateProblem(problem);
+  } catch (error) {
+    if (error instanceof RangeError) return;
+    throw error;
+  }
+  const { edges, opposite, goals, start } = problem;
+  if (!goals.length || commands.length !== opposite.length) return;
+  const controls = commands.map((c) =>
+    JSON.stringify([c.action_ref, Object.entries(c.data).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))]),
+  );
+  if (
+    new Set(controls).size !== controls.length ||
+    commands.some((c) => !c.action_ref || Object.values(c.data).some((v) => !Number.isFinite(v)))
+  )
+    return;
+  const layout = JSON.stringify([edges, opposite, goals, controls]);
   return {
-    started: extra.sessions ?? 0,
-    finished: results.filter((x) => x.end !== 'stopped').length,
-    failed: (details?.errors as string[])?.length ?? 0,
-    grants: memory.grants,
-    released: memory.released,
-    peak: memory.peak,
-    forwarded: exchange.forwarded,
-    timeouts: results.filter((x) => x.end === 'timeout').length,
-    proofsSent: exchange.proofs,
-    proofsAccepted: exchange.accepted,
-    proofHits: exchange.hits,
-    proofsRejected: exchange.rejected,
+    layout,
+    problem,
+    start,
+    goals,
+    commands,
+    solved: (s) => s.boxes.every((p) => goals.includes(p)),
+    step(s, id) {
+      const d = id - 1;
+      const player = edges[s.player]![d]!;
+      if (player < 0) return s;
+      if (!s.boxes.includes(player)) return { player, boxes: s.boxes };
+      const target = edges[player]![d]!;
+      if (target < 0 || s.boxes.includes(target)) return s;
+      return { player, boxes: s.boxes.map((p) => (p === player ? target : p)) };
+    },
   };
 }
 
-/** Independent closure check, used only after the strategies found no
- * witness. A cutoff, a rejected move or a heuristic failure is inconclusive. */
-export function closedRoot(w: World, limit: number, stopped?: () => boolean) {
-  const stack = [w.start],
-    seen = new Set([w.key(w.start)]);
-  let expanded = 0;
-  for (const s of stack) {
-    if (stopped?.() || expanded >= limit || w.solved(s.boxes)) return;
-    expanded++;
-    for (const { state } of w.steps(s)) {
-      const k = w.key(state);
-      if (seen.has(k)) continue;
-      if (seen.size >= limit) return;
-      seen.add(k);
-      stack.push(state);
-    }
-  }
-  return { deadlock: 'closed-component', expanded };
-}
-
-export async function searchObserved(
-  scene: PushSpace,
-  start: State,
-  remaining: number,
-  options: NativeTransportOptions = {},
-): Promise<TransportDecision | undefined> {
-  if (remaining < 1 || scene.solved(start) || options.signal?.aborted) return;
-  const cfg = resolveOptions({
-    mem: 512,
-    procs: Math.min(3, globalThis.navigator?.hardwareConcurrency || 3),
-    nodes: 48000,
-    t: 90,
-    ...options.settings,
-    ...(options.experimental ? { strategy: 'fa2', 'fa2-lane-solo': true } : {}),
-  });
-  const problem = observeGraph(scene, start);
-  let w: World;
-  try {
-    w = new World(problem, cfg['close-holes']);
-  } catch (error) {
-    if (error instanceof Error && error.message === 'Unsatisfiable detached component')
-      return { deadlock: 'detached', expanded: 0 };
-    throw error;
-  }
-  if (immobilized(w, w.start, cfg).misplaced) return { deadlock: 'frozen', expanded: 0 };
-  if (!hasSuppliers(w, w.start.boxes, w.goals, [])) return { deadlock: 'missing-supplier', expanded: 0 };
-  const worker =
-    options.worker ??
-    (typeof Worker === 'undefined'
-      ? undefined
-      : () => new Worker(new URL('../gsa/transport/browser-worker.ts', import.meta.url), { type: 'module' }));
-  const opts = { signal: options.signal, maxCommands: remaining, ceiling: cfg.nodes || undefined };
-  const out = worker ? await parallelPortfolio(w, cfg, { ...opts, worker }) : finish(portfolio(w, cfg, opts));
-  options.observe?.(out);
-  if (options.signal?.aborted || out.end === 'canceled') return;
-  if (!out.route) {
-    if (out.end === 'observed' || out.end === 'memory') return;
-    return closedRoot(w, Math.min(cfg.nodes || 8192, 8192), () => !!options.signal?.aborted);
-  }
-  // A valid graph route must also execute under the public transition API.
-  let s = start;
-  for (const id of out.route.commands) {
-    const next = scene.step(s, id);
-    if (next === s || scene.solved(s)) return;
-    s = next;
-  }
-  if (!scene.solved(s) || out.route.commands.length > remaining) return;
-  const winner = out.stats.details?.winner ?? out.stats.engine;
-  return { moves: out.route.commands, strategy: 'transport/' + winner, workers: report(out) };
-}
-
-export function nativeTransport(options: NativeTransportOptions = {}) {
+export function nativeTransport(options: NativeTransportOptions & { network?: NetworkObserver } = {}) {
+  const observe = options.network;
+  if (observe)
+    return createTransferFamily(
+      (rows) => readNetwork(observe, rows),
+      (scene, remaining) => searchGraph(scene.problem, remaining, options),
+    );
   return createTransportPortfolio(
     (scene, remaining) => searchObserved(scene, scene.start, remaining, options),
     true,

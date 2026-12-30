@@ -1,6 +1,7 @@
 import { branchRegions } from './articulation.ts';
 import type { State } from '../push-step.ts';
-import { Walk, type World } from './world.ts';
+import type { Region } from './row-reach.ts';
+import type { World } from './world.ts';
 import type { Run } from './run.ts';
 import { Routes, replaced, type RouteEnd } from './routes.ts';
 import { forwardAssignment, relaxedDistances } from './distances.ts';
@@ -76,7 +77,7 @@ export class EventPolicy {
     }
     return map[b]! >= 0;
   }
-  private mobility(boxes: number[], walk: Walk) {
+  private mobility(boxes: number[], walk: Region) {
     const { w } = this;
     if (this.run.cfg['fa2-lastkey'] === 'dist') return boxes.reduce((n, b) => n + this.dist[b]!, 0);
     let count = 0;
@@ -86,7 +87,7 @@ export class EventPolicy {
   private score(
     boxes: number[],
     occ: Uint8Array,
-    walk: Walk,
+    walk: Region,
     hot: number,
     gated?: ReturnType<Hall['parent']>,
     i = -1,
@@ -131,7 +132,7 @@ export class EventPolicy {
       );
     return rank;
   }
-  private explores(state: State, b: number, before: Walk, after: Walk, occ: Uint8Array) {
+  private explores(state: State, b: number, before: Region, after: Region, occ: Uint8Array) {
     const { w } = this;
     for (const p of state.boxes)
       if (p !== b)
@@ -185,7 +186,7 @@ export class EventPolicy {
           gate,
           index,
           changed?.child(end.occ, from, to),
-          nextRegions(end.occ, from, to),
+          nextRegions(end.occ, from, to, walk),
         );
         const explores =
           cfg['fa2-explorer'] &&

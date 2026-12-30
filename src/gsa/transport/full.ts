@@ -1,3 +1,4 @@
+import { RowReach } from './row-reach.ts';
 import type { State } from '../push-step.ts';
 import { forwardAssignment } from './distances.ts';
 import { Geometry, Locks, sideAccess } from './geometry.ts';
@@ -55,6 +56,7 @@ export function* full(w: World, cfg: Resolved, trial: Trial = {}): Session {
   }
   const walk = new Walk(w),
     normalize = new Walk(w),
+    rows = RowReach.create(w),
     regionWalk = new Walk(w);
   const global = new LexQueue<number>();
   const bins = Array.from({ length: 16 * (w.goals.length + 1) }, () => new LexQueue<number>());
@@ -67,7 +69,12 @@ export function* full(w: World, cfg: Resolved, trial: Trial = {}): Session {
     moves = 0,
     queued = 0;
   const bytes = () =>
-    nodes.length * (384 + w.goals.length * 16) + moves * 176 + queued * 152 + local.bytes + w.size * 128;
+    nodes.length * (384 + w.goals.length * 16) +
+    moves * 176 +
+    queued * 152 +
+    local.bytes +
+    (rows?.bytes ?? 0) +
+    w.size * 128;
   function path(id: number) {
     const commands: Shift[] = [];
     for (let i = id; i >= 0; i = nodes[i]!.parent) {
@@ -122,7 +129,7 @@ export function* full(w: World, cfg: Resolved, trial: Trial = {}): Session {
     r?: number,
   ) {
     const occ = w.mask(boxes);
-    const player = normalize.visit(at, occ).anchor;
+    const player = rows ? rows.normalize(at, boxes) : normalize.visit(at, occ).anchor;
     const key = canonicalKey(boxes, player);
     const old = seen.get(key);
     const depth = (parent < 0 ? 0 : nodes[parent]!.depth) + via.length;
@@ -141,7 +148,7 @@ export function* full(w: World, cfg: Resolved, trial: Trial = {}): Session {
       return;
     }
     const id = nodes.length,
-      parts = r ?? regions(occ);
+      parts = r ?? rows?.regions() ?? regions(occ);
     seen.set(key, id);
     contacts?.record(id, { boxes, player });
     trial.trace?.stored('F-full', { boxes, player });

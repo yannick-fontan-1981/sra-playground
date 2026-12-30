@@ -2692,7 +2692,9 @@ function hasNextLevel(current: GameObservation): boolean {
 
 const updatePlanner = bindPlanner(element<HTMLButtonElement>('#pico-solve'),element('#pico-status'),
   () => mode === 'manual' && ready() && selectedGame.code === 'PICO' ? observation : null,
-  action => run(() => runtime.action(action), {action}));
+  action => run(() => runtime.action(action), {action}),
+  control => run(() => control === 'undo' ? runtime.undo() : runtime.reset(), {control}),
+  experimentalTransport === true);
 
 function updateInterface(): void {
   const enabled = ready() && mode === 'manual';

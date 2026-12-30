@@ -1,3 +1,4 @@
+import type { Region } from './row-reach.ts';
 import { Walk, type World } from './world.ts';
 import type { Geometry } from './geometry.ts';
 import { inward } from './packing.ts';
@@ -220,7 +221,7 @@ export function cutCorridors(w: World) {
     const record = { a, b, line, goals: line.filter((p) => w.goal[p]).length };
     for (const p of line) rows.set(p, record);
   }
-  function blocked(occ: Uint8Array, t: number, walk: Walk) {
+  function blocked(occ: Uint8Array, t: number, walk: Region) {
     const cut = rows.get(t);
     if (!cut) return false;
     const { a, b, line, goals } = cut;
