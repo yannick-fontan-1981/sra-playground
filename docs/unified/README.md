@@ -17243,3 +17243,23 @@ Les quatre éditions repartent du niveau un de THER, ZIPP et HANO avec le même 
 Sur THER, les réservations de ressources déplacent le premier clic de (21, 49) à (35, 35) avec ou sans reprise de plan. Aucun changement de gestes sur ZIPP et HANO. Les mesures internes de HT15 restent dans [leur rapport](transport/README.md). Cet essai ne réestime pas leurs économies de calcul. Les trois jeux sont connus. Aucun gain de résolution ni transfert indépendant sur ces données.
 
 Pour reproduire le contrôle après les quatre passages du [protocole](evidence/U587a-protocol.json), placer les sorties des quatre pilotes dans `diag-U587b` à `diag-U587e`, dans l'ordre témoin, transport, reprise, ensemble. Lancer `node scripts/unified/transport-convergence.mjs <racine> <rapport.json> crossed`. Le programme refuse un changement de SHA, de mémoire entre bras, de signature initiale, de parcours ou de résultat de rejeu.
+
+<a id="effet-u585"></a>
+### U585a–d · Former une intention avant la première victoire
+
+[Question et bornes](evidence/U585a-protocol.json) · [Modèle](../../src/gsa/factors/local-achievements.mjs) · [Propositions](evidence/U585b-proposals.json.gz) · [Interventions](evidence/U585c-interventions.json.gz) · [Contre-exemples](../../tests/unified/local-achievements.test.mjs).
+
+**Forme préparée.** Une opération locale peut modifier un membre d'un ensemble et préserver les autres. Les membres restants deviennent des sujets d'enquête. Une disparition peut être une occultation, un déplacement ou une évolution indépendante. Un événement à distance, plusieurs disparitions ou le retour d'un membre peuvent invalider la règle.
+
+**Construction en situation.** L'agent infère l'ensemble, le point d'application ou l'arrivée du mobile, le décalage et les membres encore présents à partir du seul préfixe depuis l'ouverture ou la restauration. Il ne voit ni la commande suivante, ni une victoire future. Il essaie aussi l'équivalence de forme ou de matière quand plusieurs apparences distinctes sont intervenues. Le dispositif est passif sur les 60 parcours U573f. Le premier choix par condition et par niveau est gelé, puis joué depuis l'état natif original, avec un geste concurrent de même coût. Les options se recouvrent, leurs effectifs ne s'ajoutent pas.
+
+| Condition | Niveaux avec proposition | Dont premier niveau | Écart avec le témoin | Effet prévu visible | Paires en faveur / observables | Niveaux terminés au geste |
+|---|---:|---:|---:|---:|---:|---:|
+| Deux exemples, premier candidat | 55 | 5 | 41 | 37/49 | 35/47 | 1 |
+| Un exemple, premier candidat | 120 | 17 | 85 | 57/95 | 57/95 | 2 |
+| Deux exemples, commande unique | 23 | 4 | 9 | 13/16 | 13/16 | 3 |
+| Un exemple, commande unique | 60 | 10 | 33 | 17/35 | 17/35 | 4 |
+
+**Limite révélée.** Sur les 41 propositions divergentes de la première ligne, 25 des 37 paires observables produisent le changement local seulement avec le geste proposé. Aucune paire en sens inverse. Aucun de ces 41 gestes ne termine le niveau, alors que deux commandes concurrentes le terminent. Un saut de niveau ou une occultation ne valide jamais la prévision visuelle. L'existence d'une action efficace sur un objet ne suffit donc pas à décider de son opportunité, de l'ordre ou de l'état final voulu. La sélection du premier candidat est un témoin faible. Aucune promotion.
+
+**Reproduction.** `node scripts/unified/achievement-study.mjs <captures-U577> <propositions.json.gz>`, puis `node scripts/unified/achievement-native.mjs <panel-U573f> <propositions.json.gz> <interventions.json.gz>`. Les 207 interventions distinctes concernent 34 admissions. Le banc a effectué 414 essais avec témoins, 396 restaurations vérifiées sur 400 tentatives d’annulation et 18 reconstructions, pour 9 055 commandes avec les préfixes et les vérifications. Les 34 parcours ont de nouveau atteint la victoire. Les 712 tests ciblés passent, dont six sur l'hypothèse locale. Aucun gain de résolution autonome ni preuve indépendante. La mise en situation d'un trajet et l'exploitation du résultat sur plusieurs gestes restent à éprouver.
