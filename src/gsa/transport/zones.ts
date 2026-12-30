@@ -168,7 +168,15 @@ export class DeadZones {
     const test = (zone: Zone) => {
       const { loads, area } = zone;
       if (loads.length > 32000 || !loads.some((b) => !w.goal[b])) return false;
-      const walls = permanent.filter((p) => area[p] || this.g.ring[p]!.some((y) => area[y]));
+      // A fixed support can be two cells away across a wall. The wall
+      // belongs to the geometric halo, even when it is absent from the
+      // walk graph. Also keep the neighbours of any extended loads.
+      const walls = permanent.filter(
+        (p) =>
+          area[p] ||
+          this.g.ring[p]!.some((y) => area[y]) ||
+          (w.stride && zone.cells.some((x) => this.g.near[x]!.includes(p))),
+      );
       return this.probe(zone, walls, anchor, limit);
     };
     for (const i of ids) {
