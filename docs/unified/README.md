@@ -14060,3 +14060,28 @@ Le réexamen suffit à franchir le niveau dans ce contrôle. Le souvenir de la q
 |Plafond constaté après les essais|210|71|13|
 
 Les fractions représentent l'espérance à égalité de score. Chaque colonne utilise son propre apprentissage. Ce ne sont pas des crédits obtenus lors d'une partie autonome. Le premier candidat garde une avance sur le critère d'ordre. La meilleure sélection d'activations par rapport au choix uniforme provient des menus mixtes en agrégé. Sur le crédit les arbres ne distinguent aucun candidat. Le résultat motivant le prochain essai est l'écart entre **prédire que la commande devient active** et **prédire ce que l'on pourra faire grâce à elle**. Mesurer notamment la conservation des acquisitions et l'accès à une nouvelle situation en séparant les retours exacts.
+
+<a id="prevoir-un-contact"></a>
+### U436a–d · Pouvoir faire quelque chose et prévoir ce que cela permet
+
+**[Protocole enregistré](evidence/U436a-protocol.json)** et [données natives](evidence/U436b-uses.json.gz). [Le second essai](evidence/U436b-uses.json) prélève la situation juste avant le dernier geste et une situation plus tôt quand elle existe, aux deux premiers niveaux des 60 professeurs. Le niveau, la position dans le trajet, l'identité du jeu et le prochain geste du pilote ne sont pas transmis au sélecteur. Le préfixe et B proviennent d'une réussite. A est proposé avec les images avant et après B. Chaque paire est jouée dans les deux ordres depuis un nouveau départ. Les préfixes contenant un geste hôte ne sont pas reproduits par ce banc. Sur 229 situations demandées, **223 dans 59 jeux** sont exploitées, dont 117 juste avant un crédit. 3 792 départs, 84 404 gestes, 1 896 paires, quatre comparaisons d'ordre incomplètes. Les données apprises proviennent de 39 à 54 donneurs hors groupe.
+
+**[Projection des relations](../../src/gsa/factors/projected-relations.mjs).** Si B a déplacé un objet dans la direction demandée, reporter cette unité sur les autres directions. Distinguer retour, maintien du support, arrivée au contact, correspondance des formes, rapprochement et éloignement. Si A est un clic, distinguer notamment une adresse nouvellement disponible d'une adresse conservée, un objet apparenté et une arrivée. L'entraînement [porte sur le crédit](../../scripts/unified/credit-use-audit.mjs). Les mêmes choix sont relus sur les autres critères.
+
+|Un geste après B|Crédits attendus sur les 223 situations|Dont 149 positions hors indices U435|Crédits perdus en inversant l'ordre, sur les 223|
+|---|---:|---:|---:|
+|Premier candidat|22|11|18|
+|Uniforme|15,53|11,42|7,50|
+|Répétition de B|36|32|0|
+|Effet observé|34,82|24,77|18,70|
+|Projection seule|23,74|20,53|3,58|
+|Projection et partie du contexte|38,77|29,12|13,54|
+|Plafond après essais|89|66|44|
+
+Le sélecteur combiné fait mieux que la répétition sur 14 jeux, moins bien sur 8, à égalité sur 37. Sur les seules positions hors indices U435, il est derrière la répétition. Il produit aussi 28,77 retours à l'observation précédente contre 12,89 pour la lecture des effets. Les 106 situations plus précoces ne donnent aucun crédit avec le menu d'un seul geste. Ces observations n'autorisent pas une priorité fixe à la projection. [Comparaisons secondaires](evidence/U436c-contrasts.json) en entraînant le même arbre à distinguer des candidats opposés dans une même situation. Le total combiné sur les 149 positions passe à 32,73, celui des 223 est de 38,73. Entraîner directement à retrouver une réactivation sans retour ne donne que 16,92 crédits sur 223. [Détails par choix](evidence/U436c-contrasts.json.gz).
+
+**[Séparer l'énumération du choix](evidence/U436d-clicks.json).** Les 28 fins de niveau où aucun candidat du banc n'obtient de crédit sont toutes des clics, répartis sur 18 jeux. Le point représentatif d'un composant borné rend accessible le clic historique dans 25 des 28 cas. Sur tous les parcours de développement, il le fait dans 2 099 des 2 330 clics et 132 des 157 clics terminaux. Le [classement](../../scripts/unified/click-repertoire.mjs) par aspect et relation au geste précédent retrouve en espérance 19,07 des 157 clics terminaux au premier rang et 63,93 dans les huit premiers. Il en retrouve 7,98 sur les 28 omissions dans les huit premiers. [Relevés](evidence/U436d-clicks.json.gz). La concordance avec le geste historique est un indicateur de rappel. Un choix différent peut également gagner. Ces omissions concernent le menu réduit des expériences, les clics historiques proviennent bien du pilote complet.
+
+**Conséquence pour l'architecture.** Ne pas rétrécir le répertoire en fonction d'un type d'interaction. Partir des relations apprises lors des crédits. Les instancier à nouveau sur les rôles présents, prévoir ce qui manque et produire des actions susceptibles de remplir la condition, y compris un détour ou un changement de l'effet d'un autre geste. Comparer contre la simple continuité d'une commande, puis contre le pilote à compétence inchangée. Le contrôle natif à l'aveugle reste distinct de toutes les mesures de ce tableau.
+
+**[U434z, pilote sans les sélecteurs étudiés ici](evidence/U434z-verdict.json)** sur ce1a277cb. Rejeu masqué de 138 jeux, 61 jeux terminés, 453 niveaux en 16 612 gestes dont 27 annulations et cinq remises à zéro. Par rapport à U431z, 137 résultats inchangés, un niveau gagné sur le seul diagnostic ouvert. Les gains successifs depuis U350p totalisent cinq niveaux sur ce même cas, sans perte. **0/10 nouvelles victoires admissibles.**
