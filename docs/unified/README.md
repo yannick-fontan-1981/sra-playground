@@ -14336,3 +14336,32 @@ Sur 779 comparaisons qui distinguent deux changements de crédit, l’addition d
 **Prochaine hypothèse.** Partir de la différence qui changerait la suite. Conserver les effets détaillés de la première action. Chercher une action susceptible de rendre la distinction observable et utile, comparer au geste courant, prévoir la réponse attendue et celle qui réfuterait le lien, puis contrôler le résultat public. Une diversité accrue de choix n’a de valeur que si les choix répondent mieux au problème. Les actes de développement sont séparés du panel masqué.
 
 **Reproductibilité.** U271a, U272h, U295a et les trois nouveaux registres U448g ont été recalculés et vérifiés. L’ancien rapport interactif reste attaché à U344a, aux 214 couples et au choix historique de 360 000 compositions pour lesquels il possède des mesures. Les 12 nouvelles fiches n’héritent d’aucun de ces résultats. Le registre actif et les commandes de calcul sans archive prennent en compte les 226 entrées pour les variations et les contrôles de liaison.
+
+<a id="apprendre-ce-qui-manque"></a>
+### U449 · Transformer une contradiction en demande de préparation
+
+**Raisonnement proposé.** Si la même description accompagne une progression et un geste intermédiaire, chercher l’information qui manque à cette description. Une correspondance terminale éventuelle fournit d’abord un effet d’intérêt, appris au fil des épisodes. [Le moteur](../../src/gsa/factors/required-observations.mjs) extrait les indices présents lors de la réussite et [cherche](../../src/gsa/factors/requirements.mjs) un ensemble minimal qui écarte les contre-exemples observés. Les indices encore indiscernables restent concurrents. Une mesure absente ne suffit pas à les écarter. Si les épisodes ne partagent aucune explication commune à cette profondeur, des propositions propres à chaque épisode restent possibles. Le second raisonnement demande quelle décision pourrait rendre vraie la condition manquante. Une condition satisfaite ne vaut aucune garantie hors des comparaisons effectuées.
+
+**[Première mesure](evidence/U449b-conditions.json).** [Protocole](evidence/U449a-protocol.json) limité aux 60 réussites historiques. Parmi 400 fins de niveau, les propriétés du geste et de son destinataire écartent les autres gestes observés de l’épisode dans 220 cas. En autorisant les changements produits par la préparation et les relations entre gestes, ce nombre monte à 290. **70 cas supplémentaires répartis sur 36 univers**. Dans ces 70 cas, la plus petite explication combine deux facteurs 51 fois, trois facteurs 18 fois et quatre facteurs une fois. Dans 110 cas, le vocabulaire ou les observations ne suffisent pas. Aucune interruption par le budget de recherche. Ces chiffres décrivent l’ajustement au passé.
+
+**[Pronostic avant une nouvelle action](../../scripts/unified/learn-conditions.mjs).** Apprendre uniquement des épisodes terminés dans le même univers. Une représentation identique à celle d’U445 donne les mêmes préférences locales. Les comparaisons à quatre choix montrent les deux préparations mesurées. Le test des menus n’en fournit qu’une. Les nombres sont des crédits immédiats espérés à égalité de score partagée.
+
+| Choix | Rôles seuls, conjonctions | Contexte à chaque fois | Contexte sur contradiction | Reconnaissance U445 | Priorité à l’accord de toutes les hypothèses puis U445 |
+| --- | --- | --- | --- | --- | --- |
+| 1 051 tableaux | 38,67 | 39,67 | 40,67 | 44,50 | 46,50 |
+| 61 interactions strictes | 18,67 | 17,92 | 18,92 | 21,75 | 23,75 |
+| 39 strictes avec réactions partout | 10,58 | 9,58 | 10,58 | 15,25 | 15,25 |
+| 112 menus avec précédent crédit | 21,60 | 21,60 | 21,60 | 24 | 23 |
+
+**Biais de sélection résolu par une seconde expérience.** Sur [les parcours complets](evidence/U449d-prospects.json), une proposition unique paraît particulièrement prometteuse lorsque tous les modèles disponibles la reconnaissent maintenant et l’écartaient avant le geste précédent. Parmi les 26 propositions de ce type que le pilote avait réellement choisies, 19 franchissent le niveau. Les autres décisions devaient être éprouvées, car un pilote compétent tend déjà à choisir le bon instant.
+
+[Protocole complémentaire](evidence/U449e-protocol.json), [contrôles natifs](evidence/U449f-native.json). Le [banc](../../scripts/unified/verify-conditions.mjs) reprend les choix construits à partir des seules images publiques et mesure le même geste avant et après préparation. Les deux groupes peuvent se recouvrir. Les mesures des 600 gestes et états distincts comparés réutilisent 127 résultats consignés et incluent 473 gestes alternatifs effectivement joués. Sur 31 parcours comportant une proposition, 6 704 gestes avec les vérifications et restaurations, 469 annulations vérifiées, quatre reconstructions, aucun redémarrage validé. Le jeu d’origine doit toujours se terminer après restauration.
+
+| Proposition unique | Occasions | Crédits obtenus | Crédits du geste enregistré | Crédits nouveaux | Crédits qui seraient perdus |
+| --- | --- | --- | --- | --- | --- |
+| Accord des modèles | 464 | 51 | 56 | 0 | 5 |
+| Dont geste différent du pilote | 382 | 1 | 6 | 0 | 5 |
+| Accord maintenant, refus avant | 60 | 19 | 22 | 0 | 3 |
+| Dont geste différent du pilote | 34 | 0 | 3 | 0 | 3 |
+
+Les 19 réussites conditionnelles se répartissent sur huit univers. Dans les 19 cas le même geste n’obtient aucun crédit avant la préparation. Dans les 41 autres, les deux essais échouent à produire un crédit immédiat. Le taux apparent de 19 sur 26 parmi les gestes choisis tombe donc à 19 sur 60 quand on essaie aussi les autres propositions. **L’accord ne doit pas prendre le contrôle à lui seul.** Les 34 propositions inédites ne fournissent aucune amélioration immédiate. L’effet sur une suite plus longue demeure ouvert. D’où la prochaine expérience, apprendre ce qui rend possible une suite complète et réappliquer le raisonnement à ses préparations. Les 39 tests ciblés passent. Ces contrôles ne modifient ni le pilote de référence ni le score du panel.

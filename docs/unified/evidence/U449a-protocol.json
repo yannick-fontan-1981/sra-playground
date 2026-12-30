@@ -1,0 +1,28 @@
+{
+  "phase": "U449",
+  "question": "Une réussite dont la description contredit des usages ordinaires antérieurs peut-elle être rendue prévisible en inventant une précondition testable ?",
+  "source": "2bd84aa223a7ca914bed72fa2975c289ba2e09f0",
+  "scope": "Development only. Autonomous 60 U435 teacher prefixes and U436b menus, HID 60 U240a paired interventions with measured preparations. No inputs or scores from failed universes. Does not test the number of goals discoverable without previous success.",
+  "mechanism": [
+    "Extract minimal sufficient conjunctions relative to earlier public terminal actions and observed nonterminal controls. A nonterminal action need not be a failure. The target is an immediate public credit.",
+    "Represent the action and projected participant, compare changes under the most recent preparation, and distinguish a required fact from a related cue. An ambiguous measurement is not a refutation.",
+    "For each proposed terminal use, ask which antecedent is missing and whether the preparatory intervention reinstates it. Test without using action labels, outcome labels, or the future prefix.",
+    "Examine hypotheses jointly over earlier episodes and separately when a common cause is contradicted. Give an episode one vote, keep the previous simple recognizer as an explicit rival."
+  ],
+  "baselines": [
+    "uniform tied choice",
+    "U445b local score",
+    "repeat the last command when available",
+    "role predicates only",
+    "role plus preparation consequences, always available",
+    "role then enrich on conflict only"
+  ],
+  "metrics": [
+    "earlier episodes explained, unsupported, indistinguishable and requiring more than one fact",
+    "correct immediate credit expectation with uniform tie handling, contextual choices and signed predictions on 1051 panels, strict 61, reactive 39 and all cold and warm positions",
+    "expected credit on 223 independently proposed menus, cold and warm",
+    "compare rare newly permitted choices with repeated actions and actual nonterminal examples",
+    "retain counts of unresolved cases, budget exhaustion and partial evidence"
+  ],
+  "limits": "Measured second preparation supplied on the archive only. The live pilot never receives it for free. Prequential controls use earlier completed episodes. The order of labels must not affect scores. Costs and unrelated observations may correlate with credit. No synthetic or retrospective gain counts as a new game."
+}

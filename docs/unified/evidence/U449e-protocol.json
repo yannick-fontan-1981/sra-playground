@@ -1,0 +1,22 @@
+{
+  "phase": "U449e",
+  "source": "U449d",
+  "purpose": "Measure every unique conditional action against the recorded action from the same public state, also before the preceding preparation when lawful.",
+  "groups": [
+    "sole gesture fully supported by the model",
+    "sole gesture fully supported after the last move and rejected immediately before that move"
+  ],
+  "eligibility": "60 admitted winning public traces. The study uses every recommendation under the recorded public command budget. Unavailable or unaffordable comparisons retain an explicit missing value.",
+  "controls": [
+    "Proposal generated before reading the recorded action. All previously measured actions re-use the verified reward. Test each other distinct gesture in the native environment. Verify restoration and the winning route.",
+    "Also test the proposed gesture at the preceding decision in the same level if applicable. All confirmed preparations require the same gesture to gain public credit only after the preceding move. If credit was already available before, the attribution is contradicted.",
+    "A new success on an intermediate frame is a shorter opportunity. Substitution can also lose an immediate credit. These public experiments are outside autonomous qualification."
+  ],
+  "metrics": [
+    "attempted and unmeasured predictions",
+    "immediate credits and losses compared with the recorded gesture",
+    "credit after preparation only, before only, both, neither",
+    "count proposals synchronous with an actual credited use and alternatives never attempted before",
+    "restoration, repeats and gesture cost"
+  ]
+}
