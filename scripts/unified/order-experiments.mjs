@@ -49,7 +49,7 @@ export function changedCount(a,b){
   return n;
 }
 
-async function measure(row,cache){
+async function measure(row,cache,design){
   const {code,seed,steps}=row;
   assert.equal(row.hash,cache.hash);
   assert.equal(digest(cache.examples),cache.digest);
@@ -73,12 +73,13 @@ async function measure(row,cache){
     return engine.send(command(c));
   };
   try{
-    for(const i of positions){
+    for(const i of design?design.positions(cache.examples):positions){
       const step=steps[i];
       if(!step||!steps.slice(0,i+1).every(usable)||cache.examples[i].credit)continue;
       const used=steps.slice(0,i).filter(t=>t.level===step.level).length;
       if(used+2>game.get(code).budgets[step.level-1])continue;
-      const {view,menu}=cache.examples[i],b=op(step),options=candidates(view,menu,b);
+      const {view,menu}=cache.examples[i],b=op(step);
+      const options=design?design.options(view,menu,b,cache.examples[i+1].view,cache.examples[i+1].menu):candidates(view,menu,b);
       const trials=[];
       for(const a of options){
         const first=await at(i);
@@ -99,18 +100,19 @@ async function measure(row,cache){
       }
       records.push({i,b,offered:options.length,menu:digest(options),trials});
     }
-    return {code,hash:row.hash,fixture:cache.digest,starts,actions,records};
+    return {code,hash:row.hash,fixture:cache.digest,starts,actions,records,...design&&{design:design.name}};
   }finally{await engine.close()}
 }
-export async function collect(input,dir,output,part=0,count=1){
+export async function collect(input,dir,output,part=0,count=1,design){
   const {rows}=admitted(input);
   let total=0;
   for(const [i,row] of rows.entries()){
     if(i%count!==+part)continue;
     const name=join(output,row.code+'.json.gz');
     const cache=read(join(dir,row.code+'.json.gz'));
-    if(!existsSync(name))save(name,await measure(row,cache));
+    if(!existsSync(name))save(name,await measure(row,cache,design));
     const result=read(name);
+    assert.equal(result.design,design?.name);
     assert.equal(result.fixture,cache.digest);
     assert.equal(result.hash,row.hash);
     total+=result.records.reduce((n,v)=>n+v.trials.length,0);
