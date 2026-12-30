@@ -15225,3 +15225,33 @@ Exemple W054. Deux commandes identiques sélectionnent 1. L'une des règles remp
 **Contrôle de portée.** 65 498 entrées représentatives, puis 78 715 vérifications supplémentaires incluant répétitions, ordres, symboles négatifs et longueurs variées. Parmi les 7 554 témoins positifs à lois fixes de U456, 5 757 relèvent des interprètes traités. Tous sont détectés. Les 1 797 autres restent en dehors de ce calcul, dont les 14 récupérations de U472 portant sur les coûts d'affectation et les bilans. Les 2 249 occurrences représentent 1 675 paires distinctes après dédoublonnage littéral.
 
 **Conséquence pour la généralisation.** Dans 1 097 des 1 099 cas départagés par U473 ou U487, aucune variation de l'entrée seule, même avec un vocabulaire agrandi, n'aurait pu faire apparaître la différence. Pour chaque information perdue à une frontière, essayer d'imaginer une opération qui aurait besoin de cette information **avant** la frontière. À sortie égale, appliquer ensuite la même fonction déterministe à cette seule sortie ne peut plus séparer les deux mondes. Cette limite vaut pour le calcul spécifié. Elle ne prouve aucune impossibilité dans un jeu.
+
+<a id="avant-la-perte"></a>
+### U492 · Inventer l'intermédiaire avant la perte d'information
+
+[Protocole](evidence/U492a-protocol.json) · [Opérateur](../../src/gsa/factors/open-sequence.mjs) · [Mesure](../../scripts/unified/extend-sequences.mjs) · [Résultats](evidence/U492b-sequences.json) · [Témoins](evidence/U492b-sequences.json.gz) · [Contrôles](../../tests/unified/open-sequence.test.mjs)
+
+**Exemple calculé W217.** Une opération transforme 0 en 1. Une autre transforme 3 en 2. Chaque opération ne transmet que les éléments qu'elle sait transformer. Essayées à la suite, dans un ordre ou dans l'autre, elles ne donnent rien, quelle que soit l'entrée. Pour chaque sortie imaginable de la première, se demander quelle condition d'entrée d'une autre opération elle pourrait devenir. Inventer le changement minimal qui aurait cet effet. Ici, transformer 1 en 3 et conserver les autres éléments. On n'a pas eu besoin de fixer 2 comme but.
+
+| Avec 0 au départ | Première opération puis seconde | Seconde puis première |
+| --- | --- | --- |
+| Aucune insertion ou insertion avant ou après la paire | Rien | Rien |
+| État après la première étape | 1 | Rien |
+| Transformation de 1 en 3 à cet instant | 3 | Rien |
+| Résultat final après l'autre étape | **2** | Rien |
+
+**Procédé testé.** Sur les 1 147 occurrences restantes de U491 à même sortie pour toute entrée, 362 sont des séquences compatibles avec l'opérateur. Préserver les deux lois. Insérer de part et d'autre une même opération déjà commune, puis élargir aux changements élémentaires construits à partir des noms des entrées, des lois et de nouveaux noms. Distinguer début, prolongement dans la même exécution, interruption à un rang commun compté depuis le début, et transmission de la seule réponse à un autre calcul identique. Vérifier que l'on récupère bien les deux lois en retirant l'insertion. Une différence d'état intermédiaire ou l'absence d'une sortie ne rapporte aucun point. Le choix du rôle à transformer a été obtenu ici par énumération et vérification, pas encore par une déduction directe de l'intermédiaire nécessaire.
+
+| Résultat par opposition | 207 couples initiaux | 226 couples actuels |
+| --- | ---: | ---: |
+| Applicables | 338 | 362 |
+| Départagées | 178 | **190** |
+| Avec l'entrée de départ | 168 | 176 |
+| En réemployant un constituant commun | 60 | 60 |
+| Par prolongement de l'exécution | 28 | 30 |
+| Uniquement par intervention entre les étapes | 150 | 160 |
+| Prolongement ou intervention dans des séquences de longueurs égales | 31 | 34 |
+
+Pour les 226, 5 992 354 essais comparables sur 5 992 786 donnent 12 147 contrastes, ramenés à 190 oppositions et 172 paires de lois distinctes dans 47 fiches et 15 méthodes associées. Aucun avantage par insertion au début. Dans le premier témoin trouvé pour chacune des 190, 46 montrent déjà deux états différents avant l'intervention, 30 commencent à différer lors de l'acceptation de la nouvelle étape. **114 donnent encore la même réponse juste après celle-ci** et ne divergent que plus tard. Le premier témoin dépend de l'ordre de recherche.
+
+**Limite de contrôle.** Pour 156 des 160 interventions internes, les séquences ne sont pas de même longueur. L'intervention suppose alors de pouvoir adresser un rang commun. Dans 154 cas, un témoin intervient même au moment où l'une des séquences vient de finir. Conserver séparément les 34 cas qui évitent cette hypothèse supplémentaire. Aucune preuve qu'un joueur ait accès aux étapes internes d'une commande. La transposition légitime consiste à intercaler une action disponible entre deux commandes publiques ou à en simuler l'effet. Aucun gain de score imputé à cette expérience.

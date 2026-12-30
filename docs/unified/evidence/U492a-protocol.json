@@ -1,0 +1,12 @@
+{
+  "phase": "U492",
+  "question": "Can an additional operation *inside* a rival calculation expose a difference lost when only its final result is passed on?",
+  "scope": "All remaining U491 questions certified equal on integer lists. No missing, partial, game or blind-campaign examples. Ordered stages only. All old operations and their differences stay intact. Count denominators across every remaining question and selected interpreters.",
+  "method": [
+    "Compare the same operation at four locations. As a new call receiving only the common result, as a first step, as a continuation in the same still-open execution, and interleaved after an explicit number of steps from a common start. Do not assume an internal clock is visible. Separately report if the two candidate schedules have unequal lengths or if one ends exactly at this cut. Never infer which copy was the genuine one. Keep the insertion schedule external and identical for both.",
+    "Compare using only a suboperation already present in BOTH, and extending the available suboperations with a single write, removal, or retention on an existing name or a new label. For a mapping stage use identity or change of one endpoint. Each invented operation is a hypothesis, never evidence a player could perform it. Run original input first, then the separating inputs. Report candidates found at unchanged input, gains from extra operations, control before, after, and embedded. Verify outputs, absence, restoration and the original readout.",
+    "Record the readout immediately before and just after the inserted operation, when available, to separate invisible exit status, an already different intermediate answer, and a difference only made visible by later steps. Use matched inputs and operations for controls, preserve failures. Do not count a mere difference in trace, operation length, timing or available domain as a success. Count once per old opposition within each test."
+  ],
+  "maxNames": 10,
+  "maxWidth": 64
+}
