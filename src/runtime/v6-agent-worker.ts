@@ -14,7 +14,8 @@ let service: V6AgentService | undefined;
 let active = false;
 scope.addEventListener('message', event => {
   const { id, operation } = event.data;
-  const experimentalTransport = event.data.experimentalTransport === 'relay' ? 'relay' : event.data.experimentalTransport === true;
+  const mode = event.data.experimentalTransport;
+  const experimentalTransport = mode === 'relay' || mode === 'portfolio' ? mode : mode === true;
   service ??= new V6AgentService((recovery = defaultRecoveryPack) => createNativeV6Runtime(undefined, {
     experimentalTransport,
     recovery: recovery.solver ? recovery : { ...recovery, familyAgenda: recovery.familyAgenda ?? defaultBrowserFamilyAgenda },

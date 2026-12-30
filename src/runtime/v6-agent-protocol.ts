@@ -108,7 +108,7 @@ export type V6AgentOperation =
   | { type: 'edit'; sessionId: string; sequence: number; edit: NativeGraphEdit }
   | { type: 'resume' | 'snapshot' | 'inspect' | 'close'; sessionId: string; sequence: number };
 
-export interface V6WorkerRequest { id: number; operation: V6AgentOperation; experimentalTransport?: boolean | 'relay' }
+export interface V6WorkerRequest { id: number; operation: V6AgentOperation; experimentalTransport?: boolean | 'relay' | 'portfolio' }
 export type V6WorkerResponse = { id: number; sessionId: string; sequence: number } & (
   | { result: V6AgentResult }
   | { error: { code: string; message: string }; snapshot?: V6BackendSnapshot }

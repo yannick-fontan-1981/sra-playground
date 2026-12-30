@@ -3,7 +3,7 @@ import type { V6AgentOperation, V6AgentResult, V6AgentTransport, V6WorkerRespons
 
 // Capture at page load, before navigation can update the level URL.
 const transport = new URLSearchParams(globalThis.location?.search).get('transport');
-export const experimentalTransport = transport === 'relay' ? 'relay' : transport === 'experimental';
+export const experimentalTransport = transport === 'relay' || transport === 'portfolio' ? transport : transport === 'experimental';
 
 interface Pending {
   operation: V6AgentOperation;
