@@ -1,0 +1,17 @@
+{
+  "phase": "U503",
+  "question": "How could the agent invent the recipient of an effect when it knows the first operation only? Does noticing what changed for each possible second operation make the useful one easier to propose?",
+  "scope": "Same U435 solved development runs as U493. Use the point of application of the first operation and its actual visible response. Neither the identity, type, coordinates nor availability of the desired second operation can enter candidate generation. Compare only against the literal demonstrated command after all suggestions are generated. Many alternatives might work. Recognition, not an optimality label.",
+  "method": [
+    "At every nonterminal U496 exercise, keep public menu commands different from the first, plus distinct middle and interior points of all bounded visible objects, before and after the intervention. No future positions, no synthetic access to another branch. Measure exact support separately. Compare the availability before, after and in their union. The first action and the time of the question are supplied. Report adjacent gestures separately.",
+    "For each rival, compare its public roles with what these roles would look like under unchanged pixels. Extract physical roles, relations, components that appeared and disappeared. Preserve the direction of the changes. Omit literals and pixel values. Use only the fixed contribution vocabulary. Retain an explicit comparison based only on the number of changes. Rank the missing recipient among the generated candidates. A tie earns the exact fraction under uniform resolution, including for the baseline. A missing candidate earns zero.",
+    "Use held-out worlds with U28 transitive exclusions, first among pairs where reversal lost success, separately for other pairs and before any comparison on exposed or hidden failures. Contrast a baseline using only the present object properties, relations under an unchanged world, the number of differences, their content alone and all sources together. Compare the repertoire obtained by recognizing a pattern in the real intervention with scores from the very same classifier on unchanged pixels. No training with incorrect descriptions of unobserved commands as refuted hypotheses. A demonstration identifies one choice out of many potentially reasonable choices.",
+    "Measure number of generated actions and distribution of successful recognition across universes. Even perfect recall of the next action cannot establish end-to-end transfer. No deployment before testing autonomous triggers and qualification."
+  ],
+  "top": [
+    1,
+    3,
+    8
+  ],
+  "stabilizer": 0.25
+}

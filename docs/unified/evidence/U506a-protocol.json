@@ -1,0 +1,12 @@
+{
+  "phase": "U506",
+  "question": "When a first operation changes the public situation, can independently suggested commands be joined into a useful next step?",
+  "scope": "Autonomous choice, no supplied second action or investigation time. Use only currently available plans, the public previous command, its before and after views and public history within the level. Reuse the U505 conditional distribution fitted to U503 training questions without any verdict of the permutation. Numeric transferable roles only, excluded cohorts by U28. Do not condition on game identity, budget template, level, exact scene or command coordinates across worlds.",
+  "arms": [
+    "Compare estimated plausibility of a next recipient under the observed effect and the same action with unchanged pixels, on the very same menu. Keep the baseline if the apparent advantage existed without the intervention. Include separate controls giving all eligible ranked proposals and estimating plausibility under an unchanged response. A rise in ranking is not a demonstrated mechanical cause.",
+    "Preserve selected forecasts with a route, active experiments, mandatory recovery, courses and higher-authority arbitration. Ignore repeated commands in this challenge. Do not retry an operation already tried at that public decision point. Require a unique highest admissible score, exceeding both the incumbent score and its initial utility disadvantage. Bound proposals and intervention frequency and log the exact trigger. No command selected by the teacher enters the engine.",
+    "Distinguish the new proposal, issue of the corresponding public request, prediction and response, credit and whole-game gains and losses. Test on exposed development before masked replay. No hidden individual inspection. Guard promotion against any native loss."
+  ],
+  "limit": 32,
+  "rest": 1
+}

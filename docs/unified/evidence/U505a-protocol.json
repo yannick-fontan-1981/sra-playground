@@ -1,0 +1,19 @@
+{
+  "phase": "U505",
+  "question": "How much of the loss comes from treating many correlated descriptions of one role as many independent reasons to choose it?",
+  "motivation": "U503 partial results on 59 development worlds. Analyze the ceiling for ranking candidates that are indistinguishable at a fixed public description. Combining many votes may then fail even where a distinction was possible. Test joint conditional choice with the same facts. No target from a failed hidden game, no adaptation using hidden details.",
+  "scope": "Same U503 stimuli and U28 exclusions. Use explicit transfer by fitting only to worlds outside the evaluation cohort. The teacher provides the time and the first operation, never the second at evaluation. Unchosen actions are possible alternatives. Their utility remains unknown.",
+  "design": [
+    "Compare per-role votes with fitting one conditional distribution over the proposals in each actual choice. Minimize cross-entropy of each observed selection, balancing by world and taking the logarithm over all competing actions, including multiplicities. Preserve the original order labels only for selection of necessary training pairs. Use bounded iterations with an L2 penalty. No identifier, colour number, exact action, position, level or other literal in the predictors.",
+    "Control initial scene with an unchanged response, present object only, amount of changes, observed roles and relations, changes only, combined reading and combined reading under a forced unchanged response after learning. Keep the same evaluation list and fractional treatment of tied candidates. Compute an upper bound under a tie due to identical encoding, assuming only a score on this information with exchangeable candidates. It is not a learnable score.",
+    "Compare a second curriculum on all pairs whether or not postponing the first would lose credit. Test an independent restriction to the adjacent steps and to menus larger than eight. Audit world gains and losses on the recognition task. No inference about native games from ranking alone."
+  ],
+  "regularization": 0.0125,
+  "steps": 36,
+  "rate": 0.095,
+  "top": [
+    1,
+    3,
+    8
+  ]
+}
