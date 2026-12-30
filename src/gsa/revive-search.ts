@@ -44,7 +44,7 @@ export function revivingService<
     }
     if (!original) throw Error('No active job');
     denied ||= command.lease.bytes < request;
-    if (command.exchange) proofs?.receive(command.exchange.proofs);
+    if (command.exchange) proofs?.receive(command.exchange.proofs, command.exchange.hints);
     let reply = advance({ job: command.job, lease: command.lease });
     for (;;) {
       const expanded = spent + reply.value.expanded;
@@ -81,6 +81,7 @@ export function revivingService<
         update.rejected += previous.rejected;
         update.hits += previous.hits;
         update.proofs = previous.proofs.concat(update.proofs).slice(0, batchSize);
+        if (previous.hints) update.hints = previous.hints.concat(update.hints ?? []).slice(0, batchSize);
       }
     }
   };

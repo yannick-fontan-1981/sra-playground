@@ -24,6 +24,7 @@ export type TransportExperiments = Experiments & {
   adaptiveProbes?: boolean;
   pullBarrier?: boolean;
   clusterCorners?: boolean;
+  clusterPenalty?: number;
 };
 type Maps = ReadonlyMap<number, number>[];
 type Access = (s: State) => { parent: Map<number, number>; anchor: number };
@@ -258,7 +259,13 @@ export function pushFeatures(
         ? boxes.filter((p) => (r ? inverse : direct)?.inefficient(s, p, r, parent)).length
         : undefined,
       distance,
-      nearest,
+      nearest:
+        !r && experiments?.clusterPenalty
+          ? nearest +
+            proofs.penalty(s, experiments.clusterPenalty, (p) =>
+              Math.min(...to.map((m) => m.get(p) ?? Infinity)),
+            )
+          : nearest,
       nearestFree: (r ? experiments?.freeStart : experiments?.freeGoal) ? nearestFree : undefined,
       remaining,
       regions,

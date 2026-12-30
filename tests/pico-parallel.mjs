@@ -68,7 +68,9 @@ test('Both experimental workers independently earn level 17 in at most 600 comma
 
 // Run the same module as the browser in isolated Node threads.
 function thread() {
-  const entry = new URL('../src/gsa/transport-worker.ts', import.meta.url);
+  return moduleThread(new URL('../src/gsa/transport-worker.ts', import.meta.url));
+}
+function moduleThread(entry) {
   const source = `
     import {parentPort} from 'node:worker_threads';
     globalThis.self=globalThis;
@@ -81,6 +83,25 @@ function thread() {
   worker.on('error', (error) => worker.onerror({ preventDefault() {}, error }));
   return worker;
 }
+
+test('Different relay portfolios share negative certificates and replay the winning route', async (t) => {
+  const { relayTeam } = await import('../src/sic/relay-team.ts');
+  const game = createPicoBackend();
+  let o = game.dispatch({ type: 'load', code: 'PICO', level: 1 });
+  const b = readTransport(o.frame);
+  const { result, stats } = await relayTeam(b, b.start, 600, {
+    worker: () => moduleThread(new URL('../src/sic/relay-worker.ts', import.meta.url)),
+  });
+  t.diagnostic(JSON.stringify(stats));
+  assert.equal(stats.failed + stats.timeouts + stats.proofsRejected, 0);
+  assert.equal(stats.started, 2);
+  assert.equal(stats.forwarded, 0);
+  assert.ok(stats.proofsSent > 0);
+  assert.ok(result.moves.length <= 600);
+  assert.ok(['retarget', 'anytime'].includes(result.strategy));
+  for (const actionId of result.moves) o = game.dispatch({ type: 'action', actionId });
+  assert.equal(o.levelsCompleted, 1);
+});
 
 test('Two isolated workers solve from the observed graph and release both leases', async () => {
   const game = createPicoBackend();

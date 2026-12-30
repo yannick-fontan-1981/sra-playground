@@ -9,7 +9,7 @@ import { supplyTrial } from '../gsa/supply-transport.ts';
 import { reverseRing } from '../gsa/reverse-ring.ts';
 import { transportHubs } from '../gsa/hub-transport.ts';
 import { anytimePacking, packingStream, packingTrial } from '../gsa/packing-trial.ts';
-import { finish } from '../gsa/search-coordinator.ts';
+import { finish, type Lease } from '../gsa/search-coordinator.ts';
 import { relayPortfolio, type Trial } from '../gsa/relay-portfolio.ts';
 import { pushSteps, transportGraph, type Push, type PushSpace, type Tuning } from '../gsa/push-portfolio.ts';
 import type { State } from '../gsa/push-step.ts';
@@ -27,6 +27,17 @@ export function relayTransport(
   bytes: number,
   race: RelayVariant = false,
 ) {
+  return finish(relayTransportSteps(b, start, limit, { bytes, mail: [] }, race));
+}
+
+export function* relayTransportSteps(
+  b: PushSpace,
+  start: State,
+  limit: number,
+  outer: Lease<Push>,
+  race: RelayVariant,
+) {
+  const bytes = outer.bytes;
   // A load cannot leave an empty leaf after being pushed into it. Nor
   // can the operator get behind a load by walking into such a branch.
   // Keep the original step function for final replay.
@@ -87,8 +98,19 @@ export function relayTransport(
       // Intermediate goals require the right operator component. Final-board
       // inverse roots for the whole game would be invalid for this subproblem.
       const space = to ? { ...b, goals: to.boxes, solved: (s: State) => key(s) === target } : b;
+      if (from === start && !to) lease.proofs = outer.proofs;
       return yield* pushSteps(space, from, cap, 'features', {
         ...tuning,
+        ...(lease.proofs
+          ? {
+              experiments: {
+                ...tuning.experiments,
+                projectionLimit: 24,
+                clusterCorners: true,
+                clusterPenalty: 64,
+              },
+            }
+          : {}),
         lease,
         policies: to ? ['macro', 'full', 'novelty'] : tuning.policies,
       });
@@ -189,7 +211,15 @@ export function relayTransport(
       { limit, bytes, freshFirst: true },
     );
   }
-  const result = finish(run());
+  const it = run();
+  let point = it.next();
+  while (!point.done) {
+    // Children already redistribute the reserved memory between them.
+    // Retain the reservation until both queues have been released.
+    yield { ...point.value, stored: bytes, request: bytes };
+    point = it.next();
+  }
+  const result = point.value;
   if (result.status !== 'solved') return;
   function compile(actions: Push[]) {
     const moves: number[] = [];
@@ -241,9 +271,13 @@ export function relayTransport(
           yield { state: next, action: a, cost: 1 + walk.get(a.from - a.delta)! };
       },
     };
-    const improved = finish(
-      refineWitness(nearby, start, actions, moves.length, limit - expanded, { bytes, mail: [] }),
-    );
+    const refine = refineWitness(nearby, start, actions, moves.length, limit - expanded, outer);
+    let update = refine.next();
+    while (!update.done) {
+      yield { ...update.value, expanded: expanded + update.value.expanded };
+      update = refine.next();
+    }
+    const improved = update.value;
     expanded += improved.expanded;
     if (!improved.actions) break;
     const candidate = compile(improved.actions);
