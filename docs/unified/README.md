@@ -17082,3 +17082,23 @@ Sur les [138 jeux et leurs rejeux](evidence/U575z-verdict.json), `needcontrast` 
 **Verdict négatif.** Les sept décisions suspendues reviennent à échéance. Les mêmes cinq sont acceptées et deux écartées. Les trois empreintes de trajectoires restent identiques à U578b, 24 niveaux et 1 150 gestes vérifiés. 474 transitions de revalidation de plus que U578b, autant de contrôles des lois concurrentes. Les faits qui permettraient de faire un choix différent ne sont pas apparus dans l'intervalle commun. 647 tests passent. La variante reste expérimentale. L'examen immédiat est moins coûteux ici. Rejouer les trois admissions sélectionnées de U578 avec la politique `counted-factoredreturndue` et vérifier par `node scripts/unified/resumption-controls.mjs <sortie.json.gz> <parcours>`.
 
 **Suite.** Le [protocole U580a](evidence/U580a-protocol.json) sépare le rôle recherché de la condition qui rend son emploi opportun. Le niveau courant doit rester inconnu lors de la formulation de cette distinction. Les effets des interventions non essayées restent à vérifier séparément.
+
+<a id="occasion-u580"></a>
+## U580a-b · Quand agir et sur quoi ?
+
+[Procédure](../../src/gsa/factors/criterion-profiles.mjs) · [Chronologie](../../scripts/unified/occasion-evaluation.mjs) · [Prévisions avant les essais natifs](evidence/U580b-occasions.json.gz).
+
+La réussite fournit deux comparaisons différentes. On demande d'abord ce qui distingue l'argument de la commande d'autres choix offerts au même moment. Les commandes non jouées peuvent être aussi efficaces. Elles ne sont pas des échecs. On demande ensuite ce qui distingue ce moment des tentatives précédentes ayant reçu un retour ordinaire. Les deux enquêtes utilisent la même opération de séparation. Les lectures équivalentes sur les exemples disponibles sont regroupées sans perdre leurs noms. Si elles divergent sur l'exemple suivant, le désaccord redevient visible. Seules les plus petites conjonctions sont examinées avant d'étudier des règles plus complexes.
+
+Les résultats sont obtenus chronologiquement sur les 60 admissions. Trois critères de choix unique sont suivis. Le premier accepte une interprétation possible. Le deuxième exige une majorité dans les deux comparaisons. Le troisième exige l'accord de tous les témoins des hypothèses minimales pour l'action désignée. Un seul candidat doit franchir le seuil testé. Le geste historique ne décide pas du classement.
+
+| Préparation de la question | Niveaux avec deux réponses ou rôle seul | Coupures | Première proposition unanime | Crédit déjà observé | Proposition différente à essayer |
+|---|---:|---:|---:|---:|---:|
+| Rôle seul | 148 | 53 | 78 | 7 | 57 |
+| Relations de l'événement | 87 | 87 | 31 | 8 | 19 |
+| Avec état du monde | 67 | 210 | 8 | 6 | 2 |
+| État pris plus tôt | 85 | 159 | 14 | 2 | 11 |
+| Avec état, indices positifs seuls | 128 | 5 | 26 | 17 | 5 |
+| Sans regroupement des lectures | 0 | 340 | 0 | 0 | 0 |
+
+Cinq tests de cette procédure et cinq autres sur la construction et les bornes passent. Les négations rendent les histoires passées beaucoup plus faciles à séparer mais le coût de l'espace de descriptions croît. Retirer leur emploi simultanément dans les deux enquêtes donne un candidat à approfondir. Il reste à isoler chaque apport. Les 496 propositions encore sans résultat correspondent à 180 interventions distinctes dans 43 jeux de développement. Aucune décision du pilote autonome n'a été modifiée par cette mesure.

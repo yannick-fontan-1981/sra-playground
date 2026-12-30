@@ -38,6 +38,10 @@ export function criteria(episodes,{axes=sources,literals=criterionLimits.literal
   const contrasts=other.map(row=>common.filter(f=>!row.has(f)));
   contrasts.sort((a,b)=>a.length-b.length);
   if(!contrasts[0].length){log.ambiguous=true;return answer}
+  minimalTerms(contrasts,literals,rules,log);
+  return answer;
+}
+export function minimalTerms(contrasts,literals,rules,log,shortest=false){
   for(let width=1;width<=literals;width++){
     const visited=new Set();
     function refine(used,uncovered){
@@ -59,9 +63,9 @@ export function criteria(episodes,{axes=sources,literals=criterionLimits.literal
       }
     }
     refine([],contrasts);
-    if(log.cut)break;
+    if(log.cut||shortest&&rules.length)break;
   }
-  return answer;
+  return {rules,log};
 }
 
 export function matchCriteria(model,description){
