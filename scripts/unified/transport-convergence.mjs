@@ -9,12 +9,15 @@ import {games,policies} from './transport-transfer.mjs';
 
 const experiments=[['a','control',policies.control],['b','active',policies.active],
   ['c','reference','factoredcreditagreement'],['d','neither',policies.neither]];
-export async function convergence(root){
+const crossed=[['b','control','factoredcreditagreement'],['c','active','factoredsharedobligations'],
+  ['d','resumption','factoredreturnjoint'],['e','combined','factoredsharedrecovery']];
+export async function convergence(root,common=false){
+  const memory=new Map();
   const origin=read('docs/unified/transport/transfer.json.gz');
   const data=[];
   let fingerprint,source,gestures=0;
-  for(const [suffix,mode,edition] of experiments){
-    const policy='counted-'+edition,path=join(root,'diag-U586'+suffix,'native',policy);
+  for(const [suffix,mode,edition] of common?crossed:experiments){
+    const policy='counted-'+edition,path=join(root,(common?'diag-U587':'diag-U586')+suffix,'native',policy);
     const {manifest,rows,summary}=read(join(path,'panel.json.gz'));
     const checked=read(join(path,'checked.json.gz'));
     assert.equal(manifest.policy,policy);
@@ -27,7 +30,7 @@ export async function convergence(root){
     assert.deepEqual(checked.runs.map(t=>t.code).sort(),games);
     const records=[];
     for(const {code,hash,audit,steps,opening,won,finished} of rows){
-      const prior=mode==='reference'?'control':mode;
+      const prior=common?(['control','resumption'].includes(mode)?'control':'active'):mode==='reference'?'control':mode;
       const match=origin.episodes.find(t=>t.view==='native'&&t.code===code&&t.id===prior);
       const replay=origin.runs.find(t=>t.view==='native'&&t.code===code&&t.id===prior);
       const actual=checked.runs.find(t=>t.code===code);
@@ -40,7 +43,10 @@ export async function convergence(root){
       assert.equal(finished,true);assert.equal(replay.physical,actual.physical);
       assert.deepEqual(receipt.budgets,match.budgets);
       assert.equal(receipt.memoryDigest,digest(await trainingPacket(policy,code)));
-      if(mode!=='reference')assert.equal(receipt.memoryDigest,match.memory);
+      if(common){
+        if(!memory.has(code))memory.set(code,receipt.memoryDigest);
+        assert.equal(receipt.memoryDigest,memory.get(code));
+      }else if(mode!=='reference')assert.equal(receipt.memoryDigest,match.memory);
       assert(!receipt.factorModules.some(t=>/\/games\/|\/transport\/|\/scripts\//.test(t)));
       for(const name of ['gsa/exclusive-resources.ts','gsa/incidence-capacity.ts','gsa/verified-continuation.ts'])
         assert(receipt.factorModules.includes(name));
@@ -52,11 +58,12 @@ export async function convergence(root){
     data.push({mode,policy,node:manifest.node,summary,records,checked:digest(checked)});
   }
   return {scope:'Native admitted full games after union, compared to HT07 outside the pilot.',
-    source,fingerprint,origin:origin.hash,gestures,data};
+    ...common&&{common:true},source,fingerprint,origin:origin.hash,gestures,data};
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
-  const [root,file]=process.argv.slice(2);
-  const result=await convergence(root);
+  const [root,file,mode]=process.argv.slice(2);
+  assert(!mode||mode==='crossed');
+  const result=await convergence(root,mode==='crossed');
   save(file,result);
   console.log(result.source,result.gestures);
 }

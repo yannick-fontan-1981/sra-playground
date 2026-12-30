@@ -17232,3 +17232,14 @@ L'examinateur recalcule la mémoire pour chaque commande de lancement. U447z con
 Le calcul historique avant fusion donne 16 541 gestes sous U447z, 16 537 sous U575z, 16 497 sous U578y et 16 493 sous U578z. Les 138 scores restent identiques, 62 jeux, 455 niveaux, 27 annulations et cinq réinitialisations. Les économies sont additives sur ces quatre mesures, avec une interaction de zéro geste. Aucune victoire supplémentaire. Les révisions sources diffèrent entre certaines conditions. Ce constat ne suffit donc pas à isoler la contribution de chaque modification du code.
 
 Les nouvelles éditions `sharedobligations` et `sharedrecovery` appliquent les deux options HT respectivement à `creditagreement` et `returnjoint`. Retirer les deux options restitue exactement la configuration parente. L'examen des mémoires des trois admissions confirme une même empreinte par univers sous les quatre éditions. Les 26 tests de ce croisement et des mécanismes concernés passent. Essais distincts de U235hta et U235htb. Conserver le même SHA et les mêmes mesures pour les quatre cellules du test masqué.
+
+<a id="admissions-u587"></a>
+### U587f · L'effet du transport résiste au changement de mémoire
+
+[Quatre campagnes et empreintes](evidence/U587f-convergence.json) · [Contrôle indépendant du rejeu et de la mémoire](../../scripts/unified/transport-convergence.mjs) · [Source du pilote](https://github.com/yannick-fontan-1981/sra-playground/commit/53813e54e039750c70ec7f4171eb31379a6b154c).
+
+Les quatre éditions repartent du niveau un de THER, ZIPP et HANO avec le même paquet de connaissances de U447z pour chaque univers et les mêmes budgets. Chacune réussit les 16 niveaux en 186 gestes. Les 744 gestes ont été rejoués. Les empreintes des observations et des gestes coïncident avec les archives de la condition HT correspondante malgré le changement de mémoire.
+
+Sur THER, les réservations de ressources déplacent le premier clic de (21, 49) à (35, 35) avec ou sans reprise de plan. Aucun changement de gestes sur ZIPP et HANO. Les mesures internes de HT15 restent dans [leur rapport](transport/README.md). Cet essai ne réestime pas leurs économies de calcul. Les trois jeux sont connus. Aucun gain de résolution ni transfert indépendant sur ces données.
+
+Pour reproduire le contrôle après les quatre passages du [protocole](evidence/U587a-protocol.json), placer les sorties des quatre pilotes dans `diag-U587b` à `diag-U587e`, dans l'ordre témoin, transport, reprise, ensemble. Lancer `node scripts/unified/transport-convergence.mjs <racine> <rapport.json> crossed`. Le programme refuse un changement de SHA, de mémoire entre bras, de signature initiale, de parcours ou de résultat de rejeu.
