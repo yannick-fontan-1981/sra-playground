@@ -16538,3 +16538,40 @@ Les restrictions après le contrôle de direction sont mesurées séparément. L
 3. **Qu'est-ce qui doit distinguer les situations ?** Ces 80 comparaisons donnent 94 couples participant et direction mesurables. **Dans 93 des 94, le lecteur reçoit exactement la même entrée pour les deux instants**, point visé, vecteur, historique et prédicats compris. Toute fonction déterministe appliquée séparément aux deux mêmes entrées donnera la même réponse. Ajouter davantage de règles sur ces entrées inchangées ne peut lever cette indétermination. L'hybride de U555 anticipe zéro changement ici. Une prévision directe du changement qui reçoit également le type de préparation en détecte sept sur les 80 comparaisons. Après les préparations de déplacement, 33 des 35 couples mesurables ont le même défaut. Ces constats portent sur le lecteur U555. D'autres programmes du moteur représentent déjà des effets à distance.
 
 **Procédure d'enrichissement à conserver.** Avant d'augmenter le nombre de variations, rechercher deux observations de même représentation qui exigent des réponses opposées. Localiser la première perte entre le choix des participants, l'éventail des effets, la description des conditions, le contrôle de la réponse et le choix de la suite. Proposer de nouvelles variables qui séparent ces cas. À coût égal, vérifier si elles aident aussi ailleurs, en excluant les proches parents. Pour le test suivant, [ouvrir les participants restés en place](evidence/U557a-protocol.json), puis croiser le lien avec le changement en cours et l'histoire locale. La décision de jouer un coup exigera une expérience distincte.
+
+<a id="participants-possibles"></a>
+## U557 et U558 · Chercher un effet avant son premier exemple
+
+[Protocole de recherche](evidence/U557a-protocol.json) · [Participants possibles](../../src/gsa/factors/potential-participants.mjs) · [Propositions](../../scripts/unified/propose-participants.mjs) · [Après mouvement](evidence/U557b-participants.json.gz) et [après activation](evidence/U557c-participants.json.gz) · [Classement](../../scripts/unified/rank-participants.mjs) · [Comparaison](evidence/U557d-recipients.json) et [détail](evidence/U557d-recipients.json.gz) · [Tests](../../tests/unified/potential-participants.test.mjs)
+
+**Élargir les entrées disponibles.** Après l'opération A, associer chaque partie visible, reconnaissable et restée en place à chaque direction encore disponible. Poser la question « La réponse de cette partie à B dépend-elle de A ? » avant d'imposer un déplacement de référence. Trois sources d'information sont combinables.
+
+- S décrit la forme et le voisinage dans la direction considérée.
+- R relie les changements de A à cette forme et à B. Par exemple, le changement le plus proche est-il dans l'alignement ? Une marque de même apparence vient-elle de disparaître ? La commande A a-t-elle été adressée à une partie semblable ?
+- H résume les réponses réellement observées dans l'épisode, y compris le fait qu'une autre partie de même forme ait déjà bougé.
+
+Les 2 499 préparations fournissent **115 026** propositions, dans 36 univers de développement au total. L'examinateur mesure 103 951 réponses à l'aide des commandes alternatives de U556. Il trouve 527 couples participant et direction avec changement distinct d'au moins une autre direction. Les réponses incertaines restent dans le classement, sans être étiquetées comme des refus pendant l'apprentissage. Les arbres sont ajustés séparément dans chaque groupe de sources avec exclusion U28. Les nombres fractionnaires sont les espérances sous tirage uniforme parmi les ex æquo. Le mot « trouvé » indique qu'au moins un des couples au résultat positif figure dans la liste.
+
+| B différent de A, 323 préparations avec réponse détectable | Première proposition | Quatre places | 24 places | Choisir une seule direction puis lire tous les participants |
+| --- | ---: | ---: | ---: | ---: |
+| Au hasard | 18,6 | 68,0 | 256,3 | 123,7 |
+| Plus près du changement | 35,3 | 106,4 | 284,0 | 123,7 |
+| Déjà vu en mouvement | 61,4 | 170,9 | 286,2 | 123,7 |
+| S | 31,5 | 73,7 | 239,1 | 125,9 |
+| S et R | 32,8 | 77,2 | 261,7 | 129,8 |
+| S et H | 59,8 | 167,0 | 290,4 | 122,8 |
+| S, R et H | **69,1** | **185,7** | **293,5** | **132,8** |
+
+L'interaction de R et H vaut +8,07, +15,27, −19,43 et +6,17 respectivement. À quatre places l'avantage sur S seul est de 112,01, dont 100,46 subsistent sans la meilleure source. Ces 323 préparations sont celles où existe au moins une possibilité positive parmi les 2 499. Le moteur n'en connaît pas l'identité. Avec 720 places, même un classement uniforme retrouve toutes les réponses de ce petit domaine. Cela ne résout pas le choix du geste.
+
+**Piège de la mémoire.** Après les seuls clics et activations, 79 préparations offrent une différence sous un trajet inchangé chez une partie jamais vue en mouvement. La combinaison S, R et H n'en met que 9,76 dans quatre places, contre 14,0 avec S et 12,4 au hasard. La fréquence de réemploi écrase parfois la possibilité même d'une première manifestation.
+
+### U558 · Réserver du calcul et partager le geste d'enquête
+
+[Protocole](evidence/U558a-protocol.json) · [Calcul des listes et des gestes](../../scripts/unified/share-participants.mjs) · [Bilan](evidence/U558b-capacity.json) et [évaluation par situation](evidence/U558b-capacity.json.gz) · [Tests](../../tests/unified/share-participants.test.mjs)
+
+Réserver une place sur quatre aux participants sans mouvement antérieur et combiner les rangs de quatre lectures pour ce groupe relève le score des 79 cas à 16,0. Le coût sur l'ensemble des 194 préparations positives après clic ou activation est un recul de 102,0 à 95,4. Une réservation fixe peut donc sacrifier une question utile. À 24 places, conserver au moins une place pour le nouveau groupe, ordonné par la proximité au changement, porte le score des 323 cas de 293,48 à 301,68, dont 4,53 de gain sans la meilleure source. Le remplissage des places vacantes est important. Le résultat a été choisi après comparaison des variantes sur ce corpus.
+
+**Quelle direction permet d'interroger plusieurs participants ?** Comparer le meilleur score individuel à la somme des scores de tous les participants pour une même commande. Cette somme estime un nombre de réponses intéressantes. Les événements peuvent être dépendants. Elle ne donne pas la probabilité d'en observer au moins une. Sur les 323 cas, la somme atteint 138,42 contre 132,83 pour le maximum et 123,67 au hasard. Face au hasard, 42,92 gains et 28,17 pertes. Sur les 79 premières manifestations après activation, les trois valeurs sont 31,0, 25,75 et 26,25. Vérifier ces préférences dans un [pilote à coût réel](evidence/U559a-protocol.json). Aucun bénéfice de victoire ne découle de ces classements.
+
+**Dernier contrôle masqué de la recherche U552.** [U552y](evidence/U552y-verdict.json) retrouve 62 jeux, 455 niveaux et exactement la trace de 16 541 gestes de U447z. L'unique enquête éligible est reportée. Le gain de généralisation en victoires de ces variantes est nul.

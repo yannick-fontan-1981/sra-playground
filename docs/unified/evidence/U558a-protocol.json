@@ -1,0 +1,9 @@
+{
+  "phase": "U558",
+  "scope": "Exploratory on U557 only. No relabelling, no access to masked trajectories or new outcomes. The first local occurrence of a kind is a hard case identified in U556. Preserve the same transitive exclusions. No tuning on specific sources.",
+  "question": "Can one preserve the ability to predict a first movement without losing known useful participants? Can all roles under the same gesture share one physical test?",
+  "design": [
+    "Use the same observations and scores as U557. Compare one list, one reserved place for an as-yet immobile recipient, one quarter and half of the list, always filling empty places from the remaining group. Lists of 4 and 24. Within the previously mobile group use the mixed model. Within the novel group compare that model to the shape prior, the link to the preparation, proximity alone, and a vote averaging the relative ranks of the shape prior, preparation, mixed model and proximity. No candidate outside the list is consulted. Equally ranked offers share available places uniformly. Evaluate all eligible operations and the harder held-out first cases separately.",
+    "For the gesture alone, score maximum probability, total probability as expected number of useful recipients, the complement of the product of failures as an independence control, and one vote per group. Also try a direction other than the one just used. Keep unmeasured tests in the ranking. Compare with one randomly chosen direction and report performance without the best source. A computed gain without verified autonomous action remains diagnostic."
+  ]
+}
