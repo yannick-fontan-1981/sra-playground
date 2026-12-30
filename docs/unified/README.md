@@ -15610,3 +15610,24 @@ Le dernier indicateur peut compter une animation sans rapport avec l'ordre, par 
 Sur 194 questions avant le premier niveau gagné, le lecteur local seul est à 55,7 points contre 56,1 pour U506. Ensuite il atteint 579,6 contre 430,2. Dans l'ensemble il améliore 38 univers et en dégrade 18. Le geste de la démonstration se trouve dans un groupe en tête 793 fois contre 565 au départ. Les questions consécutives restantes hors de cet exercice donnent aussi 1 739,5 contre 1 543,2 sur 4 494.
 
 **Interprétation.** Les préférences transférées sont trop fortes pour certaines adaptations. La lecture locale bénéficie cependant du vocabulaire, du générateur et des gestes d'un moteur qui a déjà réussi. Ces gestes peuvent eux-mêmes venir de savoirs transférés. L'expérience ne compare pas une intelligence sans acquis à une intelligence sans connaissances antérieures. Elle mesure l'anticipation des choix d'un autre processus, avec des erreurs locales mais sur des histoires globalement réussies. Un agent qui prendrait le contrôle changerait les observations suivantes et pourrait apprendre ses erreurs. Il faut mesurer séparément cet usage autonome.
+
+<a id="ordre-activite"></a>
+### U512 et U513 · Écarter une explication trop flatteuse du progrès
+
+[Mesure de la quantité](evidence/U512a-protocol.json) · [Comparaison](../../scripts/unified/review-counts.mjs) · [Bilan](evidence/U512b-counts.json) · [Détail](evidence/U512b-counts.json.gz) · [Contrôle d'activité](evidence/U513a-protocol.json) · [Calcul](../../scripts/unified/verify-visible-order.mjs) · [Bilan](evidence/U513b-activity.json) · [Détail](evidence/U513b-activity.json.gz) · [Tests](../../tests/unified/control-order.test.mjs)
+
+**Biais de sélection.** Les 10 587 opérations ordinaires de référence contiennent 45 gestes sans changement de la dernière image, dont 15 ont une animation enregistrée. Les 2 669 essais d'omission de U451 en contiennent 17. Parmi les 2 602 préparations dont la suppression fait perdre le crédit, il en reste **zéro**. Sur les 1 757 paires évaluées, le second geste essayé en premier est sans effet sur la dernière image dans 458 cas. Les 458 font perdre la suite dans cet ordre. Comparer le premier geste d'une réussite compacte à une autre opération crée donc une forte asymétrie. Il serait dangereux de supposer que l'immobilité de l'image suffit pour identifier une action inutile dans un monde inconnu.
+
+**Contrôle avant de payer le retour.** La première préférence et les observations sont les mêmes dans chaque colonne. « Binaire » utilise l'absence ou la présence d'au moins une propriété publique modifiée pour l'autre commande. « Quantité » apprend la pertinence moyenne d'un nombre de changements. « Tranches » apprend directement le signe de l'ordre par classe logarithmique de quantité. « Détail » désigne la révision de U500. Les chiffres sont des écarts au choix initial avec un retour supposé possible.
+
+| Première observation et sélection | Masse d'ordres utiles | Image finale immobile | Binaire | Quantité | Tranches | Détail |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Tous les exercices | 1 323 | +180,5 | +122 | +84 | +152,5 | +110 |
+| Geste réellement tenté sans changement visible | 180,5 | +180,5 | +122,5 | +122,5 | +153,5 | +122,5 |
+| Geste tenté avec changement visible | 1 142,5 | 0 | −0,5 | −38,5 | −1 | **−12,5** |
+| Les deux premiers gestes possibles ont un effet | 865 | 0 | −0,5 | −21 | +9,5 | +18,5 |
+| Les deux gestes ont un effet dans chaque ordre | 624 | 0 | −0,5 | −20 | +5 | +19 |
+
+Sur la dernière ligne, l'identité des relations apporte 42,5 points et en perd 23,5 dans les corrections par rapport au choix initial. 16 univers progressent et 11 reculent. Le gain net reste de 13 en retirant le meilleur univers. Mais les deux dernières lignes nécessitent **de connaître aussi la réponse adverse** pour constituer le groupe. La seule observation réellement disponible au moment de choisir ne donne pas ce droit. Les 110 points de U500 ne prouvent donc pas qu'un moteur sait utiliser les relations mieux qu'un indicateur grossier dans un monde inconnu.
+
+**Conséquence pour l'enrichissement du raisonnement.** Après avoir inventé une nouvelle règle, inventer aussi une raison plus simple de son succès. Conserver l'information qui suffit à cette explication concurrente en supprimant le reste. Repérer la condition exacte sous laquelle la règle plus riche reprend l'avantage. Si cette condition est invisible au moment de décider, elle devient elle-même l'objet d'une enquête, à prévoir ou à produire par une expérience accessible. Sans cela le bénéfice reste entre les mains de l'examinateur.

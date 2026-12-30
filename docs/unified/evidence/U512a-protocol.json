@@ -1,0 +1,20 @@
+{
+  "phase": "U512",
+  "question": "How much of the apparent gain from an observation requires the identities of the changed relations?",
+  "scope": "Follow U501 replacement controls on U500 teacher pairs. No native pilot or hidden failures. Freeze the prior, starting uncertainty, held-out donors, decision margin and same-channel expectation. All original responses enter training only outside the U28 test cohort. Only the chosen response can enter inference.",
+  "variants": [
+    "Use the unchanged initial preference, the learned channel mean after zero facts versus any change, the learned mean of the relevance of the observed number of changed predicates, the same number with a sign split, and full role identity. Also evaluate only signs and total cardinality with a fitted supervised contrast weighting, including a pure scalar direction and a nonlinear alternative. Separate unseen feature counts and absent knowledge. A count of changes is the number of public role predicates in U499, not pixels or commands.",
+    "For each frequency model, average contributions within each eligible donor before averaging across donors. Fall back to the channel mean for an unseen bin. For the cardinality model also compare backing off to an empty/nonempty bucket. Match evaluation mass and opportunities for reversal. Audit the subset where exact counts have at least two donors with support. Report gains, losses, costs, net changes, unique decisions, and world differences with and without the leading world.",
+    "Retain the known U500 mean reader as a positive check. No claim of a deployment or a causal win from these supplied comparisons."
+  ],
+  "binPowers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "minimumDonors": 2
+}
