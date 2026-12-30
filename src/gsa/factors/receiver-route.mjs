@@ -49,10 +49,13 @@ export function routes(view,tracker,rules,prior,allowed,left,refusals=new Set(),
       const uncertain=!tile.known;
       // A possible terminal encounter can be proposed even when
       // traversing the site as ordinary ground is unsupported.
-      const transit=tile.known||estimate>.5;
+      let transit=tile.known||estimate>.5;
+      const trial=!transit&&!goals.has(to)&&condition?.possible?.(map.get(to).t,d,remaining);
+      if(trial)transit=true;
       if(!transit&&!goals.has(to))continue;
-      const risk=tile.known?0:(1-estimate)*(tile.ordinary?1:2);
-      choices.push({command:d,project:()=>({state:to,risk,uncertain,estimate,transit,description:tile.description})});
+      const risk=tile.known?0:(1-estimate)*(tile.ordinary?1:2)+(trial?1:0);
+      choices.push({command:d,project:()=>({state:to,risk,uncertain,estimate,transit,
+        ...trial&&{trial},description:tile.description})});
     }
     return choices;
   };

@@ -2,6 +2,7 @@
 // remains unchanged. Bind both arguments to observable slots. Study
 // the outcome of the final contact separately from the intervening
 // operations. Never read a proposed goal or path from another planner.
+import {surfaceCounts,fallback,anticipate,examineSurface} from './surface-transfer.mjs';
 import {Passage,answer} from './passage.mjs';
 import {routes} from './receiver-route.mjs';
 import {readComparisons,ComparisonsOverTime} from './condition-witness.mjs';
@@ -45,6 +46,7 @@ export class PreparedVisits{
     this.options=options;
     this.sensor=new Passage(true);
     this.counts=visitCounts();
+    if(options.inferSurface)this.surface=surfaceCounts();
     this.induction=new EffectScope(fields);
     this.boundary();
   }
@@ -95,9 +97,15 @@ export class PreparedVisits{
     }
     if(!goals.size)return;
     const {receiving,destinations}=this.options.movingPriors;
-    const {plans,stats}=routes(view,this.sensor,receiving,destinations,menu,left,this.refusals,
-      new Set(),undefined,{goals,avoid:this.changed});
-    counts.estimated+=stats.expanded;counts.proposals+=plans.length;
+    const attempt=possible=>routes(view,this.sensor,receiving,destinations,menu,left,this.refusals,
+      new Set(),undefined,{goals,avoid:this.changed,possible});
+    let {plans,stats}=attempt();
+    counts.estimated+=stats.expanded;
+    if(!plans.length&&this.surface){
+      const more=fallback(attempt,view,this.sensor,this.options,this.surface,menu,left);
+      if(more){plans=more.plans;counts.estimated+=more.stats.expanded}
+    }
+    counts.proposals+=plans.length;
     if(!plans.length)return;
     const first=plans[0];
     if(plans.some(t=>t.path[0].command!==first.path[0].command&&Math.abs(t.steps+t.risk-first.steps-first.risk)<1e-8)){
@@ -107,7 +115,8 @@ export class PreparedVisits{
     const d=first.path[0].command;
     const {steps,risk,uncertain}=first;
     counts.offered++;
-    const proof={law:'preparedVisit',phase:'projection',destination:first.name,
+    const surface=this.surface&&anticipate(first,this.surface);
+    const proof={law:'preparedVisit',phase:'projection',destination:first.name,...surface&&{surface},
       facts:q.facts,observations:q.t.observed,changes:q.t.changes,
       agreement:q.t.holds,learned:q.learned,remaining:steps,risk,uncertain,
       alternatives:goals.size,projected:at(view.actor.p,unit[d])};
@@ -122,6 +131,7 @@ export class PreparedVisits{
     this.current=undefined;
     if(!move(d))return;
     const reply=view&&answer(view,d,n,credit);
+    if(this.surface)examineSurface(this.surface,test,d,reply,credit);
     if(!credit)this.sensor.observe(s,n,d,view,reply);
     if(!view)return;
     const {actor,m}=view,position=at(actor.p,unit[d]),where=key(position);

@@ -56,15 +56,16 @@ export function effects(before,after){
   return {added:r.newWins.length,dropped:r.lostWins.length,gained,lost,
     better:r.gains.length,worse:r.losses.length,identical:before.length-r.changedPaths.length,shared:r.shared};
 }
-export function study(root,spec,list,field){
+export function study(root,spec,list,field,view='native'){
   const arms={},records={},contrasts={};
   for(const [id,suffix]of Object.entries(spec)){
-    const {data,rows}=inspectSelection(root,suffix,list,field);
+    const {data,rows}=inspectSelection(root,suffix,list,field,view);
     arms[id]=rows;records[id]=data;
   }
   for(const key of ['source','node','fingerprint'])assert.equal(new Set(Object.values(records).map(r=>r.manifest[key])).size,1);
   for(const [k,v]of Object.entries(arms))if(k!=='base')contrasts[k]=effects(arms.base,v);
   return {scope:'Admitted development only. One frozen source per comparison. All native gestures executed again.',
+    ...view!=='native'&&{view},
     population:digest(list.slice().sort()),records,contrasts,arms};
 }
 export function argumentsAudit(root,file){
