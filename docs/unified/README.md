@@ -14972,3 +14972,18 @@ Une préparation ordinaire peut être un déplacement, un bouton ou un clic. Les
 `widepurpose` utilise les contacts. `projectpurpose` encode aussi la translation simulée à l'apprentissage et `markpurpose` seulement son marqueur. `followpurpose` lève la garde temporelle du second geste tout en conservant le contrôle du destinataire. `readpurpose` observe sans intervenir. Les plans engagés restent protégés. Toutes ces variantes restent expérimentales.
 
 181 tests ciblés réussis. Le contrôle de développement DC22 avec `widepurpose` conserve 6 niveaux en 524 gestes, tous vérifiés par rejeu natif. Sur les 156 occasions non protégées avec une mémoire de progrès, la condition temporelle ne se déclenche jamais. **Aucune contribution nouvelle à cette résolution.** La sélection doit être évaluée séparément sur les 138 départs natifs.
+
+<a id="rejeu-des-preparations"></a>
+### U468f · Séparer la valeur d'une proposition de celle d'un geste
+
+Trois passages sur le même [code](https://github.com/yannick-fontan-1981/sra-playground/commit/3494b3556e77cfaa4bd446b888bcba03c9cec259) avec mesures masquées et rejeu natif. Référence U447z. Aucune observation individuelle des échecs. Chacun comporte 27 annulations et 5 réinitialisations. Les temps CPU sont indicatifs et cumulent les tâches parallèles.
+
+| Décision | Jeux sur 138 | Niveaux sur 931 | Gains / pertes de niveaux | Gestes | CPU (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Observation seule](evidence/U468w-verdict.json) | 62 | 455 | 0 / 0 | 16 541 | 3 924 |
+| [Paire proche d'un progrès](evidence/U468y-verdict.json) | 62 | 454 | 0 / 1 | 16 534 | 3 875 |
+| [Avec amorçage par effet intermédiaire](evidence/U468z-verdict.json) | 62 | 453 | 0 / 2 | 16 473 | 3 592 |
+
+Les empreintes des gestes et résultats du témoin sont identiques à U447z. Sur 16 509 décisions ordinaires du témoin, 14 287 sont protégées. Le filtre temporel et les conditions d'appel ne provoquent que trois requêtes. Deux sont suivies d'une offre. Sur le bras actif prudent, deux premiers gestes sont joués et une suite acceptée, sans crédit. Avec amorçage, 16 départs exploratoires et deux associés à un progrès antérieur. Trois ne produisent aucune différence d'image, 15 permettent la réévaluation, 11 sont suivis du second geste, aucun ne donne de crédit. Ces expériences n'isolent pas la cause individuelle de chaque régression.
+
+**Décision.** Aucune promotion. Les complétions incluent toujours le diagnostic exposé. Zéro nouvelle réussite admissible sur les dix demandées. U480 mesure séparément l'ouverture du type de la préparation. La faible fréquence d'appel et la faiblesse des prévisions de valeur restent à traiter toutes les deux.
