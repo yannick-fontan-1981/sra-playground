@@ -13957,3 +13957,41 @@ Les 264 circonstances masquées concernent 122 couples. Elles changent un argume
 [Protocole fixé avant l'exécution](evidence/U432a-protocol.json). Pour chacun des 207 couples, inventer une action A et une variation B indépendante sur deux arguments différents. Simuler la situation de départ, A, B et les deux ensemble. Comparer l'effet de A avant et après B. Conserver aussi les cas où A ne fait rien au départ. Les intérêts envisagés doivent provenir des prévisions antérieures à toute consultation du contraste historique. Sous **le même intérêt** comparer la décision du principe entre agir et ne rien faire, avant et après B. Une seule question est finalement proposée par méthode de sélection. L'examinateur remplace ensuite B par le changement historique resté caché. Un succès strict exige un changement portant sur un autre argument, un effet effectivement différent et une décision modifiée. Une réponse qui varie sans effet sur le choix reste utile au diagnostic. Elle n'est pas une réussite stricte.
 
 L'exercice appelle les méthodes du laboratoire avec deux options et une intention dérivée des simulations. Quelques méthodes cherchent une égalité avec cette intention et d'autres une différence informative. Une décision mesurée ici ne prouve pas que l'agent a découvert l'objectif réel d'un jeu ni qu'il pourrait réaliser l'action simulée.
+
+<a id="elargir-une-condition"></a>
+### U431f et U432b–c · Mesurer si une condition rend une autre action utile
+
+**Résultat natif décomposé.** [Cinq parcours depuis la première image](evidence/U431f-scope.json), source 6fed7d930. Le jeu ouvert reste exclu des victoires nouvelles. Chacun des 413 gestes du pilote combiné a été contrôlé en rejeu natif. Le premier projet du quatrième niveau contenait 52 gestes. Le troisième geste est bien émis, mais le mouvement attendu ne se produit pas. Le modèle est révisé à cet instant. Le second projet, après 23 gestes, contient les **57 gestes exacts jusqu'au crédit**, dont 17 commandes à distance. Le modèle combine des périodes présumées de huit et six états, une substitution conditionnelle et une interdiction sur une propriété. Les 16 changements de phase prévus dans l'exécution sont confirmés. Le cinquième niveau épuise le budget de 215 gestes.
+
+|Conserver la possibilité d'une autre fonction après une permutation|Limiter le refus du déplacement à la circonstance|Niveaux|Gestes au quatrième|Mouvements refusés pendant le plan|
+|---|---|---:|---:|---:|
+|Non|Non|3|92|Aucun plan|
+|Oui|Non|3|92|1|
+|Non|Oui|3|92|Aucun plan|
+|Oui|Oui|4|80|1|
+|Oui|Oui, sans extension au matériau|4|86|7|
+
+**Interaction +1 niveau** sur ce cas. Le retrait de l'extension à tous les emplacements de même matériau conserve le crédit mais demande six gestes de plus. L'intérêt du contrôle sur la permanence des rôles a également été vérifié séparément [sur les 60 professeurs](evidence/U429g-broad.json). Le pilote U429b retrouve leurs 400 niveaux et les 10 593 gestes à l'identique. Cette comparaison porte sur deux révisions. Les cinq versions de l'expérience de portée sont, elles, sur la même révision.
+
+**Processus commun testé sur le catalogue.** Une question de raisonnement précise remplace la seule multiplication des variations. *Quel autre changement rendrait utile ce qui ne sert à rien ici, ou modifierait ce que cette action apporte déjà ?* Le [constructeur](../../src/gsa/factors/interaction-questions.mjs) fait varier deux arguments indépendants. Il compare les gains et les pertes de A avant et après B. Pour une quantité comparable, il compare les accroissements. Il conserve les substitutions silencieuses et les futurs rivalisant pour le même besoin. Le [test des principes](../../scripts/unified/conditional-decisions.mjs) demande si la méthode choisirait A dans ces deux circonstances. La lecture par méthode utilise le banc d'essai existant `widening-inquiry`, avec deux possibilités. Les objectifs éventuels sont issus des simulations avant dévoilement de B.
+
+**[Résultats sur les 207 couples](evidence/U432c-selection.json)** et [tous les choix par couple](evidence/U432b-changes.json.gz). Les 22 opérateurs et 16 méthodes sont effectivement appelés dans cette expérience abstraite. 97 369 croisements ordonnés envisagés, dont 2 861 sans lecture valide. 39 564 changements de contribution. En comptant les différentes intentions proposées pour un même croisement, 362 682 comparaisons de décisions et 51 534 changements conjoints anticipés. Les chiffres ci-dessous portent au contraire sur **une seule proposition retenue par couple**, confrontée à la variation historique masquée jusqu'à ce choix.
+
+|Sélection|Effet et décision changés|Action nouvellement choisie parmi eux|Dont action initialement sans effet|
+|---|---:|---:|---:|
+|Première question|10|2|2|
+|Question uniforme, espérance|24,9|8,2|7,1|
+|Privilégier le changement de décision|74|17|17|
+|Privilégier le changement conjoint|78|17|17|
+|Privilégier une nouvelle utilisation|54|53|43|
+|Plafond observé après dévoilement dans ce menu|172|117|95|
+
+Une substitution de l'argument que modifie la variation cachée invalide l'attribution. Elle compte comme échec. La première question en perd ainsi 172 sur 207, contre 82 avec la préférence pour un changement conjoint et 75 avec la préférence pour une nouvelle utilisation. Le plafond après dévoilement est un diagnostic du menu. Il ne s'agit pas de questions que le moteur aurait su choisir.
+
+**Contrôle apparié supplémentaire.** Le [second calcul](../../scripts/unified/interaction-audit.mjs) conserve l'argument sélectionné, le fait que l'action était déjà choisie ou non et la présence ou l'absence d'effet initial. Parmi ces questions, un tirage uniforme donne 69,4 changements conjoints attendus contre 78 pour la politique correspondante. Pour la politique recherchant une nouvelle utilisation, les chiffres respectifs sont 27,1 contre 53, dont 24,8 contre 43 pour les actions initialement silencieuses. Le premier candidat satisfaisant les mêmes contraintes donne 61, 34 et 31. Ces références secondaires sont définies après la sélection, sur le même catalogue historique.
+
+**Témoin W005.** Une relation permet déjà d'atteindre 6 depuis 1 par 2 puis 7. Ajouter 6 aux points de départ ne change donc rien à l'ensemble atteignable. La méthode de sondage n'y trouve pas de différence à tester. Si le passage par 7 se ferme, les positions accessibles depuis 1 se réduisent à 1 et 2. La même proposition ajoute désormais 6 et produit un contraste testable. La réponse dépend du second argument. Ces nombres sont des symboles dans une expérience de relation finie. L'agent doit encore découvrir dans une situation réelle comment agir sur les points de départ.
+
+**Limites et décision.** Privilégier les actions susceptibles de devenir utiles est une piste pour les refus et les impasses. La recherche d'un changement conjoint retrouve davantage de décisions modifiées au total. Les deux politiques ne doivent pas être confondues. Une différence informative est un usage pour les méthodes d'enquête. Elle ne prouve pas qu'un objectif terminal est atteint. Certains appels reposent sur une simple comparaison à un résultat envisagé. Les méthodes de réaffectation et de révision ne retrouvent ici aucune nouvelle utilisation par la politique correspondante. L'essai mesure une réaction des 207 couples aux interventions imaginées. Il laisse ouverte leur traduction en moyens exécutables hors laboratoire.
+
+**[U429z, contrôle intégral du pilote antérieur](evidence/U429z-verdict.json).** 61 jeux, 451 niveaux, 16 219 gestes. Par rapport à U350p, trois niveaux gagnés sur le seul cas ouvert, 137 scores identiques et aucune perte. Le panel complet réintroduit les 60 professeurs. Il ne constitue pas un ensemble entièrement inédit. Aucune victoire nouvelle recevable au titre du transfert.
