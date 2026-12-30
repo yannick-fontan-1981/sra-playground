@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {scan,key} from '../../src/gsa/factors/scene.mjs';
+import {readPlacement} from '../../src/gsa/factors/placement-control.mjs';
+import {atPose,symmetryOf,turn,together} from '../../src/gsa/factors/movable-conditions.mjs';
+import {controlledRelations} from '../../src/gsa/factors/controlled-relations.mjs';
+function cells(){
+  return Array.from({length:20},()=>Array(26).fill(0));
+}
+test('partial observation requires a visible fragment, the predicted cover, and a verified pose',()=>{
+  const rows=cells();
+  for(const i of [12,13])rows[i].fill(9,2,4);
+  rows[2][17]=7;
+  rows[6].fill(2,5,12);
+  rows[7].fill(3,5,12);
+  const s=scan(rows);
+  const b={actor:s.label([2,12]),goal:s.label([17,2]),signatures:[],stride:1,field:s.inks.get(0)[0]};
+  const pose={body:s.label([6,6]),partner:s.label([7,7])};
+  const after=structuredClone(rows);
+  for(const i of [12,13])after[i].fill(0,2,4);
+  after[7].fill(9,7,9);
+  const n=scan(after);
+  const evidence=readPlacement(n,b,'7,6',pose,true);
+  assert(evidence.partial);assert.deepEqual(evidence.binding.actor.p,[7,6]);
+  assert(!readPlacement(n,b,'7,6',pose,false));
+  assert(!readPlacement(n,b,'6,6',pose,true));
+  after[6][8]=0;
+  assert(!readPlacement(scan(after),b,'7,6',pose,true));
+  after[6][8]=2;after[7].fill(3,7,9);
+  assert(!readPlacement(scan(after),b,'7,6',pose,true));
+});
+test('a control affecting two sides of a rotation moves only with an unambiguous reference',()=>{
+  const rows=cells();
+  rows[7].fill(2,5,12);rows[7][8]=3;rows[3][2]=4;
+  const scene=scan(rows),actor=scene.label([2,3]),body=scene.label([8,7]);
+  const partner={...body,x:5,r:11,a:7,bbox:[5,7,11,7],color:2,mask:[0,1,2,4,5,6].map(x=>[x,0])};
+  const lesson={body,partner,locations:new Map([['8,7',[8,7]]])};
+  const combined=together(body,partner);
+  assert.equal(combined.mask.length,7);assert.equal(turn(combined).b,7);
+  assert.deepEqual(atPose(lesson,[12,6],true).partner.bbox,[12,3,12,9]);
+  const items=new Map(rows.flatMap((row,y)=>row.map((_,x)=>[key([x,y]),{id:key([x,y]),p:[x,y]}])));
+  const chart={positions:[[8,7],[12,6]],index:1};
+  const fit=input=>symmetryOf({items},actor,lesson,chart,new Map(input));
+  const records=[['switch',['5,7','8,4','8,9']]];
+  const match=fit(records);
+  assert.equal(match.evidence,3);
+  assert(match.initial.has('15,6'));
+  assert(!match.initial.has('5,7'));
+  assert(!fit([...records,['other',records[0][1]]]));
+  assert(!fit([['switch',['6,7','8,7']]]));
+  assert(!fit([['switch',['6,7','7,7']]]));
+});
+test('several observed targets in one orientation refine one conditional relation',()=>{
+  const processes=[{ids:['x'],states:[['one'],['two'],['three']]}];
+  const terms=['one','two','three'].map((value,i)=>({id:i,value}));
+  const witnesses=[{from:'x',to:0,input:'use',value:'one'},{from:'x',to:1,input:'use',value:'two'}];
+  const {edges}=controlledRelations({terms,witnesses,processes});
+  assert.deepEqual(edges.map(t=>t.changed),[false,false,true]);
+  assert(!controlledRelations({terms,witnesses:[{...witnesses[0],value:'wrong'}],processes}).edges.length);
+});

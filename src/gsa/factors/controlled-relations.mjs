@@ -18,7 +18,7 @@ export function controlledRelations({terms,processes,witnesses,identify=t=>t,lim
         const prior=stable.find(t=>t.id===other);
         if(!prior||!values.includes(identify(prior.value)))continue;
         if(e.value!=null&&identify(e.value)!==identify(prior.value))continue;
-        const named=JSON.stringify([e.from,e.to,e.input]);
+        const named=JSON.stringify([id,reverse,e.input]);
         if(observed.has(named))continue;
         observed.add(named);
         for(const [i,state]of values.entries()){
@@ -29,7 +29,8 @@ export function controlledRelations({terms,processes,witnesses,identify=t=>t,lim
           }
           const peer=partners[0].id;
           edges.push({process:c,index:i,input:e.input,from:reverse?peer:id,to:reverse?id:peer,
-            changed:other!==peer});
+            changed:!witnesses.some(a=>a.input===e.input&&a.from===(reverse?peer:id)&&
+              a.to===(reverse?id:peer)&&(a.value==null||identify(a.value)===state))});
         }
       }
     }

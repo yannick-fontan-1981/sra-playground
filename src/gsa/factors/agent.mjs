@@ -8,6 +8,7 @@ import {PreferenceRecall} from './preference-recall.mjs';
 import {boundaryCounts} from './domain-transfer.mjs';
 import {supportCounts} from './participant-support.mjs';
 import {participationCounts} from './participation-experiment.mjs';
+import {placementCounts} from './placement-control.mjs';
 import {alignmentCounts} from './relative-alignment.mjs';
 import {instrumentCounts} from './instrument-conditions.mjs';
 import {temporalCounts} from './temporal-uses.mjs';
@@ -387,6 +388,10 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    placeSupport:!!checkpoint.placeSupport&&!cut.includes('placesupport'),
+    includeOverlay:!!checkpoint.includeOverlay&&!cut.includes('includeoverlay'),
+    testPositions:!!checkpoint.testPositions&&!cut.includes('testpositions'),
+    preserveActor:!!checkpoint.preserveActor&&!cut.includes('preserveactor'),
     alignHoles:!!checkpoint.alignHoles&&!cut.includes('alignholes'),
     testAlignment:!!checkpoint.testAlignment&&!cut.includes('testalignment'),
     compareContacts:!!checkpoint.compareContacts&&!cut.includes('comparecontacts'),
@@ -707,6 +712,8 @@ export class Reasoner{
       participation:options.participantTrial&&(this.stats.participation=participationCounts()),
       instruments:options.compareContacts&&(this.stats.instruments=instrumentCounts()),
       discriminate:options.discriminateAxes,
+      placement:options.placeSupport&&(this.stats.placement=placementCounts()),
+      positioning:{positions:options.testPositions,cover:options.includeOverlay,recover:options.preserveActor},
       align:options.alignHoles&&(this.stats.alignment=alignmentCounts()),paired:options.testAlignment,
       temporal:options.trackPeriods&&(this.stats.temporal=temporalCounts()),
       timing:{relations:options.variablePartners,distinct:options.knownControls,informative:options.moreQuestions,

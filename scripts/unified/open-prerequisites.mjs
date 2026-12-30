@@ -51,6 +51,14 @@ export function contrast(row,receipt,checked){
     const alignments=guided.filter(i=>q[i].question==='align').map(i=>({
       after:i-indices[0],stage:q[i].stage,physical:actionOf(steps[i]),actor:q[i].actor,
       predicted:q[i].forecast,length:q[i].cost,followed:digest(q[i].witness)===digest(steps.slice(i,i+q[i].cost).map(actionOf))}));
+    const placements=guided.filter(i=>q[i].question==='place'&&q[i-1]?.question!=='place').map(i=>{
+      const v=q[i],suffix=steps.slice(i,indices.at(-1)+1).map(actionOf);
+      let count=0;
+      for(const input of v.witness){if(suffix[count]!==input)break;count++}
+      return {after:i-indices[0],preparation:v.preparation,total:v.cost,interest:v.interest,priorCenter:v.previous,
+        uses:v.uses,conditional:v.conditional,matched:count,suffix:suffix.length,complete:count===suffix.length&&v.cost===count,
+        predicted:digest(v.witness),actual:digest(suffix)};
+    });
     const probes=guided.filter(i=>q[i].question==='contactEffect').map(i=>({
       after:i-indices[0],stage:q[i].stage,physical:actionOf(steps[i]),changed:steps[i].changed,
       actor:q[i].actor,prediction:q[i].forecast}));
@@ -80,7 +88,7 @@ export function contrast(row,receipt,checked){
     const continuation=indices.filter(i=>i>=first).map(i=>actionOf(steps[i]));
     return {level,credit:level<=won,gestures:indices.length,budget:receipt.budgets[level-1],
       directed:guided.length,probes:guided.filter(i=>q[i].question==='probe').length,
-      ...alignments.length&&{alignments},...probes.length&&{experiments:probes},...revision&&{revision},...journeys.length&&{journeys},...schedules.length&&{schedules},...investigations.length&&{investigations},...causes.length&&{causes},planned:planned.length,changed:guided.filter(i=>q[i].initial!==q[i].selected).length,
+      ...placements.length&&{placements},...alignments.length&&{alignments},...probes.length&&{experiments:probes},...revision&&{revision},...journeys.length&&{journeys},...schedules.length&&{schedules},...investigations.length&&{investigations},...causes.length&&{causes},planned:planned.length,changed:guided.filter(i=>q[i].initial!==q[i].selected).length,
       joint:planned.filter(i=>q[i].conditional).length,
       ...witness&&{firstPlan:{after:first-indices[0],length:witness.length,
         changes:q[first].conditional,witness:digest(witness),matchesEntireSuffix:digest(continuation)===digest(witness)}}};
@@ -94,6 +102,7 @@ export function contrast(row,receipt,checked){
     participation:receipt.unified.knowledge.factored.participation,
     instruments:receipt.unified.knowledge.factored.instruments,
     alignment:receipt.unified.knowledge.factored.alignment,
+    placement:receipt.unified.knowledge.factored.placement,
     support:receipt.unified.knowledge.factored.projectedSupport,
     boundaries:receipt.unified.knowledge.factored.boundaries};
 }

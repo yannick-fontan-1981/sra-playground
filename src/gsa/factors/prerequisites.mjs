@@ -1,6 +1,7 @@
 // An intervention can be an instrument for a later operation. The world
 // model competes for the first gesture, then pays the same public cost as
 // the other proposals. Every subsequent observation can revoke the plan.
+import {PlacementControl} from './placement-control.mjs';
 import {Alignment} from './relative-alignment.mjs';
 import {InstrumentConditions} from './instrument-conditions.mjs';
 import {Boundaries} from './domain-transfer.mjs';
@@ -21,7 +22,8 @@ const equal=(a,b)=>a.length===b.length&&a.every((t,i)=>t===b[i]);
 const changes=steps=>steps.filter(k=>typeof k==='string');
 const physical=(plan,actual)=>actual(plan.command,plan);
 export class Prerequisites{
-  constructor({counts=prerequisiteCounts(),probe=true,compose=true,visit=false,rebind=false,reuse=false,acquisition,substitution,imagine,avoidRepeat,checkCalibration=false,checkPersistence=false,checkHistory=false,temporal,timing,participation,support,sharing,resurvey,domains,adopt,simultaneous,appearance,renew,trackVisits,instruments,discriminate,align,paired}={}){
+  constructor({counts=prerequisiteCounts(),probe=true,compose=true,visit=false,rebind=false,reuse=false,acquisition,substitution,imagine,avoidRepeat,checkCalibration=false,checkPersistence=false,checkHistory=false,temporal,timing,participation,support,sharing,resurvey,domains,adopt,simultaneous,appearance,renew,trackVisits,instruments,discriminate,align,paired,placement,positioning}={}){
+    if(placement)this.placement=new PlacementControl(placement,positioning);
     if(align)this.align=new Alignment(align,paired);
     if(instruments)this.instruments=new InstrumentConditions(instruments,discriminate);
     this.trackVisits=trackVisits;
@@ -36,7 +38,7 @@ export class Prerequisites{
     Object.assign(this,{counts,probe,compose,reuse,checkCalibration,checkPersistence});this.boundary();
   }
   boundary(){
-    this.instruments?.boundary();this.align?.boundary();
+    this.instruments?.boundary();this.align?.boundary();this.placement?.boundary();
     this.binding=this.pending=this.current=this.earlier=undefined;
     this.links=new Map();this.spent=new Set();this.blocked=new Set();
     this.stopped=this.calibrated=false;this.acquisition?.boundary();this.contexts?.boundary();this.unique?.reset();this.temporal?.boundary();this.participation?.boundary();this.supply?.boundary();
@@ -46,7 +48,7 @@ export class Prerequisites{
     if(this.stopped||!menu.includes(6)||!menu.some(move))return;
     const m=this.counts;m.considered++;
     if(!this.binding||!options?.length||!left)return;
-    const binding=refresh(scene,this.binding);
+    const binding=refresh(scene,this.binding)??this.placement?.refresh(scene,this.binding);
     if(!binding){this.stopped=true;m.invalidated++;return}
     const field=places(scene,binding);
     if(this.checkCalibration&&!this.calibrated){
@@ -85,6 +87,9 @@ export class Prerequisites{
       const aligned=this.align.offer({scene,binding,field,candidates,menu,left,inactive,
         lesson:this.instruments.lesson,initial:opKey(physical(main,actual)),actual});
       if(aligned)return aligned;
+      const applied=this.placement?.offer({lesson:this.align.lesson,temporal:this.temporal,links,
+        scene,binding,field,candidates,menu,blocked:this.blocked,left,initial:opKey(physical(main,actual)),actual});
+      if(applied)return applied;
     }
     const plan=reach(field,menu,links,this.blocked,left);
     m.expansions+=plan.expanded;
@@ -160,11 +165,15 @@ export class Prerequisites{
     this.pending=this.current=undefined;
     if(this.stopped)return;
     if(credit&&this.domains&&prior?.binding){
-      const inquiry=this.supply?.pending??this.temporal?.pending??pending;
+      const inquiry=this.placement?.pending??this.supply?.pending??this.temporal?.pending??pending;
       const terminal=(inquiry?.proof?.terminal??inquiry?.terminal)&&
         (inquiry.proposal??inquiry.selected)===opKey(c);
       if(terminal)this.domains.learn(prior.binding,c);
       if(prior.binding.revised)this.domains.counts[terminal?'confirmed':'wrong']++;
+    }
+    if(this.placement?.pending){
+      this.placement.observe({prior,n,c,credit,over,temporal:this.temporal});
+      return;
     }
     if(this.align?.pending){
       this.align.observe({n,c,credit,over,after:!credit&&!over&&n?refresh(n,this.binding):undefined});
