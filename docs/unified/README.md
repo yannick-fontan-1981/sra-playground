@@ -14772,3 +14772,27 @@ Dans le premier bras, huit paires nécessaires sont différentes de la suite his
 | Les deux | 12 | 5 | 5 | 2 | 0 |
 
 L'interaction sur le nombre de crédits en deuxième position vaut 5 − 8 − 4 + 2 = **−5**. Les filtres se privent d'occasions. Après B, la lecture fixe donne 16 crédits sur 36 appels contre 4 sur 177 sans filtre. Les 16 sont des accords avec l'historique et huit autres choix retarderaient un gain immédiat. Les dénominateurs changent avec les filtres. Ce sont des observations exploratoires sur les mêmes données, sans démonstration de progrès autonome. Neuf tests ciblés réussis. L'hypothèse à privilégier concerne la production d'une condition utile en amont de la fin, puis sa reconnaissance au bon moment.
+
+<a id="produire-la-question"></a>
+### U470 · Une connaissance peut fabriquer la situation qui manque à une autre
+
+[Protocole](evidence/U470a-protocol.json) · [Calcul](../../src/gsa/factors/relational-staging.mjs) · [Bilan](evidence/U470b-staging.json) · [Justificatifs par couple](evidence/U470b-staging.json.gz) · [Tests](../../tests/unified/relational-staging.test.mjs)
+
+**Opération d'enrichissement.** Choisir deux règles compatibles avec la même observation. Chercher une valeur d'entrée sur laquelle elles prévoient des réponses distinctes. Remonter d'un cran en demandant quelle autre relation pourrait produire cette valeur. Une préparation stricte doit, sous **la même loi productrice**, produire également l'entrée de départ. La sortie et l'entrée doivent partager rôle, type et valeurs. Une simple ressemblance des noms est insuffisante. Garder la provenance des deux entrées, la préparation à vérifier, les deux prédictions et le coût. Réviser pour chacune des deux éventualités. Une réponse manquante laisse la question ouverte. Refuser l'essai si le budget est trop faible.
+
+Les 226 couples issus de HID fournissent 22 formes de calcul et 16 méthodes, avec deux points de départ par couple. Sur les 50 850 associations orientées entre modèles distincts, **au premier point de départ** 2 038 partagent un rôle, 745 aussi le format, 586 produisent une autre entrée admissible et 301 permettent la transition stricte. Le tableau suivant porte sur les deux points. Une question oppose la loi de référence à une variante qui prédit la même réponse au départ. La colonne historique restreint les destinataires aux 207 premiers, en conservant l'ensemble des sources possibles.
+
+| Mesure | 207 historiques | 226 actuels |
+| --- | ---: | ---: |
+| Questions formées | 4 347 | 4 536 |
+| Distinguées après une modification locale | 1 918 | 1 996 |
+| Autres questions distinguées par une deuxième modification | 52 | 53 |
+| Distinguées par une préparation stricte | 1 073 | 1 122 |
+| Dont nouvelles face à une modification seule | 16 | 17 |
+| Union incluant les sorties compatibles sans préparation prouvée | 1 973 | 2 052 |
+| Questions encore confondues | 2 374 | 2 484 |
+| Destinataires avec au moins une discrimination, avant et après | 152 | 165 |
+
+Les lignes se recouvrent. Une préparation stricte sélectionnée propose 335 fois une entrée absente du voisinage immédiat, 122 fois une entrée absente même après deux modifications. Seulement **trois questions** échappent aux deux voisinages et sont résolues grâce à une telle préparation. Toutes trois concernent le même destinataire. Sur 226, 34 couples n'ont pas de rival à égalité dans cette épreuve et 27 en ont sans aucune distinction obtenue. Le nombre de modèles effectivement débloqués reste donc nul.
+
+**Exemple reproductible W146 → W196.** Une loi candidate convertit le signal (x, y) en commande (2y, 6 − 2x). Les signaux (3, 0) et (0, 2) produisent respectivement (0, 0) et (4, 6). Après deux pas, la deuxième coordonnée de la réponse à la première commande vaut 2 sous quatre hypothèses. Pour la seconde commande les cycles de longueur 6, 7 et 8 donnent respectivement 2, 1 et 0. Un rebond sur sept positions donne 4. Une seule expérience bien préparée pourrait donc distinguer quatre hypothèses. Les quantités en entrée sont des commandes entières, réduites par la loi au moment du calcul. Les tests portent sur les fonctions symboliques réelles, dont 27 contrôles associés réussis. **Limite** — l'accès physique au signal et la loi productrice restent à établir en jeu. Il faut tester la préparation elle-même avant d'attribuer une erreur à la règle en aval.

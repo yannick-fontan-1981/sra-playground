@@ -112,3 +112,18 @@ export function neighbours(kind,samples,j){
   const rules=unique([anchor.law,...laws(anchor.law),...samples.map(t=>t.law)]);
   return {values,rules};
 }
+
+// Add one more change of circumstance without expanding the symbol
+// vocabulary just because the changed example now contains a new value.
+export function extendInputs(kind,samples,j,starts){
+  const {inputs}=domain(kind,samples,samples[j]);
+  const {input}=convention(kind);
+  const normalize=v=>input==='set'?sorted(distinct(v)):input==='bag'?sorted(v):v;
+  const existing=new Set(starts.map(encoded));
+  const extra=new Map();
+  for(const [i,x]of starts.entries())for(const y of inputs(x)){
+    const values=normalize(y),key=encoded(values);
+    if(!existing.has(key)&&!extra.has(key))extra.set(key,{i,values});
+  }
+  return [...extra.values()];
+}
