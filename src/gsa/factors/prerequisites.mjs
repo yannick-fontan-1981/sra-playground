@@ -1,6 +1,7 @@
 // An intervention can be an instrument for a later operation. The world
 // model competes for the first gesture, then pays the same public cost as
 // the other proposals. Every subsequent observation can revoke the plan.
+import {Acquisition} from './instrument-discovery.mjs';
 import {opKey} from './effects.mjs';
 import {at,key,move,unit} from './scene.mjs';
 import {identifyReceiver,refresh,places,consequence,reach,priority} from './intervention-field.mjs';
@@ -11,13 +12,14 @@ const equal=(a,b)=>a.length===b.length&&a.every((t,i)=>t===b[i]);
 const changes=steps=>steps.filter(k=>typeof k==='string');
 const physical=(plan,actual)=>actual(plan.command,plan);
 export class Prerequisites{
-  constructor({counts=prerequisiteCounts(),probe=true,compose=true}={}){
+  constructor({counts=prerequisiteCounts(),probe=true,compose=true,visit=false,rebind=false,acquisition}={}){
+    if(visit||rebind){this.acquisition=new Acquisition(acquisition);this.visit=visit;this.rebind=rebind}
     Object.assign(this,{counts,probe,compose});this.boundary();
   }
   boundary(){
     this.binding=this.pending=this.current=undefined;
     this.links=new Map();this.spent=new Set();this.blocked=new Set();
-    this.stopped=false;
+    this.stopped=false;this.acquisition?.boundary();
   }
   decide(scene,menu,main,options,left,actual,graph){
     this.pending=this.current=undefined;
@@ -38,7 +40,7 @@ export class Prerequisites{
     const plan=reach(field,menu,links,this.blocked,left);
     m.expansions+=plan.expanded;
     if(plan.status==='bounded')m.cutoffs++;
-    let control,steps,question;
+    let control,steps,question,visit;
     if(plan.status==='found'){
       // An already open route gives no warrant for a new intervention.
       // Follow it here only after this hypothesis produced evidence.
@@ -47,14 +49,20 @@ export class Prerequisites{
       if(changes(steps).length)m.joint++;
     }else if(this.probe){
       const tests=binding.signatures.filter(t=>!this.spent.has(t.role)&&candidates.has(t.role))
-        .map(t=>({...t,weight:priority(field,t)})).filter(t=>t.weight>0)
+        .map(t=>({...t,weight:this.acquisition?.acquired.has(t.role)?1:priority(field,t)})).filter(t=>t.weight>0)
         .sort((a,b)=>b.weight-a.weight);
       control=tests[0];
-      if(!control)return;
-      const a=field.items.get(field.start).p,b=field.items.get(field.target).p;
-      const optimistic=(Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]))/field.stride;
-      if(optimistic>=left){m.expired++;return}
-      steps=[control.role];question='probe';
+      if(!control){
+        if(!this.visit||!this.links.size)return;
+        visit=this.acquisition.choose(field,binding,menu,links,this.blocked,left);
+        if(!visit)return;
+        steps=visit.steps;question='acquire';
+      }else{
+        const a=field.items.get(field.start).p,b=field.items.get(field.target).p;
+        const optimistic=(Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]))/field.stride;
+        if(optimistic>=left){m.expired++;return}
+        steps=[control.role];question='probe';
+      }
     }else return;
     const input=steps[0],choice=candidates.get(input);
     if(!choice){m.missing++;return}
@@ -66,6 +74,7 @@ export class Prerequisites{
     const proof={question,actor:binding.actor.p,target:binding.goal.p,stride:binding.stride,
       channels:binding.channels,mapped:this.links.size,cost:steps.length,
       initial:opKey(physical(main,actual)),selected:proposal,
+      ...visit&&{visit:visit.id,possible:'new affordance',equivalents:visit.peers},
       witness:steps,conditional:changes(steps).length,terminal,
       forecast:moveNow?{position:destination}:{permissionChanges:expected?.length??'nonempty'},
       alternative:moveNow?'motion blocked or receiver different':'local signal only or different remote effect'};
@@ -115,6 +124,10 @@ export class Prerequisites{
     if(!current)return;
     const start=key(current.actor.p),end=key(binding.actor.p);
     if(!c.p){
+      if(this.acquisition){
+        const proposal=this.acquisition.after(s,n,current,binding,end,asked);
+        if(this.rebind)this.binding=proposal;
+      }
       if(asked){
         if(end===asked.destination&&!asked.terminal)m.verified++;
         else{
@@ -130,6 +143,7 @@ export class Prerequisites{
     const before=prior?.field??places(s,current);
     const observed=consequence(before,places(n,binding));
     this.spent.add(role);
+    this.acquisition?.measured(role,!!observed?.length);
     if(!observed?.length){
       m.local++;
       this.links.delete(role);

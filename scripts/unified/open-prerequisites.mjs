@@ -20,18 +20,23 @@ export function contrast(row,receipt,checked){
     const indices=steps.flatMap((s,i)=>s.level===level?[i]:[]);
     const guided=indices.filter(i=>q[i]),planned=guided.filter(i=>q[i].question==='reach');
     const first=planned[0];
+    const investigations=guided.filter(i=>q[i].question==='acquire'&&q[i].visit!==q[i-1]?.visit)
+      .map(i=>({after:i-indices[0],length:q[i].cost,commands:q[i].conditional,
+        predicted:digest(q[i].witness),
+        followed:digest(q[i].witness)===digest(steps.slice(i,i+q[i].cost).map(actionOf))}));
     const witness=first!=null?q[first].witness:undefined;
     const continuation=indices.filter(i=>i>=first).map(i=>actionOf(steps[i]));
     return {level,credit:level<=won,gestures:indices.length,budget:receipt.budgets[level-1],
       directed:guided.length,probes:guided.filter(i=>q[i].question==='probe').length,
-      planned:planned.length,changed:guided.filter(i=>q[i].initial!==q[i].selected).length,
+      ...investigations.length&&{investigations},planned:planned.length,changed:guided.filter(i=>q[i].initial!==q[i].selected).length,
       joint:planned.filter(i=>q[i].conditional).length,
       ...witness&&{firstPlan:{after:first-indices[0],length:witness.length,
         changes:q[first].conditional,witness:digest(witness),matchesEntireSuffix:digest(continuation)===digest(witness)}}};
   });
   assert(levels.every(t=>t.gestures<=t.budget));
   return {policy,hash,view,source,fingerprint,opening,won,levels,physical:proof.physical,
-    steps:steps.length,cpuUs,ms,measures:receipt.unified.knowledge.factored.prerequisites};
+    steps:steps.length,cpuUs,ms,measures:receipt.unified.knowledge.factored.prerequisites,
+    acquisitions:receipt.unified.knowledge.factored.acquisition};
 }
 export function study(dir,definitions){
   const {code,opening}=read(evidence+'U423d-comparison.json');

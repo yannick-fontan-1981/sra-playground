@@ -5,6 +5,7 @@ import {consumerCounts} from './consumer-relations.mjs';
 import {ProjectedChoice} from './forecast-debate.mjs';
 import {RelativeEdits} from './relative-edits.mjs';
 import {PreferenceRecall} from './preference-recall.mjs';
+import {acquisitionCounts} from './instrument-discovery.mjs';
 import {Prerequisites,prerequisiteCounts} from './prerequisites.mjs';
 import {commitmentCounts} from './experiment-memory.mjs';
 import {nearCounts} from './receiver-approach.mjs';
@@ -379,6 +380,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    seekCapability:!!checkpoint.seekCapability&&!cut.includes('seekcapability'),
+    acquireCapability:!!checkpoint.acquireCapability&&!cut.includes('acquirecapability'),
     discoverPreconditions:!!checkpoint.discoverPreconditions&&!cut.includes('discoverpreconditions'),
     composePreconditions:!!checkpoint.composePreconditions&&!cut.includes('composepreconditions'),
     rememberExperiment:!!checkpoint.rememberExperiment&&!cut.includes('rememberexperiment'),
@@ -655,7 +658,9 @@ export class Reasoner{
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
     if(options.discoverPreconditions||options.composePreconditions)this.prerequisites=new Prerequisites({
-      counts:this.stats.prerequisites=prerequisiteCounts(),probe:options.discoverPreconditions,compose:options.composePreconditions
+      counts:this.stats.prerequisites=prerequisiteCounts(),probe:options.discoverPreconditions,compose:options.composePreconditions,
+      visit:options.seekCapability,rebind:options.acquireCapability,
+      acquisition:(options.seekCapability||options.acquireCapability)&&(this.stats.acquisition=acquisitionCounts())
     });
     if(options.effectInquiry){
       this.encounters=new EffectInquiry(encounters,{local:options.effectRevision,test:options.effectTests,channels:options.effectChannels,

@@ -92,7 +92,9 @@ export function investigate(model,{limit=4096,horizon=Infinity,without=new Set()
   const {world:w,commands,index}=model;
   const bits=new Map([...w.atoms].map((k,i)=>[k,1n<<BigInt(i)]));
   const mask=items=>items.reduce((a,t)=>a|bits.get(atom(t)),0n);
-  const places=mask([...index.values()]);
+  // A disconnected place can be declared but absent from every rule.
+  // It has no bit in this hypothesis and cannot become occupied.
+  const places=mask([...index.values()].filter(k=>bits.has(k)));
   const all=new Map(),local=new Map();
   const divide=a=>[mask(a.filter(positive)),mask(a.filter(t=>!positive(t)))];
   const fits=(m,yes,no)=>(m&yes)===yes&&!(m&no);
