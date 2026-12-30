@@ -35,6 +35,7 @@ export class DenialScope{
   // Only bids from the *same* role at the same observation can be
   // deferred. Preserve the order and utility of every independent bid.
   rank(s,offers,left){
+    this.options.observer?.clearChoice();
     this.proposal=undefined;
     const m=this.stats,o=this.options;
     if(!offers.length)return offers;
@@ -62,6 +63,7 @@ export class DenialScope{
       m.sustained++;
       proof.context={changes:group.hops,local:!!group.local,other:group.relyOn};
     }
+    if(o.observer?.compare(id,first,next,left,o.active))return offers;
     this.proposal={proof:{...proof,alternative:opKey(next.command),other:next.relation,
       censored:offers.length-retained.length,active:!!o.active},group};
     m.denied++;
@@ -115,7 +117,7 @@ export class DenialScope{
     }
     if(lost)m.reopened++;
   }
-  resolve(plan,c,before,after,hypotheses,observed,credit,ordinary,n){
+  resolve(plan,c,before,after,hypotheses,observed,credit,ordinary,n,judgement){
     const trial=this.pending;
     this.pending=undefined;
     if(!trial)return;
@@ -131,22 +133,23 @@ export class DenialScope{
     const changed=before!==after;
     const result=trial.record&&{issued:true,changed,credit};
     if(credit||!ordinary){refresh();if(trial.record&&credit)m.win++;return result}
-    const evidence=planEvidence(plan,hypotheses,observed);
+    const evidence=judgement?.authority??planEvidence(plan,hypotheses,observed);
     if(changed){
       if(this.options.local||this.options.continue)this.revise(trial,plan,evidence,n);
       else refresh();
     }
-    const owned=evidence.primary.filter(t=>t.relation===trial.claim);
+    const owned=judgement?.authority?evidence.primary:evidence.primary.filter(t=>t.relation===trial.claim);
     const kept=evidence.primary.some(t=>t.satisfied);
     if(result){
       result.confirmed=evidence.kept;
       m.changed+=+changed;m.kept+=+evidence.kept;
     }
     if(kept){m.supported++;this.buckets.delete(trial.id);return result}
-    if(!owned.length||!evidence.failed){m.unmeasured++;return result}
+    if(judgement?.incomplete||!owned.length||!evidence.failed){m.unmeasured++;return result}
     m.contradicted++;
     if(changed)return result;
     m.silent++;
+    if(judgement?.authority)this.options.observer?.remember(trial.id,judgement);
     if(!this.buckets.has(trial.id)){
       if(this.buckets.size>=maximum)this.buckets.delete(this.buckets.keys().next().value);
       this.buckets.set(trial.id,{examples:new Map(),anchors:new Map(),hops:0,shortest:trial.length});

@@ -23,6 +23,8 @@ export function scopeOf(plan,claims,c){
 
 export function settlement(plan,claims,answers){
   const q=planEvidence(plan,claims,answers);
+  if(plan.declared&&claims.some(t=>t.intended)&&
+    claims.some((t,i)=>(t.intended||t.credit)&&answers[i].matched==null))return 'unmeasured';
   if(!q.primary.length)return 'unmeasured';
   if(q.kept)return 'held';
   return q.primary.some(t=>t.satisfied)?'mixed':'refuted';

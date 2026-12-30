@@ -40,6 +40,7 @@ import {commitmentCounts} from './experiment-memory.mjs';
 import {nearCounts} from './receiver-approach.mjs';
 import {contactCounts} from './contact-functions.mjs';
 import {DenialScope,scopeCounts as denialCounts} from './denial-scope.mjs';
+import {IntentObserver,intentCounts,promised} from './intent-observer.mjs';
 import {RecoveryWindow,counts as reviewCounts} from './recovery-window.mjs';
 import {SemanticSearch} from './semantic-search.mjs';
 import {RouteAuthority} from './route-authority.mjs';
@@ -419,6 +420,9 @@ export function configuration(policy){
     actEffect:!!checkpoint.actEffect&&!cut.includes('acteffect'),
     exploreEffect:!!checkpoint.exploreEffect&&!cut.includes('exploreeffect'),
     singleEffect:!!checkpoint.singleEffect&&!cut.includes('singleeffect'),
+    readIntent:!!checkpoint.readIntent&&!cut.includes('readintent'),
+    useIntent:!!checkpoint.useIntent&&!cut.includes('useintent'),
+    retryIntent:!!checkpoint.retryIntent&&!cut.includes('retryintent'),
     anchorDenials:!!checkpoint.anchorDenials&&!cut.includes('anchordenials'),
     followAlternatives:!!checkpoint.followAlternatives&&!cut.includes('followalternatives'),
     readDenials:!!checkpoint.readDenials&&!cut.includes('readdenials'),
@@ -948,6 +952,8 @@ export class Reasoner{
     if(this.keyStudy?.tallies)this.stats.roleControls=this.keyStudy.tallies;
     if(this.keyStudy?.metrics)this.stats.projectedControls=this.keyStudy.metrics;
     if(options.planGuard)this.stats.planGuard=planCounts();
+    if(options.readIntent)this.intentObserver=new IntentObserver(this.stats.intentReadings=intentCounts(),
+      {use:options.useIntent,retest:options.retryIntent});
     if(options.operationEvidence)this.stats.operationEvidence={available:0,failed:0,unsettled:0,fulfilled:0,postponed:0};
     if(options.offsetCompass)this.stats.offsetCompass={
       examined:0,existing:0,suggested:0,absent:0,ambiguous:0,grounded:0,transformed:0};
@@ -1005,9 +1011,10 @@ export class Reasoner{
     this.semanticSearch?.boundary();
     this.recall?.boundary();this.receiver?.boundary();this.encounters?.boundary();
     this.world=episode();
+    this.intentObserver?.boundary();
     if(this.options.readDenials)this.world.denials=new DenialScope(this.stats.denials??=denialCounts(),{
       active:this.options.useDenials,bind:this.options.bindDenials,one:this.options.oneDenial,
-      local:this.options.anchorDenials,continue:this.options.followAlternatives
+      local:this.options.anchorDenials,continue:this.options.followAlternatives,observer:this.intentObserver
     });
     this.prerequisites?.boundary();this.creditAgreement?.interrupt();this.occasions?.interrupt();this.cohort?.interrupt();this.roleFit?.interrupt();this.argument?.boundary();this.purpose?.boundary();this.operand?.boundary();this.orderPair?.interrupt();this.planInventory?.clear();this.links?.clear();this.reuse?.clear();this.paid?.clear();this.participantStudy?.clear();
     this.addresses?.boundary();
@@ -1522,7 +1529,9 @@ export class Reasoner{
       if(this.pursuit&&plan.route?.length)facts.at(-1)[field]=true;
       return id;
     };
-    const projection=proof('projection'),position=proof('position');
+    const intended=this.intentObserver?promised(ask,facts):ask;
+    const project=proof('projection'),position=proof('position');
+    const projection=this.intentObserver?promised(project,facts):project;
     if(plan.agreement&&plan.route?.length===1){
       const hypothesis=plan.agreement.model;
       ask(hypothesis.expects,plan.terms.at(-1),true,hypothesis.alternative,()=>false);
@@ -1537,14 +1546,14 @@ export class Reasoner{
     this.delivery?.bind(graph,plan,ask,projection);
     this.revision?.bind(plan,ask);
     this.transactions?.bind(plan,projection);
-    bindValue(plan,ask);
+    bindValue(plan,intended);
     e.companion?.bind(plan,projection,facts);
     const distribution=e.permutations&&bindDistribution(e.permutations,s.raw??s,plan,ask,facts,projection);
     const projected=e.trend&&!this.options.noTime?anticipate(e.trend,s.rows,c,e.credence,this.options):[];
     bindTime(ask,projected);
-    bindClassification(plan,ask);
-    bindIntervention(plan,ask);
-    bindOptions(plan,ask);
+    bindClassification(plan,intended);
+    bindIntervention(plan,intended);
+    bindOptions(plan,intended);
     const passage=[];
     let responseTest;
     if(this.mobility&&plan.bodies.length&&move(c.d)){
@@ -1576,7 +1585,7 @@ export class Reasoner{
     const previous=plan.practice&&this.sequence.previous.old;
     if(plan.practice)ask('activationAfterContact',null,true,
       'the operation is inert or only erases the first mark',n=>response(previous,s,n)?.novel>0);
-    if(plan.field)this.space.bind(plan,graph,ask);
+    if(plan.field)this.space.bind(plan,graph,ask,intended);
     const term=pointRole(s,c);
     if(term)ask('addressed-change',term,true,'the addressed role is inert or affects only a remote site',
       n=>!n.objects.some(t=>t.signature===term.signature));
@@ -1620,6 +1629,7 @@ export class Reasoner{
     if(request)question.effectRequest=request.proof;
     const denial=e.denials?.seal(s.raw??s,plan,actualInput(c,plan),ref);
     if(denial)question.denial=denial;
+    if(this.intentObserver)question.intentStudy=this.intentObserver.begin(s.raw??s,actualInput(c,plan),plan,facts,o,ref);
     if(vote)question.debate=vote.proof;
     if(departure)question.recurrence=departure.proof;
     if(handover)question.routeAuthority=handover.proof;
@@ -1664,12 +1674,14 @@ export class Reasoner{
   feedback(next){
     if(this.frame)next=inFrame(next,this.frame);
     if(this.survey?.trial){
+      this.intentObserver?.restore();
       const report=this.survey.observe(next);
       if(this.survey.invalid)this.boundary();
       this.last={scopeResearch:report};
       return report.outcome;
     }
     if(this.keyStudy?.trial){
+      this.intentObserver?.restore();
       const inquiry=this.keyStudy.learn(next);
       if(inquiry.restart&&!inquiry.continuing)this.boundary();
       this.last={keyStudy:inquiry};
@@ -1710,6 +1722,7 @@ export class Reasoner{
       this.meaningChoice?.boundary(restored);
       this.recoveryWindow?.restore();
       e.denials?.boundary();
+      this.intentObserver?.restore();
       this.addresses?.boundary();
       this.world.pulse?.interrupt();
       this.world.futureChoice?.interrupt();
@@ -1842,8 +1855,9 @@ export class Reasoner{
       observed.push({id:q.id,actual:actual??null,matched,proof});
     }
     this.recoveryWindow?.observe(p.snapshot.hash,p.plan,observedInput,o.frame_hash,p.facts,observed,credit);
+    const intentResult=this.intentObserver?.observe(observedInput,p.plan,p.facts,observed,o,n?.raw??n,measured?.public,credit);
     const denialReading=e.denials?.resolve(p.plan,observedInput,p.snapshot.hash,o.frame_hash,p.facts,observed,
-      credit,o.state==='NOT_FINISHED',n?.raw??n);
+      credit,o.state==='NOT_FINISHED',n?.raw??n,intentResult);
     const planRecord=this.options.planGuard&&naming&&!p.meaning.key&&
       reviewMotion(p.plan,p.facts,observed,this.stats.planGuard);
     if(naming&&!p.meaning.key&&!planRecord?.kept)
@@ -1907,7 +1921,7 @@ export class Reasoner{
     const completed=report(e,p.plan.completion,n,credit,ref,p.c);
     if(this.stats.operationEvidence&&naming&&!p.meaning.key)
       controlEvidence(this.keyStudy,completed,this.stats.operationEvidence);
-    this.last={...denialReading&&{denialReading},...effectAnswer&&{effectAnswer},...signalTest&&{signalTest},...likeness&&{likeness},...pulse&&{pulse},...continuationTest&&{continuationTest},...accessChanges&&{accessChanges},...futureChoice&&{futureChoice},...opportunity&&{opportunity},...deferred&&{deferred},...criterion&&{criterion},...commandReading?.turns&&{turns:commandReading.turns},...naming&&{naming},...planRecord&&{planRecord},...branchResult&&{branchResult},...orderResult&&{orderResult},...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
+    this.last={...intentResult&&{intentReading:intentResult.report},...denialReading&&{denialReading},...effectAnswer&&{effectAnswer},...signalTest&&{signalTest},...likeness&&{likeness},...pulse&&{pulse},...continuationTest&&{continuationTest},...accessChanges&&{accessChanges},...futureChoice&&{futureChoice},...opportunity&&{opportunity},...deferred&&{deferred},...criterion&&{criterion},...commandReading?.turns&&{turns:commandReading.turns},...naming&&{naming},...planRecord&&{planRecord},...branchResult&&{branchResult},...orderResult&&{orderResult},...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }

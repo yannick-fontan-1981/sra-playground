@@ -17,6 +17,7 @@ export function controlEvidence(study,completion,counts){
 }
 
 export function ownsClaim(plan,facts){
+  if(plan.declared&&facts.some(t=>t.intended))return t=>t.intended||t.credit;
   const direct=t=>t.relation===plan.relation||t.credit||!!plan.study&&t.relation==='predictedChange';
   return facts.some(direct)?direct:t=>t.projection||t.position;
 }

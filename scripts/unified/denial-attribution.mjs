@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {digest,matchSet,selected} from './harness.mjs';
 
-const eligible=new Set(['scoped','anchored','continued','sustained','prompt','unbound']);
+const eligible=new Set(['scoped','anchored','continued','sustained','prompt','unbound','stated','owned','checked']);
 export function passivePolicy(name){
   const m=/^counted-factored([a-z]+)denials$/.exec(name);
   if(m&&eligible.has(m[1]))return name+'withoutusedenials';
