@@ -141,6 +141,7 @@ export function* reverse(w: World, cfg: Resolved, t: ReverseTrial = {}): Session
     if (actions.length > 1 && sp) sp.metrics.supply_macro_nodes++;
     const id = db.append(parent, player, actions[0]);
     contacts?.record(id, { boxes, player });
+    t.trace?.stored('B-rev0', { boxes, player });
     s.stored = db.count;
     db.set(id, 0, h);
     db.set(id, 1, prov);
@@ -267,6 +268,7 @@ export function* reverse(w: World, cfg: Resolved, t: ReverseTrial = {}): Session
     return run.end('exhausted');
   } finally {
     offer();
+    t.trace?.inverse(db, best, bestH, s);
     if (sp) Object.assign(s.extra, sp.metrics);
     contacts?.close();
     s.bytes = bytes();

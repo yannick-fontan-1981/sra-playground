@@ -1,4 +1,4 @@
-import { readWitness, fromCommands } from './plan-witness.ts';
+import { readWitness, fromCommands, writeWitness, type PlanStep } from './plan-witness.ts';
 import type { PlanReplay } from './plan-audit.ts';
 import { readStates, formatSteps } from './event-replay.ts';
 import type { Diagnosis } from './path-diagnostic.ts';
@@ -25,6 +25,31 @@ export type Files = {
 };
 export function prepareFiles(w: World, cfg: Resolved, { read }: Pick<Files, 'read'>) {
   const data: LaneData & { seed?: number[] } = {};
+  if (cfg['fx-sol'] || cfg['fx-replay'] || cfg['fx-trace']) {
+    data.inspection = {};
+    if (cfg['fx-sol']) {
+      const commands = decodeRoute(w.problem, read(cfg['fx-sol']).trim(), w.solved(w.start.boxes));
+      if (!commands) throw Error('Invalid trace path');
+      knownPath(w, commands);
+      data.inspection.path = commands;
+    }
+    if (cfg['fx-replay']) {
+      data.inspection.moves = read(cfg['fx-replay'])
+        .trim()
+        .split(/\r?\n/)
+        .map((line) => {
+          const numbers = line.trim().split(/\s+/).map(Number);
+          if (numbers.length < 2 || !numbers.slice(0, 2).every(Number.isSafeInteger))
+            throw Error('Expected source and destination sites');
+          return [numbers[0]!, numbers[1]!];
+        });
+    }
+    if (cfg['fx-path'])
+      data.inspection.watch = read(cfg['fx-path'])
+        .trim()
+        .split(/\r?\n/)
+        .map((s) => s.trim());
+  }
   if (cfg['plan4-replay']) {
     const path = cfg['plan4-replay-sol'];
     const commands = path ? decodeRoute(w.problem, read(path).trim(), w.solved(w.start.boxes)) : undefined;
@@ -131,6 +156,20 @@ export function fileReporter(w: World, cfg: Resolved, files: Files, data: LaneDa
         );
         break;
       }
+      case 'plan-witness':
+        log(writeWitness(w, value as PlanStep[]).trimEnd());
+        break;
+      case 'fx-out': {
+        const { lane, body } = value as { lane: string; body: string };
+        write(cfg['fx-out'] + '-' + lane + '.txt', body);
+        break;
+      }
+      case 'fx-trace':
+        append(cfg['fx-trace'], value as string);
+        break;
+      case 'fx-replay':
+        for (const line of value as string[]) log(line);
+        break;
       case 'plan-audit': {
         const { kind, data } = value as { kind: string; data: { record?: PlanReplay; summary?: unknown } };
         if (kind === 'path' && data.record && cfg['plan4-replay-out'])

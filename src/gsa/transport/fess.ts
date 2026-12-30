@@ -46,6 +46,7 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
   );
   const tree: SearchTree = t.reuse ?? new SearchTree(run, policy, t.sampleSeed);
   t.onTree?.(tree, policy);
+  t.trace?.watch(tree, policy);
   const observe = t.observer?.attach(tree, policy);
   const pull = policy.flavor.pull,
     initial = policy.w.start;
@@ -155,6 +156,7 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
       }
       const swap = t.beforeStep?.(tree);
       if (swap) return run.end(swap);
+      if (t.trace?.replay(tree, policy)) return run.end('observed');
       const { node, move } = choice;
       t.onStep?.(tree, node, move);
       const h = policy.scoreH(node.state.boxes);
@@ -165,6 +167,7 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
         if (result) return result;
       }
       const added = tree.apply(node, move);
+      t.trace?.applied(tree, choice, added);
       // The selected successor has priority over candidates generated
       // during the preceding open. Duplicates still drain the mailbox.
       if (added) {

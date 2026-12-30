@@ -330,7 +330,7 @@ export class SearchTree {
     const entry = this.frontier.select(this.best?.cell ?? -1, this.policy.flavor.types, accept);
     if (!entry) return;
     const node = this.nodes[entry.id]!;
-    return { node, move: node.open![entry.move]! };
+    return { node, move: node.open![entry.move]!, weight: entry.rank[0]! };
   }
   apply(node: SearchNode, move: Choice) {
     move.skip = true;

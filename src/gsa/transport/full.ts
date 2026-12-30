@@ -144,6 +144,7 @@ export function* full(w: World, cfg: Resolved, trial: Trial = {}): Session {
       parts = r ?? regions(occ);
     seen.set(key, id);
     contacts?.record(id, { boxes, player });
+    trial.trace?.stored('F-full', { boxes, player });
     nodes.push({ state: { boxes, player }, parent, via, depth, weight, regions: Math.min(127, parts) });
     s.stored++;
     enqueue(id, -1, h, weight);

@@ -280,6 +280,7 @@ export class PortfolioState {
       data: {
         auditPlan: opts.auditPlan,
         frames: opts.frames,
+        inspection: opts.inspection,
         reference: opts.reference,
         targets: opts.targets,
         manual: opts.manual,

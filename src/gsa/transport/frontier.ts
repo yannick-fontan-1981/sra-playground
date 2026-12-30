@@ -103,6 +103,7 @@ export class Frontier {
   private last = -1;
   private round = 0;
   private turn = 0;
+  lastTurn: 'T' | 'R' | 'B' = 'R';
   count = 0;
   constructor(cfg: Resolved, seed?: bigint) {
     this.cfg = cfg;
@@ -146,7 +147,10 @@ export class Frontier {
         if (!q.data.length) continue;
         const e = q.pop(this.draw(q.data.length));
         this.count--;
-        if (accept(e, c)) return e;
+        if (accept(e, c)) {
+          this.lastTurn = 'T';
+          return e;
+        }
       }
     }
     const drain = (c: number) => {
@@ -159,7 +163,10 @@ export class Frontier {
     };
     if (this.cfg['fess-best'] && this.turn % 2 === 0 && best >= 0 && best < n) {
       const e = drain(best);
-      if (e) return e;
+      if (e) {
+        this.lastTurn = 'B';
+        return e;
+      }
     }
     for (this.round = 0; this.round < n; this.round++) {
       const c = this.cursor;
@@ -167,6 +174,7 @@ export class Frontier {
       const e = drain(c);
       if (e) {
         this.last = c;
+        this.lastTurn = 'R';
         return e;
       }
     }

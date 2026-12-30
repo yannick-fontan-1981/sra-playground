@@ -1,3 +1,5 @@
+import { SearchTrace, type TraceInput } from './search-trace.ts';
+import { planChain } from './plan-witness.ts';
 import type { PlanAuditInput } from './plan-witness.ts';
 import { checkPlan, checkTree, compareCells } from './plan-audit.ts';
 import { replayEvents } from './event-replay.ts';
@@ -30,6 +32,7 @@ import type { SearchTree } from './tree.ts';
 
 export interface LaneData {
   frames?: State[];
+  inspection?: TraceInput;
   auditPlan?: PlanAuditInput;
   reference?: number[];
   savedPlan?: SavedPlan;
@@ -67,12 +70,22 @@ function add(out: Outcome, key: string, data: unknown) {
 }
 
 export function* nativeLane(engine: Engine, w: World, cfg: Resolved, t: LaneTrial = {}): Session {
+  if (t.inspection && t.report && !t.original) {
+    const trace = new SearchTrace(w, cfg, engine, t.inspection, t.report);
+    const out = yield* execute(engine, w, cfg, { ...t, trace });
+    trace.finish(out);
+    return out;
+  }
+  return yield* execute(engine, w, cfg, t);
+}
+function* execute(engine: Engine, w: World, cfg: Resolved, t: LaneTrial): Session {
   const report = t.report;
-  if (report && cfg['plan4-out']) {
+  if (report && (cfg['plan4-out'] || t.inspection?.witness)) {
     const prior = t.planning?.inspect;
     const inspect: FourOptions['inspect'] = (search, plan) => {
       prior?.(search, plan);
-      if (!plan.order) return;
+      if (t.inspection?.witness && search.best) report('plan-witness', planChain(search.best));
+      if (!plan.order || !cfg['plan4-out']) return;
       const { W, E, init } = plan.order.write(w);
       report('plan4', {
         plan: { W, E: E.map(([a, b]) => [a, b]), init, P: null },
