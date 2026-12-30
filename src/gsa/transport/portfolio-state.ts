@@ -1,3 +1,4 @@
+import { Renewals, type RestartReply } from './renewal.ts';
 import { MemoryGovernor, MiB } from './memory.ts';
 import { Meetings } from './contacts.ts';
 import { Sharing } from './sharing.ts';
@@ -62,6 +63,7 @@ export type WorkerLane = {
   current: number;
   total: number;
   pending?: Outcome;
+  roots?: RestartReply[];
   eventTurns?: number;
   eventQuota?: number;
 };
@@ -324,9 +326,11 @@ export class PortfolioState {
         bytes,
         remaining: Math.max(0, this.deadline - now),
         letters: this.sharing.take(s.id),
+        roots: s.roots,
         full: bank.full(),
         backFull: bank.backFull(),
       };
+      s.roots = undefined;
     } else if (!inspect) return;
     s.busy = true;
     s.placed = slot;
@@ -346,6 +350,7 @@ export class PortfolioState {
     if (r.files) for (const [file, text] of r.files) opts.write?.(file, text);
     if (r.events) for (const [key, event] of r.events) opts.report?.(key, event);
     if (r.posts) for (const p of r.posts) this.relay.bank.submit(p);
+    if (r.requests?.length && r.pulse) s.roots = Renewals.respond(this.relay.bank, r.requests);
     if (r.replies && contacts) {
       const joined = contacts.accept(s.id, r.replies);
       if (joined) this.win(joined, 'meet', this.end(s, 'solved'));
@@ -446,6 +451,7 @@ export class PortfolioState {
           : s.name === 'reverse'
             ? invalid || out.end === 'memory'
             : cfg['lane-revive'] &&
+              !out.stats.extra.independent_ring &&
               relaunchable.has(s.name) &&
               (s.name !== 'macro' || cfg['macro-revive'] || cfg['revive-root']) &&
               (invalid ||
@@ -491,7 +497,7 @@ export class PortfolioState {
     s.begun = s.delay;
     s.id = this.events.next();
     s.busy = s.launched = s.idle = false;
-    s.pending = s.picked = s.placed = undefined;
+    s.pending = s.picked = s.placed = s.roots = undefined;
     s.rank = this.sequence++;
   }
   result(now = performance.now()): Outcome {

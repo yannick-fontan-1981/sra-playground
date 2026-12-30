@@ -1,3 +1,4 @@
+import { Renewals, type RestartRequest, type RestartReply } from './renewal.ts';
 import { proofTable } from '../deadlock-proofs.ts';
 import type { Checkpoint, Lease } from '../search-coordinator.ts';
 import { World, type Shift, type TransportProblem } from './world.ts';
@@ -46,12 +47,20 @@ export interface Dispatch {
   discard?: number[];
   job?: Job;
   queries?: Query[];
-  resume?: { bytes: number; letters: Letters; remaining: number; full: boolean; backFull: boolean };
+  resume?: {
+    roots?: RestartReply[];
+    bytes: number;
+    letters: Letters;
+    remaining: number;
+    full: boolean;
+    backFull: boolean;
+  };
   collect?: boolean;
 }
 export type Pulse = Checkpoint<Shift> & { idle?: boolean; wakeIn?: number };
 export interface Response extends News {
   id: number;
+  requests?: RestartRequest[];
   pulse?: Pulse;
   outcome?: Outcome;
   replies?: Answer[];
@@ -76,6 +85,7 @@ class LaneSession {
   private readonly events: [string, unknown][] = [];
   private readonly files: [string, string][] = [];
   private readonly local: LocalVerdicts;
+  private readonly renewals = new Renewals();
   private plan?: PublishedOrder;
   private received?: EventOrder;
   private full = false;
@@ -115,6 +125,7 @@ class LaneSession {
       ...setup.data,
       lease: this.lease,
       local: this.local,
+      renewals: this.renewals,
       phase: setup.phase,
       elastic: cfg['elastic-mem'],
       deadline: performance.now() + first.remaining,
@@ -174,7 +185,9 @@ class LaneSession {
       p.sites = sites;
       this.received = p;
     }
+    if (d.resume.roots) this.renewals.receive(d.resume.roots);
     const step = this.job.next();
+    if (this.renewals.pending.length) r.requests = this.renewals.pending.splice(0);
     if (this.contacts) r.keys = this.contacts.flush();
     if (step.done) {
       this.ended = true;

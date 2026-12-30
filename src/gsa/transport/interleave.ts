@@ -15,6 +15,9 @@ export interface SwitchPolicy {
    * search turn. Its planner may issue several zero-work checkpoints. */
   finishFirstTurn?: boolean;
   preferPrimary?: boolean;
+  /** The alternating macro engines divide the live quota evenly. Dive
+   * retains its half even when the second search has already finished. */
+  divide?: 'live' | 'fixed';
 }
 /** Co-operative lane sharing. Only one search executes at once, and every
  * suspended queue keeps its reservation until it is disposed. */
@@ -38,7 +41,9 @@ export function* interleave(run: Run, slots: Slot[], policy: SwitchPolicy = {}):
     const total = Array.from(open, (i) => slots[i]!.weight ?? 1).reduce((s, n) => s + n, 0);
     for (const i of open) {
       const spare = Math.max(run.lease.bytes - floor, 0);
-      leases[i]!.bytes = (pulses[i]?.stored ?? 0) + Math.floor(((slots[i]!.weight ?? 1) * spare) / total);
+      leases[i]!.bytes = policy.divide
+        ? Math.floor(run.lease.bytes / (policy.divide === 'live' ? open.size : slots.length))
+        : (pulses[i]?.stored ?? 0) + Math.floor(((slots[i]!.weight ?? 1) * spare) / total);
     }
     return floor;
   };
@@ -78,6 +83,7 @@ export function* interleave(run: Run, slots: Slot[], policy: SwitchPolicy = {}):
           if (i !== active && leases[i]!.mail.length < 128) leases[i]!.mail.push(...c.witnesses);
         if (run.trial.lease) {
           yield {
+            ...c,
             expanded: pulses.reduce((s, p, i) => s + (p?.expanded ?? results[i]?.stats.work ?? 0), 0),
             stored: distribute(),
             request: pulses.reduce((s, p) => s + (p?.request ?? 0), 0),
@@ -103,6 +109,12 @@ export function* interleave(run: Run, slots: Slot[], policy: SwitchPolicy = {}):
     for (const [i, s] of slots.entries()) {
       const read = results[i]?.stats.work ?? pulses[i]?.expanded ?? 0;
       stats.extra['work_' + s.label] = read;
+      const finished = results[i];
+      if (finished) {
+        (stats.details ??= {})['end_' + s.label] = finished.route ? '' : finished.end;
+        if (finished.stats.details?.restarts)
+          stats.details['restarts_' + s.label] = finished.stats.details.restarts;
+      }
       total += read;
     }
     stats.ms = Math.trunc(performance.now() - run.started);
