@@ -18167,3 +18167,26 @@ Cet arbitrage précoce prend en compte les hypothèses avec retour vérifiable d
 Comparaisons prévues sur une même révision. Sur les dix admissions de déplacement, retrait de la seule nomination dominante avec le témoin, le proposant sur demande `requestedroles` et sa variante `composedroles`. Sur les 40 admissions de développement à compétences intactes, comparaison du témoin `operatordenials` et du proposant sur demande. Sur les dix premières admissions, contrôle sans condition de demande `retainedroles`. Le panel masqué reste réservé à des éditions sans retrait. Le pilote par défaut reste inchangé.
 
 898 tests de la suite ciblée et cinq contrôles propres à la demande ont réussi.
+
+<a id="interference-u610"></a>
+### U610h · La suppléance ne garantit pas la coopération
+
+[Sept conditions de développement](evidence/U610h-public.json.gz) sur la révision corrigée 4228a8efab03158e235dd0a97c1ccb46b2028a75. Les 70 parcours ont commencé au premier niveau, mêmes ouvertures publiques, mémoires et budgets. Les 13 590 commandes ont été rejouées. SS09 va maintenant au terme du contrôle sans recherche de sonde. Le retrait ne concerne que la possibilité de proposer une action. Le reste du pilote continue d'observer et d'intervenir.
+
+| Droit de proposer de la compétence dominante | Nouveau proposant | Jeux / 10 | Niveaux / 80 | Commandes | CPU en s |
+|---|---|---:|---:|---:|---:|
+| Retiré | Absent | 0 | 1 | 849 | 230,58 |
+| Retiré | Lecteur seul | 0 | 1 | 849 | 307,61 |
+| Retiré | Enquête prioritaire, oubli des réductions | 0 | 1 | 883 | 413,49 |
+| Retiré | Enquête prioritaire et rétention | 0 | 11 | 1 338 | 354,05 |
+| Retiré | Apprentissage en chemin | 0 | **15** | 1 575 | 614,44 |
+| Maintenu | Absent | 10 | 80 | 4 231 | 861,08 |
+| Maintenu | Enquête prioritaire et rétention | 8 | **69** | 3 865 | 1 096,31 |
+
+Le lecteur silencieux conserve les dix trajectoires. Avec le retrait, apprendre sur le trajet récupère 14 niveaux par rapport au témoin, cinq sur SS03, cinq sur SS04, trois sur SS05 et un sur SS08. L'agent avait prévu les 15 fins avant de jouer. Une question explicite et une prédiction discriminante en chemin sont deux choses différentes. Même sans recherche de sonde, 34 gestes choisis ont des conséquences différentes selon le modèle actif.
+
+Avec les deux proposants, 688 propositions du nouvel organe, 73 retenues, 91 réductions tirées de gestes d'un tiers et aucune arrivée finale portée par le nouvel organe. Huit trajectoires diffèrent. Deux baisses, SS06 de 8 à 0 et SS09 de 8 à 5. Au premier désaccord dans ces jeux, le nouvel organe entame une approche vers une expérience au lieu du test qu'avait choisi l'autre. Ces premières divergences ne suffisent pas à attribuer chaque perte ultérieure à un geste unique.
+
+Interaction du droit de proposer de la compétence dominante et de l'enquête prioritaire du nouveau proposant, 69 − 80 − 11 + 1 = **−21 niveaux**. Les deux sont des droits de décision dans une architecture où de nombreux autres organes restent présents. La comparaison à mémoire inter-niveaux U609c est distincte. Aucune promotion de cette politique. Les coûts bruts sont affectés par la charge et par les longueurs différentes des trajets.
+
+Reproduction sur la révision du pilote indiquée, pour chaque politique et groupe de `sourceArms` et `cohort` de `scripts/unified/coupling-comparison.mjs`, lancer `panel.mjs` sur les dix admissions natives dans `<racine>/<lot>-development` puis `replay.mjs` vers `checked.json.gz`. Sur les sept sorties complètes, `node scripts/unified/coupling-comparison.mjs <racine> <sortie.json.gz>`. Les deux tests du comparateur contrôlent la séparation des bras et les premières divergences.
