@@ -1,3 +1,4 @@
+import {selectable} from './sufficient-return.mjs';
 import {contribution,contactSignal} from './coupling.mjs';
 import {basis,localAxes}from'./basis.mjs';
 import {staged}from'./agenda.mjs';
@@ -207,7 +208,8 @@ export function inspectVacancies(g,from,to,cells){
  return facts;
 }
 export class Formation{
- constructor(lessons,distribution,preserveConfirmation=true,confirmations){
+ constructor(lessons,distribution,preserveConfirmation=true,confirmations,resumption){
+   if(resumption)this.resumption=resumption;
    this.confirmations=confirmations;
    this.preserveConfirmation=preserveConfirmation;
    this.distribution=distribution;
@@ -326,6 +328,10 @@ export class Formation{
      }
    }
    if(!this.path?.length)return;
+   const resume=this.resumption&&this.complete&&!this.speculative&&!this.path[0].probe&&
+     this.resumption.consider({initial:v,path:this.path,remaining:left,identify:name,
+       project:(s,u)=>moveGroup(g,s,u),offer:s=>selectable(menu,s.a.length),goal:s=>goal(g,s),avoid});
+   if(resume?.plan){this.path=resume.plan;this.schedule=undefined}
    const {command:u,edge,probe:experiment}=this.path[0],future=edge.state;
    const command=u<0?{d:6,p:g.m.cells[v.a[-u-1]].source}:{d:u};
    const terminal=goal(g,future);
@@ -355,6 +361,7 @@ export class Formation{
        proof.transmission=relay.proof;
      }
    }
+   if(resume?.receipt)proof.resumption=resume.receipt;
    if(this.basis)proof.frame=this.basis.axes;
    return {command:this.basis?.command(command)??command,proof,terminal,future,link,baseline:link?.proof.selection?(this.basis?.view(s)??s):undefined,utility:score};
  }

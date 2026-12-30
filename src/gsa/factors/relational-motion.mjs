@@ -1,3 +1,4 @@
+import {selectable} from './sufficient-return.mjs';
 import {contingent,contingencyCounts,viable} from './contingent-route.mjs';
 import {handovers} from './handovers.mjs';
 import {MotionView} from './motion-view.mjs';
@@ -375,6 +376,15 @@ export class Relative{
     const exchange=this.options.handover&&!this.investigation&&phase==='projection'
       ?handovers(g,state,this.path,model,menu,{expand:this.options.relays}):undefined;
     if(exchange?.report.shorter)this.path=exchange.plan;
+    const resume=this.resumption&&phase==='projection'&&!this.investigation&&!this.scenario&&
+      !this.contactsAt&&!this.landing&&!this.relay&&!certificate&&
+      this.resumption.consider({initial:state,path:this.path,remaining:left,identify,
+        project:(s,u)=>transition(g,s,u,model),offer:s=>selectable(menu,s.agents.length),
+        goal:s=>wins(g,s),avoid:seen});
+    if(resume?.plan){
+      this.path=resume.plan;d=this.path[0].command;
+      this.planTrace=this.contest=this.routeFrame=undefined;
+    }
     const comparison=this.options.handover&&d===5?compareImages(g,state,model):undefined;
     const future=phase==='projection'?this.path[0].edge.state:(d<0||rules[state.turn])&&transition(g,state,d,model);
     if(this.signalStudy&&phase==='projection'&&this.calibration?.route!==this.path)
@@ -405,6 +415,7 @@ export class Relative{
     if(this.scenario&&phase==='projection')proof.conditionalPath=this.scenario;
     if(certificate)proof.returnTest={cost:certificate.cost,laws:certificate.laws,groups:certificate.groups};
     if(this.options.mobilityTrials)proof.mobility=testMotion(g,state,d,model,future);
+    if(resume?.receipt)proof.resumption=resume.receipt;
     if(exchange)proof.handover=exchange.report;
     if(comparison)proof.imagesTest=comparison;
     if(this.via)proof.via=this.via;

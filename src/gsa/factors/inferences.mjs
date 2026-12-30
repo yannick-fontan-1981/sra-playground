@@ -59,6 +59,7 @@ export function checkInferences(inferences){
   return inferences;
 }
 
+import {ReturnStudy} from './sufficient-return.mjs';
 export class Inferences{
   constructor(received,options){
     this.lessons=checkInferences(received);
@@ -120,7 +121,9 @@ export class Inferences{
     }
     if(options.relative){
       const Reader=options.lexicon&&options.glyphStudy?.links?LinkedReserves:Reserves;
+      if(options.resumeEffect)this.resumption=new ReturnStudy(options);
       const relative=new Relative(this.lessons,options);
+      if(this.resumption)relative.resumption=this.resumption;
       if(relative.returnCounts)this.returnCounts=relative.returnCounts;
       if(relative.vacancyCounts)this.vacancyCounts=relative.vacancyCounts;
       if(relative.motionView)this.motionView=relative.motionView.counts;
@@ -136,11 +139,12 @@ export class Inferences{
       if(relative.signalStudy)this.signalStudy=relative.signalStudy;
       if(relative.contingencies)this.contingencies=relative.contingencies;
       this.probes.push(relative,new KeyedMotion(this.lessons,options),
-        new Formation(this.lessons,this.distribution,options.preserveConfirmation,this.confirmations),new Reader({...options.glyphStudy,timeTests:options.timeTests,enabled:options.lexicon,checkpointTests:options.checkpointTests,contingent:options.contingent}),new Survival({intervalTests:options.intervalTests,layerCounts:options.layerCounts}));
+        new Formation(this.lessons,this.distribution,options.preserveConfirmation,this.confirmations,this.resumption),new Reader({...options.glyphStudy,timeTests:options.timeTests,enabled:options.lexicon,checkpointTests:options.checkpointTests,contingent:options.contingent}),new Survival({intervalTests:options.intervalTests,layerCounts:options.layerCounts}));
     }
     this.boundary();
   }
-  boundary(){
+  boundary(restoring=false){
+    this.resumption?.boundary(restoring);
     this.attendance.pending=undefined;
     this.readings?.boundary();this.nominee=undefined;
     this.occupation.boundary();
@@ -173,7 +177,7 @@ export class Inferences{
     }):[];
     const saved=exact&&this.probes.find(study=>study.resume);
     const context=saved?.resume;
-    this.boundary();
+    this.boundary(true);
     if(context)saved.restored(context);
     for(const {study,snapshot}of observations)if(study!==saved)study.restoreRecords(snapshot);
   }
@@ -265,6 +269,7 @@ export class Inferences{
       if(chosen)result=change;
     }
     if(p.plan.study){
+      this.resumption?.observe(trial?.proof?.resumption,result,credit);
       if(!credit&&result?.ok&&!trial?.terminal&&Number.isSafeInteger(trial?.suffix)&&trial.suffix>1)
         this.progress={ref:p.ref,study:p.plan.study,remaining:trial.suffix};
       if(!credit&&result?.ok&&trial?.future&&trial.proof.phase==='projection'&&!trial.terminal)
