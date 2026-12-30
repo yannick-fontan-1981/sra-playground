@@ -46,7 +46,8 @@ export function raceTrace(run: Run, back: Slice, last: Phase | undefined, race: 
       report.race_win_trial = e.race_trials;
     }
   } else {
-    report.retarget_runs = e.race_base_runs ?? 0;
+    report.runs = report.retarget_runs = e.race_base_runs ?? 0;
+    report.rounds_back_done = !!back.end && back.end.end !== 'timeout';
     report.retarget_active_nodes = last?.stats.stored ?? 0;
   }
   const phases: HubPhases = { generated: false, ring: false, backward: phaseOf(back), forward: last, report };
@@ -158,7 +159,7 @@ export class HubTrace {
       hub_idle_ring: ring
         ? [pool.examined, pool.rescans, reason === 'stalled' ? 'idle' : '', run.stats.ms]
         : undefined,
-      hub_list: this.entries,
+      hub_list: this.entries.length ? this.entries : null,
     };
     for (const name of [
       'abandoned',
@@ -178,6 +179,9 @@ export class HubTrace {
       const k = 'hub_' + name;
       info[k] = e[k] ?? 0;
     }
+    if (run.stats.details?.generation) {
+      for (const [k, v] of Object.entries(run.stats.details.generation)) info['hubgen_' + k] = v;
+    }
     const phases: HubPhases = { generated: true, ring, forward: this.forward, report: info };
     (run.stats.details ??= {}).hub_phases = phases;
   }
@@ -194,9 +198,15 @@ export function splitHubReports(rows: Record<string, Summary>) {
     if (!parent || !metrics || !phases) continue;
     const { backward, forward, report } = phases;
     const clocks = parent.phases.filter((p) => p.end !== undefined);
-    const reason = (x: string) => (x === 'solved' ? '' : x === 'stalled' ? 'hub idle' : x);
+    const reason = (x: string, alternate = false) => {
+      if (x === 'solved') return '';
+      if (x === 'stalled') return 'hub idle';
+      if (x === 'exhausted' || x === 'timeout')
+        return phases.generated && !alternate ? 'hub ended' : 'festb ended';
+      return x;
+    };
     const extra: Record<string, unknown> = {
-      cfg_end: clocks.length ? clocks.map((p) => reason(p.end!)) : [reason(parent.end)],
+      cfg_end: clocks.length ? clocks.map((p) => reason(p.end!, p.alternate)) : [reason(parent.end)],
     };
     if (backward) {
       extra.pull_exp_cum = backward.stats.nodes;
@@ -205,7 +215,7 @@ export function splitHubReports(rows: Record<string, Summary>) {
     }
     if (phases.ring) {
       extra.idle_ring = clocks.length
-        ? clocks.map((p) => [p.phase, !p.alternate, reason(p.end!), p.ms])
+        ? clocks.map((p) => [p.phase, !p.alternate, reason(p.end!, p.alternate), p.ms])
         : [[metrics.phase, true, reason(parent.end), metrics.ms]];
       extra.idle_ring_ms = [metrics.extra.hub_idle_sleep_ms ?? 0, metrics.ms];
     }

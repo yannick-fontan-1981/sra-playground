@@ -146,9 +146,10 @@ export function* tfwd(w: World, cfg: Resolved, t: TargetTrial = {}): Session {
   const entry =
     t.targets?.at(cfg['target-index']) ??
     (t.target ? { header: 'HUB', target: t.target, wallChanges: 0 } : undefined);
-  if (!entry) return run.end('inapplicable');
+  if (!entry) return run.inapplicable('tfwd: bad -target-index');
   if (cfg['hub-char']) {
     t.report?.(characterise(w, cfg, entry));
+    (run.stats.details ??= {}).endReason = 'char only';
     return run.end('observed');
   }
   const target: Endpoint = entry.target;
