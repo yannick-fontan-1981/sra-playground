@@ -17816,3 +17816,23 @@ La [lecture de l'engagement](../../scripts/unified/revision-scope.mjs) reprend `
 Les deux différences commencent au geste 2 de CATL et au geste 5 d'ISOS. Leur économie respective de 9 et 8 gestes explique les 17 gestes économisés sur l'ensemble, soit **0,16 %**. Les 58 autres parcours ont les mêmes empreintes. Le pilote actif a changé la proposition mise en tête à 36 reprises, dont 30 en conservant une réfutation antérieure. Ces 36 révisions concernent les trajectoires qu'il a lui-même produites. Seules les deux premières divergences se comparent à historique strictement égal. Quatre propositions révisées conduisent directement au franchissement d'un niveau déjà réussi. Aucun niveau gagné en plus et aucune accélération établie. Les temps CPU proviennent de passages concurrents.
 
 Le témoin de développement emploie deux réfutations. Pour isoler le **seul droit de réviser**, le banc masqué utilise le même nombre de réfutations et les mêmes règles de continuité dans les deux bras. Le comparateur sur les 60 se reproduit avec `node scripts/unified/denial-comparison.mjs - <preuve.json.gz> <dossier-observeddenials> <dossier-promptdenials>`. Les 18 tests ciblés de portée, d'attribution et de robustesse passent.
+
+<a id="utilite-u601"></a>
+### U601b–c · Un geste qui manque sa prévision peut rester indispensable à la suite
+
+[Développement, 40 jeux](evidence/U601a-revision.json.gz) · [Vérification, 20 autres](evidence/U601b-revision.json.gz) · [Protocole et code figés avant la seconde partie](https://github.com/yannick-fontan-1981/sra-playground/commit/83603974c19e547eb26c58c9014222bd778502f6). Les 60 faisaient déjà partie du développement. Parmi les plans ayant formulé une prévision principale par simulation, le plan tient sa prévision dans 1 999 cas sur 2 005 où une position annoncée par un autre calcul est démentie. La contradiction ne porte donc pas nécessairement sur le raisonnement qui a choisi la commande.
+
+| Groupe après démenti de l'engagement principal | Cas | Reprise confirmée au geste suivant / reprises | Même suite gagnante en omettant le geste | Même suite gagnante en remplaçant le geste |
+|---|---:|---:|---:|---:|
+| Mise au point, observation changée | 37 | 34/36 | 8/37 | 4/29 |
+| Mise au point, observation identique | 21 | 7/17 | 20/21 | 14/17 |
+| Vérification, observation changée | 35 | 18/23 | 3/34 | 0/31 |
+| Vérification, observation identique | 11 | 1/9 | 11/11 | 8/9 |
+
+**Conclusion.** Sur le second groupe, les deux prévisions comparatives tiennent. Une commande réfutée qui change l'observation se laisse omettre dans 3 suites sur 34 contre 11 sur 11 si l'observation reste identique. La reprise du même raisonnement est ensuite confirmée 18 fois et démentie 5 fois après un changement. Une suite contenant un retour hôte reste hors des interventions. Les 103 autres suites intactes franchissent le niveau. L'examinateur a joué 50 323 commandes dont 41 746 de préfixe ou de relecture intégrale. Les interventions sont corrélées au sein d'une même trajectoire.
+
+**Contre-exemple.** Le geste initial de SC25 dément l'engagement et laisse l'observation intacte. Sa répétition au même endroit change l'image. L'omission du premier geste empêche la suite fixe de gagner. La présence d'une préparation invisible est une hypothèse. Une période réfractaire initiale ou une attente indépendante de la commande restent plausibles. Il faut faire varier le premier geste et la cible du deuxième avant d'attribuer l'effet.
+
+**Remise AC/v1.** Les [5 438 transitions publiques](evidence/U601c-public.json.gz) comprennent les parcours entiers des 17 jeux du premier groupe pour lesquels l'épreuve s'applique. Seuls les événements sont admis comme entrées, dans l'ordre `before`, `chosen`, `after`. Les identifiants de provenance restent en dehors de l'observateur. Le [contrôle des commandes physiques et des niveaux](evidence/U601c-examiner.json) et les [hypothèses de l'examinateur](evidence/U601a-revision.json.gz) sont séparés. Les index de geste commencent à zéro. Aucune modification du pilote et aucun gain de résolution revendiqué.
+
+Pour reproduire, exécuter `node scripts/unified/revision-scope.mjs <U596d> development <preuve>` puis la même commande avec `confirmation`. L'expédition se vérifie par `node scripts/unified/public-revisions.mjs <U596d> <public.json.gz> <examinateur.json>`. Les deux contrôles de suites et les 5 438 transitions sérialisées ont été relus.
