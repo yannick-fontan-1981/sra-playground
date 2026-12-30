@@ -6,7 +6,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
 
-**Dernière évaluation vérifiée U593z** · 62/138 jeux, 455/931 niveaux, 16 493 commandes dont 27 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+**Dernière évaluation vérifiée U594z** · 62/138 jeux, 455/931 niveaux, 16 493 commandes dont 27 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
 | Lot | Preuve acquise | Question encore ouverte |
 |---|---|---|
@@ -26,6 +26,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U591z](evidence/U591z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 3 655,312 | 0 |
 | [U592z](evidence/U592z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 2 940,002 | 0 |
 | [U593z](evidence/U593z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 2 303,23 | 0 |
+| [U594z](evidence/U594z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 2 957,536 | 0 |
 
 Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
 
@@ -17652,3 +17653,10 @@ Les [preuves de reprise](evidence/U595j-resumptions.json) restent exclusivement 
 Reproduction avec `node scripts/unified/public-passages.mjs <scope-U575> <sortie.json.gz>` puis `node scripts/unified/passage-resumptions.mjs <scope-U575>`. Les dix tests de l'interface et des deux domaines passent. M0R0 reste exclu. Les conditions complètes sont réservées aux contrôles et ne sont pas transmises au lecteur AC5.
 
 **Continuité SIC.** La campagne `npm run test:sic-continuity` lancée après la fusion HT sur [53813e54e](https://github.com/yannick-fontan-1981/sra-playground/commit/53813e54e039750c70ec7f4171eb31379a6b154c) termine avec code 0, 36 démarrages et zéro réutilisation de campagne. Empreinte SHA-256 du journal local `49eb3d20b9a9342f28d40b6bd88c1f52f6be165e5d7214f7a2d8a630cb0309cf`. Le contrôle porte sur le périmètre SIC, séparé des 138 essais GSA sans aide. Il ne remplace pas les rejeux de chaque politique.
+
+<a id="observations-u594"></a>
+### U594z · Observer les commandes d'une autre compétence
+
+Sur la [même révision](https://github.com/yannick-fontan-1981/sra-playground/commit/29d58144aecca991f7ac6e7097d2a57bd7590d22), [U594z](evidence/U594z-verdict.json) partage avec [U593z](evidence/U593z-verdict.json) l'empreinte exacte des 16 493 gestes et les 138 scores. Les relectures natives confirment 62 jeux, 455 niveaux, 27 annulations, 5 réinitialisations. Aucun gain, aucune perte par rapport à U447z. Temps CPU cumulé observé de 2 957,536 s, contre 2 303,230 s dans l'autre passage sous charge variable.
+
+Sur 365 fenêtres, 5 enquêtes se sont ouvertes et 23 commandes ont fait l'objet d'un suivi. L'agent a reçu 19 observations dont 18 changements des valeurs visibles. Parmi les anticipations complètes vérifiables, 5 sont exactes et 3 erronées. Le compteur `altered` mesure un changement constaté, il ne mesure pas combien de prévisions auraient été différentes sans mémoire. Une enquête à un exemple a été transmise. Aucune proposition ultérieure n'en a fait usage. Il faut distinguer l'enregistrement, l'altération d'une croyance, le changement de décision et le gain de niveau.
