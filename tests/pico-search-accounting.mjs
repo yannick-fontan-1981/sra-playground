@@ -105,3 +105,40 @@ test('The outer result and per-engine counters retain distinct scopes', () => {
     if (name !== 'reverse') assert.ok(stats.native.duplicates > 0);
   }
 });
+
+test('A direct lane returns the same recorder fields without an enclosing portfolio', () => {
+  for (const [engine, stored] of [
+    ['reverse', 667],
+    ['full', 731],
+  ]) {
+    const report = trial(engine, 1, 500);
+    const lane = report.stats.portfolio[engine];
+    assert.equal(lane.end, 'timeout');
+    assert.equal(lane.nodes, 500);
+    assert.equal(lane.nodes, report.nodes_expanded);
+    assert.equal(lane.stored, stored);
+  }
+});
+
+test('A rejected option or impossible initial position gives a specific stop reason', () => {
+  const bad = trial('macro', 1, 500, {
+    'plan4-macro': true,
+    'plan4-anytime': true,
+    'plan4-macro-own': false,
+  });
+  assert.equal(bad.reason, 'plan4-anytime needs -plan4-macro-own');
+  assert.equal(bad.stats.portfolio.macro.end, bad.reason);
+  const w = new World(readGrid(['#######', '#$@  .#', '#######']));
+  for (const engine of ['full', 'reverse', 'fa2', 'factor']) {
+    const cfg = resolveOptions({ strategy: engine, trace: true, nodes: 500 });
+    const result = describe('stuck', w, finish(nativeLane(engine, w, cfg)));
+    const end =
+      engine === 'factor'
+        ? 'factor: fewer than 2 box components'
+        : engine === 'reverse'
+          ? 'goal unreachable from start squares'
+          : 'box on dead square';
+    assert.equal(result.reason, end);
+    assert.equal(result.stats.portfolio[engine].end, ['fa2', 'factor'].includes(engine) ? '' : end);
+  }
+});

@@ -1,4 +1,4 @@
-import { EventRing, streamOptions, streams, type TeamTrial } from './event-ring.ts';
+import { EventRing, streamOptions, streams, unavailablePlan, type TeamTrial } from './event-ring.ts';
 import type { World } from './world.ts';
 import type { Resolved } from './options.ts';
 import { Run, canonicalKey, type Session, type Trial } from './run.ts';
@@ -128,7 +128,7 @@ export function* eventSearch(w: World, cfg: Resolved, t: EventTrial = {}): Sessi
   const kind = t.kind ?? cfg['fa2-plan'];
   const plan = eventPlan(run, t);
   if (!plan && (kind === 'fest' || kind === 'p4own' || kind.startsWith('stream:')))
-    return run.end('inapplicable');
+    return run.inapplicable(unavailablePlan(kind));
   if (plan?.order) {
     const { entries, initial, parks } = plan.order;
     plan.order = new EventOrder(entries, initial);
