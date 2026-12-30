@@ -1,0 +1,37 @@
+{
+  "question": "Can a controller infer what is still missing for an earned operation, choose a preparation that makes the operation available, and verify it before resuming? An action must change the decision relative to an unchanged world.",
+  "scope": "Chronological public prefixes of U573f, 60 initial admissions. No failures of the masked examiner. Before proposing a command do not disclose the current or next historical choice or response.",
+  "preparations": [
+    "Reuse free translation based on observed stride and exposed support",
+    "Instantiate a fragment of a displacement or edit actually observed in the current episode",
+    "Compare their agreement on the concrete next opportunity, not exact pixels",
+    "Reject opportunities also predicted after charging the same input with no state change"
+  ],
+  "controls": [
+    "Translation alone",
+    "Learned partial edits alone",
+    "Both alternatives with mutual veto",
+    "Both with no inert counterfactual",
+    "Unanimous, majority, possible interpretations",
+    "A timing condition is not supplied to a cold player"
+  ],
+  "limits": {
+    "pastLevels": 12,
+    "priorUses": 160,
+    "primitives": 12,
+    "opportunities": 128,
+    "simulationsPerLevel": 128,
+    "questionsPerLevel": 24,
+    "steps": 2,
+    "retainedCandidates": 1,
+    "development": "record at most the first preparation in each arm and episode"
+  },
+  "outcomes": [
+    "Proposals at a public prefix before an existing terminal signal",
+    "First command matched or different from the witness",
+    "Predicted opportunity verified on the next observation and after a real attempt",
+    "Verified credit under both commands, first command alone, or neither",
+    "Costs, cutoffs, resumption, contradiction, setbacks and independent gains separated"
+  ],
+  "limitsOfInference": "Discovery study on former admissions. No assertions of transfer or autonomy on a prefix. Missing proposals leave a question open."
+}

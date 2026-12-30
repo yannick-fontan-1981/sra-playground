@@ -43,6 +43,12 @@ export class EvolvingMeasures{
     this.restart();
   }
   restart(){this.series=new Map();this.known=new Map()}
+  fork(){
+    const copy=new EvolvingMeasures(this);
+    for(const [k,t] of this.series)copy.series.set(k,{...t});
+    for(const [k,keys] of this.known)copy.known.set(k,new Set(keys));
+    return copy;
+  }
   update(k,v){
     const t=this.series.get(k)??{origin:v,low:v,high:v,last:v,run:0};
     const delta=v-t.last;

@@ -17160,3 +17160,25 @@ Le mécanisme change des décisions et réduit le nombre de gestes. La résoluti
 **Décision et résolution.** Dans l'essai natif, le pilote sous observation `counted-factoredoccasionread` joue depuis le début sur les neuf admissions à proposition unanime, plus ZIPP comme contre-exemple. Les 2 197 gestes ont été contrôlés, mêmes empreintes et 65 niveaux sur 65. Les sources du premier essai local sont identifiées par l'empreinte des modules dans le reçu. 19 décisions confirment le choix déjà fait par le moteur. Sur ces 19 prévisions, 17 réussissent et deux sont trop précoces. La seule autre proposition est écartée pour protéger une décision engagée. Elle avait été rejouée séparément et donnait le même résultat. L'édition `occasionuse` permet un essai après épuisement du choix ou sur exploration sans itinéraire. `occasionliteral` retire les absences de la question de rôle. Les 659 tests ciblés passent.
 
 **Transfert.** Aucun bénéfice indépendant constaté. La méthode intervient au mieux à proximité du résultat. La prochaine enquête doit remonter d'une condition encore insatisfaite au changement capable de la produire et prédire ce changement avant d'agir. Un effet reconnu sans changement ultérieur de décision restera une mesure intermédiaire.
+
+<a id="preparation-u583"></a>
+## U583a–d · Construire une occasion avant qu'elle soit visible
+
+[Protocole](evidence/U583a-protocol.json) · [Raisonnement](../../src/gsa/factors/enable-operation.mjs) · [Demandes avant intervention](evidence/U583b-proposals.json.gz) · [Réponses natives](evidence/U583c-interventions.json.gz). Pour reproduire, `node scripts/unified/rehearsal-study.mjs <images U577a> <prévisions.json.gz>` puis `node scripts/unified/rehearsal-native.mjs <parcours U573f> <images U577a> <prévisions.json.gz> <retours.json.gz>`.
+
+**Préparation et construction.** L'exercice reprend le principe U582 dans une branche simulée. Il réutilise, lorsqu'elles sont disponibles, la translation sur une surface exposée et les modifications de l'image déjà observées dans le niveau. Les quantités et tendances sont isolées de la scène réellement jouée. Le niveau suivant, l'action démontrée et son résultat restent inconnus à la proposition. La forme initiale énumère les moyens puis reconnaît l'effet recherché. Son index ne sait pas encore réduire les moyens en inversant les conditions précises de la règle. Tout ce qui est proposé reste ici soumis à la vérification de l'examinateur sur préfixe public.
+
+Sur les 340 niveaux avec au moins un crédit antérieur, 125 ont deux règles disponibles. 36 donnent lieu à une recherche, 32 à au moins une projection. 1 562 présentations dépassent la taille d'offre admise et 573 dépassent une limite de recherche. 666 questions, 2 698 commandes examinées, 900 translations, 1 331 prévisions de modifications, 407 images partagées, 216 divergences d'image, 124 contrôles sans changement. 1 948 projections en tout, maximum huit par question. Les hypothèses disponibles doivent désigner la même commande à l'étape suivante. Le monde immobile après le même geste ne doit pas déjà autoriser l'occasion.
+
+| Hypothèses | Critère | Préparations | Occasion prévue retrouvée | Franchissements après deux gestes |
+|---|---|---:|---:|---:|
+| Toutes celles disponibles | Possible | 16 | 8 | 2 |
+| Sans le contrôle immobile | Possible | 17 | 9 | 2 |
+| Toutes celles disponibles | Majorité | 4 | 4 | 2 |
+| Toutes celles disponibles | Unanimité | 3 | 3 | 2 |
+| Translation seule | Unanimité | 2 | 2 | 1 |
+| Modification apprise seule | Unanimité | 3 | 3 | 2 |
+
+**Effet et contre-exemple.** Les 87 demandes correspondent à 25 séquences distinctes sur dix admissions. Aucun premier geste seul et aucun second geste isolé ne suffisent. Deux séquences font franchir le niveau, sur PORT 4 et 6. Toutes deux existaient déjà dans le parcours de référence et répètent deux fois la même commande. Au niveau 4 les deux lois conduisent au même choix. Au niveau 6 seule la modification apprise propose le changement. Sur LS19 8 les deux lois prévoient une occasion qui se vérifie, mais le second geste ne termine pas le niveau. La condition apprise est insuffisante. Les 3 332 gestes facturés comprennent 70 annulations réussies et trois reconstructions de préfixes. Les résultats négatifs du deuxième geste ont aussi été mesurés quand il aurait été prudent de suspendre la suite.
+
+**Bilan.** Deux préconditions locales étayées par intervention, aucune preuve de supériorité sur la simple répétition pour ces cas, aucune nouvelle résolution autonome et aucun transfert indépendant. Les 21 tests ciblés passent. Le [protocole U584a](evidence/U584a-protocol.json) vise à retrouver des moyens auparavant inaccessibles en partant des conditions manquantes avant la simulation.
