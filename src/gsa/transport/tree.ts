@@ -25,6 +25,7 @@ export interface Policy {
   reject?(state: State, via: Choice): boolean;
   duplicate?(state: State, via: Choice): boolean;
   feasible?(state: State): boolean;
+  onNode?: (node: SearchNode) => void;
   onOpen?: (node: SearchNode, moves: Choice[], votes: Int32Array) => void;
   lazy?: (node: SearchNode) => Score;
 }
@@ -188,6 +189,7 @@ export class SearchTree {
     this.seen.set(key, entry);
     this.run.stats.stored++;
     this.lastAdded = entry;
+    this.policy.onNode?.(entry);
     return entry;
   }
   private classify(node: SearchNode, m: Choice) {
