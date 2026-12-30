@@ -14415,3 +14415,28 @@ La distance moyenne aux propriétés publiques observées (un moins l’indice d
 [Exécution native](../../scripts/unified/verify-opportunities.mjs) de toutes les propositions uniques, doublons réunis par position. [909 paires à 522 positions dans 58 univers](evidence/U450f-native.json), 3 commandes indisponibles en cours de suite, 1 878 actions pour les tests et contrôles, 1 544 annulations confirmées, 205 reconstructions, 53 528 gestes avec les relectures. Sur les 465 paires de fin, 63 réussissent à 63 positions. Sept diffèrent de la démonstration, dans six univers. Cinq de ces sept échouent si l’on joue le deuxième geste seul. Sur les 444 tentatives intermédiaires, aucune n’obtient de crédit en deux gestes. Les dénominateurs par méthode diffèrent car les égalités entraînent une abstention. Évaluer seulement la dernière action ou répéter laisse toujours plusieurs paires à égalité. Ces deux contrôles retrouvent respectivement 16,70 et 20,08 paires historiques en espérance.
 
 **Décision.** Écarter le remplacement systématique des trajets. Même la combinaison ne retrouve que 48 crédits sur 242 choix uniques en fin de niveau. Les sept alternatives ne sont pas sept jeux gagnés. Elles indiquent que l’on peut tester d’autres moyens d’obtenir la même condition. Prochaine épreuve, donner à A la taille d’une suite entière, puis apprendre à proposer cette suite sans démonstration. [Huit tests](../../tests/unified/opportunity-memory.test.mjs) contrôlent l’ordre des offres, les faits conservés, l’absence d’image future et la correspondance des propositions aux essais natifs.
+
+<a id="effet-sur-la-suite"></a>
+### U451 · Une suite entière comme effet à préparer
+
+**Question commune à toute compétence.** Qu’est-ce que ce geste permet à la suite d’accomplir, même si chacun des gestes suivants est déjà disponible et produit un effet visible ? Le destinataire d’une préparation peut être une action, une règle, un changement de point de vue ou une compétence composée. Il faut lui demander quelle distinction l’intéresse. Ici, la distinction exigée est le passage effectif du niveau.
+
+**[Protocole](evidence/U451a-protocol.json).** Sur les 60 réussites initiales, partir du dernier geste A d’un niveau. À l’image juste avant son prédécesseur B, exécuter A sans B. Si A réussit seul, garder la suite raccourcie. Sinon, conserver BA. Au tour précédent, la même question porte cette fois sur toute la suite retenue. La fenêtre remonte jusqu’à huit gestes, s’arrête devant une annulation ou un redémarrage et ne traverse jamais deux niveaux. [Code](../../scripts/unified/regress-continuation.mjs). Une démonstration fournit la fin connue **pour le laboratoire seulement**. En partie, un moteur autonome devra imaginer les effets qu’il voudrait obtenir, les transformer en questions sur les conditions nécessaires et trancher entre eux.
+
+**[Résultats](evidence/U451b-prerequisites.json).** 2 669 comparaisons sur 400 niveaux, dont 140 entièrement dans la fenêtre. 67 omissions compatibles avec la victoire dans 32 niveaux de 14 univers. Les 60 parcours raccourcis de 10 593 à 10 526 gestes ont été intégralement rejoués depuis la première image, tous les 400 niveaux conservés. L’algorithme opère dans un ordre donné. Il ne garantit ni un trajet minimal ni la nécessité du geste dans toutes les solutions.
+
+| Longueur de la suite fixe | Prédécesseurs essayés | Nécessaires pour cette suite | Différents du premier geste de la suite et nécessaires | Suite bloquée | Premier geste encore actif mais victoire perdue |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 410 | 400 | 283 | 0 | 325 |
+| 2 | 393 | 379 | 279 | 0 | 330 |
+| 3 | 366 | 353 | 233 | 2 | 297 |
+| 4 | 340 | 328 | 229 | 4 | 270 |
+| 5 | 321 | 309 | 212 | 7 | 256 |
+| 6 | 294 | 294 | 194 | 7 | 230 |
+| 7 | 281 | 280 | 192 | 9 | 219 |
+| 8 | 264 | 259 | 167 | 12 | 213 |
+| Total | 2 669 | 2 602 | 1 789 | 41 | 2 140 |
+
+**Le point important pour l’élargissement.** Dans 2 561 essais perdants la suite entière s’exécute. Pour **1 542 de ces essais dans 54 univers**, chaque commande produit encore une différence entre images successives. Un compteur ou une animation peut suffire à changer l’image. Cette mesure ne garantit pas que le même objet a réagi. Séparément, 1 119 essais dans 349 niveaux de 56 jeux réunissent un premier geste encore actif, une suite d’au moins deux gestes et une préparation différente de son premier geste. Aucune de ces expériences ne permet de déduire directement quelle propriété manquait. L’expérience suivante remplace B par plusieurs autres commandes depuis la même image et recherche les conditions communes à des moyens différents.
+
+**Coût et limites.** 123 705 opérations pendant le premier contrôle, soit 10 593 opérations du parcours source, 10 957 de branches, 11 832 tentatives de retour dont 11 436 annulations confirmées, et 90 323 répétitions pour vérifier ou retrouver les préfixes. Le rejeu indépendant des 10 526 commandes vient en plus. Le compteur interne `rebuild` de la primitive de retour ne couvre pas les appels directs à la reconstruction du préfixe. Le coût de ces reconstructions est inclus dans les répétitions. [Quatre tests](../../tests/unified/regress-continuation.test.mjs) vérifient les frontières, la récursion, la contribution d’un détour et le lien entre chaque essai et le parcours rejoué. Le score autonome reste celui d’U447z.
