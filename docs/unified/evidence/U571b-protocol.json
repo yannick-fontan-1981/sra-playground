@@ -1,0 +1,65 @@
+{
+  "id": "U571b",
+  "from": "bb54ac1813e7f49d61dc69d25a8c21f45e113361",
+  "reference": "counted-factoredcreditagreement",
+  "disclosed": {
+    "M0R0": "obligation et reprise, 6/6 en 202 gestes déjà acquis",
+    "DC22": "contrôle de pertinence, 6/6 en 524 gestes déjà acquis"
+  },
+  "blind": "Réserver les échecs hors admissions. Aucune lecture individuelle. Exclusions et parentés U447z et U559 conservées. Ni diagnostic ni situation construite ne qualifient un gain.",
+  "hypothesis": "Une différence locale entre la suite projetée et la transformation nécessaire au but inféré permet de construire un autre contrôle, ses effets et une reprise vérifiable sans mémoriser leur combinaison.",
+  "arms": {
+    "reference": "U447z intact",
+    "shadow": "projection dynamique non décisionnaire et décision U447z, temps des deux à distinguer",
+    "active": "voie dynamique à la place du raccourci et de la recherche conjointe dans son périmètre. Échec visible, aucun secours implicite par ces deux voies.",
+    "noInverse": "retirer la dérivation de la condition depuis l’effet",
+    "noCompose": "recevoir la condition mais retirer la recherche du moyen de la produire",
+    "noResume": "abandonner la suite mémorisée après la préparation. Repartir de ce qui est observé, réinférence permise.",
+    "simple": "recherche en largeur sur les primitives incluant la sélection, sans index causal",
+    "assisted": "diagnostic isolé. Fournir une condition seule à la variante sans inversion sur une situation de développement. Jamais en autonomie."
+  },
+  "limits": {
+    "gestures": "barèmes individuels natifs et mêmes plafonds par instance",
+    "expansions": 400000,
+    "relations": 250000,
+    "variants": [
+      0.25,
+      1,
+      2
+    ],
+    "meaning": "même plafond par nouvelle recherche, expansions, opérations auxiliaires et mesures CPU/RSS observées séparément. Le passif garde deux comptes. Mesurer les pics et les abandons. Incertitude si coupure."
+  },
+  "scenes": {
+    "development": [
+      "libérer un passage",
+      "conserver un appui utile",
+      "créer une butée qui retient un participant",
+      "ignorer un occupant indépendant"
+    ],
+    "reserved": [
+      "changements de taille, d’ordre des participants, du nom des commandes et de l’orientation",
+      "deux conditions nécessaires sur des lieux différents",
+      "effet indirect par une liaison à distance",
+      "retour impossible ou moyen qui détruit la reprise"
+    ],
+    "seeds": [
+      1729,
+      2718,
+      31415,
+      65537
+    ],
+    "irrelevant": [
+      0,
+      100
+    ],
+    "freeze": "Figer le générateur et le pilote avant la première mesure sur la réserve. Un échec ultérieurement étudié sort de la réserve."
+  },
+  "unit": "première divergence, objectif supposé, besoin avant action, candidats et refus, commande témoin et commande exécutée, effet observé et crédit final, ressources et intégrité par rejeu indépendant",
+  "reports": [
+    "forme préparée",
+    "construction autonome",
+    "décision changée",
+    "gain de résolution attribuable",
+    "transfert indépendant"
+  ]
+}

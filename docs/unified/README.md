@@ -16785,3 +16785,27 @@ Un passage réel sur un emplacement modifié ne prouve pas l'utilité de la modi
 Sur DC22, conserver les contributions antérieures si la même commande réécrit le même emplacement porte de 60 à 125 sur 175 les clics dont l'omission fait perdre la suite et auxquels un passage prévu puis observé est associé. Les quatre fausses alertes subsistent. Pour 61 des 65 liens supplémentaires, la matière de la zone aurait effectivement été différente. Pour le mouvement, 21 différences vérifiables, 18 mouvements identiques et 26 destinataires impossibles à apparier. Sur les 24 univers admis, le même changement donne 219 contre 206 associations parmi 1 204 omissions perdantes. Sur les treize liens supplémentaires, un seul changement de mouvement est directement vérifié. Une dépendance de la matière ne suffit pas à prouver une dépendance du mouvement ni un avantage de décision.
 
 **État de la preuve.** Les [derniers tests masqués U559](#decision-participants) sont à 62/138 jeux et 455/931 niveaux. Aucune perte face à U447z, aucune nouvelle réussite recevable sur l'objectif de dix. DC22 reste exclu de la preuve de généralisation. U560 à U569 sont des études sur les trajectoires admises et le diagnostic ouvert. Leurs résultats ne changent pas ce score. Les travaux de transport coordonnés séparément ne sont pas intégrés par ce point d'arrêt.
+
+<a id="archetypes-u571"></a>
+## U571a–b · Reprise par archétypes et composition en jeu
+
+Yannick a levé la pause de U569b pour cette direction. U570a reste une archive. HT a confirmé le gel de sa fusion. Référence autonome U447z, exclusions inchangées. [Protocole avant réglages](evidence/U571b-protocol.json) · [Deux témoins natifs](evidence/U571a-native.json.gz) · [Examinateur](../../scripts/unified/demand-report.mjs).
+
+### Lot 1 · Où la chaîne cesse-t-elle de construire une explication exploitable ?
+
+* La [filiation U215c](evidence/U215c-lineage.json.gz) relie 896 distinctions à 414 unités sur 60 parcours. Le [registre après admissions](distillation/active-hid.json) couvre 948 distinctions et 226 modèles associés à 226 principes sur 62 parcours. Les 207 couples initiaux sont le premier périmètre de filiation. Une référence documentaire ne démontre ni exécution ni nécessité. U235 et U504 fournissent les questions à poser à chaque forme et à sa méthode de construction. Les rôles concrets, les compositions et les gestes doivent rester locaux.
+* U427 sait [modifier les termes](../../src/gsa/factors/argument-invention.mjs) d'une formule et [décrire un besoin](../../src/gsa/factors/next-requirements.mjs). U529–531 [comparent les ordres](../../src/gsa/factors/order-conditions.mjs) et [inventent des effets](../../src/gsa/factors/imagine-order.mjs). Ces opérations ne fournissent pas à elles seules le moyen atteignable et le retour au plan. Aucune attribution à ces modules sur la foi de leur seul chargement.
+* U552 [suspend et rétablit](../../src/gsa/factors/active-survey.mjs) un plan pendant une enquête. Sur DC22, [U552g](evidence/U552g-inquiry.json) ajoute 16 commandes sans changer la décision visée. U560–569 ont séparé la présence d'une réécriture de son [utilité lors d'une lecture ultérieure](../../src/gsa/factors/read-after-write.mjs). Une observation discriminante doit encore départager des suites dont l'intérêt diffère.
+* Sur M0R0, [le même pilote](../../src/gsa/factors/variable-controls.mjs) reçoit deux crédits avant de lier au geste 44 cinq participants en quatre groupes. Le critère appris est une rencontre. Le [raccourci existant](../../src/gsa/factors/participant-plans.mjs) réussit déjà à préparer un passage. Sélections aux gestes 44, 48, 52 et 65, correction au 68, niveau franchi au 98. Il serait faux de diagnostiquer ici une perception absente ou un échec de résolution.
+* **Première limite du raccourci clairement observable** au geste 153. Deux dépendances indirectes sont représentées. La garde de `context` écarte toute règle avant production d'une obligation. La recherche conjointe sauve la décision en développant 180 409 états lors de cet appel. Les cinq recherches conjointes de ce niveau, corrections comprises, coûtent 482 483 développements. La lacune porte sur la génération de moyens ciblés avec conditions, en amont du classement. Le résultat historique reste à préserver.
+
+### Reproduction
+
+Sur bb54ac181 et avec Node 24, choisir un dossier de sortie libre et exécuter depuis la racine.
+
+```text
+node scripts/unified/panel.mjs ../diag-U571a counted-factoredcreditagreement native M0R0,DC22 2
+node scripts/unified/replay.mjs ../diag-U571a/native/counted-factoredcreditagreement/panel.json.gz ../diag-U571a/native/counted-factoredcreditagreement/checked.json.gz
+```
+
+Avec l'examinateur de U571b, exécuter `node scripts/unified/demand-report.mjs ../diag-U571a ../temoin.json.gz`. Comparer les empreintes physiques et les crédits, les durées dépendent de la machine. Rejeu indépendant de 726/726 gestes, M0R0 6/6 en 202 et DC22 6/6 en 524. DC22 conserve l'empreinte de U552g témoin et n'engage jamais ce planificateur. U571a prépare uniquement la comparaison. Aucune nouvelle décision, aucune résolution supplémentaire, aucun transfert revendiqué. Prochaine preuve attendue au lot 2, avec retraits et reprise sur retour réel.
