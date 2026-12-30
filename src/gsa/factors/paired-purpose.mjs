@@ -6,6 +6,7 @@ import {context} from './response-context.mjs';
 import {opKey} from './effects.mjs';
 import {displacements,sameCommand} from './scene.mjs';
 
+export {situation as circumstance,likeness as similarity};
 function situation(previous,s){
   if(!previous)return {opening:true};
   const {scene,c,changed}=previous;

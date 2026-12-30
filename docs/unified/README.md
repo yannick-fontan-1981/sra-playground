@@ -14639,3 +14639,38 @@ Le moteur commence chaque univers sans exemple. Les cinq précédents les plus c
 **Interprétation.** Là où les deux mémoires sont disponibles, soit 164 questions, le contexte seul et le contexte proche d’un crédit réussissent chacun 56 fois, contre 48 pour le premier clic. La proximité d’un crédit n’apporte donc pas de gain net dans cette comparaison appariée. L’interaction globale de cette proximité avec la recherche d’un destinataire suivant vaut zéro, avec huit contributions positives, huit négatives et une réussite exigeant les deux dans ce croisement.
 
 Sur 164 prévisions effectuées à partir des résultats antérieurs, 33 coïncident avec le geste suivant de W, ex æquo pondérés, contre 3,83 pour une sélection uniforme parmi les mêmes candidats. Parmi ces 33 points, 20 correspondent à une préparation qui permet effectivement de réussir avec W. Les prévisions restent distinctes d’une victoire obtenue en exécutant la paire inventée. Une autre continuation peut fonctionner aussi. [25 tests ciblés passent](../../tests/unified/paired-purpose.test.mjs), dont la modification complète du futur caché et le transfert d’une paire entre deux configurations décalées.
+
+<a id="faire-jouer-une-analogie"></a>
+### U462–U463 · Faire jouer l’analogie et lui retirer l’indication du moment
+
+**U462.** [Protocole](evidence/U462a-protocol.json) · [Intervention](../../scripts/unified/attempt-analogy.mjs) · [Mesures](evidence/U462b-pairs.json) · [Branches et contrôles](evidence/U462b-pairs.json.gz)
+
+L’examinateur fournit l’image publique à deux gestes de la fin connue pour les 400 niveaux. Les 308 scènes où le clic est disponible concernent 47 univers. Chaque proposition est produite avant d’ouvrir l’action historique ou le futur. On joue vraiment la paire. Dès qu’elle gagne sur son deuxième geste, on rejoue celui-ci seul. Même préfixe avant et après chaque branche. Les commandes et les observations passées restent les seules entrées du raisonnement.
+
+| Proposition unique par situation, zéro si abstention | Émises sur 308 | Gains de niveau | Second geste nécessaire à la paire et insuffisant seul | Paires gagnantes différentes du témoin | Dont autre état après le premier geste |
+|---|---:|---:|---:|---:|---:|
+| Reprendre littéralement la dernière paire gagnante si disponible | 160 | 23 | 23 | 4 | 3 |
+| Répéter le premier clic proposé | 308 | 7 | 7 | 1 | 0 |
+| Premier clic puis projection d’un geste suivant | 282 | 48 | 48 | 7 | 6 |
+| Choix du clic par analogie puis projection | 283 | 47 | 47 | 6 | 5 |
+| Lier les deux gestes ensemble dans le passé actif | 283 | 52 | 51 | 6 | 4 |
+| Même recherche sur les précédents proches d’un crédit | 237 | 42 | 42 | 4 | 4 |
+
+Le meilleur score parmi ces essais est 52 sur 308 dans 24 univers, dont 4 gains dans les 47 premiers niveaux. Le premier geste suffit une fois. **Dans les 51 autres cas, le second geste seul échoue.** Cela prouve la dépendance pour ce second geste à cet instant. D’autres préparations et d’autres routes restent possibles. À disponibilité commune des deux mémoires sur 237 questions, la liaison des deux gestes réussit 46 fois avec le passé actif contre 42 avec les précédents proches d’un crédit. L’effet d’interaction entre analogie du premier geste et restriction au voisinage d’un crédit dans le choix successif est −1. Deux contributions positives, trois négatives et un cas qui exige les deux apports.
+
+Toutes politiques réunies avec dédoublonnage, 992 paires distinctes à préfixe donné, 75 gagnantes réparties sur 67 situations, dont 66 avec une préparation nécessaire pour au moins un second geste. 42 180 gestes payés, dont 30 804 de reconstruction des préfixes, 7 550 de parcours des témoins, 2 052 d’essais et 1 774 tentatives de retour dont 1 634 annulations confirmées. Ces résultats portent sur la fin d’un niveau déjà presque résolu.
+
+**U463.** [Protocole](evidence/U463a-protocol.json) · [Modèle du moment d’application](../../src/gsa/factors/anticipate-ending.mjs) · [Lecture chronologique](../../scripts/unified/ending-timing.mjs) · [Mesures](evidence/U463b-timing.json) · [Prévisions](evidence/U463b-timing.json.gz)
+
+L’indication du moment disparaît. L’agent observe 10 593 gestes sur les 60 parcours, dont 7 550 avec clic disponible. On distingue une hypothèse libre et une proposition de suite pour le premier geste déjà proposé par une autre compétence. Une observation ne rejoint la mémoire qu’après le choix. Deux contraintes sont testées séparément. La meilleure liaison doit être unique. Un précédent suivi de crédit doit convenir mieux que les usages intermédiaires du même rapport.
+
+| Prévision | Proposées | À deux gestes de la fin historique | Deux gestes effectivement observés | Dont crédit | Écart au parcours non jugé |
+|---|---:|---:|---:|---:|---:|
+| Libre | 2 872 | 178 | 158 | 36 | 2 714 |
+| Libre, unique | 1 996 | 135 | 131 | 33 | 1 865 |
+| Libre, mieux expliquée par une fin | 990 | 94 | 53 | 23 | 937 |
+| Libre, deux exigences | 765 | 80 | 51 | 23 | 714 |
+| Premier geste fourni | 1 666 | 155 | 341 | 64 | 1 325 |
+| Premier geste fourni, deux exigences | 502 | 71 | 84 | 33 | 418 |
+
+Les deux contraintes ramènent les confirmations négatives observées de 122 à 28 dans le bras libre, au prix de 13 confirmations positives. Les 714 paires non observées peuvent contenir des parcours plus courts. Il faut les exécuter pour trancher. **Une limite d’amorçage subsiste.** En exigeant un résultat antérieur, le mécanisme est muet aux 727 occasions des premiers niveaux. Le raisonnement fondé sur les changements intermédiaires d’U462 peut, lui, démarrer sans victoire préalable. Coût de la lecture chronologique et des deux classements, 106,74 secondes CPU. [31 tests ciblés](../../tests/unified/anticipate-ending.test.mjs) réussis, dont les [retours et vérifications de nécessité](../../tests/unified/attempt-analogy.test.mjs).

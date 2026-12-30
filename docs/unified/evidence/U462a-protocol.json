@@ -1,0 +1,18 @@
+{
+  "phase": "U462",
+  "scope": "Only the 60 admitted complete histories, 400 levels. The examiner supplies the public prefix just before the last two ordinary gestures, when present. No action, endpoint or future observation is revealed to the engine. The engine is told to propose a pair. It learns only from completed prefix observations. The continuous autonomous pilot receives no such timing assistance.",
+  "question": "When an analogy invents a preparation and a second operation, does the pair actually lead to credit? Can the rule produce a winning alternative, and in how many cases is the preparation necessary for that particular second operation?",
+  "proposals": [
+    "Using the U454 menu, bind a first click through past analogies. Project one possible next gesture from the same history. Order ties by the existing menu. Test the first learned click and the analogous recipient, each paired with a successor chosen from matching pairs in all prior responses or only those near previous credit. In an additional arm allow the projected successor to influence the proposed first click as well. Use as controls the literal last pair observed before a prior credit and a repeated first click. When an antecedent is missing abstain; no rescue from a reference command.",
+    "Take all proposals from a single chronological pass. Never feed alternatives back into that history. A public win ends the trial. Stop on a terminal state or unavailable input. Restore and check the prefix after every intervention. Record every actual action and a digest of every film. For every pair winning on its second command test the same second command alone. Check possible interaction of choosing a recipient by analogy and limiting its examples to earlier results.",
+    "Report total coverage, immediate wins, pair wins, necessary preparations for that follower, lost and gained wins relative to controls, and exact versus different successful sequences. Distinguish an intervention at a provided prefix from an unassisted native game."
+  ],
+  "limits": {
+    "window": 96,
+    "depth": 8,
+    "representatives": 24,
+    "nearest": 5,
+    "menu": 8,
+    "recent": 160
+  }
+}
