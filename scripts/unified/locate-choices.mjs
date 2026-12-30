@@ -31,7 +31,7 @@ export function analyze(records){
     relations:group(combined),requiredRelations:group(combined.filter(t=>t.required))};
 }
 export function main(input){
-  const a=read(evidence+'U496b-readings.json.gz'),b=read(evidence+'U493b-schedules.json.gz');
+  const a=read(evidence+'U496b-readings.json.gz'),b=read(evidence+'U493c-adjacent.json.gz');
   const p=read(evidence+'U498a-protocol.json');
   assert.equal(a.summary.proof,digest(a.records));assert.equal(b.summary.proof,digest(b.all));
   const records=admitted(input).rows.map(t=>{

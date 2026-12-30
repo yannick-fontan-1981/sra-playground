@@ -7,7 +7,7 @@ import {fitOrders} from '../../src/gsa/factors/order-contrast.mjs';
 import {orderVocabulary,packOrder,unpackOrder} from '../../src/gsa/factors/order-weights.mjs';
 
 export function compile(){
-  const a=read(evidence+'U496b-readings.json.gz'),b=read(evidence+'U493b-schedules.json.gz');
+  const a=read(evidence+'U496b-readings.json.gz'),b=read(evidence+'U493c-adjacent.json.gz');
   const {trials,summary}=read(evidence+'U496c-comparisons.json.gz'),p=read(evidence+'U496a-protocol.json');
   assert.equal(summary.proof,digest(trials));
   assert.deepEqual([digest(a.records),digest(b.all)],summary.parents);assert.equal(digest(p),summary.protocol);

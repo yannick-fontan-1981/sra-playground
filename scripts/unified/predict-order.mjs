@@ -70,7 +70,7 @@ export function summaryOf(trials){
 }
 export function main(){
   const p=read(evidence+'U496a-protocol.json'),a=read(evidence+'U496b-readings.json.gz');
-  const b=read(evidence+'U493b-schedules.json.gz'),{identities}=read(evidence+'U28-bank.json.gz');
+  const b=read(evidence+'U493c-adjacent.json.gz'),{identities}=read(evidence+'U28-bank.json.gz');
   assert.equal(a.summary.protocol,digest(p));assert.equal(digest(a.records),a.summary.proof);
   assert.equal(digest(b.all),b.summary.proof);assert.equal(a.summary.parent,b.summary.parent);
   const {sets}=exclusions(identities),worlds=include(a.records,b.all);

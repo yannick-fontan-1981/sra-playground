@@ -15459,3 +15459,22 @@ Même avec la bonne réponse à l'intérieur de chaque groupe, la meilleure réc
 | Ordre inverse des poids sur les ambiguïtés | 492,3 | 928,1 | 1 200,6 |
 
 À une place, apprendre sur les ambiguïtés apporte 17,2 points et en perd 19,3, 14 univers progressent et 14 reculent. L'inversion sert de témoin de signe. La sélectionner après cette comparaison exigerait une autre évaluation. **Priorité suivante** à la préférence entre groupes. Demander dans quelles circonstances une même relation devrait acquérir, perdre ou inverser son importance, et de quelles expériences antérieures le moteur peut le déduire sans la solution actuelle.
+
+<a id="ordre-requis"></a>
+### U493c et U496 · Quand deux gestes réussissent ensemble, pourquoi commencer par celui-ci ?
+
+[Permutations adjacentes](evidence/U493c-adjacent.json.gz) · [Examen des préfixes](../../scripts/unified/adjacent-orders.mjs) · [Prévisions](../../scripts/unified/predict-order.mjs) · [Résultats](evidence/U496c-comparisons.json) · [Comparaisons](evidence/U496c-comparisons.json.gz)
+
+Sur les 60 parcours U435, prendre les préparations dont l'omission dans U451 fait perdre le passage. Garder les deux commandes proposées lorsqu'elles sont distinctes et permutables dès le départ. Recopier le même préfixe, inverser seulement ces deux gestes et conserver la même suite jusqu'au crédit ou à l'arrêt. Les 1 789 permutations adjacentes sont vérifiées indépendamment du calcul des autres retards. Pour les 64 dernières, le rejeu adjacent dédié a coûté 828 gestes dont 352 annulations. Le contrôle des retards plus longs est distinct.
+
+**Résultats de l'intervention.** 32 arrêts anticipés exclus du classement. 434 réussites dans les deux ordres et 1 323 pertes du crédit de la suite lorsque le deuxième geste vient d'abord. Ces 1 323 ordres comptent dans 51 univers. Une autre suite aurait pu gagner. Pour le test de prévision, le lecteur reçoit les deux commandes sans leur ordre. Il ne voit aucun geste ultérieur ni issue. Exclusion transitive U28. Un demi-point par égalité.
+
+| Avant de jouer, sur 1 323 ordres utiles | Préférences correctes | À l'envers | Égalités | Points |
+| --- | ---: | ---: | ---: | ---: |
+| Préférer répéter le geste précédent | 258 | 216 | 849 | 682,5 |
+| Historique des gestes | 597 | 440 | 286 | 740 |
+| Avec rôles visibles et relations | 761 | 523 | 39 | 780,5 |
+| Avec disponibilité d'une simulation | 770 | 516 | 37 | 788,5 |
+| Avec contenu de cette simulation | 762 | 524 | 37 | 780,5 |
+
+**Ce qui manque.** Les propriétés présentes apportent 40,5 points à l'historique. Le contenu prédit modifie 62 préférences par rapport à la disponibilité seule. Solde de +27 et −35, 10 univers progressent et 11 reculent. La projection complète et les seules indications présentes finissent à égalité. Cela n'interdit pas qu'elles se complètent pour certaines paires. La lecture conjointe gagne deux points entre deux clics et quatre entre deux mouvements, en perd quatre entre mouvement et clic, deux entre mouvement et autre commande et reste égale dans le dernier groupe.
