@@ -17365,3 +17365,23 @@ Il y a trois questions différentes. Un autre raisonnement peut-il enseigner que
 Le compteur `constructed` dénombre les appels de construction initiale ou de reconstruction. `reviews` compte les contrôles, `attempts` leurs longueurs proposées, `transitions` les transitions réellement examinées, y compris les refus, et `avoided` les constructions évitées. Les mesures de durée portent sur le calcul complet de chaque pilote.
 
 L'édition `relationalhandover` combine ces hypothèses avec `sharedrecovery`. Le retrait des options restitue exactement la configuration parente. Elle reste distincte de U447z. Pour reproduire le diagnostic sur les cinq admissions, lancer `node scripts/unified/cohort-diagnostic.mjs <racine-vide> <résultat.json.gz> docs/unified/evidence/U591a-arms.json --run`. L'essai autonome sur les 138 jeux conserve toutes les compétences et leurs propositions.
+
+<a id="retrait-u591"></a>
+### U590p et U591m · Le partage récupère deux niveaux, la reprise évite 32 reconstructions
+
+[Neuf essais U590](evidence/U590p-diagnostic.json.gz) · [Six essais U591](evidence/U591m-diagnostic.json.gz) · [Effets par admission et interactions](evidence/U591m-effects.json) · [Calcul](../../scripts/unified/factor-recovery.mjs). Les essais ont été gelés respectivement sur `d6458d4cc` et `716459756`. Les quatre bras de l'interaction sont tous sur ce dernier SHA. Les cinq trajectoires du traitement commun sont identiques entre les deux séries. Au total 6 450 gestes rejoués et 736 tests ciblés réussis.
+
+**Ce qu'apporte la procédure de remplacement.** Sous la suspension d'une seule nomination, U590 passe de 4 à 22 niveaux sur 30, sans perte sur les cinq admissions, de 432 à 477 gestes. Les 18 niveaux rétablis correspondent à DNOI, FT09 et SYME. Retirer la lecture des exemples enlève les six de FT09. Le retrait de la révision de portée ne change aucun geste. RLAI reste à 3/6 et RSRV à 1/6 dans le diagnostic. Le portefeuille intact gagne 30/30 en 246 gestes, avec les mêmes empreintes que le témoin.
+
+| Échange d'une action décidée ailleurs | Reprise vérifiée | Niveaux sous suspension | Gestes | Constructions |
+|---|---|---:|---:|---:|
+| Non | Non | 20 | 525 | 197 |
+| Oui | Non | 22 | 477 | 214 |
+| Non | Oui | 20 | 525 | 165 |
+| Oui | Oui | 22 | 477 | 182 |
+
+**Décision et coût.** La réception d'une autre opération sur DNOI permet de terminer deux niveaux supplémentaires et d'économiser 48 gestes par rapport au même bras sans partage. L'effet résiste au retrait de la reprise. La réutilisation change le parcours de FT09 et ramène les constructions de 75 à 43, à score et longueur inchangés. L'interaction entre les deux mécanismes vaut zéro pour ces trois mesures. Les bénéfices observés sont indépendants à cette échelle.
+
+**Contrôle du contrôle.** Quand la reprise est désactivée, retirer aussi le vérificateur de HT laisse les mêmes gestes. On économise alors 214 contrôles comprenant 502 transitions évaluées, tout en perdant les 40 possibilités de suite vérifiées. Une suite bien projetée n'est donc pas en soi un gain de résolution. Aucun gain global de temps établi. Seules des admissions déjà réussies ont servi à ce diagnostic.
+
+Pour reproduire les différences, lancer `node scripts/unified/factor-recovery.mjs`. Aucune lecture de trajectoire individuelle du panel masqué.
