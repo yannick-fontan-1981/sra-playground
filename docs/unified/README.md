@@ -14382,3 +14382,36 @@ Trois campagnes natives masquées sur la même [version U447e](https://github.co
 **Où porter l’effort.** Pour U447z, sur 12 651 décisions disposant d’un précédent et d’une offre, 12 097 restent réservées à un raisonnement prioritaire. Parmi les 554 autres, 354 classements proposent de changer l’action. Cinq franchissent les exigences locales et trois sont exécutées. Une préférence pour un effet terminal peut donc conduire à une préparation utile sans avoir prédit son effet véritable. Il faut apprendre à prévoir la conséquence d’un **enchaînement**, à nommer ce qui la conditionne et à vérifier sa présence avant d’agir.
 
 **Suivi.** U447z devient la référence de précaution. Sept niveaux de plus que U350p, aucune régression, DC22 exposé représente six de ces niveaux. Aucun autre jeu supplémentaire terminé. Le compteur des dix victoires nouvelles à l’aveugle reste à **0/10**. Le dispositif masque les échecs individuels lors des itérations. Ce panel historique ne permet pas de conclure à un transfert vers des univers jamais vus.
+
+<a id="imaginer-une-preparation"></a>
+### U450 · Imaginer ce que la première action changera pour la deuxième
+
+**Règle d’élargissement.** L’intention « obtenir un effet de A » engendre une seconde intention, « créer les conditions qui changent ce que A peut produire ». L’agent peut imaginer cette circonstance avant d’en avoir un exemple identique. La propriété demandée par le raisonnement qui utilisera A détermine ce qui importe dans le résultat de B. Le même prédicteur peut donc servir à plusieurs raisonnements.
+
+[Implémentation](../../src/gsa/factors/opportunity-memory.mjs). Supposons d’abord que l’image reste identique après B. Il existe déjà une information, B vient d’être tenté. Une hypothèse concurrente transforme les attributs de A en lui appliquant les gains et pertes déjà rencontrés dans des circonstances voisines. Elle conserve les autres propriétés de la proposition initiale. Cinq précédents au plus parmi les 128 dernières préparations, chacun avec une voix répartie entre ses destinataires ex æquo. Une seconde hypothèse prolonge un mouvement déjà observé lorsque le sol libéré le permet. Elle s’abstient devant un contact inconnu. Chaque hypothèse conserve les propriétés de rôle, d’évolution et de relation. Une préférence pour une préparation peut alors être calculée avant toute réponse.
+
+**[Premier protocole](evidence/U450a-protocol.json).** [Deux préparations et deux continuations fournies](../../scripts/unified/project-preparations.mjs). Aucun des deux résultats intermédiaires ni des quatre résultats finaux n’entre dans la prévision. [Sur les 1 051 comparaisons](evidence/U450b-predictions.json), 99 donnent au moins un crédit. Chiffres en crédits espérés avec partage des égalités. Le témoin « effet mesuré » lit la réponse effective de B et C rétrospectivement.
+
+| Comparaison | Uniforme | A maintenant | B sans changement | Copie | Transformation | Déplacement | Déplacement avec transformation de secours | Effet mesuré |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ensemble | 31,25 | 36,50 | 38,42 | 34,75 | 36,67 | 39,42 | 40,17 | 44,50 |
+| 61 dépendances strictes | 15,25 | 18,25 | 16,17 | 14,00 | 16,42 | 17,17 | 18,92 | 21,75 |
+| 39 strictes où tous les gestes comparés restent actifs | 9,75 | 10,75 | 9,08 | 9,00 | 10,58 | 10,08 | 12,58 | 15,25 |
+| 70 avec au moins une projection géométrique | 3,25 | 4,25 | 6,75 | 4,25 | 4,75 | 7,75 | 8,25 | 7,25 |
+
+La distance moyenne aux propriétés publiques observées (un moins l’indice de Jaccard, trois axes de même poids) passe de 0,381 pour l’identité à 0,337 pour la combinaison. Face à A maintenant, celle-ci gagne 15,17 crédits espérés et en perd 11,50. Le gain net masque des interférences. Les deux prédictions explicites d’apparition d’une condition U449 résistent au contrôle sans préparation et aux trois autres paires. Les deux répètent un geste dans le même univers. Aucune ne démontre une composition entre gestes distincts.
+
+**[Deuxième protocole](evidence/U450d-protocol.json).** [L’agent produit ses offres](../../scripts/unified/own-preparations.mjs) depuis l’image publique, avant de consulter les gestes historiques. Jusqu’à huit gestes, chacun combiné avec chacun, répétition comprise. [Sur 400 fins de niveau](evidence/U450e-proposals.json), le menu contient le premier geste historique 248 fois et le couple exact 233 fois. Les 386 situations intermédiaires servent de contrôle. Les instants sont choisis par l’examinateur. Le moteur ignore leur distance à la fin.
+
+| Hypothèse | Couples de fin retrouvés sur 400, égalités partagées | Recommandations uniques en fin | Crédits réellement obtenus | Dont autre paire | Autres paires gagnantes nécessitant le premier geste |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| B sans changement | 34,11 | 199 | 32 | 3 | 2 |
+| Copie | 31,91 | 228 | 31 | 4 | 3 |
+| Transformation | 34,98 | 242 | 34 | 3 | 3 |
+| Déplacement avec retour à l’identité | 43,36 | 209 | 44 | 5 | 4 |
+| Déplacement avec transformation de secours | 46,98 | 242 | 48 | 5 | 5 |
+| Avec priorité aux conditions U449 | 46,48 | 242 | 48 | 5 | 5 |
+
+[Exécution native](../../scripts/unified/verify-opportunities.mjs) de toutes les propositions uniques, doublons réunis par position. [909 paires à 522 positions dans 58 univers](evidence/U450f-native.json), 3 commandes indisponibles en cours de suite, 1 878 actions pour les tests et contrôles, 1 544 annulations confirmées, 205 reconstructions, 53 528 gestes avec les relectures. Sur les 465 paires de fin, 63 réussissent à 63 positions. Sept diffèrent de la démonstration, dans six univers. Cinq de ces sept échouent si l’on joue le deuxième geste seul. Sur les 444 tentatives intermédiaires, aucune n’obtient de crédit en deux gestes. Les dénominateurs par méthode diffèrent car les égalités entraînent une abstention. Évaluer seulement la dernière action ou répéter laisse toujours plusieurs paires à égalité. Ces deux contrôles retrouvent respectivement 16,70 et 20,08 paires historiques en espérance.
+
+**Décision.** Écarter le remplacement systématique des trajets. Même la combinaison ne retrouve que 48 crédits sur 242 choix uniques en fin de niveau. Les sept alternatives ne sont pas sept jeux gagnés. Elles indiquent que l’on peut tester d’autres moyens d’obtenir la même condition. Prochaine épreuve, donner à A la taille d’une suite entière, puis apprendre à proposer cette suite sans démonstration. [Huit tests](../../tests/unified/opportunity-memory.test.mjs) contrôlent l’ordre des offres, les faits conservés, l’absence d’image future et la correspondance des propositions aux essais natifs.

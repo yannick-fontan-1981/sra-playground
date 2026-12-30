@@ -1,0 +1,28 @@
+{
+  "phase": "U450",
+  "scope": "Prospective simulation before choosing a preparation. Development only, frozen U240a tables and 60 admitted histories. Individual failures of the evaluation panel are excluded. No inference from past unplayed gestures.",
+  "question": "Can the anticipated role and effects of an action serve as the target of another action before either one is carried out?",
+  "constraints": [
+    "Supply only the current public scene, four proposed pairs in the controlled comparison, and the past within that universe. Hide both preparation results and all four outcomes until predictions are committed. No order-dependent tie breaks.",
+    "A parent prediction says the first action changes nothing. The local analog model predicts the transformation in the description of the next action relative to that parent. A second model extrapolates the translation of the subject and the contacts predicted for its successor. Locally contrary observations and unknown circumstances remain distinguishable.",
+    "Branch attribution requires evidence that a needed observation was predicted before preparation and observed afterwards. A claimed essential preparation must also fail without the preparation.",
+    "Compare predicted public facts, useful change beyond an unchanged scene, immediate credits, strict cases, early cases and false assertions. Classify below-baseline outcomes and real interference.",
+    "A second open-menu study must construct candidate actions instead of receiving the alternatives from a solved path. Only a prospective run in the sealed panel can improve qualification."
+  ],
+  "comparisons": [
+    "tie average",
+    "repeat B",
+    "current score of A",
+    "score of A assuming B changed nothing",
+    "local analog of B",
+    "simulated translation",
+    "learned conditions of public credit",
+    "the retrospective two-image measurement, reference only"
+  ],
+  "bounds": {
+    "history": 128,
+    "neighbors": 5,
+    "target": "one-step intermediate condition, horizon of two physical actions",
+    "noDonorsAfterTesting": true
+  }
+}
