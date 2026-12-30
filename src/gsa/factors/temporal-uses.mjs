@@ -1,6 +1,7 @@
 // When a projected decision has erased a visible effect, keep an
 // alternative reading of the affected variables. Look for an operation
 // under which the distinction matters and use it as an experiment.
+import {relationTable,reviseRelations,witnessed} from './variable-participants.mjs';
 import {repeatedSubjects} from './repeated-subjects.mjs';
 import {consistent} from './participant-support.mjs';
 import {at,key,unit,move,contains} from './scene.mjs';
@@ -103,13 +104,13 @@ export function investigationRoute(options,visited){
 }
 
 export class TemporalUses{
-  constructor(stats=temporalCounts(),{other=true,compose=true,induce=true,reclassify=false,scopeBlocks=false,group=false}={}){
-    Object.assign(this,{stats,other,compose,induce,reclassify,scopeBlocks,group});this.boundary();
+  constructor(stats=temporalCounts(),{other=true,compose=true,induce=true,reclassify=false,scopeBlocks=false,group=false,relations=false,distinct=false,informative=false}={}){
+    Object.assign(this,{stats,other,compose,induce,reclassify,scopeBlocks,group,relations,distinct,informative});this.boundary();
   }
   boundary(){
     this.pending=this.active=this.queue=this.program=this.series=undefined;
     this.channels=[];this.dormant=[];this.excluded=new Set();this.local=new Set();this.barred=new Set();this.good=new Set();
-    this.disabled=false;this.chart=this.lesson=this.visit=undefined;
+    this.disabled=false;this.chart=this.lesson=this.visit=undefined;this.witnesses=[];
   }
   // Acquiring a new means can change the relevance of earlier questions.
   // Carry confirmed transitions and their constraints across the inquiry.
@@ -146,6 +147,11 @@ export class TemporalUses{
     this.good.add(binding.example.join('.'));this.active=true;
     return true;
   }
+  remember(input,before,after){
+    if(!this.relations)return;
+    const e=witnessed(input,before,after);
+    if(e)this.witnesses.push(e);
+  }
   begin(scene,binding,input,before,after){
     if(this.active||this.disabled||before.start!==after.start)return;
     const a=read(before),b=read(after);
@@ -155,6 +161,10 @@ export class TemporalUses{
     m.claimed++;
     this.active=true;
     this.queue=this.other?siblings(scene,binding,input):[];
+    if(this.distinct&&this.visit){
+      const known=new Set([...binding.signatures.map(t=>t.role),...this.channels.map(t=>t.input)]);
+      this.queue=this.queue.filter(t=>!known.has(t.input)&&!binding.field.extra?.has(t.input));
+    }
     m.siblings+=this.queue.length;
     this.series=new EvidenceSeries(input,a);
     this.series.append(b);
@@ -188,7 +198,9 @@ export class TemporalUses{
             channels:this.channels,chart:this.chart,dormant:this.dormant,barred:this.barred,local:this.local,remaining:left,
             refused:(input,from)=>this.excluded.has(input+'@'+from)};
           const grouped=this.visit&&this.group?repeatedSubjects(scene,binding,field):undefined;
-          const simulation=this.visit?investigationRoute({...options,grouped,simultaneous:true},this.visit):orderedUses(options);
+          const table=this.relations&&this.visit&&relationTable({...options,grouped,witnesses:this.witnesses});
+          const simulation=table?reviseRelations({...options,grouped},this.visit,table,this.informative):
+            this.visit?investigationRoute({...options,grouped,simultaneous:true},this.visit):orderedUses(options);
           m.simulations+=simulation.simulations??0;m.expanded+=simulation.expanded??0;
           if(simulation.cut)m.bounded++;
           if(simulation.conflict)m.conflicts++;
@@ -202,7 +214,7 @@ export class TemporalUses{
         steps=program.steps.slice(program.index);
         if(steps.length>left){this.abandon();return}
         input=steps[0];arrival=program.arrivals[program.index];question='interleave';
-        extra={...program.interest&&{interest:program.interest},uses:program.uses.filter(t=>t.index>=program.index).map(t=>({...t.relation,after:t.index-program.index}))};
+        extra={...program.interest&&{interest:program.interest,access:program.access},uses:program.uses.filter(t=>t.index>=program.index).map(t=>({...t.relation,after:t.index-program.index}))};
       }
     }
     const choice=candidates.get(input);
@@ -300,7 +312,10 @@ export class TemporalUses{
       m.conflicts++;this.abandon();return;
     }
     if(move(input)&&attempted)this.good.add(code(attempted));
-    if(before.start!==after.start&&!move(input))m.shifted++;
+    if(before.start!==after.start&&!move(input)){
+      m.shifted++;
+      this.remember(input,before,after);
+    }
     m.verified++;
     if(++this.program.index===this.program.steps.length){
       if(this.program.interest===after.start){

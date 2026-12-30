@@ -62,7 +62,7 @@ export function agrees(channel,values,at=channel.index){
 // Lower categorical processes into the very same set and permission
 // calculus used for Boolean effects. No product table for independent
 // phases is materialised. Shared writers need their own joint model.
-export function conditioned(problem,channels,admit,accept){
+export function conditioned(problem,channels,admit,accept,register){
   const incoming=new Map();
   const transitions=(problem.transitions??[]).map(t=>{
     const edge={...t,avoid:[...t.avoid??[]]};
@@ -80,6 +80,7 @@ export function conditioned(problem,channels,admit,accept){
     const flags=c.states.map(()=>Symbol('observed condition'));
     if(!flags[c.index])throw Error('Unknown condition');
     if(c.states.some(row=>row.length!==c.ids.length||row.some(x=>x==null)))return;
+    if(register)register.set(c,flags);
     facts.push(flags[c.index]);
     for(const [j,k]of c.ids.entries()){
       if(assigned.has(k))return;

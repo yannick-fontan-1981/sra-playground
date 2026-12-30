@@ -50,14 +50,14 @@ export function transition(state,edge,laws){
   if(laws.clock)run(laws.clock);
   return {state:{at,flags},edge,risk:edge.risk??0,...edge.cost!=null&&{cost:edge.cost}};
 }
-export function assemble({start,flags=0n,options,laws,goals,remaining,limit=4500}){
+export function assemble({start,flags=0n,options,laws,goals,remaining,limit=4500,estimate,complete}){
   const operators=options.map(op=>({command:op.command,project:s=>{
     const e=op.edge(s);
     if(e)return transition(s,e,laws);
   }}));
   const objectives=goals.map(g=>({...g,holds:s=>s.at===g.at&&permits(s.flags,g)}));
   return alternatives({at:start,flags,initial:true},operators,objectives,{
-    identify:s=>s.at+'@'+s.flags+(laws.distinguishStart&&s.initial?'#':''),remaining,limit
+    identify:s=>s.at+'@'+s.flags+(laws.distinguishStart&&s.initial?'#':''),remaining,limit,estimate,complete
   });
 }
 export function contract(laws,k){

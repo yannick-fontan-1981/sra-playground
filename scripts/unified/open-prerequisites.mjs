@@ -34,6 +34,10 @@ export function contrast(row,receipt,checked){
       return {after:i-indices[0],periods:v.periods.map(t=>t[0]),length:v.cost,uses:v.uses.length,
         inputs:v.conditional,actualPrefix:matches,followed:v.cost===matches,full:v.cost===matches&&matches===actual.length,
         ...v.interest&&{interest:v.interest,positionConfirmed:q[i+v.cost]?.actor?.join(',')===v.interest},
+        ...v.access!=null&&{access:v.access,relations:v.uses.filter(t=>t.changed).map(t=>({
+          input:t.input,from:t.from,to:t.to,cause:t.cause,condition:t.condition,after:t.after,
+          followed:t.after<matches,confirmed:q[i+t.after+1]?.actor?.join(',')===t.to
+        }))},
         witness:digest(v.witness)};
     });
     const journeys=guided.filter(i=>q[i].question==='mobileSupport'&&q[i].after===0).map(i=>{

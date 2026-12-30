@@ -237,6 +237,7 @@ export class Prerequisites{
     if(!current.signatures.some(t=>t.role===role))return;
     if(this.contexts&&asked?.means?.index===0){
       const match=this.contexts.confirm(asked.means,role,start,end);
+      if(match&&this.temporal?.relations)this.temporal.remember(role,before,places(n,binding));
       if(match&&this.trackVisits&&this.acquisition){
         // A jump and a direct approach can answer the same question.
         const updated=this.acquisition.after(s,n,current,binding,end,asked);
