@@ -241,7 +241,8 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   e.pursuit?.assess(plans);
   // Withdraw the right to nominate, preserving the public actions and
   // observation channels available to the other contributors.
-  const sorted=eligibleForChoice(plans,options.withholdProposal).sort((a,b)=>b.utility-a.utility);
+  const ordered=eligibleForChoice(plans,options.withholdProposal).sort((a,b)=>b.utility-a.utility);
+  const sorted=!experiment&&e.denials?e.denials.rank(s.raw??s,ordered,left):ordered;
   if(visits?.options.inspectVisits)visits.inspected=tripInspection(visits,sorted,e.surface?.vistas?.comparison);
   if(!experiment)e.registerExperiments?.(sorted);
   if(!sorted.length)return;
