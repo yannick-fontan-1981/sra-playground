@@ -1,0 +1,12 @@
+{
+  "phase": "U496",
+  "question": "Which action must come first? Can a likely effect on the other action's arguments be anticipated before moving?",
+  "population": "U493 public controls with a first genuinely distinct displacement by exactly one slot. Exclude commands identical at the initial swap, any blocked or credited-before-insertion condition and unoffered starts. Report successful rearrangements separately. The original order is credited by the U451 reference. This is a teacher challenge, not a full episode test: both candidate commands and the timing of the question are given, never the orientation or a suffix to the reader.",
+  "procedure": [
+    "From U435 public prefixes, generate readings for each unordered pair, before accessing its comparison verdict. Recompute the motion and prior observations within each level. Only past demonstrations are used. Do not feed the credited order, next image, game, level index, future steps, absolute colours or coordinates to the comparison. Predict in both orientations and require antisymmetry. Exclude all U28 variant, family, origin and opening collisions transitively.",
+    "Assess a preference for persistence or its inverse, learned history features without visual information, then public role and earlier effect, then a projection of the change to the second action from a translated moving actor or a previously learned local effect. Distinguish knowing whether any simulation is available from the actual content of that prediction. Compare same-channel and cross-channel, sign per world, correct/incorrect/tie, exact success if both orders pay, cost and number of interventions. Each training world has unit total mass. No tuning using masked outcomes.",
+    "A projection can fail. Keep the parent in the absence of a new reading. Do not infer its causal value from coverage. Check exposure to the initial pair and compare isolated changes where the available observation really differs under the two orders. Classify transferred statements separately from their applicability in native play."
+  ],
+  "historyLimit": 16,
+  "priorWeight": 0.25
+}
