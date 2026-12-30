@@ -15898,3 +15898,33 @@ L'enquête de U521 à U524 disposait de tables symboliques concurrentes. Pour fa
 Reproduire les trois prévisions de U518 pour les 10 181 exemples dans les cinq groupes U28. En partie le pilote consulte les circonstances du geste effectivement exécuté, après l'éventuelle transformation du repère. Il ne peut changer que deux options directionnelles simples, à la suite d'un mouvement visible, en faveur d'une commande encore inessayée ici. L'avantage du logarithme des chances doit dépasser l'écart d'utilité. Ce rapprochement de deux échelles est une hypothèse de l'essai. Le diagnostic compte séparément les possibilités protégées, les nouveaux choix, les mouvements mesurés et les crédits.
 
 **Contrôle exposé.** [Avec projection](evidence/U527e-diagnostic.json) et [avec seulement l'effet antérieur](evidence/U527f-diagnostic.json), même résultat sur DC22 avec 6 niveaux et 524 gestes rejoués. Dans les deux cas 515 transitions sur 518 protégées, trois examens, aucun déplacement reconnu au moment de ces trois examens, zéro choix modifié. Les protections incluent les opérations hors du domaine directionnel. Aucun apport à cette victoire. Le pilote de référence est inchangé.
+
+<a id="apprendre-autre-geste"></a>
+### U525b, U526c et U528 · Qu'apprend-on réellement sur un autre geste ?
+
+[Collecte vérifiée](evidence/U525b-actions.json) · [Reçus des essais](evidence/U525b-actions.json.gz) · [Rôles transférés](evidence/U526b-repertoire.json.gz) · [Résultats U526](evidence/U526c-decisions.json) · [Détails](evidence/U526c-decisions.json.gz) · [Protocole U528](evidence/U528a-protocol.json) · [Méthodes](../../src/gsa/factors/remaining-options.mjs) · [Contrôles](../../scripts/unified/alternative-controls.mjs) · [Tests](../../tests/unified/remaining-options.test.mjs) · [Résultats](evidence/U528b-choices.json) · [Détails](evidence/U528b-choices.json.gz)
+
+**Prendre le temps de vérifier les possibilités réellement disponibles.** Les 60 démonstrations de U435 fournissent 878 départs, dont les 400 ouvertures de niveau. Chacun offre plusieurs gestes. Sur 8 074 commandes essayées, 3 553 changements d'image et 26 crédits. Dans neuf cas, le geste produisant le crédit est différent du geste de la démonstration. Cela invalide l'exclusivité du geste, sans compter un seul niveau nouveau. Chaque essai a été suivi d'un retour contrôlé, 5 827 par annulation, 301 par réinitialisation et 1 946 par reprise du préfixe. Les 374 927 commandes comprennent 347 707 commandes de préfixe, 8 553 tentatives de retour direct, 10 593 commandes de référence et 8 074 essais. Les captures brutes sont locales. Les reçus et les prédicats anonymisés permettent de vérifier les réutilisations.
+
+**Choisir un essai et relire la réponse.** Les 1 756 dispositions des deux moitiés d'un menu donnent 43 125 questions imaginées avec un maximum de 24 donneurs. Parmi les 21 344 couples départ–propriété réellement réalisables, 265 ne sont pas proposés. Parmi les 17 769 réalisables sur une partie des actions seulement, 255 manquent. Inversement beaucoup de possibilités imaginées ne se réalisent pas ici. Sur 33 réponses unanimes immédiates, 19 sont justes. Voici les scores sur les 43 092 autres questions, dont 21 048 avec au moins une solution parmi les actions laissées disponibles. À chaque fois on mesure un seul geste, interdit ensuite comme réponse.
+
+| Comment choisir le test | Vote préalable | Respecter la prévision exacte puis la permission | Proximité des propriétés | Permission puis proximité |
+| --- | ---: | ---: | ---: | ---: |
+| Premier disponible | 29 076 | 30 210 | 27 778 | 28 656 |
+| Séparer le plus de lois | 29 076 | 30 724 | 28 036 | 28 923 |
+| Séparer les paires incompatibles | 29 076 | **30 912** | 28 127 | 29 059 |
+| Laisser un choix commun | 29 076 | 30 786 | 28 049 | 28 967 |
+
+Quand aucune prévision exacte ne convient, conserver les lois qui avaient annoncé le bon verdict sur la condition. Si aucune ne convient, revenir à l'ensemble des lois. Ce changement seul, après le test des paires, donne **10 969 gestes corrects et 19 943 absences reconnues**, contre 9 124 et 19 952 avant mesure. L'étape supplémentaire de sélection des réponses les plus proches sur les autres propriétés, favorable en U523, dégrade cette lecture. La taille du répertoire change les questions proposées. Pour six donneurs et le test des paires, le traitement combiné donne 22 214 réponses correctes contre 21 418 sans test, pour douze donneurs 26 710 contre 26 592. Les dénominateurs sont respectivement 34 816 et 40 342. Une hausse du nombre brut n'est donc pas une amélioration à circonstances égales.
+
+**Le contrôle décisif de U528.** Fixer le test qui laisse un choix commun et les 24 donneurs. L'examinateur met à part les 17 491 questions non unanimes où certains gestes fonctionnent et d'autres non. Le pilote ignore cette sélection. Le vote avant observation donne 6 610 choix corrects, refus autorisé. La lecture combinée monte à 7 334. Quand on exige un choix positif dans les deux cas, le même calcul donne cette fois **11 139 puis 10 705**, soit −434. Les égalités réparties uniformément accentuent la perte, −910,9. Ce sont des décisions répétées sur les mêmes images.
+
+| Choix positif obligatoire dans ces 17 491 questions | Réussites |
+| --- | ---: |
+| Uniforme parmi les gestes disponibles | 6 168,5 |
+| Déplacer circulairement le rôle des actions après la révision | 6 491,0 |
+| Décaler les suites d'une loi à l'autre | 10 526,9 |
+| Conserver les correspondances après la révision combinée | 10 705 |
+| Utiliser directement le classement transféré des actions | **11 139** |
+
+La correspondance entre des rôles et des gestes contient une information exploitable. Une première mesure peut améliorer le choix de poursuivre tout en détériorant la sélection du moyen. **Question à appliquer au raisonnement lui-même.** Quand une observation me fait changer d'avis, de quelle conclusion est-elle réellement une preuve ? Un même calcul de révision peut être approprié pour estimer si un moyen existe et inapproprié pour décider auquel s'adresser. Il faut croiser séparément les deux lectures. Les départs sont issus de jeux déjà admis et les retours sont fournis par le laboratoire. Aucun résultat du panel masqué n'entre dans cette analyse.
