@@ -1,7 +1,6 @@
 import type { GameObservation } from '../../runtime/browser-games.ts';
-import { readBoard } from './read.ts';
-
 import type { Reply } from './planner.ts';
+import { readBoard } from './read.ts';
 
 export function bindPlanner(
   button: HTMLButtonElement,
