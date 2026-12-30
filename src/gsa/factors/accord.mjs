@@ -3,7 +3,7 @@
 // change can refine the hypothesis or refute all its proposed symmetries.
 import {borderDistance} from './geometry.mjs';
 import {peerWindows} from './visible-windows.mjs';
-import {Transformations,deriveNext,jointEffect,congruent,sameGeometry,inferRole} from './substitution.mjs';
+import {Transformations,effectId as pulse,deriveNext,jointEffect,congruent,sameGeometry,inferRole} from './substitution.mjs';
 export {Transformations};
 import {compareSchedules,keepsOptions,relaxedOrders,supportedOrder,retainOrder,lastService} from './schedules.mjs';
 import {References,Reentries,Resumption} from './references-history.mjs';
@@ -27,7 +27,6 @@ const address=v=>key(v.display.p)+'/'+key(v.target.p);
 const site=(s,t)=>s.mapRole?s.mapRole(s.all[t.members[0]]):s.all[t.members[0]];
 const same=(x,y)=>x.identity===y.identity&&sameSlot(x,y);
 const identity=t=>form(t);
-const pulse=(v,k)=>v+'|'+k;
 function remember(v,data){
   const current=data.find(x=>same(x,v.target));
   const display=data.find(x=>same(x,v.display));

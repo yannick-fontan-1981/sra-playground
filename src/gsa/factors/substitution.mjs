@@ -3,6 +3,7 @@
 // palette value if an example has no corresponding source.
 import {form,changes,shapeChange,distinctForms as unique,palette as uniqueHues} from './orbits.mjs';
 import {traceChange,difference,replace} from './variables.mjs';
+export const effectId=(role,structure)=>role+'|'+structure;
 const minimal=t=>({a:t.a,b:t.b,mass:t.mass,tokens:t.tokens.slice()});
 const rotates=d=>[0,3,5,6].includes(d);
 export function register(rule,before,after,ref){

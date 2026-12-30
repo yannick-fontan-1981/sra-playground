@@ -13590,3 +13590,11 @@ Par rapport à l’historique, le dernier lecteur gagne 266,92 points, dont 73,8
 node scripts/unified/semantic-donors.mjs extract donors.json.gz
 node scripts/unified/semantic-donors.mjs events.json.gz donors.json.gz priors.json.gz donors.json
 ```
+
+### U414a · Une condition préservée pendant le déplacement
+
+Une observation enseignée par la compétence de transformation passe dans [l’arbitrage de trajet](../../src/gsa/factors/interference.mjs). La position attendue d’un autre mobile à l’arrivée et l’effet appris de son contact sont utilisables sans sa destination, son plan ni son geste conseillé. Deux modèles de trajet doivent s’accorder sur le coût, chaque possibilité connue du contact doit modifier la propriété et l’alternative ne doit sacrifier aucune information immédiate.
+
+[Essai sur les deux jeux autorisés](evidence/U414a-trial.json) avec dernière compétence masquée. Un changement de décision, 14 niveaux en 782 gestes, tous rejoués. Sur le dernier parcours incomplet, [la séquence d’actions et d’images identiques](evidence/U414a-difference.json) passe de 93 à 98. L’indicateur n’est pas lisible par le premier vérificateur dans la transition. À chacune des cinq décisions suivantes, le lecteur de relations retrouve un accord et la distance diminue de douze à sept. La découverte de 54 pixels est alors préférée à celle de douze avec poursuite de la visite. Le détour prévu consomme les deux pas de réserve.
+
+381 tests ciblés réussis. Prochain test, vérifier si un trajet qui progresse réellement doit garder sa valeur lorsque plusieurs compétences en exécutent successivement les étapes. Réviser cet engagement dès que sa prévision est contredite ou que la même relation n’est plus observable.

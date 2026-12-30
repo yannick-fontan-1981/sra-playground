@@ -7,6 +7,7 @@ import {motionCounts,composeMotion,nextMotion,confirmMotion,collectMotion} from 
 import {RecalledSites} from './recalled-sites.mjs';
 import {proposalSummary} from './visit-inspection.mjs';
 import {orderCounts} from './trip-order.mjs';
+import {interferenceCounts,inspectProtection} from './interference.mjs';
 import {Passage,answer} from './passage.mjs';
 import {routes} from './receiver-route.mjs';
 import {readComparisons,ComparisonsOverTime} from './condition-witness.mjs';
@@ -58,6 +59,7 @@ export class PreparedVisits{
     if(options.sharedMotion)this.motion=motionCounts();
     if(options.recalledSites)this.recall=new RecalledSites();
     if(options.tripOrder)this.order=orderCounts();
+    if(options.guardCondition)this.interference=interferenceCounts();
     this.induction=options.reviseScope?new ScopedEffects(fields,visitAxes):new EffectScope(fields);
     if(options.reviseScope)this.branches=this.induction.counts;
     this.boundary();
@@ -176,6 +178,7 @@ export class PreparedVisits{
       agreement:q.t.holds,learned:q.learned,remaining:steps,risk,uncertain,
       alternatives:goals.size,projected:shift?.after===0?shift.to:at(view.actor.p,unit[d])};
     return {command:{d},proof,terminal:steps===1,view,suffix:steps,...this.order&&{site:q.place.p},
+      ...this.interference&&{protect:{slot:q.t.anchor,value:q.t.value}},
       utility:2+first.consensus+(q.learned===true?1:0)-risk/Math.max(1,steps)};
   }
   effect(n,test){
@@ -209,6 +212,7 @@ export class PreparedVisits{
         this.order[credit?'credited':moved?'supported':'stalled']++;
       }
     }
+    if(this.interference)inspectProtection(this.interference,test,n,d,credit,moved);
     this.recall?.observe(test,credit,moved,where);
     if(moved)this.lastLanding=where;
     if(credit||moved)this.refusals.delete(key(actor.p)+'>'+where+'|'+site?.code);

@@ -2,6 +2,7 @@
 // are independent operations. A stationary site can be a destination,
 // interaction locus and landmark at the same time.
 import {tripInspection} from './visit-inspection.mjs';
+import {predictInterference} from './interference.mjs';
 import {preferVisit} from './trip-order.mjs';
 import {motionFrom} from './shared-motion.mjs';
 import {unit,move,key,at,contains,taxicab,locus} from './scene.mjs';
@@ -246,7 +247,8 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   if(!sorted.length)return;
   if(!experiment&&visits?.order){
     const ranked=preferVisit(sorted,e.surface?.vistas?.comparison,visits.order,options.compareOrder,
-      options.contrastProgress);
+      options.contrastProgress,predictInterference(e.accord?.offers?.groups,e.accord?.laws,
+        s.raw??s,visits.interference));
     if(ranked)return {...ranked,bodies,options:sorted.length,margin:ranked.utility-sorted[0].utility};
   }
   if((e.possibleEnds||e.deferred||e.opportunities||e.futureChoice)&&forecaster&&!experiment&&left>0){

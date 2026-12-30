@@ -70,7 +70,7 @@ export class SurveyGraph{
   }
 }
 
-export function preferVisit(sorted,graph,counts,compareOrder,contrastProgress=false){
+export function preferVisit(sorted,graph,counts,compareOrder,contrastProgress=false,guard){
   if(!graph)return;
   counts.surveys++;
   const exploration=sorted[0];
@@ -90,7 +90,16 @@ export function preferVisit(sorted,graph,counts,compareOrder,contrastProgress=fa
   if(q.reserve<0||proof.remaining>graph.budget){counts.unreachable++;return}
   counts.feasible++;
   if(q.direct===proof.remaining)counts.aligned++;
-  if(q.first!=null&&q.direct>=q.first){counts.timely++;return}
+  if(q.first!=null&&q.direct>=q.first){
+    counts.timely++;
+    // A tie in distance and immediate information can conceal a
+    // different effect on a requirement that is already satisfied.
+    if(!guard||!q.immediate||q.direct!==q.first||q.direct!==proof.remaining)return;
+    const interference=guard(graph,visit.trialInference,exploration.command.d);
+    if(!interference)return;
+    visit.study.interference.proposed++;
+    return nominate(visit,exploration,graph,counts,q,false,interference);
+  }
   counts.compete++;
   if(q.risk)counts.critical++;
   if(q.postpones)counts.deferred++;
@@ -105,8 +114,12 @@ export function preferVisit(sorted,graph,counts,compareOrder,contrastProgress=fa
     q.first!=null&&q.direct<q.first&&q.later!=null&&q.direct<q.later;
   if(!earlier&&!q.risk&&!(compareOrder&&q.postpones&&(q.both||q.immediate)))return;
   if(!q.immediate&&!q.both)return;
+  return nominate(visit,exploration,graph,counts,q,earlier);
+}
+function nominate(visit,exploration,graph,counts,q,earlier,interference){
+  const {proof}=visit.trialInference;
   counts.proposed++;
-  const decision={...q,earlier,available:graph.budget,goalSteps:proof.remaining,
+  const decision={...q,earlier,...interference&&{interference},available:graph.budget,goalSteps:proof.remaining,
     alternative:exploration.command.d,utilityDifference:exploration.utility-visit.utility};
   visit.trialInference.proof.order=decision;
   visit.inference.order=decision;

@@ -4,7 +4,7 @@
 import {key} from './scene.mjs';
 import {candidates} from './instruments.mjs';
 import {extend} from './variables.mjs';
-const slot=t=>[key(t.p),t.a,t.b,t.scale].join('/');
+export const displaySlot=t=>[key(t.p),t.a,t.b,t.scale].join('/');
 const scanned=new WeakMap();
 
 export function readComparisons(s,m,selected){
@@ -15,10 +15,11 @@ export function readComparisons(s,m,selected){
     if(!t||m.hit(a.p)===t)continue;
     const site=m.cells.indexOf(t);
     if(selected&&!selected.has(site))continue;
-    const id=slot(b)+'@'+b.identity+'<-'+slot(a);
+    const anchor=displaySlot(a);
+    const id=displaySlot(b)+'@'+b.identity+'<-'+anchor;
     const q=observed.get(id);
     if(q&&q.value!==a.identity)collisions.add(id);
-    else observed.set(id,{id,site,value:a.identity,reference:b.identity,holds:alike,area:a.bbox});
+    else observed.set(id,{id,site,anchor,value:a.identity,reference:b.identity,holds:alike,area:a.bbox});
   }
   for(const id of collisions)observed.delete(id);
   return observed;
@@ -32,7 +33,7 @@ export class ComparisonsOverTime{
     const now=this.step++;
     const updates=[];
     for(const [id,t]of measures){
-      const q=this.tracks.get(id)??{id,site:t.site,values:new Set(),outcomes:new Set(),edits:0,
+      const q=this.tracks.get(id)??{id,site:t.site,anchor:t.anchor,values:new Set(),outcomes:new Set(),edits:0,
         changes:0,observed:0,first:now,reference:t.reference};
       if(q.site!==t.site||q.reference!==t.reference)continue;
       const contiguous=q.observed>0&&q.last===now-1;
