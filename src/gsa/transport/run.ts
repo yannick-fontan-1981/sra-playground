@@ -1,0 +1,188 @@
+import type { State } from '../push-step.ts';
+import type { Checkpoint, Lease, Search, Witness } from '../search-coordinator.ts';
+import { ordered, replay, World, type Shift } from './world.ts';
+import type { Engine, Resolved } from './options.ts';
+
+export interface Trial {
+  phase?: number;
+  /** In inverse search one may have to end on a specific side of the targets. */
+  end?: number;
+  maxNodes?: number;
+  deadline?: number;
+  lease?: Lease<Shift>;
+  stopped?: () => boolean;
+  onExpand?: (state: State, h: number, k: number) => void;
+}
+export type End =
+  'solved' | 'exhausted' | 'unreachable' | 'memory' | 'timeout' | 'canceled' | 'inapplicable' | 'stalled';
+export interface Metrics {
+  engine: Engine;
+  phase: number;
+  ms: number;
+  nodes: number;
+  work: number;
+  stored: number;
+  bytes: number;
+  h0?: number;
+  best_h?: number;
+  best_packed?: number;
+  improvements: number[][];
+  extra: Record<string, number>;
+}
+export type Route = { commands: number[]; actions: Shift[] };
+export type Outcome = { end: End; stats: Metrics; route?: Route; best?: Witness<Shift> };
+export type Session = Search<Shift, Outcome>;
+export const canonicalKey = (boxes: readonly number[], anchor: number) => boxes.join(',') + '/' + anchor;
+
+export function validated(w: World, actions: Shift[], circular = false): Route | undefined {
+  const commands: number[] = [];
+  const state = w.follow(w.start, actions, commands);
+  if (!state || !w.solved(state.boxes)) return;
+  const check = replay(w.problem, commands, circular);
+  if (check?.solved) return { commands, actions };
+  // A meeting can introduce a loop through an earlier terminal state.
+  // Stop as soon as the game ends.
+  const boxes = w.mask(w.start.boxes);
+  let count = w.start.boxes.reduce((k, p) => k + w.goal[p]!, 0);
+  for (const [i, a] of actions.entries()) {
+    if (!boxes[a.from]) return;
+    const to = w.next(a.from, a.dir);
+    boxes[a.from] = 0;
+    boxes[to] = 1;
+    count += w.goal[to]! - w.goal[a.from]!;
+    if (count === w.goals.length && i + 1 < actions.length)
+      return validated(w, actions.slice(0, i + 1), circular);
+  }
+}
+
+export class Run {
+  readonly w: World;
+  readonly cfg: Resolved;
+  readonly trial: Trial;
+  readonly lease: Lease<Shift>;
+  readonly started = performance.now();
+  readonly deadline: number;
+  readonly limit: number;
+  readonly stats: Metrics;
+  private readonly mail = [new Map<string, Shift[]>(), new Map<string, Shift[]>()] as const;
+  private pending: Witness<Shift>[] = [];
+  private lastWork = 0;
+  best?: Witness<Shift>;
+  constructor(w: World, cfg: Resolved, engine: Engine, trial: Trial = {}) {
+    this.w = w;
+    this.cfg = cfg;
+    this.trial = trial;
+    this.deadline = trial.deadline ?? (cfg.t ? this.started + cfg.t * 1000 : Infinity);
+    this.lease = trial.lease ?? { bytes: cfg.mem * 1048576, mail: [] };
+    this.limit = Math.min(cfg.nodes || Infinity, trial.maxNodes || Infinity);
+    this.stats = {
+      engine,
+      phase: trial.phase ?? 0,
+      ms: 0,
+      nodes: 0,
+      work: 0,
+      stored: 0,
+      bytes: 0,
+      improvements: [],
+      extra: {},
+    };
+  }
+  count(name: string, n = 1) {
+    const e = this.stats.extra;
+    e[name] = (e[name] ?? 0) + n;
+  }
+  scale(ms: number) {
+    return this.cfg['stall-scale'] && this.cfg.t > 0 && this.cfg.t < 600 ? (ms * this.cfg.t) / 600 : ms;
+  }
+  step(h: number, k: number, state?: State, work = 1) {
+    const s = this.stats;
+    s.nodes++;
+    s.work += work;
+    if (state) this.trial.onExpand?.(state, h, k);
+    if (s.best_h === undefined || s.best_h > h || s.best_packed === undefined || k > s.best_packed) {
+      s.best_h = Math.min(s.best_h ?? Infinity, h);
+      s.best_packed = Math.max(s.best_packed ?? -Infinity, k);
+      if (this.cfg.trace)
+        s.improvements.push([Math.trunc(performance.now() - this.started), s.nodes, s.best_h, s.best_packed]);
+    }
+  }
+  /** Work includes exploratory walks or nested searches even when they
+   * have their own expansion counters. */
+  stop(time = false): End | undefined {
+    if (this.stats.work >= this.limit) return 'timeout';
+    if (time) {
+      if (this.trial.stopped?.()) return 'canceled';
+      if (performance.now() >= this.deadline) return 'timeout';
+    }
+  }
+  bytes(estimate: number) {
+    this.stats.bytes = estimate;
+    return estimate > this.lease.bytes;
+  }
+  due(interval = 256) {
+    return this.stats.work - this.lastWork >= interval;
+  }
+  *checkpoint(estimate: number, reserve: number): Generator<Checkpoint<Shift>, End | undefined, void> {
+    this.lastWork = this.stats.work;
+    if (this.bytes(estimate)) return 'memory';
+    const reason = this.stop(true);
+    if (reason) return reason;
+    if (this.trial.lease) {
+      yield {
+        stored: estimate,
+        request: Math.max(estimate, estimate + reserve),
+        expanded: this.stats.work,
+        witnesses: this.pending.splice(0, 8),
+      };
+      this.pending = [];
+      for (const post of this.lease.mail.splice(0)) {
+        const book = this.mail[post.reverse ? 1 : 0];
+        if (book.size >= 4096) book.delete(book.keys().next().value!);
+        book.set(post.key, post.actions);
+      }
+    }
+    return this.stop(true);
+  }
+  offer(reverse: boolean, key: string, actions: Shift[], best = false) {
+    if (!best && !this.trial.lease) return;
+    const item = { reverse, key, actions };
+    if (best) {
+      this.best = item;
+      this.pending[0] = item;
+    } else if (this.pending.length < 8) this.pending.push(item);
+  }
+  inbox(reverse: boolean) {
+    return this.mail[reverse ? 0 : 1];
+  }
+  meet(reverse: boolean, key: string, moves: () => Shift[]): Outcome | undefined {
+    const book = this.inbox(reverse),
+      peer = book.get(key);
+    if (!peer) return;
+    book.delete(key);
+    const route = validated(this.w, reverse ? [...peer, ...moves()] : [...moves(), ...peer]);
+    if (!route) {
+      this.count('meeting_rejected');
+      return;
+    }
+    this.count('meeting_accepted');
+    return this.end('solved', route);
+  }
+  win(actions: Shift[], circular = false): Outcome {
+    const route = validated(this.w, actions, circular);
+    if (!route) throw Error('Unreplayable route in ' + this.stats.engine);
+    return this.end('solved', route);
+  }
+  end(end: End, route?: Route): Outcome {
+    const s = this.stats;
+    s.ms = Math.trunc(performance.now() - this.started);
+    if (route) {
+      s.best_h = 0;
+      s.best_packed = this.w.goals.length;
+    }
+    return { end, stats: s, ...(route ? { route } : this.best ? { best: this.best } : {}) };
+  }
+}
+
+export function stateOf(w: World, s: State) {
+  return { boxes: ordered(s.boxes), player: w.walk(s).anchor };
+}
