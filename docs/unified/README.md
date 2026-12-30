@@ -14019,3 +14019,44 @@ Une substitution de l'argument que modifie la variation cachée invalide l'attri
 Le [rejeu des 60 réussites admises](../../scripts/unified/observed-repertoire.mjs) reconstitue 10 593 gestes. Seulement 13 répétitions d'une commande précédemment sans effet visible produisent ensuite un changement visible avant changement de niveau ou remise à zéro. Les parcours victorieux renseignent peu sur ce qui manquait avant d'agir.
 
 **[Protocole](evidence/U435c-protocol.json).** Pour une action B dans les premiers gestes de la partie, construire à partir de l'image précédente des candidats A indépendamment du geste suivant. Rejouer deux fois le préfixe natif depuis la première image, contrôler chaque empreinte, puis comparer A suivi de B et B suivi de A. Le [producteur des essais](../../scripts/unified/order-experiments.mjs) distingue un ordre impossible à éprouver, un résultat différent à coût égal, une action devenue active et un crédit différent. L'échantillon porte sur des situations de développement délibérément choisies. Les propositions ne seront classées qu'en excluant de l'apprentissage le groupe du jeu examiné et les images initiales équivalentes. Les choix d'échantillonnage, de cibles et de mesure sont consignés après le lancement des essais et avant la lecture de leurs résultats par branche.
+
+<a id="portee-des-actions"></a>
+### U433z, U434f et U435d · Ce que le changement d'ordre permet de prévoir
+
+**[U433z, 138 jeux rejoués](evidence/U433z-verdict.json).** 61 jeux et 452 niveaux en 16 422 gestes, aucune différence de score sur les 138 depuis U431z. L'enquête sur les participants n'a trouvé qu'un seul cas d'application. Les compteurs sont ceux du cas ouvert.
+
+**[U434f, isoler les causes du cinquième niveau](evidence/U434f-arrivalevidence.json)** sur ce1a277cb. Un nom contenant le séparateur réservé aux retraits avait empêché le départ d'un bras de l'essai antérieur. Le nom corrigé est couvert par un test sur toutes les politiques. Les quatre bras sont repartis sur la même révision.
+
+|Se souvenir du motif de la visite|Rouvrir l'enquête à l'arrivée|Niveaux|Gestes au cinquième|Gestes en tout|
+|---|---|---:|---:|---:|
+|Non|Non|4|215|413|
+|Oui|Non|4|215|413|
+|Non|Oui|5|137|606|
+|Oui|Oui|5|134|603|
+
+Le réexamen suffit à franchir le niveau dans ce contrôle. Le souvenir de la question permet une économie de trois gestes, interaction **nulle sur le score**. Sans le souvenir, l'examen de la fratrie retrouve la commande comme un processus de période deux. En combinant les deux, l'agent l'essaie immédiatement et modélise ensuite deux autres périodes de six et huit états. Après une correction du premier plan, les 25 dernières commandes prévues sont exécutées dans l'ordre jusqu'au crédit. Les 603 gestes ont été rejoués. Il reste au sixième niveau sans lier un premier rôle. Le résultat est exclu de la mesure des dix jeux supplémentaires.
+
+**[U435d, essais natifs sur les 60 jeux de développement](evidence/U435d-orders.json)** avec [témoins détaillés](evidence/U435d-orders.json.gz). 2 870 départs, 14 147 gestes contrôlés, 268 situations, 1 435 couples dont 1 432 comparables dans les deux ordres. Les trois autres restent dans les dénominateurs du choix. La commande B appartient à un parcours victorieux. Les propositions de A n'utilisent que l'image et le menu publics avant B.
+
+|Observation|Couples|Situations contenant au moins un cas|Jeux concernés|
+|---|---:|---:|---:|
+|Ordre modifiant l'observation finale à coût égal|609|210|54|
+|A devient active après B|105|71|33|
+|A devient inactive après B|81|62|27|
+|B puis A donne un crédit, A puis B n'en donne pas|19|13|8|
+|A puis B donne seul un crédit|0|0|0|
+
+**Attribution limitée.** Les 19 passages sont des crédits obtenus dans l'un des deux ordres sur des jeux déjà gagnés. B vient d'un chemin réussi et un crédit dès le premier geste interrompt la comparaison. Le sens de l'asymétrie ne doit donc pas être généralisé. Parmi les 105 activations, 16 ramènent exactement à l'observation publique de départ et 11 donnent un crédit différent entre les ordres. Ces 11 cas se répartissent sur quatre jeux. Une fonction devenue disponible peut constituer un progrès, un retour ou un changement sans rapport avec le but.
+
+**[Apprentissage](../../scripts/unified/changed-use-audit.mjs)** avec [variables relationnelles](../../src/gsa/factors/changed-use.mjs), un choix par situation. Le calcul réutilise l'induction de GSA, un poids égal par univers, et 39 à 55 univers donneurs hors du groupe U28 de l'univers testé. Le contrôle supplémentaire sur l'image initiale modulo rotation, réflexion, palette et agrandissement n'exclut ici aucun autre donneur. Il n'élimine pas toute ressemblance fonctionnelle.
+
+|Sélection de A|Ordre différent|Nouvelle activation|Crédit favorable|
+|---|---:|---:|---:|
+|Premier candidat|156|20|9|
+|Uniforme, espérance|111,97|17,23|3,38|
+|Types de commandes|134,65|17,23|3,38|
+|Types et relations initiales|138,42|17,23|3,38|
+|Avec l'effet public de B|141,75|24,17|3,38|
+|Plafond constaté après les essais|210|71|13|
+
+Les fractions représentent l'espérance à égalité de score. Chaque colonne utilise son propre apprentissage. Ce ne sont pas des crédits obtenus lors d'une partie autonome. Le premier candidat garde une avance sur le critère d'ordre. La meilleure sélection d'activations par rapport au choix uniforme provient des menus mixtes en agrégé. Sur le crédit les arbres ne distinguent aucun candidat. Le résultat motivant le prochain essai est l'écart entre **prédire que la commande devient active** et **prédire ce que l'on pourra faire grâce à elle**. Mesurer notamment la conservation des acquisitions et l'accès à une nouvelle situation en séparant les retours exacts.
