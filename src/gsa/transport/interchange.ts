@@ -256,6 +256,13 @@ function counters(s: Metrics) {
   return local;
 }
 
+function endText(s: Metrics, end: string) {
+  if (end === 'inapplicable' && typeof s.details?.endReason === 'string') return s.details.endReason;
+  if (end === 'unreachable')
+    return s.engine === 'reverse' ? 'goal unreachable from start squares' : 'box on dead square';
+  return end;
+}
+
 export function describe(level: string, w: World, out: Outcome, elapsed = out.stats.ms, measured = 0) {
   const { stats: s, route } = out;
   const {
@@ -289,7 +296,7 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
         ? 'hub ended'
         : out.end === 'observed'
           ? s.engine + ' done'
-          : out.end;
+          : endText(s, out.end);
   const extra = s.extra;
   const summaries: Record<string, unknown> = {};
   let leader = '',
@@ -379,7 +386,12 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
     };
     rows.dive = { end, nodes, stats, work: original.work, phases: rows.dive?.phases ?? [] };
   }
-  if (!portfolio && hub_phases)
+  // Direct callers may run one native lane without a portfolio. Fill in
+  // its recorder unless the paired, diagnostic or dive case already did.
+  if (
+    !portfolio &&
+    (hub_phases || (s.engine !== 'all' && !Object.keys(rows).length && !Object.keys(summaries).length))
+  )
     rows[s.engine] = { nodes: s.nodes, work: s.work, phases: [], end: out.end, stats: s };
   splitHubReports(rows);
   for (const [name, item] of Object.entries(rows)) {
@@ -392,9 +404,19 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
     // FA2 has a finish-only recorder. Its internal priority changes
     // are observable but do not vote in the common progress meter.
     const event = name === 'fa2';
+    // FA2's shared ring has a recorder per slot. Slot zero owns the
+    // published record even if another slot supplies the solution.
+    const primary = event ? stats.details?.fa2_v2_end : undefined;
+    const unstarted =
+      (event || name === 'factor') && (meta.end === 'inapplicable' || meta.end === 'unreachable');
+    const status = unstarted
+      ? ''
+      : typeof primary === 'string'
+        ? primary || 'solved'
+        : endText(stats, meta.end);
     const h0 = event ? 0 : stats.h0,
       best_h = event ? 0 : (stats.best_h ?? h0),
-      best_packed = event ? -1 : stats.best_packed,
+      best_packed = unstarted ? 0 : event ? -1 : stats.best_packed,
       improvements = event ? [] : stats.improvements,
       samples = event ? undefined : stats.samples;
     const progress = h0 && best_h !== undefined ? Math.round((1 - best_h / h0) * 1000) / 1000 : 0;
@@ -418,6 +440,7 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
     }
     summaries[name] = {
       ...meta,
+      end: status,
       ms,
       h0,
       best_h,
@@ -443,7 +466,10 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
     };
   }
   const advisors = Array.from({ length: 8 }, (_, i) => extra['advisor_' + i] ?? 0);
-  const expanded = s.engine === 'macro' && extra.work_alternate !== undefined ? s.work : s.nodes;
+  const combined =
+    (s.engine === 'macro' && extra.work_alternate !== undefined) ||
+    (s.engine === 'fa2' && extra.fa2_turns !== undefined);
+  const expanded = combined ? s.work : s.nodes;
   return {
     level,
     solved: !!route,

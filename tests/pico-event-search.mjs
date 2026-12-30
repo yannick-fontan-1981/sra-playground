@@ -8,6 +8,7 @@ import { resolveOptions } from '../src/gsa/transport/options.ts';
 import { RelayBank } from '../src/gsa/transport/relay-store.ts';
 import { RelayObserver } from '../src/gsa/transport/relay-observer.ts';
 import { fa2 } from '../src/gsa/transport/fa2.ts';
+import { describe } from '../src/gsa/transport/interchange.ts';
 import { shorten } from '../src/gsa/transport/refinement.ts';
 
 function solve(level, options = {}) {
@@ -26,7 +27,17 @@ test('The event search reproduces the stage-gated expansion trace under bounded 
   assert.ok(stats.extra.hall_adjusted > 0 && stats.extra.advisor_dead > 0 && stats.extra.refills > 0);
 });
 test('The FA2 streams alternate with the fixed searches until an independently planned stream wins', () => {
-  const { stats, route } = solve(1, { 'fa2-lane-solo': true });
+  const { w, stats, route } = solve(1, { 'fa2-lane-solo': true });
+  const report = describe('ring', w, { end: 'solved', route, stats });
+  const recorder = report.stats.portfolio.fa2;
+  assert.deepEqual(
+    [report.solved, report.nodes_expanded, recorder.end, recorder.nodes],
+    [true, 3071, 'timeout', 2048],
+  );
+  assert.deepEqual(
+    [recorder.extra.fa2_fest_end, recorder.extra.fa2_p4_end],
+    ['fa2: festival plan incomplete', 'fa2: plan4 incomplete'],
+  );
   const e = stats.extra;
   assert.deepEqual(
     [stats.nodes, stats.stored, e.winner_nodes, stats.details.fa2_won],

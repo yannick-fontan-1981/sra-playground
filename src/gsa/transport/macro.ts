@@ -84,7 +84,7 @@ export function* macroLane(w: World, cfg: Resolved, t: MacroTrial = {}): Session
     if (fourth) {
       const prep = { ...options, deadline: run.started + budget * 0.8 };
       if (cfg['plan4-anytime']) {
-        if (!cfg['plan4-macro-own']) return run.end('inapplicable');
+        if (!cfg['plan4-macro-own']) return run.inapplicable('plan4-anytime needs -plan4-macro-own');
         const planner = new FourSearch(w, cfg, prep);
         planner.start();
         const stopAt = cfg['plan4-init-exp'] || Infinity;
@@ -125,7 +125,8 @@ export function* macroLane(w: World, cfg: Resolved, t: MacroTrial = {}): Session
     } else if (cfg['plan-v2']) plan = cfg.plan4 ? four(w, cfg, options) : v2(w, cfg, options);
     else plan = basic(w, cfg, options);
   }
-  if ((t.savedPlan || cfg['plan-file']) && (!plan || !t.savedPlan)) return run.end('inapplicable');
+  if ((t.savedPlan || cfg['plan-file']) && (!plan || !t.savedPlan))
+    return run.inapplicable('plan-file: no own plan to carry it');
   const pins = t.pins ?? (cfg['displacement-landmarks'] && !t.pull && !t.hf ? displacements(w) : undefined);
   for (;;) {
     let advanced: Plan | undefined;
