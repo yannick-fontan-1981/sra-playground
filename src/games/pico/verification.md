@@ -54,7 +54,7 @@ Le premier essai avait atteint la limite de temps au niveau 17 après 544 action
 | --- | --- | --- |
 | FESS, HF, FA2 et plongée inverse | Crédits de jeu, classement, nouveauté et reprise de recherche | Ordre exact des ex æquo, poids et fenêtres sur le corpus amont |
 | Plan4 et plans concurrents | Évacuation, groupes éligibles, tractions multiples, dépendances temporaires et déduplication | Reproduction des voies de repli et des traces de planification externes |
-| Zones et impasses | Comparaison à une exploration exhaustive de petites grilles, détection des cycles et des placements figés | Partage des preuves entre workers et équivalence des tables spécialisées |
+| Zones et impasses | Exploration exhaustive de petites grilles, cycles, placements figés, certificats inter-workers et refus des sorties oubliées | Équivalence des tables spécialisées et du choix des sondes sur le corpus amont |
 | Cibles intermédiaires et relais | Validité des raccords, priorité des nouvelles cibles, reprise plafonnée | Ordonnancement complet des échanges entre processus et injection à chaud |
 | Mémoire | Réservations par worker, redistribution et temporisation des échecs rapides | Les mesures de mémoire système et le contrôle du ramasse-miettes Go ne sont pas disponibles dans un navigateur ordinaire |
 

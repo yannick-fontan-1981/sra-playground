@@ -1,4 +1,7 @@
 import { distinctSlots, probeProjection } from './projection.ts';
+import type { ProofTable } from './deadlock-proofs.ts';
+import { projectionRetries } from './projection-retries.ts';
+import { inverseBarriers } from './inverse-barriers.ts';
 import type { PushSpace, Push } from './push-portfolio.ts';
 import type { State } from './push-step.ts';
 
@@ -73,8 +76,12 @@ export function zoneProofs(
   reach: Reach,
   single: Moves,
   sides?: ReturnType<typeof sideTable>,
+  table?: ProofTable,
+  variants?: { adaptiveProbes?: boolean; pullBarrier?: boolean; clusterCorners?: boolean },
 ) {
   const { directions, goals, floor } = b;
+  const retry = variants?.adaptiveProbes ? projectionRetries() : undefined;
+  const barrier = variants?.pullBarrier ? inverseBarriers(b, start.boxes, live) : undefined;
   const memo = new Map<string, boolean>();
   const key = (s: State) =>
     reach(s).anchor +
@@ -86,15 +93,21 @@ export function zoneProofs(
   function prove(s: State, loads: number[], inverse: boolean, limit: number, opening?: Set<number>) {
     if (!loads.length || loads.length > 12 || limit <= 0) return false;
     const projected = { player: s.player, boxes: loads };
-    const id = Number(inverse) + '/' + key(projected) + '/' + (opening ? [...opening].join(',') : '');
+    const id =
+      Number(inverse) +
+      '/' +
+      key(projected) +
+      '/' +
+      (opening ? 'area:' + [...opening].sort((a, b) => a - b).join(',') : '');
     const cached = memo.get(id);
     if (cached !== undefined) return cached;
+    const allowance = retry?.allowance(id, limit) ?? limit;
     const verdict = probeProjection(
       projected,
       key,
       (t) => {
-        if (inverse) return reach(t).parent.has(start.player);
-        if (t.boxes.every((x) => goals.includes(x))) return true;
+        if (inverse && !opening) return reach(t).parent.has(start.player);
+        if (!inverse && t.boxes.every((x) => goals.includes(x))) return true;
         if (opening) {
           const free = reach(t).parent;
           for (const p of opening) if (free.has(p)) return true;
@@ -107,19 +120,20 @@ export function zoneProofs(
           if (live.has(inverse ? push.from : push.from + push.delta)) yield next;
         }
       },
-      limit,
+      allowance,
+      table && !opening ? { table, rule: inverse ? 'pull/start-access' : 'push/targets' } : undefined,
     );
+    if (allowance) retry?.record(id, limit, verdict);
     if (verdict !== 'unknown' && memo.size < 2048) memo.set(id, verdict === 'blocked');
     return verdict === 'blocked';
   }
   function inverse(s: State, area: ReadonlyMap<number, number>, limit: number) {
-    if (area.has(start.player)) return false;
-    return prove(
-      s,
-      s.boxes.filter((p) => directions.some((d) => area.has(p + d))),
-      true,
-      limit,
-    );
+    if (barrier?.frozen(s)) return true;
+    if (!barrier && area.has(start.player)) return false;
+    const fence = s.boxes.filter((p) => directions.some((d) => area.has(p + d)));
+    if (!area.has(start.player) && prove(s, fence, true, limit)) return true;
+    const required = barrier?.obligations(s, area, new Set(fence));
+    return !!required && prove(s, fence, true, limit, required);
   }
   function diagonal(s: State, pocket: number, limit: number) {
     const boxes = new Set(s.boxes);
@@ -148,12 +162,15 @@ export function zoneProofs(
   }
   // Defer these probes until a state actually leaves a queue. A local
   // group need not surround a pocket (two loads beside a wall suffice).
+  const adjacency = new Set(directions);
+  if (variants?.clusterCorners)
+    for (const x of directions) for (const y of directions) if (x !== y && x !== -y) adjacency.add(x + y);
   function cluster(s: State, limit: number) {
     const pending = new Set(s.boxes);
     for (const seed of pending) {
       const group = [seed];
       pending.delete(seed);
-      for (const p of group) for (const d of directions) if (pending.delete(p + d)) group.push(p + d);
+      for (const p of group) for (const d of adjacency) if (pending.delete(p + d)) group.push(p + d);
       if (group.length >= 2 && group.length <= 5 && prove(s, group, false, limit)) return true;
     }
     return false;
