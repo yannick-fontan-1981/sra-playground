@@ -6,7 +6,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
 
-**Dernière évaluation vérifiée U594z** · 62/138 jeux, 455/931 niveaux, 16 493 commandes dont 27 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+**Dernière évaluation vérifiée U596z** · 62/138 jeux, 455/931 niveaux, 16 498 commandes dont 20 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
 | Lot | Preuve acquise | Question encore ouverte |
 |---|---|---|
@@ -14,8 +14,12 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [2. Sous-objectif et reprise](#comparaison-u575) | M0R0, diagnostic ouvert, finit 6/6 en 198 gestes au lieu de 202. Sur le panel, la reprise économise 48 gestes. | Réussir un univers inédit grâce au sous-objectif. |
 | [3. Anticipation](#controle-u574) | 12/16 situations construites réservées réussies, 8 sans lecture, 4 en imposant une utilité immédiate. | 4 situations restent ouvertes. Le bénéfice indépendant en jeu reste à mesurer. |
 | [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent 26 gestes sur deux admissions. | Sur chacune des deux [palettes modifiées](#comparaison-u593), partir à la recherche de la cause donne 12 niveaux sur 12, contre 7 en attendant un exemple. |
-| [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit 3 niveaux sur la première palette. | Vérifier les changements de contexte et les interactions avec les autres compétences. |
-| [6. Extension et coopération](#interaction-ht-u587) | HT intégré, 66 068 gestes contrôlés sur quatre passages. Interaction sur les niveaux de 0. | Dans [U594s](#questions-u595), 18 observations partagées sur les 60 admissions intactes, 0 geste en faisant usage. Examiner si le plan demande le même effet que celui appris. |
+| [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit 3 niveaux sur la première palette. | Sur les 60 [jeux déjà réussis](#developpement-u599), une révision locale modifie 2 trajectoires et économise 17 gestes. Une commande qui dément la prévision reste-t-elle utile à la suite ? |
+| [6. Extension et coopération](#interaction-ht-u587) | HT intégré, 66 068 gestes contrôlés sur quatre passages. Interaction sur les niveaux de 0. | L’[enquête ciblée](#evaluation-u596) change 19 commandes sur 10 parcours, pour 0 niveau gagné. Quelle autre manière de résoudre le problème faudrait-il générer ? |
+
+**Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour 16 473 commandes ordinaires. Il n’ouvre pas d’enquête dans 11 098 cas. Il interroge un effet dans 5 375 cas et formule 833 prévisions. Avec 684 effets corrects sur 791, il dépasse la dernière réponse (661) et la majorité (595). 700 propositions sont différées, 2 sont écartées et 112 coïncident avec le geste prévu. La permission d’intervenir coûte 5 gestes sur l’ensemble.
+
+**Utilité pour la suite.** Sur les [20 jeux de vérification](#utilite-u601), après un démenti, le retrait du geste préserve la réussite de 3 suites sur 34 si l’observation change et de 11 sur 11 si elle reste identique. Une observation inchangée peut masquer une préparation. Ces jeux sont exclus du transfert indépendant.
 
 | Essai masqué | Jeux | Niveaux | Gains / pertes de jeux | Gains / pertes de niveaux | Gestes | CPU observé en s | Nouvelles réussites éligibles |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -27,6 +31,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U592z](evidence/U592z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 2 940,002 | 0 |
 | [U593z](evidence/U593z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 2 303,23 | 0 |
 | [U594z](evidence/U594z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 2 957,536 | 0 |
+| [U596z](evidence/U596z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 498 | 3 349,031 | 0 |
 
 Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
 

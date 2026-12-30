@@ -39,3 +39,16 @@ test('Different admissions and unverified counts are refused',()=>{
   b.trials[0].results.pop();
   assert.throws(()=>review(b));
 });
+
+test('Demand, use and changed decisions only follow a checked, paired experiment',async()=>{
+  const {mobilization}=await import('../../scripts/unified/archetype-progress.mjs');
+  const v=get('U596z-verdict.json');
+  const x=mobilization(v);
+  assert(x.asked<x.trials&&x.models<x.asked&&x.changed<x.models);
+  assert.equal(x.divergent,10);assert.equal(x.gained,0);assert.equal(x.lost,0);
+  for(const bad of [t=>t.questionControl.replay=[],t=>t.questionControl.source='stale',
+    t=>t.acquisition.status.changed++,t=>t.acquisition.paired.paired--,
+    t=>t.acquisition.qualities.truePositive++,t=>t.acquisition.responses.veto++]){
+    const z=structuredClone(v);bad(z);assert.throws(()=>mobilization(z));
+  }
+});
