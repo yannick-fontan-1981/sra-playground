@@ -62,6 +62,8 @@ export type WorkerLane = {
   current: number;
   total: number;
   pending?: Outcome;
+  eventTurns?: number;
+  eventQuota?: number;
 };
 export interface QueueEvents {
   next: () => number;
@@ -205,10 +207,17 @@ export class PortfolioState {
       });
       this.sampleAt = now + 250;
     }
+    // Drain final replies before waking consumers. Iteration order must
+    // not leave a suspended lane without a producer or a finite wake time.
     for (const s of this.lanes.values()) {
-      if (s.busy) continue;
-      if (s.pending) {
-        if (!this.contacts?.waiting(s.id)) this.finishLane(s, s.pending, now);
+      if (!s.busy && s.pending && !this.contacts?.waiting(s.id)) this.finishLane(s, s.pending, now);
+    }
+    for (const s of this.lanes.values()) {
+      if (s.busy || s.pending) continue;
+      if (s.idle && s.name === 'fa2') {
+        // Resume with an empty mailbox when the producer retired. The
+        // waiting ring must finish bookkeeping and may request a revival.
+        if (this.sharing.hasPlan(s.id) || !this.lanes.has('macro')) s.idle = false;
         continue;
       }
       if (s.idle && this.sharing.ready(s.id)) s.idle = false;
@@ -243,7 +252,11 @@ export class PortfolioState {
     const { cfg, opts, w, relay } = this;
     s.begun = now;
     const { name, phase } = s;
-    const canPick = (relaunchable.has(name) && (name !== 'macro' || phase > 0)) || name === 'toward';
+    const canPick =
+      (relaunchable.has(name) && (name !== 'macro' || phase > 0)) ||
+      name === 'toward' ||
+      (name === 'fa2' && phase > 0);
+    if (name === 'fa2' && phase > 0) s.eventQuota = this.memory.quota(name);
     const pick = canPick ? relay.bank.pick(name, phase) : undefined;
     const world = (pick && (cfg['revive-root-walls'] ? pick.residual : undefined)) ?? pick?.model ?? w;
     const prefix = pick?.post.actions;
@@ -269,7 +282,10 @@ export class PortfolioState {
       original: pick ? model(w) : undefined,
       idleAlternate: alternate,
       end: this.bound,
-      listen: name === 'toward' && this.lanes.has(cfg.pull ? 'pull' : 'reverse'),
+      listen:
+        name === 'toward'
+          ? this.lanes.has(cfg.pull ? 'pull' : 'reverse')
+          : name === 'fa2' && !phase && this.lanes.has('macro'),
       shareDive: this.dive && name === 'pull',
       contacts: original && !!this.contacts,
       proofs: (cfg['cluster-dead'] || cfg['corral-shared']) && cfg.strategy === 'all' && name !== 'factor',
@@ -278,6 +294,7 @@ export class PortfolioState {
       report: !!opts.report,
       write: !!opts.write,
       data: {
+        eventPhase: name === 'fa2' ? { single: phase > 0, used: s.eventTurns ?? 0 } : undefined,
         auditPlan: opts.auditPlan,
         frames: opts.frames,
         inspection: opts.inspection,
@@ -409,19 +426,34 @@ export class PortfolioState {
     }
     if (out.end === 'stalled') s.idleEnds++;
     const bridge = s.name === 'full' && cfg.strategy === 'all' && !cfg['no-meet'];
-    const canRestart = bridge
-      ? s.phase === 0 || out.end === 'memory'
-      : s.name === 'reverse'
-        ? invalid || out.end === 'memory'
-        : cfg['lane-revive'] &&
-          relaunchable.has(s.name) &&
-          (s.name !== 'macro' || cfg['macro-revive'] || cfg['revive-root']) &&
-          (invalid ||
-            out.end === 'memory' ||
-            out.end === 'stalled' ||
-            (out.end === 'exhausted' &&
-              ['hub', 'hub-gen', 'hub-pull'].includes(s.name) &&
-              !cfg['hub-gen-only']));
+    if (s.name === 'fa2') s.eventTurns = out.stats.extra.fa2_turns ?? s.eventTurns;
+    // Retire all but the independent Plan4 engine. Subsequent attempts
+    // require at least 25% more non-borrowed memory than the last one.
+    const eventRestart =
+      cfg['fa2-ring'] &&
+      cfg['fa2-ring-revive'] &&
+      cfg['lane-revive'] &&
+      (!!out.stats.extra.ring_retry || (invalid && s.phase > 0)) &&
+      (!s.eventQuota || this.memory.quota(s.name) >= Math.floor(s.eventQuota / 4) * 5) &&
+      (!cfg['fa2-lane-solo'] ||
+        !cfg.nodes ||
+        (s.eventTurns ?? 0) < Math.max(1, Math.floor(cfg.nodes / 1024)));
+    const canRestart =
+      s.name === 'fa2'
+        ? eventRestart
+        : bridge
+          ? s.phase === 0 || out.end === 'memory'
+          : s.name === 'reverse'
+            ? invalid || out.end === 'memory'
+            : cfg['lane-revive'] &&
+              relaunchable.has(s.name) &&
+              (s.name !== 'macro' || cfg['macro-revive'] || cfg['revive-root']) &&
+              (invalid ||
+                out.end === 'memory' ||
+                out.end === 'stalled' ||
+                (out.end === 'exhausted' &&
+                  ['hub', 'hub-gen', 'hub-pull'].includes(s.name) &&
+                  !cfg['hub-gen-only']));
     // A node-only run has no clock on which to back off. Stop if identical
     // restarts have exhausted the work allowance without a new root.
     const repeat =
@@ -449,7 +481,7 @@ export class PortfolioState {
       return;
     }
     let delay = 0;
-    if (cfg['restart-backoff'] && !bridge && now - s.begun < 250) {
+    if (cfg['restart-backoff'] && !bridge && s.name !== 'fa2' && now - s.begun < 250) {
       delay = Math.min(1000, 20 * 2 ** Math.min(6, s.quick++), this.deadline - now - 1000);
     } else s.quick = 0;
     if (entry) entry.backoff = delay;

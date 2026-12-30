@@ -284,6 +284,6 @@ export function* eventSearch(w: World, cfg: Resolved, t: EventTrial = {}): Sessi
 }
 export function fa2(w: World, cfg: Resolved, t: TeamTrial = {}) {
   if (cfg['fa2-lane-any'] && (cfg.strategy === 'all' || cfg['fa2-lane-solo']))
-    return new EventRing(new Run(w, cfg, 'fa2', t), t, eventSearch).solve();
+    return new EventRing(new Run(w, { ...cfg, 'fa2-wide': true }, 'fa2', t), t, eventSearch).solve();
   return eventSearch(w, cfg, t);
 }

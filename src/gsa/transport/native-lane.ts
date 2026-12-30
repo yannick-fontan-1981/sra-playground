@@ -31,6 +31,7 @@ import type { FourOptions } from './plan-four.ts';
 import type { SearchTree } from './tree.ts';
 
 export interface LaneData {
+  eventPhase?: import('./event-ring.ts').RingPhase;
   frames?: State[];
   inspection?: TraceInput;
   auditPlan?: PlanAuditInput;

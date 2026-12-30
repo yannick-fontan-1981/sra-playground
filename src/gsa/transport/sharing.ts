@@ -161,6 +161,9 @@ export class Sharing {
       plan,
     };
   }
+  hasPlan(id: number) {
+    return !!this.addresses.get(id)?.incoming.plan;
+  }
   ready(id: number) {
     return !!this.addresses.get(id)?.incoming.mail.length;
   }
