@@ -1,0 +1,114 @@
+{
+  "source": "4c58ab4f956d02a8a93cdcd616ce78f1def8b327",
+  "reference": "e69df0634392441f698e7a6eac33a716745ba5a56310aee3ebeec8e96c2e8ecb",
+  "measurements": "2e2edda8d73b62e3432d645966e63f15a56774de1d6175a319a1888a0cf47e4c",
+  "order": [
+    "control",
+    "active",
+    "active",
+    "control",
+    "active",
+    "control",
+    "control",
+    "active"
+  ],
+  "commands": 1488,
+  "results": {
+    "HANO": {
+      "cpuUs": {
+        "control": 7868000,
+        "active": 6656000,
+        "medianDelta": -422000,
+        "pairedDeltas": [
+          -281000,
+          -296000,
+          -548000,
+          -1876000
+        ]
+      },
+      "decisionUs": {
+        "control": 5593258,
+        "active": 4969306,
+        "medianDelta": -381166.5,
+        "pairedDeltas": [
+          -106238,
+          -147983,
+          -614350,
+          -848812
+        ]
+      }
+    },
+    "THER": {
+      "cpuUs": {
+        "control": 5937000,
+        "active": 5062500,
+        "medianDelta": -156000,
+        "pairedDeltas": [
+          141000,
+          125000,
+          -437000,
+          -1610000
+        ]
+      },
+      "decisionUs": {
+        "control": 4353329.5,
+        "active": 3803601.5,
+        "medianDelta": -97084.5,
+        "pairedDeltas": [
+          80335,
+          47052,
+          -241221,
+          -1049861
+        ]
+      }
+    },
+    "ZIPP": {
+      "cpuUs": {
+        "control": 11719500,
+        "active": 9648500,
+        "medianDelta": -1805500,
+        "pairedDeltas": [
+          501000,
+          -3267000,
+          -1250000,
+          -2361000
+        ]
+      },
+      "decisionUs": {
+        "control": 8188546.5,
+        "active": 6870916,
+        "medianDelta": -1282500,
+        "pairedDeltas": [
+          349706,
+          -2682407,
+          -650710,
+          -1914290
+        ]
+      }
+    },
+    "total": {
+      "cpuUs": {
+        "control": 25649500,
+        "active": 21727000,
+        "medianDelta": -2836500,
+        "pairedDeltas": [
+          361000,
+          -3438000,
+          -2235000,
+          -5847000
+        ]
+      },
+      "decisionUs": {
+        "control": 18338576,
+        "active": 15652419,
+        "medianDelta": -2144809.5,
+        "pairedDeltas": [
+          323803,
+          -2783338,
+          -1506281,
+          -3812963
+        ]
+      }
+    }
+  }
+}

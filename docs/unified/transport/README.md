@@ -24,6 +24,23 @@ Ces compteurs mesurent des tâches différentes. On ne peut ni les additionner n
 
 Le [rejeu indépendant](../../../scripts/unified/transport-transfer.mjs) vérifie les [39 parcours](transfer.json.gz), soit 2 418 gestes. Il couvre sept conditions natives et les deux conditions principales dans les vues miroir, palette et combinée. Dans chaque vue, les clics changent sur THER et restent identiques entre les deux conditions sur ZIPP et HANO. Deux vues d’un même jeu peuvent avoir des parcours différents.
 
+## Coût sur les trois admissions
+
+Après le verdict masqué, les trois jeux déjà connus ont été chronométrés en vue native. Le [programme](../../../scripts/unified/transport-cost.mjs) effectue huit passages successifs, chacun dans un nouveau processus et avec un seul travailleur. Le témoin passe le premier dans les paires 1 et 4. L’extension passe la première dans les paires 2 et 3. Chaque passage comprend les 16 niveaux et les 186 gestes depuis le premier niveau. Les 24 parcours reproduisent les empreintes des épisodes de référence de leur édition, y compris les ouvertures, la mémoire, les budgets, les décisions et les retours.
+
+Les temps sont exprimés en millisecondes. Les deux premières colonnes de chiffres donnent les médianes du temps processeur de chaque édition, toutes décisions et retours du pilote compris. Les écarts par paire sont calculés dans le sens extension moins témoin. Un écart négatif indique que l’extension a consommé moins de temps processeur. La dernière colonne donne les médianes du temps écoulé cumulé entre l’arrivée de chaque observation et l’émission de la commande, hors attente de l’environnement.
+
+| Jeu | CPU témoin | CPU extension | Écarts CPU des quatre paires | Médiane des écarts | Décision, témoin → extension |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| THER | 5 937,0 | 5 062,5 | +141,0 / +125,0 / -437,0 / -1 610,0 | -156,0 | 4 353,3 → 3 803,6 |
+| ZIPP | 11 719,5 | 9 648,5 | +501,0 / -3 267,0 / -1 250,0 / -2 361,0 | -1 805,5 | 8 188,5 → 6 870,9 |
+| HANO | 7 868,0 | 6 656,0 | -281,0 / -296,0 / -548,0 / -1 876,0 | -422,0 | 5 593,3 → 4 969,3 |
+| Les trois jeux | 25 649,5 | 21 727,0 | +361,0 / -3 438,0 / -2 235,0 / -5 847,0 | -2 836,5 | 18 338,6 → 15 652,4 |
+
+Sur HANO, le temps processeur du pilote et les durées de décision diminuent dans les quatre paires. Le même avantage apparaît dans trois paires sur ZIPP et dans deux sur THER. Sur les trois jeux réunis, la médiane des écarts indique une économie de 2 836,5 ms par passage. Les médianes sont calculées après sommation de chaque passage. La médiane des différences peut différer de la différence des médianes. Quatre paires en charge partagée ne permettent pas une extrapolation aux 138 jeux.
+
+Les [relevés](cost-samples.json.gz) contiennent le temps processeur par partie et les durées des 1 488 décisions. Les [résultats](couts.json) sont en microsecondes. Pour vérifier leur calcul, lancer `node scripts/unified/transport-cost.mjs --check`. Pour une nouvelle mesure, lancer `node scripts/unified/transport-cost.mjs --run <dossier-neuf> <copie-propre-de-HT07>`. Les durées varient avec la machine et la charge. Le script vérifie les gestes et les calculs avant de retenir les temps.
+
 ## D’où vient le savoir
 
 Les [20 niveaux du professeur](teacher.json.gz) sont rejoués dans l’ordre par le solveur TypeScript FA2, une voie expérimentale, sans appel à Go. Le plafond est de 600 commandes par niveau. Le niveau 17 en consomme 494. [Le journal HID](decisions.json.gz) rattache à chacun des 7 746 gestes une question, des prédictions, trois essais concurrents, leurs observations et une révision. Sur la copie, 15 082 essais exigent une annulation vérifiée et 8 156 laissent l’état inchangé. Ces gestes d’instruction sont comptés à part.
@@ -51,6 +68,7 @@ node scripts/unified/transport-reserve.mjs --check
 node scripts/unified/transport-transfer.mjs --check
 node scripts/unified/transport-equivalence.mjs --check
 node scripts/unified/transport-report.mjs --check
+node scripts/unified/transport-cost.mjs --check
 node scripts/unified/transport-reader.mjs
 ```
 
