@@ -14732,3 +14732,17 @@ Le **rang rétrospectif** crédite la première place partagée selon la même r
 `purposestudy` observe seulement. `applypurpose` utilise le précédent proche d’un crédit. `inventpurpose` ouvre l’amorçage. `extendpurpose` et `inferpurpose` lèvent la condition quantitative du second geste mais gardent le contrôle du rôle. Aucun changement du pilote de référence.
 
 **Contrôle de préservation.** 143 tests ciblés réussis. Sur DC22, développement exposé, `inventpurpose` conserve les six niveaux en 524 gestes. Les 524 commandes ont été vérifiées par rejeu natif, deux propositions produites puis écartées et aucune intervention. Le score n’établit donc aucune contribution positive nouvelle.
+
+<a id="champ-mesure"></a>
+### U461d · Ce que coûte l'ouverture du choix des cibles
+
+Les quatre politiques ont chacune joué et rejoué 138 univers depuis leur première image publique. Toutes finissent **62 jeux et 455 niveaux sur 931**. Les gains et les pertes par niveau ont été comparés à U447z sans examiner les échecs individuels. Les coûts CPU sont cumulés sur les parties, en secondes, arrondis à l'unité.
+
+| Permission | Source | Remplacements | Sans effet / réponse / progrès immédiat | Gestes | CPU | Gains / pertes de niveaux |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| [Calcul seul](evidence/U455w-verdict.json) | c223bdb2f | 0 | 0 / 0 / 0 | 16 541 | 3 696 | 0 / 0 |
+| [Reclasser les représentants existants](evidence/U461z-verdict.json) | 2a79b8260 | 69 | 46 / 23 / 0 | 16 504 | 3 847 | 0 / 0 |
+| [Admettre les nouvelles adresses](evidence/U461y-verdict.json) | 2a79b8260 | 195 | 171 / 22 / 2 | 16 509 | 4 112 | 2 / 2 |
+| [Les deux](evidence/U455z-verdict.json) | c223bdb2f | 202 | 159 / 42 / 1 | 16 487 | 3 488 | 1 / 1 |
+
+Le calcul témoin a retenu 179 propositions sans les envoyer. Son empreinte de jeu reproduit U447z. L'interaction descriptive vaut zéro sur les gains nets et +15 gestes. Les deux sources diffèrent par l'introduction des permissions séparées. Il manque donc une réplication des quatre bras sur une source unique pour une attribution forte. Le tri change les trajectoires et les occasions ultérieures de proposer. Les deux permissions isolées ne s'additionnent pas en nombre de substitutions. Le reclassement économise 37 gestes sans perte mesurée et sans nouveau niveau. L'ouverture d'adresses reste une hypothèse à contrôler par une conséquence attendue et une condition d'emploi. **U447z conservé, aucune victoire nouvelle admissible.**
