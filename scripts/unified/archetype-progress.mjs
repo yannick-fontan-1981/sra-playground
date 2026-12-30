@@ -94,6 +94,38 @@ export function localAcquisition(){
     retained:incidental.won,interaction:deliberate.won-incidental.won-questions.won+bare.won};
 }
 
+export function conditionEvidence(){
+  const a=record('U613a-boundary.json.gz');
+  const b=record('U613b-boundary.json.gz');
+  const steps=b.records.flatMap(r=>r.trace);
+  const missing=steps.filter(t=>!t.match);
+  const reached=missing.filter(t=>t.extended?.reply?.matching);
+  const alternatives=Math.max(...reached.map(t=>t.extended.distinct));
+  for(const t of steps)delete t.extended;
+  assert.deepEqual(a,b);
+  const initial=record('U613d-isolated.json.gz');
+  const next=record('U614b-isolated.json.gz');
+  const results=[...initial.summaries,...next.summaries];
+  const index=Object.fromEntries(results.map(t=>[t.name,t]));
+  for(const t of results){
+    assert.deepEqual(t.records.map(r=>r.code),initial.roster);
+    assert.equal(t.won,t.records.reduce((n,r)=>n+r.proof.won,0));
+    assert.equal(t.moves,t.records.reduce((n,r)=>n+r.proof.count,0));
+  }
+  const {base,change,renew,urgent,joint,ordinary}=index;
+  assert.deepEqual(joint.records.map(r=>r.hash),ordinary.records.map(r=>r.hash));
+  const skipped=joint.records.reduce((n,t)=>n+t.stats.imagined,0);
+  const relays=record('U612h-public.json.gz');
+  const [takeover,silent]=relays.withheld.summaries;
+  const [full,control]=relays.full.summaries;
+  assert.deepEqual(full.records.map(t=>t.hash),control.records.map(t=>t.hash));
+  return {predicted:reached.length,missing:missing.length,alternatives,skipped,
+    baseline:base.won,change:change.won,renew:renew.won,early:urgent.won,
+    recovered:ordinary.won,completed:ordinary.finished,gestures:ordinary.moves,
+    levels:takeover.levels,without:silent.won,with:takeover.won,
+    same:full.won,unchanged:full.gestures,learned:full.totals.contributed,used:full.totals.used};
+}
+
 export function milestones(){
   const f=mobilization(record('U596z-verdict.json'));
   const [p,a]=record('U599p-development.json.gz').summaries;
@@ -104,7 +136,7 @@ export function milestones(){
   const saved=p.gestures-a.gestures;
   assert.equal(a.changes.reduce((s,t)=>s-t.cost,0),saved);
   const {changed:d,unchanged:h}=record('U601b-revision.json.gz').summary;
-  return {f,acquisition:localAcquisition(),denial:denialGain(record('U607z-verdict.json')),saved,total:p.finished,changes:changed.length,changed:d,unchanged:h};
+  return {f,conditions:conditionEvidence(),acquisition:localAcquisition(),denial:denialGain(record('U607z-verdict.json')),saved,total:p.finished,changes:changed.length,changed:d,unchanged:h};
 }
 
 export function render(tags){
@@ -131,7 +163,7 @@ export function render(tags){
   verify(challenge);
   const paired=challenge.results.totals.filter(t=>t.key==='retained');
   const measured=k=>[...new Set(challenge.results.totals.filter(t=>t.key===k).map(t=>t.won))].join(' puis ');
-  const {f,denial,acquisition:g,saved:reduction,total,changes,changed,unchanged}=milestones();
+  const {f,denial,conditions:c,acquisition:g,saved:reduction,total,changes,changed,unchanged}=milestones();
   const out=[
     b,
     '<a id="avancement"></a>',
@@ -144,11 +176,11 @@ export function render(tags){
     '| Lot | Preuve acquise | Question encore ouverte |',
     '|---|---|---|',
     '| [1. Modèles et principes](#filiation-u576) | '+tests.cards+' modèles et '+tests.cards+' principes recensés, '+Object.keys(tests.angles).length+' questions. Sur les '+base.M.links+' couples historiques, les fonctions de '+base.M.observedElsewhere+' modèles et '+base.P.observedElsewhere+' principes sont aussi appelées ailleurs dans le groupe étudié. | Pour '+base.dedicatedAtSourceAndElsewhere+' des '+base.dedicated+' couples à fonctions distinctes et propres, les deux sont appelées sur le jeu source et ensemble dans un autre. Quelle décision dépend des deux ? |',
-    '| [2. Sous-objectif et reprise](#comparaison-u575) | M0R0, diagnostic ouvert, finit '+opened.won+'/6 en '+opened.count+' gestes au lieu de '+control.count+'. Sur le panel, la reprise économise '+number(-transport.effects.gestures.resumption)+' gestes. | Réussir un univers inédit grâce au sous-objectif. |',
-    '| [3. Anticipation](#controle-u574) | '+saved.active.solved+'/'+saved.active.situations+' situations construites réservées réussies, '+saved.noRead.solved+' sans lecture, '+saved.immediate.solved+' en imposant une utilité immédiate. | '+saved.active.open+' situations restent ouvertes. Le bénéfice indépendant en jeu reste à mesurer. |',
-    '| [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent '+diff+' gestes sur deux admissions. | Sur chacune des deux [palettes modifiées](#comparaison-u593), partir à la recherche de la cause donne '+measured('retained')+' niveaux sur 12, contre '+measured('retainedWait')+' en attendant un exemple. |',
+    '| [2. Sous-objectif et reprise](#comparaison-u575) | M0R0, diagnostic ouvert, finit '+opened.won+'/6 en '+opened.count+' gestes au lieu de '+control.count+'. Sur le panel, la reprise économise '+number(-transport.effects.gestures.resumption)+' gestes. | Sur '+g.sample+' admissions déjà réussies, le [raisonnement isolé](#reprise-u614) progresse de '+c.baseline+' à '+c.recovered+' niveaux sur '+c.levels+', dont '+c.completed+' jeux complets. Le transfert indépendant reste à établir. |',
+    '| [3. Anticipation](#controle-u574) | '+saved.active.solved+'/'+saved.active.situations+' situations construites réservées réussies, '+saved.noRead.solved+' sans lecture, '+saved.immediate.solved+' en imposant une utilité immédiate. | '+saved.active.open+' situations restent ouvertes. Sur gestes imposés, '+c.predicted+' des '+c.missing+' effets manquants figurent [parmi les prévisions](#consequence-u613), parfois avec '+c.alternatives+' possibilités. Le retrait de '+number(c.skipped)+' simulations sur le parcours autonome laisse les gestes inchangés. |',
+    '| [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent '+diff+' gestes sur deux admissions. | Sur chacune des deux [palettes modifiées](#comparaison-u593), partir à la recherche de la cause donne '+measured('retained')+' niveaux sur 12, contre '+measured('retainedWait')+' en attendant un exemple. Dans [l’enquête sur les conditions](#experience-u613), reprendre après une découverte donne '+c.renew+' niveaux contre '+c.change+' sans reprise et '+c.early+' en enquêtant trop tôt. |',
     '| [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit '+(paired[0].won-challenge.results.totals.find(t=>t.key==='joint').won)+' niveaux sur la première palette. | Sur les '+total+' [jeux déjà réussis](#developpement-u599), une révision locale modifie '+changes+' trajectoires et économise '+reduction+' gestes. [U607z](#evaluation-u607) économise '+denial.saved+' gestes en changeant '+denial.diverged+' parcours sur '+denial.paired+', avec '+denial.gains+' niveau gagné et '+denial.losses+' perdu. La variation de temps CPU observée sur une paire ne suffit pas à conclure sur la vitesse. |',
-    '| [6. Extension et coopération](#retrait-u606) | Si le proposant dominant ne peut plus choisir, '+g.finished+' jeux sur '+g.total+' restent terminés, avec '+g.won+'/'+g.levels+' niveaux. | Sur '+g.sample+' de ces jeux, [le nouveau proposant seul](#isole-u608) gagne '+g.retained+' niveaux sur '+g.possible+' quand il apprend en chemin et '+g.asked+' quand il cherche d’abord une expérience. Quand ce détour est-il nécessaire ? |',
+    '| [6. Extension et coopération](#retrait-u606) | Si le proposant dominant ne peut plus choisir, '+g.finished+' jeux sur '+g.total+' restent terminés, avec '+g.won+'/'+g.levels+' niveaux. | Sur '+g.sample+' de ces jeux, la [suppléance à la demande](#sollicitation-u612) donne '+c.with+' niveaux sur '+c.levels+' contre '+c.without+' sans elle. Avec tous les raisonnements, les '+number(c.unchanged)+' commandes des '+g.total+' jeux sont inchangées malgré '+c.learned+' réductions des hypothèses en observant les autres. |',
     '',
     '**Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour '+number(f.trials)+' commandes ordinaires. Il n’ouvre pas d’enquête dans '+number(f.unasked)+' cas. Il interroge un effet dans '+number(f.asked)+' cas et formule '+number(f.models)+' prévisions. Avec '+f.correct+' effets corrects sur '+f.measured+', il dépasse la dernière réponse ('+f.last+') et la majorité ('+f.majority+'). '+f.deferred+' propositions sont différées, '+f.veto+' sont écartées et '+f.aligned+' coïncident avec le geste prévu. La permission d’intervenir coûte '+f.steps+' gestes sur l’ensemble.',
     '',
