@@ -17274,3 +17274,10 @@ U585 associe une opération et un effet local. U588 demande ce qu'on pourrait vo
 **Diagnostic ouvert avant gel.** Sur les deux admissions DNOI et FT09, on suspend uniformément le droit de la famille `reconciliation` de nommer l'action retenue. Les perceptions et autres calculs restent accessibles. À budgets natifs identiques, le témoin et l'observation passive restent à 0/12 en 89 gestes chacun. Effectuer seulement l'essai reste à 0/12 en 89 gestes. Réévaluer la suite après chaque effet rétablit les trois premiers niveaux de DNOI, soit 3/12 en 106 gestes, sans rétablir la résolution complète. Les 373 gestes des quatre essais sont rejoués. Le pilote initial sans perturbation réussissait déjà les deux jeux.
 
 **Réfutation observée.** Agir sur tous les membres d'une classe peut produire exactement la série d'effets locaux prévue et ne pas finir le niveau. L'intention doit pouvoir être restreinte par d'autres relations que la simple appartenance. Avant de modifier le modèle, geler les trois éditions `cohortreview`, `cohortprobe` et `cohortclosure`, comparer sur les cinq admissions déclarées et conserver les résultats de chacune, y compris dans le portefeuille intact. Aucun rôle particulier à un jeu dans le pilote.
+
+<a id="temoin-u587"></a>
+### U587w · Après la fusion, le témoin reproduit les 16 541 gestes
+
+[Verdict agrégé](evidence/U587w-verdict.json) · [Comparateur des quatre conditions](../../scripts/unified/crossed-transport.mjs) · [Tests](../../tests/unified/crossed-transport.test.mjs).
+
+Sur la source gelée `53813e54e` incluant HT15, l'édition témoin `creditagreement` reproduit l'empreinte des scores **et** celle des trajectoires de U447z. Les 138 jeux ont été examinés et les 16 541 gestes rejoués, avec 27 annulations et cinq réinitialisations. Le bilan est de 62 jeux terminés, 455 niveaux sur 931 et aucune variation individuelle de score. Les contrôles vérifient également le sens des interactions et refusent des comparaisons de sources différentes. Aucun effet du transport actif ne peut être déduit de ce contrôle seul.
