@@ -1,0 +1,10 @@
+{
+  "phase": "U527",
+  "question": "Can an inherited rule for the circumstances of repeating a previous action be used in an autonomous movement decision? Forecast the situation one step further only while continuity is still supported. Keep the rest of the agent, priorities and budget fixed.",
+  "scope": "U518 public successful demonstrations only, structural predicates with overlap exclusions U28. The U519 counterfactual results are not available to the learner. Candidate policy only. Diagnostic game DC22 remains excluded from new successes. Autonomous blinded panel will be judged against U447z. Reject on any regression.",
+  "variants": [
+    "Observation without intervention. Forecast, response-only and backward-projection control trees are those computed at depth four in U518. Hash prior sources, reproduce all predictions in their original folds.",
+    "Allow a change between simple available directional alternatives if an object has just moved, the move has not been tried here, and the log odds for repetition or switching exceed the utility deficit. No new response is learned from inactive choice, no revision of active trajectories or ongoing experiments. Compare using the projection of the following step, the tree without this forecast, and requiring the forecast to reverse the response-only recommendation. Record interventions and what happened next. Do not call motion a gain.",
+    "No learning of game-specific thresholds or phase. Gains from a candidate do not count unless they survive masked replay, comparisons against both references and checks on admitted universes."
+  ]
+}
