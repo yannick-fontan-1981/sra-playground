@@ -82,6 +82,12 @@ export class Prerequisites{
       control=tests[0];
       if(!control){
         if(!this.visit||!this.links.size)return;
+        if(this.resurvey&&this.supply?.completedInquiry&&this.temporal?.reconsider(
+            scene,binding,this.participation.lesson,this.supply,this.contexts?.inactive)){
+          const offer=this.temporal.decide(scene,binding,field,candidates,menu,links,this.blocked,left,
+            opKey(physical(main,actual)),actual);
+          if(offer)return offer;
+        }
         means=this.contexts?.choose(field,binding,menu,links,this.blocked,left,this.acquisition.visited,candidates);
         if(means){
           steps=means.steps;question='substitute';

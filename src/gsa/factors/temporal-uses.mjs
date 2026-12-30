@@ -1,6 +1,7 @@
 // When a projected decision has erased a visible effect, keep an
 // alternative reading of the affected variables. Look for an operation
 // under which the distinction matters and use it as an experiment.
+import {consistent} from './participant-support.mjs';
 import {at,key,unit,move,contains} from './scene.mjs';
 import {opKey} from './effects.mjs';
 import {problemOf,places,refresh} from './intervention-field.mjs';
@@ -36,21 +37,24 @@ export function siblings(scene,binding,input){
 }
 
 export function orderedUses({field,menu,links,blocked,background,channels,dormant,barred,refused,local=new Set(),
-  remaining,limit=16384}){
-  const states=new Set(channels.flatMap(c=>c.ids));
-  const allowed=v=>!barred.has(v)&&!v.split('.').every(s=>Number(s)===background);
+  remaining,chart,limit=chart?131072:16384}){
+  const processes=chart?[...channels,chart]:channels;
+  const states=new Set(processes.flatMap(c=>c.ids));
+  const allowed=v=>typeof v==='boolean'?v:!barred.has(v)&&!v.split('.').every(s=>Number(s)===background);
   const items=new Map(field.items);
-  const values=markedPlaces(field,background,new Set()).map(t=>describe(items.get(t.id)));
+  const values=markedPlaces(field,background,new Set())
+    .filter(t=>!chart||!chart.excluded.some(v=>t.inks.includes(v))).map(t=>describe(items.get(t.id)));
   const {out,cut}=alternativesOf({values,instruments:dormant,refuted:refused});
   if(cut)return {cut:true};
   const prospective=new Set(out.flatMap(t=>[t.from,t.to]));
   for(const [k,t]of items){
-    const open=k===field.start||k===field.target||states.has(k)||prospective.has(k)||t.open&&allowed(code(t));
+    const open=k===field.start||k===field.target||states.has(k)||prospective.has(k)||t.open&&allowed(code(t))&&
+      (!chart||!t.samples.every(x=>x===chart.surface));
     items.set(k,{...t,open});
   }
   const world=problemOf({...field,items},menu,links,blocked);
   if(!world)return {impossible:true};
-  const problem=conditioned(world,channels,allowed,(v,e)=>!local.has(scope(e.from,e.to,v)));
+  const problem=conditioned(world,processes,allowed,(v,e)=>!local.has(scope(e.from,e.to,v)));
   if(!problem)return {conflict:true};
   const solve=examine(problem);
   const baseline=solve([],field.target,remaining,limit);
@@ -84,7 +88,25 @@ export class TemporalUses{
   boundary(){
     this.pending=this.active=this.queue=this.program=this.series=undefined;
     this.channels=[];this.dormant=[];this.excluded=new Set();this.local=new Set();this.barred=new Set();this.good=new Set();
-    this.disabled=false;
+    this.disabled=false;this.chart=this.lesson=undefined;
+  }
+  // Acquiring a new means can change the relevance of earlier questions.
+  // Carry confirmed transitions and their constraints across the inquiry.
+  reconsider(scene,binding,lesson,supply,inactive){
+    if(this.disabled||this.active||!lesson||!supply?.chart||supply.disabled||!supply.completedInquiry||
+      !consistent(scene,lesson,supply.chart,binding))return;
+    const roles=[...binding.signatures.map(t=>t.role),lesson.finding.intervention,
+      ...supply.chart.moves.map(m=>m.input)];
+    const known=new Set(roles);
+    this.queue=this.other?siblings(scene,binding,roles[0]).filter(t=>!known.has(t.input)):[];
+    const used=new Set(supply.crossings.map(t=>t.input));
+    this.dormant=binding.signatures.filter(t=>inactive?.has(t.role)||used.has(t.role))
+      .map(t=>({input:t.role,signs:[t.subject.color]}));
+    this.lesson=lesson;
+    this.chart={...supply.chart,moves:supply.chart.moves.filter(t=>!supply.forbidden.has(t.from+'@'+t.input))};
+    this.active=true;this.stats.claimed++;this.stats.siblings+=this.queue.length;
+    this.good.add(binding.example.join('.'));
+    return true;
   }
   begin(scene,binding,input,before,after){
     if(this.active||this.disabled||before.start!==after.start)return;
@@ -122,10 +144,10 @@ export class TemporalUses{
         input=t.input;question='sibling';steps=[input];arrival=field.start;extra={candidate:t};break;
       }
       if(!steps){
-        if(!this.compose||!this.channels.length){this.abandon();return}
+        if(!this.compose||!this.channels.length&&!this.chart){this.abandon();return}
         if(!this.program){
           const simulation=orderedUses({field,menu,links,blocked,background:binding.field.color,
-            channels:this.channels,dormant:this.dormant,barred:this.barred,local:this.local,remaining:left,
+            channels:this.channels,chart:this.chart,dormant:this.dormant,barred:this.barred,local:this.local,remaining:left,
             refused:(input,from)=>this.excluded.has(input+'@'+from)});
           m.simulations+=simulation.simulations??0;m.expanded+=simulation.expanded??0;
           if(simulation.cut)m.bounded++;
@@ -148,14 +170,16 @@ export class TemporalUses{
     const proposal=opKey(actual(choice.command,choice));
     const channel=this.channels.find(c=>c.input===input);
     const stage=channel?successor(channel):undefined;
+    const shift=this.chart?.moves.find(t=>t.from===this.chart.index&&t.input===input);
+    const driven=shift?.to??this.chart?.index;
     const terminal=field.target===arrival;
     const proof={question,actor:binding.actor.p,target:binding.goal.p,stride:binding.stride,
       initial,selected:proposal,cost:steps.length,witness:steps,terminal,
       conditional:steps.filter(t=>!move(t)).length,
       periods:this.channels.map(t=>[t.period,t.transient,t.index]),...extra,
-      forecast:{position:arrival,...channel&&{stage,sites:channel.ids.length}},
+      forecast:{position:arrival,...this.chart&&{driver:this.chart.positions[driven],linked:!!shift},...channel&&{stage,sites:channel.ids.length}},
       alternative:question==='interleave'?'context or recurrence refuted':'same reading or a different successor'};
-    this.pending={input,choice,proof,proposal,arrival,terminal,channel,stage};
+    this.pending={input,choice,proof,proposal,arrival,terminal,channel,stage,driven};
     return {choice,proof};
   }
   observe(prior,command,scene,credit,over){
@@ -172,6 +196,10 @@ export class TemporalUses{
     }
     const binding=refresh(scene,prior.binding);
     if(!binding){m.conflicts++;this.abandon();return}
+    if(this.chart){
+      this.chart.index=p.driven;
+      if(!consistent(scene,this.lesson,this.chart,binding)){m.conflicts++;this.abandon();return}
+    }
     const before=prior.field,after=places(scene,binding),values=read(after);
     const match=arrival===after.start;
     if(proof.question!=='interleave'){

@@ -29,10 +29,11 @@ export function consistent(scene,lesson,chart,binding){
   return trackDriver(scene,lesson,p)&&trackSupport(scene,lesson,p,binding)===true;
 }
 export class MovingSupport{
-  constructor(stats=supportCounts(),{coupled=true,substitution=true}={}){
-    Object.assign(this,{stats,coupled,substitution});this.boundary();
+  constructor(stats=supportCounts(),{coupled=true,substitution=true,retain=true}={}){
+    Object.assign(this,{stats,coupled,substitution,retain});this.boundary();
   }
   boundary(){
+    this.crossings=[];this.completedInquiry=false;
     this.complete=this.disabled=false;this.forbidden=new Set();this.pending=this.plan=this.chart=undefined;
   }
   fail(){this.stats.conflicts++;this.disabled=true;this.pending=undefined}
@@ -101,6 +102,8 @@ export class MovingSupport{
       this.fail();return;
     }
     if(q.shift)m.shifted++;
+    const changed=this.plan.uses.find(t=>t.index===this.plan.index);
+    if(changed)this.crossings.push(changed.relation);
     if(q.input===lesson.suggested?.input)m.confirmed++;
     if(++this.plan.index===this.plan.steps.length){
       this.complete=true;
@@ -109,8 +112,9 @@ export class MovingSupport{
       // The destination was chosen before the movement. The material
       // can look uniform in the last view before arrival. Carry the
       // question forward and look for a new input on either appearance.
-      if(acquisition)acquisition.focus=this.plan.goal.at;
+      if(acquisition&&this.retain)acquisition.focus=this.plan.goal.at;
       const newBinding=acquisition?.after(s,scene,prior.binding,after,end,undefined);
+      this.completedInquiry=true;
       if(newBinding?.signatures.length>after.signatures.length)m.novel++;
       return newBinding;
     }

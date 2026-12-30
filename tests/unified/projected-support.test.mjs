@@ -70,3 +70,51 @@ test('partial cover may be checked, complete cover or a different visible surfac
   assert(!check({color:4}));
   inks.clear();assert(!check(partner));
 });
+
+import {orderedUses,TemporalUses} from '../../src/gsa/factors/temporal-uses.mjs';
+import {MovingSupport} from '../../src/gsa/factors/participant-support.mjs';
+import {Acquisition} from '../../src/gsa/factors/instrument-discovery.mjs';
+
+test('a composite prediction can depend on both an observed cycle and moving support',()=>{
+  const cells=Array.from({length:6},(_,i)=>({id:i+',0',p:[i,0],open:i===0||i===5,samples:[i===0||i===5?1:8]}));
+  const chart={ids:['1,0','2,0','3,0'],states:[[true,true,false],[false,true,true]],
+    moves:[{from:0,to:1,input:'carry'}],index:0,excluded:[8],surface:8};
+  const c={input:'permit',ids:['4,0'],states:[['8'],['1']],index:0,period:2,transient:0};
+  const options={field:{items:new Map(cells.map(t=>[t.id,t])),start:'0,0',target:'5,0',stride:1},
+    chart,channels:[c],barred:new Set(),menu:[3,4,6],links:new Map(),blocked:new Set(),
+    dormant:[],background:8,remaining:7};
+  const result=orderedUses(options);
+  assert.equal(result.best.steps.length,7);
+  assert(result.best.steps.includes('permit'));
+  assert(result.best.steps.includes('carry'));
+  for(const opts of [{chart:undefined},{channels:[]},{remaining:6}]){
+    assert(!orderedUses({...options,...opts}).best);
+  }
+  assert.equal(orderedUses({...options,channels:[{...c,ids:['3,0']}]}).conflict,true);
+});
+
+test('the original question survives the last uniform view but no appearance means no acquired role',()=>{
+  const body={p:[7,1],shape:'a',color:4},partner={x:7,y:2,mask:[[0,0]],color:3};
+  const lesson={body,partner,finding:{intervention:'affect'}};
+  const mark={shape:'dial',signature:'first',point:[8,9],largeNeighbors:[]};
+  const second={...mark,signature:'second',point:[4,9]};
+  const prior={binding:{actor:{p:[1,1],x:1,y:1,mask:[[0,0]]},field:{color:0,bbox:[0,0,7,5]},
+    example:[5],signatures:[{subject:mark,role:'8,9'}],channels:1}};
+  const s={objects:[mark],rows:[[],[0,1,5]]};
+  const after={...prior.binding,actor:{...prior.binding.actor,p:[2,1],x:2}};
+  for(const retain of [true,false])for(const added of [true,false]){
+    const a=new Acquisition(),m=new MovingSupport(undefined,{retain});
+    const scene={objects:added?[mark,second]:[mark],inks:new Map([[4,[body]]]),label:()=>partner};
+    m.pending={input:4,selected:'4',destination:'2,1',next:0,proof:{}};
+    m.chart={positions:[[7,1]],index:0,moves:[]};m.plan={goal:{at:'2,1'},uses:[],steps:[4],index:0};
+    const out=m.observe({prior,s,scene,after,command:{d:4},lesson,acquisition:a});
+    assert.equal(a.counts.visits,+retain);assert.equal(out.signatures.length,1+Number(added&&retain));
+    assert.equal(m.stats.novel,Number(added&&retain));assert.equal(a.counts.measured,0);
+    assert(m.completedInquiry);
+    const planner=new TemporalUses();
+    assert(planner.reconsider(scene,out,lesson,m,new Set()));
+    assert(!planner.reconsider(scene,out,lesson,m,new Set()));
+    planner.boundary();m.boundary();assert(!planner.active&&!planner.chart&&!m.completedInquiry);
+    assert(!planner.reconsider(scene,out,lesson,m,new Set()));
+  }
+});

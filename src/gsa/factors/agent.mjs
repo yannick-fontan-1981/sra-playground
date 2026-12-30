@@ -384,6 +384,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    forgetVisit:!!checkpoint.forgetVisit&&!cut.includes('forgetvisit'),
+    resurvey:!!checkpoint.resurvey&&!cut.includes('resurvey'),
     projectSupport:!!checkpoint.projectSupport&&!cut.includes('projectsupport'),
     usePartner:!!checkpoint.usePartner&&!cut.includes('usepartner'),
     joinTransfers:!!checkpoint.joinTransfers&&!cut.includes('jointransfers'),
@@ -680,8 +682,9 @@ export class Reasoner{
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
     if(options.discoverPreconditions||options.composePreconditions)this.prerequisites=new Prerequisites({
       counts:this.stats.prerequisites=prerequisiteCounts(),probe:options.discoverPreconditions,compose:options.composePreconditions,
+      resurvey:options.resurvey,
       support:options.projectSupport&&(this.stats.projectedSupport=supportCounts()),
-      sharing:{coupled:options.usePartner,substitution:options.joinTransfers},
+      sharing:{coupled:options.usePartner,substitution:options.joinTransfers,retain:!options.forgetVisit},
       participation:options.participantTrial&&(this.stats.participation=participationCounts()),
       temporal:options.trackPeriods&&(this.stats.temporal=temporalCounts()),
       timing:{scopeBlocks:options.scopeBlocks,reclassify:options.keepMembership,other:options.testPeers,compose:options.composePeriods,induce:options.inferMaterial},
