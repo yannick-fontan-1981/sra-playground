@@ -1,0 +1,34 @@
+{
+  "objective": "Can a set of effects, inferred only from within-level action feedback, supply a missing purpose and guide a whole series of choices? Compare closure to testing the first similar command and to leaving the current plan in charge.",
+  "ablation": "In a separate diagnostic only, withhold the right of the reconciliation proposals to nominate in the final ranking. All other methods, public observations, budget and memory remain present in every arm. This creates a uniform gap for the whole family, independent of which game is played. Admissions are never a holdout.",
+  "open": [
+    "DNOI",
+    "FT09"
+  ],
+  "reserved": [
+    "RLAI",
+    "RSRV",
+    "SYME"
+  ],
+  "reason": "These five admissions all use reconciliation in their existing U573f native record. No individual result outside the open group will guide changes before freezing the first complete treatment.",
+  "treatments": [
+    "creditagreement as in U447z",
+    "passive construction",
+    "active inquiry with a one-step local test",
+    "active pursuit of a cohort, using continuation checks",
+    "the same pursuit in the full unaltered portfolio"
+  ],
+  "hypotheses": [
+    "Unresolved participants and required changes are guessed before a level boundary. A matching edit supplies evidence for a way of changing the scene. Only public credit tests whether a goal suffices.",
+    "Competing explanations include a distractor, a one-time enabling change, a simultaneous update, an involuntary clock and a reversible or moving mark. Never assume undo restores an earlier situation.",
+    "Preserve a more specific current plan. Use a refusal or completion without credit to revise the estimated scope. Compare the chosen next action, its actual edit, the total cost and the independent native replay."
+  ],
+  "bounds": {
+    "experimentsPerIssue": 1,
+    "participants": 48,
+    "simulatedSteps": 32,
+    "liveClaimsPerLevel": 8,
+    "distinctSiteGroups": 64
+  },
+  "qualification": "After the diagnostic, compare on all admissions and on the masked panel only from unchanged native inputs. Preserve U447z and the four U587 cells. Assess games, levels, losses, gains, decisions, CPU time, interventions and restoration cost separately."
+}
