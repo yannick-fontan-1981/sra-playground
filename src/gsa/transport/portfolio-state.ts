@@ -182,7 +182,11 @@ export class PortfolioState {
     return this.memory.report().peak;
   }
   private refresh() {
-    return this.memory.reserve(this.childBytes + (this.contacts?.bytes ?? 0));
+    const mandatory = this.childBytes + (this.contacts?.bytes ?? 0);
+    if (mandatory > this.memory.externalCapacity) return false;
+    const { history } = this.sharing;
+    history.trim(this.memory.externalCapacity - mandatory);
+    return this.memory.reserve(mandatory + history.bytes);
   }
   hold(bytes: number) {
     const old = this.childBytes;
@@ -372,7 +376,7 @@ export class PortfolioState {
       s.pending = r.outcome;
       this.memory.checkpoint(s.name, s.pending.stats.bytes);
     }
-    if (r.keys && contacts) this.refresh();
+    if ((r.keys && contacts) || r.exchange?.proofs.length || r.exchange?.hints?.length) this.refresh();
     if (s.pending && !contacts?.waiting(s.id)) this.finishLane(s, s.pending, now);
   }
   private win(route: Route, label: string, out: Outcome) {
@@ -528,7 +532,7 @@ export class PortfolioState {
       winner: this.winnerName,
       portfolio: this.summaries,
       memory: this.memory.report(),
-      exchange: this.sharing.stats,
+      exchange: { ...this.sharing.stats, history: this.sharing.history.stats },
       meet: this.contacts?.report(),
       relay: this.relay.report(now),
       errors: this.failures,

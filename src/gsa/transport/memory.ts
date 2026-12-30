@@ -85,6 +85,9 @@ export class MemoryGovernor {
   get committed() {
     return this.reserved + this.external;
   }
+  get externalCapacity() {
+    return Math.max(0, this.limit - this.reserved);
+  }
   get mapped() {
     return Math.max(this.used + this.external, this.measured);
   }

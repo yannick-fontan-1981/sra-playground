@@ -173,10 +173,10 @@ class LaneSession {
     this.full = full;
     this.backFull = backFull;
     this.contacts?.release();
-    const overhead = () => (this.contacts?.bytes ?? 0) + this.local.bytes;
-    this.lease.bytes = Math.max(0, bytes - overhead());
+    const overhead = () => (this.contacts?.bytes ?? 0) + this.local.bytes + (this.lease.proofs?.bytes() ?? 0);
     if (this.lease.mail.length < 128) this.lease.mail.push(...letters.mail);
     this.lease.proofs?.receive(letters.proofs, letters.hints);
+    this.lease.bytes = Math.max(0, bytes - overhead());
     this.races.receive(letters.marks);
     if (letters.plan && !this.received) {
       const { entries, initial, mode, parks, sites } = letters.plan;

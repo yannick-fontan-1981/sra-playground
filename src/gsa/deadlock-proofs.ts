@@ -4,6 +4,11 @@ import { validPenalty, type Penalty } from './projection-cost.ts';
 export type ClosedSet = { rule: string; states: string[] };
 export type ProofMode = 'read' | 'write' | 'exchange';
 export const batchSize = 8;
+export const inboxSize = 64;
+const keyBytes = (key: string) => 96 + 2 * key.length;
+export function proofBytes(p: ClosedSet) {
+  return keyBytes(p.rule) + p.states.reduce((bytes, s) => bytes + 32 + 2 * s.length, 64);
+}
 export function validProof(p: ClosedSet) {
   if (
     !p ||
@@ -27,15 +32,29 @@ export function proofTable(mode: ProofMode, capacity = 512) {
   // Scores are advisory only and have no route to the verified set.
   const penalties = new Map<string, number>(),
     scores: Penalty[] = [];
-  let accepted = 0,
+  let retained = 0,
+    accepted = 0,
     hits = 0,
     rejected = 0;
   const id = (rule: string, s: string) => rule.length + ':' + rule + s;
   function remember(key: string) {
-    if (known.size >= capacity) known.delete(known.values().next().value!);
+    if (known.has(key) || capacity <= 0) return;
+    if (known.size >= capacity) {
+      const oldest = known.values().next().value!;
+      known.delete(oldest);
+      retained -= keyBytes(oldest);
+    }
     known.add(key);
+    retained += keyBytes(key);
   }
   return {
+    bytes() {
+      return (
+        retained +
+        out.reduce((sum, p) => sum + proofBytes(p), 0) +
+        scores.reduce((sum, p) => sum + keyBytes(p.key), 0)
+      );
+    },
     known(rule: string, key: string) {
       if (!known.has(id(rule, key))) return false;
       hits++;
@@ -56,8 +75,15 @@ export function proofTable(mode: ProofMode, capacity = 512) {
     receive(batch: readonly ClosedSet[], hints: readonly Penalty[] = []) {
       if (mode === 'write') return;
       for (const p of hints.slice(0, batchSize))
-        if (validPenalty(p)) {
-          if (penalties.size >= capacity) penalties.delete(penalties.keys().next().value!);
+        if (validPenalty(p) && capacity > 0) {
+          if (!penalties.has(p.key)) {
+            if (penalties.size >= capacity) {
+              const oldest = penalties.keys().next().value!;
+              retained -= keyBytes(oldest);
+              penalties.delete(oldest);
+            }
+            retained += keyBytes(p.key);
+          }
           penalties.set(p.key, p.extra);
         }
       for (const p of batch.slice(0, batchSize)) {
@@ -68,8 +94,15 @@ export function proofTable(mode: ProofMode, capacity = 512) {
         // Index by the proved root only. The other states will become
         // independently usable once reached by the local verification.
         const k = id(p.rule, p.states[0]!);
-        if (known.has(k)) continue;
-        if (incoming.size >= Math.min(64, capacity)) incoming.delete(incoming.keys().next().value!);
+        if (known.has(k) || capacity <= 0) continue;
+        const previous = incoming.get(k);
+        if (previous) retained -= proofBytes(previous) + keyBytes(k);
+        else if (incoming.size >= Math.min(inboxSize, capacity)) {
+          const oldest = incoming.keys().next().value!;
+          retained -= proofBytes(incoming.get(oldest)!) + keyBytes(oldest);
+          incoming.delete(oldest);
+        }
+        retained += proofBytes(p) + keyBytes(k);
         incoming.set(k, p);
       }
     },
@@ -90,6 +123,7 @@ export function proofTable(mode: ProofMode, capacity = 512) {
       const proof = incoming.get(k);
       if (!proof) return false;
       incoming.delete(k);
+      retained -= proofBytes(proof) + keyBytes(k);
       const allowed = new Set(proof.states),
         seen = new Set([root]),
         queue = [initial];
