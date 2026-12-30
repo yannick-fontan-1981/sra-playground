@@ -18,6 +18,7 @@ const variants = new Map([
   ['supply-ring', 'supply-ring'],
   ['anytime', 'anytime'],
   ['retarget', 'retarget'],
+  ...['B', 'D', 'E', 'F'].map((style) => ['fest-' + style, style]),
   ['hub-beam', 'hub-beam'],
 ]);
 const selected = process.argv.length > 3 ? process.argv.slice(3) : [...policies, ...variants.keys()];

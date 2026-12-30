@@ -4,12 +4,14 @@ import { transportGraph, type Push, type PushSpace } from './push-portfolio.ts';
 import { supplyModel } from './supply-transport.ts';
 import type { State } from './push-step.ts';
 import type { Trial } from './relay-portfolio.ts';
+import { pullOrder, type PullStyle } from './pull-order.ts';
 
 export type HubOptions = GeneratorOptions & {
   macro?: number;
   pockets?: number;
   cycles?: boolean;
   mobilityFirst?: boolean;
+  style?: PullStyle;
 };
 
 // The start affects eligibility only. Ranking rewards configurations
@@ -23,12 +25,17 @@ export function transportHubs(b: PushSpace, options: HubOptions = {}): Trial<Sta
       goals = target?.boxes ?? b.goals;
     const { reach } = transportGraph(b);
     const inverse = supplyModel(b, start, target);
+    const style = options.style ? pullOrder({ ...b, goals }, options.style) : undefined;
     const distance = new Map(goals.map((g) => [g, 0]));
     for (const [p, n] of distance)
       for (const d of directions) if (floor.has(p + d) && !distance.has(p + d)) distance.set(p + d, n + 1);
     const farScale = 1 + floor.size * goals.length,
       mobScale = 1 + directions.length * goals.length;
     function measure(s: State, full: boolean) {
+      if (style && full) {
+        const { cost, group, regions } = style(s);
+        return { cost, group, admit: regions <= pockets };
+      }
       const occupied = new Set(s.boxes);
       const free = (p: number) => floor.has(p) && !occupied.has(p);
       let far = 0,

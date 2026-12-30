@@ -15,8 +15,9 @@ import { pushSteps, transportGraph, type Push, type PushSpace, type Tuning } fro
 import type { State } from '../gsa/push-step.ts';
 
 import { retargetTrial } from '../gsa/retarget.ts';
+import type { PullStyle } from '../gsa/pull-order.ts';
 export type RelayVariant =
-  boolean | 'stream' | 'factor' | 'supply' | 'hub-beam' | 'supply-ring' | 'anytime' | 'retarget';
+  boolean | 'stream' | 'factor' | 'supply' | 'hub-beam' | 'supply-ring' | 'anytime' | 'retarget' | PullStyle;
 
 // A single-worker alternative to parallel lanes. Both macro engines search
 // the same public graph, but with separate target orders and open queues.
@@ -41,7 +42,7 @@ export function* relayTransportSteps(
   // A load cannot leave an empty leaf after being pushed into it. Nor
   // can the operator get behind a load by walking into such a branch.
   // Keep the original step function for final replay.
-  if (b.directions.every((d) => d !== 0 && b.directions.includes(-d))) {
+  if (!outer.proofs && b.directions.every((d) => d !== 0 && b.directions.includes(-d))) {
     const floor = closeLeaves(b.floor, (p) => b.directions.map((d) => p + d), [
       start.player,
       ...start.boxes,
@@ -137,10 +138,17 @@ export function* relayTransportSteps(
   function* run() {
     if (race === 'supply')
       return yield* supplyTrial(b, { inherit: true })(start, undefined, limit, { bytes, mail: [] });
-    if (race === 'hub-beam' || race === 'supply-ring' || race === 'retarget') {
+    const style = race === 'B' || race === 'D' || race === 'E' || race === 'F' ? race : undefined;
+    if (style || race === 'hub-beam' || race === 'supply-ring' || race === 'retarget') {
       // Keep the original pursuit alive between target trials. Reverse
       // tips can meet its frontier even if no single trial succeeds.
-      const discover = transportHubs(b, { macro: 6, period: 64 });
+      const discover = transportHubs(b, {
+        macro: 6,
+        period: 64,
+        style,
+        advisors: !!style,
+        bestPast: !!style,
+      });
       const trial: Trial<State, Push> = function* (from, _, cap, lease) {
         const reservation = lease.bytes;
         const metrics = hubMetrics(b);
@@ -298,6 +306,10 @@ export function* relayTransportSteps(
               'supply-ring': 'supply-ring',
               anytime: 'anytime',
               retarget: 'retarget',
+              B: 'fest-B',
+              D: 'fest-D',
+              E: 'fest-E',
+              F: 'fest-F',
             } as const
           )[race]
         : race
