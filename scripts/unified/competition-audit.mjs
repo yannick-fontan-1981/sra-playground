@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {digest,save,read,evidence} from './harness.mjs';
 import {replay} from './replay.mjs';
 import {scan} from '../../src/gsa/factors/scene.mjs';
+import {extent} from '../../src/gsa/factors/witness-scope.mjs';
 import {movedFootprint} from '../../src/gsa/factors/indirect-move.mjs';
 
 export function prepare(snapshot,forecast){
@@ -23,11 +24,7 @@ export function prepare(snapshot,forecast){
   const claims=[...Map.groupBy(rows,t=>t.identity)];
   const menus=claims.map(([scope,parts])=>{
     const portion=parts.length,all=rows.length;
-    const s={shares:portion,remaining:all-portion,
-      fraction:portion/all,total:all,contestants:claims.length,
-      majority:Math.sign(2*portion-all),exclusive:portion===all,
-      largest:claims.every(([,a])=>a.length<=portion),
-      smallest:claims.every(([,a])=>a.length>=portion)};
+    const s=extent(portion,all,claims.map(([,a])=>a.length));
     return {scope,features:s};
   });
   return {rows,menus};

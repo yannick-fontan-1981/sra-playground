@@ -1,0 +1,10 @@
+{
+  "phase": "U546",
+  "question": "Can the executor turn a contradicted blanket prediction into rival restricted claims without sacrificing its earlier correct cases?",
+  "scope": "Independent native runs of the exposed DC22 diagnostic, no blind failures, no training trace at runtime. U539 and U542 establish this as development. Every policy starts at the opening and predicts the same plan. A missing visual witness still stops the executor. No role, game, level, colour, absolute position or time preference may decide precedence.",
+  "design": [
+    "Prepare a conditional prediction for each pair of competitors using the claims before seeing the observation. Measure share, remaining claims, fraction, majority, complete coverage, number of competitors and comparative rank at the smaller footprint. If sizes coincide consider both sets symmetrically. Recheck competing values, identity, visibility of every writer and consistency of all actual precedences at each step. Retain evidence of missing measures until their next appearances. Count actual answers to each advance prediction, and mark disputes not witnessed directly separately.",
+    "After a refutation seek minimal discriminating features that respect all positive and negative examples for that pair. Retain the revised alternatives only if a separating set exists. Without distinguishing information suspend the plan. Explore a strict variant demanding a supported answer on every subsequent disputed relationship and a variant relying on recall of exactly the same descriptors. Compare with simply reading each frame afresh. Count the number of correct observations that actually need an unencountered description. Neither an extra prediction nor a victory against a deliberately degraded control suffices to demonstrate a gain over the existing executor.",
+    "Reject any benefit that changes a decision before the first relevant forecast or depends on directly repairing a position from future information. Check complete public replay, plan identity, cost and first action difference. No promotion without a masked independent benefit."
+  ]
+}

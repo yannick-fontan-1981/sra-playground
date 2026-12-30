@@ -2,6 +2,7 @@
 // least one newly visible pixel at the proposed location. An occluder
 // must itself have been predicted and verified.
 import {key,move} from './scene.mjs';
+import {ScopeMemory} from './witness-scope.mjs';
 import {forecastView,projectedReading,registerPrediction,registerReading} from './projected-witnesses.mjs';
 import {opKey} from './effects.mjs';
 import {places,refresh} from './intervention-field.mjs';
@@ -42,11 +43,12 @@ export function readPlacement(scene,prior,place,pose,recover){
 }
 
 export class PlacementControl{
-  constructor(stats=placementCounts(),{positions=true,cover=true,recover=true,reader,mode='infer'}={}){
-    Object.assign(this,{stats,positions,cover,recover,reader,mode});this.boundary();
+  constructor(stats=placementCounts(),{positions=true,cover=true,recover=true,reader,mode='infer',scope,policy}={}){
+    Object.assign(this,{stats,positions,cover,recover,reader,mode,scope,policy});this.boundary();
   }
   boundary(){
     this.disabled=false;
+    if(this.scope)this.context=new ScopeMemory(this.scope,this.policy);
     this.pending=this.program=this.projection=this.memory=undefined;
   }
   fail(){
@@ -87,6 +89,7 @@ export class PlacementControl{
       this.pending.view=view;
       proof.witnesses=view.plan.summary;
       registerPrediction(this.reader,view);
+      if(this.context)proof.scopes=this.pending.scopes=this.context.forecast(view.plan);
     }
     return {choice,proof};
   }
@@ -107,6 +110,7 @@ export class PlacementControl{
     if(p.view){
       registerReading(this.reader,obs);
       if(!obs.binding){this.fail();return}
+      if(p.scopes&&!this.context.observe(p.scopes,obs.verdict)){this.fail();return}
       this.memory=obs.verdict.next;
     }
     if(!obs||key(obs.binding.actor.p)!==p.place){this.fail();return}

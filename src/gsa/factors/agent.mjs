@@ -20,6 +20,7 @@ import {OpenArgument,argumentCounts} from './open-argument.mjs';
 import {CreditAgreement,agreementCounts} from './credit-agreement.mjs';
 import {placementCounts} from './placement-control.mjs';
 import {proofCounts} from './projected-witnesses.mjs';
+import {scopeCounts} from './witness-scope.mjs';
 import {alignmentCounts} from './relative-alignment.mjs';
 import {instrumentCounts} from './instrument-conditions.mjs';
 import {temporalCounts} from './temporal-uses.mjs';
@@ -399,6 +400,10 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    scopeWitness:!!checkpoint.scopeWitness&&!cut.includes('scopewitness'),
+    noneWitness:!!checkpoint.noneWitness&&!cut.includes('nonewitness'),
+    requireReading:!!checkpoint.requireReading&&!cut.includes('requirereading'),
+    recallReading:!!checkpoint.recallReading&&!cut.includes('recallreading'),
     projectWitness:!!checkpoint.projectWitness&&!cut.includes('projectwitness'),
     storeWitness:!!checkpoint.storeWitness&&!cut.includes('storewitness'),
     reverseWitness:!!checkpoint.reverseWitness&&!cut.includes('reversewitness'),
@@ -799,6 +804,8 @@ export class Reasoner{
       placement:options.placeSupport&&(this.stats.placement=placementCounts()),
       positioning:{positions:options.testPositions,cover:options.includeOverlay,recover:options.preserveActor&&!options.projectWitness,
         reader:options.projectWitness&&(this.stats.witnesses=proofCounts()),
+        scope:options.projectWitness&&options.scopeWitness&&(this.stats.scopes=scopeCounts()),
+        policy:options.noneWitness?'empty':options.recallReading?'recall':options.requireReading?'require':'learn',
         mode:options.strictWitness?'strict':options.fixedWitness?'fixed':options.reverseWitness?'reverse':
           options.storeWitness?'keep':'infer'},
       align:options.alignHoles&&(this.stats.alignment=alignmentCounts()),paired:options.testAlignment,

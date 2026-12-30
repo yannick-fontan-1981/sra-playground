@@ -16271,3 +16271,20 @@ Parmi les 207 couples historiques de modèles et principes, 100 permettent ici l
 **Ce qui résiste.** Le gain se répartit en +45 sur 373 configurations d'avis identiques à la question de départ, et +13 sur les 387 autres. En donnant le même poids à chacun des 741 problèmes distincts, le solde vaut +74,42. Sur les 1 056 désaccords de l'ensemble étendu à 226 entrées, le solde brut vaut +56. Sur les 389 cas historiques exigeant une association qu'aucune règle seule ou inversée n'explique, il tombe à +1. La meilleure famille de relations, la fermeture par applications successives, apporte +72. L'écarter donne −14. Cinq familles gagnent, cinq perdent, quatre restent stables. Les +58 représentent 0,18 point sur les 32 126 prévisions originales, à un coût de 760 réponses supplémentaires. Un gain sur une collection de problèmes proches ne justifie pas une préférence universelle.
 
 **Suite.** Inventer les circonstances où deux explications compatibles aujourd'hui donneraient des réponses opposées, puis chercher à les produire avec les moyens disponibles. Les expériences nouvelles doivent départager les causes, notamment quand une grandeur, un seuil relatif et un rang coïncident pendant tout l'apprentissage. Mesurer ce que coûte leur réalisation et ce que le choix permet ensuite.
+
+<a id="portee-en-jeu"></a>
+## U546 · Réviser la portée d'une prévision pendant le parcours
+
+[Protocole](evidence/U546a-protocol.json) · [Calcul de portée](../../src/gsa/factors/witness-scope.mjs) · [Pilotage](../../src/gsa/factors/placement-control.mjs) · [Tests](../../tests/unified/witness-scope.test.mjs) · [Comparateur](../../scripts/unified/compare-scopes.mjs) · [Rejeux et prévisions](evidence/U546g-scopes.json)
+
+**Passage de la reconstruction à l'expérience en jeu.** À partir des interventions déjà prévues et des identités de leurs participants, former les paires de sources qui revendiquent au moins une mesure commune. Les neuf descripteurs s'appliquent à la plus petite couverture. Les deux voisinages sont réunis symétriquement en cas d'égalité. Émettre les prévisions avant la réponse. Le lecteur de U539 vérifie indépendamment tous les témoins, les identités et les contradictions internes. Un ordre non observé directement ne fournit aucune leçon. Si l'évidence publique est compatible mais que l'ordre prévu est réfuté, le lecteur conditionnel ne peut continuer qu'en distinguant les observations sans effacer de contre-exemple. La version sans mémoire refait la lecture locale de U539 à chaque geste.
+
+| Version | Prévisions justes, erronées et absentes sur les paires lues | Plan vérifié sur 50 | Niveaux | Gestes | CPU pilote en secondes |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Lecture locale U539 | Aucune prévision d'ordre | 50 | 6 | 524 | 59,56 |
+| Portée révisable | 11, 1 et 2 | 50 | 6 | 524 | 41,53 |
+| Circonstances masquées | 4, 1 et 2 | 35 | 5 | 603 | 78,38 |
+| Prévision exigée après le premier désaccord | 11, 1 et 2 | 50 | 6 | 524 | 65,19 |
+| Après désaccord, rappel exact exigé | 9, 0 et 5 | 50 | 6 | 524 | 62,37 |
+
+Les cinq parties partent de la même ouverture publique, sans réception d'actions d'un professeur. Les plans sont identiques. Les quatre gagnantes reproduisent les mêmes 524 gestes que U539. Le lecteur privé des circonstances s'arrête sur la contradiction du 36ᵉ geste du plan, avec quatre témoignages différés encore ouverts. Les autres en retrouvent 40 sur 40. Les cinq règles compatibles prévues par le diagnostic U542 sont effectivement construites pendant le parcours de la version révisable. **Zéro prévision après désaccord n'exige de reconnaître une combinaison de circonstances inédite.** Le contrôle de rappel ne consulte que des réponses à situations identiques pour prévoir, mais effectue la même vérification de cohérence à la réception. Ces essais n'attribuent aucune victoire à la révision, ni aucun avantage de vitesse sur la base d'un seul essai par version. DC22 reste un cas de développement. Le pilote de référence sur le panel reste U447z.
