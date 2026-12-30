@@ -14942,3 +14942,22 @@ Les 709 questions ont 80 destinataires, 12 familles de calcul, 15 méthodes de r
 | Variantes admises | 709 | 606,3 | 4 | 646,7 | 11 |
 
 L'avantage descriptif est surtout visible quand la construction de variantes est ouverte. Il disparaît sous l'exigence la plus stricte. Les sujets et les questions partagent les mêmes fonctions. Cette analyse exploratoire ne garantit ni la validité sémantique des étiquettes ni leur contribution à une victoire. Aucun mécanisme n'est promu sur cette seule base.
+
+<a id="destination-commune"></a>
+### U479 · L'ordre inverse peut conserver la cause
+
+[Protocole](evidence/U479a-protocol.json) · [Mesures](evidence/U479b-destinations.json) · [Branches vérifiées](evidence/U479b-destinations.json.gz)
+
+**Pourquoi renverser la question ?** Si deux translations perpendiculaires se composent, A puis B et B puis A visent la même destination via deux positions intermédiaires. L'hypothèse « l'ordre est décisif » demande des résultats différents. L'hypothèse « la destination est inaccessible » permet un double arrêt. Un contrôle négatif pour la première peut donc être un contrôle positif pour la seconde. Le test vise ici un exemple d'enrichissement du **principe de vérification lui-même**.
+
+Les 62 situations de U477 ont toutes été rejouées, chaque commande et chaque suite d'images publique initiale vérifiée par empreinte. Comparer la signature de chaque objet à la position attendue et à la position précédente. Vérifier aussi les pixels de sa couleur. Aucun recouvrement de couleur ne vaut à lui seul identification. Ajouter AA, puis B suivi de l'opposé de A et A suivi de l'opposé de B si disponibles, aux témoins A, BA, CA, AB et BB.
+
+| Population | Cas | Perpendiculaires avec deux arrivées intermédiaires vérifiées et deux réponses lisibles | Arrivent dans les deux ordres | Un seul ordre | Absents aux deux destinations prévues | Tous retrouvés aux deux étapes précédentes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| U477 entier | 62 | 14 | 7 | 1 | 6 | 5 |
+| Comparaisons vérifiées de U477 | 9 | 8 | 4 | 1 | 3 | 3 |
+| Différences initialement observées face à CA | 3 | 3 | 0 | 0 | 3 | 3 |
+
+Dans ces trois cas, l'arrêt devant la destination commune laisse les participants visibles à l'étape précédente de chaque ordre. Les deux répétitions AA et BB avancent dans deux cas. Les deux prolongements latéraux avancent aussi dans deux cas. **Un seul cas** satisfait conjointement ces quatre témoins et CA. Le diagnostic local est compatible avec une contrainte de destination. Plusieurs participants peuvent partager une commande. L'identité individuelle derrière deux apparences semblables, la durée de la contrainte et le moyen de la lever restent inconnus. L'analyse est rétrospective sur les mêmes cas. Aucune progression indépendante revendiquée.
+
+Le contrôle a coûté 15 599 gestes, dont 7 456 de référence, 6 315 répétitions, 902 opérations de retour et 926 gestes d'essai. Les 42 tests ciblés de la suite commune U478–U479 passent.
