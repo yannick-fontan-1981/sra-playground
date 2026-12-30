@@ -1,3 +1,4 @@
+import { splitHubReports } from './hub-trace.ts';
 import { readWitness, fromCommands, writeWitness, type PlanStep } from './plan-witness.ts';
 import type { PlanReplay } from './plan-audit.ts';
 import { readStates, formatSteps } from './event-replay.ts';
@@ -235,6 +236,7 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
     pull_phase,
     forward_ms,
     generation,
+    hub_phases,
     ...other
   } = s.details ?? {};
   const circular = w.solved(w.start.boxes);
@@ -344,6 +346,9 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
     };
     rows.dive = { end, nodes, stats, work: original.work, phases: rows.dive?.phases ?? [] };
   }
+  if (!portfolio && hub_phases)
+    rows[s.engine] = { nodes: s.nodes, work: s.work, phases: [], end: out.end, stats: s };
+  splitHubReports(rows);
   for (const [name, item] of Object.entries(rows)) {
     const { stats, ...meta } = item;
     if (!stats) {
@@ -364,7 +369,7 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
       const history = meta.phases.filter((entry) => entry.end !== undefined);
       const ends = history.length ? history.map((p) => p.end!) : [meta.end];
       if (name === 'dive') ends[ends.length - 1] = meta.end;
-      records.cfg_end = ends.map((end) => (end === 'solved' ? '' : end));
+      records.cfg_end ??= ends.map((end) => (end === 'solved' ? '' : end));
       if (history.length > 1) {
         records.revives = history.length - 1;
         records.revive_ms = history.slice(1).map((p) => p.start);

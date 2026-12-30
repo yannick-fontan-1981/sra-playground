@@ -9,6 +9,7 @@ import { LocalVerdicts } from '../src/gsa/transport/local-verdicts.ts';
 import { DeadZones } from '../src/gsa/transport/zones.ts';
 import { Geometry } from '../src/gsa/transport/geometry.ts';
 import { assignment } from '../src/gsa/transport/distances.ts';
+import { describe } from '../src/gsa/transport/interchange.ts';
 import { hubGen } from '../src/gsa/transport/hub-gen.ts';
 import { hubPull } from '../src/gsa/transport/hub-pull.ts';
 import { hubStrata, strataSnapshot } from '../src/gsa/transport/strata.ts';
@@ -71,7 +72,7 @@ test('Both room and half-depth strata retain valid tails under alternative ranki
 });
 test('Independent forward trials and the continuing base search agree on a replayable route', () => {
   const w = world(7);
-  const r = finish(hubPull(w, options('hub-pull')));
+  const r = finish(hubPull(w, options('hub-pull', { trace: true })));
   const s = r.stats,
     e = s.extra;
   assert.deepEqual(
@@ -79,6 +80,16 @@ test('Independent forward trials and the continuing base search agree on a repla
     [16026, 8, 1, 8170, 4096, 299],
   );
   assert.ok(replay(w.problem, r.route.commands).solved);
+  const rows = describe('separate phases', w, r).stats.portfolio;
+  const back = rows['hub-pull'],
+    direct = rows['hub-pull-fwd'];
+  assert.equal(back.nodes, e.race_back_exp);
+  assert.equal(back.stored, 16026);
+  assert.equal(direct.extra.race_win, 'base');
+  assert.equal(direct.extra.race_trials, 1);
+  assert.equal(direct.nodes, 8170);
+  assert.equal(direct.extra.race_base_exp + direct.extra.race_fwd_exp, r.stats.nodes);
+  assert.equal(r.stats.work, r.stats.nodes + back.nodes);
 });
 test('A separate global work cap and cancellation apply even when child windows can grow', () => {
   const w = world(1);
@@ -123,4 +134,73 @@ test('Disabling challenger trials leaves the base search running through later w
   assert.equal(stats.extra.race_base_exp, 13382);
   assert.equal(route.commands.length, 425);
   assert.ok(replay(w.problem, route.commands).solved);
+});
+
+test('A paused generator yields its slot until the cap, and resumes when a sibling returns memory', () => {
+  const w = new World(
+    readGrid(['############', '# $  @   . #', '####  ###  #', '####       #', '############']),
+    false,
+  );
+  const cfg = options('hub-gen', { 'hub-gen-cap': 0.95, 'hub-gen-reach': false, 'hub-idle-k': 2 });
+  function start() {
+    const lease = { bytes: 5000, mail: [] };
+    const session = hubGen(w, cfg, { lease, initialExpansions: 2, nextExpansions: 2, maxNodes: 100 });
+    return { lease, session };
+  }
+  const delayed = start();
+  for (let i = 0; i < 8; i++) {
+    const x = delayed.session.next();
+    assert.equal(x.done, false);
+    assert.equal(x.value.expanded, 2);
+    assert.ok(x.value.request > delayed.lease.bytes);
+    assert.ok(Number.isFinite(x.value.wakeAt));
+  }
+  const ended = delayed.session.next();
+  assert.ok(ended.done);
+  assert.equal(ended.value.end, 'stalled');
+  assert.equal(ended.value.stats.extra.hub_idle_sleep_ms, 1 + 2 + 4 + 8 + 16 + 32 + 64 + 64);
+  const granted = start();
+  const first = granted.session.next().value;
+  granted.lease.bytes = first.request;
+  const later = granted.session.next().value;
+  assert.ok(later.expanded > first.expanded);
+  granted.lease.bytes = 1 << 20;
+  const complete = finish(granted.session);
+  assert.equal(complete.end, 'exhausted');
+  assert.equal(complete.stats.extra.gen_expanded, 5);
+  assert.equal(complete.stats.extra.hub_idle_sleep_ms, 2);
+});
+
+test('The generated target report records the search for that target separately from generation', () => {
+  const w = world(1),
+    cfg = options('hub-gen', { trace: true });
+  const out = finish(hubGen(w, cfg, { initialExpansions: 7200, nextExpansions: 2048, maxNodes: 48000 }));
+  const {
+    stats: { portfolio: rows },
+    nodes_expanded,
+  } = describe('target', w, out);
+  const rec = rows['hub-gen-fwd'],
+    e = rec.extra;
+  assert.equal(rows['hub-gen'].nodes, 0);
+  assert.equal(nodes_expanded, 430);
+  assert.deepEqual([rec.nodes, rec.stored, e.hub_gen[0], e.hubs_committed], [430, 108, 7200, 1]);
+  assert.deepEqual(e.hub_tier_seen, [3473, 3716, 0, 1883, 0]);
+  const { t_ms, fwd_ms, ...data } = e.hub_list[0];
+  assert.ok(t_ms >= 0 && fwd_ms >= 0);
+  assert.deepEqual(data, {
+    tier: 0,
+    cut: 19,
+    pinned: 0,
+    trapped_goal: 0,
+    hot: 0,
+    dist: 7,
+    lb: 11,
+    tail_len: 84,
+    best_on: 6,
+    n: 6,
+    pocket: false,
+    fwd_exp: 430,
+    end: 'end',
+  });
+  assert.ok(replay(w.problem, out.route.commands).solved);
 });
