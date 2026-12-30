@@ -6,7 +6,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
 
-**Dernière évaluation vérifiée U599z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 27 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+**Dernière évaluation vérifiée U607z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 28 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
 | Lot | Preuve acquise | Question encore ouverte |
 |---|---|---|
@@ -14,8 +14,8 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [2. Sous-objectif et reprise](#comparaison-u575) | M0R0, diagnostic ouvert, finit 6/6 en 198 gestes au lieu de 202. Sur le panel, la reprise économise 48 gestes. | Réussir un univers inédit grâce au sous-objectif. |
 | [3. Anticipation](#controle-u574) | 12/16 situations construites réservées réussies, 8 sans lecture, 4 en imposant une utilité immédiate. | 4 situations restent ouvertes. Le bénéfice indépendant en jeu reste à mesurer. |
 | [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent 26 gestes sur deux admissions. | Sur chacune des deux [palettes modifiées](#comparaison-u593), partir à la recherche de la cause donne 12 niveaux sur 12, contre 7 en attendant un exemple. |
-| [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit 3 niveaux sur la première palette. | Sur les 60 [jeux déjà réussis](#developpement-u599), une révision locale modifie 2 trajectoires et économise 17 gestes. [U599z](#evaluation-u599) retrouve 17 gestes économisés en changeant 2 parcours sur 138, avec 0 niveau gagné et 0 perdu. Le calcul augmente de 16,6 % sur cette paire. Comment identifier les préparations sans effet visible ? |
-| [6. Extension et coopération](#interaction-ht-u587) | HT intégré, 66 068 gestes contrôlés sur quatre passages. Interaction sur les niveaux de 0. | L’[enquête ciblée](#evaluation-u596) change 19 commandes sur 10 parcours, pour 0 niveau gagné. Quelle autre manière de résoudre le problème faudrait-il générer ? |
+| [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit 3 niveaux sur la première palette. | Sur les 60 [jeux déjà réussis](#developpement-u599), une révision locale modifie 2 trajectoires et économise 17 gestes. [U607z](#evaluation-u607) économise 17 gestes en changeant 5 parcours sur 138, avec 0 niveau gagné et 0 perdu. La variation de temps CPU observée sur une paire ne suffit pas à conclure sur la vitesse. |
+| [6. Extension et coopération](#retrait-u606) | Si le proposant dominant ne peut plus choisir, 6 jeux sur 40 restent terminés, avec 53/270 niveaux. | Sur 10 de ces jeux, [le nouveau proposant seul](#isole-u608) gagne 13 niveaux sur 80 quand il apprend en chemin et 11 quand il cherche d’abord une expérience. Quand ce détour est-il nécessaire ? |
 
 **Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour 16 473 commandes ordinaires. Il n’ouvre pas d’enquête dans 11 098 cas. Il interroge un effet dans 5 375 cas et formule 833 prévisions. Avec 684 effets corrects sur 791, il dépasse la dernière réponse (661) et la majorité (595). 700 propositions sont différées, 2 sont écartées et 112 coïncident avec le geste prévu. La permission d’intervenir coûte 5 gestes sur l’ensemble.
 
@@ -33,6 +33,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U594z](evidence/U594z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 2 957,536 | 0 |
 | [U596z](evidence/U596z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 498 | 3 349,031 | 0 |
 | [U599z](evidence/U599z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 3 315,594 | 0 |
+| [U607z](evidence/U607z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 2 638,386 | 0 |
 
 Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
 
@@ -18108,3 +18109,17 @@ Les quatre bras conservent les mesures du terrain et les tentatives déjà faite
 Le bras sans recherche de sonde U608f s'est interrompu en développement sur SS09. Après disparition d'un réflecteur, le lecteur historique évaluait une hypothèse de mouvement de l'état antérieur en indexant les réflecteurs du nouvel état. Le décalage pouvait aussi attribuer une mauvaise orientation sans provoquer d'exception.
 
 Le capteur conserve maintenant la liste correspondant à l'état source pour la relecture du geste. La lecture des nouvelles positions et l'enregistrement du démenti concernent l'état courant. Aucun objet artificiel n'est substitué à celui qui disparaît. Les deux lecteurs utilisent la même mise à jour. Deux essais par occultation partielle et totale vérifient l'orientation de la déviation et la destination de la révision. 882 autres tests réussis. Le relevé interrompu reste exclu. Les sept conditions du pilote complet seront comparées sur la même révision corrigée en U610, à partir du premier geste.
+
+<a id="evaluation-u607"></a>
+### U607z · Un refus se transporte-t-il à une autre opération ?
+
+[Verdict agrégé](evidence/U607z-verdict.json) sur le pilote 92517798b79575d7176478b32084ba5ef5a89f35. Les deux passages masqués commencent au niveau 1. Les 32 969 commandes ont été rejouées. Les politiques actives et témoins diffèrent uniquement par le droit d'appliquer les refus enregistrés. Le témoin reproduit l'empreinte des parcours U594z.
+
+| Condition | Jeux / 138 | Niveaux / 931 | Gestes | Annulations | Réinitialisations | CPU du pilote en s |
+|---|---:|---:|---:|---:|---:|---:|
+| Lecture seule | 62 | 455 | 16 493 | 27 | 5 | 3 636,27 |
+| Refus appliqués à opération conservée | 62 | 455 | 16 476 | 28 | 5 | 2 638,39 |
+
+**0/10 nouveau jeu, aucun niveau gagné ou perdu sur chacune des 138 comparaisons à U447z.** La révision tient compte des opérations qui ont abouti à une observation défavorable. 67 substitutions sur ce passage. Cinq parcours divergent du témoin de même source, les cinq dès l'application de la révision. Seuls deux progressent en économie de gestes. Le total net reste 17 gestes économisés comme en U599z, malgré une empreinte de parcours différente. Quatre substitutions coïncident avec une fin de niveau atteinte dans les deux bras. Aucune preuve de nécessité pour la victoire. Les deux mesures CPU se font sous charge variable, une seule paire ne permet pas de conclure à une accélération.
+
+Sur les 207 couples historiques et 19 ajouts, 205 modèles et 194 principes ont au moins une fonction appelée. Pour 124 couples, des fonctions distinctes interviennent dans une même décision. Cette mesure d'exécution ne démontre pas leur nécessité. Le suivi sépare les résultats masqués des diagnostics de suppléance U606 et de l'apprentissage isolé U608k. La suite de la qualification garde séparée la correction de lecture U608l. Aucun des nouveaux proposants de U608 ne participe à U607z.

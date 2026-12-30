@@ -18,7 +18,7 @@ const fmt=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:1});
 const fraction=(n,d)=>d?fmt(n)+' / '+fmt(d)+' · '+fmt(n*100/d)+' %':'—';
 const tr=(cells,active=false)=>'<tr'+(active?' class="strong"':'')+'>'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
 const meter=(name,n,d,legend)=>'<div class="measure"><div class="label">'+html(name)+'</div><b>'+fmt(n)+'<span> / '+fmt(d)+'</span></b><div class="track" aria-hidden="true"><i style="width:'+100*n/d+'%"></i></div><small>'+html(legend)+'</small></div>';
-const names={U587w:'Témoin',U587x:'Transport',U587y:'Reprise',U587z:'Transport et reprise',U591z:'Obligations',U592z:'Affectations',U593z:'Signes distincts',U594z:'Observation',U596z:'Effet recherché',U599z:'Révision locale'};
+const names={U587w:'Témoin',U587x:'Transport',U587y:'Reprise',U587z:'Transport et reprise',U591z:'Obligations',U592z:'Affectations',U593z:'Signes distincts',U594z:'Observation',U596z:'Effet recherché',U599z:'Révision locale',U607z:'Révision par opération',U610z:'Suivi des réflecteurs'};
 const choices={base:'Témoin',local:'Rôles indépendants',joint:'Rôles exclusifs',wait:'Attente initiale',retainedLocal:'Mémoire et rôles indépendants',retainedWait:'Mémoire et attente',retained:'Mémoire, exclusivité et initiative'};
 
 export function currentTags(){
@@ -38,7 +38,7 @@ export function briefing(tags=currentTags()){
   const initial=q.initial,x=q.extra,paired=get('U593j-paired.json.gz'),controls=get('U593k-controls.json.gz');
   verify(paired);verify(controls);
   const native=get('U593l-native.json.gz');review(native);
-  const {f,denial,changed,unchanged}=milestones();
+  const {f,denial,acquisition:g,changed,unchanged}=milestones();
   const counts=get('U448e-questions.json.gz'),axes=Object.keys(counts.angles);
   const n=initial.pairs+x.pairs,observed=initial.model+x.model,activated=initial.principle+x.principle;
   assert.equal(n,counts.cards);assert.equal(axes.length,14);
@@ -63,7 +63,7 @@ export function briefing(tags=currentTags()){
     future.solved+' situations construites réussies sur '+future.situations,
     pilot.reduce((n,t)=>n+t.won,0)+' niveaux sur '+pilot.reduce((n,t)=>n+t.levels,0)+' sur deux jeux transformés',
     denial.saved+' gestes économisés sur '+denial.diverged+' des '+denial.paired+' parcours appariés',
-    f.changed+' commandes modifiées sur '+f.divergent+' parcours en U596z'
+    g.retained+'/'+g.possible+' niveaux en apprenant en chemin, '+g.asked+' avec enquête préalable'
   ];
   const chapters=head.map((s,i)=>{
     const [,title,detail,question]=s.split('|').map(x=>x.trim());

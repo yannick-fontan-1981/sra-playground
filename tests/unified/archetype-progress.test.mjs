@@ -65,3 +65,19 @@ test('A local deferral is charged to a same-source replay and cannot manufacture
   assert.throws(()=>denialGain({...v,denialPair:{...v.denialPair,gains:1}}));
   assert.throws(()=>denialGain({...v,denialControl:{...v.denialControl,replay:[]}}));
 });
+
+test('The progress report separates active transfer, same-source savings and development learning',async()=>{
+  const {localAcquisition,denialGain}=await import('../../scripts/unified/archetype-progress.mjs');
+  const d=localAcquisition();
+  assert.equal(d.total,40);
+  assert.equal(d.finished,6);
+  assert.equal(d.possible,80);
+  assert.deepEqual(d.scores,[1,1,13,11]);
+  assert.equal(d.interaction,-2);
+  const a=get('U607z-verdict.json'),b=denialGain(a);
+  assert.equal(a.source,'92517798b79575d7176478b32084ba5ef5a89f35');
+  assert.equal(a.denialControl.trajectory,get('U594z-verdict.json').trajectory);
+  assert.deepEqual([b.paired,b.diverged,b.saved,b.gains,b.losses],[138,5,17,0,0]);
+  assert.equal(a.baseline.key,'U447z');
+  assert.equal(a.baseline.unchanged,138);
+});
