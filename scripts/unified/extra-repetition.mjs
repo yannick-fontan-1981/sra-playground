@@ -56,7 +56,8 @@ export async function compare(state,b,row,pos,t,record){
   const joined=history.findIndex((v,j)=>!v.credit&&v.same&&(!t.added||j>0));
   const diverged=joined>=0&&history.some((v,j)=>j>joined&&!v.same);
   let depth=history.length;
-  if(!won)while(depth>1&&state.canUndo){
+  // A prefix rebuild can be cheaper than individually undoing a long continuation.
+  if(!won&&!t.rebuild)while(depth>1&&state.canUndo){
     b.costs.attempted++;
     state=await b.call({action:'undo'});
     if(signature(state)!==history[depth-1].before)break;
@@ -64,7 +65,7 @@ export async function compare(state,b,row,pos,t,record){
   }
   let returnBy='unchanged';
   if(depth){
-    const restored=await b.restore(pos,state,won||depth!==1,false);
+    const restored=await b.restore(pos,state,won||depth!==1||!!t.rebuild,false);
     state=restored.state;returnBy=restored.restoration;
   }
   assert.equal(signature(state),b.expected(pos));

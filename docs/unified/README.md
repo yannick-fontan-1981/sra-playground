@@ -16686,3 +16686,46 @@ Le calcul partagé a modifié des choix réels. La mise en mouvement d'une parti
 **Écart de modélisation.** Ajouter le contenu des projections à leur seule disponibilité corrige 16 classements et en détériore 41. Donner aussi les résultats des inversions à l'apprentissage après clôture de chaque niveau et aux sources passe de 811,5 à 824 points pour le calcul complet. Les données de contrôle sont coûteuses. La suite vérifie si une question peut être conservée entre univers en réapprenant le sens de la réponse sur place. Aucune promotion au pilote.
 
 **Reproduction.** `mixed-order.mjs <admis> <laboratoire> 0 1`, puis `-1 1` pour le regroupement. `anticipate-order.mjs <laboratoire> --save`, puis `mixed-transfer.mjs --save`. Le cache U435 est commun aux deux étapes. Les 492 tests ciblés de la série passent.
+
+<a id="conditions-a-long-terme"></a>
+## U563 et U564 · Ce qui change quand on suit la condition à travers plusieurs opérations
+
+[Question sur DC22](evidence/U563a-protocol.json) · [Prévisions puis interventions](../../scripts/unified/diagnostic-preparations.mjs) · [Mesure des effets](../../scripts/unified/diagnostic-effects.mjs) · [Bilan](evidence/U563c-preparations.json) et [196 comparaisons](evidence/U563c-preparations.json.gz) · [Tests](../../tests/unified/diagnostic-effects.test.mjs)
+
+**Ce que l'on cherche à apprendre.** Une même commande peut modifier un passage, la matière, la position d'une condition, le destinataire d'une commande ultérieure ou ce qui en sera visible. Garder une question ouverte même lorsque sa réponse dépend de deux ou trois préparations supplémentaires. Lorsque le support change, imaginer aussi ce que la commande devrait transformer. Chercher ensuite si la transformation varie avec le choix de commande.
+
+### DC22 · Les deux branches réelles de chaque comparaison
+
+Le parcours autonome U552f de 524 gestes part du niveau 1 et termine les six niveaux. Il sert ici à produire les questions. Le diagnostic est exposé depuis U423. Les commandes ne sont jamais transmises à un pilote autonome. Les 196 clics avec directions communes ont été traités, même s'ils ne produisaient aucun effet visible et même lorsqu'un autre clic suivait.
+
+1. Avant tout autre essai, figer les 12 920 propositions de destinataires et de directions de U559. Le modèle d'analogie exclut le groupe du diagnostic.
+2. Essayer indépendamment chaque direction commune avant et après chaque clic. Les 784 paires correspondent à 1 044 requêtes distinctes, avec 65 reprises de la trajectoire originale et 979 annulations vérifiées. Les quatre directions restent ordinaires pour les 196 clics.
+3. Omettre le clic et conserver tout le reste du niveau. Réexécuter publiquement le préfixe pour chaque comparaison. Les 65 premiers déplacements directement comparables ont les mêmes empreintes que dans les essais indépendants. Des 196 suites, 175 perdent le crédit et 21 le gardent. Ces 21 cas comprennent les onze clics sans modification de l'image et dix qui la modifiaient.
+
+**Le défaut de l'ancien critère.** Pour 33 clics, une direction au moins fait apparaître un autre mouvement d'une partie identifiable. Pour ces 33 clics, la différence dépend de la direction. Aucune ne satisfait la condition que le trajet du témoin ne contienne aucun changement visible produit par le clic. Or modifier le trajet peut précisément être la fonction cherchée. Le filtre U556 reste utile pour établir une dépendance à distance. L'appliquer à toutes les dépendances ferait manquer ici tous ces cas. Le classement figé de U559 ne peut donc pas être évalué sur une seule réponse positive de ce type.
+
+**Deux observations complémentaires après intervention.** La première (L) suit jusqu'à l'issue du niveau les parties de même forme et aspect restées à la même place pendant le clic. Une partie doit être identifiable sans interruption dans les deux branches, ses déplacements antérieurs doivent coïncider puis différer. La seconde (R) cherche, sous une direction commune, une transformation différente à un emplacement que le clic n'a pas modifié et où une autre direction ne produit pas cette différence.
+
+| Niveau | Clics | Suite perdue sans le clic | L avant une autre préparation | L prolongée | R immédiate | Plus long délai de L |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 7 | 5 | 2 | 5 | 2 | 11 |
+| 2 | 5 | 5 | 3 | 5 | 3 | 11 |
+| 3 | 9 | 8 | 4 | 7 | 5 | 6 |
+| 4 | 34 | 33 | 9 | 32 | 10 | 35 |
+| 5 | 66 | 57 | 8 | 56 | 9 | 50 |
+| 6 | 75 | 67 | 7 | 65 | 12 | 91 |
+| Total | 196 | 175 | 33 | 170 | 41 | 91 |
+
+Pour 138 des 170 témoins prolongés, la différence apparaît après au moins deux gestes. Dans 93 cas, elle demande plus de dix gestes. Au niveau 1, le quatrième geste laisse une trace de préparation. Avec un autre clic entre-temps, c'est au huitième geste que l'une des deux branches autorise le mouvement attendu. Au niveau 6, le clic 29 et le geste 120 donnent le délai de 91. Un délai de première mesure ne dit pas combien de temps on pouvait attendre avant d'agir.
+
+**L et R ensemble, résultat rétrospectif.** 36 cas communs, 134 repérés par L seulement et cinq par R seulement. Les cinq cas supplémentaires se trouvent aux gestes 26 du niveau 3, 52 du niveau 4, 56 du niveau 5, 162 et 168 du niveau 6. L'union retrouve les 175 échecs à suite fixée, sans signal sur les 21 réussites. Ce rapprochement a été fait **après examen des résultats**. Les deux branches, le trajet de référence et les essais supplémentaires font de cette mesure un diagnostic. L'obtention du crédit dans d'autres plans, l'inférence en une seule partie et le transfert restent à tester. Si l'on réévalue après coup les choix de direction U559 sur R, le modèle propose une direction informative pour 19,5 des 41 cas, en partageant les ex æquo, contre 16,75 au hasard.
+
+### Comparer les transformations quand les objets changent d'apparence
+
+[Protocole](evidence/U564a-protocol.json) · [Opérateur commun](../../src/gsa/factors/changed-operation.mjs) · [Comparateur des interventions](../../scripts/unified/operation-control.mjs) · [17 univers](evidence/U564b-operations.json) et [détail](evidence/U564b-operations.json.gz) · [Diagnostic](evidence/U564c-operations.json) et [détail](evidence/U564c-operations.json.gz) · [Tests](../../tests/unified/changed-operation.test.mjs)
+
+Sur chaque emplacement et sous le même geste B, comparer les substitutions observées avant et après A. Deux absences de changement sont identiques, même si A avait changé la matière. Un effet peut apparaître, disparaître ou changer de contenu. Distinguer les effets dans la portion modifiée par A et en dehors. Vérifier quelles différences persistent indistinctement sous toutes les directions, ce qui reste compatible avec une évolution spontanée.
+
+Sur 737 suites admises U560, la comparaison de déplacement cesse de donner une différence dans 542 cas. Une différence de transformation sélective selon la direction est pourtant disponible dès le départ dans 527 de ces 542 cas. Pour les **47 témoins différés qui réagissaient de façon identique sous toutes les directions immédiates**, le déplacement réellement entrepris modifie déjà une autre portion de l'image de manière sélective dans les 47 cas. Le lecteur demandait la preuve au mauvais endroit. Sur 72 décalages mesurés, le premier effet hors de la zone modifiée coïncide 71 fois avec le premier retard dommageable. La réponse constante « dès le premier geste » donne déjà 70 bonnes réponses. Le gain de précision sur le délai est donc très limité.
+
+**Coût et reproduction.** Hors rejeu initial de 524 gestes, les essais directionnels demandent 2 482 commandes. Les 196 omissions vérifiées en quatre groupes coûtent 71 448 commandes, dont 53 563 de reconstruction et 15 789 sur les variantes. Une première tentative d'annulation à chaque pas des longues suites a été remplacée par des reconstructions après la mesure directionnelle. Son travail partiel sans reçu est exclu des coûts certifiés. `diagnostic-preparations.mjs <laboratoire> <groupe>` pour les groupes 0 à 3 avec le parcours U552f, puis `diagnostic-effects.mjs <laboratoire> --save`. Exécuter `operation-control.mjs <laboratoire> --save` avec et sans `--diagnostic`. La référence reste U447z.

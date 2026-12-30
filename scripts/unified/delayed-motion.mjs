@@ -12,6 +12,7 @@ const only=(t,s)=>s?.kinds.get(t.kind)?.length===1?s.kinds.get(t.kind)[0]:undefi
 const same=(t,u)=>t.signature===u?.signature;
 const moved=v=>v.some(Boolean);
 const along=(d,[x,y])=>{
+  if(!unit[d])return false;
   const [i,j]=unit[d];
   return x*j===y*i&&x*i+y*j>0;
 };

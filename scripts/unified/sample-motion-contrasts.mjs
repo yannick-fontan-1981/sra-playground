@@ -68,7 +68,7 @@ export function verify(row,tasks,sample,data){
   assert.equal(data.costs.paid,row.steps.length+data.costs.repeated+data.costs.attempted+refs.size-summary.references);
   return summary;
 }
-async function measure(row,tasks){
+export async function measure(row,tasks){
   const h=dispatcher(row.seed),b=bench(h,row),entries=[],queue=new Map(tasks.inputs);
   try{
     let state=await b.prefix(0);
