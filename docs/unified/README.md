@@ -13702,3 +13702,17 @@ Relecture chronologique des [décisions](evidence/U419a-plans.json) et des [25 s
 Trois privations expérimentales de compétences sur les professeurs donnent 107 niveaux gagnés et 27 derniers niveaux inachevés. Le calcul de l’alerte utilise le passé, la proposition et le cadre public avant le geste. Seul le bilan utilise la fin de l’épisode. Quand le pilote explore encore, une réapparition après avoir quitté une situation, hors retour explicite et hors raccourcissement du plan, signale 25/27 impasses et 0/507 succès. La condition `released` exige une inspection antérieure et une première carence de preuve, puis une nouvelle visite à examiner pendant la recherche. Elle signale 26/27 impasses (12/12, 13/13, 1/2), dont 20 avant la moitié, et 0/507 succès. Il reste alors 1 650 gestes exécutés sur les parcours signalés.
 
 Sélection rétrospective sur ces mêmes données, avec récurrence de professeurs et versions historiques différentes entre cohortes. Aucune indépendance statistique postulée. À vérifier sur d’autres transformations, puis en ligne en mesurant l’effet des décisions qui remplacent réellement une proposition. Aucun changement du pilote de référence.
+
+### U419c · Faux positifs hors des conditions de sélection
+
+[Relecture](evidence/U419c-transfer.json) des deux règles fixées en U419b sur des conditions laissées de côté, avec les mêmes identités autorisées. Les colonnes comptent des épisodes, y compris les répétitions entre versions.
+
+| Source | Niveaux franchis | Inachevés | Alerte différée, franchis / inachevés | Au moins une des alertes, franchis / inachevés |
+|---|---:|---:|---:|---:|
+| Vue tournée et recolorée, référence | 400 | 0 | 2 / 0 | 2 / 0 |
+| Commandes permutées, référence | 295 | 16 | 9 / 10 | 10 / 14 |
+| Mêmes commandes, réancrage | 348 | 9 | 11 / 5 | 11 / 6 |
+| Autre permutation, réancrage | 336 | 12 | 9 / 9 | 9 / 9 |
+| Autre intervention native | 394 | 1 | 0 / 0 | 0 / 0 |
+
+L’alerte différée signale 24/38 impasses et 31/1 773 succès. Les deux réunies en signalent 29/38 et 32/1 773. Une exploration qui finit par réussir peut donc déclencher une alerte. L’alerte justifie de comparer des propositions. Chaque proposition doit encore démontrer son intérêt et respecter une préparation en cours. Les résultats sont rétrospectifs, conditionnés à ces expériences, sans consultation des échecs du panel masqué.

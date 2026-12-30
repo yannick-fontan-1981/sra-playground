@@ -51,10 +51,13 @@ export function recover(r){
 }
 export function approvedRuns(root,example){
   assert(Object.hasOwn(examples,example));
-  const [study,suffix,size]=examples[example],p='counted-factored'+suffix;
-  const base=join(root,study),dir=join(base,'native',p);
+  return loadApproved(root,...examples[example]);
+}
+export function loadApproved(root,study,suffix,size,view='native'){
+  const p='counted-factored'+suffix;
+  const base=join(root,study),dir=join(base,view,p);
   const archive=read(join(dir,'panel.json.gz')),proof=read(join(dir,'checked.json.gz'));
-  assert.equal(archive.manifest.policy,p);assert.equal(archive.manifest.view,'native');
+  assert.equal(archive.manifest.policy,p);assert.equal(archive.manifest.view,view);
   const controls=archive.rows.map(r=>r.code);
   assert.equal(controls.length,size);
   assert(controls.every(k=>successes.includes(k)));assert.equal(new Set(controls).size,size);
@@ -62,7 +65,7 @@ export function approvedRuns(root,example){
   assert.equal(proof.executed,archive.summary.gestures);assert.equal(proof.steps,proof.executed);
   const runs=[];
   for(const row of archive.rows){
-    const data=read(pathFor(base,p,'native',row.code));
+    const data=read(pathFor(base,p,view,row.code));
     const run=inspect(data,archive.manifest),verification=proof.runs.find(t=>t.code===row.code);
     for(const field of ['hash','source','receipt','audit'])assert.equal(run[field],row[field]);
     assert.equal(verification.hash,row.hash);assert.equal(verification.won,row.won);
