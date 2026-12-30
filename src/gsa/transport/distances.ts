@@ -134,12 +134,32 @@ export function exactDistances(
   reverse: boolean,
   player?: number,
   sides = new Sides(w),
+  reachable?: ReadonlySet<number>,
 ) {
   const dist = new Int32Array(w.size).fill(-1);
   for (const p of sites)
-    for (const v of sides.routes(p, player, reverse))
+    for (const v of sides.routes(p, player, reverse)) {
+      if (reachable && !reachable.has(v.site * w.size + v.anchor)) continue;
       if (dist[v.site] === -1 || v.distance < dist[v.site]!) dist[v.site] = v.distance;
+    }
   return dist;
+}
+
+/** A forward search can only visit an item from a side reachable from
+ * one of the initial items. With all other items removed, this set is
+ * closed under pushes. Intersect the inverse flood before minimizing
+ * over sides. A packing planner starting at an arbitrary placement
+ * still needs the unrestricted distances. */
+export function forwardAssignment(w: World, targets: readonly number[], exact: boolean) {
+  if (!exact || !w.start.boxes.length) return assignment(w, targets, true);
+  const { boxes, player } = w.start;
+  const sides = new Sides(w);
+  const reachable = new Set<number>();
+  const seeds = boxes.slice(1).map((site) => ({ site, anchor: player }));
+  for (const v of sides.routes(boxes[0]!, player, false, undefined, false, seeds))
+    reachable.add(v.site * w.size + v.anchor);
+  const maps = targets.map((p) => exactDistances(w, [p], true, undefined, sides, reachable));
+  return assignmentFromMaps(w, targets, maps);
 }
 
 /** Maximum matching, including a Hall witness when matching fails.
@@ -187,6 +207,10 @@ export function assignment(
   const maps = targets.map((t) =>
     sides ? exactDistances(w, [t], towards, stance, sides) : relaxedDistances(w, [t], towards),
   );
+  return assignmentFromMaps(w, targets, maps);
+}
+
+function assignmentFromMaps(w: World, targets: readonly number[], maps: Int32Array[]) {
   const choices = Array.from({ length: w.size }, (_, x) =>
     maps.map((_, i) => i).filter((i) => maps[i]![x]! >= 0),
   );

@@ -3,7 +3,7 @@ import type { State } from '../push-step.ts';
 import { Walk, type World } from './world.ts';
 import type { Run } from './run.ts';
 import { Routes, replaced, type RouteEnd } from './routes.ts';
-import { assignment, relaxedDistances } from './distances.ts';
+import { forwardAssignment, relaxedDistances } from './distances.ts';
 import { Rooms, Hotspots, regions } from './rooms.ts';
 import { EventZones } from './event-zones.ts';
 import { Hall } from './hall.ts';
@@ -32,7 +32,7 @@ export class EventPolicy {
   readonly zones?: EventZones;
   readonly hall?: Hall;
   readonly rooms: Rooms;
-  readonly prices: ReturnType<typeof assignment>;
+  readonly prices: ReturnType<typeof forwardAssignment>;
   readonly checks: Checks;
   readonly hot: Hotspots;
   readonly routes: Routes;
@@ -44,7 +44,7 @@ export class EventPolicy {
     this.w = w;
     this.plan = plan;
     this.rooms = new Rooms(w);
-    this.prices = assignment(w, w.goals, true, cfg['exact-reach']);
+    this.prices = forwardAssignment(w, w.goals, cfg['exact-reach']);
     this.dist = this.prices.nearest;
     this.hot = new Hotspots(
       w,

@@ -3,6 +3,8 @@ import test from 'node:test';
 import { readCollection, readGrid, encodeRoute, decodeRoute } from '../src/gsa/transport/collection.ts';
 import { World, replay, observeGraph } from '../src/gsa/transport/world.ts';
 import { readOptions, resolveOptions, engineShares } from '../src/gsa/transport/options.ts';
+import { assignment, forwardAssignment } from '../src/gsa/transport/distances.ts';
+import { seededRank } from '../src/gsa/transport/frontier.ts';
 import { board } from '../src/games/pico/board.ts';
 import { boards } from '../src/games/pico/levels.ts';
 
@@ -91,4 +93,49 @@ test('Explicit options override bundles. Historical names and gated shares remai
   assert.ok(lanes.has('factor'));
   assert.throws(() => readOptions(['-nonsense']));
   assert.throws(() => resolveOptions({ nodes: 3.2 }));
+});
+
+test('Exact push distances intersect both floods on operator side before reducing to a site', () => {
+  const edges = Array.from({ length: 7 }, (_, i) => [i === 6 ? -1 : i + 1, i - 1]);
+  const graph = { edges, opposite: [1, 0], start: { player: 0, boxes: [3] }, goals: [2] };
+  const w = new World(graph, false);
+  // A planner free to choose either starting side can push left.
+  assert.equal(assignment(w, w.goals, true, true).nearest[3], 1);
+  assert.equal(forwardAssignment(w, w.goals, false).nearest[3], 1);
+  // The real operator can only push right.
+  assert.equal(forwardAssignment(w, w.goals, true).nearest[3], -1);
+  assert.equal(forwardAssignment(w, [5], true).nearest[3], 2);
+  const flipped = new World({ ...graph, start: { player: 6, boxes: [3] } }, false);
+  assert.equal(forwardAssignment(flipped, w.goals, true).nearest[3], 1);
+  // Include side states from the second item and preserve a goal already reached.
+  const pair = new World({ ...graph, start: { player: 3, boxes: [1, 4] }, goals: [0, 5] }, false);
+  assert.deepEqual([...forwardAssignment(pair, pair.goals, true).nearest], [0, 1, -1, -1, 1, 0, -1]);
+});
+
+test('Diagonal switches, durations and 64-bit tie seeds survive the command interface', () => {
+  const opts = readOptions([
+    '-diag-dead',
+    '-seed=0xffff_ffff_ffff_ffff',
+    '-retarget-slice',
+    '1s4μs',
+    'file.xsb',
+  ]);
+  assert.deepEqual(opts.rest, ['file.xsb']);
+  const cfg = resolveOptions(opts.values);
+  assert.equal(cfg['diag-dead'], 'true');
+  assert.equal(cfg.seed, 18446744073709551615n);
+  assert.notDeepEqual(seededRank(cfg.seed, 1), seededRank(0, 1));
+  assert.equal(cfg['retarget-slice'], 1000.004);
+  for (const [v, expected] of [
+    ['all', 'true'],
+    ['off', 'false'],
+    ['T', 'true'],
+    ['0', 'false'],
+    ['target', 'target'],
+  ])
+    assert.equal(readOptions(['-diag-dead=' + v]).values['diag-dead'], expected);
+  assert.equal(readOptions(['-diag-dead', 'target']).values['diag-dead'], 'target');
+  for (const seed of ['-1', '18446744073709551616', '1.1', '0xff_'])
+    assert.throws(() => readOptions(['-seed=' + seed]));
+  assert.throws(() => resolveOptions({ seed: -1n }));
 });
