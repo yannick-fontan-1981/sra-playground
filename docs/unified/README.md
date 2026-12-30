@@ -17281,3 +17281,23 @@ U585 associe une opération et un effet local. U588 demande ce qu'on pourrait vo
 [Verdict agrégé](evidence/U587w-verdict.json) · [Comparateur des quatre conditions](../../scripts/unified/crossed-transport.mjs) · [Tests](../../tests/unified/crossed-transport.test.mjs).
 
 Sur la source gelée `53813e54e` incluant HT15, l'édition témoin `creditagreement` reproduit l'empreinte des scores **et** celle des trajectoires de U447z. Les 138 jeux ont été examinés et les 16 541 gestes rejoués, avec 27 annulations et cinq réinitialisations. Le bilan est de 62 jeux terminés, 455 niveaux sur 931 et aucune variation individuelle de score. Les contrôles vérifient également le sens des interactions et refusent des comparaisons de sources différentes. Aucun effet du transport actif ne peut être déduit de ce contrôle seul.
+
+<a id="diagnostic-u588"></a>
+### U588m · La différence entre provoquer un changement et résoudre une contrainte
+
+[Six passages, décisions et résultats](evidence/U588m-diagnostic.json.gz) · [Comparateur et vérification des budgets, mémoires et rejeux](../../scripts/unified/cohort-diagnostic.mjs) · [Pilote gelé](https://github.com/yannick-fontan-1981/sra-playground/commit/76dd1e0c6e9ab1b5960c19c33ac8937e7396248e).
+
+| Condition | DNOI | FT09 | RLAI | RSRV | SYME | Niveaux | Gestes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Témoin intact | 6 | 6 | 6 | 6 | 6 | 30 | 246 |
+| Nomination de réconciliation suspendue | 0 | 0 | 3 | 1 | 0 | 4 | 432 |
+| Même suspension, étude passive | 0 | 0 | 3 | 1 | 0 | 4 | 432 |
+| Même suspension, essai initial par hypothèse | 0 | 0 | 1 | 4 | 0 | 5 | 429 |
+| Même suspension, vérification et poursuite | 3 | 0 | 1 | 4 | 3 | 11 | 482 |
+| Portefeuille intact avec poursuite autorisée | 6 | 6 | 6 | 6 | 6 | 30 | 246 |
+
+Les 2 267 gestes sont rejoués. Les 719 tests ciblés passent. L'étude passive restitue les trajectoires du témoin perturbé. Dans le portefeuille intact, aucun geste de cette hypothèse n'a supplanté un plan et les cinq trajectoires sont inchangées.
+
+Sur les admissions dégradées, neuf niveaux sont récupérés et deux perdus. La poursuite proprement dite apporte **six niveaux** pour 53 gestes supplémentaires face au premier essai, trois sur DNOI et trois sur SYME. Les deux jeux présentent 77 effets intermédiaires corroborés. Quatre clôtures locales sans victoire réfutent la suffisance du but. Les trois niveaux supplémentaires de RSRV et les deux niveaux perdus sur RLAI viennent déjà du premier essai. Aucun des effets intermédiaires prévus n'est validé dans ces deux cas. Attribuer le gain de RSRV à une compréhension du mécanisme serait injustifié.
+
+Les trois derniers jeux du tableau ont été réservés pour cette comparaison après examen des parcours historiques. Ce sont des admissions connues. Aucun nouveau jeu gagné. Pour reproduire sur une révision contenant le comparateur, utiliser `node scripts/unified/cohort-diagnostic.mjs <répertoire-vide> <résultat.json.gz> --run`. Conserver le même pilote pour toutes les conditions. Sur la révision gelée, le script de comparaison peut être copié à part dans `scripts/unified` sans changer le pilote.
