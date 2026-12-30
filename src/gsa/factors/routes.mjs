@@ -293,7 +293,7 @@ function coverage(g){
 // detour. Estimate the cost of the unsatisfied prerequisites first.
 // This affects expansion order only. Every proposed route still has
 // to satisfy the same transition function and the same budget.
-function estimateTravel(g,s,rules,weights,factor,latent){
+export function estimateTravel(g,s,rules,weights,factor,latent){
   if(weights.chains.length)return weights.formation;
   const shared=s.agents.length>1?teams(g):null;
   const supports=shared&&missingSupports(g,s,rules);

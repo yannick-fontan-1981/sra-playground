@@ -34,7 +34,12 @@ const retention={
   urgent: {defer:false,separate:true,calibrate:true,rebind:true,carry:true},
   plain: {defer:true,separate:false,calibrate:false,rebind:false,carry:true,noProbe:true}
 };
-export const studies={controls,layers,retention};
+const composition={
+  optimistic: {defer:true,separate:true,calibrate:true,rebind:true,carry:true,noProbe:true,compose:true},
+  backup: {defer:true,separate:true,calibrate:true,rebind:true,carry:true,noProbe:true,reserveComposition:true},
+  inquiry: {defer:true,separate:true,calibrate:true,rebind:true,carry:true,reserveComposition:true}
+};
+export const studies={controls,layers,retention,composition};
 
 export async function isolate(code,options){
   assert(cohort.includes(code));
