@@ -12,7 +12,7 @@ import {obligations} from './scope-study.mjs';
 import {opKey} from './effects.mjs';
 import {verifyContinuation} from '../verified-continuation.ts';
 
-export const obligationFields='started examples inherited regular guarded passive agreed overruled acted paid proposed plans simulated checked begun reconsidered changed shared wrong correct span failures unknown verified early completed insufficient invalid capped cycles lost transferred renewed diverted learned'.split(' ');
+export const obligationFields='started examples inherited regular guarded passive agreed overruled acted paid proposed plans simulated checked begun reconsidered changed shared wrong correct span failures unknown verified early completed insufficient invalid capped cycles lost transferred renewed diverted learned constructed reviews attempts avoided transitions'.split(' ');
 export const obligationCounts=()=>Object.fromEntries(obligationFields.map(k=>[k,0]));
 const limit=32,rounds=64;
 const options={capacityLaws:true};
@@ -46,7 +46,7 @@ export function letters(values,allowed,history){
 
 // Check that every step is still compatible with the commitments, even
 // where a previous edit made a different requirement temporarily false.
-export function continuation(g,proposal,left){
+export function continuation(g,proposal,left,counts){
   const {values,allowed,history}=g;
   const {masks,path}=proposal;
   if(!path?.length||!masks||path.length>limit)return;
@@ -54,6 +54,7 @@ export function continuation(g,proposal,left){
   const projected=[],used=new Set();
   let conjectures=0;
   const simulation=verifyContinuation(values,path,left,(state,index)=>{
+    if(counts)counts.transitions++;
     const scope=masks[index],k=stateKey(state,index);
     if(!scope?.length||used.has(k)||g.visited?.has(k))return;
     used.add(k);
@@ -100,13 +101,14 @@ export function deriveIssue(s,prior,examples=true,metrics=obligationCounts()){
 }
 
 const typical=(g,v)=>g.history.samples.some(t=>t.variable===v);
-export function intervention(g,left,avoid,{revise=true,reuse=true}={},m=obligationCounts()){
+export function intervention(g,left,avoid,{revise=true,reuse=true,bypass=false}={},m=obligationCounts()){
   function feasible(i){return i!=null&&!avoid(access(g,i))&&!g.visited.has(stateKey(g.values,i))}
   let selected,proof;
   function inspect(plan){
     if(!plan||!feasible(plan.index))return;
     if(plan.path?.length>limit){m.capped++;return}
-    const predicted=continuation(g,plan,left);
+    if(!bypass){m.reviews++;m.attempts+=plan.path?.length??0}
+    const predicted=bypass?undefined:continuation(g,plan,left,m);
     if(predicted){
       m.simulated+=predicted.spent;
       if(!proof||predicted.spent<proof.spent){
@@ -114,7 +116,7 @@ export function intervention(g,left,avoid,{revise=true,reuse=true}={},m=obligati
       }
     }else if(!selected)selected=plan;
   }
-  if(reuse&&g.suffix?.path.length){
+  if(reuse&&!bypass&&g.suffix?.path.length){
     const t=g.suffix,i=t.path[0];
     m.checked++;
     inspect({...t,index:i,scope:t.masks[i],prediction:t.projected[0]});
@@ -122,6 +124,7 @@ export function intervention(g,left,avoid,{revise=true,reuse=true}={},m=obligati
     else{selected=proof=undefined;m.lost++}
   }
   if(!proof){
+    m.constructed++;
     const offered=proposeInterventions(g.values,g.allowed,g.signals,g.history,options);
     if(offered){
       if(!feasible(offered.index)&&offered.path.length>1){
@@ -139,6 +142,7 @@ export function intervention(g,left,avoid,{revise=true,reuse=true}={},m=obligati
       }
     }
   }
+  if(proof&&g.suffix&&selected?.projected===g.suffix.projected)m.avoided++;
   if(!selected)return;
   const {index,scope}=selected;
   const prediction=proof?.projected[0]??selected.prediction??

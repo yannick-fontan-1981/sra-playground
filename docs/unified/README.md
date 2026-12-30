@@ -17354,3 +17354,14 @@ Le moteur contrôle le suffixe conditionnel avec `verifyContinuation` de HT. Il 
 **Sonde ouverte avec nomination suspendue.** FT09 et SYME retrouvent 6/6, en 75 et 78 gestes. Une première variante s'arrêtait à 4/6 sur DNOI. Sur une occasion où le geste final différait du geste attendu, la réception de l'autre intervention permet de garder la question ouverte. DNOI retrouve 6/6 en 61 gestes. 214 gestes rejoués sur ces trois admissions avec partage. Sur FT09, 32 suites ont été revalidées. La comparaison sans réutilisation est nécessaire avant de lui attribuer une économie ou un gain.
 
 Cette expérience réutilise des représentations communes encore disponibles pendant la suspension. Elle ne démontre ni que tous leurs éléments ont été appris en jeu ni que les trois résolutions sont nouvelles. Pour comparer les bras dans un checkout propre, lancer `node scripts/unified/cohort-diagnostic.mjs <racine-vide> <rapport.json.gz> docs/unified/evidence/U590a-arms.json --run`. Garder les conditions dégradées hors du tableau de qualification des jeux.
+
+<a id="causalite-u591"></a>
+### U591e · Distinguer vérification de la suite, économie de recherche et partage
+
+[Critères fixés avant l'essai](evidence/U591a-protocol.json) · [Configurations](evidence/U591a-arms.json).
+
+Il y a trois questions différentes. Un autre raisonnement peut-il enseigner quelque chose en agissant ? La reprise d'une suite évite-t-elle une reconstruction ? Le simple fait de vérifier la suite change-t-il une décision utile ? Le nouveau contrôle `relationalunverified` retire la vérification des suites dans cette procédure tout en gardant les mêmes propositions et la même réception des observations. Il n'autorise donc aucune réutilisation. Comparer directement à `relationalrebuild` qui vérifie mais reconstruit. Les contrôles de sécurité de l'environnement et le rejeu final restent intacts.
+
+Le compteur `constructed` dénombre les appels de construction initiale ou de reconstruction. `reviews` compte les contrôles, `attempts` leurs longueurs proposées, `transitions` les transitions réellement examinées, y compris les refus, et `avoided` les constructions évitées. Les mesures de durée portent sur le calcul complet de chaque pilote.
+
+L'édition `relationalhandover` combine ces hypothèses avec `sharedrecovery`. Le retrait des options restitue exactement la configuration parente. Elle reste distincte de U447z. Pour reproduire le diagnostic sur les cinq admissions, lancer `node scripts/unified/cohort-diagnostic.mjs <racine-vide> <résultat.json.gz> docs/unified/evidence/U591a-arms.json --run`. L'essai autonome sur les 138 jeux conserve toutes les compétences et leurs propositions.

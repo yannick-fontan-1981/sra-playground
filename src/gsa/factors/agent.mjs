@@ -408,6 +408,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    bypassCheck:!!checkpoint.bypassCheck&&!cut.includes('bypasscheck'),
     shareEdits:!!checkpoint.shareEdits&&!cut.includes('shareedits'),
     readObligation:!!checkpoint.readObligation&&!cut.includes('readobligation'),
     useObligation:!!checkpoint.useObligation&&!cut.includes('useobligation'),
@@ -848,7 +849,8 @@ export class Reasoner{
       counts:this.stats.creditAgreement=agreementCounts(),weights:contributions,
       confirm:options.checkContribution,apply:options.applyCredit});
     if(options.readObligation)this.cohort=new RelationalPurpose(this.stats.jointPurpose=obligationCounts(),
-      {active:options.useObligation,examples:options.testExamples,revise:options.updateScope,reuse:options.resumeEffects,listen:options.shareEdits});
+      {active:options.useObligation,examples:options.testExamples,revise:options.updateScope,reuse:options.resumeEffects,listen:options.shareEdits,
+        bypass:options.bypassCheck});
     else if(options.studyPeers)this.cohort=new PeerPurpose(this.stats.peerPurpose=peerPurposeCounts(),
       {active:options.applyPeers,continueAfter:options.continuePeers});
     else if(options.studyCohort)this.cohort=new CohortPurpose(this.stats.cohortPurpose=cohortCounts(),

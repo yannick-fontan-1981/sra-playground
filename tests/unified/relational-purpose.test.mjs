@@ -95,3 +95,25 @@ test('Each proposed use of common knowledge has a separate withdrawal',()=>{
   assert.deepEqual(configuration(all+'withoutreadobligationuseobligationtestexamplesupdatescoperesumeeffectsshareedits'),
     configuration('factoredcreditagreement'));
 });
+
+test('An approved continuation saves a reconstruction, and verification can be removed alone',()=>{
+  const g=issue(),p=continuation(g,projected,2);
+  g.suffix=p;
+  for(const [options,checks,built,saved]of [
+    [{},1,0,1],[{reuse:false},1,1,0],[{bypass:true},0,1,0]
+  ]){
+    const m=obligationCounts();
+    const plan=intervention(g,2,()=>false,options,m);
+    assert(plan);
+    assert.equal(m.reviews,checks);
+    assert.equal(m.constructed,built);
+    assert.equal(m.avoided,saved);
+    if(saved){assert.equal(m.transitions,2);assert.equal(plan.proof.spent,2)}
+    if(options.bypass){assert.equal(m.transitions,0);assert(!plan.proof)}
+  }
+  const full=configuration('factoredrelationalhandover');
+  const normal=configuration('factoredsharedrecovery');
+  assert.deepEqual(configuration('factoredrelationalhandoverwithoutreadobligationuseobligationtestexamplesupdatescoperesumeeffectsshareedits'),normal);
+  assert.deepEqual(configuration('factoredrelationalunverifiedwithoutbypasscheck'),configuration('factoredrelationalexchange'));
+  assert(full.shareEdits&&full.resumeEffects&&full.exclusive&&full.continueDistribution);
+});

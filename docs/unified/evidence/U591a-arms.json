@@ -1,0 +1,32 @@
+[
+  {
+    "tag": "U591g",
+    "mode": "neither",
+    "policy": "counted-factoredrelationalfreshwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U591h",
+    "mode": "sharing",
+    "policy": "counted-factoredrelationalrebuildwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U591i",
+    "mode": "reuse",
+    "policy": "counted-factoredrelationalclosurewithoutnominationreconciliation"
+  },
+  {
+    "tag": "U591j",
+    "mode": "both",
+    "policy": "counted-factoredrelationalexchangewithoutnominationreconciliation"
+  },
+  {
+    "tag": "U591k",
+    "mode": "withoutContinuations",
+    "policy": "counted-factoredrelationalunverifiedwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U591l",
+    "mode": "full",
+    "policy": "counted-factoredrelationalhandover"
+  }
+]
