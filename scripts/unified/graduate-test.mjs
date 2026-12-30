@@ -64,6 +64,7 @@ export function codeAudit(cwd,sha,modules){
 // per-case trace. Names, nested values and vector counters cannot be
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
+  ['returnDelay','returnDelay','scheduled approached arrived stale forbidden expired checked peak accepted rejected'],
   ['returnLaw','returnLaw','considered checks peak cut sensitive added removed closed unresolved declined retained'],
   ['functionalReturn','functionalReturn','questions original offers answers projected branches reused refused damaged cyclic stale joined substituted sufficient reduced limits peak routes unqualified capped alternatives installed chosen changed verified denied continued credits'],
   ['possibleRefusal','possibleRefusal','questioned refuted ambiguous detours robust alternatives forecasts predicted changes attempts charged declined exhausted observations contradicted continued recomputed'],
@@ -239,7 +240,7 @@ export function aggregateOnly(rows,expected){
         const v=record[name];
         assert(Number.isSafeInteger(v)&&v>=0);
         const maximum=target==='demand'&&(name==='peak'||name==='maxAuxiliary')||
-          (target==='functionalReturn'||target==='returnLaw')&&name==='peak';
+          (target==='functionalReturn'||target==='returnLaw'||target==='returnDelay')&&name==='peak';
         sum=maximum?Math.max(sum,v):sum+v;
       }
       assert(Number.isSafeInteger(sum));

@@ -17068,3 +17068,17 @@ Le traitement `returnproof` écarte le changement si une loi incompatible avec s
 Les 1 150 gestes des trois parcours actifs ont été vérifiés en natif. 1 048 prévisions supplémentaires pour sept plans dont six sensibles à une incertitude. Maximum 480, aucune coupure. Deux refus, tous deux sur SS08. Au deuxième niveau la poussée simple contredit le déplacement prévu à l'indice 15 du nouveau plan. Le premier niveau révèle une limite. Plusieurs hypothèses encore plausibles à la proposition ont conduit à perdre aussi un raccourci valide de deux gestes. Les autres admissions conservent les trajectoires de U576e et leurs deux contradictions plus tardives. Il s'agit du premier essai local avec empreinte enregistrée avant archivage de la source. Les 644 contrôles ciblés passent. Aucun gain de jeu constaté.
 
 **Question suivante.** Lorsque les deux futurs commencent à l'identique, différer le choix jusqu'à la première commande distincte. Évaluer les hypothèses encore possibles après les retours communs. Vérifier le nouvel état, les deux prévisions, le coût restant et le droit d'engager la nouvelle action avant de trancher.
+
+<a id="masque-u575"></a>
+### U575z · Détour sous le masque
+
+Sur les [138 jeux et leurs rejeux](evidence/U575z-verdict.json), `needcontrast` figé à 940013161 atteint 62 jeux et 455 niveaux, 16 537 gestes, 27 annulations et cinq réinitialisations. Aucun jeu ni niveau gagné ou perdu par rapport à U447z. Un seul changement par la comparaison des refus, déjà observé sur le diagnostic public M0R0. L'économie des quatre gestes est entièrement expliquée par ce cas. Aucun transfert indépendant. U447z reste le témoin.
+
+<a id="attente-u579"></a>
+## U579 · Que gagne-t-on à différer un choix ?
+
+[Comparaison](evidence/U579a-diagnostic.json.gz) · [Code](../../src/gsa/factors/deferred-return.mjs) · [Tests](../../tests/unified/deferred-return.test.mjs). Conserver les deux possibilités tant que la séquence est commune et vérifier à nouveau le droit d'agir, l'état reçu, les gestes restants et les deux trajectoires avant de comparer les hypothèses au point de divergence. Le retour invalide une décision suspendue et ne rembourse pas le calcul.
+
+**Verdict négatif.** Les sept décisions suspendues reviennent à échéance. Les mêmes cinq sont acceptées et deux écartées. Les trois empreintes de trajectoires restent identiques à U578b, 24 niveaux et 1 150 gestes vérifiés. 474 transitions de revalidation de plus que U578b, autant de contrôles des lois concurrentes. Les faits qui permettraient de faire un choix différent ne sont pas apparus dans l'intervalle commun. 647 tests passent. La variante reste expérimentale. L'examen immédiat est moins coûteux ici. Rejouer les trois admissions sélectionnées de U578 avec la politique `counted-factoredreturndue` et vérifier par `node scripts/unified/resumption-controls.mjs <sortie.json.gz> <parcours>`.
+
+**Suite.** Le [protocole U580a](evidence/U580a-protocol.json) sépare le rôle recherché de la condition qui rend son emploi opportun. Le niveau courant doit rester inconnu lors de la formulation de cette distinction. Les effets des interventions non essayées restent à vérifier séparément.

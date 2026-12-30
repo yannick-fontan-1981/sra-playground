@@ -402,6 +402,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    deferReturn:!!checkpoint.deferReturn&&!cut.includes('deferreturn'),
     verifyReturn:!!checkpoint.verifyReturn&&!cut.includes('verifyreturn'),
     recordReturn:!!checkpoint.recordReturn&&!cut.includes('recordreturn'),
     unanimousReturn:!!checkpoint.unanimousReturn&&!cut.includes('unanimousreturn'),
@@ -972,6 +973,7 @@ export class Reasoner{
     if(this.inferences?.contingencies)this.stats.contingencies=this.inferences.contingencies;
     if(this.inferences?.resumption)this.stats.functionalReturn=this.inferences.resumption.counts;
     if(this.inferences?.resumption?.comparisons)this.stats.returnLaw=this.inferences.resumption.comparisons;
+    if(this.inferences?.resumption?.delay)this.stats.returnDelay=this.inferences.resumption.delay;
     if(this.inferences?.unitCounts)this.stats.unitChecks=this.inferences.unitCounts;
     if(this.inferences?.partialCounts)this.stats.partialUnits=this.inferences.partialCounts;
     if(this.inferences?.contactExperiments)this.stats.contactExperiments=this.inferences.contactExperiments.counts;

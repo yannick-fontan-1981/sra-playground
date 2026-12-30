@@ -4,6 +4,7 @@
 //
 // identify must distinguish all variables read by project, offer and goal.
 // Commands are primitive tokens in this model, not coordinates from a game.
+import {postponementCounts,deferChange,revisit} from './deferred-return.mjs';
 import {assumptions,admitEdit,reviewStats} from './return-assumptions.mjs';
 export const constraints=Object.freeze({horizon:192,queriesPerLevel:6,predictions:4096,
   proposals:2048,depth:2,branches:12,changes:3});
@@ -166,6 +167,7 @@ export class ReturnStudy{
   constructor(options){
     this.options=options;
     if(options.verifyReturn)this.comparisons=reviewStats();
+    if(options.deferReturn&&this.comparisons)this.delay=postponementCounts();
     this.counts={...returnStats(),routes:0,unqualified:0,capped:0,alternatives:0,installed:0,
       chosen:0,changed:0,verified:0,denied:0,continued:0,credits:0};
     this.boundary();
@@ -179,7 +181,19 @@ export class ReturnStudy{
   consider(task){
     const {path,goal,remaining}=task;
     if(!path?.length)return;
-    if(this.routes.has(path))return this.describe(path);
+    if(this.routes.has(path)){
+      const pending=this.routes.get(path)?.pending;
+      if(!pending)return this.describe(path);
+      const r=revisit(task,pending,this.delay);
+      if(r.waiting)return {receipt:{waiting:true,index:r.index}};
+      if(!r.plan){
+        this.routes.set(path,null);return {receipt:{abandoned:r.cause,checked:r.checked}};
+      }
+      this.routes.set(path,null);
+      const response=this.adjudicate(task,r.plan,r.note);
+      this.delay[response.plan?'accepted':'rejected']++;
+      return response;
+    }
     this.routes.set(path,null);
     const counts=this.counts;
     counts.routes++;
@@ -193,6 +207,17 @@ export class ReturnStudy{
     const {note,plan}=proposed??{};
     if(!plan)return note?{receipt:{note}}:undefined;
     counts.alternatives++;
+    const pending=this.delay&&deferChange(task,plan,note);
+    if(pending){
+      this.delay.scheduled++;
+      this.routes.set(path,{pending});
+      return {receipt:{waiting:true,index:0,until:pending.at,
+        candidate:{saved:note.saved,was:note.was,now:note.now,checks:note.cost}}};
+    }
+    return this.adjudicate(task,plan,note);
+  }
+  adjudicate(task,plan,note){
+    const {path}=task,counts=this.counts;
     let qualified=true;
     if(this.comparisons){
       note.review=assumptions(task,plan,this.comparisons);
@@ -201,7 +226,7 @@ export class ReturnStudy{
       if(!qualified)this.comparisons.declined++;
       else this.comparisons.retained++;
     }
-    const adopted=!this.options.resumeQuiet&&(qualified||this.options.recordReturn);
+    const adopted=!this.options.resumeQuiet&&(qualified||!!this.options.recordReturn);
     if(adopted)counts.installed++;
     const actual=adopted?plan:path;
     this.routes.set(actual,{note,adopted,size:actual.length});
@@ -209,7 +234,7 @@ export class ReturnStudy{
   }
   describe(path){
     const r=this.routes.get(path);
-    if(!r)return;
+    if(!r||r.pending)return;
     const index=r.size-path.length;
     return {receipt:{adopted:r.adopted,index,
       ...(index===0&&{note:r.note}),changed:r.adopted&&r.note.first===index}};

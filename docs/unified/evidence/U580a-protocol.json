@@ -1,0 +1,31 @@
+{
+  "question": "At a past credit, what distinguished the chosen role from its available alternatives, and what distinguished that occasion from observed earlier uses? Can these two open questions be answered independently?",
+  "source": "U577d, the 60 verified initial admissions only. At each point predict before reading the current action or credit. No prior from any other universe. Test unknown outcomes of distinct proposed actions with the native examiner after freezing the requests.",
+  "critical": "A difference from an unplayed option can only describe the intended role. It is not evidence that the other option would fail. Programmes that can describe their own history need to predict new endings.",
+  "arms": [
+    "Action role contrasts only",
+    "Event timing with no features from the whole scene",
+    "Global quantities, population changes and balances",
+    "Context shifted backwards within the observed prefix",
+    "No negative literals",
+    "No grouping of interchangeable terms"
+  ],
+  "cost": {
+    "representatives": 128,
+    "pastEpisodes": 12,
+    "uses": 160,
+    "vocabulary": 2048,
+    "profiles": 192,
+    "terms": 3,
+    "hypotheses": 32,
+    "refinements": 1024
+  },
+  "metrics": [
+    "coverage per prior credit",
+    "ambiguity and cutoff",
+    "premature alerts on actions actually taken",
+    "first unique candidate and native result on the same prefix",
+    "independent new game adjudication only after autonomous runs"
+  ],
+  "limitations": "The fitted diagnostic is not in a position to claim a new win. Historical ceiling U577e uses unrestricted formulas and training data alone."
+}
