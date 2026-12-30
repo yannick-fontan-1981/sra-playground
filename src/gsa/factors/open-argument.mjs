@@ -9,7 +9,10 @@ export const fields='seen point prior exhausted idle repeated ordinary protected
 export const argumentCounts=()=>Object.fromEntries(fields.split(' ').map(k=>[k,0]));
 const ordinary=t=>t?.command.p&&!t.route&&!t.course&&!t.agreement&&t.relation==='responseTo';
 export class OpenArgument{
-  constructor({counts=argumentCounts(),apply=false,early=false,query=false}={}){
+  constructor({counts=argumentCounts(),apply=false,early=false,query=false,
+    onlyRepresentatives=false,onlyExtensions=false}={}){
+    if(onlyRepresentatives&&onlyExtensions)throw Error('Incompatible support classes');
+    this.onlyRepresentatives=onlyRepresentatives;this.onlyExtensions=onlyExtensions;
     this.stats=counts;this.apply=apply;this.early=early;this.query=query;
     this.examples=new ArgumentMemory();
     this.boundary();
@@ -53,6 +56,8 @@ export class OpenArgument{
     const record=proof.get(opKey(choice));
     if(!exhausted&&!(record.preceding||record.role||record.following)){r.refused++;return}
     const novel=!record.forms.includes('common');
+    // Test the address domain without promoting a different runner-up.
+    if(novel?this.onlyRepresentatives:this.onlyExtensions){r.refused++;return}
     if(novel)r.outside++;
     r.selected++;
     if(!this.apply){r.dormant++;return}

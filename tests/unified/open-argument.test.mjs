@@ -62,3 +62,24 @@ test('no proposed operation is needed to investigate an unused operand at exhaus
   n.observe(s,t,false,true);
   assert.equal(n.stats.credited,1);assert.equal(n.stats.replaced,0);
 });
+
+test('the two support permissions divide the original decision without changing the requested address',()=>{
+  for(const rare of [false,true]){
+    const decide=options=>{
+      const {m,s}=stalled({apply:true,early:true,...options});
+      m.examples.offer=(_s,_menu,_prior,{explain})=>{
+        const a=point(1),b=point(7);
+        explain(a,{role:1,forms:rare?['neighbors']:['common','earlier']});
+        explain(b,{role:1,forms:rare?['common']:['neighbors']});
+        return [a,b];
+      };
+      const t=m.ask(s,[6],plan(3),4,()=>false);
+      if(!t){assert.equal(m.stats.selected,0);assert.equal(m.pending,undefined)}
+      return t?.p;
+    };
+    assert.deepEqual(decide({}),[1,3]);
+    assert.deepEqual(decide({onlyExtensions:true}),rare?[1,3]:undefined);
+    assert.deepEqual(decide({onlyRepresentatives:true}),rare?undefined:[1,3]);
+  }
+  assert.throws(()=>new OpenArgument({onlyExtensions:true,onlyRepresentatives:true}));
+});

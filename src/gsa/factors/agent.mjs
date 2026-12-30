@@ -390,6 +390,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    onlyRepresentatives:!!checkpoint.onlyRepresentatives&&!cut.includes('onlyrepresentatives'),
+    onlyExtensions:!!checkpoint.onlyExtensions&&!cut.includes('onlyextensions'),
     argumentStudy:!!checkpoint.argumentStudy&&!cut.includes('argumentstudy'),
     applyArguments:!!checkpoint.applyArguments&&!cut.includes('applyarguments'),
     expandArguments:!!checkpoint.expandArguments&&!cut.includes('expandarguments'),
@@ -712,7 +714,8 @@ export class Reasoner{
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
     if(options.argumentStudy)this.argument=new OpenArgument({counts:this.stats.arguments=argumentCounts(),
-      apply:options.applyArguments,early:options.expandArguments,query:options.linkArguments});
+      apply:options.applyArguments,early:options.expandArguments,query:options.linkArguments,
+      onlyRepresentatives:options.onlyRepresentatives,onlyExtensions:options.onlyExtensions});
     if(options.recallCredit)this.creditAgreement=new CreditAgreement({
       counts:this.stats.creditAgreement=agreementCounts(),weights:contributions,
       confirm:options.checkContribution,apply:options.applyCredit});
