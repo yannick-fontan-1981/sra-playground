@@ -11,9 +11,15 @@ export function closeLeaves<T>(
   const pending = [...vertices];
   for (const p of pending) {
     if (retain.has(p) || !remaining.has(p)) continue;
-    const adjacent = new Set<T>();
-    for (const q of neighbors(p)) if (q !== p && remaining.has(q)) adjacent.add(q);
-    if (adjacent.size > 1) continue;
+    // Count ports, including parallel edges. Even with one neighbour,
+    // a pair of opposite ports can exchange a load and its operator.
+    const adjacent: T[] = [];
+    for (const q of neighbors(p)) {
+      if (q === p || !remaining.has(q)) continue;
+      adjacent.push(q);
+      if (adjacent.length === 2) break;
+    }
+    if (adjacent.length > 1) continue;
     remaining.delete(p);
     for (const q of adjacent) pending.push(q);
   }
