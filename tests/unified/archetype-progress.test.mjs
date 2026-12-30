@@ -89,3 +89,17 @@ test('A recovered development level and a passive forecast have separate evidenc
   assert.deepEqual([t.baseline,t.change,t.renew,t.early,t.recovered,t.completed],[23,24,25,16,29,2]);
   assert.deepEqual([t.without,t.with,t.same,t.unchanged,t.learned,t.used],[1,23,270,7144,46,0]);
 });
+
+test('A public proposal is different from a missing model, a refusal and a matched return',async()=>{
+  const {roleEngagement}=await import('../../scripts/unified/archetype-progress.mjs');
+  const r=get('U612z-verdict.json');
+  assert.deepEqual(roleEngagement(r),{covered:9562,asked:6890,absent:6109,silent:774,
+    declined:0,used:7,confirmed:6,taught:111,ended:0});
+  assert.equal(r.baseline.unchanged,138);
+  assert.equal(r.footprint,get('U610z-verdict.json').footprint);
+  assert.notEqual(r.trajectory,get('U610z-verdict.json').trajectory);
+  assert.equal(r.source,'685ec2d1f32ea725c48c67af6a888b33f7982d02');
+  assert.throws(()=>roleEngagement({coupled:{...r.coupled,unavailable:6890}}));
+  assert.throws(()=>roleEngagement({coupled:{...r.coupled,approved:8}}));
+  assert.equal(roleEngagement({}),undefined);
+});

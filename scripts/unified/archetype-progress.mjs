@@ -126,6 +126,18 @@ export function conditionEvidence(){
     same:full.won,unchanged:full.gestures,learned:full.totals.contributed,used:full.totals.used};
 }
 
+export function roleEngagement(v){
+  const t=v.coupled;
+  if(!t||!Number.isSafeInteger(t.needed))return;
+  for(const k of ['opportunities','covered','needed','unavailable','offered','used','approved','contributed','foreign','goal','onPlan'])
+    assert(Number.isSafeInteger(t[k])&&t[k]>=0);
+  assert.equal(t.opportunities,t.covered+t.needed);
+  const silent=t.needed-t.unavailable-t.offered;
+  assert(silent>=0&&t.used<=t.offered&&t.approved<=t.used&&t.contributed<=t.foreign&&t.onPlan<=t.goal);
+  return {covered:t.covered,asked:t.needed,absent:t.unavailable,silent,
+    declined:t.offered-t.used,used:t.used,confirmed:t.approved,taught:t.contributed,ended:t.onPlan};
+}
+
 export function milestones(){
   const f=mobilization(record('U596z-verdict.json'));
   const [p,a]=record('U599p-development.json.gz').summaries;
@@ -145,6 +157,8 @@ export function render(tags){
   const anchor=record('U447z-verdict.json');
   const rows=tags.map(tag=>({tag,...aggregate(record(tag+'-verdict.json'),anchor)}));
   const last=rows.at(-1);
+  const use=roleEngagement(record(last.tag+'-verdict.json'));
+  const forecasts=record('U616b-forecasts.json.gz').results.beyond.mixed;
   const lineage=record('U576a-lineage.json.gz');
   const {base,extensions}=lineage;
   const tests=record('U448e-questions.json.gz');
@@ -177,11 +191,12 @@ export function render(tags){
     '|---|---|---|',
     '| [1. Modèles et principes](#filiation-u576) | '+tests.cards+' modèles et '+tests.cards+' principes recensés, '+Object.keys(tests.angles).length+' questions. Sur les '+base.M.links+' couples historiques, les fonctions de '+base.M.observedElsewhere+' modèles et '+base.P.observedElsewhere+' principes sont aussi appelées ailleurs dans le groupe étudié. | Pour '+base.dedicatedAtSourceAndElsewhere+' des '+base.dedicated+' couples à fonctions distinctes et propres, les deux sont appelées sur le jeu source et ensemble dans un autre. Quelle décision dépend des deux ? |',
     '| [2. Sous-objectif et reprise](#comparaison-u575) | M0R0, diagnostic ouvert, finit '+opened.won+'/6 en '+opened.count+' gestes au lieu de '+control.count+'. Sur le panel, la reprise économise '+number(-transport.effects.gestures.resumption)+' gestes. | Sur '+g.sample+' admissions déjà réussies, le [raisonnement isolé](#reprise-u614) progresse de '+c.baseline+' à '+c.recovered+' niveaux sur '+c.levels+', dont '+c.completed+' jeux complets. Le transfert indépendant reste à établir. |',
-    '| [3. Anticipation](#controle-u574) | '+saved.active.solved+'/'+saved.active.situations+' situations construites réservées réussies, '+saved.noRead.solved+' sans lecture, '+saved.immediate.solved+' en imposant une utilité immédiate. | '+saved.active.open+' situations restent ouvertes. Sur gestes imposés, '+c.predicted+' des '+c.missing+' effets manquants figurent [parmi les prévisions](#consequence-u613), parfois avec '+c.alternatives+' possibilités. Le retrait de '+number(c.skipped)+' simulations sur le parcours autonome laisse les gestes inchangés. |',
+    '| [3. Anticipation](#controle-u574) | '+saved.active.solved+'/'+saved.active.situations+' situations construites réservées réussies, '+saved.noRead.solved+' sans lecture, '+saved.immediate.solved+' en imposant une utilité immédiate. | '+saved.active.open+' situations restent ouvertes. Sur gestes imposés, '+c.predicted+' des '+c.missing+' effets manquants figurent [parmi les prévisions](#consequence-u613), parfois avec '+c.alternatives+' possibilités. Sur '+number(forecasts.events)+' [retours publics](#effets-u616), '+number(forecasts.hits)+' prévisions justes au-delà de la case visée sur '+number(forecasts.read)+' émises contre '+number(forecasts.last)+' en répétant le dernier effet. |',
     '| [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent '+diff+' gestes sur deux admissions. | Sur chacune des deux [palettes modifiées](#comparaison-u593), partir à la recherche de la cause donne '+measured('retained')+' niveaux sur 12, contre '+measured('retainedWait')+' en attendant un exemple. Dans [l’enquête sur les conditions](#experience-u613), reprendre après une découverte donne '+c.renew+' niveaux contre '+c.change+' sans reprise et '+c.early+' en enquêtant trop tôt. |',
     '| [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit '+(paired[0].won-challenge.results.totals.find(t=>t.key==='joint').won)+' niveaux sur la première palette. | Sur les '+total+' [jeux déjà réussis](#developpement-u599), une révision locale modifie '+changes+' trajectoires et économise '+reduction+' gestes. [U607z](#evaluation-u607) économise '+denial.saved+' gestes en changeant '+denial.diverged+' parcours sur '+denial.paired+', avec '+denial.gains+' niveau gagné et '+denial.losses+' perdu. La variation de temps CPU observée sur une paire ne suffit pas à conclure sur la vitesse. |',
-    '| [6. Extension et coopération](#retrait-u606) | Si le proposant dominant ne peut plus choisir, '+g.finished+' jeux sur '+g.total+' restent terminés, avec '+g.won+'/'+g.levels+' niveaux. | Sur '+g.sample+' de ces jeux, la [suppléance à la demande](#sollicitation-u612) donne '+c.with+' niveaux sur '+c.levels+' contre '+c.without+' sans elle. Avec tous les raisonnements, les '+number(c.unchanged)+' commandes des '+g.total+' jeux sont inchangées malgré '+c.learned+' réductions des hypothèses en observant les autres. |',
+    '| [6. Extension et coopération](#retrait-u606) | Si le proposant dominant ne peut plus choisir, '+g.finished+' jeux sur '+g.total+' restent terminés, avec '+g.won+'/'+g.levels+' niveaux. | Sur '+g.sample+' de ces jeux, la [suppléance à la demande](#sollicitation-u612) donne '+c.with+' niveaux sur '+c.levels+' contre '+c.without+' sans elle. Avec tous les raisonnements, les '+number(c.unchanged)+' commandes des '+g.total+' jeux sont inchangées malgré '+c.learned+' réductions des hypothèses en observant les autres. Le [banc de lecture continue](#continu-u617) reproduit les '+number(c.gestures)+' gestes du lecteur isolé. |',
     '',
+    ...use?['**Appels à la modélisation des rôles sur '+last.tag+'.** '+number(use.covered)+' occasions étaient déjà couvertes. Sur '+number(use.asked)+' demandes, '+number(use.absent)+' sans modèle applicable, '+number(use.silent)+' avec modèle mais sans proposition, '+number(use.declined)+' propositions écartées et '+number(use.used)+' gestes retenus. '+number(use.confirmed)+' de ces gestes ont reçu le retour non terminal attendu. '+number(use.taught)+' observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.','']:[],
     '**Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour '+number(f.trials)+' commandes ordinaires. Il n’ouvre pas d’enquête dans '+number(f.unasked)+' cas. Il interroge un effet dans '+number(f.asked)+' cas et formule '+number(f.models)+' prévisions. Avec '+f.correct+' effets corrects sur '+f.measured+', il dépasse la dernière réponse ('+f.last+') et la majorité ('+f.majority+'). '+f.deferred+' propositions sont différées, '+f.veto+' sont écartées et '+f.aligned+' coïncident avec le geste prévu. La permission d’intervenir coûte '+f.steps+' gestes sur l’ensemble.',
     '',
     '**Utilité pour la suite.** Sur les [20 jeux de vérification](#utilite-u601), après un démenti, le retrait du geste préserve la réussite de '+changed.omitWin+' suites sur '+changed.omit+' si l’observation change et de '+unchanged.omitWin+' sur '+unchanged.omit+' si elle reste identique. Une observation inchangée peut masquer une préparation. Ces jeux sont exclus du transfert indépendant.',

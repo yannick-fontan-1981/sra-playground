@@ -6,16 +6,18 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
 
-**Dernière évaluation vérifiée U610z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 28 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+**Dernière évaluation vérifiée U612z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 28 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
 | Lot | Preuve acquise | Question encore ouverte |
 |---|---|---|
 | [1. Modèles et principes](#filiation-u576) | 226 modèles et 226 principes recensés, 14 questions. Sur les 207 couples historiques, les fonctions de 86 modèles et 82 principes sont aussi appelées ailleurs dans le groupe étudié. | Pour 41 des 131 couples à fonctions distinctes et propres, les deux sont appelées sur le jeu source et ensemble dans un autre. Quelle décision dépend des deux ? |
 | [2. Sous-objectif et reprise](#comparaison-u575) | M0R0, diagnostic ouvert, finit 6/6 en 198 gestes au lieu de 202. Sur le panel, la reprise économise 48 gestes. | Sur 10 admissions déjà réussies, le [raisonnement isolé](#reprise-u614) progresse de 23 à 29 niveaux sur 80, dont 2 jeux complets. Le transfert indépendant reste à établir. |
-| [3. Anticipation](#controle-u574) | 12/16 situations construites réservées réussies, 8 sans lecture, 4 en imposant une utilité immédiate. | 4 situations restent ouvertes. Sur gestes imposés, 7 des 12 effets manquants figurent [parmi les prévisions](#consequence-u613), parfois avec 67 possibilités. Le retrait de 1 981 simulations sur le parcours autonome laisse les gestes inchangés. |
+| [3. Anticipation](#controle-u574) | 12/16 situations construites réservées réussies, 8 sans lecture, 4 en imposant une utilité immédiate. | 4 situations restent ouvertes. Sur gestes imposés, 7 des 12 effets manquants figurent [parmi les prévisions](#consequence-u613), parfois avec 67 possibilités. Sur 4 625 [retours publics](#effets-u616), 1 126 prévisions justes au-delà de la case visée sur 1 229 émises contre 967 en répétant le dernier effet. |
 | [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent 26 gestes sur deux admissions. | Sur chacune des deux [palettes modifiées](#comparaison-u593), partir à la recherche de la cause donne 12 niveaux sur 12, contre 7 en attendant un exemple. Dans [l’enquête sur les conditions](#experience-u613), reprendre après une découverte donne 25 niveaux contre 24 sans reprise et 16 en enquêtant trop tôt. |
 | [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit 3 niveaux sur la première palette. | Sur les 60 [jeux déjà réussis](#developpement-u599), une révision locale modifie 2 trajectoires et économise 17 gestes. [U607z](#evaluation-u607) économise 17 gestes en changeant 5 parcours sur 138, avec 0 niveau gagné et 0 perdu. La variation de temps CPU observée sur une paire ne suffit pas à conclure sur la vitesse. |
-| [6. Extension et coopération](#retrait-u606) | Si le proposant dominant ne peut plus choisir, 6 jeux sur 40 restent terminés, avec 53/270 niveaux. | Sur 10 de ces jeux, la [suppléance à la demande](#sollicitation-u612) donne 23 niveaux sur 80 contre 1 sans elle. Avec tous les raisonnements, les 7 144 commandes des 40 jeux sont inchangées malgré 46 réductions des hypothèses en observant les autres. |
+| [6. Extension et coopération](#retrait-u606) | Si le proposant dominant ne peut plus choisir, 6 jeux sur 40 restent terminés, avec 53/270 niveaux. | Sur 10 de ces jeux, la [suppléance à la demande](#sollicitation-u612) donne 23 niveaux sur 80 contre 1 sans elle. Avec tous les raisonnements, les 7 144 commandes des 40 jeux sont inchangées malgré 46 réductions des hypothèses en observant les autres. Le [banc de lecture continue](#continu-u617) reproduit les 1 352 gestes du lecteur isolé. |
+
+**Appels à la modélisation des rôles sur U612z.** 9 562 occasions étaient déjà couvertes. Sur 6 890 demandes, 6 109 sans modèle applicable, 774 avec modèle mais sans proposition, 0 propositions écartées et 7 gestes retenus. 6 de ces gestes ont reçu le retour non terminal attendu. 111 observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.
 
 **Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour 16 473 commandes ordinaires. Il n’ouvre pas d’enquête dans 11 098 cas. Il interroge un effet dans 5 375 cas et formule 833 prévisions. Avec 684 effets corrects sur 791, il dépasse la dernière réponse (661) et la majorité (595). 700 propositions sont différées, 2 sont écartées et 112 coïncident avec le geste prévu. La permission d’intervenir coûte 5 gestes sur l’ensemble.
 
@@ -35,6 +37,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U599z](evidence/U599z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 3 315,594 | 0 |
 | [U607z](evidence/U607z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 2 638,386 | 0 |
 | [U610z](evidence/U610z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 4 162,465 | 0 |
+| [U612z](evidence/U612z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 2 701,449 | 0 |
 
 Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
 
@@ -18354,3 +18357,20 @@ Les questions se recouvrent. Les deux témoins sont mesurés sur les mêmes gest
 **Contrôle.** Deux instances de la même méthode U614b, mémoires séparées, traitent les dix admissions. Une seule peut agir. Sur 1 352 gestes on retrouve exactement les engagements antérieurs, commandes, retours et empreintes physiques du témoin. 29 niveaux, dont SS04 et SS05 finis en 397 et 379 gestes. L’autre instance se prononce sur les mêmes 1 352 commandes, en impose zéro et reçoit les 1 352 retours. Huit arrêts par abstention. Aucune compétence supplémentaire qualifiée par cet essai.
 
 **Reproduction.** [Empreintes et compteurs](evidence/U617a-channel.json.gz), `node scripts/unified/channel-audit.mjs <résultat.json.gz>`. Les 14 tests de l’interface et de ses deux témoins vérifient la séparation des entrées, les frontières et la sélection. `scripts/unified/continuous-play.mjs` limite les essais aux 40 admissions de développement et permet les régimes témoin, observation, suppléance, priorité et autonomie seule. Le banc natif autonome peut s’arrêter faute de geste. Il ne déclenche pas lui-même d’annulation. Les coûts par appel incluent copie et capteurs. Le pilote masqué n’importe pas ce banc.
+
+<a id="evaluation-u612"></a>
+### U612z · Suppléance sur les 138 jeux
+
+[Verdict agrégé](evidence/U612z-verdict.json), pilote `counted-factoredrequestedroles` sur `685ec2d1f`. 62 jeux et 455 niveaux, 16 476 gestes dont 28 annulations et 5 réinitialisations, 2 701 secondes CPU mesurées. Les résultats de chacun des 138 jeux sont inchangés face à U447z. Le total des gestes est identique à U610z mais l’empreinte des trajectoires est différente. Aucune nouvelle réussite, aucune régression de score. Les deux éditions sont issues de révisions différentes. Le temps observé ne prouve pas un gain de vitesse.
+
+| Mobilisation de la nouvelle compétence | Occasions |
+|---|---:|
+| Un autre raisonnement couvre la situation | 9 562 |
+| Suppléance sollicitée mais aucun modèle applicable | 6 109 |
+| Modèle disponible mais aucune proposition formulée | 774 |
+| Proposition formulée puis écartée | 0 |
+| Proposition retenue | 7 |
+
+Les cinq catégories totalisent 16 452 appels. La compétence a anticipé 6 948 retours, 111 observations de gestes tiers ont réduit ses hypothèses. Six des sept commandes retenues ont un retour non terminal conforme et une reprise du plan. Aucune n’a directement achevé de niveau. Une commande retenue ne prouve pas que le témoin aurait choisi autrement. Les appels manqués sont des occurrences potentiellement répétées, pas 6 109 problèmes distincts. Fonctions mobilisées pour 205 modèles et 194 principes sur 226, 124 couples avec deux fonctions distinctes appelées pour une même décision.
+
+**Incident de mesure.** L’essai initial sur `08a211546` n’a pas rendu de verdict. Sur les 40 admissions, le vérificateur plus récent exigeait onze compteurs absents de cette révision. La même vérification passe avec l’examinateur contemporain et avec les deux politiques sur U614c. Le passage retenu reprend les 138 jeux sur U614c après cette vérification, sans ajouter de compteurs fictifs. Les résultats individuels des échecs sont restés fermés. Les tests de progression et de restitution passent, avec vérification des six chapitres et des 14 axes.
