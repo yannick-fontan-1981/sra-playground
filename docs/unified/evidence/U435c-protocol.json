@@ -1,0 +1,28 @@
+{
+  "aim": "In admitted native environments, can general relations select an action A whose observable effect depends on preceding B?",
+  "scope": "Retrospective guided by the first actions B on the frozen U429g development cohort only. Selection protocol fixed after starting native replays but before reading branch outcomes. Not held-out success.",
+  "source": "51fbc2f0144649f290e6dcdb26d8223a9a854326",
+  "positions": [
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "candidate": "A distinct legal input before B. Enumerate directions and neutral inputs, then public object representatives by shape, distance, multiplicity or area. Do not read the demonstration after B to choose A.",
+  "intervention": "Two runs from initial image and matching prefix. Execute A then B and B then A under the same seed. Skip any action after credit and preserve non-comparable trials. Verify hash of every repeated demonstration action.",
+  "primary": "Equal-cost order sensitivity. Both orders legal through second action and resulting stable frame, menu, status or credit differ.",
+  "secondary": "Activation. No visible effect of A before B and visible effect of A after B. Also measure joint credit and inverse activation. No requirement for a positive outcome in the primary measure.",
+  "contrasts": [
+    "first A",
+    "uniform mean",
+    "one decision tree on action types",
+    "one tree also with initial relations",
+    "one tree also with the observed effect of B",
+    "oracle count of menus with a hit after disclosure"
+  ],
+  "weights": "One unit per game shared over its menus, equal over candidates. Each trained label separately. Reuse induction with default depth four, three independent sources and penalty .002. Use the highest belief, tie average. No abstention unless empty.",
+  "exclusions": "U28 fold, same game and equivalent initial observation up to colour, rigid grid transformation or uniform magnification. Exclude duplicate start sets from donors.",
+  "score": "One choice per nonempty menu including incomplete actions counted as no hit. Count menus and games with each measured outcome, expected hit count and direction of change versus uniform by game. Also report click, directional and mixed menus and the other position groups.",
+  "caveat": "Credit requires a public level transition. An order effect, reactivation or tree vote does not establish improved play. No labels or teacher actions in the autonomous evaluation."
+}
