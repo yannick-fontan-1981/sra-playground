@@ -16659,3 +16659,30 @@ Sur les **93 collisions** de U556 réparties dans 14 univers, la première méth
 | Gain, perte de niveaux, nouvelle réussite recevable | 0, 0, 0 | 0, 0, 0 |
 
 Le calcul partagé a modifié des choix réels. La mise en mouvement d'une partie après ces choix ne démontre ni sa dépendance à la préparation, ni son utilité pour le but. Les deux expériences sont petites au point de décision. Les temps proviennent de charges concurrentes différentes. L'écart de coût ne peut être attribué à la seule différence de score. **Conserver U447z.** DC22 demeure un diagnostic exposé et le panel historique une épreuve masquée de non-régression. Aucune inscription de jeu supplémentaire au HID.
+
+<a id="apprendre-quand-agir"></a>
+## U565 · Dans quel ordre intervenir, avant de connaître les effets ?
+
+[Protocole](evidence/U565a-protocol.json) · [Permutation](../../scripts/unified/mixed-order.mjs) · [Coûts](evidence/U565b-swaps.json) et [reçus](evidence/U565b-swaps.json.gz) · [Lecteur](../../src/gsa/factors/mixed-reader.mjs) · [Préparation des paires](../../scripts/unified/anticipate-order.mjs) · [Propriétés comparées](evidence/U565c-circumstances.json.gz) · [Transfert](../../scripts/unified/mixed-transfer.mjs) · [Bilan](evidence/U565d-order.json) et [comparaisons](evidence/U565d-order.json.gz) · [Tests](../../tests/unified/mixed-reader.test.mjs)
+
+**Le problème de choix.** Reprendre les 60 démonstrations publiques U435. Chaque fois qu'un déplacement et un clic ou une activation se suivent, dans un ordre ou dans l'autre, et qu'ils sont tous deux proposés au départ, inverser leur ordre et conserver strictement la suite du niveau. Contrôler les 737 premiers gestes de U560 et les 72 décalages d'une position de U562 lorsqu'ils sont disponibles. Les empreintes coïncident. Au total 374 533 commandes publiques dont 53 075 sur les branches alternatives, 5 830 annulations vérifiées et 1 208 reconstructions.
+
+**Le verdict indépendant du classement.** Sur 1 465 paires de 17 mondes, deux incluent un retour ultérieur et sont écartées. Dans 675 cas seul le déplacement en premier garde le crédit, dans 680 seule l'autre opération en premier le garde et dans 108 les deux ordres conviennent. Six inversions gagnent avant la seconde opération. Sur les 72 inversions qui retrouvent la vue de référence après les deux gestes sans crédit immédiat, toutes gagnent ensuite et une s'en écarte à nouveau. L'égalité de la vue est donc un indice révisable. Une consultation de cette vue future n'entre jamais dans la prévision initiale.
+
+**Séparer deux apprentissages.** La partie préparée apprend quels indices vont avec un ordre crédité dans les autres familles, avec poids égal par univers et exclusion U28. La partie acquise apprend ces liens sur les niveaux précédemment réussis du même univers, un vote par niveau. Les observations de la partie en cours actualisent les rôles. Aucun résultat de l'inversion n'est fourni aux trois calculs principaux. Le mélange donne à l'estimation des autres familles le poids d'un niveau antérieur et à l'estimation locale le poids des niveaux représentés dans la feuille qui répond. Il faut disposer du couple de gestes, ce qui est une aide majeure. Le lecteur reçoit les gestes sous leur forme canonique et les deux présentations donnent la même description. Le lecteur ignore le choix de la démonstration, les gestes suivants, le niveau et l'identité de l'univers.
+
+| Description de la paire | Autres familles | Niveaux antérieurs | Mélange |
+|---|---:|---:|---:|
+| Aspect présent seul | 713 | 740,5 | 736 |
+| Historique des commandes | 802 | 817 | 829 |
+| Historique, rôles et relations présents | 737 | 834 | **840,5** |
+| En ajoutant la disponibilité de simulations | 737 | 835 | 836,5 |
+| En ajoutant aussi le contenu des effets simulés | 746 | 813,5 | 811,5 |
+
+**Lire les nombres.** Points sur les 1 355 paires où l'ordre fait une différence, avec un demi-point par indécision. Les deux ordres constants donnent 675 ou 680. Le meilleur des mélanges explorés donne 840 réponses exactes, 514 erreurs et une indécision. Avec les 108 égalités le score de conservation du crédit monte à 948,5 sur 1 463. Ces essais dépendent les uns des autres dans chaque parcours. Ce sont des décisions intermédiaires, jamais des niveaux supplémentaires.
+
+**Ce qu'apporte le mélange.** Avec rôles et historique, 54,4 % en transfert, 61,5 % en apprentissage local, 62,0 % ensemble. L'apprentissage local ajoute 103,5 points au transfert dans 15 univers sans recul sur ce critère agrégé. Le transfert ajoute seulement 6,5 points à l'apprentissage local, avec huit mondes en hausse et quatre en baisse. L'interaction par rapport à 677,5 points au hasard est de −53. Il y a chevauchement des contributions. L'erreur quadratique des probabilités vaut 0,265 contre 0,250 en annonçant toujours une chance sur deux. Le choix s'améliore mais la certitude n'est pas fiable.
+
+**Écart de modélisation.** Ajouter le contenu des projections à leur seule disponibilité corrige 16 classements et en détériore 41. Donner aussi les résultats des inversions à l'apprentissage après clôture de chaque niveau et aux sources passe de 811,5 à 824 points pour le calcul complet. Les données de contrôle sont coûteuses. La suite vérifie si une question peut être conservée entre univers en réapprenant le sens de la réponse sur place. Aucune promotion au pilote.
+
+**Reproduction.** `mixed-order.mjs <admis> <laboratoire> 0 1`, puis `-1 1` pour le regroupement. `anticipate-order.mjs <laboratoire> --save`, puis `mixed-transfer.mjs --save`. Le cache U435 est commun aux deux étapes. Les 492 tests ciblés de la série passent.
