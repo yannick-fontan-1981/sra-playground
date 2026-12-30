@@ -6,22 +6,25 @@ const more=(values,k,n=1)=>values.set(k,(values.get(k)??0)+n);
 const pair=(a,b)=>a+'='+b;
 const categories=['material','units','shape','copies','enclosures','contacts'];
 export function quantities(s){
-  const groups={};
   const scene=describeReply(s);
   const base=new Map();
   for(const [i,group]of scene.entries())for(const [j,n]of group.entries())
     if(Number.isFinite(n))base.set(names[i][j],n);
-  groups.scene=base;
+  return {scene:base,...populations(s)};
+}
+export function populations(s,keep=()=>true){
+  const groups={};
   for(const k of categories)groups[k]=new Map();
-  for(const t of s.all)more(groups.material,t.color,t.area);
+  for(const t of s.all)if(keep(t))more(groups.material,t.color,t.area);
   for(const t of s.objects){
+    if(!keep(t))continue;
     more(groups.units,t.color);
     more(groups.shape,t.shape);
     more(groups.copies,t.kind);
     if(t.encloses.length)more(groups.enclosures,t.color,t.encloses.length);
     for(const i of t.neighbors){
       const q=s.all[i];
-      if(q?.bounded&&q.i>t.i)more(groups.contacts,[q.color,t.color].sort((a,b)=>a-b).join('+'));
+      if(q?.bounded&&q.i>t.i&&keep(q))more(groups.contacts,[q.color,t.color].sort((a,b)=>a-b).join('+'));
     }
   }
   return groups;
@@ -40,7 +43,7 @@ export class EvolvingMeasures{
     this.restart();
   }
   restart(){this.series=new Map();this.known=new Map()}
-  update(k,v,absolute=true){
+  update(k,v){
     const t=this.series.get(k)??{origin:v,low:v,high:v,last:v,run:0};
     const delta=v-t.last;
     const changed=delta!==0;
@@ -52,7 +55,7 @@ export class EvolvingMeasures{
     const eta=changed&&t.run>=this.minimum?closing(v,delta):0;
     t.low=Math.min(t.low,v);t.high=Math.max(t.high,v);t.last=v;
     this.series.set(k,t);
-    return {direction,record,delta,eta,absolute};
+    return {direction,record,delta,eta};
   }
   observe(groups){
     const facts={scene:new Set(),local:new Set(),trend:new Set(),balance:new Set()};

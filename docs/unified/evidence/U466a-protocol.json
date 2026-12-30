@@ -1,0 +1,17 @@
+{
+  "phase": "U466",
+  "question": "Convert differences in the world into a decision while playing. Which alarm can be evaluated before seeing the next picture? Do the quantities still matter after removing marginal regions?",
+  "scope": "Compare the predeclared stream of U465 and controls on the same 60 admitted histories. No looking ahead within the current level, except in separately labelled retrospective ranking. Arms receive public transitions in order. No recalibration with other universes.",
+  "method": [
+    "Controls for the local signal: remove all components touching the border; exclude an additional peripheral band; keep the periphery only; read object counts by shape only; discard all colour and size identities; express changes relative to the opening. Never let the absence of a border object prove the absence of a clock.",
+    "Compute simultaneous trigger forecasts. One method requires a new maximum within the current history. Another requires the jump to be greater than past jumps. Another compares to the highest previous non-terminal observations scored at the time, in earlier episodes of this game. Another tests if the value rises above the preceding within-episode mean by more than two empirical standard deviations. A combined method requires record and confirmation from another view. All require nonzero evidence and at least one earlier observation for a record, except the preceding-episode-only calibration which may fire at the opening.",
+    "Score first trigger, up to three triggers, all triggers, counts, misses, first call per level and retrospective ranks. Compare exact two-action opportunities and one-step readiness, including differences under changing the delay. Unknowns are retained. Do not treat a high score as proof of the terminal condition.",
+    "Compare the resulting trigger forecasts to native U464 evidence using the same membership. Do not count measured alternative choices as choices yet made by an autonomous agent."
+  ],
+  "limits": {
+    "band": 0.125,
+    "spikes": 2,
+    "history": 8,
+    "actions": 3
+  }
+}

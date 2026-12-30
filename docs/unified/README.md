@@ -14698,3 +14698,24 @@ Après un crédit, retenir les propriétés présentes deux gestes auparavant et
 | Moyenne des lectures disponibles | 121,87 | 108 | 8 | 5 |
 
 **Deux épreuves distinctes.** Les scores sont émis chronologiquement. Repérer ensuite le maximum de chaque niveau exige d’en connaître la fin. Un score uniforme rapporte alors 1 divisé par la longueur du niveau, y compris lors d’une absence de signal. En revanche, le premier franchissement du seuil est une alerte réalisable en partie. Sur les 340 niveaux suivants, les quantités locales obtiennent 123,14 places en tête contre 33,30 à score uniforme mais seulement 15 premières alertes justes. Sur les 60 premiers, la fermeture imaginée à deux gestes atteint 12,16 contre 11,37 à score constant. Elle déclenche 209 alertes et 5 premiers appels justes. Les quantités peuvent refléter un compteur visible. L’origine du signal, sa calibration et l’action à déclencher restent à tester. 101,44 secondes CPU et [38 contrôles ciblés](../../tests/unified/earlier-condition.test.mjs) réussis.
+
+<a id="moment-en-ligne"></a>
+### U466 · Une condition reconnue au moment utile
+
+[Protocole](evidence/U466a-protocol.json) · [Signaux et seuils](../../src/gsa/factors/world-readiness.mjs) · [Étude](../../scripts/unified/view-readiness.mjs) · [Résultats](evidence/U466b-readiness.json) · [Chronologie](evidence/U466b-readiness.json.gz)
+
+Les 10 593 lectures des quantités locales à deux gestes reproduisent exactement U465 après rétablissement de l’ordre d’addition par famille de variables. Le contrôle initial détectait des différences d’arrondi de l’ordre de 10⁻¹⁷. Chaque vue apprend maintenant deux moments distincts. À chaque instant, elle donne un score pour le geste final et pour sa préparation. Les deux votes sont formés avant le résultat.
+
+| Vue | À un geste, rang rétrospectif sur 400 | À deux gestes, même rang | Premier appel juste à un geste / niveaux appelés | Premier appel juste à deux gestes / niveaux appelés |
+|---|---:|---:|---:|---:|
+| Quantités locales | 193,29 | 134,52 | 33 / 94 | 21 / 66 |
+| Sans composantes touchant le bord | 190,12 | 132,35 | 29 / 91 | 23 / 70 |
+| Intérieur, marge d’un huitième | 146,39 | 93,38 | 18 / 74 | 15 / 68 |
+| Périphérie complémentaire | 149,04 | 102,14 | 34 / 103 | 19 / 73 |
+| Populations de formes | 144,51 | 109,13 | 13 / 79 | 14 / 68 |
+| Propriétés descriptives sans identité de forme ni de couleur | 81,19 | 62,63 | 11 / 65 | 12 / 60 |
+| Variation depuis l’ouverture | 148,57 | 102,04 | 28 / 85 | 20 / 59 |
+
+Le **rang rétrospectif** crédite la première place partagée selon la même règle qu’U465. Le premier appel en ligne du tableau exige de dépasser tous les scores obtenus **aux autres moments** des épisodes antérieurs avec signal, dans la même vue de cet univers. En particulier, la méthode ne fixe pas le seuil à partir de la durée du niveau en cours. Le contrôle sans les composantes touchant la bordure conserve une grande partie du signal. Aucun de ces masques ne garantit l’absence de compteur visible.
+
+**Couverture et précision.** Au seuil fixe 0,5, les quantités donnent le premier appel juste à un geste dans 29 niveaux sur 47 appelés. Avec le seuil appris, 33 sur 94. Avec trois occasions au plus, ce dernier couvre 65 bons moments pour 187 appels. À deux gestes, ces trois occasions couvrent 39 bons moments pour 133 appels. Le seuil appris augmente ici la couverture au prix d’une baisse de précision. Il reste à confronter ces signaux au résultat obtenu avec la proposition indépendante. [41 tests ciblés](../../tests/unified/view-readiness.test.mjs) réussis. Lecture des sept vues aux deux horizons, 77,63 secondes CPU. Ce coût de laboratoire concerne les mesures et leurs contrôles simultanés.
