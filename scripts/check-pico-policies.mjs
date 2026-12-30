@@ -6,11 +6,18 @@ import { readTransport } from '../src/gsa/observed-transport.ts';
 import { createPicoBackend } from '../src/games/pico/backend.ts';
 import { pushSteps } from '../src/gsa/push-portfolio.ts';
 import { finish } from '../src/gsa/search-coordinator.ts';
+import { relayTransport } from '../src/sic/relay-transport.ts';
 
 const level = Number(process.argv[2] ?? 17);
-const selected = process.argv.length > 3 ? process.argv.slice(3) : policies;
+const variants = new Map([
+  ['relay', false],
+  ['hub-race', true],
+  ['plan-stream', 'stream'],
+  ['factor-relay', 'factor'],
+]);
+const selected = process.argv.length > 3 ? process.argv.slice(3) : [...policies, ...variants.keys()];
 for (const policy of selected) {
-  if (!policies.includes(policy)) throw Error('Unknown policy ' + policy);
+  if (!policies.includes(policy) && !variants.has(policy)) throw Error('Unknown policy ' + policy);
   const game = createPicoBackend();
   const initial = game.dispatch({ type: 'load', code: 'PICO', level });
   const b = readTransport(initial.frame);
@@ -22,25 +29,29 @@ for (const policy of selected) {
     limit: lanes[0].job.limit,
     tuning: { refineUntil: lanes[0].job.tuning.refineUntil, experiments: { vicinity: true } },
   };
-  const result = finish(
-    pushSteps(b, b.start, job.limit, 'features', {
-      ...job.tuning,
-      policies: [policy],
-      lease: { bytes: 96 * 1024 * 1024, mail: [] },
-    }),
-  );
+  const limit = variants.has(policy) ? 60000 : job.limit;
+  const bytes = 96 * 1024 * 1024;
+  const result = variants.has(policy)
+    ? relayTransport(b, b.start, limit, bytes, variants.get(policy))
+    : finish(
+        pushSteps(b, b.start, job.limit, 'features', {
+          ...job.tuning,
+          policies: [policy],
+          lease: { bytes, mail: [] },
+        }),
+      );
   let obs = initial;
-  if (result.status === 'solved' && result.moves.length <= cap) {
+  if (result?.moves?.length <= cap) {
     for (const actionId of result.moves) obs = game.dispatch({ type: 'action', actionId });
   }
-  const passed = result.expanded <= job.limit && obs.state === 'WIN' && obs.levelsCompleted === 1;
+  const passed = result?.expanded <= limit && obs.state === 'WIN' && obs.levelsCompleted === 1;
   console.log(
     JSON.stringify({
       level,
       policy,
-      status: result.status,
-      expanded: result.expanded,
-      actions: result.moves?.length,
+      status: result?.status ?? (result?.moves ? 'solved' : 'no-plan'),
+      expanded: result?.expanded,
+      actions: result?.moves?.length,
       passed,
     }),
   );

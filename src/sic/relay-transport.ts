@@ -3,6 +3,7 @@ import { hubRace } from '../gsa/hub-race.ts';
 import { minimumAssignment } from './minimum-assignment.ts';
 import { sideTable } from '../gsa/transport-zones.ts';
 import { closeLeaves } from '../gsa/close-leaves.ts';
+import { refineWitness, type Neighborhood } from '../gsa/refine-witness.ts';
 import { componentTrial } from '../gsa/component-trial.ts';
 import { packingStream, packingTrial } from '../gsa/packing-trial.ts';
 import { finish } from '../gsa/search-coordinator.ts';
@@ -30,7 +31,7 @@ export function relayTransport(
     ]);
     b = { ...b, floor };
   }
-  const { reach } = transportGraph(b);
+  const { reach, edges } = transportGraph(b);
   const key = (s: State) =>
     s.boxes
       .slice()
@@ -127,19 +128,72 @@ export function relayTransport(
         ),
   );
   if (result.status !== 'solved') return;
-  const moves: number[] = [];
-  let state = start;
-  for (const a of result.actions) {
-    const next = apply(state, a, moves);
-    if (!next) return;
-    state = next;
+  function compile(actions: Push[]) {
+    const moves: number[] = [];
+    let state = start;
+    for (const action of actions) {
+      const next = apply(state, action, moves);
+      if (!next) return;
+      state = next;
+    }
+    if (b.solved(state)) return moves;
+  }
+  let actions = result.actions,
+    expanded = result.expanded,
+    moves = compile(actions);
+  if (!moves) return;
+  // Only after joining the halves is the operator's exact approach cost
+  // known. Reprice the entire witness, using the remaining joint budget.
+  const toGoals = sideTable(b, b.goals);
+  const arrangement = (s: State) => s.boxes.slice().sort((a, b) => a - b);
+  for (let pass = 0; pass < 3 && expanded < limit; pass++) {
+    const costs = new Map<string, Map<number, number>>();
+    let parent = new Map<number, number>(),
+      walk = new Map<number, number>();
+    const nearby: Neighborhood<State, Push> = {
+      key: (s) => arrangement(s).join(',') + '/' + s.player,
+      *projections(s) {
+        const sorted = arrangement(s);
+        for (const p of sorted) yield sorted.filter((q) => q !== p).join(',');
+      },
+      advance: (s, a) => apply(s, a)!,
+      solved: b.solved,
+      dominated(s, price) {
+        if (toGoals?.possible(s) === false) return true;
+        const id = arrangement(s).join(',');
+        const seen = costs.get(id) ?? new Map<number, number>();
+        parent = reach(s).parent;
+        walk = new Map();
+        for (const [p, prev] of parent) {
+          const distance = p === s.player ? 0 : walk.get(prev)! + 1;
+          if ((seen.get(p) ?? Infinity) + distance <= price) return true;
+          walk.set(p, distance);
+        }
+        seen.set(s.player, price);
+        costs.set(id, seen);
+        return false;
+      },
+      *successors(s) {
+        for (const [a, next] of edges(s, false, parent))
+          yield { state: next, action: a, cost: 1 + walk.get(a.from - a.delta)! };
+      },
+    };
+    const improved = finish(
+      refineWitness(nearby, start, actions, moves.length, limit - expanded, { bytes, mail: [] }),
+    );
+    expanded += improved.expanded;
+    if (!improved.actions) break;
+    const candidate = compile(improved.actions);
+    if (!candidate || candidate.length >= moves.length) break;
+    actions = improved.actions;
+    moves = candidate;
   }
   if (!b.solved(moves.reduce((s, id) => b.step(s, id), start))) return;
   return {
     strategy:
       race === 'stream' ? 'plan-stream' : race === 'factor' ? 'factor-relay' : race ? 'hub-race' : 'relay',
     moves,
-    expanded: result.expanded,
+    expanded,
   };
 }
 
