@@ -15,6 +15,34 @@ import { componentCuts } from '../src/gsa/component-cuts.ts';
 import { minimumAssignment } from '../src/sic/minimum-assignment.ts';
 import { transportGraph } from '../src/gsa/push-portfolio.ts';
 
+test('A weighted base search retains its frontier and receives the last four fifths', () => {
+  const order = [],
+    caps = [];
+  const run = (id) =>
+    function* (start, target, cap) {
+      caps.push(cap);
+      for (let i = 1; i <= cap; i++) {
+        order.push(id);
+        yield { expanded: i, stored: 1, request: 1, witnesses: [] };
+      }
+      return { status: 'budget', expanded: cap };
+    };
+  const search = (weights) =>
+    finish(
+      relayPortfolio({ key: String, solved: () => false }, 0, [run(0), run(1)], {
+        limit: 11,
+        bytes: 128,
+        weights,
+        slice: 1,
+        relayShare: 0,
+      }),
+    );
+  assert.equal(search([1, 4]).expanded, 11);
+  assert.deepEqual(caps, [3, 8]);
+  assert.deepEqual(order, [0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1]);
+  for (const w of [[1], [0, 4], [1, -1], [1, 1.5]]) assert.throws(() => search(w), RangeError);
+});
+
 test('Different irreversible commitments get a first try, unreachable suffixes never run', () => {
   const calls = [];
   const model = {

@@ -34,6 +34,7 @@ export function* relayPortfolio<S, A>(
     relayShare?: number;
     maxPosts?: number;
     freshFirst?: boolean;
+    weights?: readonly number[];
   },
 ): Search<A, TrialResult<A>> {
   const { limit, bytes, slice = 1024, relayShare = 0.2, maxPosts = 32 } = options;
@@ -88,16 +89,27 @@ export function* relayPortfolio<S, A>(
     return true;
   }
   const main = limit - Math.floor(limit * relayShare);
+  const weights = options.weights ?? engines.map(() => 1);
+  const total = weights.reduce((sum, n) => sum + n, 0);
+  if (
+    weights.length !== engines.length ||
+    !weights.every((n) => Number.isSafeInteger(n) && n > 0) ||
+    !Number.isSafeInteger(total * main)
+  )
+    throw RangeError('Invalid trial weights');
+  let assigned = 0;
   const lanes = engines.map((run, i) => {
     const lease: Lease<A> = { bytes: Math.floor(bytes / engines.length), mail: [] };
-    const cap = Math.floor(main / engines.length) + Number(i < main % engines.length);
-    return { lease, it: run(start, undefined, cap, lease), expanded: 0, stored: 0, done: !cap };
+    const weight = weights[i]!;
+    const cap = Math.ceil((main * (assigned + weight)) / total) - Math.ceil((main * assigned) / total);
+    assigned += weight;
+    return { lease, it: run(start, undefined, cap, lease), expanded: 0, stored: 0, done: !cap, weight };
   });
   let expanded = 0;
   for (let quantum = slice; lanes.some((l) => !l.done); quantum = Math.min(quantum * 2, slice * 16)) {
     for (const lane of lanes) {
       if (lane.done) continue;
-      const end = lane.expanded + quantum;
+      const end = lane.expanded + quantum * lane.weight;
       do {
         // Other children may have borrowed spare bytes since our last turn.
         const available = bytes - lanes.reduce((sum, l) => sum + (l === lane ? 0 : l.stored), 0);

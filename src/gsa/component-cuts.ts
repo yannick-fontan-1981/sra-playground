@@ -5,6 +5,7 @@ export function componentCuts<T>(vertices: ReadonlySet<T>, neighbors: (p: T) => 
   type Frame = { p: T; edges: Iterator<T>; index: number; low: number; pieces: number };
   const nodes = new Map<T, Frame>(),
     stack: Frame[] = [];
+  const cyclic = new Set<T>();
   let count = 0;
   function enter(p: T) {
     const frame = {
@@ -30,6 +31,12 @@ export function componentCuts<T>(vertices: ReadonlySet<T>, neighbors: (p: T) => 
         if (parent) {
           parent.low = Math.min(parent.low, top.low);
           if (top.low >= parent.index) parent.pieces++;
+          // A tree edge with a return edge to the parent or an
+          // ancestor belongs to a cycle. Mark both ends.
+          if (top.low <= parent.index) {
+            cyclic.add(top.p);
+            cyclic.add(parent.p);
+          }
         }
         continue;
       }
@@ -42,5 +49,5 @@ export function componentCuts<T>(vertices: ReadonlySet<T>, neighbors: (p: T) => 
   }
   const cuts = new Map<T, number>();
   for (const [p, node] of nodes) cuts.set(p, count - 1 + node.pieces);
-  return { count, cuts };
+  return { count, cuts, cyclic };
 }

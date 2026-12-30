@@ -14,6 +14,11 @@ const variants = new Map([
   ['hub-race', true],
   ['plan-stream', 'stream'],
   ['factor-relay', 'factor'],
+  ['supply', 'supply'],
+  ['supply-ring', 'supply-ring'],
+  ['anytime', 'anytime'],
+  ['retarget', 'retarget'],
+  ['hub-beam', 'hub-beam'],
 ]);
 const selected = process.argv.length > 3 ? process.argv.slice(3) : [...policies, ...variants.keys()];
 for (const policy of selected) {
