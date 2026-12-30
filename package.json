@@ -10,6 +10,8 @@
     "content:generate": "node scripts/generate-content-pages.mjs && node scripts/generate-game-gallery.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test tests/*.test.ts",
+    "gsa:check-pico": "node scripts/check-native-transport.mjs",
+    "test:transport": "node --test --test-concurrency=2 \"tests/pico-*.mjs\"",
     "gsa:transport": "node scripts/solve-transport.mjs",
     "gsa:verify": "node scripts/verify-transport.mjs",
     "gsa:run": "node scripts/unified/run.mjs",
