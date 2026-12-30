@@ -24,6 +24,9 @@ export interface Trial {
   horizon?: () => number;
   deadline?: number;
   lease?: Lease<Shift>;
+  /** Ask for headroom at the next yield even when a single tree allocation
+   * crossed the original quota. Only the coordinator may grant the increase. */
+  elastic?: boolean;
   stopped?: () => boolean;
   onMail?: (post: Witness<Shift>) => void;
   onExpand?: (state: State, h: number, k: number) => void;
@@ -154,7 +157,7 @@ export class Run {
   }
   *checkpoint(estimate: number, reserve: number): Generator<Checkpoint<Shift>, End | undefined, void> {
     this.lastWork = this.stats.work;
-    if (this.bytes(estimate)) return 'memory';
+    if (this.bytes(estimate) && !(this.trial.elastic && this.trial.lease)) return 'memory';
     const reason = this.stop(true);
     if (reason) return reason;
     if (this.trial.lease) {
@@ -165,6 +168,7 @@ export class Run {
         witnesses: this.pending.splice(0, 8),
       };
       this.pending = [];
+      if (this.trial.elastic && estimate > this.lease.bytes) return 'memory';
       for (const post of this.lease.mail.splice(0)) {
         this.trial.onMail?.(post);
         const book = this.mail[post.reverse ? 1 : 0];
