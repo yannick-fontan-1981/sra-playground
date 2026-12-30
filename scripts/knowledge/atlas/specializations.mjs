@@ -12,6 +12,40 @@ const defined=(f,args)=>{
     if(r.status==='found')return r.value;
   }catch{}
 };
+function discriminate(f,g,p,skip,x,examples,used){
+  // A specialization would have to cover the *whole* source operation.
+  // One missing case rules out replacement, even if the outputs coincide
+  // on a narrow common fragment. Record missing and different separately.
+  const test=args=>{
+    const inputs=p.map(i=>args[i]);
+    inputs.splice(skip,0,x);
+    const source=defined(g,args);
+    if(source===undefined)return;
+    if(!inputs.every((v,i)=>domains[f.roles[i].type](v)))
+      return {reason:'type',args,source};
+    const result=defined(f,inputs);
+    if(result===undefined)return {reason:'domain',args,source};
+    if(!equal(result,source))return {reason:'prediction',args,source,result};
+  };
+  let gap;
+  function trial(row){
+    const t=test(row);
+    if(t?.reason==='prediction')return t;
+    if(t&&!gap)gap=t;
+  }
+  for(const row of [...examples.get(g.id).map(x=>x.slice(0,-1)),...used.map(x=>x.args)]){
+    const t=trial(row);if(t)return t;
+  }
+  let seed=104729;
+  for(let i=0;i<800;i++){
+    const row=g.roles.map(({type})=>{
+      const values=banks[type],k=seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      return values[Math.floor(k/2**32*values.length)];
+    });
+    const t=trial(row);if(t)return t;
+  }
+  return gap;
+}
 function exercise(f,probes){
   let seed=434539;
   const seen=new Set(),rows=[];
@@ -47,7 +81,7 @@ export function transverse(forms,probes){
     groups.get(k).push(f);
     exercises.set(f.id,exercise(f,probes));
   }
-  const counts={alignments:0,settings:0,distinct:0,sparse:0,coincident:0};
+  const counts={alignments:0,settings:0,distinct:0,sparse:0,coincident:0,type:0,domain:0,prediction:0,pending:0};
   for(const f of forms){
     for(const [skip,role] of f.roles.entries()){
       const possible=banks[role.type].slice(0,role.type==='b'?2:6);
@@ -80,7 +114,9 @@ export function transverse(forms,probes){
             else if(n<8||values.size<2||!overlap.every(Boolean))counts.sparse++;
             else{
               counts.coincident++;
-              candidates.push({general:f.id,reduced:g.id,role:role.role,x,p,n,values:values.size});
+              const witness=discriminate(f,g,p,skip,x,probes,exercises.get(g.id));
+              counts[witness?.reason??'pending']++;
+              candidates.push({general:f.id,reduced:g.id,role:role.role,x,p,n,values:values.size,witness});
             }
           }
         }
@@ -93,5 +129,5 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   const {forms,probes}=await readAtlas();
   const {counts,candidates}=transverse(forms,probes);
   console.log(counts);
-  for(const {general,reduced,role,x,p,n,values} of candidates)console.log(general,reduced,role,JSON.stringify(x),p.join(','),n,values);
+  for(const {general,reduced,role,x,p,n,values} of candidates.filter(row=>!row.witness))console.log(general,reduced,role,JSON.stringify(x),p.join(','),n,values);
 }

@@ -1,9 +1,9 @@
 import {chapter} from '../contracts.mjs';
 
 export default chapter('reasoning','constraints',"Contraintes et affectations",[
-  ["common","domains:sets","intersection:set","Quelles valeurs satisfont toutes les contraintes unaires ?",
-    xs=>{if(!xs.length)return;const rest=xs.slice(1).map(x=>new Set(x));return xs[0].filter(x=>rest.every(s=>s.has(x)))},
-    "Ajouter une contrainte qui ne partage qu'une valeur","domains Chercher une condition appliquée hors de sa portée."],
+  ["common","restrictions:sets","relaxations:sets","Pour chaque contrainte unaire, quelles valeurs nouvelles deviennent admissibles si l'on retire seulement cette contrainte, avec au moins deux contraintes initiales ?",
+    a=>{if(a.length<2)return;const support=new Map(),total=a.length*(a.length-1)/2;a.forEach((r,i)=>r.forEach(x=>{if(!support.has(x))support.set(x,[0,total]);const t=support.get(x);t[0]++;t[1]-=i}));const rows=a.map(()=>[]);for(const [x,[n,i]] of support)if(n===a.length-1)rows[i].push(x);return rows},
+    "Ajouter une seconde interdiction indépendante de la même valeur","restrictions Vérifier si un retrait isolé change les valeurs réalisables."],
   ["inject","domains:sets","assignment:seq","Peut-on assigner à chacun un rôle distinct avec réaffectation des choix précédents ?",
     d=>{if(d.length>128)return;const assigned=new Map(),out=[];function extend(i,seen){for(const x of d[i])if(!seen.has(x)){seen.add(x);if(!assigned.has(x)||extend(assigned.get(x),seen)){assigned.set(x,i);out[i]=x;return true}}return false}for(let i=0;i<d.length;i++)if(!extend(i,new Set()))return;return out},
     "Forcer une première attribution à reculer pour servir une ligne singleton","domains Identifier le groupe qui se dispute les mêmes rôles."],
