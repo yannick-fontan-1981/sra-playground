@@ -15860,3 +15860,22 @@ Toute réponse inconnue ou absence de choix commun laisse la décision ouverte a
 **Épreuve sans choix de question.** Réserver à tour de rôle chaque entrée seule comme expérience et laisser toutes les autres comme moyens d'agir. Sur 106 566 cas sans accord préalable, 20 340 réponses inconnues. Pour celles-ci le même changement de lecture donne +1 731, 52 fiches en gain et seize en perte. En changeant aussi le traitement des réponses connues, le bilan global est +1 371, 41 fiches en gain et **45 en perte**. La révision n'a donc pas vocation à remplacer indistinctement les décisions déjà justifiées.
 
 Les essais ont des lois et des entrées en commun. Revenir au départ est gratuit. La possibilité de faire varier une hypothèse sur l'effet tout en préservant une hypothèse sur son usage mérite une vérification sur des décisions réelles. Le résultat n'ajoute aucune victoire native.
+
+<a id="condition-pertinente"></a>
+### U524 · La bonne condition ou n'importe quelle condition ?
+
+[Protocole](evidence/U524a-protocol.json) · [Contrôles](../../scripts/unified/permission-controls.mjs) · [Résultats](evidence/U524b-interests.json) · [Détail](evidence/U524b-interests.json.gz)
+
+**Isoler la contribution du lien fonctionnel.** En cas de surprise, tenir fixes l'expérience, la réponse obtenue, les actions réellement recherchées et la distance entre les propriétés prévues et observées. Changer seulement la question qui sert à départager les lois avant de comparer ces distances. Par exemple, on cherche un moyen de réunir deux éléments. Après une lecture inconnue, vérifier d'abord quelles hypothèses avaient prévu le bon verdict sur la réunion. Le témoin remplace ce critère par une autre question imaginable telle que la disparition d'une distinction. Ce sont les hypothèses retenues qui changent, l'évaluation porte toujours sur la réunion.
+
+| Témoin remplacé par la condition pertinente | Cas comparables, menu partagé en deux | Gain net | Cas, test unique imposé à tour de rôle | Gain net |
+| --- | ---: | ---: | ---: | ---: |
+| Aucune révision, vote initial | 7 578 | 848 | 20 340 | 1 731 |
+| Distance seule sur les propriétés | 7 578 | 273 | 20 340 | 572 |
+| Accord réattribué aux autres lois par décalage circulaire | 7 578 | 727,9 | 20 340 | 1 502,1 |
+| Une autre question de la même situation | 7 529 | 461,2 | 20 300 | 921,2 |
+| Une autre question de même forme logique | 7 408 | **479,4** | 20 001 | **952,3** |
+
+La moyenne donne le même poids à chaque situation et répartit son poids entre tous ses remplacements possibles. Sur les 7 408 cas appariés, 111 735 remplacements. 2 386 gestes et 4 315 constats d'absence réussis contre 2 028,0 et 4 193,6 en moyenne. 37 fiches progressent, huit reculent. Retirer la meilleure laisse +359,1. La précision du lien avec la suite compte au-delà de la simple comparaison des signes visibles, dans ces exercices. Les changements de questions n'offrent pas tous la même difficulté. Les décalages respectent le nombre d'accords et ne constituent pas un test statistique sur des tirages indépendants.
+
+**Limiter la révision au désaccord.** Si une réponse est connue, garder l'accord commun et le secours initial. Seulement dans les surprises utiliser la condition et la distance. Cela donne 17 040 décisions correctes dans le premier dispositif et 81 915 dans le second, respectivement −59 et +360 face au changement de lecture sur toutes les observations. Aucune règle n'emporte les deux comparaisons.

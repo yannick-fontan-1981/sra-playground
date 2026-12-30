@@ -40,3 +40,17 @@ test('successful reuse and correct predictions about other moves are distinct',(
   assert.equal(t.ordinary.reuse,1);assert.equal(t.ordinary.correct,1);
   assert.equal(t.pair.correctDifferent,1);assert.equal(t.decision.positive,0);
 });
+import {alternativeReadings} from '../../scripts/unified/permission-controls.mjs';
+
+test('changing the question for revision never changes the available actions or the objective',()=>{
+  const other={left:'gain/member/3/1',mode:'single'};
+  const a=alternativeReadings([2,4],[read([2]),read([3])],read([2,4]),intent,[intent,other]);
+  assert.deepEqual(a.correct,[2]);assert.deepEqual(a.shifted,[4]);
+  assert.deepEqual(a.reverse,[4]);assert.deepEqual(a.other,[2]);
+  assert.deepEqual(a.other,a.matched);
+  const b=alternativeReadings([2,4],[read([2]),read([3])],read([2,3]),intent,[intent,other]);
+  assert.deepEqual(b.correct,[2]);assert.deepEqual(b.other,[4]);
+  const c=alternativeReadings([2,4],[read([2]),read([3])],read([2,3]),intent,[intent]);
+  assert.deepEqual(c.other,[]);
+  assert.throws(()=>alternativeReadings([2,4],[read([2]),read([3])],read([2]),intent,[intent]));
+});

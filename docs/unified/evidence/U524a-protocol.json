@@ -1,0 +1,10 @@
+{
+  "phase": "U524",
+  "question": "Is it useful to retain the correct functional condition when no exact forecast matches, compared with retaining any condition? Is a test result better than simply considering oneself surprised?",
+  "scope": "U523 separated questions, same hidden table, positions, initial intentions, decision-based choice on half, sole available test on all. Descriptive robustness controls on a previously used symbolic laboratory. No controller information.",
+  "methods": [
+    "On every unknown answer compare with prior and nearest change set. Change only the functional readout used for revision. Keep predicted permissions for the actual continuations, observed reply, available actions, ranking and scoring fixed. Average over all OTHER distinct questions about the continuations from the same prior, including the immediate cases, and separately others with same logical connective. Cases without a substitute are reported separately by denominator.",
+    "Further control inside the same task by shuffling which hypothesis was right about the relevant condition. Randomize by each nonzero circular offset of predicted agreements. Keep the number of agreements and exact distances unchanged. Compare to deliberately keeping the laws with the wrong answer. Distinguish appearances of useful choices and correct refusals.",
+    "Only revise model membership on unanticipated readings. Keep the common action if available after an anticipated observation, original fallback in case of ambiguity. Verify counts from U523, paired gains per sheet and leave the strongest sheet out. No native inputs or outputs."
+  ]
+}

@@ -11,9 +11,7 @@ export function readings(formula,initial,value){
   const changes=possibleNeeds(convention(formula).output,initial,value);
   return {value:encoded(value),facts:new Map(changes.map(p=>[p.direction+'/'+p.test,2]))};
 }
-export function reviseAtTest(masks,expected,observed,intent){
-  if(!observed)return;
-  if(masks.length!==expected.length||!expected.length)throw Error('Missing prediction');
+export function evaluateReadings(expected,observed,intent){
   const permission=q=>allowed(q.facts,intent)!==1;
   const yes=permission(observed);
   const compare=t=>{
@@ -23,6 +21,12 @@ export function reviseAtTest(masks,expected,observed,intent){
     return changes;
   };
   const all=expected.map((q,i)=>({i,fits:q.value===observed.value,agrees:permission(q)===yes,distance:compare(q)}));
+  return all;
+}
+export function reviseAtTest(masks,expected,observed,intent){
+  if(!observed)return;
+  if(masks.length!==expected.length||!expected.length)throw Error('Missing prediction');
+  const all=evaluateReadings(expected,observed,intent);
   const compatible=all.filter(t=>t.fits),partial=all.filter(t=>t.agrees);
   const keep=compatible.length?compatible:partial.length?partial:all;
   const actions=q=>q.map(t=>masks[t.i]);
