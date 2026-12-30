@@ -17203,3 +17203,23 @@ Sur les 340 niveaux avec au moins un crédit antérieur, 125 ont deux règles di
 **Décisions et résultats.** 103 niveaux admettent au moins une recherche et 56 une projection, contre 36 et 32 dans U583. Les projections sont réduites de 52,8 % par rapport à la recherche élargie sans filtrage. Les budgets ne s'épuisent pas toujours au même moment. Le calcul sur les entrées examinées a lui-même un coût. Les trois décisions finales sont inchangées et ne sollicitent même pas ces deux conditions d'exclusion. Les deux passages de PORT et l'échec de LS19 se reproduisent en 653 gestes d'examen. 673 tests ciblés passent. Aucun progrès de résolution ou de transfert indépendant à revendiquer. Le prochain besoin est de pouvoir inférer une transformation souhaitable avant le premier crédit de l'univers.
 
 **Contrôle indépendant de U578.** [Comparaison sur les 60 admissions](evidence/U578d-native.json.gz). Les 10 557 gestes sont vérifiés. 400 niveaux franchis, 10 parcours raccourcis, 50 identiques, aucun rallongé. Le garde de cohérence évite les cinq gestes perdus sur SS08 et refuse également une économie valide de trois sur SS10. Deux contradictions subsistent sur les nouvelles routes. La comparaison masquée demeure séparée.
+
+<a id="transport-u586"></a>
+## U586 · Intégration de HT01–HT15
+
+[Fusion](https://github.com/yannick-fontan-1981/sra-playground/commit/f856458754670cec1c94281458dddabc7337cd09) · [Dossier HT](transport/README.md) · [Examinateur](../../scripts/unified/transport-convergence.mjs) · [Reçus U586a–e](evidence/U586e-convergence.json). Les deux parents sont U584d et HT15. Le conflit du registre a été résolu en ajoutant l'édition de qualification manquante. Les autres éditions et les commandes de retrait des deux parents restent accessibles. La mesure des appels est recalculée. Le pilote témoin reste U447z.
+
+Les sept vérificateurs HT passent, y compris le rejeu des 39 parcours HT07. Les 706 tests ciblés passent sur la copie fusionnée. Quatre nouvelles séries natives partent de la première image de THER, ZIPP et HANO avec les budgets d'origine. Les 744 gestes sont vérifiés par un second lecteur. Chacune obtient 16 niveaux sur 16 en 186 gestes. Les empreintes d'actions, de décisions et de réponses physiques des trois conditions HT sont identiques aux empreintes correspondantes de l'archive HT07. Sur THER le premier clic passe de (21, 49) à (35, 35). Retirer la réservation et la reprise restitue les trois parcours témoins, décisions comprises.
+
+| Série | Politique après le préfixe counted-factored | Mémoire | Gestes THER / ZIPP / HANO |
+|---|---|---|---|
+| U586a | sharedparticipants | HT | 25 / 101 / 60 |
+| U586b | continuityproof | HT | 25 / 101 / 60 |
+| U586c | creditagreement | U447z | 25 / 101 / 60 |
+| U586d | continuityproofwithoutexclusiveresumewitness | HT | 25 / 101 / 60 |
+
+L'examinateur recalcule la mémoire pour chaque commande de lancement. U447z conserve des connaissances différentes des trois éditions HT. Il donne les mêmes décisions que le témoin HT sur ces trois admissions. Attribuer une différence entre U447z et HT actif au seul mécanisme serait incorrect. Les nouveaux essais U587 doivent utiliser une mémoire identique. Pour reproduire U586, enregistrer les parties et les rejeux sous `diag-U586a` à `diag-U586d` puis passer la racine commune et le chemin d'un nouveau rapport à `scripts/unified/transport-convergence.mjs`.
+
+**Contrôle historique SIC.** Deux exécutions de `test:sic-continuity`, sur U569b et au début de la reprise, échouent différemment. La première constate une campagne de neuf niveaux au lieu de dix. La seconde signale un sixième niveau non franchi. Elles ont précédé la fusion. Aucune attribution commune établie. Les contrôles ciblés de la branche et le rejeu natif sont distincts de ce contrôle.
+
+**Reprise U578.** [Contrôle sur les 60 admissions](evidence/U578e-native.json.gz) et [verdict des 138](evidence/U578y-verdict.json). Une seule modification par plan coûte 10 575 gestes contre 10 557 avec les modifications successives et 10 594 dans le témoin de développement. Sur les 138, `returnproof` conserve les 138 scores, 62 jeux, 455 niveaux, 16 497 gestes, 27 annulations et cinq réinitialisations. Les lois rivales font écarter trois des 22 changements proposés après 2 130 vérifications supplémentaires, maximum 480 et aucune coupure dans cette vérification. Aucun nouveau succès ni perte de niveau.
