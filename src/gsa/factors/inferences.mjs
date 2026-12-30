@@ -60,6 +60,7 @@ export function checkInferences(inferences){
 }
 
 import {ReturnStudy} from './sufficient-return.mjs';
+import {CoupledOperations,coupledCounts} from './role-ensemble.mjs';
 export class Inferences{
   constructor(received,options){
     this.lessons=checkInferences(received);
@@ -141,6 +142,8 @@ export class Inferences{
       this.probes.push(relative,new KeyedMotion(this.lessons,options),
         new Formation(this.lessons,this.distribution,options.preserveConfirmation,this.confirmations,this.resumption),new Reader({...options.glyphStudy,timeTests:options.timeTests,enabled:options.lexicon,checkpointTests:options.checkpointTests,contingent:options.contingent}),new Survival({intervalTests:options.intervalTests,layerCounts:options.layerCounts}));
     }
+    if(options.rolePrograms)this.probes.push(this.coupled=new CoupledOperations(this.coupledCounts=coupledCounts(),{
+      passive:options.readOnlyRoles,noProbe:options.unaskedRoles,forget:options.forgetRoles}));
     this.boundary();
   }
   boundary(restoring=false){

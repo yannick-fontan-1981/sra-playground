@@ -420,6 +420,10 @@ export function configuration(policy){
     actEffect:!!checkpoint.actEffect&&!cut.includes('acteffect'),
     exploreEffect:!!checkpoint.exploreEffect&&!cut.includes('exploreeffect'),
     singleEffect:!!checkpoint.singleEffect&&!cut.includes('singleeffect'),
+    rolePrograms:!!checkpoint.rolePrograms&&!cut.includes('roleprograms'),
+    readOnlyRoles:!!checkpoint.readOnlyRoles&&!cut.includes('readonlyroles'),
+    unaskedRoles:!!checkpoint.unaskedRoles&&!cut.includes('unaskedroles'),
+    forgetRoles:!!checkpoint.forgetRoles&&!cut.includes('forgetroles'),
     keepOperator:!!checkpoint.keepOperator&&!cut.includes('keepoperator'),
     readIntent:!!checkpoint.readIntent&&!cut.includes('readintent'),
     useIntent:!!checkpoint.useIntent&&!cut.includes('useintent'),
@@ -1187,7 +1191,7 @@ export class Reasoner{
     this.history=[];this.alternatives=new Map();this.pending=undefined;this.recover=undefined;
     this.initial=undefined;this.known=undefined;this.cached=undefined;this.stats.scenes++;
   }
-  report(){return {factored:{...this.stats,...this.options.reservations&&{reservations:this.options.reservations},...this.space?.permission&&{permission:this.space.permission},...this.inferences?.layerCounts&&{layers:this.inferences.layerCounts},...this.space?.ownership&&{ownership:this.space.ownership},...this.inferences?.surveyCounts&&{surveys:this.inferences.surveyCounts},...this.inferences?.contactStudy?.tallies&&{contacts:this.inferences.contactStudy.tallies},...this.inferences?.stockCounts&&{stocks:this.inferences.stockCounts},...this.inferences?.occupation?.rounds&&{rounds:this.inferences.occupation.rounds},...this.space?.access&&{visitLaws:this.space.access},...this.inferences?.contributions?.counts&&{vectors:this.inferences.contributions.counts},...this.courses?.journeys&&{journeys:this.courses.journeys},...this.inferences?.fieldStudy?.screened&&{fieldReview:this.inferences.fieldStudy.screened},...this.inferences?.fieldStudy?.counts&&{fieldExpansion:this.inferences.fieldStudy.counts},prospects:this.prospects.report(),sequence:this.sequence?.diagnostics,omissions:this.study?.measures,delivery:this.delivery?.counts,rewrite:this.revision?.counts,transactions:this.transactions?.counters,forecasts:this.predictor.totals,observations:this.predictor.detail,recurrence:this.predictor.repetition?.totals}}}
+  report(){return {factored:{...this.stats,...this.options.reservations&&{reservations:this.options.reservations},...this.space?.permission&&{permission:this.space.permission},...this.inferences?.coupledCounts&&{coupled:this.inferences.coupledCounts},...this.inferences?.layerCounts&&{layers:this.inferences.layerCounts},...this.space?.ownership&&{ownership:this.space.ownership},...this.inferences?.surveyCounts&&{surveys:this.inferences.surveyCounts},...this.inferences?.contactStudy?.tallies&&{contacts:this.inferences.contactStudy.tallies},...this.inferences?.stockCounts&&{stocks:this.inferences.stockCounts},...this.inferences?.occupation?.rounds&&{rounds:this.inferences.occupation.rounds},...this.space?.access&&{visitLaws:this.space.access},...this.inferences?.contributions?.counts&&{vectors:this.inferences.contributions.counts},...this.courses?.journeys&&{journeys:this.courses.journeys},...this.inferences?.fieldStudy?.screened&&{fieldReview:this.inferences.fieldStudy.screened},...this.inferences?.fieldStudy?.counts&&{fieldExpansion:this.inferences.fieldStudy.counts},prospects:this.prospects.report(),sequence:this.sequence?.diagnostics,omissions:this.study?.measures,delivery:this.delivery?.counts,rewrite:this.revision?.counts,transactions:this.transactions?.counters,forecasts:this.predictor.totals,observations:this.predictor.detail,recurrence:this.predictor.repetition?.totals}}}
   modelReceipt(){return this.last}
   view(rows){
     const scene=scan(rows);
@@ -1631,6 +1635,8 @@ export class Reasoner{
     if(request)question.effectRequest=request.proof;
     const denial=e.denials?.seal(s.raw??s,plan,actualInput(c,plan),ref);
     if(denial)question.denial=denial;
+    const coupled=this.inferences?.coupled?.prepare(actualInput(c,plan),ref);
+    if(coupled)question.coupled=coupled;
     if(this.intentObserver)question.intentStudy=this.intentObserver.begin(s.raw??s,actualInput(c,plan),plan,facts,o,ref);
     if(vote)question.debate=vote.proof;
     if(departure)question.recurrence=departure.proof;

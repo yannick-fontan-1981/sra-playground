@@ -354,7 +354,7 @@ export function anchoredOrder(g,s,ops){
   const a=direction(first,gap[first]),b=direction(other,side);
   for(const frame of orders(ops))if(frame[0].command===a&&frame[2].command===b)return frame;
 }
-export function route(g,s,rules,left,{limit=50000,avoid,order,regional=true,factor=1.5,investigate=false,unverified=[],menu=[1,2,3,4]}={}){
+export function route(g,s,rules,left,{limit=50000,avoid,order,singlePass=false,regional=true,factor=1.5,investigate=false,unverified=[],menu=[1,2,3,4]}={}){
   const weights=rankRoutes(g,s);
   const ops=actions(g,s,menu,rules);
   const latent=investigate?weights.remote.filter(c=>c.plates.length&&c.linked.some(t=>!t.reversed&&closed(s,t))):[];
@@ -378,6 +378,10 @@ export function route(g,s,rules,left,{limit=50000,avoid,order,regional=true,fact
     estimateTravel(g,s,rules,weights,factor,latent.length>0);
   const run=(operators,n)=>goal.search(s,operators,{identify,remaining:left,limit:n,estimate,
     avoid:forbidden(avoid)});
+  if(singlePass){
+    const r=run(ops,limit);
+    return {expanded:r.expanded,cut:r.cut,path:r.paths[0]?.path};
+  }
   let expanded=0;
   // Independent banks can hide the first useful exchange. Try to reach
   // distinct places before spending the full budget on equivalent walks.
