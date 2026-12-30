@@ -1,0 +1,709 @@
+{
+  "version": 1,
+  "code": "DC22",
+  "path": "691276807ae84174043010f9a986c1b20101132b8cfbffba0ef2677a437e85b1",
+  "world": "Un même dessin peut être la destination d’une marche, la condition d’un clic à distance ou le support d’un autre objet. Un changement de place, de phase ou d’association entre deux participants peut modifier le domaine d’une commande déjà connue. Les permissions de passage, le lieu de reprise, les instruments accessibles et la visibilité du mobile évoluent séparément.",
+  "principle": "Préciser le résultat que l’on voudrait rendre possible. Chercher une condition modifiable dont il dépend. Comparer la même commande avant et après sa préparation, puis chercher comment préparer cette condition elle-même. Composer le coût des préparations avec celui du trajet et revoir chaque prévision face aux images et au crédit.",
+  "limits": "Cette relecture a été écrite après le succès du pilote. Les intentions par geste sont des questions de distillation. Seuls les champs présents dans la décision archivée attestent une prévision avant le jeu du geste. Les alternatives contrôlent des effets locaux. Elles ne prouvent ni l’unicité d’un chemin, ni la nécessité générale de toutes ses préparations.",
+  "next": "Distinguer des retards spontanés, plusieurs acteurs ne répondant que par intermittence et des déplacements partiellement cachés. Rechercher une activation sans séparation spatiale des commandes et des objets. Comparer la réussite sur un autre univers tenu à l’écart du développement.",
+  "levels": [
+    {
+      "goal": "Identifier ce qui se déplace et vérifier la destination en préparant les appuis nécessaires.",
+      "program": "point point repere sonder sonder marche marche marche marche marche marche bascule bascule marche marche marche marche marche bascule marche marche marche marche marche marche credit"
+    },
+    {
+      "goal": "Atteindre un signe hors du chemin direct, exercer le moyen obtenu puis gagner la destination.",
+      "program": "repere sonder sonder detour detour detour detour detour detour detour bascule detour detour detour detour detour bascule detour detour detour detour acquerir nouveau marche marche marche marche marche marche marche marche marche marche marche marche marche marche marche marche marche marche marche marche marche marche credit"
+    },
+    {
+      "goal": "Tester l’effet d’un site sur une commande distante puis acquérir le moyen de poursuivre depuis l’arrivée.",
+      "program": "repere sonder sonder sonder relais relais relais relais relais relais relais bascule bascule relais relais relais relais relais relais relais bascule relais relais relais relais saut detour detour detour acquerir nouveau marche marche marche marche marche bascule marche marche marche marche marche marche marche marche credit"
+    },
+    {
+      "goal": "Mesurer deux successions d’états et préserver le passage pendant le déplacement et le transfert.",
+      "program": "repere repere repere sonder periode periode periode periode periode periode periode periode parente parente periode periode periode periode periode periode marche marche frontiere cadence marche cadence marche cadence marche marche marche marche marche marche marche marche marche marche cadence cadence cadence cadence cadence cadence cadence cadence marche marche marche marche marche saut marche marche marche cadence marche marche marche marche marche marche cadence marche cadence marche cadence marche cadence marche marche marche marche marche marche marche marche marche marche credit"
+    },
+    {
+      "goal": "Déterminer ce que transporte l’outil, déplacer un appui pour obtenir un contrôle et coordonner la traversée qui suit.",
+      "program": "repere repere sonder sonder outil outil outil outil outil outil outil outil outil toucher retablir lier comparer detour detour detour detour detour detour porter porter porter porter porter porter porter porter detour detour detour detour detour detour detour porter porter porter porter porter porter porter porter porter relais relais relais relais relais relais relais relais saut porter porter porter porter porter porter detour detour detour detour detour detour porter detour acquerir nouveau parente periode periode periode periode periode periode parente periode periode periode periode periode periode periode periode marche marche marche marche marche marche bascule cadence cadence cadence porter marche marche marche marche marche marche marche marche marche frontiere cadence marche cadence marche cadence marche marche marche marche marche marche marche marche marche marche marche bascule marche marche marche marche marche marche marche credit"
+    },
+    {
+      "goal": "Établir des autorisations de contact, repositionner puis réorienter le support et contrôler l’occupation jusqu’à la progression officielle.",
+      "program": "heritage heritage heritage heritage heritage heritage point heritage heritage heritage heritage heritage heritage heritage heritage point point point repere repere repere sonder relais relais relais relais relais relais saut detour detour acquerir transitoire parente periode periode periode periode periode periode marche marche marche faisceau marche marche faisceau cadence cadence detour detour detour detour detour detour detour cadence detour detour cadence detour detour detour detour detour detour detour detour detour detour detour detour detour detour detour detour detour detour acquerir selection selection selection selection selection marche marche marche marche marche marche marche marche marche marche marche marche marche marche marche marche marche marche marche cadence marche cadence marche cadence marche cadence marche marche marche selection selection marche saut temoin approche actif quitter temoin approche actif quitter approche extrapoler quitter approche ajuster ajuster ajuster quitter approche toucher quitter approche retablir lier quitter approche comparer emplacement emplacement emplacement emplacement quitter approche emplacement emplacement emplacement quitter approche emplacement emplacement quitter approche emplacement emplacement emplacement quitter reprise quitter selection selection selection marche reprise marche marche marche marche marche marche marche marche occlusion sortie marche occlusion sortie marche marche marche marche marche marche marche marche marche marche credit"
+    }
+  ],
+  "rules": {
+    "point": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        24,
+        32
+      ],
+      "signal": "Un motif se distingue avant que le mobile soit identifié.",
+      "model": "Un objet singulier peut être un instrument directement actionnable.",
+      "aim": "Tester la manipulation directe avant un détour.",
+      "rival": "Sa position sert de repère pour un autre acteur.",
+      "test": "Comparer le clic sur ce motif avec une autre adresse de la même image et regarder ce qui change hors de la zone touchée.",
+      "principle": "Une première absence de réponse limite le contexte d’emploi de l’adresse.",
+      "transfer": "Chercher aussi un contact ou une permission dans un univers où le clic sélectionne un destinataire.",
+      "exception": "Un coût, un délai ou une condition invisible peuvent rendre le premier test muet.",
+      "reading": "La lecture sépare le domaine de commande du domaine des effets. Le clic sur un motif isolé éprouve cette distinction dès le départ.",
+      "stance": "qualifies"
+    },
+    "repere": {
+      "unit": [
+        1
+      ],
+      "lines": [
+        78,
+        94
+      ],
+      "signal": "Une direction est disponible et le point de départ reste incertain.",
+      "model": "Un déplacement local cohérent pourrait désigner le mobile et donner le pas de la grille.",
+      "aim": "Lier commande, direction observée et taille du déplacement.",
+      "rival": "La scène entière défile ou l’objet choisi reste bloqué.",
+      "test": "Comparer les formes disparues et réapparues et rechercher un mouvement isolé conforme à une autre direction disponible.",
+      "principle": "Recalibrer l’acteur et le pas sur la scène présente en conservant la relation qui a déjà servi.",
+      "transfer": "Accepter un changement de base entre deux scènes avec les mêmes commandes.",
+      "exception": "Un déplacement refusé ne révèle pas à lui seul la direction effective.",
+      "reading": "Le texte retient le déplacement observé comme mesure. La taille apparente d’un dessin ne suffit pas."
+    },
+    "sonder": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        34,
+        51
+      ],
+      "signal": "Le mobile est repéré et des marques apparaissent à l’écart de son trajet.",
+      "model": "Une commande peut changer les droits d’accès loin du point cliqué.",
+      "aim": "Trouver une modification réutilisable dans le calcul d’un trajet.",
+      "rival": "Seul le bouton réagit ou le mobile reste le seul objet mobile.",
+      "test": "Comparer les changements à l’intérieur et en dehors du contour cliqué puis vérifier le passage qui en dépend.",
+      "principle": "Associer la commande à un changement de relation entre objets avant de lui attribuer une utilité.",
+      "transfer": "Remplacer le passage par une sélection, une transformation permise ou un partenaire actif.",
+      "exception": "Une variation lointaine peut n’être qu’un indicateur.",
+      "reading": "Le raisonnement recommande de séparer les états du plateau et de la zone de commande et de suivre leurs changements conjoints."
+    },
+    "marche": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        53,
+        71
+      ],
+      "signal": "L’état courant prévoit un voisin accessible.",
+      "model": "L’acteur pourrait occuper la position voisine tant que la permission couvre sa forme.",
+      "aim": "Vérifier le prochain pas du plan sans modifier les commandes secondaires.",
+      "rival": "Seul le centre passe ou un autre état du support empêche le déplacement.",
+      "test": "Comparer la position attendue avec la forme retrouvée. Contrôler séparément l’obtention du crédit.",
+      "principle": "Ne prolonger une route qu’après confrontation de son prochain état à l’image.",
+      "transfer": "Sur une surface irrégulière, faire dépendre l’action de l’emprise et de l’arrivée.",
+      "exception": "La disparition d’une forme ne suffit pas à conclure à un blocage.",
+      "reading": "Le document distingue la surface sur laquelle on se trouve de celle qui recevra le mouvement."
+    },
+    "bascule": {
+      "unit": [
+        2
+      ],
+      "lines": [
+        112,
+        129
+      ],
+      "signal": "La suite du trajet dépend d’une permission préparée par un clic distant.",
+      "model": "La modification du support peut maintenir le point d’appui présent et ouvrir le suivant.",
+      "aim": "Activer la permission au moment où le trajet en a besoin.",
+      "rival": "Le clic agit seulement comme un signal ou ferme aussi l’appui nécessaire.",
+      "test": "Comparer les parties modifiées et la stabilité de la pose puis éprouver le premier pas qui en dépend.",
+      "principle": "Prévoir l’ordre des actions selon les permissions qu’elles créent et celles qu’elles détruisent.",
+      "transfer": "Employer la même comparaison pour deux modes concurrents d’une machine.",
+      "exception": "Le même résultat peut admettre un autre ordre d’activation.",
+      "reading": "La relecture attire l’attention sur les positions de transition. Elle laisse plusieurs ordres possibles."
+    },
+    "credit": {
+      "unit": [
+        1,
+        2
+      ],
+      "lines": [
+        455,
+        467
+      ],
+      "signal": "La prochaine pose prévue recouvre la destination supposée.",
+      "model": "Une dernière transition peut provoquer une progression officielle même si l’image suivante montre déjà un autre monde.",
+      "aim": "Séparer la satisfaction géométrique et la progression dans le jeu.",
+      "rival": "La coïncidence laisse une autre condition à remplir.",
+      "test": "Contrôler la progression déclarée et conserver toutes les images de la transition.",
+      "principle": "Réviser une condition terminale en fonction du crédit. Ouvrir ensuite un contexte local neuf.",
+      "transfer": "Appliquer cette séparation à une livraison, à une réunion de plusieurs objets ou à une transformation irréversible.",
+      "exception": "La première image d’un nouveau monde ne renseigne pas la position finale d’un objet disparu.",
+      "reading": "La source réserve la conclusion de réussite à une frontière officielle. La lecture visuelle reste distincte."
+    },
+    "detour": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        137,
+        151
+      ],
+      "signal": "La marche directe ne promet aucun passage et une marque intermédiaire reste accessible.",
+      "model": "Visiter une marque pourrait changer la liste des moyens disponibles.",
+      "aim": "Financer un détour qui pourrait rendre la continuation possible.",
+      "rival": "La marque ne donne aucun pouvoir pertinent ou la visite n’est qu’une étape du trajet.",
+      "test": "Vérifier l’arrivée et distinguer les changements locaux des nouveaux contrôles à distance.",
+      "principle": "Simuler la route vers une condition de possibilité sans supposer que son acquisition la met déjà en œuvre.",
+      "transfer": "Une visite peut révéler une instruction ou habiliter une action déjà connue.",
+      "exception": "Le détour devient injustifié quand le budget ne permet plus d’exercer la capacité obtenue.",
+      "reading": "Le raisonnement dissocie l’obtention d’un moyen et son emploi effectif."
+    },
+    "acquerir": {
+      "unit": [
+        3
+      ],
+      "lines": [
+        143,
+        155
+      ],
+      "signal": "Le mobile est à portée d’une marque recherchée comme moyen supplémentaire.",
+      "model": "Un contact pourrait faire apparaître ou réactiver un instrument.",
+      "aim": "Comparer l’offre d’actions avant et après le contact.",
+      "rival": "L’objet s’efface sans aucun changement de capacité.",
+      "test": "Chercher une nouvelle offre même loin du lieu d’arrivée. Tester son effet dans un geste distinct.",
+      "principle": "Après modification du domaine d’action, rouvrir l’inventaire des dépendances du plan.",
+      "transfer": "Une transformation d’un acteur peut changer une offre par ailleurs inchangée à l’image.",
+      "exception": "Un bouton nouveau peut nécessiter une autre condition pour agir.",
+      "reading": "La source conseille de vérifier de nouveau les contrôles après une collecte."
+    },
+    "nouveau": {
+      "unit": [
+        3,
+        2
+      ],
+      "lines": [
+        149,
+        155
+      ],
+      "signal": "Une commande vient d’apparaître ou d’être requalifiée.",
+      "model": "L’activation de ce nouveau moyen pourrait modifier une permission qui manquait.",
+      "aim": "Mesurer séparément l’usage de la capacité obtenue.",
+      "rival": "La nouvelle commande a déjà produit son effet ou exige une préparation supplémentaire.",
+      "test": "Comparer la réponse immédiate, la dernière image et les régions éloignées de l’adresse.",
+      "principle": "Distinguer disponibilité, activation et modification utile du monde.",
+      "transfer": "Tester un nouvel opérateur à la fois comme action directe et comme modificateur d’une règle.",
+      "exception": "Le retour à la même image peut masquer une animation instructive.",
+      "reading": "L’oracle signale un usage possible après acquisition. L’essai garde cette attribution révisable."
+    },
+    "relais": {
+      "unit": [
+        4,
+        2
+      ],
+      "lines": [
+        159,
+        163
+      ],
+      "signal": "Un site distinctif possède un correspondant éloigné et une action reste sans rôle suffisant.",
+      "model": "L’acteur pourrait devoir se trouver sur le site pour que l’action agisse sur lui.",
+      "aim": "Rejoindre un point depuis lequel la portée de la commande serait différente.",
+      "rival": "La ressemblance entre sites n’implique aucun passage.",
+      "test": "Comparer les poses atteintes et conserver l’adresse du même test à effectuer sur le site.",
+      "principle": "Changer un argument de la relation en maintenant les autres disponibles.",
+      "transfer": "Rechercher une condition spatiale pour un échange, une prise de contrôle ou une action à distance.",
+      "exception": "L’autre site peut être inactif dans le sens considéré.",
+      "reading": "La lecture propose un essai sur le motif et prévient qu’une ressemblance visuelle ne vaut pas preuve de transport."
+    },
+    "saut": {
+      "unit": [
+        4
+      ],
+      "lines": [
+        177,
+        179
+      ],
+      "signal": "Le mobile occupe une extrémité d’une association supposée.",
+      "model": "Une même commande pourrait maintenant changer la position du mobile de façon discontinue.",
+      "aim": "Éprouver la destination prédite et la conservation de l’identité du mobile.",
+      "rival": "La commande ne modifie que le décor ou choisit un autre correspondant.",
+      "test": "Comparer la position prédite à celle qui réapparaît et examiner aussi les changements indépendants.",
+      "principle": "Conserver le couple de participants, le sens et les conditions d’un saut jusqu’à un essai distinct du retour.",
+      "transfer": "Appliquer un lien discontinu à une fonction transmise entre deux objets distants.",
+      "exception": "Des correspondants multiples peuvent dépendre d’un troisième réglage.",
+      "reading": "La source motive une comparaison entre l’usage au contact et hors contact."
+    },
+    "parente": {
+      "unit": [
+        5,
+        6
+      ],
+      "lines": [
+        183,
+        187
+      ],
+      "signal": "Un autre contrôle ressemble à un moyen dont on vient d’observer un effet.",
+      "model": "Il pourrait agir sur une seconde famille d’objets avec la même structure temporelle.",
+      "aim": "Identifier ce que le nouveau contrôle transforme.",
+      "rival": "L’apparence commune peut cacher des effets indépendants ou des conditions différentes.",
+      "test": "Changer d’adresse puis comparer les composantes déplacées et les positions du mobile.",
+      "principle": "Transférer une question vérifiable à un élément apparenté, en laissant son effet à établir.",
+      "transfer": "Rechercher un mécanisme homologue même pour une autre orientation ou un autre nombre d’éléments.",
+      "exception": "L’hypothèse doit survivre à des essais avec des formes concurrentes.",
+      "reading": "La description distingue des contrôles appartenant à des familles voisines."
+    },
+    "periode": {
+      "unit": [
+        5
+      ],
+      "lines": [
+        183,
+        187
+      ],
+      "signal": "Une action peut être relancée avec le même destinataire apparent.",
+      "model": "Elle pourrait parcourir des états qui reviennent en cycle.",
+      "aim": "Trouver la période et les changements associés à une nouvelle répétition.",
+      "rival": "La commande alterne entre deux états ou déclenche une évolution irréversible.",
+      "test": "Confronter les retours successifs de l’ensemble pertinent à ceux d’une simple bascule.",
+      "principle": "Apprendre la durée et le décalage de chaque cycle à partir de différences successives.",
+      "transfer": "Mesurer aussi les phases d’un système qui ne déplace aucun objet.",
+      "exception": "Des cycles superposés peuvent rétablir une partie de la scène avant le reste.",
+      "reading": "Le raisonnement évoque une succession de positions. L’essai conserve la possibilité d’une durée différente."
+    },
+    "cadence": {
+      "unit": [
+        5,
+        2
+      ],
+      "lines": [
+        205,
+        207
+      ],
+      "signal": "Une étape du trajet nécessite une autre configuration du support.",
+      "model": "Faire avancer un seul cycle pourrait préparer le pas suivant tout en conservant un appui.",
+      "aim": "Intercaler une action distincte de la marche dans la simulation en cours.",
+      "rival": "La préparation retire la permission actuelle ou entraîne aussi le mobile.",
+      "test": "Contrôler l’immobilité du mobile, la zone transformée et l’acceptation du prochain pas.",
+      "principle": "Évaluer les effets d’une préparation sur tous les participants employés par la suite du plan.",
+      "transfer": "Combiner des processus de durées différentes ou un changement de mode avec un déplacement.",
+      "exception": "La simultanéité de deux changements ne suffit pas à les confondre.",
+      "reading": "La relecture fait dépendre le pas de l’état du support au moment où il est pris."
+    },
+    "frontiere": {
+      "unit": [
+        5,
+        2
+      ],
+      "lines": [
+        205,
+        207
+      ],
+      "signal": "Le plan doit franchir une zone dont l’état varie avec une commande secondaire.",
+      "model": "Le prochain pas permet de décider si l’état actuel autorise cette traversée.",
+      "aim": "Éprouver le passage supposé et localiser un éventuel refus.",
+      "rival": "Le trajet demanderait une phase différente ou un autre support.",
+      "test": "Comparer déplacement prévu et déplacement vu. Vérifier de nouveau ce passage après avoir changé de phase.",
+      "principle": "Inscrire le refus avec le contexte où il a été observé. Conserver les autres contextes candidats.",
+      "transfer": "Employer une mémoire conditionnelle pour les transitions qui dépendent d’un choix, d’un délai ou d’un droit.",
+      "exception": "Une image inchangée ne localise pas à elle seule la cause de l’échec.",
+      "reading": "Le raisonnement fait du test de franchissement une épreuve distincte de la prédiction du décor."
+    },
+    "outil": {
+      "unit": [
+        7,
+        8
+      ],
+      "lines": [
+        211,
+        217
+      ],
+      "signal": "Plusieurs marques distinguent des commandes dont le bénéficiaire reste incertain.",
+      "model": "Un autre objet pourrait être déplacé indépendamment de l’acteur principal.",
+      "aim": "Repérer le destinataire, l’échelle et les limites d’une action distante.",
+      "rival": "Le bouton change seulement d’aspect ou déplace tout un ensemble.",
+      "test": "Suivre la forme distante au premier retour et à la dernière image. Chercher le déplacement inverse.",
+      "principle": "Mesurer la réponse avant de transférer le rôle d’acteur à cette forme.",
+      "transfer": "Distinguer un outil, la pièce qu’il manipule et les produits de leur action.",
+      "exception": "Un refus temporaire peut accompagner une animation informative.",
+      "reading": "Le document sépare le mouvement d’un outil de son effet sur un autre corps.",
+      "controlled": true
+    },
+    "toucher": {
+      "unit": [
+        8
+      ],
+      "lines": [
+        211,
+        217
+      ],
+      "signal": "Deux formes voisines peuvent participer au même déplacement.",
+      "model": "Le premier élément peut bouger seul avant toute intervention de liaison.",
+      "aim": "Établir la réponse de référence à une action locale.",
+      "rival": "La proximité suffit déjà pour que les deux se déplacent ensemble.",
+      "test": "Comparer les déplacements des deux formes pour la même commande avant toute modification.",
+      "principle": "Construire un témoin négatif dans une situation où les deux explications divergent.",
+      "transfer": "Comparer aussi mouvement, transmission d’un signal ou consommation conjointe.",
+      "exception": "Une autre permission peut empêcher l’essai malgré la bonne position.",
+      "reading": "La description distingue un déplacement isolé et celui qui suit une prise.",
+      "controlled": true
+    },
+    "retablir": {
+      "unit": [
+        8
+      ],
+      "lines": [
+        241,
+        245
+      ],
+      "signal": "Un premier déplacement a séparé deux participants dont la relation reste à tester.",
+      "model": "Un mouvement inverse pourrait rétablir une configuration comparable.",
+      "aim": "Retrouver les positions et permissions nécessaires à la comparaison.",
+      "rival": "Le retour géométrique laisse une association changée.",
+      "test": "Contrôler les participants restitués et conserver les étapes de retour dans le budget.",
+      "principle": "Comparer des états appariés sur leurs variables publiques et garder ouvertes les différences invisibles.",
+      "transfer": "Choisir l’inverse, undo ou reset si disponible puis contrôler le retour obtenu.",
+      "exception": "Les commandes de restauration officielles ne sont utilisables que lorsqu’elles sont offertes par l’environnement.",
+      "reading": "L’oracle décrit une restitution dans le monde. Elle consomme des gestes et ne garantit pas la réversibilité globale.",
+      "controlled": true
+    },
+    "lier": {
+      "unit": [
+        8,
+        9
+      ],
+      "lines": [
+        211,
+        217
+      ],
+      "signal": "La disposition de deux objets est revenue à une situation de contact.",
+      "model": "Une commande distincte pourrait modifier leur relation sans les déplacer immédiatement.",
+      "aim": "Intervenir sur le lien supposé.",
+      "rival": "La commande déplace directement l’objet ou ne fait que signaler un refus.",
+      "test": "Observer le contact puis rejouer la même action de déplacement qu’au témoin.",
+      "principle": "Rendre variable la participation d’un objet à l’action d’un autre.",
+      "transfer": "Essayer la mise en correspondance d’un outil et d’une cible à travers un intermédiaire.",
+      "exception": "L’apparence d’une prise ne prouve pas que le second élément va suivre.",
+      "reading": "La lecture motive une vérification par une conséquence nouvelle de l’action."
+    },
+    "comparer": {
+      "unit": [
+        8,
+        9
+      ],
+      "lines": [
+        211,
+        217
+      ],
+      "signal": "Le contexte comporte une tentative de liaison récente.",
+      "model": "Le déplacement du premier participant pourrait maintenant entraîner l’autre.",
+      "aim": "Comparer l’effet à celui obtenu avant l’intervention.",
+      "rival": "Le premier continue de se déplacer seul.",
+      "test": "Vérifier que les deux déplacements relatifs concordent et que la pose de l’acteur principal reste compatible.",
+      "principle": "Valider une relation par la différence d’effet qu’elle permet de prévoir.",
+      "transfer": "Chercher les effets attachés à un support, une ressource ou un destinataire sélectionné.",
+      "exception": "Des changements synchronisés peuvent avoir une cause commune.",
+      "reading": "Le texte propose un second déplacement pour distinguer la liaison d’une coïncidence.",
+      "controlled": true
+    },
+    "porter": {
+      "unit": [
+        8,
+        10
+      ],
+      "lines": [
+        214,
+        217
+      ],
+      "signal": "Le changement de participation est exploitable dans le trajet simulé.",
+      "model": "Déplacer le porteur pourrait transporter une permission vers une zone sans appui.",
+      "aim": "Construire le passage nécessaire au lieu de chercher seulement une route déjà praticable.",
+      "rival": "La pièce suit le porteur mais n’a aucun effet sur la marche.",
+      "test": "Prédire la nouvelle place du porteur puis éprouver le passage concerné après déplacement.",
+      "principle": "Projeter les effets d’une relation apprise dans un nouveau référentiel et y rechercher une continuation.",
+      "transfer": "Une source lumineuse ou un accès mobile pourrait étendre une zone d’influence.",
+      "exception": "Le placement doit respecter l’encombrement et les droits du participant qui le produit.",
+      "reading": "La lecture invite à vérifier l’usage de la pièce après qu’elle a été transportée.",
+      "controlled": true
+    },
+    "heritage": {
+      "unit": [
+        1,
+        6
+      ],
+      "lines": [
+        287,
+        295
+      ],
+      "signal": "Des contrôles déjà rencontrés restent visibles dans une disposition très différente.",
+      "model": "Un rôle connu pourrait subsister alors que la séparation entre domaines a changé.",
+      "aim": "Réévaluer la portée de ces contrôles sur la nouvelle configuration.",
+      "rival": "Le repère appris plus tôt reste valable sans modification.",
+      "test": "Comparer l’action à d’autres adresses et vérifier si l’effet dépasse les anciennes limites.",
+      "principle": "Transporter une contrainte à titre provisoire et la rouvrir lorsqu’elle écarte des observations cohérentes.",
+      "transfer": "Réviser une séparation entre domaines quand un outil peut aussi devenir un acteur.",
+      "exception": "Les répétitions qui ne départagent rien coûtent des gestes et sont à signaler.",
+      "reading": "Les nouvelles zones signalées dans le texte motivent le réexamen du découpage initial.",
+      "stance": "qualifies"
+    },
+    "transitoire": {
+      "unit": [
+        3,
+        8
+      ],
+      "lines": [
+        287,
+        295
+      ],
+      "signal": "Un nouvel instrument est disponible mais le support à modifier reste éloigné.",
+      "model": "Une réponse brève pourrait révéler une condition d’activation insatisfaite.",
+      "aim": "Comparer l’action hors de la configuration envisagée avec son emploi ultérieur.",
+      "rival": "Aucun signal de réponse n’apparaît ou la commande est déjà opérationnelle.",
+      "test": "Conserver les images intermédiaires et vérifier le retour à l’image initiale avant de poursuivre.",
+      "principle": "Séparer une réaction passagère d’un changement persistant d’état.",
+      "transfer": "Exploiter les retours de refus dans d’autres tâches sans les transformer en obstacles définitifs.",
+      "exception": "Un retour visuel exact laisse ouverte la possibilité d’un effet caché.",
+      "reading": "Le texte distingue des retours temporaires. Sur ce parcours, on vérifie la séquence exacte sans présumer qu’une animation implique la perte d’un appui.",
+      "stance": "extends",
+      "temporary": true
+    },
+    "faisceau": {
+      "unit": [
+        6,
+        7
+      ],
+      "lines": [
+        249,
+        257
+      ],
+      "signal": "Un même geste semble participer à la fois à un trajet et à un changement de la scène.",
+      "model": "Le destinataire du geste et une transformation annexe pourraient dépendre de circonstances différentes.",
+      "aim": "Comparer une utilisation sur un point de reprise et une autre hors de ce point.",
+      "rival": "Une seule des deux fonctions est disponible à un instant donné.",
+      "test": "Prévoir la pose et vérifier séparément la configuration de l’autre structure.",
+      "principle": "Conserver plusieurs effets simultanés sous la même commande sans les réduire au déplacement le plus visible.",
+      "transfer": "Une action d’accès peut simultanément modifier une réserve ou un mode.",
+      "exception": "Un effet secondaire peut persister après le retour du premier participant.",
+      "reading": "La source décrit une commande à plusieurs usages. Les images doivent déterminer lesquels sont simultanés."
+    },
+    "selection": {
+      "unit": [
+        6,
+        7
+      ],
+      "lines": [
+        249,
+        257
+      ],
+      "signal": "Plusieurs marques sont devenues actives et une commande identique parcourt leurs états.",
+      "model": "Le partenaire d’un transfert pourrait être choisi par la phase d’un autre mécanisme.",
+      "aim": "Identifier le réglage qui rendra accessible un nouveau point de reprise.",
+      "rival": "Le cycle n’est qu’un indicateur et la destination est fixe.",
+      "test": "Relever la succession des états puis éprouver la reprise obtenue avec le réglage prévu.",
+      "principle": "Étendre une relation à l’opérateur qui choisit l’un de ses arguments.",
+      "transfer": "Réutiliser cette idée pour un destinataire variable, un canal, un thème ou une orientation.",
+      "exception": "Une sélection visuelle peut changer entre la pose choisie et son utilisation.",
+      "reading": "La lecture propose un rôle de sélection qui se vérifie seulement au moment du transfert."
+    },
+    "temoin": {
+      "unit": [
+        9
+      ],
+      "lines": [
+        249,
+        257
+      ],
+      "signal": "Un motif de la zone de commande a un correspondant à proximité de l’acteur.",
+      "model": "L’effet du premier pourrait dépendre du contact de l’acteur avec le second.",
+      "aim": "Établir la réponse à distance avant ce contact.",
+      "rival": "La commande agit de la même manière depuis toute position.",
+      "test": "Cliquer hors contact et conserver la réponse. Refaire l’essai avec le même geste une fois le contact établi.",
+      "principle": "Poser un témoin avant de changer la condition supposée.",
+      "transfer": "Préparer une comparaison contrôlée pour un interrupteur, un verrou ou un changement de destinataire.",
+      "exception": "Le silence seul ne prouve ni l’existence ni la nécessité d’un contact.",
+      "reading": "La lecture incite à comparer l’usage direct et l’emploi sur un site activable.",
+      "remote": false,
+      "controlled": false
+    },
+    "approche": {
+      "unit": [
+        9,
+        10
+      ],
+      "lines": [
+        249,
+        257
+      ],
+      "signal": "Une marque voisine est accessible depuis la position de référence.",
+      "model": "Le mobile peut tenir le rôle d’activateur pour la commande à tester.",
+      "aim": "Modifier uniquement le site de contact accessible au mobile.",
+      "rival": "Le site est un obstacle ou agit immédiatement sur une autre structure.",
+      "test": "Comparer pose, état du site et autres effets avant de recliquer.",
+      "principle": "Préparer une expérience en isolant l’argument dont dépendent des prévisions concurrentes.",
+      "transfer": "Chercher aussi une couleur, une orientation ou une phase qui différencie les bénéficiaires.",
+      "exception": "Déplacer l’activateur peut changer en même temps d’autres variables observables.",
+      "reading": "La source propose de distinguer le lieu d’activation de celui du clic."
+    },
+    "actif": {
+      "unit": [
+        9
+      ],
+      "lines": [
+        249,
+        257
+      ],
+      "signal": "Le contact et l’action de référence sont disponibles ensemble.",
+      "model": "Le même clic pourrait déplacer un objet qui restait immobile hors contact.",
+      "aim": "Comparer le changement distant et son orientation aux prévisions concurrentes.",
+      "rival": "La commande garde sa réponse de référence ou déplace un autre objet.",
+      "test": "Appuyer à l’adresse témoin et comparer direction, amplitude et participants sans déplacer implicitement le curseur.",
+      "principle": "Choisir ensuite l’expérience dont les conséquences séparent les correspondances encore plausibles.",
+      "transfer": "Transférer une hypothèse de relation entre deux ensembles de signes et d’actions.",
+      "exception": "Deux exemples sur un même axe ne suffisent pas à déterminer l’orientation de l’autre.",
+      "reading": "La source suggère une correspondance directionnelle. Le test sur une deuxième direction peut réfuter un miroir.",
+      "controlled": true
+    },
+    "quitter": {
+      "unit": [
+        9,
+        10
+      ],
+      "lines": [
+        249,
+        257
+      ],
+      "signal": "Le prochain test exige un autre point d’activation ou l’absence de contact.",
+      "model": "Le retour au centre pourrait désactiver le site sans annuler le changement acquis ailleurs.",
+      "aim": "Préparer une comparaison dans une nouvelle position neutre.",
+      "rival": "La commande reste active ou l’objet déplacé revient avec l’acteur.",
+      "test": "Vérifier la nouvelle pose et la persistance du changement distant.",
+      "principle": "Distinguer la durée de la cause, celle de la permission et celle du résultat.",
+      "transfer": "Déplacer séparément l’outil et ce qui reste après son passage.",
+      "exception": "Une position dite neutre peut elle-même avoir une fonction.",
+      "reading": "La lecture conduit à distinguer l’appui momentané et l’effet conservé."
+    },
+    "extrapoler": {
+      "unit": [
+        9,
+        10
+      ],
+      "lines": [
+        249,
+        257
+      ],
+      "signal": "Les déplacements selon deux axes permettent de prédire un homologue encore non éprouvé.",
+      "model": "Le signe opposé devrait déplacer le même objet en sens inverse du premier essai sur cet axe.",
+      "aim": "Tester une direction déduite en avançant vers une configuration utile.",
+      "rival": "La symétrie est trompeuse ou la nouvelle direction rencontre une butée.",
+      "test": "Prévoir la nouvelle position, vérifier le déplacement effectif et conserver le résultat avec ses conditions.",
+      "principle": "Déduire un cas non rencontré sous une structure commune puis l’éprouver avant d’en faire une certitude.",
+      "transfer": "Généraliser une permutation partielle de commandes à ses correspondants sous contrainte d’inversion.",
+      "exception": "Une direction déduite peut être bloquée indépendamment de la correspondance.",
+      "reading": "Le document laisse la direction descendante à vérifier. La prévision du pilote et le retour effectif apportent la vérification locale.",
+      "controlled": true,
+      "stance": "extends"
+    },
+    "ajuster": {
+      "unit": [
+        9,
+        10
+      ],
+      "lines": [
+        287,
+        295
+      ],
+      "signal": "Un outil et une seconde forme pourraient coïncider après plusieurs déplacements contrôlés.",
+      "model": "Un alignement pourrait rendre possible une modification de leur participation commune.",
+      "aim": "Atteindre le point de comparaison en simulant chaque appui et chaque clic.",
+      "rival": "La relation dépend d’une proximité différente ou le centre est inaccessible.",
+      "test": "Prévoir l’outil et l’acteur à chaque étape. Distinguer l’arrivée de la prise effective.",
+      "principle": "Chercher à rebours les préparations d’une hypothèse d’association.",
+      "transfer": "Faire coïncider deux ensembles structurés en déplaçant le référentiel de l’un d’eux.",
+      "exception": "L’alignement des centres peut masquer une orientation incompatible.",
+      "reading": "La lecture indique l’intérêt d’une mise en correspondance suivie d’un essai distinct.",
+      "controlled": true
+    },
+    "emplacement": {
+      "unit": [
+        10,
+        11
+      ],
+      "lines": [
+        287,
+        295
+      ],
+      "signal": "Une liaison vérifiée permet de déplacer ensemble plusieurs parties d’une structure.",
+      "model": "Une autre position de cette structure pourrait modifier les droits de passage d’un trajet ultérieur.",
+      "aim": "Préparer le placement qui rend la continuation simulée possible.",
+      "rival": "La structure se déplace sans transporter le droit de passage.",
+      "test": "Prédire les déplacements de chaque participant puis contrôler l’usage de la zone prévue par l’acteur.",
+      "principle": "Calculer l’effet de plusieurs placements avant d’engager la dépense de préparation.",
+      "transfer": "Déplacer une cause d’accès, de protection ou de visibilité vers le lieu où elle serait utile.",
+      "exception": "Une structure correctement placée peut tourner de nouveau durant le retour.",
+      "reading": "La relecture invite à tenir compte du coût des outils, du retour et de l’orientation qui sera réellement disponible.",
+      "controlled": true
+    },
+    "reprise": {
+      "unit": [
+        7,
+        11
+      ],
+      "lines": [
+        249,
+        257
+      ],
+      "signal": "Le dispositif a été repositionné et une liaison distante peut modifier aussi son orientation.",
+      "model": "Une commande pourrait changer simultanément le destinataire du mobile et la configuration du support déjà déplacé.",
+      "aim": "Revenir vers le passage préparé en conservant une transformation cohérente.",
+      "rival": "Seul le saut se produit ou le changement de forme reste attaché à son ancien centre.",
+      "test": "Comparer le point de reprise prévu et la configuration de la structure à sa nouvelle position.",
+      "principle": "Composer les effets de la même commande dans leurs référentiels respectifs.",
+      "transfer": "Vérifier une commande qui déplace un élément et transforme un autre à distance.",
+      "exception": "L’identité du partenaire peut dépendre du dernier réglage actif.",
+      "reading": "Le texte signale un effet conjoint. Il faut le prévoir même quand le saut semble être le seul effet utile."
+    },
+    "occlusion": {
+      "unit": [
+        11,
+        12
+      ],
+      "lines": [
+        287,
+        295
+      ],
+      "signal": "Le déplacement simulé traverse une forme susceptible de recouvrir une partie du mobile.",
+      "model": "La partie visible pourrait être compatible avec la forme et la pose déjà prévues.",
+      "aim": "Distinguer une perte partielle de visibilité et une erreur de mouvement.",
+      "rival": "L’objet a disparu ou s’est arrêté avant le recouvrement.",
+      "test": "Chercher les pixels visibles à l’endroit prévu et une cause observée pour le reste. Contrôler la réapparition au pas suivant.",
+      "principle": "Tester le pouvoir discriminant du capteur avant de rejeter une prévision causale.",
+      "transfer": "Utiliser un témoin positif sous recouvrement, changement d’échelle ou projection partielle.",
+      "exception": "Une occultation totale ou un écran non reconnu laissent l’identité ouverte.",
+      "reading": "La mention du recouvrement est précisée par un critère de contrôle. Le test HID de visibilité intégrale est maintenu comme rival.",
+      "stance": "extends"
+    },
+    "sortie": {
+      "unit": [
+        11,
+        12
+      ],
+      "lines": [
+        287,
+        295
+      ],
+      "signal": "Une prévision de passage a traversé un recouvrement partiel.",
+      "model": "Le mobile doit réapparaître sur le pas suivant dans la continuité de sa pose prévue.",
+      "aim": "Éprouver après coup l’hypothèse de permanence.",
+      "rival": "Un autre motif a été pris pour le mobile pendant le recouvrement.",
+      "test": "Comparer l’empreinte complète retrouvée, la position et la distance au point prévu.",
+      "principle": "Fermer une hypothèse de visibilité partielle par une nouvelle observation indépendante.",
+      "transfer": "Réemployer un contrôle différé après occultation, fusion temporaire ou changement de plan.",
+      "exception": "La réapparition seule ne prouve pas une trajectoire unique pendant l’intervalle.",
+      "reading": "La lecture justifie un examen de la continuité au retour à une visibilité normale.",
+      "stance": "extends"
+    }
+  }
+}

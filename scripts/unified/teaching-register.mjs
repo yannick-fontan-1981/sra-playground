@@ -9,6 +9,7 @@ import {additionalReference,verifyExtra} from './teaching-admissions.mjs';
 import {archive} from './teaching-sources.mjs';
 import {loadBook,inspectBook,certify} from './teaching-cycle.mjs';
 import {coupledReview} from './teaching-companions.mjs';
+import {conditionalReview} from './teaching-preconditions.mjs';
 
 const root='docs/unified/distillation/';
 export const manifest=root+'active-hid.json';
@@ -112,7 +113,7 @@ export function inventory({past,rows,added}){
 if(import.meta.main){
   const [mode,oracle]=process.argv.slice(2);assert(['--write','--check'].includes(mode));
   const all=activeLineage();
-  const methods=new Map([['coupled',coupledReview]]);
+  const methods=new Map([['coupled',coupledReview],['conditional',conditionalReview]]);
   for(const {code,operator} of descriptors()){
     assert(methods.has(operator));
     certify(code,methods.get(operator)(),'--check',oracle);

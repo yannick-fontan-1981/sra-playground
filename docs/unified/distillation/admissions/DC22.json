@@ -1,0 +1,268 @@
+{
+  "code": "DC22",
+  "source": "691276807ae84174043010f9a986c1b20101132b8cfbffba0ef2677a437e85b1",
+  "session": "bff73c3b9f33e9c8c4e5c7a0bd9b12d3a7392d22efcdb937f20fd4e40c509fb7",
+  "exposure": "open-diagnostic",
+  "type": "recovered",
+  "operator": "conditional",
+  "links": [
+    {
+      "index": 1,
+      "relation": "domaine d’une intervention",
+      "related": [
+        12,
+        15,
+        76,
+        146
+      ],
+      "model": "Des gestes de familles différentes peuvent affecter le même domaine. Un acteur y révèle une échelle locale, le changement d’un instrument peut être observé hors de son voisinage.",
+      "principle": "Séparer l’adresse de l’entrée, le sujet qui réagit et la transformation obtenue. Ajuster le référentiel à partir d’un mouvement puis d’une preuve de crédit.",
+      "modelFiles": [
+        "intervention-field",
+        "domain-transfer"
+      ],
+      "principleFiles": [
+        "domain-transfer",
+        "intervention-field"
+      ],
+      "modelEntry": "identifyReceiver",
+      "principleEntry": "Boundaries",
+      "limit": "La reconstruction géométrique demande des repères retrouvables et la révision du domaine attend une frontière reconnue."
+    },
+    {
+      "index": 2,
+      "relation": "permission modifiable",
+      "related": [
+        4,
+        17,
+        60
+      ],
+      "model": "Un droit de passage peut être une propriété de l’état d’un mécanisme et de la surface occupée par un acteur, avec des effets opposés en différents endroits.",
+      "principle": "Construire les préconditions de passage, simuler ensemble le déplacement et la préparation et limiter les refus au contexte éprouvé.",
+      "modelFiles": [
+        "intervention-field"
+      ],
+      "principleFiles": [
+        "intervention-field",
+        "completion-binding"
+      ],
+      "modelEntry": "consequence",
+      "principleEntry": "problemOf",
+      "limit": "La première projection traite les inversions observées. Des effets d’ordre supérieur peuvent exiger des phases."
+    },
+    {
+      "index": 3,
+      "relation": "moyen accessible par visite",
+      "related": [
+        24,
+        93,
+        98,
+        101
+      ],
+      "model": "Un site sans bénéfice terminal direct peut rendre une capacité disponible, qu’il reste à exercer pour voir sa conséquence.",
+      "principle": "Prévoir une visite vers ce site, contrôler l’offre au retour et tester les commandes nouvellement distinguées.",
+      "modelFiles": [
+        "instrument-discovery"
+      ],
+      "principleFiles": [
+        "instrument-discovery"
+      ],
+      "modelEntry": "markedPlaces",
+      "principleEntry": "investigateVisit",
+      "limit": "Un objet indistinct qui ne change aucune offre visible échappe à cette lecture."
+    },
+    {
+      "index": 4,
+      "relation": "usage conditionnel d’une action sans emploi connu",
+      "related": [
+        5,
+        18,
+        118
+      ],
+      "model": "Une position du premier acteur peut sélectionner le bénéficiaire d’une commande à un autre endroit sans modifier son adresse.",
+      "principle": "Énumérer des substitutions de rôle concurrentes et simuler l’accès au premier test utile en réservant une suite possible.",
+      "modelFiles": [
+        "role-substitution"
+      ],
+      "principleFiles": [
+        "role-substitution"
+      ],
+      "modelEntry": "alternativesOf",
+      "principleEntry": "means",
+      "limit": "Les correspondances proposées dépendent des participants et des positions repérés."
+    },
+    {
+      "index": 5,
+      "relation": "permissions en phase",
+      "related": [
+        6,
+        17,
+        60
+      ],
+      "model": "Une surface peut dépendre d’une succession de configurations récurrentes. Un passage refusé à une phase peut être utilisable à une autre.",
+      "principle": "Mesurer les retours, simuler la chronologie et intercaler des préparations dans le déplacement jusqu’au prochain passage.",
+      "modelFiles": [
+        "observed-channels"
+      ],
+      "principleFiles": [
+        "observed-channels",
+        "temporal-uses"
+      ],
+      "modelEntry": "inferOrbit",
+      "principleEntry": "conditioned",
+      "limit": "Une succession sans retour observé et un mécanisme aléatoire ne sont pas identifiés comme cycles établis."
+    },
+    {
+      "index": 6,
+      "relation": "conséquence composée",
+      "related": [
+        6,
+        12,
+        24
+      ],
+      "model": "Un geste peut activer simultanément une transformation persistante et un changement de position conditionnel. Les deux effets ont des domaines différents.",
+      "principle": "Tester quelles composantes du changement subsistent hors de la condition. Les conserver ensemble lors des utilisations suivantes.",
+      "modelFiles": [
+        "conditional-means"
+      ],
+      "principleFiles": [
+        "conditional-means",
+        "temporal-uses"
+      ],
+      "modelEntry": "combinedConsequences",
+      "principleEntry": "examine",
+      "limit": "Les effets qui se masquent mutuellement peuvent demeurer indécidables."
+    },
+    {
+      "index": 7,
+      "relation": "relation dont le participant est réglable",
+      "related": [
+        5,
+        15,
+        18,
+        118
+      ],
+      "model": "Une action peut modifier la relation qui attribue à une autre son point de reprise. Les occurrences du même motif jouent alors des rôles différents selon la phase.",
+      "principle": "Regrouper les sujets, varier le réglage, contrôler les liens prédits puis réviser l’association qui conditionne la prochaine utilisation.",
+      "modelFiles": [
+        "controlled-relations",
+        "repeated-subjects"
+      ],
+      "principleFiles": [
+        "variable-participants",
+        "temporal-uses"
+      ],
+      "modelEntry": "controlledRelations",
+      "principleEntry": "reviseRelations",
+      "limit": "Les relations absentes de la représentation perceptive ne peuvent pas être sélectionnées ici."
+    },
+    {
+      "index": 8,
+      "relation": "modification de la participation",
+      "related": [
+        12,
+        24,
+        60
+      ],
+      "model": "Un constituant qui n’accompagnait pas un mouvement peut commencer à le suivre après une action portant sur leur lien.",
+      "principle": "Comparer la même commande à position restaurée avec et sans action intermédiaire. Employer la participation commune dans le calcul d’un trajet.",
+      "modelFiles": [
+        "participation-change"
+      ],
+      "principleFiles": [
+        "participation-experiment",
+        "participant-support"
+      ],
+      "modelEntry": "changeInParticipation",
+      "principleEntry": "MovingSupport",
+      "limit": "Un mouvement commun observé sur une seule intervention ne détermine pas la durée d’une liaison."
+    },
+    {
+      "index": 9,
+      "relation": "condition locale d’une action distante",
+      "related": [
+        1,
+        12,
+        61,
+        146
+      ],
+      "model": "Un état momentané de l’acteur peut déterminer la réponse d’un instrument distant. Les deux structures de signes peuvent employer des repères transformés.",
+      "principle": "Comparer l’effet du même geste hors contact puis au contact. Choisir le second essai pour séparer les correspondances qui prédisent des directions différentes.",
+      "modelFiles": [
+        "contact-alignment"
+      ],
+      "principleFiles": [
+        "instrument-conditions",
+        "contact-alignment"
+      ],
+      "modelEntry": "pairedCues",
+      "principleEntry": "surveyNext",
+      "limit": "La correspondance demande des indices visibles. Une symétrie restante ou une butée peuvent rendre un essai indécidable."
+    },
+    {
+      "index": 10,
+      "relation": "alignement comme précondition d’une expérience",
+      "related": [
+        4,
+        12,
+        60,
+        98
+      ],
+      "model": "Une correspondance de forme peut être réalisable en déplaçant un outil dont les propres commandes sont conditionnelles.",
+      "principle": "Rechercher un trajet pour atteindre cette condition, estimer le coût des changements de commande, éprouver ensuite la liaison à disposition comparable.",
+      "modelFiles": [
+        "relative-alignment"
+      ],
+      "principleFiles": [
+        "indirect-move",
+        "relative-alignment"
+      ],
+      "modelEntry": "enclosedBy",
+      "principleEntry": "situatedRoute",
+      "limit": "La projection de l’encombrement peut exiger une nouvelle mesure après contact."
+    },
+    {
+      "index": 11,
+      "relation": "transport de la cause d’un passage",
+      "related": [
+        12,
+        17,
+        60,
+        76
+      ],
+      "model": "La zone d’effet d’une transformation peut être attachée à une structure déplaçable dont plusieurs parties forment le support utile.",
+      "principle": "Recalculer les variations de passage sous une transformation connue autour de différents centres. Comparer les placements réalisables avec la suite jusqu’au crédit.",
+      "modelFiles": [
+        "movable-conditions",
+        "projected-support"
+      ],
+      "principleFiles": [
+        "placement-plan"
+      ],
+      "modelEntry": "symmetryOf",
+      "principleEntry": "placementPlan",
+      "limit": "Le mécanisme actuel suppose une forme à symétrie centrale et une orientation alternative par quart de tour. Un seul cas réel démontre cette chaîne complète."
+    },
+    {
+      "index": 12,
+      "relation": "réfutation sous visibilité partielle",
+      "related": [
+        3,
+        40,
+        78,
+        101
+      ],
+      "model": "Un écran peut faire disparaître la moitié de l’empreinte d’un acteur qui a pourtant atteint la position attendue.",
+      "principle": "Demander un fragment positif visible et un écran établi pour le reste, puis contrôler la réapparition et les autres effets. Suspendre l’identification en cas de disparition totale.",
+      "modelFiles": [
+        "placement-control"
+      ],
+      "principleFiles": [
+        "placement-control"
+      ],
+      "modelEntry": "readPlacement",
+      "principleEntry": "PlacementControl",
+      "limit": "Le contrôle indépendant de forme complète conserve le verdict ouvert en cas de recouvrement. La tolérance d’écran du pilote suppose que la forme occultante a déjà été identifiée."
+    }
+  ]
+}

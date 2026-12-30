@@ -14189,3 +14189,28 @@ Une seule progression face à U434z, celle de DC22, étudié avec SIC. Les 137 a
 **Reproduction.** Chaque bras vient de `open-prerequisites.mjs` avec les noms de politiques des deux premières preuves. Utiliser `node scripts/unified/placement-effect.mjs docs/unified/evidence/U442f-fulfillment.json docs/unified/evidence/U442h-fulfillment.json <sortie>`. Pour le contrôle des vues, `exposed-views.mjs <dossier-des-vues> docs/unified/evidence/U442f-fulfillment.json <sortie>` exige les dix manifestes et les rejeux correspondants. Trois tests de cohérence supplémentaires. Le dossier des exécutions contient des données de développement, le moteur n’y accède pas.
 
 **Reprise.** Conserver ce résultat comme plancher. Traiter séparément l’enquête « qu’est-ce qui changerait la portée de cette action ? » et sa mise en œuvre sur une grille avec commandes distantes. Mesurer sur les 60 réussites historiques ce qui peut être proposé, ce qui change le choix et ce qui produit une progression, y compris quand il n’existe ni mobile identifié ni zone de commandes. Version expérimentale uniquement.
+
+<a id="distillation-du-cas-ouvert"></a>
+### U443 · Distinguer ce qui était prévu, ce qui a été appris et ce qui est reconstruit
+
+Le [premier modèle](distillation/models/DC22.json) portait sur une condition d’appui. La [distillation du parcours gagnant](distillation/decisions/DC22.json) ajoute une relecture décision par décision du cas de développement DC22. Celle-ci a été écrite une fois le parcours autonome figé. Le document de raisonnement est consulté dans la relecture hors jeu. L’ouverture de ce diagnostic et le développement orienté par SIC sont irréversibles pour le décompte à l’aveugle.
+
+| Partie de la distillation | Couverture et contrôle |
+| --- | --- |
+| [Trajectoire native et alternatives](evidence/admissions/DC22.json.gz) | 6 niveaux. 524 gestes contrôlés sur 524, 540 images de réponse dont les 16 images supplémentaires des transitions. Une alternative au minimum par geste. |
+| [Proposition, lecture, révision, auto-validation, observation et bilan](evidence/U211c/decisions/DC22.json.gz) | 524 séquences vérifiées par chaînage. Chaque geste a sa question, son rival et ses prévisions. Les animations intermédiaires restent attachées au geste qui les a produites. |
+| [Contrôle des alternatives](../../scripts/unified/teaching-preconditions.mjs) | 1 244 essais, 1 238 undo et 6 reset hors évaluation, retour à l’empreinte publique avant chaque reprise, 218 résultats identiques au résultat du geste joué. Les 3 012 gestes de ce contrôle comprennent les 524 gestes rejoués. |
+| [Passage au moteur commun](distillation/admissions/DC22.json) | 35 règles de relecture, 12 couples de modèles et de principes reliés à des fonctions exécutables. Les rapprochements avec les origines historiques restent des analogies, sans attribution de causalité automatique. |
+
+La relecture symbolique réemploie la décision conservée. Les fonctions qui produisent les contre-prévisions n’ont accès qu’à l’image courante, aux commandes et au passé. Le choix rétrospectif de la question par geste bénéficie, lui, de l’étude du parcours entier. La validation accepte une hypothèse et son test. Elle peut aboutir à une réfutation. Sur 5 262 comparaisons élémentaires du contrôle, dont les prévisions naïves et les essais alternatifs, 4 922 concordent, 319 sont réfutées et 21 restent ouvertes. Ces comparaisons se recouvrent. Leur proportion ne mesure pas la fiabilité du pilote.
+
+**Quatre enseignements.**
+
+1. Sur 455 positions prévues par le pilote, le contrôle indépendant de forme retrouve 450 accords, deux refus et trois positions indéterminées. Au niveau 4, gestes 23–25, puis au niveau 5, gestes 109–111, c’est la même intervention refusée qui réussit après changement de phase. Le refus doit rester indexé sur la circonstance modifiable.
+2. Aux gestes 5, 9 et 10 du niveau 5 et au geste 33 du niveau 6, la première et la dernière image sont égales à l’image initiale. Le contrôle qui ignorait le milieu du paquet manquait les quatre signaux. La relecture compare désormais tous les retours. Une réaction transitoire n’établit pas à elle seule une permission durable.
+3. Au niveau 6, la lecture de la ligne 253 du document laisse la commande descendante à éprouver. Le pilote avait déjà prévu au geste 127 que l’outil passerait de (21, 29) à (21, 33) avec l’acteur en (34, 60). Cette conséquence est observée. L’enseignement transférable est d’éprouver le cas déduit par symétrie dans une situation où il sert aussi le plan.
+4. Le contrôle indépendant de forme entière laisse ouvertes les positions sous les deux recouvrements du dernier niveau et le dernier geste qui ne livre que l’image terminale. Aux gestes 177 et 180, deux pixels de l’acteur sur quatre restent visibles. Le pilote vérifie aussi l’écran et les réapparitions. La distinction est testée par U442i.
+
+**État du corpus.** [Registre vivant](distillation/active-hid.json) contrôlé sur 62 parties gagnantes, 412 niveaux complets, 11 614 décisions, 948 règles de relecture, 226 modèles et 226 principes référencés. Les 19 professeurs récupérés et les 43 autres réussites ont des histoires d’exposition différentes. 207 couples sur le corpus historique des 60, sept ajoutés par M0R0 et douze par DC22. Les deux ajouts restent hors du corpus historique des évaluations de transfert. Les 42 autres niveaux obtenus au panel U442z appartiennent à des jeux inachevés et n’entrent pas dans ce décompte.
+
+**Vérification.** `node scripts/unified/teaching-register.mjs --check <dossier-oracles>` vérifie les sources, les propositions et les points d’entrée. La vérification est passée avec les descriptions locales et 26 tests ciblés. Le matériel HID reste séparé du pilote autonome.
