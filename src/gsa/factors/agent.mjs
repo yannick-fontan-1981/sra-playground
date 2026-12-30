@@ -5,6 +5,7 @@ import {consumerCounts} from './consumer-relations.mjs';
 import {ProjectedChoice} from './forecast-debate.mjs';
 import {RelativeEdits} from './relative-edits.mjs';
 import {PreferenceRecall} from './preference-recall.mjs';
+import {commitmentCounts} from './experiment-memory.mjs';
 import {nearCounts} from './receiver-approach.mjs';
 import {contactCounts} from './contact-functions.mjs';
 import {RecoveryWindow,counts as reviewCounts} from './recovery-window.mjs';
@@ -377,6 +378,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    rememberExperiment:!!checkpoint.rememberExperiment&&!cut.includes('rememberexperiment'),
     examineApproach:!!checkpoint.examineApproach&&!cut.includes('examineapproach'),
     functionContacts:!!checkpoint.functionContacts&&!cut.includes('functioncontacts'),
     reviewCourse:!!checkpoint.reviewCourse&&!cut.includes('reviewcourse'),
@@ -658,7 +660,8 @@ export class Reasoner{
     }
     if(options.receiverPaths){
       if(options.functionContacts)this.stats.functionContacts=contactCounts();
-      this.receiver=new ReceiverInquiry(checkReception(receiving),receiverPrior(destinations),options.receiverQuestions,options.receiverCommitment,options.receiverParts,this.stats.functionContacts);
+      this.receiver=new ReceiverInquiry(checkReception(receiving),receiverPrior(destinations),options.receiverQuestions,options.receiverCommitment,options.receiverParts,this.stats.functionContacts,
+        options.rememberExperiment&&(this.stats.commitment=commitmentCounts()));
       this.stats.receiverPaths=this.receiver.counts;
       if(options.examineApproach)this.receiver.nextStats=this.stats.nearContact=nearCounts();
     }
@@ -1101,7 +1104,7 @@ export class Reasoner{
     if(echo)plan={...echo.choice,bodies:plan.bodies,options:plan.options,margin:echo.proof.gain};
     const receiver=this.receiver?.decide(s.raw??s,plan,echo||departure||vote||handover||learnedTest||
       semantic?.proof.switched||finishing?.proof.changed||conditional?.proof.switched||
-      signalTrial?.proof.changed||likeness?.proof.switched||pulse?.proof.switched?undefined:open,left,actualInput,permission);
+      signalTrial?.proof.changed||likeness?.proof.switched||pulse?.proof.switched?undefined:open,left,actualInput,permission,o.frame_hash);
     if(receiver?.proof.changed)plan={...receiver.choice,bodies:plan.bodies,options:plan.options,margin:receiver.proof.gain};
     const encounter=this.encounters?.decide(s.raw??s,plan,
       receiver||echo||departure||vote||handover||learnedTest||semantic?.proof.switched||finishing?.proof.changed||

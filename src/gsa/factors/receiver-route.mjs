@@ -2,6 +2,8 @@
 // visit and public credit separate. No complete navigation problem has
 // to be recognised before an inherited relationship can enter the search.
 import {alternatives,costGoal,uniform} from './search.mjs';
+import {ExperimentMemory,finishQuestion} from './experiment-memory.mjs';
+import {readContact} from './contact-functions.mjs';
 import {inspectNext} from './receiver-approach.mjs';
 import {chooseContact,measureContact} from './contact-functions.mjs';
 import {valueOfTests} from './decision-value.mjs';
@@ -135,7 +137,8 @@ const tentative=p=>p?.relation==='contact'&&p.route?.length&&!p.course&&!p.input
   !p.completion&&!p.terminal;
 
 export class ReceiverInquiry{
-  constructor(rules,prior,active=true,carry=false,parts=false,contacts){
+  constructor(rules,prior,active=true,carry=false,parts=false,contacts,commitment){
+    if(commitment)this.memory=new ExperimentMemory(commitment);
     this.contacts=contacts;
     this.carry=carry;
     this.rules=rules;this.prior=prior;this.active=active;
@@ -146,12 +149,13 @@ export class ReceiverInquiry{
   boundary(){
     this.sensor.reset();this.evidence.reset();this.visits=new Set();this.refusals=new Set();
     this.pending=this.current=this.promise=undefined;
+    this.memory?.boundary();
   }
   view(s){
     if(this.current?.s!==s)this.current={s,view:this.sensor.read(s)};
     return this.current.view;
   }
-  decide(s,plan,alternatives,left,actual,permission){
+  decide(s,plan,alternatives,left,actual,permission,frame){
     const c=this.counts;
     this.pending=undefined;
     c.checked++;
@@ -182,9 +186,12 @@ export class ReceiverInquiry{
     const {plans,stats}=routes(view,this.sensor,this.rules,this.prior,[...allowed.keys()],left,
       this.refusals,this.visits,this.evidence,undefined,!!this.contacts);
     for(const [k,n]of Object.entries(stats))c[k]+=n;
-    const answer=this.contacts?
+    const candidate=this.contacts?
       chooseContact(view,this.sensor,plans,this.evidence,left,held,this.contacts):
       remainingInquiry(held,plans)??(open&&compareDestinations(plans,left,this.active));
+    const renewal=this.memory&&finishQuestion(held,plans,view,allowed,this.sensor,this.visits,
+      this.refusals,this.evidence,this.memory.counts);
+    const answer=this.memory?this.memory.admit(frame,renewal??candidate):candidate;
     record?.(true,allowed,plans,answer);
     if(!answer||this.contacts&&!answer.continued&&(!permission||!open)){c.deferred++;return}
     if(answer.continued){c.continued++;if(!open)c.overlap++}
@@ -204,7 +211,10 @@ export class ReceiverInquiry{
       ...answer.effects&&{effects:answer.effects},
       ...investigation&&{test:{reserve:investigation.probe.restore,gain:investigation.gain}}};
     c.proposed++;
-    this.pending={proof,description:best.description,value};
+    this.pending={proof,description:best.description,value,...this.memory&&{question:{
+      effects:proof.effects,direction:best.path.at(-1).command,early:best.early,
+      ancestral:best.ancestral,consensus:best.consensus
+    }}};
     return {choice:selected,proof};
   }
   observe(s,action,n,credit,loss){
@@ -235,6 +245,7 @@ export class ReceiverInquiry{
     if(pending){
       const {proof}=pending;
       if(this.contacts)measureContact(proof,reading,view&&proof.first===d,this.contacts);
+      this.memory?.observe(view&&proof.first===d,proof,reading&&readContact(reading));
       if(!view||proof.first!==d)c.interrupted++;
       else{
         c.taken++;if(proof.test)c.probes++;
@@ -242,7 +253,7 @@ export class ReceiverInquiry{
           absent:'absent',elsewhere:'shifted',missing:'invalid'}[reading.kind];
         c[event]++;
         if(this.carry&&proof.projected>1&&reading.kind==='moves'){
-          this.promise={description:pending.description,steps:proof.projected,
+          this.promise={...pending.question,description:pending.description,steps:proof.projected,
             conflict:proof.conflict,parents:proof.parents,value:pending.value};
           c.retained++;
         }
