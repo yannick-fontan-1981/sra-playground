@@ -1,3 +1,4 @@
+import type { Journal } from './contacts.ts';
 import type { RelayObserver } from './relay-observer.ts';
 import { LocalVerdicts } from './local-verdicts.ts';
 import type { State } from '../push-step.ts';
@@ -8,6 +9,7 @@ import type { Engine, Resolved } from './options.ts';
 export interface Trial {
   log?: (line: string) => void;
   observer?: RelayObserver;
+  contacts?: Journal;
   original?: World;
   prefix?: Shift[];
   /** A partial problem must retain the entire macro. Reaching its goals

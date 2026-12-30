@@ -1,3 +1,4 @@
+import { subject } from './sharing.ts';
 import type { Witness } from '../search-coordinator.ts';
 import { Run, validated, type Session, type Route } from './run.ts';
 import { reframe } from './rank.ts';
@@ -27,7 +28,9 @@ export function* replacement(w: World, cfg: Resolved, target: Endpoint, t: FessT
   const lease = {
     bytes: run.lease.bytes,
     mail: [],
-    proofs: cfg['target-proof-private'] ? undefined : run.lease.proofs,
+    proofs: cfg['target-proof-private']
+      ? undefined
+      : subject(run.lease.proofs, 'target/' + alt.goals.join(',')),
   };
   const options: FessTrial = {
     ...t,

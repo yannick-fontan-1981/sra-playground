@@ -140,6 +140,7 @@ export function* reverse(w: World, cfg: Resolved, t: ReverseTrial = {}): Session
     for (let i = actions.length - 1; i > 0; i--) parent = db.append(parent, 0, actions[i], false);
     if (actions.length > 1 && sp) sp.metrics.supply_macro_nodes++;
     const id = db.append(parent, player, actions[0]);
+    contacts?.record(id, { boxes, player });
     s.stored = db.count;
     db.set(id, 0, h);
     db.set(id, 1, prov);
@@ -162,6 +163,7 @@ export function* reverse(w: World, cfg: Resolved, t: ReverseTrial = {}): Session
   }
   const location = (state: State) => canonicalKey(state.boxes, state.player);
   const path = (id: number) => db.path(id, true);
+  const contacts = t.contacts?.open(w, true, path);
   function offer() {
     if (best >= 0 && published !== best) {
       run.offer(true, location(db.state(best)), path(best), true);
@@ -266,6 +268,7 @@ export function* reverse(w: World, cfg: Resolved, t: ReverseTrial = {}): Session
   } finally {
     offer();
     if (sp) Object.assign(s.extra, sp.metrics);
+    contacts?.close();
     s.bytes = bytes();
   }
 }
