@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {read,save,sum,digest} from './harness.mjs';
+import {read,save,sum,digest,totals} from './harness.mjs';
 import {collect} from './factored-results.mjs';
 import {subset} from './condition-admissions.mjs';
 import {effort} from '../../src/gsa/factors/role-ensemble.mjs';
@@ -58,7 +58,7 @@ function review(row,hidden){
   return {code:row.code,won:row.won,levels:row.levels,hash:row.hash,commands:row.steps.length,input:input(row),
     cpuUs:row.cpuUs,cost:row.cost,exposed,meter:t,measurements};
 }
-export function assessCouplings(root,arms=sourceArms,roster=cohort){
+export function assessCouplings(root,arms=sourceArms,roster=cohort,{admitFull=false}={}){
   assert(roster.length);
   assert(roster.every(k=>subset('development').includes(k)));
   const rows=[],entries=Object.entries(arms);
@@ -68,13 +68,24 @@ export function assessCouplings(root,arms=sourceArms,roster=cohort){
     const policy='counted-factored'+name;
     const folder=join(root,tag+'-development','native',policy);
     const panel=read(join(folder,'panel.json.gz'));
-    assert.deepEqual(panel.rows.map(t=>t.code).sort(),roster.slice().sort());
+    const observed=panel.rows.map(t=>t.code).sort();
+    const wider=admitFull&&observed.length>roster.length;
+    assert.deepEqual(observed,(wider?subset('development'):roster).slice().sort());
     assert.equal(panel.manifest.view,'native');
     assert.equal(panel.manifest.policy,policy);
     source??=panel.manifest.source;fingerprint??=panel.manifest.fingerprint;
     assert.equal(panel.manifest.source,source);
     assert.equal(panel.manifest.fingerprint,fingerprint);
-    rows.push(collect(folder));
+    const sample=collect(folder);
+    if(wider){
+      const selected=sample.rows.filter(t=>roster.includes(t.code));
+      assert.equal(selected.length,roster.length);
+      const steps=selected.flatMap(t=>t.steps);
+      sample.rows=selected;
+      sample.summary={...totals(selected),cpuUs:sum(selected,t=>t.cpuUs),
+        undo:steps.filter(t=>t.action==='undo').length,reset:steps.filter(t=>t.action==='reset').length};
+    }
+    rows.push(sample);
   }
   const summaries=rows.map((sample,i)=>{
     const [tag,name]=entries[i];

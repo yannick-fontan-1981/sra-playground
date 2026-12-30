@@ -18229,3 +18229,29 @@ Sur SS06 au premier niveau, le troisième geste ramène de cinq à quatre le nom
 **Limite et suite.** Dans le bras avec reprise, 14 recherches produisent 11 approches et dix modifications de condition constatées au terme d’une enquête. Cinq montrent des effets cachés envisagés mais absents du modèle ordinaire. Deux conduisent à un plan gagnant. Sur SS03, SS05 et SS08 l’enquête dévoile un effet mais aucun plan n’aboutit. Sur ces trois impasses, la disposition immédiatement après l’intervention correspond à celle rencontrée dans la démonstration de développement. Un nouvel effet possible doit maintenant pouvoir guider le choix de la suite. Aucun transfert indépendant revendiqué. Le bras étudié ne remplace pas le pilote commun.
 
 **Contrôles.** [6 353 gestes rejoués](evidence/U613d-isolated.json.gz) dans les six conditions. Refaire `node scripts/unified/isolated-roles.mjs <sortie.json.gz> exposure`, puis `node scripts/unified/condition-interventions.mjs <sortie.json.gz>`. Les tests de `tests/unified/condition-approach.test.mjs` comprennent une intervention sans retour, un geste différent du geste préparé et une scène construite où changer une condition suffit à libérer la destination.
+
+<a id="evaluation-u610"></a>
+### U610z · Contrôle masqué de la correction de suivi optique
+
+Le [passage sur 138 jeux](evidence/U610z-verdict.json) et son contrôle passif partagent la source [4228a8efa](https://github.com/yannick-fontan-1981/sra-playground/commit/4228a8efab03158e235dd0a97c1ccb46b2028a75). Les deux empreintes de trajectoire reproduisent respectivement celles de U607z. 32 969 gestes rejoués au total. **62 jeux terminés, 455 niveaux, aucun niveau ni jeu gagné ou perdu face à U447z.** Le calcul actif emploie 16 476 gestes dont 28 annulations et 5 réinitialisations. Son contrôle en emploie 16 493 dont 27 annulations et 5 réinitialisations. Les 17 gestes économisés sur cinq parcours étaient déjà acquis. La correction de représentation ne change donc aucune trajectoire dans ce test. Temps CPU observés de 4 162,47 et 4 010,61 secondes sur cette paire. Les fonctions de 205 modèles et de 194 principes sont appelées. Deux fonctions distinctes participent à la même décision pour 124 couples sur 226. Leur nécessité ne se déduit pas de ces appels.
+
+<a id="sollicitation-u612"></a>
+### U612b–h · Un autre proposant est-il nécessaire ?
+
+Six exécutions sur [08a211546](https://github.com/yannick-fontan-1981/sra-playground/commit/08a21154687aaf4f18aa14a05185b36140ea871b), 23 308 gestes rejoués. Distinguer le droit de choisir une commande de la possibilité d’apprendre des commandes des autres. Avec le droit conditionnel, le raisonnement sur les mouvements couplés n’entre en concurrence que si aucune autre étude autorisée n’apporte de commande vérifiable à cet instant.
+
+| Condition | Jeux | Niveaux | Gestes | Commandes du nouveau proposant |
+|---|---:|---:|---:|---:|
+| Dix admissions, proposant dominant suspendu | 0/10 | 1/80 | 849 | absent |
+| Même suspension, suppléance à la demande | 0/10 | 23/80 | 1 956 | 1 021 |
+| Même suspension, composition conditionnelle des lois | 0/10 | 23/80 | 1 948 | 1 014 |
+| Dix admissions intactes, sans suppléant | 10/10 | 80/80 | 4 231 | absent |
+| Dix admissions intactes, suppléance à la demande | 10/10 | 80/80 | 4 231 | 0 |
+| Dix admissions intactes, concurrence libre avec mémoire | 10/10 | 80/80 | 4 267 | 100 |
+| Quarante admissions intactes, sans puis avec suppléance à la demande | 40/40 dans chaque bras | 270/270 | 7 144 dans chaque bras | 0 |
+
+Les deux lignes de dix admissions intactes avec et sans suppléance proviennent des quarante, sans double comptage. La concurrence libre avec mémoire modifie huit parcours et coûte 36 gestes. Elle conserve cette fois les scores. Plusieurs propriétés ont changé depuis U610h, ce qui ne permet pas d’attribuer à la seule mémoire la disparition de ses pertes. L’interaction de la présence du proposant dominant et de la suppléance vaut 80 − 80 − 23 + 1 = **−22 niveaux**. Les compétences se recouvrent. Les deux ensemble reproduisent le meilleur résultat, sans nouvelle victoire ni perte.
+
+**Diagnostic sur les quarante admissions.** Pour 7 141 occasions, 4 809 disposent déjà d’une proposition vérifiable et 2 332 justifient la consultation. Sur ces dernières, 2 019 sont sans représentation disponible pour ce raisonnement, les 313 autres ne fournissent aucune commande. Sur 273 débuts d’épisode, il construit 80 représentations et s’abstient sur 193. Il apprend néanmoins 46 fois en observant une action choisie par un tiers. Les 7 144 gestes sont identiques au témoin, donc aucune attribution de score. La composition des lois, avec le proposant dominant suspendu, change trois parcours et économise huit gestes sans niveau supplémentaire.
+
+**Reproduction.** [Résultats et comparaisons](evidence/U612h-public.json.gz). `node scripts/unified/requested-couplings.mjs <racine-des-six-passages> <sortie.json.gz>` vérifie les sources, les répertoires, les budgets, les échantillons inclus et les preuves de rejeu. Les variantes restent expérimentales. La prochaine question est de savoir si la suppléance peut agir sur des demandes réellement laissées sans réponse dans des univers inédits.
