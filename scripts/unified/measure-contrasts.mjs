@@ -9,7 +9,7 @@ import {uniformCuts,fits} from '../../src/gsa/factors/contrast-catalogue.mjs';
 import {allocations} from './invent-contrasts.mjs';
 import {extent} from '../../src/gsa/factors/witness-scope.mjs';
 
-function freeze(origin){
+export function freeze(origin){
   const {actor,facts}=origin,n=actor.area;
   const catalogue=allocations(2*n);
   const learned=facts.seen.map(t=>({answer:t.answer,features:extent(t.n,n,[t.n,n-t.n])}));
@@ -27,7 +27,7 @@ function freeze(origin){
   assert(root);
   return {root,contact,plans,probes};
 }
-async function restore(b,state,index,before){
+export async function restore(b,state,index,before){
   let exact=true;
   for(const prior of [...before].reverse()){
     if(!state.canUndo){exact=false;break}
