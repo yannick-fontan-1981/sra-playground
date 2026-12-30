@@ -38,7 +38,14 @@ export class Checks {
   readonly zones: DeadZones;
   readonly narrow: Bottlenecks;
   private readonly hall = new Map<string, ReturnType<typeof hallLevel>>();
-  constructor(g: Geometry, dist: Int32Array, cfg: Resolved, proofs?: ProofTable, pull = false) {
+  constructor(
+    g: Geometry,
+    dist: Int32Array,
+    cfg: Resolved,
+    proofs?: ProofTable,
+    pull = false,
+    zoneMode = 'share',
+  ) {
     this.geometry = g;
     this.cfg = cfg;
     this.dist = dist;
@@ -46,7 +53,13 @@ export class Checks {
     this.cut = cutCorridors(g.w);
     this.local = new Subsets(g, dist, proofs);
     if (!pull && cfg['side-dead']) this.side = sideAccess(g.w);
-    this.zones = new DeadZones(g, dist, cfg, proofs);
+    const shared =
+      zoneMode === 'private'
+        ? undefined
+        : zoneMode === 'read' && proofs
+          ? { ...proofs, publish: () => {} }
+          : proofs;
+    this.zones = new DeadZones(g, dist, cfg, shared);
     this.narrow = new Bottlenecks(g);
   }
   deficient(occ: Uint8Array, boxes: number[], p: number, operator: number) {

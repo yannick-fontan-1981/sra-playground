@@ -14,7 +14,15 @@ export interface Trial {
   onExpand?: (state: State, h: number, k: number) => void;
 }
 export type End =
-  'solved' | 'exhausted' | 'unreachable' | 'memory' | 'timeout' | 'canceled' | 'inapplicable' | 'stalled';
+  | 'solved'
+  | 'exhausted'
+  | 'unreachable'
+  | 'memory'
+  | 'timeout'
+  | 'canceled'
+  | 'inapplicable'
+  | 'stalled'
+  | 'replan';
 export interface Metrics {
   engine: Engine;
   phase: number;
