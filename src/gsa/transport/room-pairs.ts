@@ -73,17 +73,78 @@ function openedRoom(layout: Rooms, room: number, free: Uint8Array, links: Passag
   };
 }
 
+/** A room keeps a connection only if every remaining fragment can
+ * reach it. With a single word we can intersect those contacts as each
+ * flood ends, without constructing fragment objects or sets of rooms. */
+function singleWordLosses({ w, labels, groups, adjacent }: Rooms) {
+  const wanted = adjacent.map((neighbors) => {
+    let mask = 0;
+    for (const y of neighbors) mask |= 1 << y;
+    return mask;
+  });
+  const seen = new Uint32Array(w.size);
+  const queue = new Int32Array(w.size);
+  let stamp = 0;
+  return (room: number, mask: Uint8Array, links: Passages) => {
+    const all = wanted[room]!;
+    let common = all;
+    let any = false;
+    stamp = (stamp + 1) >>> 0;
+    if (!stamp) {
+      seen.fill(0);
+      stamp = 1;
+    }
+    for (const p of groups[room]!) {
+      if (mask[p] || seen[p] === stamp) continue;
+      any = true;
+      seen[p] = stamp;
+      queue[0] = p;
+      let n = 1,
+        touch = 0;
+      function visit(q: number) {
+        const r = labels[q]!;
+        if (r !== room) touch |= 1 << r;
+        else if (!mask[q] && seen[q] !== stamp) {
+          seen[q] = stamp;
+          queue[n++] = q;
+        }
+      }
+      for (let head = 0; head < n; head++) {
+        const x = queue[head]!;
+        for (let d = 0; d < w.degree; d++) {
+          const y = w.next(x, d);
+          if (y < 0 || seen[y] === stamp) continue;
+          if (labels[y]! >= 0) visit(y);
+          else {
+            seen[y] = stamp;
+            const edge = links[y];
+            if (edge) for (const q of edge) visit(q);
+          }
+        }
+      }
+      common &= touch;
+      if (!common) return all;
+    }
+    return any ? all & ~common : all;
+  };
+}
+
 /** Directed losses are kept in rows of 32-bit words. A pair counts once
  * even if either side, or both sides, lose their last connection. */
 export function roomPairs(layout: Rooms, occupied: Uint8Array, use: RoomUse) {
   const { groups, adjacent, labels } = layout,
     n = groups.length,
     words = Math.ceil(n / 32);
+  const scan = words === 1 ? singleWordLosses(layout) : undefined;
   const parentLinks = passages(layout, occupied),
     edit = passageEdits(layout, parentLinks);
   function evaluate(x: number, mask: Uint8Array, links: Passages) {
     const row = new Uint32Array(words);
     if (!adjacent[x]!.size) return row;
+    if (scan) {
+      row[0] = scan(x, mask, links);
+      return row;
+    }
     const pieces = fragments(layout, x, mask, links);
     for (const y of adjacent[x]!)
       if (!pieces.length || pieces.some((part) => !part.touch.has(y))) mark(row, y);

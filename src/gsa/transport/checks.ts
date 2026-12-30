@@ -96,7 +96,11 @@ export class Checks {
     if (locks.area(occ, t)) return 4;
     if (local.pair(occ, t)) return 5;
     const at = w.back(t, m.side);
-    if (side && walk.has(at) && boxes.some((b) => !w.goal[b] && side.dead(b, at))) return 6;
+    if (side && walk.has(at))
+      for (let i = 0; i < boxes.length; i++) {
+        const b = boxes[i]!;
+        if (!w.goal[b] && side.dead(b, at)) return 6;
+      }
     if (cfg.inefficient && !required?.[t] && this.narrow.inefficient(occ, t, m.player)) return 7;
     if (hf && cfg['hf-fest-ineff'] && this.narrow.festival(occ, t, walk, target)) return 7;
     if ((cfg['diag-dead'] === 'true' || (hf && cfg['diag-dead'] === 'target')) && g.diagonal(occ, t, at))
