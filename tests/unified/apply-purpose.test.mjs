@@ -73,3 +73,54 @@ test('the runtime can omit six controls without changing the selected measuremen
     a.after(true,i%3===2);b.after(true,i%3===2);
   }
 });
+
+const motion=(x,neighbor=false)=>{
+  const grid=Array.from({length:10},()=>Array(16).fill(0));
+  grid[4][x]=2;
+  if(neighbor)grid[4][x+1]=3;
+  return scan(grid);
+};
+const button=d=>({d});
+const order=d=>({relation:'responseTo',command:button(d)});
+const ready=m=>{m.signals={1:{local:1},2:{local:1}}};
+function taught(parameters={}){
+  const m=new ApplyPurpose({extended:true,apply:true,...parameters});
+  m.observe(motion(4),button(4),true,false);
+  m.observe(motion(5),button(4),true,true);
+  return m;
+}
+test('ordinary controls can supply both operands and the second must be grounded again',()=>{
+  for(const opts of [{},{project:true},{marker:true}]){
+    const m=taught(opts);
+    const menu=[4,5];
+    assert(m.pairs.completed.length);
+    ready(m);
+    const next=m.ask(motion(4),menu,order(5),4,()=>false);
+    assert.equal(next.d,4);assert.equal(next.proof.phase,'preparation');
+    m.observe(motion(4),button(4),true,false);
+    ready(m);
+    const action=m.ask(motion(5),menu,order(5),3,()=>false);
+    assert.equal(action.d,4);assert.equal(action.proof.phase,'consumer');
+    m.observe(motion(5),button(4),true,true);
+    assert.equal(m.stats.delivered,1);
+  }
+});
+test('a directional observation with no grounded body, or a new contact, cannot certify the previous role',()=>{
+  const m=taught();
+  const expected=m.after.get(1);
+  assert(expected?.length);
+  assert.equal(m.agreement(motion(4),button(4),expected),0);
+  m.observe(motion(4),button(4),true,false);
+  assert.equal(m.agreement(motion(5),button(4),expected),1);
+  assert(m.agreement(motion(5,true),button(4),expected)<.5);
+});
+test('only a previously observed level credit can supply a warm preparation',()=>{
+  const m=new ApplyPurpose({extended:true,apply:true});
+  m.observe(motion(4),button(4),true,false);m.observe(motion(5),button(4),true,false);
+  ready(m);assert(!m.ask(motion(6),[4,5],order(5),5,()=>false));
+  assert.equal(m.stats.requests,0);
+  const n=taught();
+  ready(n);assert(!n.ask(motion(4),[4,5],order(5),1,()=>false));
+  ready(n);assert(!n.ask(motion(4),[4,5],order(5),3,()=>true));
+  assert(!n.pending);
+});

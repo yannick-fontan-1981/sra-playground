@@ -391,6 +391,9 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    widePurpose:!!checkpoint.widePurpose&&!cut.includes('widepurpose'),
+    projectPurpose:!!checkpoint.projectPurpose&&!cut.includes('projectpurpose'),
+    markerPurpose:!!checkpoint.markerPurpose&&!cut.includes('markerpurpose'),
     purposeStudy:!!checkpoint.purposeStudy&&!cut.includes('purposestudy'),
     applyPurpose:!!checkpoint.applyPurpose&&!cut.includes('applypurpose'),
     unrestrictedPurpose:!!checkpoint.unrestrictedPurpose&&!cut.includes('unrestrictedpurpose'),
@@ -719,7 +722,8 @@ export class Reasoner{
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
     if(options.purposeStudy)this.purpose=new ApplyPurpose({counts:this.stats.purpose=purposeCounts(),
-      apply:options.applyPurpose,bootstrap:options.bootstrapPurpose,unrestricted:options.unrestrictedPurpose});
+      apply:options.applyPurpose,bootstrap:options.bootstrapPurpose,unrestricted:options.unrestrictedPurpose,
+      extended:options.widePurpose,project:options.projectPurpose,marker:options.markerPurpose});
     if(options.argumentStudy)this.argument=new OpenArgument({counts:this.stats.arguments=argumentCounts(),
       apply:options.applyArguments,early:options.expandArguments,query:options.linkArguments,
       onlyRepresentatives:options.onlyRepresentatives,onlyExtensions:options.onlyExtensions});

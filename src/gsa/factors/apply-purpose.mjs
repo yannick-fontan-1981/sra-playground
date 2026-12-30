@@ -6,7 +6,8 @@ import {AnticipateEnding} from './anticipate-ending.mjs';
 import {ArgumentMemory,operand} from './argument-memory.mjs';
 import {similarity} from './paired-purpose.mjs';
 import {opKey} from './effects.mjs';
-import {sameCommand} from './scene.mjs';
+import {sameCommand,move} from './scene.mjs';
+import {binding} from './operation-binding.mjs';
 
 export const names='seen cold warm admitted protected requests computed generated active before opportunity alternative matched refused silence withheld offered projected issued different same interrupted asserted contradicted succeeded prepared second followed delivered unknown lost restored verified credited';
 export const purposeCounts=()=>Object.fromEntries(names.split(' ').map(k=>[k,0]));
@@ -17,10 +18,15 @@ const observed=(s,c)=>Object.entries(operand(s,c)).filter(([k,v])=>k!=='place'&&
 const matches=(s,c,values)=>values?.length?similarity(values,operand(s,c)):0;
 
 export class ApplyPurpose{
-  constructor({counts=purposeCounts(),apply=false,bootstrap=false,unrestricted=false}={}){
+  constructor({counts=purposeCounts(),apply=false,bootstrap=false,unrestricted=false,extended=false,project=false,marker=false}={}){
     this.stats=counts;this.apply=apply;this.bootstrap=bootstrap;this.unrestricted=unrestricted;
     this.history=new ArgumentMemory();
-    this.pairs=new AnticipateEnding();
+    this.extended=extended;
+    if(extended){
+      this.reading=binding({contact:true});
+      this.pairs=new AnticipateEnding({reading:this.reading,
+        binding:binding({contact:true,project:project||marker,imagine:project})});
+    }else this.pairs=new AnticipateEnding();
     this.moments=new ViewConditions({localOnly:true});
     this.after=new Map();
     this.boundary();
@@ -35,18 +41,33 @@ export class ApplyPurpose{
   read(s){return this.signals??=this.moments.before(s)}
   proposal(s,menu,warm){
     const queue=this.history.offer(s,menu);
-    if(warm){
+    if(warm&&!this.extended){
       const reading=this.pairs.predict(s,queue);
       if(!reading)return;
       return {...reading.first,unique:reading.unique,specific:reading.specific,count:reading.evaluated};
     }
-    const table=this.pairs.prepare(s,queue),r=this.pairs.rank(table,{following:true});
+    const table=this.pairs.prepare(s,queue),r=this.pairs.rank(table,{following:true,purpose:warm});
     const v=r.choices[r.best];
     if(!v?.predicted.length)return;
     const a=v.predicted[0];
     const witness=v.votes.find(t=>t.next.best.some(i=>sameCommand(a,table.destinations[i])))?.index;
     if(witness==null)return;
     return {a,b:v.c,witness,positive:v.score,unique:v.predicted.length===1,count:r.support};
+  }
+  role(s,c){
+    if(!this.extended||!move(c.d))return observed(s,c);
+    const facts=this.reading(s,this.pairs.previous).facts(c);
+    if(!facts.stride||!Object.keys(facts).some(k=>k.startsWith('contact:')))return;
+    // The actual recipient after the first gesture can be different
+    // from the free-translation prediction used to select that gesture.
+    return Object.entries(facts).filter(([k,v])=>v!=null&&k!=='type'&&!k.startsWith('previous/'));
+  }
+  agreement(s,c,expected){
+    if(!this.extended||!move(c.d))return matches(s,c,expected);
+    const evidence=this.role(s,c);
+    if(!evidence?.length||!expected?.length)return 0;
+    // A new contact is evidence too. Compare in both directions.
+    return Math.min(similarity(expected,Object.fromEntries(evidence)),similarity(evidence,Object.fromEntries(expected)));
   }
   request(c,t,score,phase,main){
     const m=this.stats;
@@ -78,7 +99,7 @@ export class ApplyPurpose{
       r.second++;
       const a=next.a;
       if(!menu.includes(a.d)||tried(a)){r.unknown++;return}
-      const agreement=matches(s,a,next.expectedRole);
+      const agreement=this.agreement(s,a,next.expectedRole);
       if(agreement<.5||next.warm&&!this.unrestricted&&score[1].local<.5){
         r.contradicted++;return;
       }
@@ -86,8 +107,8 @@ export class ApplyPurpose{
       next.recipient=agreement;
       return this.request(a,next,score[1].local,'consumer',main);
     }
-    if(this.asked||left<2||!menu.includes(6))return;
-    const warm=!!this.pairs.endings.length;
+    if(this.asked||left<2||!this.extended&&!menu.includes(6))return;
+    const warm=!!(this.extended?this.pairs.completed.length:this.pairs.endings.length);
     r[warm?'warm':'cold']++;
     if(warm){
       if(score[2].local<.5)return;
@@ -131,12 +152,12 @@ export class ApplyPurpose{
     }
     this.idle=changed||credit?0:this.idle+1;
     const index=this.pairs.index;
-    const candidate=this.pairs.previous?.c.p&&this.pairs.previous.changed;
-    if(candidate)this.after.set(index,observed(s,c));
+    const candidate=this.pairs.previous?.changed&&(this.extended||this.pairs.previous.c.p);
+    if(candidate)this.after.set(index,this.role(s,c));
     this.history.observe(s,c,changed,credit);
     this.pairs.observe(s,c,changed,credit);
     if(this.after.size>this.pairs.window*2){
-      const keep=new Set([...this.pairs.past,...this.pairs.endings].map(t=>t.index));
+      const keep=new Set([...this.pairs.past,...this.pairs.endings,...this.pairs.completed].map(t=>t.index));
       for(const i of this.after.keys())if(!keep.has(i))this.after.delete(i);
     }
     this.moments.after(true,credit);

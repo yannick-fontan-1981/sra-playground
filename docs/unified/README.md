@@ -14961,3 +14961,14 @@ Les 62 situations de U477 ont toutes été rejouées, chaque commande et chaque 
 Dans ces trois cas, l'arrêt devant la destination commune laisse les participants visibles à l'étape précédente de chaque ordre. Les deux répétitions AA et BB avancent dans deux cas. Les deux prolongements latéraux avancent aussi dans deux cas. **Un seul cas** satisfait conjointement ces quatre témoins et CA. Le diagnostic local est compatible avec une contrainte de destination. Plusieurs participants peuvent partager une commande. L'identité individuelle derrière deux apparences semblables, la durée de la contrainte et le moyen de la lever restent inconnus. L'analyse est rétrospective sur les mêmes cas. Aucune progression indépendante revendiquée.
 
 Le contrôle a coûté 15 599 gestes, dont 7 456 de référence, 6 315 répétitions, 902 opérations de retour et 926 gestes d'essai. Les 42 tests ciblés de la suite commune U478–U479 passent.
+
+<a id="destinataire-apres-preparation"></a>
+### U480 · Réexaminer le destinataire après avoir agi
+
+[Plan](evidence/U480a-protocol.json) · [Programme](../../src/gsa/factors/apply-purpose.mjs) · [Contrôles](../../tests/unified/apply-purpose.test.mjs) · [Rejeu du cas de développement](evidence/U480b-diagnostic.json)
+
+Une préparation ordinaire peut être un déplacement, un bouton ou un clic. Les paires proches d'un progrès observé dans l'univers courant servent de précédents. Avant le premier geste, le moteur compare la situation, les rôles et les relations entre les opérations. Après le premier geste, il relit le destinataire sur la nouvelle image. Pour les directions, il demande des indices du mobile et de ses contacts. Il prend le minimum des similarités dans les deux sens pour qu'un nouveau contact ne disparaisse pas de la comparaison. La commande physique est conservée dans le repère public. Une rupture, une opération indisponible ou un désaccord interrompt la suite.
+
+`widepurpose` utilise les contacts. `projectpurpose` encode aussi la translation simulée à l'apprentissage et `markpurpose` seulement son marqueur. `followpurpose` lève la garde temporelle du second geste tout en conservant le contrôle du destinataire. `readpurpose` observe sans intervenir. Les plans engagés restent protégés. Toutes ces variantes restent expérimentales.
+
+181 tests ciblés réussis. Le contrôle de développement DC22 avec `widepurpose` conserve 6 niveaux en 524 gestes, tous vérifiés par rejeu natif. Sur les 156 occasions non protégées avec une mémoire de progrès, la condition temporelle ne se déclenche jamais. **Aucune contribution nouvelle à cette résolution.** La sélection doit être évaluée séparément sur les 138 départs natifs.
