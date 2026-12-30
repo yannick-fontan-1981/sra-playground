@@ -5,6 +5,7 @@ import {consumerCounts} from './consumer-relations.mjs';
 import {ProjectedChoice} from './forecast-debate.mjs';
 import {RelativeEdits} from './relative-edits.mjs';
 import {PreferenceRecall} from './preference-recall.mjs';
+import {nearCounts} from './receiver-approach.mjs';
 import {contactCounts} from './contact-functions.mjs';
 import {RecoveryWindow,counts as reviewCounts} from './recovery-window.mjs';
 import {SemanticSearch} from './semantic-search.mjs';
@@ -376,6 +377,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    examineApproach:!!checkpoint.examineApproach&&!cut.includes('examineapproach'),
     functionContacts:!!checkpoint.functionContacts&&!cut.includes('functioncontacts'),
     reviewCourse:!!checkpoint.reviewCourse&&!cut.includes('reviewcourse'),
     earlyReview:!!checkpoint.earlyReview&&!cut.includes('earlyreview'),
@@ -658,6 +660,7 @@ export class Reasoner{
       if(options.functionContacts)this.stats.functionContacts=contactCounts();
       this.receiver=new ReceiverInquiry(checkReception(receiving),receiverPrior(destinations),options.receiverQuestions,options.receiverCommitment,options.receiverParts,this.stats.functionContacts);
       this.stats.receiverPaths=this.receiver.counts;
+      if(options.examineApproach)this.receiver.nextStats=this.stats.nearContact=nearCounts();
     }
     if(this.keyStudy?.counts)this.stats.pairedControls=this.keyStudy.counts;
     if(this.keyStudy?.tallies)this.stats.roleControls=this.keyStudy.tallies;

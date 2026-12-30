@@ -2,6 +2,7 @@
 // visit and public credit separate. No complete navigation problem has
 // to be recognised before an inherited relationship can enter the search.
 import {alternatives,costGoal,uniform} from './search.mjs';
+import {inspectNext} from './receiver-approach.mjs';
 import {chooseContact,measureContact} from './contact-functions.mjs';
 import {valueOfTests} from './decision-value.mjs';
 import {proposal,Passage,answer} from './passage.mjs';
@@ -159,10 +160,15 @@ export class ReceiverInquiry{
     this.promise=undefined;
     if(held)c.waiting++;
     if(this.contacts&&!permission&&!held){c.isolated++;return}
-    if(!view){c.missing++;return}
+    const record=this.nextStats&&held?.steps===2?(permit,allowed,plans,reply)=>{
+      this.nextStats.due++;
+      const cause=inspectNext(held,view,permit,allowed,plans,this.sensor,this.visits,this.refusals,this.evidence,reply);
+      this.nextStats[cause]++;
+    }:undefined;
+    if(!view){record?.(false);c.missing++;return}
     c.ready++;
     const open=eligible(plan);
-    if(!(open||held&&tentative(plan))||!alternatives?.length||left<1){c.isolated++;return}
+    if(!(open||held&&tentative(plan))||!alternatives?.length||left<1){record?.(false);c.isolated++;return}
     const allowed=new Map();
     const original=actual(plan.command,plan).d;
     for(const p of [plan,...alternatives]){
@@ -171,7 +177,7 @@ export class ReceiverInquiry{
       if(!move(d)||allowed.has(d))continue;
       allowed.set(d,p);
     }
-    if(!allowed.has(original)||allowed.size<2){c.isolated++;return}
+    if(!allowed.has(original)||allowed.size<2){record?.(true,allowed);c.isolated++;return}
     c.explored++;
     const {plans,stats}=routes(view,this.sensor,this.rules,this.prior,[...allowed.keys()],left,
       this.refusals,this.visits,this.evidence,undefined,!!this.contacts);
@@ -179,6 +185,7 @@ export class ReceiverInquiry{
     const answer=this.contacts?
       chooseContact(view,this.sensor,plans,this.evidence,left,held,this.contacts):
       remainingInquiry(held,plans)??(open&&compareDestinations(plans,left,this.active));
+    record?.(true,allowed,plans,answer);
     if(!answer||this.contacts&&!answer.continued&&(!permission||!open)){c.deferred++;return}
     if(answer.continued){c.continued++;if(!open)c.overlap++}
     const {best,first,investigation,conflict,parents,value}=answer;
