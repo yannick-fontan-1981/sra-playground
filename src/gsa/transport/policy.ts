@@ -1,3 +1,4 @@
+import { branchRegions } from './articulation.ts';
 import type { State } from '../push-step.ts';
 import { World, type Endpoint } from './world.ts';
 import { assignment } from './distances.ts';
@@ -30,11 +31,16 @@ import {
 
 export interface PlacementGuide {
   required?: Uint8Array;
+  children?: (
+    occ: Uint8Array,
+    nearOnly: boolean,
+  ) => (from: number, to: number, used: Uint8Array) => { phase: number; packed: number };
   status: (occ: Uint8Array) => { phase: number; packed: number };
   placed: (site: number, phase: number) => boolean;
   inPlan?: (site: number, phase: number) => boolean;
   prepare?: (s: State, occ: Uint8Array, a: Analysis) => void;
 }
+export type Proposal = Pick<Choice, 'from' | 'to' | 'dir' | 'via' | 'anchor' | 'index'>;
 export interface Settings {
   pull?: boolean;
   connectivityFirst?: boolean;
@@ -48,7 +54,7 @@ export interface Settings {
   novelty?: number;
   root?: number;
   traceOpen?: Policy['onOpen'];
-  perimeter?: (n: SearchNode, m: Choice) => void;
+  perimeter?: (n: SearchNode, m: Proposal) => void;
 }
 const infeasible = 1 << 20;
 export class TransportPolicy implements Policy {
@@ -125,18 +131,17 @@ export class TransportPolicy implements Policy {
     if (this.options.plan && !this.options.target) return this.options.plan.status(occ);
     return { phase: -1, packed: boxes.reduce((sum, p) => sum + this.target[p]!, 0) };
   }
+  private misplaced(site: number, phase: number) {
+    const plan = this.options.plan;
+    return Number(
+      !this.basin!.inside[site] &&
+        !this.w.goal[site] &&
+        !(plan?.inPlan?.(site, phase) ?? plan?.placed(site, phase)),
+    );
+  }
   private oop(boxes: number[], phase: number) {
     if (!this.basin || this.run.cfg['fx-nooop']) return 0;
-    return boxes.reduce(
-      (sum, p) =>
-        sum +
-        Number(
-          !this.basin!.inside[p] &&
-            !this.w.goal[p] &&
-            !(this.options.plan?.inPlan?.(p, phase) ?? this.options.plan?.placed(p, phase)),
-        ),
-      0,
-    );
+    return boxes.reduce((sum, p) => sum + this.misplaced(p, phase), 0);
   }
   private frozen(boxes: number[], occ: Uint8Array) {
     return boxes.some(
@@ -216,8 +221,23 @@ export class TransportPolicy implements Policy {
     if (barrier) run.count('corrals');
     const counts = f.hf || f.pf ? [] : this.hot.counts(boxes);
     const { packed, phase } = this.packing(boxes, occ);
+    const incremental = cfg['lazy-child'];
+    const fragments = incremental ? this.rooms.changing(occ) : undefined;
+    const childRegions = branchRegions(w, this.ignore);
+    const packing = !this.spread && !options.target ? options.plan?.children?.(occ, incremental) : undefined;
+    const outside = new Map<number, number>();
+    const misplaced = (child: number[], from: number, to: number, next: number) => {
+      if (!this.basin || cfg['fx-nooop']) return 0;
+      if (!incremental) return this.oop(child, next);
+      let base = outside.get(next);
+      if (base === undefined) {
+        base = this.oop(boxes, next);
+        outside.set(next, base);
+      }
+      return base - this.misplaced(from, next) + this.misplaced(to, next);
+    };
     const reg = node.via?.conn ?? regions(w, occ, this.ignore),
-      room = this.rooms.score(occ);
+      room = fragments?.parent ?? this.rooms.score(occ);
     const match = f.hf || f.pf ? this.matching.family(boxes) : undefined;
     const previousFrozen = f.hf && cfg['hf-frozen-match'] && this.frozen(boxes, occ);
     let parent: Score = {
@@ -257,6 +277,8 @@ export class TransportPolicy implements Policy {
       if (!cfg['transactional-open'] && run.stop(true)) break;
       for (const route of this.routes.enumerate(state, from, f.pull, dist, area, occ)) {
         const { to, dir, walk, occ: used, anchor, side, player, via } = route;
+        if (!cfg['clean-perimeter'] && options.perimeter)
+          options.perimeter(node, { index, from, to, dir, via, anchor });
         if (to === from && f.hf && cfg['hf-no-return']) continue;
         const child = replaced(boxes, index, to);
         const reason = f.pull
@@ -267,9 +289,13 @@ export class TransportPolicy implements Policy {
           continue;
         }
         run.count('generated');
-        const conn = regions(w, used, this.ignore);
-        const room = this.rooms.score(used);
-        const { phase: advance, packed: nextPacked } = this.packing(child, used);
+        const conn = childRegions(used, from, to);
+        const room = fragments?.child(used, from, to) ?? this.rooms.score(used);
+        const { phase: advance, packed: nextPacked } =
+          packing?.(from, to, used) ??
+          (incremental && !this.spread && (!options.plan || options.target)
+            ? { phase: -1, packed: packed - this.target[from]! + this.target[to]! }
+            : this.packing(child, used));
         const { explorer, mobility, facts } = access(
           w,
           state,
@@ -291,7 +317,7 @@ export class TransportPolicy implements Policy {
           room,
           hot: f.hf || f.pf ? 0 : this.hot.after(boxes, counts, index, to),
           mobility,
-          oop: this.oop(child, advance),
+          oop: misplaced(child, from, to, advance),
         };
         if (options.connectivityFirst) score.oop = conn;
         if (f.hf || this.pf) {
@@ -336,7 +362,7 @@ export class TransportPolicy implements Policy {
           advisors: 0,
         };
         a.moves.push(move);
-        options.perimeter?.(node, move);
+        if (cfg['clean-perimeter'] && !node.offset) options.perimeter?.(node, move);
       }
     }
     if (cfg['packing-obligations']) options.plan?.prepare?.(state, occ, a);

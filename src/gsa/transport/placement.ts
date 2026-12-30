@@ -150,6 +150,23 @@ export class Plan {
         : this.phases[phase]!.required.length);
     return { phase, packed };
   }
+  children(occ: Uint8Array, nearOnly = true) {
+    const miss = this.phases.map((phase) => phase.required.reduce((n, p) => n + Number(!occ[p]), 0));
+    const near: number[] = [];
+    for (let i = miss.length - 1; i >= 0; i--) if (!nearOnly || miss[i]! <= 1) near.push(i);
+    return (from: number, to: number, used: Uint8Array) => {
+      const absent = (i: number) => miss[i]! + this.occupied[i]![from]! - this.occupied[i]![to]!;
+      const phase = near.find((i) => absent(i) === 0) ?? -1;
+      const packed =
+        this.order?.count(used) ??
+        (phase >= 0
+          ? this.phases[phase]!.required.length
+          : this.phases.length
+            ? this.phases[0]!.required.length - absent(0)
+            : 0);
+      return { phase, packed };
+    };
+  }
   placed(p: number, phase: number) {
     return !!this.occupied[Math.max(0, phase)]?.[p];
   }

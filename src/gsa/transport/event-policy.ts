@@ -1,3 +1,4 @@
+import { branchRegions } from './articulation.ts';
 import type { State } from '../push-step.ts';
 import { Walk, type World } from './world.ts';
 import type { Run } from './run.ts';
@@ -89,6 +90,8 @@ export class EventPolicy {
     hot: number,
     gated?: ReturnType<Hall['parent']>,
     i = -1,
+    fragments?: number,
+    conn?: number,
   ): EventRank {
     const {
       w,
@@ -102,10 +105,10 @@ export class EventPolicy {
     if (adjusted !== packed) this.run.count('hall_adjusted');
     const wide = cfg['fa2-wide'] || cfg.plan4;
     const credited = cfg['fa2-hall'] ? adjusted : packed;
-    const connected = cfg['fa2-rooms'] ? this.rooms.score(occ, true, true) : 0;
+    const connected = cfg['fa2-rooms'] ? (fragments ?? this.rooms.score(occ, true, true)) : 0;
     return [
       -clamp(credited, wide ? 4095 : 255),
-      clamp(regions(w, occ)),
+      clamp(conn ?? regions(w, occ)),
       clamp(connected),
       clamp(outside),
       clamp(hot),
@@ -149,6 +152,8 @@ export class EventPolicy {
     const occ = w.mask(boxes),
       area = w.walk(state);
     const counts = this.hot.counts(boxes);
+    const changed = this.run.cfg['fa2-rooms'] ? this.rooms.changing(occ, true) : undefined;
+    const nextRegions = branchRegions(w);
     const gate = this.hall?.parent(boxes, player);
     const barrier = cfg['fa2-corral'] ? inward(w, occ, area, (p) => dist[p]! >= 0) : undefined;
     const opener = cfg['fa2-opener'] ? (this.zones?.next(occ) ?? -1) : -1;
@@ -165,7 +170,16 @@ export class EventPolicy {
           run.count(reasons[reason]!);
           continue;
         }
-        const score = this.score(child, end.occ, walk, this.hot.after(boxes, counts, index, to), gate, index);
+        const score = this.score(
+          child,
+          end.occ,
+          walk,
+          this.hot.after(boxes, counts, index, to),
+          gate,
+          index,
+          changed?.child(end.occ, from, to),
+          nextRegions(end.occ, from, to),
+        );
         const explores =
           cfg['fa2-explorer'] &&
           score[0] <= rank[0] &&

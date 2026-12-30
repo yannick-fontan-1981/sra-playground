@@ -117,7 +117,7 @@ export class BaseSearch {
     this.t = t;
     this.four = four;
     this.limit = four && cfg['plan4-exp'] > 0 ? cfg['plan4-exp'] : (t.limit ?? 4096);
-    this.beam = t.beam ?? (four ? cfg['plan4-beam'] : 48);
+    this.beam = t.beam ?? (four ? cfg['plan4-beam'] : cfg['plan3-beam']);
     this.stopped = budget(t);
     this.routes = new Extractions(w);
     this.reach = w.start.boxes.map((b) => relaxedDistances(w, [b], false));

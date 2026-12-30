@@ -105,7 +105,13 @@ export class Jobs {
             'rev-novelty': true,
             'rev-walks': true,
           },
-          { ...t, phase: 0, plain: true, connect: false, maxNodes: cap * 16 },
+          {
+            ...t,
+            phase: 0,
+            plain: true,
+            connect: false,
+            maxNodes: Math.min(cap * 16, cfg.nodes || Infinity),
+          },
         );
         break;
     }

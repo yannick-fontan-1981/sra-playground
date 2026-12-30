@@ -95,30 +95,57 @@ export class Rooms {
       }
     return touch;
   }
-  score(occ: Uint8Array, festival = false, includeOccupied = true) {
-    const n = this.groups.length;
-    if (n < 2) return 0;
-    const lost = new Set<number>();
-    let count = 0;
-    for (const [i, group] of this.groups.entries()) {
-      const seen = new Uint8Array(this.w.size),
-        edges = this.adjacent[i]!;
-      const audit = (touched: Set<number>) => {
-        for (const j of edges)
-          if (!touched.has(j)) {
-            if (festival) lost.add(Math.min(i, j) * n + Math.max(i, j));
-            else count++;
-          }
-      };
-      let covered = false;
-      for (const p of group) {
-        if (occ[p] || seen[p]) continue;
-        covered = true;
-        audit(this.touches(i, p, occ, festival && includeOccupied, seen));
-      }
-      if (!covered) audit(new Set());
+  private gaps(i: number, occ: Uint8Array, includeOccupied: boolean) {
+    const edges = this.adjacent[i]!,
+      seen = new Uint8Array(this.w.size),
+      missed: number[] = [];
+    const audit = (touch: Set<number>) => {
+      for (const j of edges)
+        if (!touch.has(j)) missed.push(Math.min(i, j) * this.groups.length + Math.max(i, j));
+    };
+    let covered = false;
+    for (const p of this.groups[i]!) {
+      if (occ[p] || seen[p]) continue;
+      covered = true;
+      audit(this.touches(i, p, occ, includeOccupied, seen));
     }
-    return festival ? lost.size : count;
+    if (!covered) audit(new Set());
+    return missed;
+  }
+  score(occ: Uint8Array, festival = false, includeOccupied = true) {
+    if (this.groups.length < 2) return 0;
+    const missed = this.groups.flatMap((_, i) => this.gaps(i, occ, festival && includeOccupied));
+    return festival ? new Set(missed).size : missed.length;
+  }
+  /** Only the source and destination fragments can change for interior
+   * transfers. An entrance may affect all neighbouring rooms, so a move
+   * through a doorway falls back to a full traversal. */
+  changing(occ: Uint8Array, festival = false) {
+    if (this.groups.length < 2) return { parent: 0, child: () => 0 };
+    const gaps = this.groups.map((_, i) => this.gaps(i, occ, festival));
+    const parent = festival ? new Set(gaps.flat()).size : gaps.reduce((n, list) => n + list.length, 0);
+    const internal = (p: number, i: number) =>
+      i >= 0 &&
+      (festival ||
+        this.w.opposite.every((_, d) => {
+          const q = this.w.next(p, d);
+          return q < 0 || this.labels[q] === i;
+        }));
+    const child = (updated: Uint8Array, from: number, to: number) => {
+      if (from === to) return parent;
+      const a = this.labels[from]!,
+        b = this.labels[to]!;
+      if (!internal(from, a) || !internal(to, b)) return this.score(updated, festival);
+      const left = this.gaps(a, updated, festival);
+      const right = a === b ? [] : this.gaps(b, updated, festival);
+      if (!festival)
+        return parent - gaps[a]!.length - (a === b ? 0 : gaps[b]!.length) + left.length + right.length;
+      const links = new Set([...left, ...right]);
+      for (const [i, missing] of gaps.entries())
+        if (i !== a && i !== b) for (const k of missing) links.add(k);
+      return links.size;
+    };
+    return { parent, child };
   }
   target(goal: number) {
     const w = this.w;

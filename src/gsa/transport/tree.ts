@@ -266,9 +266,10 @@ export class SearchTree {
     const free = flavor.hf && cfg['hf-unweighted'] && stats.work < Math.trunc((window * 3) / 4);
     const votes = weigh(node, a, flavor, cfg, this.novel, this.groups.exits, free);
     for (const [j, k] of votes.entries()) if (k >= 0) this.run.count('advisor_' + j);
-    const moves = ranked(w, a.moves, cfg, flavor);
-    this.policy.onOpen?.(node, moves, votes);
     const win = cfg['move-window'];
+    const need = cfg['lazy-child'] && win > 0 && !this.policy.onOpen ? node.offset + win : a.moves.length;
+    const moves = ranked(w, a.moves, cfg, flavor, need);
+    this.policy.onOpen?.(node, moves, votes);
     this.moveCount -= node.open?.length ?? 0;
     node.open = win > 0 ? moves.slice(node.offset, node.offset + win) : moves;
     node.next = 0;

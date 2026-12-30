@@ -170,8 +170,10 @@ export class Locks {
     const w = this.w;
     this.stack[p] = 1;
     for (const d of this.g.axes) {
-      const a = w.back(p, d),
-        b = w.next(p, d);
+      // Visit the negative end (up or left in the grid embedding) first.
+      // Short-circuiting picks which support contributes an off-target witness.
+      const a = w.next(p, d),
+        b = w.back(p, d);
       if (
         a < 0 ||
         b < 0 ||
