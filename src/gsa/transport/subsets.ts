@@ -26,6 +26,8 @@ export class Subsets {
   private readonly pairs = new Map<number, boolean>();
   private readonly cap: number;
   checked = 0;
+  pairsTried = 0;
+  pairsDead = 0;
   constructor(g: Geometry, dist: Int32Array, proofs?: ProofTable, capacity = 32768) {
     this.g = g;
     this.w = g.w;
@@ -140,6 +142,10 @@ export class Subsets {
           (player === undefined ||
             this.area.visit(player, this.w.mask([a, b])).count < this.w.cells.length - 2) &&
           roots.every((root) => this.search([a, b], root, 200).dead);
+        if (player === undefined) {
+          this.pairsTried++;
+          if (blocked) this.pairsDead++;
+        }
         if (this.pairs.size >= this.cap) this.pairs.clear();
         this.pairs.set(key, blocked);
       }

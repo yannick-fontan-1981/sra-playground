@@ -44,6 +44,7 @@ export function* macroLane(w: World, cfg: Resolved, t: MacroTrial = {}): Session
       ? (run.deadline - run.started) * cfg['plan4-frac']
       : Math.min(250, (run.deadline - run.started) / 10);
   const budget = Math.min(planMs, t.planCap ?? Infinity);
+  let plannedLayout: Record<string, number> | undefined;
   const options: FourOptions = {
     lane: isMacro ? 1 : 5,
     maxBytes: run.lease.bytes,
@@ -52,10 +53,30 @@ export function* macroLane(w: World, cfg: Resolved, t: MacroTrial = {}): Session
     deadline: run.started + budget,
     alternative: t.alternative,
     ...t.planning,
+    inspect: (planner, layout) => {
+      t.planning?.inspect?.(planner, layout);
+      const { stats, visited, expanded, queues } = planner;
+      plannedLayout = {
+        expanded,
+        nodes: visited.size,
+        remaining: layout.remaining,
+        events: layout.order?.entries.length ?? 0,
+        init: layout.order?.initial ?? 0,
+        veto: stats.veto ?? 0,
+        sep_fail: stats.separation ?? 0,
+        match_fail: stats.match ?? 0,
+        sink_nodes: stats.sink_nodes ?? 0,
+        park_nodes: stats.park_nodes ?? 0,
+        cells: queues.length,
+      };
+    },
   };
   let plan = t.prePlan,
     pending: FourSearch | undefined;
   let prior = 0,
+    fourthComplete = !!t.prePlan,
+    pendingAt: number | undefined,
+    pendingStarted = false,
     swapped = -1,
     planCapacityHit = false,
     planned = 0;
@@ -81,13 +102,19 @@ export function* macroLane(w: World, cfg: Resolved, t: MacroTrial = {}): Session
             planner.t.maxBytes = run.lease.bytes;
           }
         }
-        planned = planner.expanded;
         if (!planCapacityHit && planner.done) plan = planner.plan();
-        else if (!planCapacityHit && planner.active) {
-          pending = planner;
-          planner.t.deadline = run.deadline;
+        else if (!planCapacityHit) {
+          pendingAt = planner.expanded;
+          if (planner.active) {
+            pendingStarted = true;
+            pending = planner;
+            planner.t.deadline = run.deadline;
+          }
         }
       } else plan = four(w, cfg, prep);
+      // Record the outcome before a fallback can replace the attempted plan.
+      planned = plan?.expanded ?? 0;
+      fourthComplete = !!plan?.complete;
       if (!plan || (!plan.complete && cfg['plan4-macro-own']))
         plan = basic(w, cfg, {
           ...options,
@@ -117,14 +144,15 @@ export function* macroLane(w: World, cfg: Resolved, t: MacroTrial = {}): Session
         pending.step(cfg['plan4-anytime-ratio'] > 0 ? cfg['plan4-anytime-ratio'] : Infinity);
         if (tree.run.stats.nodes % 5000 === 0)
           pending.t.planLog?.debug?.(`p4 step N=${tree.run.stats.nodes} exp=${pending.expanded}`);
-        planned = pending.expanded;
         if (pending.active && !pending.stopped()) return;
+        planned = pending.expanded;
         pending.t.planLog?.debug?.(
           `p4 retire exp=${pending.expanded} done=${pending.done} exh=${pending.exhausted} max=${pending.limit} fails=${pending.failures}`,
         );
         const ready = pending.done ? pending.plan() : undefined;
         pending = undefined;
         if (!ready?.complete) return;
+        fourthComplete = true;
         swapped = tree.run.stats.nodes;
         if (cfg['plan4-anytime-restart']) {
           advanced = ready;
@@ -150,9 +178,24 @@ export function* macroLane(w: World, cfg: Resolved, t: MacroTrial = {}): Session
         plan_remaining: plan.remaining,
         plan_events: plan.rules?.events.length ?? 0,
         plan_dependencies: plan.rules?.edges ?? 0,
+        plan_compile_visits: plan.compileVisits,
+      });
+      Object.assign((s.details ??= {}), {
+        plan_obligations: !!plan.rules,
+        plan_complete: plan.complete,
       });
     }
     if (planCapacityHit) s.extra.plan4_memory = 1;
+    if (plannedLayout) (s.details ??= {}).plan4 = plannedLayout;
+    if (fourth && (plannedLayout || fourthComplete)) (s.details ??= {}).plan4_complete = fourthComplete;
+    if (swapped >= 0 && cfg['plan4-anytime-restart']) {
+      // The restarted lane owns a fresh recorder and a pre-computed plan.
+      planned = 0;
+    } else {
+      if (pendingAt !== undefined) s.extra.plan4_anytime_start = pendingAt;
+      if (pendingStarted) (s.details ??= {}).plan4_pending = true;
+      if (swapped >= 0) s.extra.plan4_anytime_swap = swapped;
+    }
     if (planned) s.extra.plan4_expanded = planned;
     if (swapped >= 0) s.extra.plan4_swap = swapped;
     s.work += prior;

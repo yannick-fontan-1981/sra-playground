@@ -32,18 +32,30 @@ function footprint(w: World, search: Extractions, parent: Phase, child: Phase) {
     return true;
   }
   const area = walk.visit(at, fixed);
+  search.visits += area.count;
   if (!area.count) return;
   let steps: number[] | undefined;
   if (from === to) {
     if (remove) fixed[from] = 0;
-    if (new Walk(w).visit(at, fixed).anchor === child.player) steps = [];
+    const after = new Walk(w).visit(at, fixed);
+    search.visits += after.count;
+    if (after.anchor === child.player) steps = [];
     fixed[from] = 1;
   }
   if (!steps) {
     const state = { boxes: parent.required, player: at };
     for (const x of search.moves(state, from, area, fixed)) {
       if (search.visits >= 8000000) return;
-      if (x.to !== to || (remove ? x.without : x.player) !== child.player) continue;
+      if (x.to !== to) continue;
+      if (remove) {
+        // Count the operator region after extraction as well as the
+        // region before it. The compiler's budget is measured in site visits.
+        fixed[from] = 0;
+        search.visits += new Walk(w).visit(x.side, fixed).count;
+        fixed[from] = 1;
+        if (x.without !== child.player) search.visits += x.walk.count;
+      }
+      if ((remove ? x.without : x.player) !== child.player) continue;
       steps = search.path(x.last);
       break;
     }
@@ -93,6 +105,7 @@ export class Rules {
         m = child.transfer;
       if (!m) return;
       const read = footprint(w, search, phases[k + 1]!, child);
+      plan.compileVisits = Math.min(8000000, search.visits);
       if (!read || (reads += read.length) > 1000000 || search.visits >= 8000000) return;
       const source = m.remove ? -1 : m.to,
         to = m.from;
@@ -168,6 +181,7 @@ export class Rules {
       a.moves.forEach((m, i) => {
         if (best === Infinity ? ready.has(m.to) : use[m.from]! - use[m.to]! === best) choose(i);
       });
+      return best !== Infinity;
     };
   }
 }

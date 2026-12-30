@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Node 24 adapter. No solver subprocess, HTTP service, or board lookup.
-import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, readFileSync, writeFileSync, writeSync } from 'node:fs';
 import { basename, dirname, extname } from 'node:path';
 import { finish } from '../src/gsa/search-coordinator.ts';
 import { readCollection, readGrid, decodeRoute } from '../src/gsa/transport/collection.ts';
@@ -9,6 +9,7 @@ import { diagnosticSettings } from '../src/gsa/transport/diagnostics.ts';
 import { describe, prepareFiles, fileReporter } from '../src/gsa/transport/interchange.ts';
 import { diagonalMode, readOptions, resolveOptions } from '../src/gsa/transport/options.ts';
 import { parallelPortfolio } from '../src/gsa/transport/portfolio.ts';
+import { Run } from '../src/gsa/transport/run.ts';
 import { refuteOne } from '../src/gsa/transport/refute.ts';
 import { World } from '../src/gsa/transport/world.ts';
 import { meetingAudit } from '../src/gsa/transport/meet-audit.ts';
@@ -26,11 +27,11 @@ const files = {
   write: output(writeFileSync),
 };
 
-function pool(cfg) {
+function pool(cfg, withheldLane) {
   const jobs = [];
   const fuse = cfg['mem-fuse'] ? process.env.SOKSOLV_FUSEPROF : undefined;
   function worker(i) {
-    if (!cfg.cpuprofile && !cfg.memprofile && !fuse) return thread(i);
+    if (!cfg.cpuprofile && !cfg.memprofile && !fuse) return thread(i, undefined, undefined, withheldLane);
     const suffix = jobs.length ? '.worker-' + jobs.length : '';
     const name = (p) => p && p + suffix;
     const { promise, resolve } = Promise.withResolvers();
@@ -39,6 +40,7 @@ function pool(cfg) {
       i,
       { cpu: name(cfg.cpuprofile), heap: name(cfg.memprofile), fuse: name(fuse) },
       (err, profiles) => resolve({ err, profiles }),
+      withheldLane,
     );
   }
   async function flush(result) {
@@ -56,6 +58,23 @@ function pool(cfg) {
     }
   }
   return { worker, flush };
+}
+let watchdog;
+function armWatchdog(level, w, cfg, start) {
+  const deadline = start + cfg.t * 1000 + 1000;
+  function check() {
+    const now = performance.now();
+    if (now < deadline) {
+      watchdog = setTimeout(check, Math.max(1, Math.min(0x7fffffff, deadline - now)));
+      return;
+    }
+    const out = new Run(w, cfg, cfg.strategy).end('timeout');
+    const result = describe(level, w, out, now - start, process.resourceUsage().maxRSS * 1024);
+    // Only the command-line entry point owns stdout and process termination.
+    writeSync(1, JSON.stringify({ ...result, reason: 'timeout (watchdog)' }, null, 2) + '\n');
+    process.exit(1);
+  }
+  check();
 }
 async function main(args) {
   if (args.length === 1 && ['--help', '-h', '-help'].includes(args[0])) {
@@ -127,15 +146,22 @@ async function main(args) {
       }
     }
   }
-  const { worker, flush } = pool(cfg);
+  const hang = env.SOKSOLV_TEST_HANG;
+  if (hang && !cfg.t) throw Error('SOKSOLV_TEST_HANG requires a positive time limit');
+  const { worker, flush } = pool(cfg, hang);
   if (cfg.memtrace) files.write(cfg.memtrace, '');
   const started = performance.now();
+  if (cfg.t) armWatchdog(level, w, cfg, started);
+  if (hang === 'pre') await new Promise(() => {});
   let result, collecting;
   try {
     result = await parallelPortfolio(w, cfg, {
       ...data,
       worker,
-      log: cfg.trace ? files.log : undefined,
+      shutdownGraceMs: 250,
+      onLate: (lanes) =>
+        files.log('shutdown: lanes still running 0.25s past the deadline: [' + lanes.join(' ') + ']'),
+      log: cfg.trace || cfg['fa2-debug'] ? files.log : undefined,
       write: files.write,
       report,
       trace: cfg.memtrace ? (sample) => files.append(cfg.memtrace, JSON.stringify(sample) + '\n') : undefined,
@@ -175,4 +201,6 @@ try {
 } catch (err) {
   console.error(err.message);
   process.exitCode = 1;
+} finally {
+  clearTimeout(watchdog);
 }

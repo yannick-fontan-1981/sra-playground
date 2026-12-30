@@ -75,6 +75,9 @@ export class SiteCuts {
           }
         } else {
           const up = parent[p]!;
+          // Traversal of p is finished. Reuse its port cursor for the
+          // inclusive end of its DFS interval.
+          cursor[p] = serial;
           if (up >= 0) {
             relevant[up] = relevant[up]! + relevant[p]!;
             low[up] = Math.min(low[up]!, low[p]!);
@@ -110,6 +113,38 @@ export class SiteCuts {
     this.components = base;
     for (const p of w.cells) regions[p] = regions[p]! + base;
     return regions;
+  }
+  /** Which part of the component still contains the operator after the
+   * indicated site is occupied? 0 is the side of the DFS root. Each
+   * separated subtree is named by its first port. */
+  side(site: number, operator: number) {
+    const { w, anchors, discovery, parent, low, cursor } = this;
+    if (
+      operator < 0 ||
+      site < 0 ||
+      site === operator ||
+      !anchors.length ||
+      !discovery[site] ||
+      !discovery[operator] ||
+      anchors[site] !== anchors[operator]
+    )
+      return -1;
+    const start = discovery[site]!,
+      at = discovery[operator]!;
+    if (at <= start || at > cursor[site]!) return 0;
+    for (let d = 0; d < w.degree; d++) {
+      const child = w.next(site, d);
+      if (
+        child < 0 ||
+        !discovery[child] ||
+        parent[child] !== site ||
+        at < discovery[child]! ||
+        at > cursor[child]!
+      )
+        continue;
+      return low[child]! < start ? 0 : d + 1;
+    }
+    return 0;
   }
 }
 

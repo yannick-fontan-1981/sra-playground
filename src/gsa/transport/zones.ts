@@ -64,6 +64,11 @@ export class DeadZones {
     matching: 0,
     frozen: 0,
     groups: 0,
+    corrals: 0,
+    dead: 0,
+    hits: 0,
+    opened: 0,
+    states: 0,
   };
   constructor(
     g: Geometry,
@@ -177,7 +182,10 @@ export class DeadZones {
           this.g.ring[p]!.some((y) => area[y]) ||
           (w.stride && zone.cells.some((x) => this.g.near[x]!.includes(p))),
       );
-      return this.probe(zone, walls, anchor, limit);
+      this.stats.corrals++;
+      const dead = this.probe(zone, walls, anchor, limit);
+      if (dead) this.stats.dead++;
+      return dead;
     };
     for (const i of ids) {
       const zone = this.build(areas[i]!, occ, fixed);
@@ -225,7 +233,14 @@ export class DeadZones {
       reach = new Walk(w);
     const occ = mask.slice();
     for (const x of loads) occ[x] = 1;
-    if (!this.cfg['dz-fastkey']) anchor = flood.visit(anchor, occ).anchor;
+    const fast = this.cfg['dz-fastkey'];
+    if (!fast) {
+      anchor = flood.visit(anchor, occ).anchor;
+      if (flood.count === count - loads.length) {
+        this.stats.opened++;
+        return false;
+      }
+    }
     const name = canonicalKey(loads, anchor) + '|' + walls.join(',');
     const bucket = this.slot(loads, anchor, walls);
     const index = bucket & 65535;
@@ -236,17 +251,24 @@ export class DeadZones {
       const prior = this.shared.entries.get(bucket);
       if (prior?.name === name) {
         this.stats.shared++;
+        this.stats.hits++;
         this.cache.set(index, prior);
         return prior.verdict === 'blocked';
       }
     }
     if (old) {
+      this.stats.hits++;
       if (old.verdict !== 'unknown') return old.verdict === 'blocked';
       old.visits++;
       const k = old.visits === 8 ? 4 : old.visits === 64 ? 16 : old.visits === 512 ? 64 : 0;
       if (!k) return false;
       cap *= k;
       this.stats.rechecks++;
+    }
+    if (fast && flood.visit(anchor, occ).count === count - loads.length) {
+      this.stats.opened++;
+      this.cache.set(index, { name, verdict: 'open', visits: 0 });
+      return false;
     }
     this.stats.checks++;
     const bits = this.cfg['dz-bits'] && w.cells.length <= 64 ? new PackedRegion(w) : undefined;
@@ -325,17 +347,18 @@ export class DeadZones {
     const rule = table ? 'zone/' + walls.join(',') + '/' + w.cells.filter((p) => area[p]).join(',') : '';
     const key = (s: Projected) => canonicalKey(s.boxes, s.player);
     const search = (): Verdict => {
-      if (flood.visit(anchor, occ).count === count - loads.length) return 'open';
       const root = reduce(loads, anchor);
       if (root.done) return 'open';
       if (table?.blocked(rule, root, key, (s) => s.done, edges)) return 'blocked';
       const states = new Set([key(root)]),
         todo = [root];
+      this.stats.states++;
       for (const s of todo) {
         for (const next of edges(s)) {
           if (next.done) return 'open';
           const code = key(next);
           if (states.has(code)) continue;
+          this.stats.states++;
           if (states.size >= cap) return 'unknown';
           states.add(code);
           todo.push(next);
@@ -346,6 +369,7 @@ export class DeadZones {
     };
     const verdict = search();
     if (verdict !== 'open') this.stats[verdict]++;
+    else this.stats.opened++;
     const row = { name, verdict, visits: old?.visits ?? 0 };
     this.cache.set(index, row);
     if (this.shared && !this.readOnly && verdict !== 'unknown') this.shared.entries.set(bucket, row);

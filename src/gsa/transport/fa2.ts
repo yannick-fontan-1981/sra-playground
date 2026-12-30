@@ -138,12 +138,15 @@ export function* eventSearch(w: World, cfg: Resolved, t: EventTrial = {}): Sessi
       t.log?.(`fa2 ${kind} events ${entries.length} initial ${initial} parks ${parks.length}`);
     s.extra.plan_events = entries.length;
     s.extra.plan_expanded = plan.expanded;
+    s.extra.plan_phases = plan.phases.length;
+    s.extra.plan_complete = Number(plan.complete);
   }
   const observe = t.observer?.events(run);
   const policy = new EventPolicy(run, plan),
     { dist } = policy;
   if (w.start.boxes.some((b) => dist[b]! < 0)) return run.end('unreachable');
-  const data = new RouteStore(w, dist, false),
+  const voteField = 3;
+  const data = new RouteStore(w, dist, false, 1),
     seenDead = new Set<string>(),
     cells = new Cells();
   const win = cfg['fa2-edge-win'];
@@ -189,6 +192,9 @@ export function* eventSearch(w: World, cfg: Resolved, t: EventTrial = {}): Sessi
     if (!head.total) return;
     const m = head.list[0]!;
     if (m.solved) {
+      const votes = [m.votes & 127];
+      for (let i = id; data.parent(i) >= 0; i = data.parent(i)) votes.push(data.get(i, voteField));
+      run.pathVotes(votes);
       const n = data.store(id, replaced(state.boxes, m.index, m.to), m, false);
       run.step(0, w.goals.length);
       return run.win(n >= 0 ? data.transfers(n) : [...data.transfers(id), ...m.via]);
@@ -264,6 +270,8 @@ export function* eventSearch(w: World, cfg: Resolved, t: EventTrial = {}): Sessi
       }
       const id = data.store(n.id, boxes, m, false);
       if (id < 0) continue;
+      // Seven votes share the edge byte with its cost classification.
+      data.set(id, voteField, m.votes & 127);
       const replayed = observe?.note(id, state, h, () => data.transfers(id));
       if (run.inbox(false).size) {
         const joined = run.meet(false, key, () => data.transfers(id));
@@ -276,6 +284,8 @@ export function* eventSearch(w: World, cfg: Resolved, t: EventTrial = {}): Sessi
     s.bytes = bytes();
     s.stored = data.count;
     s.extra.cells = cells.list.length;
+    s.extra.pair_table_tried = policy.checks.local.pairsTried;
+    s.extra.pair_table_dead = policy.checks.local.pairsDead;
     s.extra.max_prefix = top;
     if (cfg['fa2-debug'])
       t.log?.(
