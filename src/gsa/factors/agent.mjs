@@ -18,6 +18,7 @@ import {ComparativeOrder,priorityCounts} from './compare-order.mjs';
 import {ReadEffect,responseArgumentCounts} from './read-effect.mjs';
 import {ApplyPurpose,purposeCounts} from './apply-purpose.mjs';
 import {OpenArgument,argumentCounts} from './open-argument.mjs';
+import {PeerPurpose,peerCounts as peerPurposeCounts} from './peer-purpose.mjs';
 import {CohortPurpose,purposeCounts as cohortCounts} from './cohort-purpose.mjs';
 import {OccasionStudy,occasionCounts} from './occasion-study.mjs';
 import {CreditAgreement,agreementCounts} from './credit-agreement.mjs';
@@ -406,6 +407,9 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    studyPeers:!!checkpoint.studyPeers&&!cut.includes('studypeers'),
+    applyPeers:!!checkpoint.applyPeers&&!cut.includes('applypeers'),
+    continuePeers:!!checkpoint.continuePeers&&!cut.includes('continuepeers'),
     studyCohort:!!checkpoint.studyCohort&&!cut.includes('studycohort'),
     applyCohort:!!checkpoint.applyCohort&&!cut.includes('applycohort'),
     followCohort:!!checkpoint.followCohort&&!cut.includes('followcohort'),
@@ -836,7 +840,9 @@ export class Reasoner{
     if(options.recallCredit)this.creditAgreement=new CreditAgreement({
       counts:this.stats.creditAgreement=agreementCounts(),weights:contributions,
       confirm:options.checkContribution,apply:options.applyCredit});
-    if(options.studyCohort)this.cohort=new CohortPurpose(this.stats.cohortPurpose=cohortCounts(),
+    if(options.studyPeers)this.cohort=new PeerPurpose(this.stats.peerPurpose=peerPurposeCounts(),
+      {active:options.applyPeers,continueAfter:options.continuePeers});
+    else if(options.studyCohort)this.cohort=new CohortPurpose(this.stats.cohortPurpose=cohortCounts(),
       {active:options.applyCohort,continueAfter:options.followCohort});
     if(options.readOccasion&&this.creditAgreement)this.occasions=new OccasionStudy(
       this.creditAgreement.memory,this.stats.occasionStudy=occasionCounts(),

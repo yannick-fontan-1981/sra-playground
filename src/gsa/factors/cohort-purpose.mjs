@@ -10,7 +10,7 @@ import {verifyContinuation} from '../verified-continuation.ts';
 export const purposeFields='formed generated protected agreed authorized acted different overruled paid changed validated inconsistent refuted ambiguous unexplained completed premature continued attempted interrupted rejected stale exceeded simulated skipped'.split(' ');
 export const purposeCounts=()=>Object.fromEntries(purposeFields.map(f=>[f,0]));
 const signatures=(s,k)=>new Set((s.kinds.get(k)??[]).map(t=>t.signature));
-const ordinary=p=>p&&!p.route&&!p.course&&!p.agreement&&
+export const ordinary=p=>p&&!p.route&&!p.course&&!p.agreement&&
   ['responseTo','response','activation'].includes(p.relation);
 const subject=(t,offset=[0,0])=>({d:6,p:at(t.p,offset)});
 

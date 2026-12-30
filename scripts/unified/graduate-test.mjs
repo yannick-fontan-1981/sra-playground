@@ -64,6 +64,7 @@ export function codeAudit(cwd,sha,modules){
 // per-case trace. Names, nested values and vector counters cannot be
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
+  ['peerPurpose','peerPurpose','examined formed strong ambiguous skipped guarded agreed different authorized acted overruled investigated known witnessed remote disproportionate stable refuted completed early repeated rejected capped restored expired insufficient'],
   ['cohortPurpose','cohortPurpose','formed generated protected agreed authorized acted different overruled paid changed validated inconsistent refuted ambiguous unexplained completed premature continued attempted interrupted rejected stale exceeded simulated skipped'],
   ['occasionStudy','occasionStudy','observations ends studies unresolved interrupted tested options oversize repeated proposed agreed guarded changed issued confirmed denied lost restores'],
   ['returnDelay','returnDelay','scheduled approached arrived stale forbidden expired checked peak accepted rejected'],

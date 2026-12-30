@@ -1,0 +1,32 @@
+[
+  {
+    "tag": "U589g",
+    "mode": "intact",
+    "policy": "counted-factoredcreditagreement"
+  },
+  {
+    "tag": "U589h",
+    "mode": "withdrawn",
+    "policy": "counted-factoredcreditagreementwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U589i",
+    "mode": "passive",
+    "policy": "counted-factoredpeerdeviationwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U589j",
+    "mode": "probe",
+    "policy": "counted-factoredpeerinterventionwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U589k",
+    "mode": "pursuit",
+    "policy": "counted-factoredpeerresolutionwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U589l",
+    "mode": "full",
+    "policy": "counted-factoredpeerresolution"
+  }
+]
