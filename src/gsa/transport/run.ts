@@ -154,8 +154,8 @@ export class Run {
   }
   /** Work includes exploratory walks or nested searches even when they
    * have their own expansion counters. */
-  stop(time = false): End | undefined {
-    if (this.stats.work >= this.limit) return 'timeout';
+  stop(time = false, beforeApply = false): End | undefined {
+    if (!beforeApply && this.stats.work >= this.limit) return 'timeout';
     if (time) {
       if (this.trial.stopped?.()) return 'canceled';
       if (performance.now() >= this.deadline) return 'timeout';
@@ -168,7 +168,11 @@ export class Run {
   due(interval = 256) {
     return this.stats.work - this.lastWork >= interval;
   }
-  *checkpoint(estimate: number, reserve: number): Generator<Checkpoint<Shift>, End | undefined, void> {
+  *checkpoint(
+    estimate: number,
+    reserve: number,
+    beforeApply = false,
+  ): Generator<Checkpoint<Shift>, End | undefined, void> {
     this.lastWork = this.stats.work;
     if (this.cfg.trace) {
       const ms = performance.now() - this.started;
@@ -183,7 +187,9 @@ export class Run {
       }
     }
     if (this.bytes(estimate) && !(this.trial.elastic && this.trial.lease)) return 'memory';
-    const reason = this.stop(true);
+    // A baton can pass after the expansion was counted and before it was
+    // applied. Finish that last paid expansion if the clock permits it.
+    const reason = this.stop(true, beforeApply);
     if (reason) return reason;
     if (this.trial.lease) {
       yield {
@@ -201,7 +207,7 @@ export class Run {
         book.set(post.key, post.actions);
       }
     }
-    return this.stop(true);
+    return this.stop(true, beforeApply);
   }
   offer(reverse: boolean, key: string, actions: Shift[], best = false) {
     if (!best && !this.trial.lease) return;

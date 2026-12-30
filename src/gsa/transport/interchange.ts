@@ -255,6 +255,31 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
       ),
     };
   }
+  if (rows.dive?.stats || (s.engine === 'dive' && !portfolio)) {
+    const original = rows.dive?.stats ?? s;
+    const { dive_trace: observation, ...details } = original.details ?? {};
+    const trace = observation as
+      (Pick<Metrics, 'nodes' | 'stored' | 'h0' | 'extra'> & { end: string }) | undefined;
+    const { nodes, stored, h0 } = trace ?? original;
+    const end = trace?.end ?? rows.dive?.end ?? out.end;
+    const values = { ...original.extra, ...trace?.extra };
+    const stats: Metrics = {
+      ...original,
+      nodes,
+      stored,
+      h0,
+      extra: values,
+      best_packed: -1,
+      best_h: end === 'solved' ? 0 : h0,
+      improvements: [],
+      details: {
+        ...details,
+        dive_cells: [values.dive_cells_r1, values.dive_cells_r2],
+        dive_pops: [values.dive_pops, values.dive_returns],
+      },
+    };
+    rows.dive = { end, nodes, stats, work: original.work, phases: rows.dive?.phases ?? [] };
+  }
   for (const [name, item] of Object.entries(rows)) {
     const { stats, ...meta } = item;
     if (!stats) {
