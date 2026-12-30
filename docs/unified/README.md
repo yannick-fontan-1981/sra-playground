@@ -17182,3 +17182,24 @@ Sur les 340 niveaux avec au moins un crédit antérieur, 125 ont deux règles di
 **Effet et contre-exemple.** Les 87 demandes correspondent à 25 séquences distinctes sur dix admissions. Aucun premier geste seul et aucun second geste isolé ne suffisent. Deux séquences font franchir le niveau, sur PORT 4 et 6. Toutes deux existaient déjà dans le parcours de référence et répètent deux fois la même commande. Au niveau 4 les deux lois conduisent au même choix. Au niveau 6 seule la modification apprise propose le changement. Sur LS19 8 les deux lois prévoient une occasion qui se vérifie, mais le second geste ne termine pas le niveau. La condition apprise est insuffisante. Les 3 332 gestes facturés comprennent 70 annulations réussies et trois reconstructions de préfixes. Les résultats négatifs du deuxième geste ont aussi été mesurés quand il aurait été prudent de suspendre la suite.
 
 **Bilan.** Deux préconditions locales étayées par intervention, aucune preuve de supériorité sur la simple répétition pour ces cas, aucune nouvelle résolution autonome et aucun transfert indépendant. Les 21 tests ciblés passent. Le [protocole U584a](evidence/U584a-protocol.json) vise à retrouver des moyens auparavant inaccessibles en partant des conditions manquantes avant la simulation.
+
+<a id="inversion-u584"></a>
+## U584b–d · Pourquoi élargir le menu ne suffit pas
+
+[Inversion des conditions](../../src/gsa/factors/invert-requirements.mjs) · [Recherche](../../src/gsa/factors/demanded-occasion.mjs) · [Examen](../../scripts/unified/requirement-exam.mjs) · [Prévisions](evidence/U584b-proposals.json.gz) · [Réponses](evidence/U584c-interventions.json.gz). Reprendre la commande U583 avec `requirement-exam.mjs` pour la première étape. Garder le même examinateur natif pour la seconde.
+
+**Ce qui est préparé.** Pour qu'un accord unanime puisse apparaître, toutes les lectures de toutes les clauses minimales doivent être satisfaites. Cette implication serait fausse pour un vote majoritaire. Deux familles de lecteurs savent projeter des conditions nécessaires avant de recalculer une scène. La première quantifie les commandes possibles, y compris un point inconnu qui apparaîtrait après la préparation. La seconde calcule la variation de quantité requise pour chaque matière sous la loi projetée. Les termes qui ne sont pas compris restent ouverts. Une coupure suspend la proposition. Le témoin tronqué aux douze premières offres n'est utilisé que par l'examinateur.
+
+**Ce que GSA infère.** La règle et ses arguments sont construits à partir de crédits antérieurs. Les commandes, le sens du changement et les quantités requises sont extraits de cette règle. La recherche peut considérer 128 offres sans simuler plus de douze gestes candidats dans la question. Les 2 391 transitions publiques qui autorisent une vérification après coup donnent 22 opérations à accord unanime. Aucune ne viole les deux conditions nécessaires vérifiées sur la transition réellement reçue. Cela ne valide pas les lois de transition simulées.
+
+| Conditions exigées en amont | Entrées examinées | Consultations des lois | Coupures à douze producteurs | Projections | Séquences unanimes |
+|---|---:|---:|---:|---:|---:|
+| Aucune | 54 310 | 54 310 | 106 | 4 439 | 3 |
+| Commande | 55 428 | 43 756 | 58 | 3 715 | 3 |
+| Quantité | 55 340 | 55 340 | 81 | 2 609 | 3 |
+| Les deux | 55 975 | 44 303 | 45 | 2 097 | 3 |
+| Douze premières offres | 13 654 | 13 654 | 0 | 2 954 | 3 |
+
+**Décisions et résultats.** 103 niveaux admettent au moins une recherche et 56 une projection, contre 36 et 32 dans U583. Les projections sont réduites de 52,8 % par rapport à la recherche élargie sans filtrage. Les budgets ne s'épuisent pas toujours au même moment. Le calcul sur les entrées examinées a lui-même un coût. Les trois décisions finales sont inchangées et ne sollicitent même pas ces deux conditions d'exclusion. Les deux passages de PORT et l'échec de LS19 se reproduisent en 653 gestes d'examen. 673 tests ciblés passent. Aucun progrès de résolution ou de transfert indépendant à revendiquer. Le prochain besoin est de pouvoir inférer une transformation souhaitable avant le premier crédit de l'univers.
+
+**Contrôle indépendant de U578.** [Comparaison sur les 60 admissions](evidence/U578d-native.json.gz). Les 10 557 gestes sont vérifiés. 400 niveaux franchis, 10 parcours raccourcis, 50 identiques, aucun rallongé. Le garde de cohérence évite les cinq gestes perdus sur SS08 et refuse également une économie valide de trois sur SS10. Deux contradictions subsistent sur les nouvelles routes. La comparaison masquée demeure séparée.
