@@ -9,7 +9,7 @@ import {commonProbe,probeBounds} from './common-probe.mjs';
 import {RoleDynamics,publicOperation,commandOf,projection,codeOf} from './role-dynamics.mjs';
 import {carry,recoverLayout,alternativeBinding,bindingReply} from './role-revision.mjs';
 
-const fields='begun missed framed constructed ambiguous limited solved plans attempted tests projected predictions clear contrasts offered used approved selected approached asked read confirmed refused eliminated fixed reopened missing ended forgotten resumed broken observed foreign contributed tentative repeated goal onPlan inherited restored rivals replaced recalibrated renewed deferred blocked explicit exposed partial branches composed merged splits mixed';
+const fields='begun missed framed constructed ambiguous limited solved plans attempted tests projected predictions clear contrasts offered used approved selected approached asked read confirmed refused eliminated fixed reopened missing ended forgotten resumed broken observed foreign contributed tentative repeated goal onPlan inherited restored rivals replaced recalibrated renewed deferred blocked explicit exposed partial branches composed merged splits mixed opportunities covered needed unavailable mismatch';
 export const coupledCounts=()=>Object.fromEntries(fields.split(' ').map(k=>[k,0]));
 export const effort=Object.freeze({search:60000,batch:12000,tests:12288,probes:12,walks:8,branches:300000});
 const key=m=>JSON.stringify([identify(m.state),m.live.map(list=>list.map(codeOf)),
@@ -136,8 +136,10 @@ export class CoupledOperations{
       return this.investigate(menu,left,avoid);
     }
   }
-  propose(s,menu,left){
+  propose(s,menu,left,needed=true){
     if(!Number.isSafeInteger(left)||left<=0)return;
+    this.stats.opportunities++;
+    if(needed)this.stats.needed++;else this.stats.covered++;
     if(!this.begun){
       const {g,prior,recalled}=recoverLayout(s,menu,this.record,this.options);
       if(recalled)this.stats.restored++;
@@ -145,7 +147,9 @@ export class CoupledOperations{
     }
     if(this.options.rebind){this.image=s;this.menu=menu}
     const m=this.model,t=this.stats;
-    if(!m||wins(m.g,m.state))return;
+    if(!needed){this.plan=undefined;return}
+    if(!m){t.unavailable++;return}
+    if(wins(m.g,m.state))return;
     const avoid=this.seen.get(key(m));
     if(this.plan&&(!control(menu,this.plan.path[0])||this.plan.path.length>left||avoid?.has(this.plan.path[0])))
       this.plan=undefined;
@@ -196,8 +200,11 @@ export class CoupledOperations{
     let m=this.model;
     const t=this.stats;
     if(!m)return;
-    const pending=this.pending;
+    const physical=this.pending;
     this.pending=undefined;
+    const pending=physical&&physical.c.d===c.d&&(!c.p||physical.c.p?.[0]===c.p[0]&&physical.c.p?.[1]===c.p[1])
+      ?physical:undefined;
+    if(physical&&!pending)t.mismatch++;
     let forecast=pending?.forecast;
     const op=forecast?.op;
     const selected=!!trial&&op!=null&&op===trial.forecast.op;

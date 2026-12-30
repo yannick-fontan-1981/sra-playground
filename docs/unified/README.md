@@ -18156,3 +18156,14 @@ Tests, y compris recherche exhaustive des 12 affectations de 72 petits univers f
 Limiter la recherche aux premières hypothèses puis à cette composition ramène le résultat à 14 niveaux. L'ajout d'une enquête après impasse en récupère un. Les plafonds restent communs, la répartition du calcul varie. Aucun jeu entièrement terminé. Le résultat justifie de cibler les occasions où une hypothèse manquante bloque le projet avant d'engager ce coût.
 
 Reproduction, `node scripts/unified/isolated-roles.mjs <sortie.json.gz> composition` et `node --test tests/unified/possible-plan.test.mjs`. Aucun changement par défaut.
+
+<a id="besoin-u612"></a>
+### U612a · Distinguer un besoin d'observation d'un besoin de décision
+
+Le résultat local de U608k et U609c motive un essai avant toute adoption. Le capteur peut suivre et réviser les hypothèses à partir de la commande effectivement envoyée, même quand il ne soumet aucune action. Si une proposition déjà admissible énonce une conséquence contrôlable au retour, le nouveau raisonnement n'entame pas de deuxième recherche. Un score isolé, une action inaccessible ou une intention retirée du concours ne suffisent pas. Le proposant reçoit uniquement la nécessité de chercher, sans nom, commande ni intention de l'autre. En cas d'écart avec la commande réellement exécutée, la prévision préparée n'entraîne aucune réduction de la banque de lois.
+
+Cet arbitrage précoce prend en compte les hypothèses avec retour vérifiable disponibles à cet instant. La présence d'un test ne garantit pas sa qualité, son adoption ni sa pertinence pour l'objectif. L'édition demandée ne cherche pas d'expérience dédiée, elle apprend sur le trajet. L'absence de régression pourrait résulter d'une absence totale d'intervention. On doit mesurer séparément les occasions, les abstentions devant une autre proposition testable, les besoins sans représentation, les propositions, les choix, les révisions tirées du geste d'un tiers et les résultats.
+
+Comparaisons prévues sur une même révision. Sur les dix admissions de déplacement, retrait de la seule nomination dominante avec le témoin, le proposant sur demande `requestedroles` et sa variante `composedroles`. Sur les 40 admissions de développement à compétences intactes, comparaison du témoin `operatordenials` et du proposant sur demande. Sur les dix premières admissions, contrôle sans condition de demande `retainedroles`. Le panel masqué reste réservé à des éditions sans retrait. Le pilote par défaut reste inchangé.
+
+898 tests de la suite ciblée et cinq contrôles propres à la demande ont réussi.

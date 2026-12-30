@@ -61,6 +61,7 @@ export function checkInferences(inferences){
 
 import {ReturnStudy} from './sufficient-return.mjs';
 import {CoupledOperations,coupledCounts} from './role-ensemble.mjs';
+import {coveredByTest} from './study-need.mjs';
 export class Inferences{
   constructor(received,options){
     this.lessons=checkInferences(received);
@@ -143,7 +144,9 @@ export class Inferences{
         new Formation(this.lessons,this.distribution,options.preserveConfirmation,this.confirmations,this.resumption),new Reader({...options.glyphStudy,timeTests:options.timeTests,enabled:options.lexicon,checkpointTests:options.checkpointTests,contingent:options.contingent}),new Survival({intervalTests:options.intervalTests,layerCounts:options.layerCounts}));
     }
     if(options.rolePrograms)this.probes.push(this.coupled=new CoupledOperations(this.coupledCounts=coupledCounts(),{
-      passive:options.readOnlyRoles,noProbe:options.unaskedRoles,forget:options.forgetRoles}));
+      passive:options.readOnlyRoles,noProbe:options.unaskedRoles,forget:options.forgetRoles,
+      defer:options.deferRoles,separate:options.reviseRoles,calibrate:options.reviseRoles,
+      rebind:options.reviseRoles,carry:options.keepRoles,compose:options.composeRoles}));
     this.boundary();
   }
   boundary(restoring=false){
@@ -190,11 +193,14 @@ export class Inferences{
     if(current?.s!==s)return;
     return this.readings.prepare(this.intentStudy,current.proposal,chosen,realize);
   }
-  offer(s,menu,left,plans){
+  offer(s,menu,left,plans,permitted){
     this.nominee=undefined;
     if(left<1||this.options.noPlan)return;
     for(const study of this.probes){
-      const test=study.propose(s.raw??s,menu,left);
+      const input=s.raw??s;
+      const test=study===this.coupled&&permitted?
+        study.propose(input,menu,left,!coveredByTest(permitted(),menu,left)):
+        study.propose(input,menu,left);
       if(!test)continue;
       // The observer retains the proposal made before the action even
       // if it cannot enter the pool of competing plans.
@@ -268,7 +274,8 @@ export class Inferences{
     this.verified=undefined;this.progress=undefined;
     for(const study of this.probes){
       const chosen=p.plan.study===study;
-      const change=study.observe(p.s.raw??p.s,n?.raw??n,p.c,credit,chosen?trial:undefined,film);
+      const command=study===this.coupled&&p.meaning?{...p.c,d:p.meaning.pressed}:p.c;
+      const change=study.observe(p.s.raw??p.s,n?.raw??n,command,credit,chosen?trial:undefined,film);
       if(chosen)result=change;
     }
     if(p.plan.study){
