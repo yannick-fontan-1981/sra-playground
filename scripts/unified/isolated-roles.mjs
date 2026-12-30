@@ -39,7 +39,15 @@ const composition={
   backup: {defer:true,separate:true,calibrate:true,rebind:true,carry:true,noProbe:true,reserveComposition:true},
   inquiry: {defer:true,separate:true,calibrate:true,rebind:true,carry:true,reserveComposition:true}
 };
-export const studies={controls,layers,retention,composition};
+const exposure={
+  base:retention.silent,
+  change:{...retention.silent,seek:'change'},
+  imagine:{...retention.silent,seek:'receiver'},
+  renew:{...retention.silent,seek:'receiver',retry:true},
+  orphan:{...retention.silent,seek:'orphan',retry:true},
+  urgent:{...retention.silent,seek:'receiver',early:true}
+};
+export const studies={controls,layers,retention,composition,exposure};
 
 export async function isolate(code,options){
   assert(cohort.includes(code));
