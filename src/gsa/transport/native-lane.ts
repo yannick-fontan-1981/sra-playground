@@ -7,6 +7,7 @@ import { replayEvents } from './event-replay.ts';
 import { EventPolicy } from './event-policy.ts';
 import type { State } from '../push-step.ts';
 import { diagnosePath } from './path-diagnostic.ts';
+import { PlanLog } from './plan-log.ts';
 import type { Engine, Resolved } from './options.ts';
 import { Run, type Trial, type Session, type Outcome } from './run.ts';
 import type { World, Endpoint } from './world.ts';
@@ -99,6 +100,9 @@ export function* nativeLane(engine: Engine, w: World, cfg: Resolved, t: LaneTria
   return yield* execute(engine, w, cfg, t);
 }
 function* execute(engine: Engine, w: World, cfg: Resolved, t: LaneTrial): Session {
+  if (t.diagnose && (t.diagnostics?.plan || t.diagnostics?.planTrace)) {
+    t = { ...t, planning: { ...t.planning, planLog: new PlanLog(t.diagnostics, t.diagnose) } };
+  }
   const report = t.report;
   if (report && (cfg['plan4-out'] || t.inspection?.witness)) {
     const prior = t.planning?.inspect;

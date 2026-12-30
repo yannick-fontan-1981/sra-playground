@@ -91,7 +91,8 @@ test('The child portfolio obeys time credit, headroom and single-use reverse pos
   const bank = new RelayBank(w, cfg, undefined, 0);
   bank.submit(forward);
   bank.submit(backward);
-  const budget = new RelayBudget(bank, 240000);
+  const diagnostics = [];
+  const budget = new RelayBudget(bank, 240000, (x) => diagnostics.push(x));
   assert.equal(budget.ready(0, 1000), undefined);
   assert.equal(budget.ready(500 * 1048576, 21000), undefined);
   assert.equal(budget.skipped, 1);
@@ -103,6 +104,7 @@ test('The child portfolio obeys time credit, headroom and single-use reverse pos
   assert.equal(budget.ready(0, 22100), undefined);
   budget.finish(one, undefined, 23200);
   assert.equal(budget.spent, 1200);
+  assert.match(diagnostics[0], /^relay: trial board 0 .*killed .*spent 1\.2/);
   assert.throws(() => budget.finish(one), /closed/);
   const two = budget.ready(0, 40000);
   assert.equal(two.end, state.player);

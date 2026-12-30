@@ -145,6 +145,7 @@ export class PortfolioState {
     this.relay = new RelayBudget(
       new RelayBank(w, cfg, opts.write, now, opts.diagnostics?.backDump),
       this.deadline,
+      opts.diagnostics?.relay ? (line) => opts.report?.('diagnostic', line) : undefined,
     );
     if (opts.seed?.length && !this.relay.bank.seed(opts.seed)) throw Error('Invalid revival prefix');
     for (const name of [...shares.keys()].sort()) {
