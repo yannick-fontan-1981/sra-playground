@@ -3,6 +3,7 @@
 // Co-occurring labels do not provide independent votes for one event.
 import {resolveTie} from './role-comparison.mjs';
 import {SuccessGrammar,describeEvent,recallGain,resolveOpportunity} from './success-grammar.mjs';
+import {ProjectedContext} from './projected-context.mjs';
 import {FunctionalOrder} from './functional-order.mjs';
 import {aftermath,hypotheses} from './functional-roles.mjs';
 import {MeaningTree,recognize,readings,measureBasis} from './meaning-branches.mjs';
@@ -47,7 +48,11 @@ export function previousView(view,n,command,claims,credit,functions=false){
 }
 export class MeaningChoice{
   constructor(lessons=[],counts=meaningCounts(),options={}){
-    this.counts=counts;this.tree=new MeaningTree(lessons);this.options=options;
+    this.counts=counts;this.tree=new MeaningTree(options.context?[]:lessons);this.options=options;
+    if(options.context){
+      this.context=new ProjectedContext(lessons,options.context,options.pooling?'pooled':'learnt');
+    }
+    this.reader=this.context??this.tree;
     if(options.grammar)this.grammar=new SuccessGrammar(options.grammar);
     if(options.order)this.order=new FunctionalOrder(this.tree,options.order,{staticOnly:options.frozen});
     this.boundary();
@@ -75,7 +80,7 @@ export class MeaningChoice{
     const examine=p=>{
       const c=actual(p.command,p);
       const plan=counts&&!p.bodies?{...p,bodies:initial.bodies}:p;
-      const reasoning=interpret(this.tree,readings(view,c,plan));
+      const reasoning=interpret(this.reader,readings(view,c,plan));
       if(counts&&reasoning.claims.some(t=>Object.hasOwn(hypotheses,t.path[2])))counts.invoked++;
       const order=this.order?.evaluate(view,c,reasoning.claims);
       const recall=this.grammar?.forecast(describeEvent(view,c,reasoning.claims));
@@ -124,11 +129,13 @@ export class MeaningChoice{
       // this role and operation, not just an absence of contradictions.
       if(!candidate.leaders.some(({r:h})=>h.evidence>=2&&h.probability>=.65))continue;
       r.proposed++;
+      if(this.context)this.context.counts.proposed++;
       if(net>gain){chosen=candidate;gain=net}
     }
     if(this.options.measureOnly){chosen=current;gain=0}
     r.selected+=Number(gain>0);r.recognized+=Number(!!chosen.claims.length);
     this.pending={chosen,switched:gain>0};
+    this.context?.note(chosen,gain>0);
     if(counts){
       const forms=chosen.claims.filter(t=>Object.hasOwn(hypotheses,t.path[2]));
       const grounded=chosen.leaders.filter(t=>forms.includes(t.claim));
@@ -168,6 +175,7 @@ export class MeaningChoice{
     this.view=undefined;this.pending=undefined;
     if(!view||!t)return;
     if(opKey(t.chosen.c)!==opKey(c)||!n&&!credit){
+      if(this.context)this.context.counts.interrupted++;
       this.previous=undefined;r.interrupted++;return;
     }
     if(t.switched&&credit)r.won++;
@@ -184,8 +192,9 @@ export class MeaningChoice{
       }
       this.grammar.observe(view,c,claims,n,credit,over);
     }
-    for(const claim of claims){
-      const measured=measureBasis(claim,over?undefined:n,credit);
+    const results=claims.map(claim=>({claim,path:claim.path,values:measureBasis(claim,over?undefined:n,credit)}));
+    this.context?.observe(t.chosen,results,t.switched,credit,over,this.options.frozen);
+    for(const {claim,values:measured}of results){
       const old=this.tree.trace(claim.path).length;
       if(old<claim.path.length)r.branches++;
       if(old>=5&&old<claim.path.length)r.child++;
@@ -202,7 +211,7 @@ export class MeaningChoice{
           this.options.roles[match?'confirmed':'contradicted']++;
         }
         if(!match&&!this.options.frozen){
-          const revised=this.tree.expect(claim.path,h.channel);
+          const revised=this.reader.expect(claim.path,h.channel);
           if(revised&&revised.probability!==h.probability)r.adjustments++;
           if(revised&&(revised.probability>.5)!==(h.probability>.5))r.displaced++;
         }

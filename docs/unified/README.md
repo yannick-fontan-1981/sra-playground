@@ -13608,3 +13608,13 @@ Les [six témoins à révision fixe](evidence/U412d-ordering.json) confirment le
 [Premier essai](evidence/U414b-trial.json), deux parties et quinze niveaux en 778 gestes rejoués. Le retrait empêche Accord de poser un trajet de simple arrivée déjà alignée, sans intervention ni ravitaillement. Sa perception, la découverte des transformations et la disponibilité des commandes demeurent intactes. Sur 126 premiers pas suivis, 45 sont effectués par d’autres compétences. 106 enchaînements sont vérifiés et six arbitrages de continuité exécutés. Aucun des six gestes n’est le dernier geste victorieux. 386 tests réussis. Cette récupération sur des professeurs ne modifie pas le compteur des gains natifs.
 
 Vérifier les quatre combinaisons de prévision de contact et de continuité au même SHA, avec et sans retrait de la dernière approche. Élargir ensuite le test aux changements de présentation et au panel masqué si les acquis sont préservés.
+
+### U405z · De la perception au choix d’une visite
+
+[Examen masqué](evidence/U405z-verdict.json) de la préparation des visites, 61 parties et 448 niveaux, 16 036 gestes dont 25 annulations et cinq réinitialisations. Le résultat de chacun des 138 jeux reste celui de U350p. Les trajectoires diffèrent. Sur 111 292 comparaisons observées, 282 propositions de déplacement et sept sélections, le mouvement se réalise six fois. Aucun de ces sept pas n’achève un niveau.
+
+### U415a · Lectures combinées dans le pilote
+
+[Le lecteur](../../src/gsa/factors/projected-context.mjs) est disponible sur la branche expérimentale. Les variantes héritent du même pilote et de son choix initial. L’une conserve le lecteur historique, les autres disposent des projections à poids égaux, à poids appris ou sans donneurs. La décision lit seulement des projections anonymes sélectionnées hors du pli à évaluer. La mise à jour repose sur l’action effectivement exécutée. Une proposition interrompue n’enseigne rien.
+
+[Essai court](evidence/U415a-trial.json) sur les trois témoins les plus courts parmi ceux où plus de 80 comparaisons sont disponibles et où le classement change entre U354a et U413c. Vingt niveaux, 164 gestes rejoués. Parmi les 466 prévisions retenues, 401 sont vérifiées, 26 sont contredites et 39 restent sans mesure. 128 utilisent surtout une combinaison hors de l’ordre initial. 33 désaccords entre projections, **aucune commande modifiée**. Étendre la mesure aux 60 témoins et séparer les désaccords qui changent le choix de l’expérience des divergences sur des détails sans effet décisionnel. 391 tests ciblés réussis.

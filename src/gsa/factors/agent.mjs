@@ -20,6 +20,7 @@ import {frameCounts} from './contrast-frames.mjs';
 import {orderCounts} from './functional-order.mjs';
 import {AddressSpace,addressCounts} from './possible-addresses.mjs';
 import {recallCounts} from './success-grammar.mjs';
+import {lensCounts} from './projected-context.mjs';
 import {MeaningChoice,meaningCounts} from './meaning-choice.mjs';
 import {TerminalChoice,terminalCounts} from './terminal-choice.mjs';
 import {ResponseLearning,checkLesson,learningCounts} from './response-learning.mjs';
@@ -372,6 +373,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    contextLenses:!!checkpoint.contextLenses&&!cut.includes('contextlenses'),
+    equalContext:!!checkpoint.equalContext&&!cut.includes('equalcontext'),
     carryVisit:!!checkpoint.carryVisit&&!cut.includes('carryvisit'),
     guardCondition:!!checkpoint.guardCondition&&!cut.includes('guardcondition'),
     inspectVisits:!!checkpoint.inspectVisits&&!cut.includes('inspectvisits'),
@@ -460,7 +463,8 @@ export function configuration(policy){
     functionalRoles:!!checkpoint.functionalRoles&&!cut.includes('functionalroles')&&!(checkpoint.successGrammar&&cut.includes('successgrammar')),
     addressSpace:!!checkpoint.addressSpace&&!cut.includes('addressspace'),
     meaningFrozen:!!checkpoint.meaningFrozen&&!cut.includes('meaningfrozen'),
-    meaningPrior:!!checkpoint.meaningPrior&&!cut.includes('meaningprior'),
+    meaningPrior:!!checkpoint.meaningPrior&&!cut.includes('meaningprior')&&
+      !(checkpoint.contextLenses&&cut.includes('contextlenses')),
     meaningBranches:!!checkpoint.meaningBranches&&!cut.includes('meaningbranches')&&!(checkpoint.successGrammar&&cut.includes('successgrammar')),
     terminalGrowth:!!checkpoint.terminalGrowth&&!cut.includes('terminalgrowth'),
     responseDynamic:!!checkpoint.responseDynamic&&!cut.includes('responsedynamic'),
@@ -686,6 +690,8 @@ export class Reasoner{
       if(options.meaningPrior&&!meaningPrior)throw Error('Missing anonymous role paths');
       this.meaningChoice=new MeaningChoice(options.meaningPrior?meaningPrior:[],
         this.stats.meaningBranches=meaningCounts(),{frozen:!!options.meaningFrozen,
+          context:options.contextLenses&&(this.stats.contextLenses=lensCounts()),
+          pooling:options.equalContext,
           guard:options.guardedRecall,
           grammar:options.successGrammar&&(this.stats.successGrammar=recallCounts()),
           order:options.functionalOrder&&(this.stats.functionalOrder=orderCounts()),
