@@ -163,6 +163,19 @@ Le planificateur peut aussi enchaîner plusieurs tractions d’une même charge,
 
 Le troisième paramètre de `createRelayTransportPortfolio(limit, bytes, true)` sélectionne la [course entre cibles](../../gsa/hub-race.ts). Les positions intermédiaires sont regroupées par objectifs occupés et par nombre de charges dans chaque salle et dans les passages. Chaque suffixe est rejoué avant admission. Une cible encore inexplorée est prioritaire, puis les progrès par développement départagent les groupes. Une nouvelle tentative peut être prolongée si elle progresse encore dans la deuxième moitié de son budget. La clé de jonction vérifie la composante de l’opérateur. Comme pour les autres moteurs injectés par fonction, le portefeuille peut demander un plan général si la proposition échoue. Le paramètre d’URL `transport=experimental` suit un autre chemin, sans ce secours.
 
+Pour utiliser un autre moteur dans SRA Agent, passer son nom comme troisième argument de `createRelayTransportPortfolio`. Les configurations suivantes sont optionnelles et ne changent pas la sélection automatique des deux workers expérimentaux.
+
+| Nom | Mécanisme réutilisable | Application au transport |
+| --- | --- | --- |
+| `supply` | [Affectation des ressources disponibles](../../gsa/supply-search.ts) | Le nombre de charges sans destination distincte est réévalué à la sortie de la file. Une charge mal placée peut encore être libérée. |
+| `supply-ring` | [Reprise après refus de mémoire](../../gsa/reverse-ring.ts) | Les phases impaires activent le calcul du déficit. Un préfixe rejoué peut fournir une autre racine. |
+| `hub-beam` | [Génération de cibles par faisceau](../../gsa/hub-generator.ts) | Le classement utilise la mobilité, les régions accessibles et les cycles. Les suffixes proviennent de déplacements inverses réels. |
+| `retarget` | [Réutilisation de la frontière](../../gsa/retarget.ts) | À chaque nouvelle cible, le moteur recalcule les priorités et conserve les chemins explorés depuis le même départ. La limite est de 16 384 états. |
+| `anytime` | [Planification progressive](../../gsa/anytime-trial.ts) | Une recherche provisoire démarre pendant la planification. Un plan complet relance la recherche dans le budget restant. Un plan incomplet entraîne un second essai par meilleur coût. |
+| `stream` | [Comparaison des ordres de placement](../../gsa/plan-stream.ts) | Les variantes peuvent retenir plusieurs destinations par charge, lever les restrictions de séparation ou affecter un état à la meilleure classe déjà rencontrée sur son chemin. |
+
+Le modèle de réutilisation doit fournir des transitions indépendantes de la cible et une clé qui préserve les actions possibles. Les adaptateurs de transport utilisent les positions des charges et la composante accessible à l’opérateur. Une limite de mémoire, un faisceau tronqué ou l’échec depuis une racine secondaire ne fournissent aucune preuve d’impasse.
+
 Ces adaptations ne reproduisent pas encore toutes les politiques du programme Go. En particulier, les essais de relais sont cadencés en développements dans un seul processus et les variantes de planification, de course entre cibles et de redémarrage n’ont pas toutes un équivalent vérifié. Les diagnostics et réglages propres au runtime Go ne sont pas utilisés dans le navigateur.
 
 Les variantes sont combinables et certaines ne sont activées que sur des graphes de plus grande taille. Une solution trouvée par une autre voie peut interrompre leur travail.

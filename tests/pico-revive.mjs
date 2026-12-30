@@ -5,6 +5,47 @@ import { reviveTransport, revivingTransportService } from '../src/gsa/revive-tra
 import { transportLanes } from '../src/gsa/parallel-transport.ts';
 import { board } from '../src/games/pico/board.ts';
 
+test('Verified closures and outgoing publications survive a denied grant, never a new job', async () => {
+  function* run(job, lease) {
+    if (job.phase) {
+      assert.equal(lease.proofs.known('r', 'x'), true);
+      lease.proofs.publish('r', new Set(['z']));
+      return { status: 'solved', expanded: 1 };
+    }
+    assert.equal(lease.proofs.known('r', 'x'), false);
+    yield { stored: 4, request: 32, expanded: 1, witnesses: [] };
+    assert.ok(
+      lease.proofs.blocked(
+        'r',
+        'x',
+        String,
+        () => false,
+        () => [],
+      ),
+    );
+    lease.proofs.publish('r', new Set(['y']));
+    return { status: 'budget', expanded: 2 };
+  }
+  const advance = revivingService(run, (job, phase) => ({ ...job, phase }), { sleep: async () => {} });
+  const msg = { lease: { bytes: 8, mail: [] }, exchange: { mode: 'exchange', proofs: [] } };
+  const start = { ...msg, job: { limit: 5 } };
+  await advance(start);
+  const end = await advance({
+    ...msg,
+    exchange: { mode: 'exchange', proofs: [{ rule: 'r', states: ['x'] }] },
+  });
+  assert.deepEqual(end.exchange, {
+    proofs: [
+      { rule: 'r', states: ['y'] },
+      { rule: 'r', states: ['z'] },
+    ],
+    accepted: 1,
+    hits: 2,
+    rejected: 0,
+  });
+  assert.equal((await advance(start)).done, false);
+});
+
 test('Revival retains one budget and paces short failures after a denied grant', async () => {
   const budgets = [],
     delays = [];

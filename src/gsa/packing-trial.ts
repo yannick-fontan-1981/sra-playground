@@ -11,6 +11,8 @@ import { pushFeatures } from './transport-features.ts';
 import { featureSteps } from './feature-search.ts';
 import type { Trial } from './relay-portfolio.ts';
 import { planStream } from './plan-stream.ts';
+import { anytimeTrial } from './anytime-trial.ts';
+import { selectCorral } from './transport-zones.ts';
 import { packingGuidance } from './packing-guidance.ts';
 import { routeDependencies, type Transfer } from './route-dependencies.ts';
 
@@ -30,6 +32,13 @@ function* evacuationSteps(
     connectivity?: boolean;
     explorer?: boolean;
     pullFreeze?: boolean;
+    bestPast?: boolean;
+    newCell?: boolean;
+    multiSink?: boolean;
+    noGate?: boolean;
+    parkMode?: 0 | 1 | 2 | 3;
+    parkAdvisor?: boolean;
+    reversePlay?: boolean;
   } = {},
 ) {
   const { floor, directions, goals } = b;
@@ -131,9 +140,10 @@ function* evacuationSteps(
     removed: number[];
     depth: number;
     weight: number;
+    cell?: { priority: number; signature: string };
   };
   const queue = new Queue<Node>(),
-    cells = featureCells<Node>(),
+    cells = featureCells<Node>(options.newCell),
     seen = new Set<string>();
   let best: number[] = [],
     expanded = 0;
@@ -153,15 +163,23 @@ function* evacuationSteps(
         bases.map((p) => origins.get(p)!),
       );
     if (!Number.isFinite(cost)) return;
-    const priority = state.boxes.length * (floor.size + 1) + cost + depth / 64;
+    const priority = (options.parkMode === 3 ? 0 : state.boxes.length * (floor.size + 1)) + cost + depth / 64;
     if (!options.weighted) queue.push(node, priority);
-    else
-      cells.push(
-        node,
-        priority,
-        [bases.length, regions(state), state.boxes.filter((p) => bases.includes(p)).length].join('/'),
-        node.weight,
-      );
+    else {
+      const past = options.bestPast ? node.prior?.cell : undefined;
+      node.cell =
+        past && past.priority <= priority
+          ? past
+          : {
+              priority,
+              signature: [
+                bases.length,
+                regions(state),
+                state.boxes.filter((p) => bases.includes(p)).length,
+              ].join('/'),
+            };
+      cells.push(node, priority, node.cell.signature, node.weight);
+    }
   }
   const pending = new Set([...floor].filter((p) => !goals.includes(p)));
   for (const player of pending) {
@@ -176,6 +194,10 @@ function* evacuationSteps(
     expanded++;
     const { state, bases, labels, removed } = node;
     if (options.pullFreeze && frozen(state, bases)) continue;
+    if (options.reversePlay && node.event && regions(state) > 1) {
+      const zone = selectCorral(b, state, floor, reach, edges, 'grow');
+      if (zone && (!state.boxes.includes(node.event.from) || !zone.barrier.has(node.event.from))) continue;
+    }
     const area = reach(state).parent;
     if (removed.length > best.length) best = removed;
     if (!labels.length || (state.boxes.every((p) => bases.includes(p)) && area.has(start.player))) {
@@ -183,7 +205,7 @@ function* evacuationSteps(
       for (let n: Node | undefined = node; n?.event; n = n.prior) events.push(n.event);
       return { order: labels.concat(removed.slice().reverse()), events, complete: true, expanded };
     }
-    const eligible = enabled(state, bases, area);
+    const eligible = options.noGate ? new Set(bases) : enabled(state, bases, area);
     const parks: Node[] = [],
       sinks: Node[] = [],
       sunk = new Set<number>();
@@ -208,7 +230,7 @@ function* evacuationSteps(
       const depth = node.depth + 1;
       const event = { from: base, to: state.boxes[i]!, via };
       parks.push({ ...node, prior: node, event, state: next, depth, weight: node.weight + 1 });
-      if (sunk.has(source) || !eligible.has(base)) continue;
+      if ((!options.multiSink && sunk.has(source)) || !eligible.has(base)) continue;
       const current = state.boxes[i]!;
       const separate =
         options.roomSeparation &&
@@ -216,7 +238,7 @@ function* evacuationSteps(
         rooms.has(base) &&
         rooms.get(current) !== rooms.get(base);
       const distance = walk.get(base)!.get(current) ?? 0;
-      if (!separate && distance < (options.separation ?? 6)) continue;
+      if (!options.noGate && !separate && distance < (options.separation ?? 6)) continue;
       const rest = bases.filter((q) => q !== base),
         boxes = next.boxes.filter((q) => q !== base);
       if (
@@ -249,10 +271,25 @@ function* evacuationSteps(
       }
     }
     if (advised) advised.weight = node.weight;
+    if (options.parkMode === 1) for (const child of sinks) child.weight = node.weight;
     for (const child of sinks) add(child);
-    const keep = sinks.length ? (options.keepParks ?? 0) : (options.beam ?? Infinity);
+    const keep = sinks.length && !options.parkMode ? (options.keepParks ?? 0) : (options.beam ?? Infinity);
     const retained = parks.slice(0, keep);
     if (options.weighted && retained.length) {
+      if (options.parkAdvisor && !sinks.length) {
+        let selected: Node | undefined,
+          rank = Infinity;
+        for (const c of retained) {
+          const { from, to } = c.event!;
+          if (!goals.includes(to) || goals.includes(from) || regions(c.state) > regions(state)) continue;
+          const r = regions(c.state) * (floor.size + 1) - steps(to, new Set(), true).get(from)!;
+          if (r < rank) {
+            rank = r;
+            selected = c;
+          }
+        }
+        if (selected) selected.weight = node.weight;
+      }
       if (options.connectivity) {
         const parent = regions(state);
         const link = retained.find((c) => regions(c.state) < parent);
@@ -295,6 +332,49 @@ export function evacuationPlan(...args: Parameters<typeof evacuationSteps>) {
   return step.value;
 }
 
+export function anytimePacking(b: PushSpace): Trial<State, Push> {
+  return anytimeTrial<State, Push, PackingOrder>(
+    function* (start, target, cap, bytes) {
+      const space = target ? { ...b, goals: target.boxes } : b;
+      const allowance = Math.min(Math.floor(cap / 2), Math.floor(bytes / 32768), 4096);
+      const first = yield* evacuationSteps(space, start, allowance, {
+        weighted: true,
+        bestPast: true,
+        newCell: true,
+        connectivity: true,
+        explorer: true,
+        parkAdvisor: true,
+        parkMode: 2,
+        roomSeparation: true,
+        pullFreeze: true,
+        reversePlay: true,
+      });
+      if (first.complete) return { plan: first, expanded: first.expanded };
+      const retry = evacuationSteps(space, start, allowance);
+      for (;;) {
+        const point = retry.next();
+        if (point.done)
+          return {
+            plan: point.value.complete ? point.value : undefined,
+            expanded: first.expanded + point.value.expanded,
+          };
+        yield first.expanded + point.value;
+      }
+    },
+    (plan) =>
+      plan
+        ? packingTrial(b, plan)
+        : function* (start, target, limit, lease) {
+            return yield* packingTrial(b, { order: target?.boxes ?? b.goals, events: [] })(
+              start,
+              target,
+              limit,
+              lease,
+            );
+          },
+  );
+}
+
 export function packingStream(b: PushSpace): Trial<State, Push> {
   const variants = [
     {
@@ -308,6 +388,8 @@ export function packingStream(b: PushSpace): Trial<State, Push> {
     },
     { macro: true, separation: 3, weighted: true, keepParks: 0 },
     { macro: false, separation: 1, beam: 8 },
+    { weighted: true, multiSink: true, parkMode: 1 as const, parkAdvisor: true, newCell: true },
+    { weighted: true, noGate: true, bestPast: true, parkMode: 3 as const, connectivity: true },
   ];
   return planStream<State, Push, PackingOrder>(
     variants.map(

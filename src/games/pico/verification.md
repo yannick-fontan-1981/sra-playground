@@ -11,16 +11,16 @@ Les nombres suivants décrivent la campagne de référence. Chaque recherche a r
 | Priorité demandée | Développements | Actions | Résultat |
 | --- | ---: | ---: | --- |
 | macro | 48 000 | 494 | WIN |
-| novelty | 48 000 | 494 | WIN |
-| fa2 | 38 393 | 494 | WIN |
-| full | 44 009 | 494 | WIN |
+| novelty | 46 909 | 494 | WIN |
+| fa2 | 37 836 | 494 | WIN |
+| full | 42 838 | 494 | WIN |
 | pull | 41 204 | 494 | WIN |
 | reverse | 48 000 | 494 | WIN |
-| toward | 39 845 | 494 | WIN |
-| hf | 38 894 | 494 | WIN |
-| hub-gen | 40 231 | 494 | WIN |
+| toward | 39 355 | 494 | WIN |
+| hf | 38 664 | 494 | WIN |
+| hub-gen | 40 261 | 494 | WIN |
 | hub-pull | 40 335 | 494 | WIN |
-| dive | 37 195 | 494 | WIN |
+| dive | 36 731 | 494 | WIN |
 
 Une priorité peut exiger un mécanisme complémentaire. Les variantes de hub emploient une approche directe, et les variantes de rapprochement ont besoin d’un périmètre inverse. Toutes ont accès au même optimiseur local. Les valeurs identiques ne prouvent pas que les trajectoires sont identiques ni optimales.
 
@@ -28,10 +28,19 @@ Une priorité peut exiger un mécanisme complémentaire. Les variantes de hub em
 | --- | ---: | ---: | --- |
 | relay | 53 273 | 494 | WIN |
 | hub-race | 56 525 | 494 | WIN |
-| plan-stream | 53 322 | 494 | WIN |
+| plan-stream | 53 385 | 494 | WIN |
 | factor-relay | 50 156 | 494 | WIN |
+| supply | 53 966 | 494 | WIN |
+| supply-ring | 51 798 | 494 | WIN |
+| hub-beam | 52 170 | 494 | WIN |
+| anytime | 53 330 | 494 | WIN |
+| retarget | 51 786 | 494 | WIN |
 
-Ces quatre configurations sont appelées directement. Une branche du portefeuille peut gagner avant que les autres ne produisent un plan. Pour contrôler un mécanisme précis, utiliser les tests unitaires, en particulier `tests/pico-components.mjs`, `tests/pico-race.mjs` et `tests/pico-relay.mjs`.
+Ces neuf configurations sont appelées directement. Une branche du portefeuille peut gagner avant que les autres ne produisent un plan. La recherche sélective de cibles seule n’a pas résolu la grille 17 dans le budget de 60 000 développements. Les configurations hub-beam et retarget maintiennent en parallèle une recherche directe avec quatre cinquièmes du budget. Les tests pico-hubs, pico-retarget, pico-anytime et pico-ring isolent les mécanismes concernés.
+
+## Partage des preuves
+
+Un contrôle séparé dans Chrome a lancé deux workers expérimentaux pour chaque grille, depuis les observations du moteur. Les 20 grilles ont été créditées. Les compteurs cumulés donnent 1 687 envois, 106 validations, 15 090 consultations positives et aucun rejet. Une preuve peut être consultée plusieurs fois. Un envoi dont la racine n’est jamais visitée ne nécessite aucune validation. Ces nombres varient selon l’ordre d’exécution. Les tests pico-proofs et pico-revive contrôlent aussi le rejet des preuves incorrectes, le cloisonnement entre recherches et la conservation des validations lors d’une reprise.
 
 ## Parcours dans SRA Agent
 

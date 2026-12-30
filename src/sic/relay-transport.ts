@@ -5,11 +5,18 @@ import { sideTable } from '../gsa/transport-zones.ts';
 import { closeLeaves } from '../gsa/close-leaves.ts';
 import { refineWitness, type Neighborhood } from '../gsa/refine-witness.ts';
 import { componentTrial } from '../gsa/component-trial.ts';
-import { packingStream, packingTrial } from '../gsa/packing-trial.ts';
+import { supplyTrial } from '../gsa/supply-transport.ts';
+import { reverseRing } from '../gsa/reverse-ring.ts';
+import { transportHubs } from '../gsa/hub-transport.ts';
+import { anytimePacking, packingStream, packingTrial } from '../gsa/packing-trial.ts';
 import { finish } from '../gsa/search-coordinator.ts';
 import { relayPortfolio, type Trial } from '../gsa/relay-portfolio.ts';
 import { pushSteps, transportGraph, type Push, type PushSpace, type Tuning } from '../gsa/push-portfolio.ts';
 import type { State } from '../gsa/push-step.ts';
+
+import { retargetTrial } from '../gsa/retarget.ts';
+export type RelayVariant =
+  boolean | 'stream' | 'factor' | 'supply' | 'hub-beam' | 'supply-ring' | 'anytime' | 'retarget';
 
 // A single-worker alternative to parallel lanes. Both macro engines search
 // the same public graph, but with separate target orders and open queues.
@@ -18,7 +25,7 @@ export function relayTransport(
   start: State,
   limit: number,
   bytes: number,
-  race: boolean | 'stream' | 'factor' = false,
+  race: RelayVariant = false,
 ) {
   // A load cannot leave an empty leaf after being pushed into it. Nor
   // can the operator get behind a load by walking into such a branch.
@@ -105,28 +112,84 @@ export function relayTransport(
       return b.goals.filter((p) => locked.has(p)).join(',');
     },
   };
-  const result = finish(
-    race === true
-      ? hubRace(
-          { ...model, ...hubMetrics(b) },
-          start,
-          engine({ policies: ['hub-pull', 'hub-gen', 'toward'] }),
-          engine({ experiments: { sideMatching: true, freeGoal: true } }),
-          { limit, bytes },
-        )
-      : relayPortfolio(
-          model,
-          start,
-          [
-            engine({
-              policies: ['macro', 'pull', 'toward'],
-              experiments: { corral: 'frontier', sideMatching: true, freeGoal: true },
-            }),
-            race === 'stream' ? packingStream(b) : race === 'factor' ? componentTrial(b) : packingTrial(b),
-          ],
-          { limit, bytes, freshFirst: true },
-        ),
-  );
+  function* run() {
+    if (race === 'supply')
+      return yield* supplyTrial(b, { inherit: true })(start, undefined, limit, { bytes, mail: [] });
+    if (race === 'hub-beam' || race === 'supply-ring' || race === 'retarget') {
+      // Keep the original pursuit alive between target trials. Reverse
+      // tips can meet its frontier even if no single trial succeeds.
+      const discover = transportHubs(b, { macro: 6, period: 64 });
+      const trial: Trial<State, Push> = function* (from, _, cap, lease) {
+        const reservation = lease.bytes;
+        const metrics = hubMetrics(b);
+        // The discovery lane owns half of the reservation for its lifetime.
+        const toward =
+          race === 'retarget'
+            ? retargetTrial<State, Push>(
+                {
+                  key,
+                  terminal: b.solved,
+                  measure: metrics.measure,
+                  moves: (s) => edges(s, false),
+                },
+                { maxBytes: Math.max(1, Math.floor(reservation / 2)) },
+              )
+            : engine({ experiments: { sideMatching: true, freeGoal: true } });
+        const it = hubRace({ ...model, ...metrics }, from, discover, toward, {
+          limit: cap,
+          bytes: reservation,
+          unit: 256,
+        });
+        for (;;) {
+          const step = it.next();
+          if (step.done) return step.value;
+          yield { ...step.value, stored: reservation, request: reservation };
+        }
+      };
+      const ring = reverseRing<State, Push>(model, (phase) =>
+        supplyTrial(b, { weight: phase % 2 ? 4 : 0, inherit: true }),
+      );
+      return yield* relayPortfolio(
+        model,
+        start,
+        [
+          race === 'supply-ring' ? ring : trial,
+          engine({
+            policies: ['toward', 'pull'],
+            experiments: { sideMatching: true, freeGoal: true },
+          }),
+        ],
+        { limit, bytes, relayShare: 0, slice: 256, weights: [1, 4] },
+      );
+    }
+    if (race === true)
+      return yield* hubRace(
+        { ...model, ...hubMetrics(b) },
+        start,
+        engine({ policies: ['hub-pull', 'hub-gen', 'toward'] }),
+        engine({ experiments: { sideMatching: true, freeGoal: true } }),
+        { limit, bytes },
+      );
+    return yield* relayPortfolio(
+      model,
+      start,
+      [
+        engine({
+          policies: ['macro', 'pull', 'toward'],
+          experiments: { corral: 'frontier', sideMatching: true, freeGoal: true },
+        }),
+        race === 'anytime'
+          ? anytimePacking(b)
+          : race === 'stream'
+            ? packingStream(b)
+            : race === 'factor'
+              ? componentTrial(b)
+              : packingTrial(b),
+      ],
+      { limit, bytes, freshFirst: true },
+    );
+  }
+  const result = finish(run());
   if (result.status !== 'solved') return;
   function compile(actions: Push[]) {
     const moves: number[] = [];
@@ -191,7 +254,21 @@ export function relayTransport(
   if (!b.solved(moves.reduce((s, id) => b.step(s, id), start))) return;
   return {
     strategy:
-      race === 'stream' ? 'plan-stream' : race === 'factor' ? 'factor-relay' : race ? 'hub-race' : 'relay',
+      typeof race === 'string'
+        ? (
+            {
+              stream: 'plan-stream',
+              factor: 'factor-relay',
+              supply: 'supply',
+              'hub-beam': 'hub-beam',
+              'supply-ring': 'supply-ring',
+              anytime: 'anytime',
+              retarget: 'retarget',
+            } as const
+          )[race]
+        : race
+          ? 'hub-race'
+          : 'relay',
     moves,
     expanded,
   };
@@ -200,7 +277,7 @@ export function relayTransport(
 export function createRelayTransportPortfolio(
   limit = 60000,
   bytes = 96 * 1024 * 1024,
-  race: boolean | 'stream' | 'factor' = false,
+  race: RelayVariant = false,
 ) {
   return createTransportPortfolio(async (scene) => relayTransport(scene, scene.start, limit, bytes, race));
 }
