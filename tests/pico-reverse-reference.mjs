@@ -91,3 +91,72 @@ test('The closed set compares complete records across page boundaries and table 
     }
   }
 });
+
+test('Inverse keyframes span rank words, pages, hash growth and unindexed macro steps', () => {
+  const initial = Array.from({ length: 14 }, (_, i) => 4 * i + 1);
+  const w = new World(
+    {
+      edges: Array.from({ length: 61 }, (_, i) => [i === 0 ? -1 : i - 1, i === 60 ? -1 : i + 1]),
+      opposite: [1, 0],
+      start: { boxes: initial, player: 0 },
+      goals: initial,
+    },
+    false,
+  );
+  const compact = new Records(w, () => true, true, 2, true);
+  const plain = new Records(w, () => true, true, 2);
+  const all = [];
+  // Three additional roots force keyframes onto the sign bit.
+  for (const player of [3, 4, 7]) {
+    for (const db of [compact, plain]) {
+      assert.equal(db.find(initial, player), -1);
+      db.append(-1, player);
+    }
+  }
+  let parent = -1;
+  for (let i = 0; i <= 8750; i++) {
+    const gray = i ^ (i >>> 1),
+      boxes = initial.map((p, j) => p + ((gray >>> j) & 1));
+    const bit = 31 - Math.clz32(i & -i);
+    const action = i ? { from: boxes[bit], dir: (gray >>> bit) & 1 ? 0 : 1 } : undefined;
+    const indexed = i < 5200 || i % 11 === 0;
+    const player = indexed ? 60 : 0;
+    for (const db of [compact, plain]) {
+      if (indexed) assert.equal(db.find(boxes, player), -1);
+      const id = db.append(parent, player, action, indexed);
+      assert.equal(id, i + 3);
+      db.set(id, 0, 42 + i);
+      db.set(id, 1, i % 43);
+    }
+    parent = i + 3;
+    all.push({ boxes, player, indexed, action });
+  }
+  assert.equal(compact.keyframes, 3 + Math.ceil(all.length / 4));
+  assert.ok(compact.bytes < plain.bytes);
+  assert.throws(() => compact.relink(8, 3, all[1].action), /immutable/);
+  for (const [i, { boxes, player, indexed, action }] of all.entries()) {
+    const id = i + 3;
+    assert.equal(compact.get(id, 0), i + 42);
+    assert.equal(compact.get(id, 1), i % 43);
+    if (action) assert.deepEqual(compact.action(id), action);
+    assert.deepEqual(compact.state(id), { boxes, player });
+    if (indexed) assert.equal(compact.find(boxes, player), id);
+  }
+  assert.deepEqual(compact.path(parent, true), plain.path(parent, true));
+});
+
+test('Sparse inverse keyframes keep sorted site identifiers and fall back for oversized headers', () => {
+  const w = new World(readGrid(['@' + ' '.repeat(79) + '$ .']), false);
+  const db = new Records(w, () => true, true, 2, true);
+  let parent = -1;
+  for (let i = 0; i < 75; i++) {
+    const from = 80 - i;
+    assert.equal(db.find([from], 0), -1);
+    parent = db.append(parent, 0, i ? { from, dir: 3 } : undefined);
+    assert.deepEqual(db.state(parent), { boxes: [from], player: 0 });
+  }
+  assert.equal(db.keyframes, 19);
+  const wide = new World(readGrid(['@' + ' '.repeat(4100) + '$ .']), false);
+  assert.equal(new Records(wide, () => true, true, 2, true).keyframes, undefined);
+  assert.equal(new Records(w, () => true, false, 2, true).keyframes, undefined);
+});
