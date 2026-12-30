@@ -14,7 +14,9 @@ import { hubPull } from '../src/gsa/transport/hub-pull.ts';
 import { hubStrata, strataSnapshot } from '../src/gsa/transport/strata.ts';
 
 const world = (i) => new World(readGrid(boards[i - 1].split('\n')));
-const options = (strategy, patch = {}) => resolveOptions({ strategy, nodes: 48000, mem: 512, ...patch });
+// Compare one complete backward window independently of the host CPU.
+const options = (strategy, patch = {}) =>
+  resolveOptions({ strategy, nodes: 48000, mem: 512, 'festb-unit': 120000, ...patch });
 test('Window extensions adjust the HF weighting threshold as well as the expansion allowance', () => {
   const w = world(9),
     commits = [];
@@ -34,6 +36,17 @@ test('Window extensions adjust the HF weighting threshold as well as the expansi
   assert.equal(stats.extra.hub_extensions, 1);
   assert.deepEqual([stats.nodes, stats.work, route.commands.length], [5966, 5966 + 9248, 875]);
   assert.ok(replay(w.problem, route.commands).solved);
+});
+test('A mixed hub burst has its own budget, while generation alone observes the node limit', () => {
+  const w = world(1),
+    cfg = options('hub-gen', { nodes: 7, t: 60 });
+  const timed = finish(hubGen(w, cfg, { initialExpansions: 256, maxNodes: 177 }));
+  assert.equal(timed.end, 'timeout');
+  assert.equal(timed.stats.extra.gen_expanded, 177);
+  assert.equal(timed.stats.work, 177);
+  const standalone = finish(hubGen(w, { ...cfg, 'hub-gen-only': true }, { maxNodes: 177 }));
+  assert.equal(standalone.stats.extra.gen_expanded, 7);
+  assert.equal(standalone.stats.work, 7);
 });
 test('Both room and half-depth strata retain valid tails under alternative rankings', () => {
   const w = world(1);

@@ -21,8 +21,9 @@ export interface HubTrial extends FessTrial {
 type Commitment = { candidate: Candidate; front: Slice; window: number; reached: boolean };
 
 export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
-  // The screening limit bounds an individual search. An explicit lease
-  // can additionally bound all work across suspended children.
+  // Only standalone generation uses the search node budget. A mixed
+  // session alternates timed bursts. The host's work ceiling still
+  // applies to the sum of generation and all forward searches.
   const run = new Run(w, cfg['hub-gen-only'] ? cfg : { ...cfg, nodes: 0 }, 'hub-gen', t);
   if (w.solved(w.start.boxes)) return run.win([]);
   const s = run.stats,
@@ -52,7 +53,7 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
     const end = Math.min(run.deadline, performance.now() + ms),
       n = gen.expanded + expansions;
     let steps = 0;
-    while (gen.pending && gen.expanded < n && gen.expanded < (cfg.nodes || Infinity)) {
+    while (gen.pending && gen.expanded < n && s.work < run.limit) {
       if ((steps++ & 31) === 0) {
         if (performance.now() >= end) break;
         if (t.stopped?.()) return run.end('canceled');
@@ -95,15 +96,21 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
     if (r.route) return run.end('solved', r.route);
     return run.end(r.end);
   }
-  const exhausted = () => !gen.pending || gen.full || gen.expanded >= (cfg.nodes || Infinity);
+  const exhausted = () => !gen.pending || gen.full;
+  const controlled = t.initialExpansions !== undefined || t.nextExpansions !== undefined;
   let lastRound = 1000,
     backoff = 0;
   try {
     const only = cfg['hub-gen-only'];
-    const duration = Number.isFinite(total) ? total * (only ? 0.7 : Math.max(0, cfg['hub-gen-init'])) : 10000;
-    const fallback = cfg.nodes ? Math.max(1, Math.floor(cfg.nodes * cfg['hub-gen-init'])) : Infinity;
-    const count = only ? run.limit : (t.initialExpansions ?? (Number.isFinite(total) ? Infinity : fallback));
-    const first = yield* generate(count === Infinity ? duration : Infinity, count);
+    const duration = Number.isFinite(total)
+      ? total * (only ? 0.7 : Math.max(0, cfg['hub-gen-init']))
+      : only
+        ? Infinity
+        : 10000;
+    const first = yield* generate(
+      !only && t.initialExpansions !== undefined ? Infinity : duration,
+      only ? run.limit : t.initialExpansions,
+    );
     if (first?.route || first?.end === 'canceled') return finish(first);
     if (only) {
       const elapsed = performance.now() - run.started;
@@ -159,7 +166,7 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
         const q = race ? c.window - front.work : Infinity;
         const out = yield* front.advance(
           q,
-          cfg.nodes && race ? Infinity : performance.now() + unit / 4,
+          controlled && race ? Infinity : performance.now() + unit / 4,
           reserved(c),
         );
         forward += race ? front.ms - before : unit / 4;
@@ -176,7 +183,11 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
           run.count(out.end === 'memory' ? 'hub_memfull' : 'hub_exhausted');
           drop(i, c, out.end);
         } else if ((race ? front.work : front.ms) >= c.window) {
-          const threshold = c.window * (race && c.window > window ? 0.75 : 0.5);
+          const threshold = race
+            ? c.window > window
+              ? c.window - Math.floor(c.window / 4)
+              : Math.floor(c.window / 2)
+            : c.window / 2;
           const improved = (race ? front.lastImprovement : front.lastTime) >= threshold;
           if (!improved) drop(i, c, 'stalled');
           else {
@@ -187,8 +198,7 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
         if (run.stop(true)) break;
       }
       if (!exhausted() && fixed() < run.lease.bytes / 2 && !run.stop(true)) {
-        const amount =
-          t.nextExpansions ?? (Number.isFinite(total) ? Infinity : Math.max(1, Math.floor(window / 2)));
+        const amount = t.nextExpansions ?? Infinity;
         const result = yield* generate(
           amount === Infinity ? (forward ? forward / 2 : unit / 4) : Infinity,
           amount,
