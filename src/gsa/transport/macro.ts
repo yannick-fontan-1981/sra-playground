@@ -55,6 +55,7 @@ export function* macroLane(w: World, cfg: Resolved, t: MacroTrial = {}): Session
     pending: FourSearch | undefined;
   let prior = 0,
     swapped = -1,
+    planCapacityHit = false,
     planned = 0;
   if (!t.noPlan && !plan && !t.plan && budget > 0) {
     if (fourth) {
@@ -66,6 +67,12 @@ export function* macroLane(w: World, cfg: Resolved, t: MacroTrial = {}): Session
         const stopAt = cfg['plan4-init-exp'] || Infinity;
         while (planner.active && planner.expanded < stopAt && !planner.stopped()) {
           planner.step(Math.min(512, stopAt - planner.expanded));
+          // The optional pre-search can outgrow its share. Drop its retained
+          // proposals before starting the smaller fallback on the same lease.
+          if (planner.bytes > run.lease.bytes || planner.stats.memory) {
+            planCapacityHit = true;
+            break;
+          }
           if (t.lease) {
             const end = yield* run.checkpoint(planner.bytes, 1048576);
             if (end) return run.end(end);
@@ -73,8 +80,8 @@ export function* macroLane(w: World, cfg: Resolved, t: MacroTrial = {}): Session
           }
         }
         planned = planner.expanded;
-        if (planner.done) plan = planner.plan();
-        else if (planner.active) {
+        if (!planCapacityHit && planner.done) plan = planner.plan();
+        else if (!planCapacityHit && planner.active) {
           pending = planner;
           planner.t.deadline = run.deadline;
         }
@@ -138,6 +145,7 @@ export function* macroLane(w: World, cfg: Resolved, t: MacroTrial = {}): Session
         plan_dependencies: plan.rules?.edges ?? 0,
       });
     }
+    if (planCapacityHit) s.extra.plan4_memory = 1;
     if (planned) s.extra.plan4_expanded = planned;
     if (swapped >= 0) s.extra.plan4_swap = swapped;
     s.work += prior;
