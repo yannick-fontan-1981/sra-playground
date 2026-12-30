@@ -2,6 +2,7 @@
 // visit and public credit separate. No complete navigation problem has
 // to be recognised before an inherited relationship can enter the search.
 import {alternatives,costGoal,uniform} from './search.mjs';
+import {chooseContact,measureContact} from './contact-functions.mjs';
 import {valueOfTests} from './decision-value.mjs';
 import {proposal,Passage,answer} from './passage.mjs';
 import {receiverScores} from './receiver-map.mjs';
@@ -17,7 +18,7 @@ const address=(v,d)=>key(at(v.actor.p,unit[d]));
 const limit=384;
 const score=(x,y)=>(x+y)/2;
 
-export function routes(view,tracker,rules,prior,allowed,left,refusals=new Set(),visits=new Set(),evidence,condition){
+export function routes(view,tracker,rules,prior,allowed,left,refusals=new Set(),visits=new Set(),evidence,condition,extensions=false){
   const {origin,map,edges}=receiverScores(view,tracker,allowed,rules);
   const features=attributesOf(view,tracker);
   const goals=new Map(),surface=new Map();
@@ -32,7 +33,7 @@ export function routes(view,tracker,rules,prior,allowed,left,refusals=new Set(),
     const consensus=score(ancestral,early);
     surface.set(name,{known,ordinary,description});
     if(condition?!condition.goals.has(name):
-        visited||ordinary&&revealed||Math.max(ancestral,early)<=.5)continue;
+        visited||ordinary&&revealed||Math.max(ancestral,early)<=.5&&!(extensions&&!ordinary&&!known))continue;
     const goal=costGoal(()=>true,{risk:1});
     goals.set(name,Object.assign(goal,{name,ancestral,early,consensus,common:Math.min(ancestral,early),description}));
   }
@@ -133,7 +134,8 @@ const tentative=p=>p?.relation==='contact'&&p.route?.length&&!p.course&&!p.input
   !p.completion&&!p.terminal;
 
 export class ReceiverInquiry{
-  constructor(rules,prior,active=true,carry=false,parts=false){
+  constructor(rules,prior,active=true,carry=false,parts=false,contacts){
+    this.contacts=contacts;
     this.carry=carry;
     this.rules=rules;this.prior=prior;this.active=active;
     this.counts=receiverCounts();
@@ -148,7 +150,7 @@ export class ReceiverInquiry{
     if(this.current?.s!==s)this.current={s,view:this.sensor.read(s)};
     return this.current.view;
   }
-  decide(s,plan,alternatives,left,actual){
+  decide(s,plan,alternatives,left,actual,permission){
     const c=this.counts;
     this.pending=undefined;
     c.checked++;
@@ -156,6 +158,7 @@ export class ReceiverInquiry{
     const held=this.promise;
     this.promise=undefined;
     if(held)c.waiting++;
+    if(this.contacts&&!permission&&!held){c.isolated++;return}
     if(!view){c.missing++;return}
     c.ready++;
     const open=eligible(plan);
@@ -171,10 +174,12 @@ export class ReceiverInquiry{
     if(!allowed.has(original)||allowed.size<2){c.isolated++;return}
     c.explored++;
     const {plans,stats}=routes(view,this.sensor,this.rules,this.prior,[...allowed.keys()],left,
-      this.refusals,this.visits,this.evidence);
+      this.refusals,this.visits,this.evidence,undefined,!!this.contacts);
     for(const [k,n]of Object.entries(stats))c[k]+=n;
-    const answer=remainingInquiry(held,plans)??(open&&compareDestinations(plans,left,this.active));
-    if(!answer){c.deferred++;return}
+    const answer=this.contacts?
+      chooseContact(view,this.sensor,plans,this.evidence,left,held,this.contacts):
+      remainingInquiry(held,plans)??(open&&compareDestinations(plans,left,this.active));
+    if(!answer||this.contacts&&!answer.continued&&(!permission||!open)){c.deferred++;return}
     if(answer.continued){c.continued++;if(!open)c.overlap++}
     const {best,first,investigation,conflict,parents,value}=answer;
     const selected=allowed.get(first),gain=value-(plan.utility-selected.utility);
@@ -182,10 +187,14 @@ export class ReceiverInquiry{
     if(investigation)c.active++;
     const changed=first!==original;
     c[changed?'alternative':'aligned']++;
-    if(!answer.continued&&changed&&gain<=0){c.avoided++;return}
+    // Within an authorised investigation compare mutually exclusive
+    // effects per unit of cost. The nominal score measures something else.
+    if(!this.contacts&&!answer.continued&&changed&&gain<=0){c.avoided++;return}
+    if(this.contacts){this.contacts.selected++;this.contacts.redirected+=+changed}
     const proof={changed,first,parents,conflict,projected:best.steps,unknown:best.uncertain,
       arrival:best.name,score:best.consensus,gain,contact:best.ancestral,earlier:best.early,
       ...answer.continued&&{continued:true},
+      ...answer.effects&&{effects:answer.effects},
       ...investigation&&{test:{reserve:investigation.probe.restore,gain:investigation.gain}}};
     c.proposed++;
     this.pending={proof,description:best.description,value};
@@ -218,6 +227,7 @@ export class ReceiverInquiry{
     }
     if(pending){
       const {proof}=pending;
+      if(this.contacts)measureContact(proof,reading,view&&proof.first===d,this.contacts);
       if(!view||proof.first!==d)c.interrupted++;
       else{
         c.taken++;if(proof.test)c.probes++;

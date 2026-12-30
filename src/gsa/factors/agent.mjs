@@ -5,6 +5,7 @@ import {consumerCounts} from './consumer-relations.mjs';
 import {ProjectedChoice} from './forecast-debate.mjs';
 import {RelativeEdits} from './relative-edits.mjs';
 import {PreferenceRecall} from './preference-recall.mjs';
+import {contactCounts} from './contact-functions.mjs';
 import {RecoveryWindow,counts as reviewCounts} from './recovery-window.mjs';
 import {SemanticSearch} from './semantic-search.mjs';
 import {RouteAuthority} from './route-authority.mjs';
@@ -375,6 +376,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    functionContacts:!!checkpoint.functionContacts&&!cut.includes('functioncontacts'),
     reviewCourse:!!checkpoint.reviewCourse&&!cut.includes('reviewcourse'),
     earlyReview:!!checkpoint.earlyReview&&!cut.includes('earlyreview'),
     contextTrials:!!checkpoint.contextTrials&&!cut.includes('contexttrials'),
@@ -653,7 +655,8 @@ export class Reasoner{
       this.stats.encounterTests=this.encounters.counts;
     }
     if(options.receiverPaths){
-      this.receiver=new ReceiverInquiry(checkReception(receiving),receiverPrior(destinations),options.receiverQuestions,options.receiverCommitment,options.receiverParts);
+      if(options.functionContacts)this.stats.functionContacts=contactCounts();
+      this.receiver=new ReceiverInquiry(checkReception(receiving),receiverPrior(destinations),options.receiverQuestions,options.receiverCommitment,options.receiverParts,this.stats.functionContacts);
       this.stats.receiverPaths=this.receiver.counts;
     }
     if(this.keyStudy?.counts)this.stats.pairedControls=this.keyStudy.counts;
@@ -1095,7 +1098,7 @@ export class Reasoner{
     if(echo)plan={...echo.choice,bodies:plan.bodies,options:plan.options,margin:echo.proof.gain};
     const receiver=this.receiver?.decide(s.raw??s,plan,echo||departure||vote||handover||learnedTest||
       semantic?.proof.switched||finishing?.proof.changed||conditional?.proof.switched||
-      signalTrial?.proof.changed||likeness?.proof.switched||pulse?.proof.switched?undefined:open,left,actualInput);
+      signalTrial?.proof.changed||likeness?.proof.switched||pulse?.proof.switched?undefined:open,left,actualInput,permission);
     if(receiver?.proof.changed)plan={...receiver.choice,bodies:plan.bodies,options:plan.options,margin:receiver.proof.gain};
     const encounter=this.encounters?.decide(s.raw??s,plan,
       receiver||echo||departure||vote||handover||learnedTest||semantic?.proof.switched||finishing?.proof.changed||
