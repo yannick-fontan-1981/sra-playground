@@ -16246,3 +16246,28 @@ Parmi les 207 couples historiques de modèles et principes, 100 permettent ici l
 | Dont nouvelle combinaison de conditions soutenue | 822 | 649 | 649 | 478 | −171 |
 
 **Conséquence.** Dans la deuxième ligne la révision améliore 11 entrées et en détériore 46. Les 387 corrections ne compensent pas 634 pertes. La perte persiste après regroupement des répétitions en 16 181 problèmes décrits par les seuls avis et réponses d'apprentissage. Le choix de la meilleure loi seule gagne 35 cas puis perd 240 sans sa meilleure entrée. Il faut donc mesurer séparément le rappel, la sélection d'une loi existante et l'invention d'une condition sur une situation réellement différente. La suite cherchera si une nouvelle expérience permettrait de payer la révision uniquement là où elle se justifie. Aucun retour individuel du panel masqué n'est utilisé.
+
+<a id="une-experience"></a>
+## U545 · Quelle expérience faudrait-il payer avant de réviser la règle ?
+
+[Protocole](evidence/U545a-protocol.json) · [Générateur et décision](../../src/gsa/factors/experimental-revision.mjs) · [Essais](../../scripts/unified/test-revision.mjs) · [Bilan](evidence/U545b-experiments.json) et [cas](evidence/U545b-experiments.json.gz) · [Contrôles supplémentaires](evidence/U545c-protocol.json), [calcul](../../scripts/unified/effect-of-answer.mjs) et [résultats](evidence/U545d-controls.json) · [Tests](../../tests/unified/experimental-revision.test.mjs)
+
+**Règle proposée.** Quand une règle que l'on vient d'inventer suggère de changer de décision, chercher une seconde expérience sur laquelle les deux raisonnements s'opposent. Imaginer les deux réponses, ajouter chacune séparément au passé et recalculer le choix initial dans les deux cas. Donner priorité aux expériences qui le feraient basculer. Dans le monde réel il faudra aussi vérifier que l'expérience est accessible, que son effet sera identifiable et qu'elle ne fait pas perdre la possibilité de revenir au choix initial.
+
+**Expérience finie.** Reprendre tous les désaccords résolus de [U544](#portee-hypothese) avec avis inédits. Les 31 105 autres réponses restent celles du vote initial. Sur 1 021 désaccords, répartis sur 57 entrées et 14 familles de relations, utiliser seulement les autres modèles pour produire des modifications des entrées. Exclure le menu initial. Retenir les 24 premiers désaccords au plus. 14 302 possibilités examinées, 5 522 ensembles d'avis distincts à l'intérieur des cas et 3 463 désaccords. Fixer tous les choix avant de demander à la loi réservée la réponse à une seule expérience par méthode. Conserver la révision si elle a prédit cette réponse, revenir au vote initial dans les autres cas, y compris quand l'expérience manque. Mesurer le choix initial après cette opération. Aucune nouvelle action native n'est fournie par l'examinateur.
+
+| Manière de trancher | Nouvelles mesures | Réponses justes sur 1 021 | Corrigées | Détériorées | Solde | Solde sans la meilleure entrée |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Vote de départ | 0 | 634 | 0 | 0 | 0 | 0 |
+| Appliquer toute révision | 0 | 387 | 387 | 634 | −247 | −348 |
+| Premier désaccord | 782 | 618 | 186 | 202 | −16 | −58 |
+| Avis les plus proches du choix en cause | 782 | 691 | 200 | 143 | +57 | +16 |
+| Imposer au moins un avis différent | 724 | 564 | 158 | 228 | −70 | −111 |
+| Proche et capable de modifier la décision | 760 | **692** | 191 | 133 | **+58** | +20 |
+| Exclure chaque configuration vue et son inverse, y compris le cas en cause | 372 | 685 | 103 | 52 | +51 | +4 |
+
+**La réponse apporte de l'information.** Parmi les 760 cas permettant l'expérience sensible à la décision, le vote aurait eu raison 522 fois, la révision 238 et la méthode qui utilise la réponse 580. Inverser la réponse donne 180. En échangeant les réponses au hasard à l'intérieur de chaque entrée et à sens de prévision identique, on attend 320,50 bonnes décisions. Ce dernier calcul préserve la fréquence des réponses et casse leur association à l'expérience. Il mesure une dépendance. Le contrôle déterminant reste le vote de départ sur les mêmes cas. Réapprendre les conditions après la réponse donne lui aussi +58. La proximité seule était déjà à +57. Le critère de bascule n'a donc qu'un bénéfice marginal dans ce contrôle. Il utilise 22 expériences de moins.
+
+**Ce qui résiste.** Le gain se répartit en +45 sur 373 configurations d'avis identiques à la question de départ, et +13 sur les 387 autres. En donnant le même poids à chacun des 741 problèmes distincts, le solde vaut +74,42. Sur les 1 056 désaccords de l'ensemble étendu à 226 entrées, le solde brut vaut +56. Sur les 389 cas historiques exigeant une association qu'aucune règle seule ou inversée n'explique, il tombe à +1. La meilleure famille de relations, la fermeture par applications successives, apporte +72. L'écarter donne −14. Cinq familles gagnent, cinq perdent, quatre restent stables. Les +58 représentent 0,18 point sur les 32 126 prévisions originales, à un coût de 760 réponses supplémentaires. Un gain sur une collection de problèmes proches ne justifie pas une préférence universelle.
+
+**Suite.** Inventer les circonstances où deux explications compatibles aujourd'hui donneraient des réponses opposées, puis chercher à les produire avec les moyens disponibles. Les expériences nouvelles doivent départager les causes, notamment quand une grandeur, un seuil relatif et un rang coïncident pendant tout l'apprentissage. Mesurer ce que coûte leur réalisation et ce que le choix permet ensuite.
