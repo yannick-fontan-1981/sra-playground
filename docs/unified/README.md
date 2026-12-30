@@ -15478,3 +15478,25 @@ Sur les 60 parcours U435, prendre les préparations dont l'omission dans U451 fa
 | Avec contenu de cette simulation | 762 | 524 | 37 | 780,5 |
 
 **Ce qui manque.** Les propriétés présentes apportent 40,5 points à l'historique. Le contenu prédit modifie 62 préférences par rapport à la disponibilité seule. Solde de +27 et −35, 10 univers progressent et 11 reculent. La projection complète et les seules indications présentes finissent à égalité. Cela n'interdit pas qu'elles se complètent pour certaines paires. La lecture conjointe gagne deux points entre deux clics et quatre entre deux mouvements, en perd quatre entre mouvement et clic, deux entre mouvement et autre commande et reste égale dans le dernier groupe.
+
+<a id="inventaire-des-suites"></a>
+### U497, U498 et U502 · La seconde idée manquait-elle vraiment ?
+
+[Conditions d'intervention](evidence/U497a-protocol.json) · [Tables](evidence/U497b-weights.json.gz) · [Diagnostic exposé](evidence/U497c-diagnostic.json) · [Traces publiques](evidence/U498b-sites.json) · [Par choix](evidence/U498b-sites.json.gz) · [Mesure dans le repère de décision](evidence/U502b-inventory.json) · [Inventaire](evidence/U502b-inventory.json.gz) · [Observateur](../../src/gsa/factors/plan-inventory.mjs) · [Rapprochement](../../scripts/unified/find-order-plans.mjs)
+
+**Pourquoi contrôler les coordonnées ?** Dans les traces publiques 453 propositions ont des étapes explicites de longueur au moins deux. Seules 398 paraissent correspondre aux gestes observés. À l'intérieur du moteur, en gardant les intentions dans le même repère et en regardant en arrière au moment du deuxième choix, on en retrouve **450**. Les 60 parcours sont identiques à la référence, empreintes des 10 593 gestes contrôlées par rejeu. L'observateur n'apporte aucune future commande à un choix passé. On n'attribue pas de plan implicite à un calcul opaque.
+
+| Situation au moment du premier choix | Paires examinées | Inversion qui perd la suite | Inversion qui garde le crédit |
+| --- | ---: | ---: | ---: |
+| Les deux gestes sont explicitement dans le plan choisi | 450 | 362 | 88 |
+| Un autre plan contient la paire dans l'ordre | 78 | 51 | 25 |
+| La seconde action existe séparément, aucune suite explicite dans cet ordre | 1 117 | **790** | 297 |
+| Aucun témoin littéral du deuxième geste dans les propositions relevées | 142 | 118 | 24 |
+| Liste indisponible | 2 | 2 | 0 |
+| Total | 1 789 | 1 323 | 434 |
+
+Les 32 arrêts anticipés sont inclus uniquement dans la première colonne. Pour 1 297 des 1 323 ordres utiles, les actions sont consécutives dans la trace de référence. Les autres appartiennent à une suite raccourcie vérifiée. Les 790 actions isolées sont réparties sur 44 univers. 237 sont déjà dans les trois premières propositions et 366 ont des projections distinguant les deux ordres. Rien n'indique que forcer la seconde action avant de voir le résultat aurait amélioré ces parcours déjà gagnés.
+
+**Erreur de placement de l'intervention.** À peine quatre des 1 323 premiers choix remplissent les conditions visibles nécessaires de U497. Un seul a un contraste de projection. Le pilote n'autorise cette comparaison qu'après les autres arbitrages, dans trois familles ordinaires de réponses. Cet essai laisse de côté l'essentiel des situations de travail où le raisonnement devrait construire un lien.
+
+**Régression observée avant qualification.** Sur DC22 exposé, la version qui laisse la comparaison complète changer le choix atteint 3/6 en 210 gestes rejoués. Sur 72 confrontations elle impose 22 gestes, dont 13 avec changement visible, suivis six fois de l'autre commande. Aucune de ces interventions n'est suivie d'un crédit immédiat ni au geste suivant. Sur sept prévisions de contenu contrôlées, une exacte et six partielles. Aucune intervention n'exigeait l'ajout du contenu par rapport au seul score de disponibilité. Enregistrer l'expérience, conserver le pilote U447z et écarter cette version du déploiement.
