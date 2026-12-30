@@ -14746,3 +14746,29 @@ Les quatre politiques ont chacune joué et rejoué 138 univers depuis leur premi
 | [Les deux](evidence/U455z-verdict.json) | c223bdb2f | 202 | 159 / 42 / 1 | 16 487 | 3 488 | 1 / 1 |
 
 Le calcul témoin a retenu 179 propositions sans les envoyer. Son empreinte de jeu reproduit U447z. L'interaction descriptive vaut zéro sur les gains nets et +15 gestes. Les deux sources diffèrent par l'introduction des permissions séparées. Il manque donc une réplication des quatre bras sur une source unique pour une attribution forte. Le tri change les trajectoires et les occasions ultérieures de proposer. Les deux permissions isolées ne s'additionnent pas en nombre de substitutions. Le reclassement économise 37 gestes sans perte mesurée et sans nouveau niveau. L'ouverture d'adresses reste une hypothèse à contrôler par une conséquence attendue et une condition d'emploi. **U447z conservé, aucune victoire nouvelle admissible.**
+
+<a id="valider-le-moment"></a>
+### U464 et U467 · La préparation a-t-elle une valeur en dehors de l'instant indiqué par l'examinateur ?
+
+[Protocole d'intervention](evidence/U464a-protocol.json) · [Rejeux](evidence/U464b-replay.json) · [Branches appariées](evidence/U464b-replay.json.gz) · [Protocole du croisement](evidence/U467a-protocol.json) · [Croisement des lectures](evidence/U467b-cross.json)
+
+**Épreuve de développement.** Reprendre les décisions anticipées U463 sans donner le temps restant. Revenir au même préfixe public pour chaque alternative. Vérifier aussi le dernier geste isolé après une réussite en deux gestes. Les 2 872 occasions ont exigé 4 081 essais de paires distinctes à préfixe fixé. Sur les 228 essais gagnants, **aucun ne raccourcit la trajectoire initiale**. Les 82 941 gestes payés se répartissent entre 3 895 gestes de référence, 63 152 répétitions, 7 757 tentatives de retour dont 7 564 annulations et 8 137 opérations expérimentales. Les occasions partagent des préfixes et des trajectoires. Ce sont des interventions locales sur des jeux de développement connus.
+
+| Avant toute préparation B | Paires payables | Gain sur B | Gain sur le geste suivant A | B nécessaire face à A seul |
+| --- | ---: | ---: | ---: | ---: |
+| Libre | 2 867 | 25 | 74 | 43 |
+| Preuve plus forte que pour les suites intermédiaires, meilleur choix unique | 762 | 13 | 37 | 26 |
+| B fourni par la trajectoire, A proposé | 1 662 | 119 | 67 | 66 |
+
+Dans le premier bras, huit paires nécessaires sont différentes de la suite historique. Dans le dernier bras, 119 trajectoires se terminent déjà sur B. Le traitement conditionnel suivant les exclut.
+
+**Chercher le bon moment indépendamment de la paire.** Un seul premier appel est compté par niveau après application de chaque filtre. Avant B, la lecture des quantités locales U466 ne voit aucune réponse à B. Après B, seul le cas d'une commande réellement exécutée, identique, suivie d'une image encore jouable et d'un A disponible est admissible. Les contrôles d'intégrité rejettent une paire modifiée.
+
+| Avant B | Premiers appels | Victoires sur A | Dont B nécessaire | Suites différentes gagnantes | Gains immédiats historiques retardés |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sans filtre | 178 | 2 | 2 | 1 | 0 |
+| Preuve et unicité | 158 | 4 | 3 | 1 | 2 |
+| Quantités locales, seuil fixe | 23 | 8 | 8 | 4 | 1 |
+| Les deux | 12 | 5 | 5 | 2 | 0 |
+
+L'interaction sur le nombre de crédits en deuxième position vaut 5 − 8 − 4 + 2 = **−5**. Les filtres se privent d'occasions. Après B, la lecture fixe donne 16 crédits sur 36 appels contre 4 sur 177 sans filtre. Les 16 sont des accords avec l'historique et huit autres choix retarderaient un gain immédiat. Les dénominateurs changent avec les filtres. Ce sont des observations exploratoires sur les mêmes données, sans démonstration de progrès autonome. Neuf tests ciblés réussis. L'hypothèse à privilégier concerne la production d'une condition utile en amont de la fin, puis sa reconnaissance au bon moment.
