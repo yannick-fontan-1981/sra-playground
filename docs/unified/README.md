@@ -18123,3 +18123,23 @@ Le capteur conserve maintenant la liste correspondant à l'état source pour la 
 **0/10 nouveau jeu, aucun niveau gagné ou perdu sur chacune des 138 comparaisons à U447z.** La révision tient compte des opérations qui ont abouti à une observation défavorable. 67 substitutions sur ce passage. Cinq parcours divergent du témoin de même source, les cinq dès l'application de la révision. Dans deux des cinq premières divergences, le retour confirme la prévision ou marque la fin du niveau. La répartition des gestes économisés entre parcours reste masquée. Le total net reste 17 gestes économisés comme en U599z, malgré une empreinte de parcours différente. Quatre substitutions coïncident avec une fin de niveau atteinte dans les deux bras. Aucune preuve de nécessité pour la victoire. Les deux mesures CPU se font sous charge variable, une seule paire ne permet pas de conclure à une accélération.
 
 Sur les 207 couples historiques et 19 ajouts, 205 modèles et 194 principes ont au moins une fonction appelée. Pour 124 couples, des fonctions distinctes interviennent dans une même décision. Cette mesure d'exécution ne démontre pas leur nécessité. Le suivi sépare les résultats masqués des diagnostics de suppléance U606 et de l'apprentissage isolé U608k. La suite de la qualification garde séparée la correction de lecture U608l. Aucun des nouveaux proposants de U608 ne participe à U607z.
+
+<a id="memoire-u609"></a>
+### U609b–c · Que reprendre quand la disposition change ?
+
+**Proposant isolé, mêmes dix admissions déjà gagnées, 110 parcours depuis le premier niveau et 8 440 commandes rejouées.** La grille, les commandes publiques et le budget suffisent au proposant. En cas d'abstention, le parcours s'arrête. [Ajouts successifs](evidence/U609b-isolated.json.gz) et [contrôles croisés](evidence/U609c-isolated.json.gz).
+
+On distingue le repère perceptif réutilisable (pas, phase, aspect du sol, indices d'acteurs, de destinations et de matériaux) et les lois de déplacement compatibles avec les expériences d'un participant. Le proposant conserve ces informations si la fin du niveau est compatible avec sa projection. Les lois s'attachent aux propriétés visibles des acteurs. Elles peuvent être remises en question. Le nouvel état est reconstruit à partir de la nouvelle image. Aucune position de joueur, combinaison réalisée ni suite de commandes n'est transmise. Si un autre occupant paraît masquer une propriété du sol, le proposant peut émettre avant le geste une attribution rivale et en contrôler les positions après celui-ci. Il remet aussi en cause la portée d'un acteur lorsqu'un contour apparaît après le changement de contrôle.
+
+| Mémoire après franchissement | Niveaux / 80 | Gestes | SS04 | SS05 | SS08 |
+|---|---:|---:|---:|---:|---:|
+| Aucune | 14 | 646 | 5 | 1 | 1 |
+| Repère perceptif seul | 16 | 757 | 7 | 1 | 1 |
+| Lois des acteurs seules | 18 | 802 | 5 | 3 | 3 |
+| Les deux | **23** | 1 054 | 7 | 6 | 3 |
+
+Pour chaque jeu, la trajectoire du premier niveau est identique dans les quatre conditions. L'interaction vaut 23 − 16 − 18 + 14 = **+3 niveaux**. Elle se concentre entièrement sur SS05. Les contributions du repère sur SS04 et des lois sur SS08 sont indépendantes dans ce contrôle. Aucune perte de niveau entre les deux extrêmes. Les 23 arrivées ont été prévues avant le dernier geste. On mesure un réemploi entre niveaux d'un même univers. Aucune démonstration de transfert indépendant et aucun nouveau jeu terminé.
+
+Le choix du moment d'enquêter reste en cause. En autorisant les deux mémoires, l'enquête prioritaire atteint 14 niveaux. L'enquête après échec du trajet en atteint 23, comme l'apprentissage pendant les trajets sans recherche dédiée. Ce dernier économise 35 gestes (1 019 contre 1 054) sur les mêmes scores individuels. Sur cette série, les 16 gestes discriminants dédiés du bras différé n'ajoutent donc aucun niveau. Le moteur tente parfois l'enquête après avoir déjà consommé l'effort nécessaire à la reprise. Le simple report ne suffit pas. Le contrôle qui retire ensemble le découpage des mesures, la révision de portée et la réattribution atteint 22 niveaux.
+
+Reproduction, `node scripts/unified/isolated-roles.mjs <sortie-b.json.gz> layers` puis `node scripts/unified/isolated-roles.mjs <sortie-c.json.gz> retention`. `node scripts/unified/role-retention.mjs` vérifie les commandes, les empreintes et le croisement sur les résultats déposés. La prochaine recherche doit restreindre uniquement les hypothèses nécessaires à chaque étape pour éviter de sélectionner arbitrairement la loi de même rang chez tous les participants.

@@ -5,9 +5,10 @@ import {move} from './scene.mjs';
 import {wins,identify} from './processes.mjs';
 import {route} from './routes.mjs';
 import {commonProbe,probeBounds} from './common-probe.mjs';
-import {RoleDynamics,registration,publicOperation,commandOf,projection,codeOf} from './role-dynamics.mjs';
+import {RoleDynamics,publicOperation,commandOf,projection,codeOf} from './role-dynamics.mjs';
+import {carry,recoverLayout,alternativeBinding,bindingReply} from './role-revision.mjs';
 
-const fields='begun missed framed constructed ambiguous limited solved plans attempted tests projected predictions clear contrasts offered used approved selected approached asked read confirmed refused eliminated fixed reopened missing ended forgotten resumed broken observed foreign contributed tentative repeated goal onPlan';
+const fields='begun missed framed constructed ambiguous limited solved plans attempted tests projected predictions clear contrasts offered used approved selected approached asked read confirmed refused eliminated fixed reopened missing ended forgotten resumed broken observed foreign contributed tentative repeated goal onPlan inherited restored rivals replaced recalibrated renewed deferred blocked explicit exposed partial';
 export const coupledCounts=()=>Object.fromEntries(fields.split(' ').map(k=>[k,0]));
 export const effort=Object.freeze({search:60000,batch:12000,tests:12288,probes:12,walks:8});
 const key=m=>JSON.stringify([identify(m.state),m.live.map(list=>list.map(codeOf)),
@@ -47,17 +48,20 @@ export class CoupledOperations{
   boundary(){
     this.seen=new Map();this.budget={...effort};
     this.begun=false;this.model=this.pending=this.plan=undefined;
+    this.image=this.menu=undefined;this.rivals=0;
   }
-  start(g){
+  start(g,prior){
     this.begun=true;
     const t=this.stats;t.begun++;
     if(!g){t.missed++;return}
-    const m=this.model=new RoleDynamics(g);
+    const {separate,calibrate}=this.options;
+    const m=this.model=new RoleDynamics(g,{prior,separate,calibrate});
+    if(prior)t.inherited+=m.live.filter((list,i)=>m.candidates[i].length>list.length).length;
     t.framed++;
     t.constructed+=m.live.reduce((n,a)=>n+a.length,0);
     if(doubtful(m))t.ambiguous++;
   }
-  resolve(menu,left,avoid){
+  investigate(menu,left,avoid){
     const m=this.model,t=this.stats,b=this.budget;
     if(doubtful(m)&&!this.options.noProbe&&b.tests>0&&b.probes>0){
       b.probes--;t.attempted++;
@@ -70,6 +74,11 @@ export class CoupledOperations{
         return {path:r.path,intent:r.status,uncertain:false};
       }
     }
+  }
+  resolve(menu,left,avoid){
+    const m=this.model,t=this.stats,b=this.budget;
+    const initial=!this.options.defer&&this.investigate(menu,left,avoid);
+    if(initial)return initial;
     for(const rules of alternatives(m.live)){
       if(!b.search||!b.walks){t.limited++;break}
       b.walks--;
@@ -79,13 +88,25 @@ export class CoupledOperations{
       if(r.cut)t.limited++;
       if(!r.path?.length)continue;
       const uncertain=doubtful(m);
-      if(uncertain)t.tentative++;else t.solved++;
+      if(uncertain){
+        t.tentative++;
+        if(this.options.defer)t.deferred++;
+      }else t.solved++;
       return {path:r.path.map(x=>x.command),intent:'plan',uncertain};
+    }
+    if(this.options.defer&&doubtful(m)){
+      t.blocked++;
+      return this.investigate(menu,left,avoid);
     }
   }
   propose(s,menu,left){
     if(!Number.isSafeInteger(left)||left<=0)return;
-    if(!this.begun)this.start(registration(s,menu));
+    if(!this.begun){
+      const {g,prior,recalled}=recoverLayout(s,menu,this.record,this.options);
+      if(recalled)this.stats.restored++;
+      this.start(g,prior);
+    }
+    if(this.options.rebind){this.image=s;this.menu=menu}
     const m=this.model,t=this.stats;
     if(!m||wins(m.g,m.state))return;
     const avoid=this.seen.get(key(m));
@@ -120,7 +141,9 @@ export class CoupledOperations{
     const op=publicOperation(m.g,m.state,c);
     if(op==null)return;
     const forecast=m.forecast(m.state,op);
-    this.pending={c,forecast};
+    const rival=this.options.rebind&&this.rivals<4&&alternativeBinding(this.image,this.menu,m,op,this.options);
+    if(rival){this.rivals++;t.rivals++}
+    this.pending={c,forecast,rival};
     t.predictions++;
     if(forecast.local.status==='contrast')t.contrasts++;else t.clear++;
     return {ref,op,role:m.state.turn,hypotheses:forecast.models.length,
@@ -132,27 +155,38 @@ export class CoupledOperations{
     return !!r&&possible(trial.forecast,r.state);
   }
   observe(s,n,c,credit,trial){
-    const m=this.model,t=this.stats;
+    let m=this.model;
+    const t=this.stats;
     if(!m)return;
     const pending=this.pending;
     this.pending=undefined;
-    const forecast=pending?.forecast;
+    let forecast=pending?.forecast;
     const op=forecast?.op;
     const selected=!!trial&&op!=null&&op===trial.forecast.op;
     if(trial)t.used++;
     if(selected){
       t.selected++;
-      if(trial.proof.phase==='experiment')t.asked++;
+      if(trial.proof.phase==='experiment'){
+        t.asked++;
+        if(this.plan?.intent==='test')t.explicit++;
+      }
       if(trial.proof.phase==='approach')t.approached++;
     }
     if(credit){
       t.ended++;
       if(selected)t.goal++;
       if(selected&&trial.terminal)t.onPlan++;
+      if(this.options.carry&&forecast&&planned(forecast).some(state=>wins(m.g,state)))this.record=carry(m);
       this.boundary();
       return {ok:true};
     }
-    const read=m.read(n,pending?.c.p?s.rows:undefined);
+    let read=m.read(n,pending?.c.p?s.rows:undefined);
+    const rival=!read&&bindingReply(pending?.rival,n);
+    if(rival){
+      this.model=m=rival.model;
+      read=rival.observation;forecast=rival.forecast;
+      t.replaced++;
+    }
     if(!read){t.missing++;this.model=this.plan=undefined;return {ok:false}}
     const role=m.state.turn,before=key(m);
     const result=m.receive(forecast,read);
@@ -160,13 +194,17 @@ export class CoupledOperations{
     if(!selected)t.foreign++;
     if(result.explained)t.confirmed++;else t.refused++;
     if(result.tested)t.read++;
+    if(result.concurrent)t.recalibrated++;
+    if(result.scope)t.renewed++;
+    if(result.revealed)t.exposed+=result.revealed;
+    if(result.invalid&&result.left<result.prior&&!result.explained)t.partial++;
     if(result.status==='reopened')t.reopened++;
     else if(result.left<result.prior){
       t.eliminated+=result.prior-result.left;
       if(result.left===1)t.fixed++;
       if(!selected)t.contributed++;
     }
-    if(this.options.forget&&move(op)){
+    if(this.options.forget&&move(op)&&!result.scope){
       m.live[role]=forecast.models;
       t.forgotten++;
     }
@@ -174,7 +212,7 @@ export class CoupledOperations{
       if(!this.seen.has(before))this.seen.set(before,new Set());
       this.seen.get(before).add(op);
     }
-    const accepted=!!selected&&result.explained&&!trial.terminal;
+    const accepted=!!selected&&!rival&&result.explained&&!trial.terminal;
     if(accepted)t.approved++;
     const progress=accepted&&trial.future&&!result.revealed&&!result.revised&&result.status!=='reopened'
       &&this.plan?.path.length>1;
@@ -184,6 +222,7 @@ export class CoupledOperations{
       if(this.plan?.path.length>1)t.broken++;
       this.plan=undefined;
     }
-    return {ok:accepted,roleTest:result.status,remaining:result.left};
+    if(this.options.rebind)this.image=n;
+    return {ok:accepted,roleTest:result.status,remaining:result.left,...rival&&{rebound:true}};
   }
 }

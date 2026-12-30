@@ -19,6 +19,23 @@ export const controls={
   activeLearning:{}
 };
 
+const layers={
+  direct: {noProbe:true},
+  defer: {defer:true},
+  separate: {defer:true,separate:true},
+  calibrate: {defer:true,separate:true,calibrate:true},
+  rebind: {defer:true,separate:true,calibrate:true,rebind:true},
+  carry: {defer:true,separate:true,calibrate:true,rebind:true,carry:true}
+};
+const retention={
+  layout: {defer:true,separate:true,calibrate:true,rebind:true,carry:true,freshLaws:true},
+  laws: {defer:true,separate:true,calibrate:true,rebind:true,carry:true,freshLayout:true},
+  silent: {defer:true,separate:true,calibrate:true,rebind:true,carry:true,noProbe:true},
+  urgent: {defer:false,separate:true,calibrate:true,rebind:true,carry:true},
+  plain: {defer:true,separate:false,calibrate:false,rebind:false,carry:true,noProbe:true}
+};
+export const studies={controls,layers,retention};
+
 export async function isolate(code,options){
   assert(cohort.includes(code));
   const {levels,budgets}=game.get(code);
@@ -79,7 +96,8 @@ export async function block(variants=controls,roster=cohort){
     roster,summaries};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
-  const [target]=process.argv.slice(2);
-  const result=await block();
+  const [target,study='controls']=process.argv.slice(2);
+  assert(Object.hasOwn(studies,study));
+  const result=await block(studies[study]);
   if(target)save(target,result);
 }

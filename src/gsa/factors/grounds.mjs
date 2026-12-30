@@ -41,6 +41,13 @@ export function* surveys(s,knowledge,known){
     }
   }
 }
+export function remember(g){
+  const {m:{stride,phase},floor,tones,goal,ink,signal,border}=g;
+  const q=g.frame.outline;
+  return {d:stride,phase,floor,tones,goal,cargo:ink,signal,border,
+    ...q&&{outline:{tone:q.tone,radius:q.radius}}};
+}
+
 export function survey(s,knowledge,known){
   return [...surveys(s,knowledge,known)].sort((a,b)=>b.fit-a.fit)[0];
 }

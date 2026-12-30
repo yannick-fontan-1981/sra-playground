@@ -27,7 +27,7 @@ import {prefixCounts} from './plan-prefix.mjs';
 import {preserveSuffix} from './condition-validation.mjs';
 import {RelationStudy,differentConditions} from './relation-study.mjs';
 import {siteCounts} from './vacant-sites.mjs';
-import {survey,skeleton} from './grounds.mjs';
+import {survey,skeleton,remember} from './grounds.mjs';
 import {terrain} from './terrain.mjs';
 import {mechanisms} from './relativity.mjs';
 import {retrospective,challenge,transition,identify,wins,indexWorld,configure,compare} from './processes.mjs';
@@ -50,12 +50,6 @@ export function fromView(f,menu,roles,memory={},flags={}){
 }
 
 const mechanics=s=>s.crates.concat(s.threats,s.mirrors);
-function remember(g){
-  const {m:{stride,phase},floor,tones,goal,ink,signal,border}=g;
-  const q=g.frame.outline;
-  return {d:stride,phase,floor,tones,goal,cargo:ink,signal,border,
-    ...q&&{outline:{tone:q.tone,radius:q.radius}}};
-}
 // Work in the local frame of the currently selected body. Another
 // actor can itself be a passenger of this intervention.
 const passengers=(s,j)=>mechanics(s).concat(s.agents.filter((_,i)=>i!==j),s.bridges);

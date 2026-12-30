@@ -3,8 +3,8 @@
 // remembered contact law or other planner's prediction is an input.
 import {instrument,answer,memberships} from './common-probe.mjs';
 import {mechanisms} from './relativity.mjs';
-import {transition,identify,compare,configure,indexWorld} from './processes.mjs';
-import {readOccupants,uncover,receiveFaces} from './disclosures.mjs';
+import {transition,identify,compare,configure,indexWorld,challenge} from './processes.mjs';
+import {readOccupants,uncover,receiveFaces,simultaneous} from './disclosures.mjs';
 import {Connections} from './cohorts.mjs';
 import {survey,skeleton} from './grounds.mjs';
 import {terrain} from './terrain.mjs';
@@ -84,8 +84,8 @@ function conditional(g,connections){
 }
 
 export class RoleDynamics{
-  constructor(g,{strict=false,connections=new Connections([]),prior,separate=false}={}){
-    this.separate=separate;
+  constructor(g,{strict=false,connections=new Connections([]),prior,separate=false,calibrate=false}={}){
+    this.separate=separate;this.calibrate=calibrate;
     this.g=g;this.state=g.base;this.version=0;this.strict=strict;
     this.connections=connections;
     this.candidates=g.tones.map((_,i)=>couplings(g,i));
@@ -149,7 +149,24 @@ export class RoleDynamics{
     result.revised=g.relation.op!==law.op;
     configure(g,s,law);
     this.state=s;
-    receiveFaces(g,observed.faces);
+    const prior=receiveFaces(g,observed.faces);
+    if(this.calibrate){
+      const previous=g.simultaneous;
+      if(forecast?.op===5&&!result.explained)challenge(g,old,s,prior);
+      if(!g.simultaneous&&observed.map&&simultaneous(g,observed))g.simultaneous=true;
+      if(g.simultaneous!==previous){result.revised=true;result.concurrent=true}
+      // An outline might become visible only after a change of control.
+      if(observed.outline){
+        const i=s.turn,tone=g.tones[i],size=observed.outline.radius;
+        (g.outlines??=new Map()).set(tone,observed.outline);
+        if((g.areas?.get(tone)??(i===g.base.turn?g.range:0))!==size){
+          (g.areas??=new Map()).set(tone,size);
+          this.candidates[i]=couplings(g,i);
+          this.live[i]=this.candidates[i];
+          result.scope=true;result.revised=true;
+        }
+      }
+    }
     return result;
   }
   read(n,prior){return n&&readOccupants(this.g,n,prior)}
