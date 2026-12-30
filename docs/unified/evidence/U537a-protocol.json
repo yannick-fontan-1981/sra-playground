@@ -1,0 +1,10 @@
+{
+  "phase": "U537",
+  "question": "Can a short list profit from combining precomputed operators and a newly observed regular effect by retaining what is known and opening only the differences?",
+  "design": [
+    "Same source and donor exclusions as U536. Exploratory development after seeing U536. No new game data. Score all 4,104 and 1,720 regular changes, and the fixed set of 1,707 regular outcomes absent from the starting whole predictions. The outcome, the journey and the score are held back until every distribution is prepared.",
+    "Static operator = divide the regular effect into the six U533 types and systematically recombine them while treating nonregular effects as separate. Local evidence = when the previous action and current option have the same public kind, keep the previous measurable effect as a possible template. Compare absent, once, half the regular probability mass, and equal weight to the full donor set. Include prior-only, permuted, single-predicate and no-family controls. A local response is imaginary for the new action, not already known.",
+    "For all four cells with and without family composition and local evidence, retain at most two guaranteed slots in the hybrid selector. First keep the earlier observation if used. Then keep the most frequent whole offer, resolving ties by original stable donor order. Rank remaining slots conditionally on the available blocks. Also score the original ranking without prior reservations. Report incremental contributions, their interaction, rank sensitivity, a control including the first donor prediction instead of the real local observation, exact matches, and hypotheses for which the correct response depends on observed facts not contained in the original proposals.",
+    "Record CPU for candidate construction separately from blind selection and checking. Cap short lists at 24 and long lists at 720. Compare success of first 1, 4, 16, 24 and 720 signatures. No application to decisions justified by inclusion alone."
+  ]
+}

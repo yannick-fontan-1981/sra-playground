@@ -16080,3 +16080,51 @@ Les 199 premières étapes sont identiques au témoin sans intervention. Au cinq
 | Avec acquis transmis puis corrigé en continu | 223 | 61 | 454 | 2 et 3 | 16 645 | 4 051 |
 
 Trois essais rejetés, aucun nouveau jeu admissible. Les gains de deux niveaux coexistent avec une perte d'un jeu. Le calcul compare des trajectoires qui divergent dès les premières interventions. Un choix imité peut avoir servi un objectif que l'imitateur ignore. Conserver U447z. Les verdicts agrégés n'ouvrent aucun dossier individuel d'échec.
+
+<a id="melange-statique-dynamique"></a>
+## U536 et U537 · Que préparer à l'avance et que fabriquer pendant la partie ?
+
+**Décision de conception.** Préparer les façons de faire varier une loi et les critères de vérification. Construire les hypothèses locales à partir du dernier changement observé, en demandant de quelle partie la suite pourrait dépendre. **Distinguer une place dans la liste des idées et le droit de prendre la décision.** Le simple fait d'avoir observé quelque chose de très semblable ne donne pas ce droit.
+
+### U536 · À quelle échelle recombiner ?
+
+[Protocole](evidence/U536a-protocol.json) · [Calcul des possibilités](../../src/gsa/factors/compose-consequences.mjs) · [Comparateur](../../scripts/unified/combine-consequences.mjs) · [Tests](../../tests/unified/compose-consequences.test.mjs) · [Bilan](evidence/U536b-combination.json) · [Détail](evidence/U536b-combination.json.gz)
+
+Dans les 478 situations de U534, prévoir la description de l'effet de chacune des **4 104 autres actions** avant d'en consulter le résultat. Un point si la liste des hypothèses contient exactement les propriétés symboliques de la réponse. À la frontière de la liste, répartir le point parmi les ex æquo en proportion des places restantes. Pas de point pour une ressemblance partielle. Il s'agit de la description U526, qui laisse de côté la géométrie précise, les identités et les rapports entre plusieurs effets. Les 1 720 changements visibles ordinaires dans 50 univers sont isolés à la notation. Les autres réponses, notamment les crédits et fins, restent indivisibles. Source de développement antérieure à cette question, exclusions U28. Aucun échec du panel masqué.
+
+**Façon de produire les variations.** Utiliser jusqu'à 24 analogies par menu. Un effet visible ordinaire est décomposé selon les six familles U533. Demander ce que prédirait une explication qui emprunte chaque partie à une analogie différente. Le coût du produit complet peut exploser. Classer les combinaisons par produit des fréquences marginales conditionnelles à la visibilité, avec la fréquence initiale de la classe de réponse. Regrouper les poids identiques et arrêter l'extension d'un préfixe si suffisamment de préfixes strictement meilleurs peuvent encore prendre toutes les mêmes suites. Le rang et la taille des égalités sont vérifiés par énumération sur des petits domaines. Un test traite 2³⁰ possibilités sans énumérer un milliard d'états. Le contrôle permuté redistribue les propriétés en conservant les tailles des groupes.
+
+| Description exacte sur les 1 720 changements | 24 places | 720 places | Représentable sans limite de rang |
+| --- | ---: | ---: | ---: |
+| Réponses entières des analogues | 13 | 13 | 13 |
+| Regroupement permuté | 24,64 | 165,05 | 275 |
+| Chaque propriété indépendamment | 21,59 | 234,11 | 1 174 |
+| Familles de sens U533 | **28,99** | **255,78** | 383 |
+| Ajouter une fois la réponse précédente de même famille de gestes, entière | 100,96 | 101 | 101 |
+| Même ajout, puis recombiner selon U533 | 71,18 | 383,12 | 569 |
+
+**Ce que davantage de variantes ne répare pas.** Parmi les 1 707 réponses physiques inconnues, 19 n'ont pas d'analogue actif et 437 nécessitent une propriété absente des offres actives. Dans 90 cas une propriété que tous les analogues actifs jugent nécessaire devrait disparaître. Pour 791 autres, il faut ouvrir une dépendance interne à un bloc. Les 370 restants sont réalisables par recombinaison des blocs, dont 238 totalement dans les 720 premières places, 13 à la frontière et 119 au-delà. Les propriétés indépendantes couvrent beaucoup plus de possibilités avec une sélection plus difficile. La combinaison naïve de la recombinaison et de la dernière réponse donne une interaction de −45,77 à 24 places et +39,34 à 720.
+
+### U537 · Préserver une hypothèse locale et ouvrir ses différences
+
+[Protocole](evidence/U537a-protocol.json) · [Production des alternatives](../../src/gsa/factors/conserve-consequences.mjs) · [Comparaison croisée](../../scripts/unified/conserve-consequences.mjs) · [Tests](../../tests/unified/conserve-consequences.test.mjs) · [Bilan](evidence/U537b-template.json) · [Détail et huit exemples](evidence/U537b-template.json.gz)
+
+**Exemple calculé.** La commande précédente a fait apparaître davantage de parties et de classes. Imaginer que, pour une autre commande, ces deux quantités diminuent ensemble tandis que les autres indices de déplacement et de contact restent les mêmes. Dans le premier exemple, le résultat entier est absent des analogies. La réponse antérieure seule ne le contient pas non plus. Une hypothèse qui conserve une partie de la dernière observation et remplace un groupe de conclusions le met dans la liste de 24. C'est le type d'invention à rechercher quand le modèle local est partiellement adéquat.
+
+Le facteur préparé autorise la recombinaison par familles. Le facteur local ajoute la réponse précédente quand la famille de geste est la même, avec le poids des exemples actifs réunis, au minimum un. Au plus deux places sont réservées aux réponses entières, d'abord la locale quand elle est admise, puis la plus fréquente des analogies. Éliminer les doublons. **Ce test porte sur la génération de réponses**, sans choix de geste. Le calcul sans donnée locale lie déjà des exemples à la situation courante. Le contraste « préparé » désigne l'opérateur fixé avant la lecture de la dernière réponse et ne signifie pas un pilote dépourvu d'activité en ligne.
+
+| 1 720 changements ordinaires | 1 place | 4 places | 24 places | 720 places |
+| --- | ---: | ---: | ---: | ---: |
+| Analogies entières | 0 | 4,18 | 13 | 13 |
+| Recombinaison préparée | 0 | 7,03 | 28,79 | 255,78 |
+| Expérience locale entière | 90 | 92,81 | 100,96 | 101 |
+| Recombinaison et expérience locale | 90 | 107,86 | **210,59** | **449,48** |
+| Même mélange avec groupes permutés | 90 | 100 | 145,94 | 321,68 |
+| Même mélange avec chaque propriété indépendante | 90 | 102,56 | 156,38 | 435,34 |
+| Remplacer l'observation par l'exemple du premier donneur de même canal | 0 | 7,69 | 23,36 | 221,24 |
+
+**Attribution à 24 places.** L'interaction est de +93,84 points, positive dans 33 univers, négative dans quatre, +84,84 sans le meilleur. Face aux analogies entières, 205,03 gains et 7,44 pertes. Le score sans réservation est de 210,21. Avec un seul exemplaire local et la réservation, il est de 115,31. Préserver davantage les parties de l'observation dans le classement a ici beaucoup plus d'effet que réserver deux places. Prendre le poids de tous les analogues donne 216,21 à 24 et 447,67 à 720. On n'en déduit aucun dosage universel. Sur 456 cas où au moins un indice de la réponse manque aux analogues, le score du mélange n'est que de 32,01 à 24 places.
+
+**Limite de décision.** Sur les 4 104 actions, les analogies entières avec réservation de leur réponse la plus fréquente obtiennent 2 322 points au premier rang. Le mélange qui réserve ce rang à la dernière observation quand elle est admissible tombe à 1 586. Sans réservation il atteint 2 337 contre 2 346 pour la recombinaison sans observation locale. Les premières places favorisent souvent l'absence d'effet. À 24 places, les scores avec réservation sont respectivement 2 360, 2 557,59 et 2 375,79 pour les analogies, le mélange et la recombinaison. Plus d'une réponse exacte sur deux reste hors des 720 premières propositions pour les effets visibles ordinaires. Les exercices réutilisent le même corpus. Le second a été conçu à partir des résultats du premier. Les 380 tests ciblés couvrent le calcul, les protections et les autres expériences de la série. Aucune nouvelle victoire n'est comptée.
+
+**Prochain critère.** Vérifier quelle partie de la réponse imaginée tranche entre deux futures décisions. Conserver explicitement l'hypothèse d'absence de changement, la fin et les désaccords de prévision. Une transformation des circonstances devrait aussi transformer ce qui rendrait sa prévision réfutable, comme lorsque l'un des participants prévus en cache un autre [sur DC22](#enrichir-le-raisonnement).
