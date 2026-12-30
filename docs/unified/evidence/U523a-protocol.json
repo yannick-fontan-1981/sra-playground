@@ -1,0 +1,11 @@
+{
+  "phase": "U523",
+  "question": "Can a finding change the choice of a DIFFERENT action? When an observed response matches no predicted table, can we change only the part of a rule that failed?",
+  "scope": "Same family of finite, public symbolic exercises as U522, with a stronger separation of question and application. No new claim of independent transfer. No reuse of the tested action on the separated task. Recompute the actual eligibility after removing the probe, including the possibility that no action works.",
+  "comparisons": [
+    "Audit repeated use of the probe among the U522 ordinary, pair and decision strategies. Distinguish confirming the just observed response, a positive prediction for another input and rejection of all proposed means.",
+    "Create disjoint sets of probes and possible continuations before the holdout result is available. Use every single possible reserved probe for the test of reading a result. To compare choice of probe with the same action set after measurement, also partition the inputs into probes and continuations by alternating positions, in both orientations. Discard empty halves. Do not exploit the answer to the probe to generate the need. Generate needs from continuation cells belonging to the known laws.",
+    "With a common available continuation try it immediately. Otherwise choose an investigation based on ordinary interest, incompatibility or decision coverage. Score direct intersection, the common fallback on lack of consensus, voting after an observation, and corrections when no predicted response matches: retain possible worlds agreeing on the particular permission, use the most similar answer in terms of changed properties, or retain the agreeing worlds before comparing the residual properties. Keep an unexpected effect separate from a known answer, and re-evaluate false declarations that no offered means can work.",
+    "Validate the response reader by changing only the withheld answer for evaluation, and check the same prior and same inquiry for any such response. Report the denominator including cases without a discriminating hypothesis. Interpreters with two or more distinct known tables can still be observationally identical on the allotted probe set. Use a strict access boundary between probe and commitment columns."
+  ]
+}

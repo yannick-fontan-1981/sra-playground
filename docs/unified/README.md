@@ -15836,3 +15836,27 @@ Reprendre les lois avec des réponses définies partout et réserver à l'examin
 Toute réponse inconnue ou absence de choix commun laisse la décision ouverte avant secours. Le secours prend le geste ou le constat soutenu par le plus grand nombre de lois initiales, les égalités suivent l'ordre du menu. Avec ce secours fixe, la priorité aux paires incompatibles apporte 485 décisions et en perd 175, **+310** sur l'enquête initiale. 35 fiches progressent, dix reculent, le gain reste de 242 en écartant la meilleure fiche. Le solde des gestes positifs corrects passe de 5 290 à 5 409, soit **+119**. Les autres gains nets viennent de constats négatifs. Dans 5 969 cas cette enquête reçoit une réponse absente de son catalogue.
 
 **Ce qui est acquis.** On peut engendrer un intérêt hypothétique à partir des effets imaginables puis en faire dépendre le choix d'une expérience. L'avantage subsiste dans ce calcul malgré une loi manquante. Le retrait sert à éprouver le procédé, l'enrichissement consiste à ajouter les conditions et leurs conséquences sur le choix. L'exercice autorise la réutilisation de l'action testée et suppose le retour gratuit au départ. Il faut en contrôler l'effet et le coût avant une décision réelle.
+
+<a id="action-differente"></a>
+### U523 · Qu'apprend-on pour une autre action ?
+
+[Protocole](evidence/U523a-protocol.json) · [Lecture d'une surprise](../../src/gsa/factors/unexpected-reading.mjs) · [Séparation](../../scripts/unified/separate-probe.mjs) · [Tests](../../tests/unified/unexpected-reading.test.mjs) · [Bilan](evidence/U523b-separated.json) · [Détail par fiche](evidence/U523b-separated.json.gz)
+
+**Un avantage de U522 à circonscrire.** Sur les 4 276 propositions positives de la couverture directe avant secours, 3 248 réutilisent l'action testée. Elles sont toutes correctes. Les 1 028 autres le sont 780 fois. La méthode d'origine reprend le test 2 307 fois et réussit 726 des 980 autres choix. La majorité de l'écart vient de la reconnaissance d'une action qu'on vient de réussir.
+
+**Renforcer l'exigence.** Partager les entrées en deux groupes avant l'invention des intentions. Réserver une moitié aux expériences et l'autre aux moyens d'agir, alterner les deux sens. La loi réellement en vigueur reste réservée à l'examinateur. Les modèles connus ne proposent une intention qu'à partir de la moitié destinée aux actions. La réponse à l'expérience ne peut donc jamais servir elle-même de solution. Sur 31 958 situations ainsi formées, 10 950 accords immédiats dont 9 882 exacts. Comparer sur les 21 008 autres, dont 9 784 ayant au moins une possibilité réelle.
+
+| Réponse après l'expérience, même critère dans chaque colonne | Enquête d'origine | Priorité aux paires incompatibles | Priorité à la décision commune |
+| --- | ---: | ---: | ---: |
+| Majorité avant l'expérience | 15 752 | 15 752 | 15 752 |
+| Accord unanime après mesure, sinon majorité initiale | 16 132 | 16 184 | 16 192 |
+| Majorité des explications compatibles, sinon majorité initiale | 16 030 | 16 196 | 16 251 |
+| En cas de surprise, conserver le même verdict sur la condition | 16 531 | 16 728 | 16 777 |
+| En cas de surprise, minimiser les différences de propriétés | 16 565 | 16 774 | 16 826 |
+| En cas de surprise, conserver le verdict puis comparer les propriétés | 16 840 | 17 051 | **17 099** |
+
+**Distinguer les deux élargissements.** À lecture combinée identique, le choix de l'expérience apporte 259 décisions justes, dont 169 gestes positifs, avec 28 fiches en gain et neuf en perte. À expérience identique, sur les 7 578 réponses inconnues de la dernière colonne, la majorité initiale donne 2 026 gestes et 3 966 constats d'absence corrects. La dernière lecture en donne 2 406 et 4 434, soit **+848** au total, 37 fiches en gain et onze en perte. La réponse reste inconnue même quand son utilité a été prévue. Il subsiste 335 gestes incorrects et 403 occasions manquées dans ce sous-ensemble.
+
+**Épreuve sans choix de question.** Réserver à tour de rôle chaque entrée seule comme expérience et laisser toutes les autres comme moyens d'agir. Sur 106 566 cas sans accord préalable, 20 340 réponses inconnues. Pour celles-ci le même changement de lecture donne +1 731, 52 fiches en gain et seize en perte. En changeant aussi le traitement des réponses connues, le bilan global est +1 371, 41 fiches en gain et **45 en perte**. La révision n'a donc pas vocation à remplacer indistinctement les décisions déjà justifiées.
+
+Les essais ont des lois et des entrées en commun. Revenir au départ est gratuit. La possibilité de faire varier une hypothèse sur l'effet tout en préservant une hypothèse sur son usage mérite une vérification sur des décisions réelles. Le résultat n'ajoute aucune victoire native.
