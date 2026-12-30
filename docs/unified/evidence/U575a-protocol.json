@@ -1,0 +1,19 @@
+{
+  "from": "733e2995aa936f677091744905b550192b1a6846",
+  "question": "Un déplacement refusé contredit-il un essai particulier ou un accès du participant par des approches différentes ?",
+  "generation": "Comparer une interdiction locale et une propriété d’une destination pour le même participant. Exiger que la seconde rejoue tout le passé. L’envisager seulement si la suite projetée peut les départager.",
+  "alternatives": [
+    "Conserver la suite sous la première interprétation",
+    "Trouver un trajet compatible avec les deux",
+    "Lire le premier effet discriminant sur le trajet et prévoir les deux reprises, retour et approche compris"
+  ],
+  "limits": "Même enveloppe par replanification. Réutiliser la borne du problème relâché antérieur uniquement si la nouvelle loi ajoute des contraintes. Un échec ne prouve aucune loi.",
+  "control": [
+    "Référence U447z et U573",
+    "Passif identique au témoin U573",
+    "Arbitrage sur les deux interprétations",
+    "Retrait de la lecture",
+    "Une hypothèse plus large seule, avec historique"
+  ],
+  "evidence": "Réserves de développement, deux diagnostics ouverts seulement avant admission. Évaluer le déplacement, son coût et les erreurs suivantes, puis le bilan masqué séparément. Aucune attribution à une loi non discriminée."
+}
