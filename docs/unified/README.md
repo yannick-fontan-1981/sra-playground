@@ -16961,3 +16961,24 @@ Pour chaque intervalle examiné, la question que construit le pilote est de savo
 Les adaptateurs apportent chacun leur propre transition, critère final et identification d'état. Le pilote quitte la recherche si le plan de départ est périmé ou si une de ses opérations est un essai. Au plus six plans examinés par niveau, 4 096 projections et 2 048 propositions par recherche. Une réinitialisation ne rend pas ce crédit. Deux appels dans une même prévision réutilisent les projections. L'horizon est de 192 gestes. Les trois reprises éventuelles doivent toutes raccourcir le plan. Le but présenté par l'adaptateur reste une hypothèse. La capacité à en inventer un quand aucune suite n'est disponible demeure à étudier.
 
 Éditions expérimentales issues de U447z, suffixes `returnquiet` (sans intervention), `returnstate` (identité exigée), `returnomit` (omission seule), `returneffect` (condition fonctionnelle). `returncontrast` permet la comparaison avec U575. Le pilote par défaut ne change pas. 625 tests connexes et neuf contrôles ciblés passent avant la réserve. Ils incluent une dette tardive et une préparation dont le seul rôle est temporel. Aucune victoire nouvelle n'en découle.
+
+<a id="comparaison-u573"></a>
+### U573y · Premier verdict masqué de la reprise révisable
+
+[Comparaison sur les 138 jeux](evidence/U573y-verdict.json) · [Témoin reproduit](evidence/U573z-verdict.json). La branche expérimentale `needrenew` figée sur 722e08415 conserve exactement les scores de U447z sur chaque titre. 62 jeux sur 138, 455 niveaux sur 931. Aucune perte, aucun gain, 16 548 gestes au lieu de 16 541 avec 27 annulations et cinq réinitialisations. Rejeu natif complet. Le chronométrage du passage actif inclut la mesure des appels et la charge varie pendant les passages. Pas d'inférence de vitesse par comparaison directe des durées.
+
+Onze demandes, quatre reprises, sept invalidations, deux réexamens au retour et un changement de plan. Le total des développements 168 499 et celui du travail auxiliaire 790 488 sont déjà atteints par le diagnostic M0R0. L'acquisition d'un moyen de reprise est vérifiée dans le contexte exposé. Le gain indépendant reste à établir, 0/10 nouvelle réussite recevable. La procédure d'admission ne reçoit aucun nouveau titre. Les 138 résultats agrégés gardent le statut de panel historique.
+
+<a id="reserve-u576"></a>
+### U576f · Contrôle indépendant de la condition de reprise
+
+[Simulateur de référence](../../scripts/unified/resumption-reserve.mjs) · [Mesures et empreintes](evidence/U576f-reserve.json). Reproduire par `node scripts/unified/resumption-reserve.mjs`. Sur 512 graphes des quatre graines réservées, comparer à une énumération directe des mots obtenus par un remplacement unique. Vérifier chaque transition de chaque modification retenue, y compris après plusieurs remplacements.
+
+| Condition pour reprendre | Moyens autorisés | Parcours raccourcis | Longueur cumulée | Projections du pilote |
+|---|---|---:|---:|---:|
+| Même état | Omission | 0 | 3 027 | 3 027 |
+| Même état | Avec substitutions | 440 | 1 547 | 9 757 |
+| Même effet final | Omission | 367 | 1 674 | 6 207 |
+| Même effet final | Avec substitutions | 455 | 1 291 | 7 780 |
+
+Le premier contrôle a été ajouté après la première mesure pour compléter le croisement. Son zéro découle de la construction sans répétition des états d'origine. Les 455 options trouvées sur 512 correspondent aux 455 possibilités recensées par énumération. Les 57 autres conservent le plan initial. Aucun dépassement, maximum 48 projections et 585 propositions dans le traitement complet. La réduction du nombre de gestes est fortement redondante entre les deux moyens. L'énumération valide l'existence d'un raccourci, sans exiger le plus court. Aucun de ces graphes ne vaut victoire native. La qualification sur les admissions est distincte.
