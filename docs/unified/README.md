@@ -17314,3 +17314,21 @@ Les trois derniers jeux du tableau ont été réservés pour cette comparaison a
 **Premier essai ouvert.** Sous la même suspension de nomination que U588, DNOI revient à 6/6 en 59 gestes, dont 53 différents du premier choix restant. Les six objectifs sont atteints. Les neuf prévisions de valeur incorrectes restent comptées. Malgré le même nombre de gestes que le pilote intact, les observations diffèrent après 46 gestes. FT09 reste à 0/6 en neuf gestes. Les 68 gestes sont rejoués. Les relations géométriques de base étaient déjà programmées, et leur emploi reste accessible lorsque la nomination est suspendue. Il s'agit d'une reconstruction par une seconde procédure à partir d'un acquis commun. Aucune victoire inédite.
 
 Geler avant la comparaison à six conditions. Sur cette révision, `node scripts/unified/cohort-diagnostic.mjs <répertoire-vide> <résultat.json.gz> docs/unified/evidence/U589a-arms.json --run` reproduit les essais sur les cinq admissions. Les trois cas réservés de U588 font désormais tous partie du développement.
+
+<a id="portee-resultats-u589"></a>
+### U589m · Comparaison à source et budgets constants
+
+[Décisions et vérifications](evidence/U589m-diagnostic.json.gz) · [Source du pilote](https://github.com/yannick-fontan-1981/sra-playground/commit/1dd8a2a8ef36e8e1c905f1ae74d3bf3447ba678d).
+
+| Condition | DNOI | FT09 | RLAI | RSRV | SYME | Niveaux | Gestes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Témoin intact | 6 | 6 | 6 | 6 | 6 | 30 | 246 |
+| Nomination suspendue | 0 | 0 | 3 | 1 | 0 | 4 | 432 |
+| Suspension et observation passive | 0 | 0 | 3 | 1 | 0 | 4 | 432 |
+| Suspension et première intervention | 0 | 0 | 3 | 1 | 0 | 4 | 432 |
+| Suspension et poursuite conditionnelle | 6 | 0 | 3 | 1 | 4 | 14 | 455 |
+| Portefeuille intact et poursuite autorisée | 6 | 6 | 6 | 6 | 6 | 30 | 246 |
+
+2 243 gestes vérifiés. Les 728 tests ciblés passent. En situation dégradée, la nouvelle procédure récupère dix niveaux en 23 gestes supplémentaires par rapport au retrait et rend à DNOI sa résolution complète. Elle intervient sur 53 gestes de DNOI et 45 de SYME. Aucun niveau perdu face au retrait. Par rapport à U588, RLAI retrouve ses deux niveaux, tandis que les trois niveaux gagnés sans effet prédit sur RSRV disparaissent. Conserver les deux hypothèses à l'étude. Dans le portefeuille intact, les cinq trajectoires demeurent identiques et le nouveau mécanisme ne décide d'aucun geste.
+
+**Limite.** Une série de corrections préservant les autres membres ne sait pas encore quoi faire si une même opération touche plusieurs variables, ou si l'indication de l'état attendu est portée par un autre ensemble d'objets. Réutiliser d'abord les connaissances existantes sur la portée des opérations et la lecture des exemples. Ne pas confondre une nouvelle combinaison et l'acquisition autonome de ses ingrédients. Bilan de nouvelles réussites sur ce diagnostic, zéro.
