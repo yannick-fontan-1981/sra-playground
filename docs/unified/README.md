@@ -6,7 +6,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
 
-**Dernière évaluation vérifiée U592z** · 62/138 jeux, 455/931 niveaux, 16 493 commandes dont 27 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+**Dernière évaluation vérifiée U593z** · 62/138 jeux, 455/931 niveaux, 16 493 commandes dont 27 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
 | Lot | Preuve acquise | Question encore ouverte |
 |---|---|---|
@@ -25,6 +25,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U587z](evidence/U587z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 3 555,533 | 0 |
 | [U591z](evidence/U591z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 3 655,312 | 0 |
 | [U592z](evidence/U592z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 2 940,002 | 0 |
+| [U593z](evidence/U593z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 2 303,23 | 0 |
 
 Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
 
@@ -17611,3 +17612,10 @@ Sur [la révision commune de mesure](https://github.com/yannick-fontan-1981/sra-
 Le premier blocage des 34 commandes intactes est la protection de la méthode habituelle, avec un inventaire nominal présent. Sur les quatre parcours sans initiative, 42 commandes précèdent une lecture offerte alors qu'une lecture disjointe attend une première mesure. Des 130 calculs autorisés, 70 ne construisent pas de candidat, deux coïncident avec la commande déjà prévue et 58 prennent la main. Ces 72 absences d'activation se retrouvent à l'identique sur les deux palettes du même jeu. Les occurrences ne sont donc pas des transferts indépendants. Le partenaire AC peut maintenant comparer la valeur d'une mesure précoce à celle déjà conservée par `updateSigns`.
 
 Reproduire depuis le répertoire de développement ayant servi à U593g et U593i, avec `node scripts/unified/assignment-gates.mjs <racine> <sortie.json.gz>`, puis avec l'argument final `retainedWait`. La comparaison porte sur l'apprentissage possible au moment du geste. Aucun gain de score ne peut en être déduit.
+
+<a id="signes-natifs-u593"></a>
+### U593z · Quatre prévisions confirmées, aucune résolution supplémentaire
+
+Le [passage fermé](evidence/U593z-verdict.json) sur [29d58144a](https://github.com/yannick-fontan-1981/sra-playground/commit/29d58144aecca991f7ac6e7097d2a57bd7590d22) retrouve 62/138 jeux, 455/931 niveaux et les 138 mêmes scores que U447z. Les 16 493 commandes, dont 27 annulations et 5 réinitialisations, ont été revérifiées. Le parcours diffère de U592z. Temps CPU cumulé observé, 2 303,230 s. La charge n'étant pas fixe, aucune conclusion de vitesse.
+
+Le lecteur de signes examine 406 occasions, forme 16 lectures, recueille 10 observations et valide 4 anticipations. Les affectations passent de 21 à 26 appels et de 1 à 5 prises en charge. Ces unités ne donnent ni un taux de conversion ni le nombre exact de décisions qui auraient différé sans cette connaissance. Les quatre confirmations laissent le crédit natif inchangé. Aucun nouvel admis. La comparaison suivante isole la transmission des observations aux obligations communes sur la même révision.
