@@ -1,5 +1,5 @@
 import { RowReach } from './row-reach.ts';
-import { PackedProbe } from './packed-region.ts';
+import { PackedProbe, RowProbe } from './packed-region.ts';
 import type { State } from '../push-step.ts';
 import type { ProofTable } from '../deadlock-proofs.ts';
 import { Walk, ordered, type World } from './world.ts';
@@ -20,7 +20,7 @@ export class Subsets {
   readonly dist: Int32Array;
   readonly proofs?: ProofTable;
   private readonly area: Walk;
-  private readonly arena?: PackedProbe;
+  private readonly arena?: PackedProbe | RowProbe;
   private readonly childReach?: RowReach;
   private readonly visit: Walk;
   private readonly used: Uint8Array;
@@ -40,7 +40,10 @@ export class Subsets {
     this.visit = new Walk(g.w);
     this.cap = capacity;
     if (g.w.cells.length <= 64) this.arena = new PackedProbe(g.w);
-    else this.childReach = RowReach.create(g.w);
+    else {
+      this.childReach = RowReach.create(g.w);
+      if (this.childReach) this.arena = new RowProbe(g.w, this.childReach);
+    }
   }
   get bytes() {
     return this.cache.size * 160 + this.pairs.size * 56 + (this.arena?.bytes ?? this.childReach?.bytes ?? 0);
