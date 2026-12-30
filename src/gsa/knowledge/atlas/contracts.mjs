@@ -28,12 +28,47 @@ export const domains=Object.freeze({
 });
 const byNumber=(a,b)=>a-b;
 const byPoint=(a,b)=>a[0]-b[0]||a[1]-b[1];
+// An indexed set is built only after validation. Its identity is an internal
+// optimization, never an observation key. Frozen values from JSON still go
+// through the same validation as mutable values.
+const canonicalCells=new WeakSet();
+function indexCells(value){
+  if(canonicalCells.has(value))return value;
+  if(!Array.isArray(value)||value.length>4096)throw Error('Invalid value for cells');
+  const cells=[];
+  for(let i=0;i<value.length;i++){
+    const p=value[i];
+    if(!Array.isArray(p)||p.length!==2)throw Error('Invalid value for cells');
+    const x=p[0],y=p[1];
+    if(!integer(x)||!integer(y))throw Error('Invalid value for cells');
+    cells.push(Object.freeze([x,y]));
+  }
+  cells.sort(byPoint);
+  for(let i=1;i<cells.length;i++)
+    if(!byPoint(cells[i],cells[i-1]))throw Error('Invalid value for cells');
+  Object.freeze(cells);
+  canonicalCells.add(cells);
+  return cells;
+}
+
+export function occupied(cells,point){
+  const sorted=indexCells(cells);
+  let a=0,b=sorted.length;
+  while(a<b){
+    const mid=(a+b)>>>1,cmp=byPoint(sorted[mid],point);
+    if(cmp===0)return true;
+    if(cmp<0)a=mid+1;else b=mid;
+  }
+  return false;
+}
+
 export function normalize(type,value){
+  if(type==='cells')return indexCells(value);
   if(!Object.hasOwn(domains,type)||!domains[type](value))throw Error('Invalid value for '+type);
   if(!Array.isArray(value))return value;
   const a=value.map(x=>Array.isArray(x)?x.slice():x);
   if(type==='set')a.sort(byNumber);
-  if(type==='cells'||type==='edges')a.sort(byPoint);
+  if(type==='edges')a.sort(byPoint);
   if(type==='sets')for(const row of a)row.sort(byNumber);
   return a;
 }

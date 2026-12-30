@@ -4,7 +4,7 @@ const cross=([x,y],[u,v],[a,b])=>(u-x)*(b-y)-(a-x)*(v-y);
 
 export default chapter('world','shapes',"Morphologie et parties d’un objet",[
   ["runs","figure:cells","horizontalRuns:rows","Quels tronçons horizontaux maximaux composent la figure, décrits par ligne et deux bornes incluses ?",
-    c=>{const out=[];c.sort(([x,y],[u,v])=>y-v||x-u);for(const [x,y] of c){const q=out.at(-1);if(q&&q[0]===y&&q[2]===x-1)q[2]=x;else out.push([y,x,x])}if(out.length<=512)return out},
+    c=>{const out=[];c=c.slice().sort(([x,y],[u,v])=>y-v||x-u);for(const [x,y] of c){const q=out.at(-1);if(q&&q[0]===y&&q[2]===x-1)q[2]=x;else out.push([y,x,x])}if(out.length<=512)return out},
     "Remplir un trou entre deux fragments sur une même ligne","figure Contrôler l'inclusion des extrémités."],
   ["centroid","figure:cells","centroid:line","Où est le centre de masse de la figure à densité uniforme, même hors des cases présentes ?",
     c=>{if(!c.length)return;return [0,1].map(i=>c.reduce((s,p)=>s+p[i],0)/c.length)},

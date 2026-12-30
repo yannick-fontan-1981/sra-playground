@@ -1,0 +1,184 @@
+{
+  "contacts": {
+    "commands": 407,
+    "trials": 8,
+    "free": 6,
+    "direct": 8,
+    "atlas": 8,
+    "passive": 2,
+    "noContrast": 6,
+    "called": [
+      "world.control.shield",
+      "world.control.followers",
+      "mobilization.inquiry.offer",
+      "mobilization.inquiry.contact",
+      "reasoning.projection.branch"
+    ],
+    "queryMs": {
+      "n": 8,
+      "median": 0.8328999999998814,
+      "p95": 5.138899999999921,
+      "max": 5.138899999999921
+    },
+    "withdrawnWithheld": 8,
+    "maxBranches": 5,
+    "byRun": [
+      {
+        "arm": "active",
+        "steps": 198,
+        "matched": [
+          65,
+          103,
+          160,
+          170
+        ],
+        "diagnostic": [
+          170
+        ]
+      },
+      {
+        "arm": "silent",
+        "steps": 209,
+        "matched": [
+          65,
+          103,
+          171,
+          181
+        ],
+        "diagnostic": [
+          181
+        ]
+      }
+    ]
+  },
+  "assignments": {
+    "runs": 6,
+    "commands": 136,
+    "active": 96,
+    "all": {
+      "forecasts": 96,
+      "contrast": 62,
+      "budget": 0,
+      "measured": 60,
+      "contradicted": 0,
+      "narrowed": 14,
+      "rejectedOnlyJointly": 4,
+      "contrastAndNarrowed": 14
+    },
+    "outsideActivation": {
+      "forecasts": 0,
+      "contrast": 0,
+      "budget": 0,
+      "measured": 0,
+      "contradicted": 0,
+      "narrowed": 0,
+      "rejectedOnlyJointly": 0,
+      "contrastAndNarrowed": 0
+    },
+    "maxBranches": 9,
+    "maxChecksAfter": 8,
+    "called": [
+      "reasoning.abduction.latent",
+      "reasoning.constraints.inject"
+    ],
+    "chosenMs": {
+      "n": 136,
+      "median": 0.9839000000001761,
+      "p95": 1.727799999999661,
+      "max": 5.168599999999969
+    }
+  },
+  "waiting": {
+    "runs": 4,
+    "commands": 234,
+    "active": 58,
+    "all": {
+      "forecasts": 136,
+      "contrast": 118,
+      "budget": 0,
+      "measured": 38,
+      "contradicted": 0,
+      "narrowed": 12,
+      "rejectedOnlyJointly": 24,
+      "contrastAndNarrowed": 12
+    },
+    "outsideActivation": {
+      "forecasts": 78,
+      "contrast": 78,
+      "budget": 0,
+      "measured": 16,
+      "contradicted": 0,
+      "narrowed": 8,
+      "rejectedOnlyJointly": 20,
+      "contrastAndNarrowed": 8
+    },
+    "maxBranches": 9,
+    "maxChecksAfter": 8,
+    "called": [
+      "reasoning.abduction.latent",
+      "reasoning.constraints.inject"
+    ],
+    "chosenMs": {
+      "n": 234,
+      "median": 0.8524000000006708,
+      "p95": 1.418999999999869,
+      "max": 2.32759999999962
+    }
+  },
+  "history": {
+    "runs": 17,
+    "commands": 5438,
+    "host": 0,
+    "silent": 22,
+    "plain": {
+      "n": 5438,
+      "found": 1,
+      "correct": 0,
+      "ambiguous": 0,
+      "unseen": 5437
+    },
+    "context": {
+      "n": 5438,
+      "found": 0,
+      "correct": 0,
+      "ambiguous": 0,
+      "unseen": 5438
+    },
+    "common": {
+      "n": 0,
+      "found": 0,
+      "correct": 0,
+      "ambiguous": 0,
+      "unseen": 0
+    },
+    "different": 0,
+    "onlyContext": {
+      "n": 0,
+      "found": 0,
+      "correct": 0,
+      "ambiguous": 0,
+      "unseen": 0
+    },
+    "onlyPlain": {
+      "n": 1,
+      "found": 1,
+      "correct": 0,
+      "ambiguous": 0,
+      "unseen": 0
+    },
+    "commitmentWithheld": 5438,
+    "utilityWithheld": 5438,
+    "maxBranches": 1,
+    "called": [
+      "reasoning.deduction.unique"
+    ],
+    "queryMs": {
+      "n": 5438,
+      "median": 0.08020000000033178,
+      "p95": 0.10629999999946449,
+      "max": 48.275400000000445
+    }
+  },
+  "compileMs": 65.90329999999994,
+  "peakProcessKiB": 907524
+}

@@ -1,0 +1,277 @@
+{
+  "runtime": "v24.22.3",
+  "platform": "win32",
+  "n": 240,
+  "warm": 36,
+  "compile": {
+    "compileMs": 45.3357,
+    "rules": 900,
+    "terms": 2987,
+    "keys": {
+      "id": 900,
+      "family": 3,
+      "topic": 45,
+      "question": 900,
+      "effect": 898,
+      "condition": 2108,
+      "review": 896,
+      "observable": 892,
+      "input": 1392,
+      "output": 892,
+      "type": 19,
+      "symptom": 898,
+      "guards": 8
+    },
+    "manifestBytes": 53013,
+    "retainedHeapEstimate": 3168192
+  },
+  "sizes": [
+    {
+      "irrelevant": 0,
+      "occupied": 1,
+      "factsBytes": 234,
+      "proofBytes": 5148,
+      "bookSize": 900,
+      "terms": 2987,
+      "cost": {
+        "branches": 8,
+        "applications": 8,
+        "lookups": 31,
+        "considered": 17,
+        "reads": 14,
+        "shared": 7,
+        "cycles": 0,
+        "peakDepth": 4,
+        "nodes": 22,
+        "actions": 0
+      },
+      "scanned": 27900,
+      "ms": {
+        "prepare": {
+          "median": 0.0585,
+          "p95": 0.1058,
+          "max": 0.7969
+        },
+        "index": {
+          "median": 0.0946,
+          "p95": 0.2537,
+          "max": 1.3219
+        },
+        "scan": {
+          "median": 3.5867,
+          "p95": 3.8762,
+          "max": 4.5167
+        },
+        "forecast": {
+          "median": 0.1437,
+          "p95": 0.3297,
+          "max": 1.116
+        },
+        "direct": {
+          "median": 0.0042,
+          "p95": 0.0062,
+          "max": 0.0966
+        }
+      }
+    },
+    {
+      "irrelevant": 10,
+      "occupied": 11,
+      "factsBytes": 314,
+      "proofBytes": 5308,
+      "bookSize": 900,
+      "terms": 2987,
+      "cost": {
+        "branches": 8,
+        "applications": 8,
+        "lookups": 31,
+        "considered": 17,
+        "reads": 14,
+        "shared": 7,
+        "cycles": 0,
+        "peakDepth": 4,
+        "nodes": 22,
+        "actions": 0
+      },
+      "scanned": 27900,
+      "ms": {
+        "prepare": {
+          "median": 0.0854,
+          "p95": 0.1351,
+          "max": 1.1937
+        },
+        "index": {
+          "median": 0.0543,
+          "p95": 0.1737,
+          "max": 0.8525
+        },
+        "scan": {
+          "median": 3.5612,
+          "p95": 3.8451,
+          "max": 4.4881
+        },
+        "forecast": {
+          "median": 0.2603,
+          "p95": 0.3857,
+          "max": 1.3114
+        },
+        "direct": {
+          "median": 0.0031,
+          "p95": 0.0048,
+          "max": 0.1754
+        }
+      }
+    },
+    {
+      "irrelevant": 100,
+      "occupied": 101,
+      "factsBytes": 1034,
+      "proofBytes": 6748,
+      "bookSize": 900,
+      "terms": 2987,
+      "cost": {
+        "branches": 8,
+        "applications": 8,
+        "lookups": 31,
+        "considered": 17,
+        "reads": 14,
+        "shared": 7,
+        "cycles": 0,
+        "peakDepth": 4,
+        "nodes": 22,
+        "actions": 0
+      },
+      "scanned": 27900,
+      "ms": {
+        "prepare": {
+          "median": 0.1144,
+          "p95": 0.1862,
+          "max": 0.8905
+        },
+        "index": {
+          "median": 0.0956,
+          "p95": 0.1199,
+          "max": 0.9809
+        },
+        "scan": {
+          "median": 3.5407,
+          "p95": 3.8597,
+          "max": 4.3234
+        },
+        "forecast": {
+          "median": 0.2967,
+          "p95": 0.3691,
+          "max": 1.1741
+        },
+        "direct": {
+          "median": 0.0062,
+          "p95": 0.0076,
+          "max": 0.3294
+        }
+      }
+    },
+    {
+      "irrelevant": 1000,
+      "occupied": 1001,
+      "factsBytes": 8234,
+      "proofBytes": 21148,
+      "bookSize": 900,
+      "terms": 2987,
+      "cost": {
+        "branches": 8,
+        "applications": 8,
+        "lookups": 31,
+        "considered": 17,
+        "reads": 14,
+        "shared": 7,
+        "cycles": 0,
+        "peakDepth": 4,
+        "nodes": 22,
+        "actions": 0
+      },
+      "scanned": 27900,
+      "ms": {
+        "prepare": {
+          "median": 0.4999,
+          "p95": 0.7232,
+          "max": 1.8518
+        },
+        "index": {
+          "median": 0.0732,
+          "p95": 0.1072,
+          "max": 0.6626
+        },
+        "scan": {
+          "median": 3.3341,
+          "p95": 3.676,
+          "max": 3.9016
+        },
+        "forecast": {
+          "median": 0.5007,
+          "p95": 0.93,
+          "max": 1.7303
+        },
+        "direct": {
+          "median": 0.0356,
+          "p95": 0.0402,
+          "max": 0.0973
+        }
+      }
+    }
+  ],
+  "questions": [
+    {
+      "scenarios": 8,
+      "probes": 3,
+      "ms": {
+        "inverse": {
+          "median": 0.4594,
+          "p95": 0.7626,
+          "max": 1.3252
+        },
+        "shortcut": {
+          "median": 0.0565,
+          "p95": 0.1305,
+          "max": 0.7343
+        },
+        "direct": {
+          "median": 0.078,
+          "p95": 0.126,
+          "max": 1.0645
+        },
+        "ranked": {
+          "median": 0.1136,
+          "p95": 0.1619,
+          "max": 0.8808
+        }
+      }
+    },
+    {
+      "scenarios": 16,
+      "probes": 6,
+      "ms": {
+        "inverse": {
+          "median": 1.2462,
+          "p95": 1.9706,
+          "max": 2.785
+        },
+        "shortcut": {
+          "median": 0.1598,
+          "p95": 0.2446,
+          "max": 1.2278
+        },
+        "direct": {
+          "median": 0.1337,
+          "p95": 0.2469,
+          "max": 1.0601
+        },
+        "ranked": {
+          "median": 0.109,
+          "p95": 0.299,
+          "max": 0.7839
+        }
+      }
+    }
+  ],
+  "processPeakKiB": 98356
+}

@@ -40,11 +40,23 @@ export function query(catalogue,read,requests,settings={}){
     traced.add(term);
     active.add(term);
     cost.peakDepth=Math.max(cost.peakDepth,active.size);
-    const positive=new Map(),objections=[],methods=[],facts=read(term);
+    const alternatives=[],objections=[],methods=[],facts=read(term);
+    let byValue;
     const offer=(value,support)=>{
+      // The dominant case is one uncontested source. Defer allocating a
+      // canonical conflict index until a second candidate or denial exists.
+      if(!alternatives.length){
+        alternatives.push({value,supports:[support]});
+        return;
+      }
+      byValue??=new Map([[JSON.stringify(alternatives[0].value),alternatives[0]]]);
       const k=JSON.stringify(value);
-      if(!positive.has(k))positive.set(k,{value,supports:[]});
-      positive.get(k).supports.push(support);
+      if(!byValue.has(k)){
+        const item={value,supports:[]};
+        alternatives.push(item);
+        byValue.set(k,item);
+      }
+      byValue.get(k).supports.push(support);
     };
     for(const fact of facts){
       cost.reads++;
@@ -100,10 +112,11 @@ export function query(catalogue,read,requests,settings={}){
       return report('found');
     }
     for(const rule of rules)methods.push(tryRule(rule));
-    const alternatives=[...positive.values()];
+    const opposed=value=>byValue?byValue.has(JSON.stringify(value)):
+      alternatives.length&&equal(alternatives[0].value,value);
     let result;
     if(methods.some(m=>m.status==='budget'))result={status:'budget',reason:'unexamined-alternative'};
-    else if(alternatives.length>1||objections.some(x=>positive.has(JSON.stringify(x.value))))
+    else if(alternatives.length>1||objections.some(x=>opposed(x.value)))
       result={status:'conflict',reason:'contradictory-support'};
     else if(alternatives.length)result={status:'found',value:alternatives[0].value};
     else {

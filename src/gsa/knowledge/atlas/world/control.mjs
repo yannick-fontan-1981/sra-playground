@@ -1,4 +1,4 @@
-import {chapter} from '../contracts.mjs';
+import {chapter,occupied} from '../contracts.mjs';
 import {same} from '../lattice.mjs';
 
 export default chapter('world','control',"Commande, sélection et reprise de contrôle",[
@@ -6,7 +6,7 @@ export default chapter('world','control',"Commande, sélection et reprise de con
     (p,s,[x,y])=>{if(p.length!==s.length||s.some(k=>k<0))return;return p.map(([u,v],i)=>[u+x*s[i],v+y*s[i]])},
     "Modifier le pas d'un seul participant du groupe","strides Vérifier l'échelle locale de déplacement."],
   ["shield","origins:path freeTargets:path holders:cells","actualTargets:path","Si les occupants restés en place bloquent seulement leurs propres cases, où finit chaque participant ?",
-    (p,q,h)=>{if(p.length!==q.length)return;const s=new Set(h.map(String));return q.map((x,i)=>s.has(String(x))?p[i]:x)},
+    (p,q,h)=>{if(p.length!==q.length)return;return q.map((x,i)=>occupied(h,x)?p[i]:x)},
     "Retirer l'occupant d'une seule des destinations","holders Vérifier la permanence du blocage après le transfert de contrôle."],
   ["toggle","focus:set stroke:seq","selected:set","Quelle sélection produit un geste de peinture qui adopte le contraire du premier site puis l'impose à tous les sites parcourus ?",
     (a,b)=>{const s=new Set(a),clear=s.has(b[0]);for(const x of b)if(clear)s.delete(x);else s.add(x);if(s.size<=4096)return [...s]},
