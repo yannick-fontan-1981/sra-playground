@@ -22,6 +22,7 @@ type Memory = {
   rejected?: string;
 };
 type Candidate = { moves: number[]; strategy: string; workers?: Report };
+export type TransportDecision = Candidate | { deadlock: string; expanded: number };
 
 function forecast(scene: Scene, route: number[]) {
   let s = scene.start;
@@ -41,7 +42,7 @@ function same(rows: NativeRows, p: Offer, position: string) {
   return !!b && b.layout === p.layout && pose(b.start) === position;
 }
 export function createTransportPortfolio(
-  engine?: 'experimental' | ((scene: Scene, remaining: number) => Promise<Candidate | undefined>),
+  engine?: 'experimental' | ((scene: Scene, remaining: number) => Promise<TransportDecision | undefined>),
   isolated = false,
 ): NativeFamily<Offer> {
   let m: Memory = {};
@@ -57,12 +58,31 @@ export function createTransportPortfolio(
       const scene = readTransport(rows);
       if (!scene || scene.solved(scene.start) || m.rejected === scene.layout) return null;
       const position = pose(scene.start);
-      let candidate: Candidate | undefined =
+      const blocked = (strategy: string, expanded: number): Offer => {
+        const repeated = m.recovered !== undefined && m.recovered === o.frame_hash;
+        m.blocked = o.observation_ref;
+        return {
+          status: 'blocked',
+          kind: transportPortfolioId,
+          actions: [],
+          steps: [],
+          layout: scene.layout,
+          route: [],
+          strategy,
+          reason: repeated ? 'transport_deadlock_after_reset' : sicObservedTransportDeadlock,
+          release_authority: false,
+          block_unrelated_probe: true,
+          recovery_evidence: { expanded, position },
+        };
+      };
+      const decision: TransportDecision | undefined =
         m.layout === scene.layout && m.expected === position && m.route?.length
           ? { moves: m.route, strategy: m.strategy! }
           : typeof engine === 'function'
             ? await engine(scene, remaining)
             : undefined;
+      if (decision && 'deadlock' in decision) return blocked(decision.deadlock, decision.expanded);
+      let candidate: Candidate | undefined = decision;
       let workers = candidate?.workers;
       let steps = candidate && forecast(scene, candidate.moves);
       if (!steps || !candidate || candidate.moves.length > remaining) {
@@ -78,21 +98,7 @@ export function createTransportPortfolio(
         if (engine === 'experimental' && !parallel?.result) return null;
         const result = parallel?.result ?? planPushes(scene, scene.start);
         if (result.status === 'exhausted') {
-          const repeated = m.recovered === o.frame_hash;
-          m.blocked = o.observation_ref;
-          return {
-            status: 'blocked',
-            kind: transportPortfolioId,
-            actions: [],
-            steps: [],
-            layout: scene.layout,
-            route: [],
-            strategy: 'exhaustive',
-            reason: repeated ? 'transport_deadlock_after_reset' : sicObservedTransportDeadlock,
-            release_authority: false,
-            block_unrelated_probe: true,
-            recovery_evidence: { expanded: result.expanded, position },
-          };
+          return blocked('exhaustive', result.expanded);
         }
         if (result.status !== 'solved' || result.moves.length > remaining) return null;
         candidate = { moves: result.moves, strategy: result.strategy };
