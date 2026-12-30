@@ -1,0 +1,18 @@
+{
+  "phase": "U510",
+  "question": "Does a new relation become more useful when it only answers a question left unresolved by the previous representation?",
+  "scope": "Same U503 commands, U506 folds and U508 features. Planned after seeing the initial and joint U508 scores. This is an exploratory restriction on a development challenge. It makes no claim of a new solved universe.",
+  "tests": [
+    "Identify suggestions with the exact same typed public description used in U506. Keep the previous order of different groups. Keep intact a numerical tie of multiple nonidentical groups. Within one group ask the richer model to distinguish the commands, retaining ties when it cannot. The demonstrated choice is never used to pick the class to refine. Verify that every previously unique target retains its rank, that no different group is crossed and that the within-class budget is conserved.",
+    "Compare unrestricted joint training confined at inference to tied classes, and relearning a conditional distribution from only the indistinguishable classes in the donor worlds. Keep an equally scoped control trained on all proposals. No target from a test group contributes to the learner. Score all menus including missing recipients with analytic tie fractions. Report newly decided menus, gains, losses, and world deltas at the same 1, 3, 8 proposal budgets. Opposing subgroups are not evidence of a net loss of information.",
+    "Use a negative control reflecting only the residual ranks within each original group. A positive effect requires outperforming the fractional convention that splits tied credit. Report the remaining opportunity if the relevant group has already been excluded before fine classification. Do not use this opportunity to justify a change without testing it."
+  ],
+  "top": [
+    1,
+    3,
+    8
+  ],
+  "steps": 36,
+  "regularization": 0.0125,
+  "rate": 0.095
+}

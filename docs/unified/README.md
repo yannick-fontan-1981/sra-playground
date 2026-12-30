@@ -15430,3 +15430,32 @@ Transformer la propriété d'un candidat en relation avec un autre participant. 
 | Nouvelles relations seules | 313 | 1 310 | 1 483,4 | 445,0 | 923,6 | 1 147,4 |
 
 Le plafond suppose que le bon groupe passe toujours devant, puis répartit la première place entre les descriptions identiques. Il utilise la bonne réponse. Il est inaccessible comme politique. Sur 489 cibles initialement confondues avec d'autres, 265 deviennent identifiables sans ambiguïté dans la nouvelle description complète. Le score à une place de ce sous-ensemble passe de 67,3 à 69,8. Sur les 1 240 autres il passe de 423 à 400. Bilan de la lecture conjointe, +21 univers et −27 en termes de récupération du geste en tête. À trois places, les seuls repères mobiles améliorent 25 univers et en dégradent neuf, pour +34,1 points. Sans le meilleur gain il en reste +26,3. Ces classements sont des diagnostics sur des démonstrations déjà gagnées. Aucun candidat promu sur ce constat.
+
+<a id="choisir-le-bon-groupe"></a>
+### U510 · Localiser précisément où une distinction supplémentaire pourrait aider
+
+[Protocole](evidence/U510a-protocol.json) · [Raffinement](../../src/gsa/factors/refine-roles.mjs) · [Épreuve](../../scripts/unified/refine-roles.mjs) · [Résultats](evidence/U510b-refinement.json) · [Témoins](evidence/U510b-refinement.json.gz) · [Tests](../../tests/unified/refine-roles.test.mjs)
+
+**Décomposer le manque avant d'enrichir.** Une classe réunit les propositions ayant exactement les mêmes propriétés et relations lues par U506. Aucune égalité de score entre classes différentes dans ce corpus. Les 1 789 situations se répartissent ainsi, sans lire les échecs du jury.
+
+| Étape | Questions |
+| --- | ---: |
+| La proposition de la démonstration n'est pas produite | 60 |
+| Elle est produite mais le groupe qui la contient n'est pas premier | **1 159** |
+| Son groupe est premier | 570 |
+| Parmi les 570, bon premier choix en moyenne si l'on tire au sort dans son groupe | 490,3 |
+| Au mieux, gain encore accessible par le seul départage des ex æquo | 79,7 |
+
+Même avec la bonne réponse à l'intérieur de chaque groupe, la meilleure récupération à trois places en conservant l'ordre des groupes serait de 955, contre 926,5 au départ. À huit places le plafond correspondant vaut 1 208, contre 1 199,5. Le plafond de 1 430,4 de U508 posait la question inverse en permettant de changer le groupe mais en conservant ses égalités internes. **1 159 désigne une différence avec la décision de la démonstration. Il serait faux d'en déduire que les autres gestes auraient échoué.**
+
+**Intervenir au bon endroit.** Garder l'ordre des classes et n'utiliser la nouvelle représentation que pour les égalités de description. Vérifier les rangs extrêmes et la somme des rangs de chaque classe et l'invariance de toute proposition déjà isolée. Les donneurs de chaque apprentissage sont exclus du groupe testé. Le deuxième apprentissage se spécialise dans la comparaison de propositions indiscernables dans le vocabulaire ancien.
+
+| À l'intérieur de chaque classe | Première place | Trois places | Huit places |
+| --- | ---: | ---: | ---: |
+| Égalités initiales | 490,3 | 926,5 | 1 199,5 |
+| Poids appris sur tous les choix | 485,2 | 928,4 | 1 199,8 |
+| Poids appris sur les ambiguïtés | 488,2 | 924,0 | 1 198,8 |
+| Ordre inverse des poids sur tous les choix | 496,3 | 924,2 | 1 200,5 |
+| Ordre inverse des poids sur les ambiguïtés | 492,3 | 928,1 | 1 200,6 |
+
+À une place, apprendre sur les ambiguïtés apporte 17,2 points et en perd 19,3, 14 univers progressent et 14 reculent. L'inversion sert de témoin de signe. La sélectionner après cette comparaison exigerait une autre évaluation. **Priorité suivante** à la préférence entre groupes. Demander dans quelles circonstances une même relation devrait acquérir, perdre ou inverser son importance, et de quelles expériences antérieures le moteur peut le déduire sans la solution actuelle.
