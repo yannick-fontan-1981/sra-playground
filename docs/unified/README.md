@@ -14247,3 +14247,7 @@ Le détail par origine est conservé dans les tableaux `counts` et `origins` des
 5. **Tester la portée réelle.** L’affectation des commandes passées est cachée au proposant. Une mesure de laboratoire vérifie si le résultat était reconnaissable. L’épreuve suivante demande de créer ces options depuis les seules entrées du joueur. Le critère de transfert reste un gain sur un autre univers, en contrôlant les régressions et les coûts.
 
 **Reproduction.** `node scripts/unified/paired-history.mjs`, puis `node scripts/unified/preparation-controls.mjs`, puis `node --test tests/unified/preparation-controls.test.mjs`. Les quatre tests incluent des retours trompeurs et un contrôle incomplet. Les mesures de ce lot réemploient les observations archivées. Aucun échec du panel n’est consulté. Les scripts d’analyse ne sont pas des entrées du pilote.
+
+### U444e · Conserver l’identité des couples HID
+
+Un contrôle de l’index vivant après l’admission de DC22 a révélé que le classement alphabétique aurait décalé les numéros de M0R0 lors d’une nouvelle compilation. Les preuves historiques sont inchangées. Le [registre](../../scripts/unified/teaching-register.mjs) vérifie désormais le premier numéro d’une extension et la continuité de ses indices. W001–W207 restent historiques, W208–W214 restent affectés à M0R0, W215–W226 correspondent à DC22. Le registre a été régénéré et vérifié avec les sources de raisonnement. Neuf contrôles, dont le rejet d’une collision et d’un saut d’indice.

@@ -13,8 +13,21 @@ import {conditionalReview} from './teaching-preconditions.mjs';
 
 const root='docs/unified/distillation/';
 export const manifest=root+'active-hid.json';
-export const descriptors=()=>readdirSync(root+'admissions').filter(t=>t.endsWith('.json')).sort()
-  .map(f=>read(root+'admissions/'+f));
+// Preserve published W numbers across additions, even if a new code
+// sorts before an existing one. The original extension predates explicit
+// offsets. At most one such extension is valid.
+export function orderAdditions(list,initial){
+  const sorted=list.slice().sort((a,b)=>(a.firstIndex??0)-(b.firstIndex??0));
+  let next=initial+1;
+  for(const row of sorted){
+    assert.equal(row.firstIndex??initial+1,next,'Extension must append to the published origins');
+    for(const [i,t]of row.links.entries())assert.equal(t.index,i+1);
+    assert(row.links.length);next+=row.links.length;
+  }
+  return sorted;
+}
+export const descriptors=()=>orderAdditions(readdirSync(root+'admissions')
+  .filter(t=>t.endsWith('.json')).map(f=>read(root+'admissions/'+f)),read(root+'widening.json').length);
 const mapCounts=items=>Object.fromEntries(Object.entries(Object.groupBy(items,x=>x)).map(([k,v])=>[k,v.length]));
 export function addition(info){
   const {code}=info,book=loadBook(code),data=additionalReference(code);

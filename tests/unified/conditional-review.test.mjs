@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {read,evidence,digest} from '../../scripts/unified/harness.mjs';
-import {addition,verifyLinks,manifest} from '../../scripts/unified/teaching-register.mjs';
+import {corpus} from '../../scripts/unified/expansion-coverage.mjs';
+import {addition,verifyLinks,manifest,orderAdditions} from '../../scripts/unified/teaching-register.mjs';
 import {conditionalReview} from '../../scripts/unified/teaching-preconditions.mjs';
 import {decisionsOf} from '../../scripts/unified/widening-pairs.mjs';
 import {archive,reference} from '../../scripts/unified/teaching-sources.mjs';
@@ -78,4 +79,15 @@ test('a prompt omits observation, branch outcome and success, and a rule cannot 
   wrong.levels[0].program=wrong.levels[0].program.split(' ').slice(1).join(' ');
   assert.throws(()=>study(r,wrong,conditionalReview()));
   assert.throws(()=>addition({...reg,session:'changed'}));
+});
+test('enrollment cannot renumber earlier models when a code sorts first',()=>{
+  const pairs=corpus();
+  assert.equal(pairs[207].origin,'M0R0/1');
+  assert.equal(pairs[213].origin,'M0R0/7');
+  assert.equal(pairs[reg.firstIndex-1].origin,code+'/1');
+  assert.equal(pairs[225].origin,code+'/12');
+  const old={links:[{index:1}]};
+  assert.throws(()=>orderAdditions([old,old],207));
+  assert.throws(()=>orderAdditions([old,{...old,firstIndex:210}],207));
+  assert.equal(orderAdditions([{...old,firstIndex:209},old],207)[0],old);
 });

@@ -5,6 +5,7 @@
   "exposure": "open-diagnostic",
   "type": "recovered",
   "operator": "conditional",
+  "firstIndex": 215,
   "links": [
     {
       "index": 1,
