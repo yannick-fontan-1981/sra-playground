@@ -16440,3 +16440,32 @@ Même ouverture, même plan de 50 actions, même empreinte du code exécuté ff9
 **Décision à retenir.** Les deux futurs contacts étudiés sur la disposition en cours donnent le même verdict pour toutes les lois. L'enquête est reportée par U552c. L'investigation active montre une acquisition possible pour 16 gestes de plus. Les résultats sont conservés dans l'épisode et dans les reçus. Aucune économie ultérieure ou réutilisation de ces 24 possibilités n'est démontrée. Une différence de prévision ne garantit pas encore une différence de décision.
 
 **Limite d'architecture mesurée.** [U539z, contrôle masqué de la première version du lecteur](evidence/U539z-verdict.json) donne 62 jeux, 455 niveaux, 16 541 gestes, 27 annulations, cinq remises à zéro et 3 094 secondes de calcul du pilote. Aucune perte ni nouvelle réussite recevable face à U447z. Les 49 prévisions, dont dix impliquent plusieurs parties, concordent avec celles que DC22 fournit à lui seul. Il faut déplacer la formation des questions en amont, là où les autres raisonnements peuvent eux aussi fournir une prévision avant de disposer d'un plan de placement. Aucun échec individuel du panel n'a été examiné.
+
+<a id="necessite-ou-imitation"></a>
+## U550b et U550c · Une opération est-elle nécessaire, facultative ou nuisible ?
+
+[Questions gelées](evidence/U550a-protocol.json) · [Essais](evidence/U550b-alternatives.json) et [gestes](evidence/U550b-alternatives.json.gz) · [Apprentissage](../../scripts/unified/compare-necessity.mjs) · [Confrontation](evidence/U550c-necessity.json) et [prévisions](evidence/U550c-necessity.json.gz) · [Tests](../../tests/unified/compare-necessity.test.mjs)
+
+**Définir deux conditions de réussite pour chaque opération.** Est-ce que la suite atteint son but si j'insère cette opération ? Est-ce que la même suite l'atteint si je l'omets ? Les deux réponses peuvent être vraies. Sur une démonstration réussie, on ne connaît que l'une des deux. Pour obtenir l'autre, [modifier une occurrence du geste](#repetition-masquee) en conservant le passé et le reste du parcours. La suite est fournie à l'évaluateur. Il s'agit d'une mesure conditionnelle, parfois sur une suite très longue, qui peut déjà comporter d'autres occurrences du même geste.
+
+**Bilan d'exécution.** 1 283 questions fixées avant de regarder la décision ou les prévisions. 288 déjà mesurées sous la même intervention. Les 995 nouvelles ont demandé 171 917 gestes dont 26 027 dans les suites modifiées, 5 498 retours vérifiés par annulation et 658 reprises depuis le début. Douze dépassements de budget et un cas de restauration exclus du calcul strict. Sur 1 270 cas, **587 répétitions nécessaires, 317 répétitions incompatibles avec la réussite et 366 cas où les deux suites réussissent**. Parmi ces derniers, 345 répétitions supplémentaires et 21 omissions. 207 des 345 ajouts ne modifient même pas l'observation publique immédiate. Ces essais sont indépendants de la sélection par désaccord de U519, avec un recouvrement explicite des mesures. Ils restent corrélés entre eux sur chaque trajectoire.
+
+**Apprendre avec la même information au moment de la décision.** 29 univers admis, cinq groupes de test après exclusion transitive U28. Même poids initial par univers, au moins trois sources de chaque côté d'une séparation. Soit imiter, soit écarter les cas indifférents, soit répartir la masse également entre les deux choix possibles, soit apprendre deux arbres séparés qui prévoient les deux réussites et prendre la plus probable. Préférer l'omission en cas d'égalité. Les anticipations géométriques comparent le terrain de la prochaine empreinte à celui du déplacement précédent et à la matière révélée au départ.
+
+| Règle | Répétitions proposées | Décisions du démonstrateur reproduites | Suites réussies sur 1 270 | Sur 983 essais stricts nouveaux | En comptant les budgets sur 1 282 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Toujours omettre | 0 | 662 | 683 | 503 | 695 |
+| Toujours répéter | 1 270 | 608 | 953 | 729 | 953 |
+| Imiter, réaction connue, profondeur 4 | 587 | 729 | 874 | 662 | 879 |
+| Imiter, anticiper un pas, profondeur 4 | 559 | 715 | 846 | 649 | 857 |
+| Imiter, anticiper un pas, profondeur 2 | 526 | 782 | 878 | 685 | 870 |
+| Cas nécessaires seulement, même anticipation, profondeur 2 | 1 172 | 608 | 929 | 706 | 931 |
+| Partager les cas indifférents, même anticipation, profondeur 2 | 1 227 | 637 | 952 | 730 | 952 |
+| Deux prévisions de réussite, réaction connue, profondeur 2 | 1 208 | 610 | 939 | 721 | 937 |
+| Deux prévisions, anticipation du retour, profondeur 2 | 1 200 | 622 | 945 | 728 | 925 |
+| Deux prévisions, anticipation d'un pas, profondeur 2 | 1 156 | 666 | **965** | **747** | **964** |
+| Deux prévisions, même anticipation, profondeur 4 | 1 117 | 669 | 952 | 725 | 930 |
+
+La profondeur deux est le meilleur résultat exploratoire parmi les trois profondeurs étudiées. Dans les cinq groupes, les deux premières questions choisies concernent le sol déjà révélé et la ressemblance du prochain terrain avec celui qu'on vient de traverser. Par rapport à répéter systématiquement, 114 modifications donnent 37 gains, 25 pertes, 52 égalités, onze univers progressent et quatre reculent. Gain net de douze, huit sans le meilleur univers. Sur les 983 nouveaux essais seuls, 28 gains, dix pertes, 44 égalités. Face à l'imitation avec anticipation de profondeur quatre, 271 gains et 152 pertes. Les 296 répétitions ajoutées qui conservent une réussite restent payantes en gestes. Le geste supplémentaire est parfois sans effet, ce qui favorise artificiellement sa sélection dans ce protocole à suite fixée. Un pilote répétant sans arrêt ferait une intervention très différente.
+
+**Conclusion pour l'enrichissement.** Une trace réussie suggère un emploi possible. Pour en tirer une condition, il faut au moins lui opposer une autre suite, conserver plusieurs choix quand ils fonctionnent et pouvoir réviser l'anticipation par des constats locaux. Le classement seul ne démontre aucune amélioration du pilote. Les pertes et l'asymétrie des coûts interdisent de promouvoir automatiquement cette politique. Les résultats suivants doivent séparer une prévision de déplacement, un effet sur une autre opération et une prévision de réussite finale.
