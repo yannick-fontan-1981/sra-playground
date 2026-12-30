@@ -1,0 +1,37 @@
+{
+  "source": "Public replay of U573f only. All 60 cases are development. U447z and the blind panel remain outside the diagnostic.",
+  "question": "If the last event of a prior success can be distinguished by a short conjunction of public attributes, when does the distinction hold before a later operation? Can we recover a possible means before knowing the action to play?",
+  "order": [
+    "Read past success and prior nonterminal uses only.",
+    "Generate contrasting conditions from role, change and relation. Retain competing minimal conditions.",
+    "For evaluation, ask about each actually tried next action before seeing its outcome. Count wrong alarms even if followed by a win later.",
+    "Separate the selected action as a diagnostic aid from a search over all public representatives. Unknown actions are unlabelled, never failed.",
+    "Only after recording the prediction assimilate the new outcome. No cross-title records."
+  ],
+  "bounds": {
+    "literals": 3,
+    "positiveTerms": 64,
+    "hypotheses": 32,
+    "refinements": 1024,
+    "episodeUses": 160,
+    "episodes": 12,
+    "representatives": 128
+  },
+  "controls": [
+    "Single attributes",
+    "Role only",
+    "Conjunctions across the three sources",
+    "At least one vs unanimous",
+    "A matched event and no earlier false prediction in that level"
+  ],
+  "measure": [
+    "Observable supervised opportunities after a first credit",
+    "First distinguishable forecast",
+    "Terminal match",
+    "Nonterminal alarms",
+    "Missing actions",
+    "Distinct rival actions consistent",
+    "Cuts leave no asserted consensus"
+  ],
+  "limit": "Precision on a teacher action is not proof of discovering or choosing this command. Local evidence only. No scores or traces from failed panel members."
+}

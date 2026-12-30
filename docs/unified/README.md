@@ -16982,3 +16982,29 @@ Onze demandes, quatre reprises, sept invalidations, deux réexamens au retour et
 | Même effet final | Avec substitutions | 455 | 1 291 | 7 780 |
 
 Le premier contrôle a été ajouté après la première mesure pour compléter le croisement. Son zéro découle de la construction sans répétition des états d'origine. Les 455 options trouvées sur 512 correspondent aux 455 possibilités recensées par énumération. Les 57 autres conservent le plan initial. Aucun dépassement, maximum 48 projections et 585 propositions dans le traitement complet. La réduction du nombre de gestes est fortement redondante entre les deux moyens. L'énumération valide l'existence d'un raccourci, sans exiger le plus court. Aucun de ces graphes ne vaut victoire native. La qualification sur les admissions est distincte.
+
+<a id="fin-u577"></a>
+## U577a-c · Comment fabriquer un objectif quand la suite n'existe pas ?
+
+[Question et limites](evidence/U577a-protocol.json) · [Construction des conditions](../../src/gsa/factors/effect-criteria.mjs) · [Contrôle chronologique](../../scripts/unified/criterion-evaluation.mjs) · [Registre ouvert](evidence/U577b-criteria.json.gz)
+
+U447z offre des observations utilisables avant une commande, sur son argument, son changement de rôle et ses relations à l'action précédente. Il les emploie notamment pour départager quelques commandes déjà présentes. Une utilisation plus large serait d'apprendre ce qu'il faudrait produire pour tenter la fin. Première condition nécessaire, le vocabulaire doit distinguer le succès d'une simple étape.
+
+**Ce que prépare le code.** Toute conjonction compatible doit réfuter chacun des contre-exemples. On sélectionne le contre-exemple auquel il manque le moins d'attributs et on explore ses seuls attributs manquants. Les hypothèses plus exigeantes qu'une explication suffisante sont inutiles dans ce contrôle. On conserve plusieurs interprétations minimales. 4 096 petits problèmes donnent les mêmes possibilités que l'énumération séparée par `hypothesisSets`. Les quatre contrôles de `effect-criteria.test.mjs` passent.
+
+**Ce qui est construit à chaque niveau.** Reprendre seulement les observations antérieures du même univers. Exiger que les indices communs aux fins précédentes excluent les actions ordinaires archivées, jusqu'à 160 par niveau. Tester les trois lectures disponibles, seul le rôle ou un unique attribut. Les descriptions sont établies avant le retour, avec un menu public de directions et de points représentatifs, limité à 128 offres. L'examinateur mesure séparément la description de l'action historique. Une action concurrente non exécutée garde un résultat inconnu. Six retours sur 10 594 gestes rompent le contexte. Les 400 niveaux donnent 340 occasions après une première victoire.
+
+| Mesure | Un seul attribut | Rôle seul | Trois lectures combinées |
+|---|---:|---:|---:|
+| Niveaux avec une famille de critères exploitable | 87 | 79 | 68 |
+| Recherche interrompue | 10 | 8 | 39 |
+| Au moins un critère reconnaît l'action finale donnée | 65 | 59 | 54 |
+| Toutes les hypothèses la reconnaissent, sans alarme antérieure sur les gestes donnés | 32 | 32 | 24 |
+| Un seul geste proposé à la fin, conforme au geste joué et reconnu par toutes les hypothèses | 26 | 26 | 18 |
+| La première proposition unique coïncide avec la victoire | 8 | 7 | 3 |
+| Cette proposition coïncide avec une action ordinaire | 3 | 3 | 4 |
+| Première proposition différente de l'action essayée, issue inconnue | 21 | 21 | 17 |
+
+**Verdict.** Dans 231 des 340 cas, une action ordinaire possédait déjà tous les attributs positifs communs aux fins précédentes. Aucune conjonction plus longue de ces attributs ne peut alors distinguer toutes les fins passées. Une coupure de recherche ou une lecture vide restent comptées séparément. L'enrichissement naïf nuit même à la reconnaissance sous le plafond fixé. La prochaine expérience doit isoler des fins hétérogènes, un besoin de négation ou une condition du monde absente. La demande d'une propriété manquante est exécutable. L'arbitre ne reçoit encore aucun choix de ce diagnostic. Zéro score autonome attribué.
+
+Reconstituer les observations par `node scripts/unified/observed-repertoire.mjs <parcours-native-U573f> <vues>`, puis lancer `node scripts/unified/criterion-evaluation.mjs <vues> <sortie.json.gz>`. Seuls les 60 parcours initiaux authentifiés sont admis.
