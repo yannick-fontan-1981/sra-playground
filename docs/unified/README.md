@@ -16940,3 +16940,13 @@ Chaque ligne est un essai à réaliser. La présence d'une ligne ne vaut ni impl
 | Récursivité | Réexaminer un moyen déjà composé | Progrès strict ou nouvelle information | Retour à la même demande sans apprentissage | Partager les sous-problèmes et couper ce cycle |
 
 La comparaison suivante utilise les simulateurs existants du déplacement relatif et du transport par formation. Le registre des 226 couples ne fournit aucun enchaînement au pilote. Les formes d'appel construites à partir d'une suite restent sans portée lorsqu'aucun futur n'est encore proposé. Cette limite relève d'une autre expérience.
+
+<a id="comparaison-u575"></a>
+### U575g · Verdict natif des retraits de U575
+
+[Sept parcours, 2 060 gestes rejoués](evidence/U575g-comparison.json.gz) sur 940013161. Pour reproduire, suivre la commande de U575 dans une copie propre de ce commit. Tous les parcours ouverts partent du premier niveau. Même bibliothèque, mêmes budgets et même empreinte source pour ces sept parcours.
+
+* **GSA** étend un refus à trois autres entrées vers une même destination. Le geste 158 du diagnostic M0R0 compare le chemin optimiste de longueur 35, une expérience avec deux suites de coût maximal 39 et un détour commun de coût 38. L'agent retient le détour. Premier geste changé au 159, commande 1 au lieu de 3.
+* **Conséquence.** Six niveaux, 198 gestes. U573 et le passif terminent en 209, U447z en 202. Le planificateur mobilise 110 605 développements et 327 684 opérations auxiliaires contre 168 499 et 790 488 avec U573. CPU 41,19 s contre 45,80 s dans ces exécutions. Les conditions de charge ne permettent pas de conclure à une accélération générale.
+* **Attribution.** La suppression de la lecture puis la suppression de toute expérience au profit du seul détour produisent les deux mêmes empreintes de commandes et d'états, 198 gestes. Le détour seul utilise 101 307 développements. Le bénéfice local se reproduit sans question discriminante. La portée supposée demeure incertaine.
+* **Contrôle et transfert.** Sur DC22 les deux trajectoires sont identiques, 524 gestes et six niveaux. Aucune question de ce type posée. Gain en résolution sur les deux diagnostics et transfert indépendant démontré par ces essais, zéro. HT15 reste gelé séparément sur 19640c8c6. Aucune fusion ni décision partagée dans ce test.
