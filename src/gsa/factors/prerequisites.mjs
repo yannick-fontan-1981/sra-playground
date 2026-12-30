@@ -12,9 +12,9 @@ const equal=(a,b)=>a.length===b.length&&a.every((t,i)=>t===b[i]);
 const changes=steps=>steps.filter(k=>typeof k==='string');
 const physical=(plan,actual)=>actual(plan.command,plan);
 export class Prerequisites{
-  constructor({counts=prerequisiteCounts(),probe=true,compose=true,visit=false,rebind=false,acquisition}={}){
+  constructor({counts=prerequisiteCounts(),probe=true,compose=true,visit=false,rebind=false,reuse=false,acquisition}={}){
     if(visit||rebind){this.acquisition=new Acquisition(acquisition);this.visit=visit;this.rebind=rebind}
-    Object.assign(this,{counts,probe,compose});this.boundary();
+    Object.assign(this,{counts,probe,compose,reuse});this.boundary();
   }
   boundary(){
     this.binding=this.pending=this.current=undefined;
@@ -29,6 +29,7 @@ export class Prerequisites{
     const binding=refresh(scene,this.binding);
     if(!binding){this.stopped=true;m.invalidated++;return}
     const field=places(scene,binding);
+    if(this.reuse)field.reuse=true;
     this.current={binding,field};
     const candidates=new Map();
     for(const p of [main,...options]){

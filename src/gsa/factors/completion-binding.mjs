@@ -1,0 +1,45 @@
+// Bind public measurements to the existing completion calculus. The
+// producer describes places and conditions. It does not pass an action
+// sequence, a simulation result or even an estimate of remaining cost.
+import {apply,assemble,contract,fluents,permits} from './completion.mjs';
+import {costGoal} from './search.mjs';
+import {by} from './scene.mjs';
+
+export function asCompletion({sites,start,goal,facts=[],inputs=[],transitions=[]},{limit=4096,horizon=Infinity}={}){
+  const pool=fluents(),laws=new Map(),allowed=new Set();
+  const bits=ids=>(ids??[]).reduce((v,t)=>v|pool.bit(t),0n);
+  const guard=t=>({require:bits(t.need),exclude:bits(t.avoid)});
+  const flags=bits(facts);
+  for(const s of sites){
+    allowed.add(s.id);
+    Object.assign(contract(laws,s.id),guard(s));
+  }
+  if(!allowed.has(start)||!allowed.has(goal.at)||!permits(flags,laws.get(start)))return {status:'empty',expanded:0};
+  if(start===goal.at&&permits(flags,guard(goal)))return {status:'found',steps:[],expanded:0};
+  const options=[];
+  for(const [command,group] of by(transitions,t=>t.input)){
+    const edges=new Map();
+    for(const t of group){
+      if(t.flip||t.add||t.drop||edges.has(t.from)||!allowed.has(t.to)||!allowed.has(t.from))
+        throw Error('Expected a deterministic change of place');
+      edges.set(t.from,{to:t.to,...guard(t)});
+    }
+    options.push({command,edge:s=>edges.get(s.at)});
+  }
+  for(const t of inputs){
+    if(t.to!=null)throw Error('Use a transition to change place');
+    const effect={flip:bits(t.flip),set:bits(t.add),clear:bits(t.drop),...guard(t)};
+    if(effect.flip&(effect.set|effect.clear)||effect.set&effect.clear)throw Error('Conflicting modifications');
+    options.push({command:t.input,edge:s=>{
+      if(t.from!=null&&t.from!==s.at)return;
+      // Staying in place after an intervention is itself conditional.
+      if(!permits(apply(s.flags,effect),laws.get(s.at)))return;
+      return {...effect,to:s.at};
+    }});
+  }
+  if(!options.length)return {status:'empty',expanded:0};
+  const objectives=[{...costGoal(()=>false),at:goal.at,...guard(goal)}];
+  const {paths,expanded,cut}=assemble({start,flags,options,laws,goals:objectives,remaining:horizon,limit});
+  if(paths.length)return {status:'found',expanded,steps:paths[0].path.map(e=>e.command)};
+  return {status:cut||Number.isFinite(horizon)?'bounded':'impossible',expanded};
+}

@@ -2,6 +2,7 @@
 // to move. Geometry suggests a question. A public displacement calibrates
 // the carrier and the unit. Only measured changes can create permissions.
 import {at,by,contains,displacements,encloses,key,move,taxicab,unit} from './scene.mjs';
+import {asCompletion} from './completion-binding.mjs';
 import {investigate,permissions} from './precondition-search.mjs';
 
 const aligned=(u,v,n)=>!(Math.abs(u.x-v.x)%n||Math.abs(u.y-v.y)%n);
@@ -125,9 +126,10 @@ export function reach(field,menu,links,blocked,horizon,limit=4096){
     if(!admitted.has(to)||blocked.has(from+'/'+to))continue;
     transitions.push({from,to,input});
   }
-  const model=permissions({sites,start,goal:{at:target},facts,transitions,inputs,
-    coherences:['C05','C08','C09','C11','C14','C21','C26','C28']});
-  return investigate(model,{limit,horizon});
+  const problem={sites,start,goal:{at:target},facts,transitions,inputs,
+    coherences:['C05','C08','C09','C11','C14','C21','C26','C28']};
+  if(field.reuse)return asCompletion(problem,{limit,horizon});
+  return investigate(permissions(problem),{limit,horizon});
 }
 
 export function priority(field,control){
