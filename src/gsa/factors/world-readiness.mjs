@@ -25,22 +25,23 @@ export function readings(s,band){
 const empty=new Set();
 const facts=local=>({local,scene:empty,balance:empty,trend:empty});
 export class ViewConditions{
-  constructor({history=8,band=.125,delays=[1,2]}={}){
+  constructor({history=8,band=.125,delays=[1,2],localOnly=false}={}){
     if(!(band>0&&band<.5)||!Number.isInteger(history)||history<1||
        !delays.every(t=>Number.isInteger(t)&&t>0))throw Error('Invalid view');
+    this.views=localOnly?['local']:perspectives;
     this.limit=history;this.band=band;this.delays=delays;
     this.lessons=new Map(delays.map(h=>[h,[]]));
     this.cut();
   }
   cut(){
     this.sequence=[];this.opening=undefined;
-    this.keys=Object.fromEntries(perspectives.map(k=>[k,new Map()]));
+    this.keys=Object.fromEntries(this.views.map(k=>[k,new Map()]));
   }
   before(s){
-    const all=readings(s,this.band);
+    const all=this.views===perspectives?readings(s,this.band):{local:flat(populations(s))};
     this.opening??=all.local;
     const view={};
-    for(const k of perspectives){
+    for(const k of this.views){
       const keys=this.keys[k],q=all[k];
       for(const tag of q.keys()){
         const group=tag.split('/',1)[0];
@@ -58,7 +59,7 @@ export class ViewConditions{
     const results={};
     for(const [h,episodes]of this.lessons){
       const votes={};
-      for(const k of perspectives){
+      for(const k of this.views){
         let total=0,n=0;
         for(const r of episodes){
           const p=alignment(r[k],view[k]).local;
@@ -75,7 +76,7 @@ export class ViewConditions{
     if(!credit)return;
     for(const [h,list]of this.lessons)if(this.sequence.length>=h){
       const entry={};
-      for(const k of perspectives)
+      for(const k of this.views)
         entry[k]=premises(this.sequence.map(t=>t[k]),this.sequence.length-h);
       list.push(entry);
       if(list.length>this.limit)list.shift();

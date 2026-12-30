@@ -14719,3 +14719,16 @@ Les 10 593 lectures des quantités locales à deux gestes reproduisent exactemen
 Le **rang rétrospectif** crédite la première place partagée selon la même règle qu’U465. Le premier appel en ligne du tableau exige de dépasser tous les scores obtenus **aux autres moments** des épisodes antérieurs avec signal, dans la même vue de cet univers. En particulier, la méthode ne fixe pas le seuil à partir de la durée du niveau en cours. Le contrôle sans les composantes touchant la bordure conserve une grande partie du signal. Aucun de ces masques ne garantit l’absence de compteur visible.
 
 **Couverture et précision.** Au seuil fixe 0,5, les quantités donnent le premier appel juste à un geste dans 29 niveaux sur 47 appelés. Avec le seuil appris, 33 sur 94. Avec trois occasions au plus, ce dernier couvre 65 bons moments pour 187 appels. À deux gestes, ces trois occasions couvrent 39 bons moments pour 133 appels. Le seuil appris augmente ici la couverture au prix d’une baisse de précision. Il reste à confronter ces signaux au résultat obtenu avec la proposition indépendante. [41 tests ciblés](../../tests/unified/view-readiness.test.mjs) réussis. Lecture des sept vues aux deux horizons, 77,63 secondes CPU. Ce coût de laboratoire concerne les mesures et leurs contrôles simultanés.
+
+<a id="agir-sur-une-condition"></a>
+### U468 · Proposer une préparation en partie et réexaminer la suite
+
+[Protocole](evidence/U468a-protocol.json) · [Mécanisme](../../src/gsa/factors/apply-purpose.mjs) · [Contrôles](../../tests/unified/apply-purpose.test.mjs) · [Diagnostic ouvert](evidence/U468b-diagnostic.json)
+
+**Intervention autonome.** Le moteur lit les quantités locales à chaque geste, y compris quand une compétence protégée agit. Après un résultat observé, il peut tenter de le reproduire si la scène correspond à une condition de préparation. Il cherche les deux destinataires à partir d’un précédent observé. Si le premier geste a bien été exécuté et a modifié la scène, il vérifie alors le rôle du second destinataire et, dans la variante prudente, la présence d’une condition de fin. Il renonce devant une interruption, un conflit, un essai déjà fait ou une commande indisponible. Le programme ne reçoit ni heure de fin ni plan de l’examinateur.
+
+**Amorçage.** À défaut de paire gagnante, le bras exploratoire peut relier les changements observés dans un même épisode. Après deux gestes qui laissent l’image inchangée, il envisage de réutiliser une telle paire pour obtenir un effet intermédiaire. Le premier terme est encore limité aux clics. Une nouvelle observation peut réfuter l’interprétation. Une proposition concordante, une substitution effective, un effet visible et un crédit sont mesurés séparément.
+
+`purposestudy` observe seulement. `applypurpose` utilise le précédent proche d’un crédit. `inventpurpose` ouvre l’amorçage. `extendpurpose` et `inferpurpose` lèvent la condition quantitative du second geste mais gardent le contrôle du rôle. Aucun changement du pilote de référence.
+
+**Contrôle de préservation.** 143 tests ciblés réussis. Sur DC22, développement exposé, `inventpurpose` conserve les six niveaux en 524 gestes. Les 524 commandes ont été vérifiées par rejeu natif, deux propositions produites puis écartées et aucune intervention. Le score n’établit donc aucune contribution positive nouvelle.

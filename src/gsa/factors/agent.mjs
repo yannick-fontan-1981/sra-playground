@@ -8,6 +8,7 @@ import {PreferenceRecall} from './preference-recall.mjs';
 import {boundaryCounts} from './domain-transfer.mjs';
 import {supportCounts} from './participant-support.mjs';
 import {participationCounts} from './participation-experiment.mjs';
+import {ApplyPurpose,purposeCounts} from './apply-purpose.mjs';
 import {OpenArgument,argumentCounts} from './open-argument.mjs';
 import {CreditAgreement,agreementCounts} from './credit-agreement.mjs';
 import {placementCounts} from './placement-control.mjs';
@@ -390,6 +391,10 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    purposeStudy:!!checkpoint.purposeStudy&&!cut.includes('purposestudy'),
+    applyPurpose:!!checkpoint.applyPurpose&&!cut.includes('applypurpose'),
+    unrestrictedPurpose:!!checkpoint.unrestrictedPurpose&&!cut.includes('unrestrictedpurpose'),
+    bootstrapPurpose:!!checkpoint.bootstrapPurpose&&!cut.includes('bootstrappurpose'),
     onlyRepresentatives:!!checkpoint.onlyRepresentatives&&!cut.includes('onlyrepresentatives'),
     onlyExtensions:!!checkpoint.onlyExtensions&&!cut.includes('onlyextensions'),
     argumentStudy:!!checkpoint.argumentStudy&&!cut.includes('argumentstudy'),
@@ -713,6 +718,8 @@ export class Reasoner{
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
+    if(options.purposeStudy)this.purpose=new ApplyPurpose({counts:this.stats.purpose=purposeCounts(),
+      apply:options.applyPurpose,bootstrap:options.bootstrapPurpose,unrestricted:options.unrestrictedPurpose});
     if(options.argumentStudy)this.argument=new OpenArgument({counts:this.stats.arguments=argumentCounts(),
       apply:options.applyArguments,early:options.expandArguments,query:options.linkArguments,
       onlyRepresentatives:options.onlyRepresentatives,onlyExtensions:options.onlyExtensions});
@@ -818,7 +825,7 @@ export class Reasoner{
     this.semanticSearch?.boundary();
     this.recall?.boundary();this.receiver?.boundary();this.encounters?.boundary();
     this.world=episode();
-    this.prerequisites?.boundary();this.creditAgreement?.interrupt();this.argument?.boundary();
+    this.prerequisites?.boundary();this.creditAgreement?.interrupt();this.argument?.boundary();this.purpose?.boundary();
     this.addresses?.boundary();
     this.meaningChoice?.boundary();
     this.recoveryWindow?.boundary();
@@ -1140,6 +1147,13 @@ export class Reasoner{
       access=this.argument.ask(s.raw??s,menu,plan,left,c=>e.tried.has(opKey(c)),false,test||continuation);
       if(access)plan=accessPlan(e,s,menu,this.methods,this.predictor,access);
     }
+    if(this.purpose){
+      const q=this.purpose.ask(s.raw??s,menu,plan,left,c=>e.tried.has(opKey(c)),test||continuation||access);
+      if(q){
+        access=q;plan=accessPlan(e,s,menu,this.methods,this.predictor,q);
+        if(move(q.d))plan.inputProjection={control:q.d,observed:true};
+      }
+    }
     const actualInput=(c,p)=>{
       if(!this.meanings||!move(c.d)||!axes.every(d=>menu.includes(d)))return c;
       const d=p.inputProjection?.control??(this.keyStudy??this.meanings).advise(c.d).key??c.d;
@@ -1421,7 +1435,7 @@ export class Reasoner{
       this.world.likeness?.interrupt();
       this.world.conditional?.restore();
       this.world.responseLearning?.restore();
-      this.prerequisites?.boundary();this.creditAgreement?.interrupt(true);this.argument?.boundary(true);
+      this.prerequisites?.boundary();this.creditAgreement?.interrupt(true);this.argument?.boundary(true);this.purpose?.boundary(true);
       this.terminalChoice?.boundary();
       this.meaningChoice?.boundary(restored);
       this.recoveryWindow?.restore();
@@ -1481,6 +1495,7 @@ export class Reasoner{
     const observedInput=p.meaning?{...p.c,d:p.meaning.pressed}:p.c;
     this.creditAgreement?.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit);
     this.argument?.observe(p.s.raw??p.s,observedInput,o.frame_hash!==p.snapshot.hash,credit);
+    this.purpose?.observe(p.s.raw??p.s,observedInput,o.frame_hash!==p.snapshot.hash,credit);
     if(this.prerequisites)this.prerequisites.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit,
       o.state==='GAME_OVER',p.observation.available_action_refs.map(x=>Number(x.slice(6))));
     this.authority?.observe(observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,o.state==='GAME_OVER');
