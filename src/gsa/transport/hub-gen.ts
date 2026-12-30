@@ -141,7 +141,13 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
       if (stop) return run.end(stop);
       const start = performance.now(),
         previous = gen.expanded;
-      pool.harvest(!round ? 1500 : pool.revisiting ? 500 : lastRound / 20, run.deadline);
+      // An expansion-controlled trace must not also subsample its
+      // candidate list based on host speed. Timed searches keep the
+      // adaptive stride and the idle-ring pass over skipped entries.
+      pool.harvest(
+        controlled ? Infinity : !round ? 1500 : pool.revisiting ? 500 : lastRound / 20,
+        run.deadline,
+      );
       if (trace) trace.scan += performance.now() - start;
       for (let i = 0; i < active.length; i++) {
         if (active[i] || (i && (!active[0] || active[0].window === window))) continue;
@@ -155,6 +161,7 @@ export function* hubGen(w: World, cfg: Resolved, t: HubTrial = {}): Session {
         if (!candidate) continue;
         const target = injected ?? gen.endpoint(candidate.id);
         const front = approach(run, target, {
+          history: trace?.history,
           regRel: cfg['hub-reg-rel'],
           onExpand: t.onExpand,
           onTree: t.onTree,

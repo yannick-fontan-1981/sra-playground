@@ -1,5 +1,5 @@
 import type { Summary } from './portfolio-state.ts';
-import type { Metrics, Run } from './run.ts';
+import { SearchHistory, type Metrics, type Run } from './run.ts';
 import type { Slice } from './slices.ts';
 import type { Candidate, HubPool } from './hub-pool.ts';
 
@@ -17,7 +17,8 @@ export interface HubPhases {
 export function phaseOf(slice?: Slice): Phase | undefined {
   const stats = slice?.tree?.run.stats;
   if (!slice || !stats || stats === slice.run.stats) return;
-  return { end: slice.end?.end ?? 'timeout', stats };
+  const end = slice.end?.end ?? 'timeout';
+  return { end, stats: slice.trial.history?.snapshot(stats, end === 'solved') ?? stats };
 }
 export function raceTrace(run: Run, back: Slice, last: Phase | undefined, race: boolean) {
   const e = run.stats.extra;
@@ -72,6 +73,7 @@ type Entry = {
 
 /** The trace is bounded independently of the number of recommitments. */
 export class HubTrace {
+  readonly history: SearchHistory;
   private readonly run: Run;
   private readonly entries: Entry[] = [];
   private readonly live = new Map<Candidate, Entry>();
@@ -80,6 +82,7 @@ export class HubTrace {
   nominate = 0;
   constructor(run: Run) {
     this.run = run;
+    this.history = new SearchHistory(run.started);
   }
   commit(c: Candidate, hot: number, tail: number) {
     if (this.entries.length >= 32) return;

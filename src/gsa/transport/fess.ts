@@ -147,6 +147,10 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
       }
     }
   }
+  if (cfg.trace) {
+    s.stored = tree.nodes.length;
+    run.sample(measure());
+  }
   try {
     for (;;) {
       const stop = run.stop();

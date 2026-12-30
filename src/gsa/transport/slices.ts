@@ -73,6 +73,7 @@ export class Slice {
   *advance(quota: number, until: number, reserved = 0, interrupt?: () => boolean): Segment {
     if (this.end) return this.end;
     const { run } = this;
+    this.trial.history?.begin(this.work);
     this.stopAt = this.work + Math.min(quota, run.limit - run.stats.work);
     let now = performance.now();
     while (this.work < this.stopAt && now < until) {

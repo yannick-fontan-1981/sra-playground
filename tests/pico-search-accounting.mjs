@@ -92,3 +92,16 @@ test('Stopped inverse expansions have distinct duplicate, frontier and dead-end 
   const { stats: d } = trial('dive', 1, 500);
   assert.deepEqual([d.generated, d.duplicates, d.portfolio.dive.extra.cfg_end], [1759, 974, ['timeout']]);
 });
+
+test('The outer result and per-engine counters retain distinct scopes', () => {
+  for (const name of ['reverse', 'full', 'fa2']) {
+    const { stats, nodes_expanded } = trial(name, 1, 500);
+    // A child solver exports its expansion count. Only FA2 shares the
+    // caller's actual storage. Keep local filters visible in every case.
+    assert.equal(nodes_expanded, 500);
+    assert.ok(stats.native.stored > 0);
+    assert.equal(stats.stored, name === 'fa2' ? stats.native.stored : 0);
+    assert.equal(stats.duplicates, 0);
+    if (name !== 'reverse') assert.ok(stats.native.duplicates > 0);
+  }
+});
