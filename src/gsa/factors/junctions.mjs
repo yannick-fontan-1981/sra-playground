@@ -158,13 +158,14 @@ export function branches(s,g,{sides,ports,leaks,mass},left,observe=false,widen=f
     const x=horizontal.quota,y=vertical.quota;
     if(!marginTotals([x,y]).possible)continue;
     const limits=x.concat(y).map(k=>[k]);
-    const reduced=widen&&exclusive?reservePrefixes(domains,g.coord,x,y,exclusive):undefined;
+    const fresh=widen&&exclusive&&observe&&new Set(g.cells.map(({p:[a,b]})=>s.rows[b][a])).size===1;
+    const reduced=fresh?reservePrefixes(domains,g.coord,x,y,exclusive):undefined;
     if(reduced?.impossible)continue;
     const result=widen?marginalPlan(reduced?.open??domains,limits,left):solve(domains,[...limits,[0,left]]);
     if(!result?.choice)continue;
     const {choice,nodes,reductions,balances}=result;
     const priority=reduced?.proof.priority;
-    const order=choice.slice();
+    const order=priority?choice.slice():choice;
     if(priority)order.unshift(...order.splice(priority.k,1));
     const steps=order.flatMap(({prefix})=>{
       if(!prefix.length)return [];

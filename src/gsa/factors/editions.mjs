@@ -7,6 +7,7 @@ if(new Set(checkpoints).size!==checkpoints.length)throw Error('Ambiguous checkpo
 // position in the historical ladder. All fitted inputs stay unchanged.
 const overlays={
   factoredexclusive:['factoredsharedparticipants',{exclusive:true}],
+  factoredexclusiverank:['factoredexclusive',{rankRoute:true}],
   factoredrebindonly:['factoredvariablecontrols',{fixedResponses:true}],
   factoredrevisiononly:['factoredvariablecontrols',{fixedRoles:true}],
   factoredadaptive:['factoredselfaudit',{variableControls:true,forgetCoverage:true}],

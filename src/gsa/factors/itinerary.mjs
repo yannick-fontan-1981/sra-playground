@@ -78,14 +78,14 @@ export function tour({edges,start,goal,required=[],limit=edges.length,budget=800
           const allowed=new Set(refined.options);
           for(let j=options.length-1;j>=0;j--)if(!allowed.has(options[j].to))options.splice(j,1);
           if(options.length===1)audit.forced++;
-          if(exclusive.prefer)ranked=proof.supported;
+          if(exclusive.rankRoute)ranked=proof.supported;
         }
       }
     }
     const score=e=>ranked[e.to].filter(t=>!seen.has(t.to)).length;
     if(ranked!==edges&&options.length>1){
-      const cheapest=options.slice().sort((a,b)=>edges[a.to].filter(t=>!seen.has(t.to)).length-
-        edges[b.to].filter(t=>!seen.has(t.to)).length)[0];
+      const before=e=>edges[e.to].filter(t=>!seen.has(t.to)).length;
+      const cheapest=options.slice().sort((a,b)=>before(a)-before(b))[0];
       if(options.some(e=>score(e)<score(cheapest)))audit.ranked++;
     }
     options.sort((a,b)=>score(a)-score(b));
