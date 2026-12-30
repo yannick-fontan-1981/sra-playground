@@ -1,0 +1,17 @@
+{
+  "phase": "U521",
+  "question": "Without knowing a real objective, can a need imagined from possible effects make an investigation informative for what the agent can actually do next?",
+  "parents": [
+    "U456b-interactions",
+    "U520b-reconstruction"
+  ],
+  "design": [
+    "Use all 207 historical models and principles, and separately the 19 additions, on the two independent starting situations of U456. Construct laws compatible with the public opening. Restrict experiments to the actions with a defined reading under every considered law. Coalesce laws identical on every such experiment, with no assertion of real equivalence. Use no hidden game trajectory.",
+    "For every answer an imagined law could produce, ask which permission it might introduce or remove. Consider those needs individually, by conjunction and by disjunction of two. Deduplicate identical tables of permissions without tuning to any true law, preserve the first justification. For each need and imagined law determine all possible input actions satisfying it, with a dedicated negative decision if none does. No actual desired answer is supplied to the chooser.",
+    "Compare ordinary proposals by the associated investigation method on disagreeing laws, separation of the largest number of pairs, separation of pairs with incompatible continuations, separation of minimal conflicting groups, and the largest number of cases in which a common decision is possible after one response. The same deterministic proposal tie break is available to all controls. Every experiment has unit price and is assumed to restore prior conditions for the continuation. The last rule is an in-library optimum, not a generalization result.",
+    "Exact certificate: each possible observation admits a common action if and only if every minimal conflicting group is split by that test. Check this independently by direct intersection, including conflicts invisible to pair comparisons. Budget unfinished enumeration separately. Measure whether ordinary enquiry was already sufficient and how much a reusable change of question can add on the same cases. A subsequent holdout must test an unrepresented explanation."
+  ],
+  "maximumFrontier": 2048,
+  "maximumWork": 200000,
+  "arity": 2
+}

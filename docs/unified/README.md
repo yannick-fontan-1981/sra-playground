@@ -15790,3 +15790,49 @@ Le reclassement après simulation récupère douze effets et en perd six. Il ré
 | Suit l'ordre, reste indifférent à l'intention | 82 | Sondage, calibration, séparation, contraste, isolation, décomposition, révision |
 
 **Lacune de composition.** Une enquête peut fournir une différence parfaitement valide et ne donner aucune raison de la préférer à une autre. Dans ces sept adaptateurs, la question sur la suite est absente ou n'intervient pas dans le choix des témoins. Cela se lit aussi dans [l'interface de l'exercice](../../scripts/unified/widening-inquiry.mjs). Il serait faux d'en conclure que les 82 principes sont défectueux en partie ou qu'on les a corrigés en leur donnant le bon objectif. Le changement à tester est de faire générer les conditions possibles de l'action suivante par les modèles, puis de demander à l'enquête de séparer en priorité les explications qui ne permettent **aucune suite commune**. Quand poursuivre reste possible dans toutes les explications, on peut différer la question.
+
+<a id="quelle-question-change-la-suite"></a>
+## U521 et U522 · Quelles explications faut-il réellement départager ?
+
+**Principe à systématiser.** Un test intéressant pour la connaissance peut être inutile pour continuer. Faire imaginer à A plusieurs conséquences d'une modification, puis faire inventer par B les conditions qui pourraient dépendre de ces conséquences. Pour chaque condition et chaque explication compatible avec le départ, écrire **tous** les choix encore possibles. Une réponse est utile si, parmi les explications qui la prédisent, elle laisse un choix commun ou change celui qu'on peut justifier. Quand toutes les explications autorisent déjà un même choix, conserver leurs différences et reporter le test. En jeu il faut aussi envisager le prix, la réversibilité et les effets à la suite de ce choix.
+
+**Pourquoi dépasser les paires ?** Trois lois autorisent respectivement les gestes {a, b}, {b, c} et {a, c}. Chaque paire admet un accord. Les trois ensemble n'en ont aucun. La bonne question doit briser cette incompatibilité. Plus généralement une expérience suffit pour toutes les réponses attendues si et seulement si elle sépare chaque groupe minimal sans geste commun. Si elle laisse un tel groupe entier, la réponse de ce groupe reste indécidable. Réciproquement, tout ensemble fini indécidable après le test contient un groupe minimal non séparé.
+
+**Mise à l'échelle.** [Le calcul](../../src/gsa/factors/continuation-conflicts.mjs) offre deux chemins. L'audit énumère les petits ensembles incompatibles et peut s'arrêter sur une limite de travail. Pour choisir, grouper simplement les prévisions égales pour chaque test et croiser les choix admissibles au sein de chaque réponse. Cela évite d'énumérer les sous-ensembles. Chaque test demande une lecture par loi et une intersection d'ensembles par loi. L'implémentation actuelle encode au plus 30 explications et 29 gestes par situation. Les [tests](../../tests/unified/continuation-conflicts.test.mjs) vérifient les 4 096 tableaux de quatre lois sur trois gestes ou un constat d'absence de moyen, la concordance avec la planification d'enquête et les cas de réponse imprévue.
+
+### U521 · Construire les questions sans connaître une fin réelle
+
+[Protocole](evidence/U521a-protocol.json) · [Fabrication des intentions](../../src/gsa/factors/imagined-permissions.mjs) · [Examen](../../scripts/unified/conditional-investigation.mjs) · [Bilan](evidence/U521b-permissions.json) · [Détail](evidence/U521b-permissions.json.gz)
+
+Reprendre séparément les deux départs de chaque fiche U456, retenir les lois en accord avec l'observation initiale, écarter les expériences sans lecture commune, puis regrouper les tables de réponses identiques. Pour chaque changement possible, supposer qu'une présence, une absence, une multiplicité, une valeur ou une relation serait utile. Croiser deux conditions par « et » et « ou ». Réunir les intentions qui donnent exactement les mêmes permissions pour toutes les actions et toutes les lois. Quand aucune action ne convient, le constat d'absence de moyen parmi les offres constitue une décision distincte.
+
+Sur les **207 couples historiques**, 152 ont au moins un départ présentant un contraste entre explications. 4 031 questions distinctes, dont 1 819 avec décision commune immédiate. Une observation suffit dans **1 952 des 2 212 autres** contre 1 412 avec l'enquête de départ. Sur les 19 ajouts, 13 couples présentent un contraste, 210 questions, 91 accords immédiats et 106 cas suffisants après un test contre 91. Sur les 226 fiches, 5 373 propositions des méthodes d'origine et 86 abstentions lors des comparaisons entre lois. Les 16 méthodes participent à des questions avec conflit. Les 61 fiches restantes ne donnent pas d'opposition dans ce domaine.
+
+| Choix d'une expérience, même budget | Questions résolubles après un test sur 2 331 | Décisions possibles parmi 16 879 réponses pondérées par loi |
+| --- | ---: | ---: |
+| Proposition la plus souvent faite par la méthode d'origine sur les paires | 1 503 | 13 107 |
+| Séparer le plus de paires de lois possible | 1 652 | 14 038 |
+| Séparer en priorité les paires sans choix commun | 2 053 | 15 708 |
+| Séparer les groupes minimaux sans choix commun | 2 058 | 15 723 |
+| Maximiser directement le nombre de lois laissant un choix justifié | **2 058** | **15 727** |
+
+Les égalités suivent les votes d'origine puis l'ordre de présentation. Si une méthode s'abstient partout, l'ordre tranche. Sur 28 629 groupes minimaux, le plus grand contient quatre lois. 66 questions comportent un conflit d'ordre supérieur à deux. Pour 26, tous les conflits échappent aux comparaisons par paires. L'enquête de départ réussissait déjà dans ces 26 cas. Les cinq résolutions supplémentaires de la couverture des groupes par rapport à celle des paires sont dans les situations mixtes. Le dernier critère optimise précisément la quantité évaluée dans ces simulations. Les 555 questions supplémentaires ne prouvent donc aucun transfert.
+
+### U522 · Que reste-t-il si la loi effective n'a pas été imaginée ?
+
+[Protocole](evidence/U522a-protocol.json) · [Retrait avant invention](../../scripts/unified/unforeseen-explanation.mjs) · [Résultats](evidence/U522b-holdout.json) · [Détail](evidence/U522b-holdout.json.gz)
+
+Reprendre les lois avec des réponses définies partout et réserver à l'examinateur une table entière, **avant** l'invention des intentions et du choix. Répéter pour chacune des 1 227 tables appartenant à une situation avec au moins trois explications, sur 111 fiches. Une partie des situations et des intentions revient plusieurs fois, ces exercices ne sont pas indépendants. Sur 25 238 intentions, les 11 117 décisions communes immédiates restent correctes 10 108 fois seulement. Les 14 121 autres nécessitent une enquête. Pour 7 036 d'entre elles au moins un moyen proposé fonctionne sous la loi tenue à l'écart.
+
+| Règle | Geste juste | Constat d'absence juste | Décision erronée | Sans décision | Correct après secours commun |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sans test, choisir selon la majorité des lois | 4 644 | 5 703 | 3 774 | 0 | 10 347 |
+| Enquête d'origine | 3 033 | 1 654 | 533 | 8 901 | 11 043 |
+| Distinguer le plus de paires | 3 038 | 2 055 | 611 | 8 417 | 11 089 |
+| Paires sans suite commune | **4 037** | **2 423** | 557 | 7 104 | **11 353** |
+| Groupes minimaux | 4 035 | 2 423 | 555 | 7 108 | 11 351 |
+| Couverture directe | 4 028 | 2 422 | 557 | 7 114 | 11 347 |
+
+Toute réponse inconnue ou absence de choix commun laisse la décision ouverte avant secours. Le secours prend le geste ou le constat soutenu par le plus grand nombre de lois initiales, les égalités suivent l'ordre du menu. Avec ce secours fixe, la priorité aux paires incompatibles apporte 485 décisions et en perd 175, **+310** sur l'enquête initiale. 35 fiches progressent, dix reculent, le gain reste de 242 en écartant la meilleure fiche. Le solde des gestes positifs corrects passe de 5 290 à 5 409, soit **+119**. Les autres gains nets viennent de constats négatifs. Dans 5 969 cas cette enquête reçoit une réponse absente de son catalogue.
+
+**Ce qui est acquis.** On peut engendrer un intérêt hypothétique à partir des effets imaginables puis en faire dépendre le choix d'une expérience. L'avantage subsiste dans ce calcul malgré une loi manquante. Le retrait sert à éprouver le procédé, l'enrichissement consiste à ajouter les conditions et leurs conséquences sur le choix. L'exercice autorise la réutilisation de l'action testée et suppose le retour gratuit au départ. Il faut en contrôler l'effet et le coût avant une décision réelle.
