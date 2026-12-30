@@ -1,0 +1,19 @@
+{
+  "phase": "U481",
+  "question": "What does a binary verdict discard? Can two equal current results be ranked by their different usefulness after the same change of context, before that change is observed?",
+  "scope": "Exercise each of the existing 100 programs for each of the 14 questions, independently of HID label, game or target. The programs are laboratory situations, not 1400 independent games. Every sampled program has a known coupled design. The task is conditional on a contrast, not discovery of its time. No target-specific help for the engine.",
+  "method": [
+    "At every scale and along both axes, find two situations with the same current binary verdict whose responses to the same intervention are different. Count programs without such masking separately, and visible and invisible distinctions. Inspect actual outcomes, varying criteria and auxiliary traces separately. A trace may contain privileged information and is a diagnostic upper bound only.",
+    "For a matched pair predict the preferred preparation after a common future operation. The learner receives unordered numeric facts describing the two current actual readings, never program labels or threshold, trace, desired target, chosen index, direction or outcome at the test scale. The training label is which option reaches the positive verdict after the common operation. Check all selections after reversing presentation. Use interchangeable feature groups; duplicate contrasts get one vote. Compare the binary-only tie, quantitative contrasts, and structural contrasts. Include contradiction, abstention, coverage and accuracy; account for the two axes belonging to one program.",
+    "First test whether a learned contrast from sizes 2 and 3 survives at sizes 5 and 8 of the same program. Separately use other axes only, one vote per distinct unordered pair of training measurements over the two training scales, dropping contradictory labels. Exclude equivalent donor pairs under reversal and exact duplication of training readings of this program. Hold out an entire axis. Use only simple ordinal evidence from prior examples and compare at identical coverage. Count conditional successes and losses relative to a tie valued one half. Predictions of a held-out sample cannot select features.",
+    "Test a nonbinary alternative where a transferable signal is available before the criterion changes. If there is no current distinction, make no decision merely by order of presentation. Use learned changes only to propose future tests. No extra claims of native applicability or exhaustive enlargement."
+  ],
+  "learn": [
+    2,
+    3
+  ],
+  "test": [
+    5,
+    8
+  ]
+}

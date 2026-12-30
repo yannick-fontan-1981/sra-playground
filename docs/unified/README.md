@@ -14987,3 +14987,40 @@ Trois passages sur le même [code](https://github.com/yannick-fontan-1981/sra-pl
 Les empreintes des gestes et résultats du témoin sont identiques à U447z. Sur 16 509 décisions ordinaires du témoin, 14 287 sont protégées. Le filtre temporel et les conditions d'appel ne provoquent que trois requêtes. Deux sont suivies d'une offre. Sur le bras actif prudent, deux premiers gestes sont joués et une suite acceptée, sans crédit. Avec amorçage, 16 départs exploratoires et deux associés à un progrès antérieur. Trois ne produisent aucune différence d'image, 15 permettent la réévaluation, 11 sont suivis du second geste, aucun ne donne de crédit. Ces expériences n'isolent pas la cause individuelle de chaque régression.
 
 **Décision.** Aucune promotion. Les complétions incluent toujours le diagnostic exposé. Zéro nouvelle réussite admissible sur les dix demandées. U480 mesure séparément l'ouverture du type de la préparation. La faible fréquence d'appel et la faiblesse des prévisions de valeur restent à traiter toutes les deux.
+
+<a id="mesures-equivalentes"></a>
+### U481 · Que perd-on en partageant seulement le verdict d'une expérience ?
+
+[Protocole](evidence/U481a-protocol.json) · [Raisonnement](../../src/gsa/factors/contrast-analogy.mjs) · [Examinateur](../../scripts/unified/inspect-readings.mjs) · [Rapport](evidence/U481b-comparisons.json) · [Essais](evidence/U481b-comparisons.json.gz) · [Contrôles](../../tests/unified/contrast-analogy.test.mjs)
+
+**Question à généraliser.** Deux préparations semblent aussi bonnes selon le critère actuel. Que faudrait-il mesurer pour les départager si une même intervention ultérieure rendait cette différence importante ? Garder la mesure, le critère et le verdict séparément. Envisager une autre façon d'évaluer la mesure avant de conclure à l'équivalence. La suite et le moment du test sont ici fournis par le laboratoire. Aucun choix de jeu ne dépend de ces mesures.
+
+**Exercice sur les quatorze questions.** Cent procédures par question. Chaque procédure est exécutée sur les quatre combinaisons de deux facteurs aux tailles 2, 3, 5 et 8, soit 22 400 évaluations. 153 procédures n'ont aucun bord à verdict constant avec un bord opposé divergent. Les 1 247 autres en ont deux chacune à chaque taille. Sur 9 976 comparaisons, la première différence est dans le résultat matériel 2 568 fois, dans le critère seul à résultat égal 847 fois, dans la trace auxiliaire seulement 3 045 fois. Les 3 516 autres sont identiques sur ces champs. Des causes différentes peuvent donc être invisibles à toutes ces lectures. La trace peut être privée et n'est jamais communiquée au raisonnement.
+
+**Faire varier la question posée aux deux résultats.** En appliquant aux deux valeurs un même critère déjà présent sur ce bord, 1 008 différences ressortent. En autorisant aussi les critères présents sur le bord futur, 1 648 deviennent visibles. Ce second chiffre utilise la suite dans l'examen. Il sert à mesurer la possibilité d'une distinction, jamais à prédire le choix.
+
+**Prévoir quelle option donnera ensuite le verdict positif.** À l'apprentissage on connaît le résultat de l'intervention commune aux tailles 2 et 3. On garde les comparaisons ordinales qui désignent le même côté utile aux deux tailles. Au test le sélecteur reçoit uniquement les faits numériques des deux résultats matériels présents, sans aucun critère, code de procédure, position dans le carré ou résultat à venir. Confrontation dans les deux ordres. La comparaison locale reprend la même procédure. Le transfert exclut toute la question, les mesures de formation identiques des deux bords même inversées et les témoignages contradictoires. Une paire de mesures d'apprentissage distincte a une voix. Les plus proches votent selon l'orientation des différences. Une égalité donne une abstention. Selon le retrait, 20 à 25 groupes sont contradictoires et 91 à 103 donnent une orientation réutilisable.
+
+| Question, 100 procédures chacune | Verdict masqué | Dont résultat parfois différent | Comparaisons matériellement distinctes, 4 tailles | Choix corrects / émis, même procédure | Choix corrects / émis, autres questions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Abstraction | 91 | 35 | 143 | 64 / 66 | 40 / 64 |
+| Substitution | 85 | 37 | 180 | 88 / 88 | 44 / 88 |
+| Quantification | 92 | 50 | 264 | 132 / 132 | 8 / 32 |
+| Réciprocité | 76 | 39 | 160 | 74 / 74 | 44 / 70 |
+| Inversion | 68 | 26 | 112 | 54 / 54 | 22 / 44 |
+| Composition | 89 | 31 | 156 | 78 / 78 | 38 / 78 |
+| Décomposition | 100 | 48 | 196 | 98 / 98 | 56 / 88 |
+| Condition | 93 | 31 | 156 | 76 / 76 | 38 / 76 |
+| Temporalité | 89 | 28 | 163 | 80 / 80 | 2 / 4 |
+| Variabilité | 83 | 48 | 216 | 108 / 108 | 60 / 102 |
+| Contrôle | 89 | 31 | 160 | 78 / 78 | 28 / 78 |
+| Échelle | 98 | 61 | 282 | 136 / 136 | 63 / 134 |
+| Transposition | 99 | 59 | 240 | 120 / 120 | 66 / 120 |
+| Récursion | 95 | 34 | 140 | 68 / 68 | 54 / 68 |
+| Ensemble | 1 247 | 558 | 2 568 | 1 254 / 1 256 | 563 / 1 046 |
+
+**À couverture identique.** Sur les 1 038 tests où les deux décident, la règle locale réussit 1 036 fois et le transfert 562 fois, pour une espérance de 519 en tirant à pile ou face. Le transfert s'abstient sur 3 942 des 4 988 tests et perd plus souvent qu'il ne gagne sur 189 des 461 procédures où il s'exprime. Sur les 108 tests où les trois comparateurs externes décident, les quantités donnent 82 bonnes décisions, la structure 80, l'ensemble 92. Cet échantillon est très sélectionné. Les deux tailles et les bords d'une procédure sont dépendants. Les quatorze questions partagent aussi des constructions. Ces résultats ne mesurent ni 1 400 compétences indépendantes ni un transfert natif.
+
+**Exemple d'erreur instructive.** [Abstraction, procédure 5](../../src/gsa/factors/variations/abstraction.mjs). Le bord compte 12 puis 16 éléments. L'intérieur en compte 4 puis 9. Choisir le plus grand désigne le bord pendant les deux apprentissages. Aux tailles suivantes, 24 et 36 pour le bord, 25 et 64 pour l'intérieur. La même comparaison inverse donc le choix. La relation à chercher concerne la position par rapport au contour et la façon dont la grandeur évolue. Une corrélation locale exacte sur deux tailles peut être une mauvaise explication. Ce constat est rétrospectif.
+
+**Décision.** Enrichir la condition de validité d'une préférence et chercher la variation qui inverse le classement. Éprouver le principe sur des préparations réellement essayées et comparées à suite constante. Les 190 tests ciblés passent. Aucune modification du pilote natif.
