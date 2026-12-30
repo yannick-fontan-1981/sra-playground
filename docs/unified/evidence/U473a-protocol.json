@@ -1,0 +1,14 @@
+{
+  "phase": "U473",
+  "question": "When every input in a saturated orbit fails to expose a difference, can turning a shared constant into a condition expose it? Which contexts could the same reasoning have invented before this failure was known?",
+  "scope": "All 2,484 residual questions in U470. Report the 2,249 closed and jointly readable orbits in U472 separately. Freeze exactly the existing typed neighbourhoods, without looking at a game. Evaluate every pair of laws; the chooser never sees the outcome of an experiment.",
+  "method": [
+    "Extract elementary alterations of a parameter using the existing typed law constructor. Require that the same original subterm be present at the same address under both hypotheses, that their ancestors have stable positional correspondence, and that editing it under either description yields a one-step alternative generated independently there. Reject overlapping disagreements, changes to identity by array reorder, and shape mismatches. A joint change must retain the original disagreement and be reversible from its prior value.",
+    "Apply the same alteration under both hypotheses, both at the original input and at one or more alternative inputs from the same orbit. Test all four cells. Compare the old law with the new law before and after changing the common condition. Separate direct exposure at constant input, combinations requiring an input change as well, silent intervention for the reference hypothesis, unobservable branches, and the number of newly addressed recipients. Count a best witness only once.",
+    "Distinguish changing a separate top-level parameter from changing a constituent of the same mechanism. A reversible symbolic modification is a design for an experiment. A changing target, a time, a resource or a constraint still requires a public means of changing it. No access to game mechanisms or target-specific adaptation."
+  ],
+  "limits": {
+    "edits": 5,
+    "inputs": 512
+  }
+}

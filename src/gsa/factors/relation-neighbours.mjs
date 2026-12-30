@@ -103,6 +103,12 @@ function domain(kind,samples,anchor){
   return {inputs,laws:rules[kind]};
 }
 
+// Change a parameter of a relation with its anchor vocabulary held fixed.
+// An example from a different anchor is not itself a one-step edit.
+export function ruleEdits(kind,samples,j,law){
+  return unique(domain(kind,samples,samples[j]).laws(law));
+}
+
 export function neighbours(kind,samples,j){
   const anchor=samples[j];
   const {inputs,laws}=domain(kind,samples,anchor);

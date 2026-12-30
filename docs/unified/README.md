@@ -14825,3 +14825,48 @@ Le repère relatif utilise le produit scalaire et le déterminant des deux direc
 La projection à l'apprentissage seule apporte 7 gains et 3 pertes face aux contacts seuls. Les quatre gains nets viennent de situations où la projection actuelle est indisponible. La lecture courante seule change 5 choix et perd 4 fins. L'interaction globale dans la colonne proche d'un crédit vaut +3, **zéro cas** où seule la combinaison des deux projections gagne. Une interaction agrégée positive peut correspondre à une réduction d'interférences. Conserver les faits et les projections comme lectures indépendantes et vérifier le destinataire après B. Aucun remplacement automatique du pilote.
 
 U469 a payé 52 224 gestes, dont 40 854 répétitions, 1 048 tentatives de retour dont 942 annulations, 8 994 gestes de référence et 1 328 expérimentaux. U471 a réutilisé les branches déjà payées et vérifiées, puis payé 3 081 gestes supplémentaires dont 22 d'essai, 22 annulations et 3 037 gestes de référence. Les justificatifs conservent les propositions, les issues et les changements par bras. 28 contrôles ciblés réussis.
+
+<a id="condition-commune"></a>
+### U472–U473 · Quand élargir les entrées ne suffit plus, ouvrir les conditions communes
+
+[Plan U472](evidence/U472a-protocol.json) · [Mesures U472](evidence/U472b-probes.json) · [Arbres d'essais](evidence/U472b-probes.json.gz) · [Plan U473](evidence/U473a-protocol.json) · [Mesures U473](evidence/U473b-conditions.json) · [Détail des changements](evidence/U473b-conditions.json.gz)
+
+**Problème d'enrichissement.** Si la fonction d'une action dépend du contexte, l'utilité d'une action antérieure peut consister à changer ce contexte. Une hypothèse peut rester invisible pour toute valeur d'entrée autorisée. Il est alors utile de chercher ce que les deux explications **supposent identique**. Laisser varier une de ces conditions en gardant intact le point où les deux explications divergent. Ce principe s'applique aussi à une méthode de raisonnement, en ouvrant par exemple le choix des témoins, l'horizon de la vérification ou le critère qui arrête une recherche.
+
+**Comparer plusieurs explications à la fois.** Les 364 situations avec au moins deux explications à égalité totalisent 4 900 hypothèses locales et 61 899 oppositions deux à deux, variantes entre elles comprises. Choisir d'abord l'expérience qui sépare le plus de prédictions par unité de coût. À réponse connue, réexaminer les survivantes. Comparer une seconde question fixée d'avance à une question dépendant de la première réponse. Les deux variantes partagent le premier choix et le budget. L'audit vérifie la conservation de chaque hypothèse dans le monde qu'elle décrit et l'absence de réfutation sur une réponse manquante.
+
+| Situations possibles | Paires séparables en cumulant toutes les offres | 1 question | 2 fixes | 2 conditionnelles | Situations entièrement identifiées en 2 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Une modification de l'entrée | 36 137 | 29 368 | 33 658 | 33 775 | 48 |
+| Jusqu'à deux | 36 672 | 29 420 | 34 448 | 34 651 | 56 |
+| Avec les préparations strictes | 36 684 | 29 439 | 34 455 | 34 667 | 56 |
+| Avec les entrées plus lointaines dans le budget | 36 753 | 29 489 | 34 752 | 34 977 | 56 |
+
+Au premier point de W196, sept explications restent possibles en incluant les autres modifications. La question (4, 6) sépare 15 des 21 paires. Après le second test, 18 sont séparées. Le contraste de quatre explications de U470 n'épuise donc pas l'ambiguïté.
+
+**Localiser la limite.** Reprendre les 2 484 questions de U470 encore sans contraste. Étendre le voisinage de l'entrée à vocabulaire fixé, jusqu'à cinq modifications ou 512 entrées. Quatorze se distinguent à la troisième modification, 183 restent bornées par le budget de recherche et 38 ont des lectures partielles. Pour **2 249**, on atteint une fermeture finie complète. Les deux règles donnent exactement le même résultat sur toutes les entrées de cet ensemble. Aucune conclusion d'identité hors de cet ensemble. Aucun nouveau destinataire débloqué parmi les 27 qui n'avaient aucun test.
+
+#### Opération à appliquer systématiquement
+
+1. À chaque règle candidate, conserver ses concurrentes et les prédictions qui importent pour une suite possible. Autoriser une suite ou une propriété encore hypothétique avant la découverte d'un but.
+2. Identifier les termes supposés fixes des deux côtés. Proposer une même modification élémentaire par le générateur typé de chacune des règles. Exiger un sous-terme commun, une adresse stable, une modification réversible et la préservation du désaccord initial. Une permutation sur une collection ne donne pas à elle seule le droit d'identifier un même participant.
+3. Comparer les quatre cellules formées par les deux règles et les deux valeurs de cette condition. Recommencer aussi pour une autre entrée. Distinguer une absence d'effet attendue d'une observation indisponible.
+4. Si le contraste n'existe qu'après cette modification, transformer le changement de condition en sous-but. Chercher un producteur qui sait passer de l'ancienne à la nouvelle condition. Une préparation manquée ne réfute pas la règle aval. Prévoir le coût de l'expérience et du retour.
+5. Pour une utilisation réelle, vérifier la condition sur l'image obtenue, tenter la même action, comparer avec les prédictions, puis rejouer la suite utile. Garder séparés le résultat immédiat, le résultat de la suite, les acquis et leurs conditions de révision.
+
+**Trois cas issus du calcul.** Dans W008 une opération redonne toujours le deuxième objet. Le conserver ou le consommer avant le réapprovisionnement donne le même inventaire. Le contraste exige à la fois de partir avec l'objet et d'interrompre le réapprovisionnement. Dans W129, une position conduit soit à 0 soit à 2. Si 0 et 2 sont deux destinations recevables, les distances sont identiques. En gardant seulement 2 comme destination, le premier trajet devient impossible et l'autre coûte un pas. Dans W040, une couche commune recouvre la cellule où les deux explications diffèrent. Demander ce qu'on verrait si cette couche se déplaçait. Ces exemples servent à vérifier un processus commun. Ils ne sont pas des observations de l'état interne d'un jeu.
+
+| Questions sur les domaines clos et lisibles | 207 premiers | 226 actuels |
+| --- | ---: | ---: |
+| Indistinguables par l'entrée seule | 2 144 | 2 249 |
+| Changement commun admissible | 1 760 | 1 846 |
+| Distinguées à l'entrée de départ | 703 | 750 |
+| Distinguées seulement en croisant entrée et condition | 243 | 254 |
+| Total distingué | **946** | **1 004** |
+| Dont modification d'un champ principal totalement commun | 196 | 200 |
+| Dont absence d'effet de l'intervention sous l'hypothèse de référence possible | 514 | 545 |
+| Destinataires auparavant sans test qui en reçoivent un | 17 | 19 |
+
+Sur les 2 484 cas, domaines incomplets inclus, 1 186 contrastes sont trouvés. L'union donne 19 des 27 destinataires autrefois sans test. Les deux comptages des 19 se recouvrent. Sur les domaines clos, 1 245 cas restent indistinguables avec ce procédé. Après regroupement des couples non ordonnés de lois littéralement identiques, sans tenir compte du point de départ, le contraste existe pour **791 sur 1 675** et concerne 14 familles de calcul sur les 15 représentées dans les résidus. Des encodages différents peuvent encore être fonctionnellement équivalents.
+
+**Portée.** Les étapes 1 à 3 ont été vérifiées sur les fonctions symboliques. Les étapes 4 et 5 demandent une expérience publique. Les 35 tests ciblés incluent les échecs de budget, les réponses inconnues, les contextes incompatibles et les réalisations alternatives. Le retour de la méthode de restauration coûte explicitement une opération supplémentaire. Les nombres ci-dessus mesurent des questions mieux posées. Ils ne comptent aucune victoire de jeu. Priorité suivante à l'identification d'une condition contrôlable et à la mesure de la valeur d'un changement réellement obtenu.
