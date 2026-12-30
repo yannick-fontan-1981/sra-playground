@@ -18309,3 +18309,22 @@ La consultation de U612h échoue souvent faute de représentation disponible. Ce
 Sur DIM6, 61/237 avec le fragment initial, 78/237 avec les parties communes, 210/237 par composition et 214/237 avec continuité. Sur tous les épisodes sans représentation initiale de U615a, 1 024/1 360 deviennent 1 197/1 360. Après au moins deux directions différentes déjà conformes dans la même séquence d’observation, la dernière méthode anticipe 4 022 déplacements sur 4 124 retours lisibles. Le meilleur déplacement constant choisi après coup par séquence en explique 1 717 sur 4 581, l’immobilité 65 sur 4 581 et la répétition du dernier déplacement lisible 2 205 sur 4 459 avec historique. Les périmètres diffèrent. Ces associations ne prouvent pas le contrôle causal d’un objet ni la bonne identification de sa fonction.
 
 **Reproduction.** [Trois lectures](evidence/U615b-bearer.json.gz), [composition et continuité](evidence/U615c-bearer.json.gz). `node scripts/unified/bearer-comparison.mjs <captures-U596s> <sortie.json.gz>` puis ajouter `compound` pour les cinq traitements. Les tests `tests/unified/role-bearer.test.mjs` vérifient les conflits, l’ancrage avant retour, l’égalité des trois premières lectures et une dérive systématique. Aucun geste de jeu n’a été choisi par cette analyse. Suite prévue sur la valeur d’une observation de contact pour construire une intention ou une expérience.
+
+<a id="contribution-u614"></a>
+### U614d–j · Quand le nouveau raisonnement a-t-il réellement la main ?
+
+[Comparaison et empreintes](evidence/U614j-public.json.gz) sur une seule révision `685ec2d1f`, 24 709 commandes rejouées nativement. Les dix admissions appartiennent aux quarante univers ouverts de développement. Les vingt confirmations et tous les échecs masqués restent hors analyse.
+
+| Conditions | Jeux | Niveaux | Gestes | CPU pilote |
+|---|---:|---:|---:|---:|
+| Proposeur habituel retiré, hypothèses concurrentes seules | 0/10 | 23/80 | 1 956 | 752 s |
+| Même retrait et recherche d’une condition à modifier | 1/10 | 25/80 | 1 964 | 770 s |
+| Même retrait, reprise de l’étape intermédiaire et réorientation | 2/10 | 29/80 | 2 230 | 841 s |
+| Pilote complet, témoin | 40/40 | 270/270 | 7 144 | 1 161 s |
+| Pilote complet, même reprise | 40/40 | 270/270 | 7 144 | 1 193 s |
+
+**Décision.** En l’absence de la compétence habituelle, 15 recherches de condition produisent 14 approches. GSA réalise alors 29 fins de niveau sur plan. La nouvelle procédure récupère six niveaux sans en perdre, dont la fin de SS04 puis SS05. Les 29 niveaux incluent les 23 déjà obtenus. Les six fins comptabilisées après réorientation ne suffisent pas, à elles seules, à identifier les six gains. La preuve de différence vient des comparaisons par parcours. Coût et nombre de gestes incluent les niveaux supplémentaires atteints.
+
+**Limite.** Avec le pilote complet, les trajectoires restent identiques. Sur 7 141 occasions, la nouvelle faculté observe 4 277 gestes de tiers et réduit ses hypothèses 46 fois. Sur 2 332 appels en l’absence de couverture, 2 019 n’ont pas de représentation exploitable et les autres ne produisent aucune offre. Sur les dix admissions seules, un seul besoin reste découvert en 4 231 occasions. Une autre politique de concurrence indépendante fait retenir 104 gestes et modifie huit parcours, conserve 80 niveaux, coûte 40 gestes supplémentaires. La différence de différences vaut −6 niveaux. Il y a recouvrement des services rendus, aucun gain indépendant démontré. L’expérience suivante laisse la modélisation former son besoin dès la première observation et se réviser sur les gestes d’autrui.
+
+**Reproduction.** Depuis les six couples révision et politique de `stagedArms`, `node scripts/unified/requested-couplings.mjs <dossier-essais> <sortie.json.gz> staged`. Les 20 tests sur les comparaisons de rôles, les conditions et les récepteurs passent. Les contrôles empêchent un changement de commande compté comme un gain ou une divergence entre les dix dossiers et leur inclusion dans les quarante.

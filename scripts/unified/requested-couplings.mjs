@@ -14,6 +14,14 @@ export const sourceArms={
   'U612f': 'operatordenials',
   'U612g': 'retainedroles'
 };
+export const stagedArms={
+  'U614d': 'requestedroleswithoutnominationrelative',
+  'U614e': 'seekingroleswithoutnominationrelative',
+  'U614f': 'stagedroleswithoutnominationrelative',
+  'U614g': 'stagedroles',
+  'U614h': 'requestedroles',
+  'U614i': 'independentroles'
+};
 function observe(summary){
   const t=summary.totals;
   if(!t.begun)return;
@@ -23,6 +31,13 @@ function observe(summary){
   assert(t.used<=t.offered);
   assert(t.onPlan<=t.goal);
   assert(t.contributed<=t.foreign);
+  if(t.seeking!=null){
+    assert(t.approachedCondition<=t.seeking);
+    assert(t.performed<=t.formulated);
+    assert(t.recovered<=t.unexpected);
+    assert(t.propagated<=t.recovered);
+    assert(t.openedGoal<=t.goal);
+  }
 }
 function delta(before,after,hash){
   const a=before.records;
@@ -61,17 +76,22 @@ export function diagnose(withheld,full,competition){
   const total=sum(withheld.summaries.concat(full.summaries,always),t=>t.gestures);
   return {improvement,impact,separate,interaction,switched,total};
 }
-export function report(root){
-  const select=keys=>Object.fromEntries(Object.entries(sourceArms).filter(([tag])=>keys.includes(tag.at(-1))));
-  const withheld=assessCouplings(root,select('bcd'),cohort);
-  const full=assessCouplings(root,select('ef'),subset('development'));
-  const competition=assessCouplings(root,select('efg'),cohort,{admitFull:true});
+export function report(root,treatment='requested'){
+  assert(['requested','staged'].includes(treatment));
+  const second=treatment==='staged';
+  const arms=Object.entries(second?stagedArms:sourceArms);
+  // Ordered as intervention, comparison, variant. The first two have
+  // matching conditions among the games with the full choice of actors.
+  const select=keys=>Object.fromEntries([...keys].map(k=>arms.find(([tag])=>tag.at(-1)===k)));
+  const withheld=assessCouplings(root,select(second?'fde':'bcd'),cohort);
+  const full=assessCouplings(root,select(second?'gh':'ef'),subset('development'));
+  const competition=assessCouplings(root,select(second?'ghi':'efg'),cohort,{admitFull:true});
   const result=diagnose(withheld,full,competition);
   return {source:full.source,withheld,full,competition,result};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
-  const [root,target]=process.argv.slice(2);
-  const result=report(root);
+  const [root,target,treatment]=process.argv.slice(2);
+  const result=report(root,treatment);
   if(target)save(target,result);
   for(const name of ['withheld','full','competition']){
     for(const r of result[name].summaries){

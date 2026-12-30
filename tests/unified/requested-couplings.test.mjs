@@ -48,3 +48,31 @@ test('The optical correction preserves the two independently replayed masked his
   assert.equal(b.baseline.key,'U447z');
   assert.equal(b.totals.gestures+b.denialControl.totals.gestures,32969);
 });
+
+test('With equal source and budgets the inferred intermediate changes actions only in an open competition',()=>{
+  const {withheld,full,competition,result,source}=read('docs/unified/evidence/U614j-public.json.gz');
+  assert.equal(source,'685ec2d1f32ea725c48c67af6a888b33f7982d02');
+  assert.deepEqual(diagnose(withheld,full,competition),result);
+  assert.equal(result.total,24709);
+  assert.equal(result.interaction,-6);
+  assert.equal(result.improvement,6);
+  assert.equal(result.impact,0);
+  assert.equal(result.separate,-4);
+  assert.deepEqual(withheld.summaries.map(r=>[r.finished,r.won,r.gestures]),[[2,29,2230],[0,23,1956],[1,25,1964]]);
+  const [recovery,reference]=withheld.summaries;
+  assert(recovery.records.every((r,i)=>r.code===reference.records[i].code&&r.won>=reference.records[i].won));
+  assert.equal(recovery.totals.openedGoal,6);
+  assert.equal(full.comparisons[0].different,0);
+  for(const arm of full.summaries){
+    assert.equal(arm.totals.contributed,46);
+    assert.equal(arm.totals.offered,0);
+    assert.equal(arm.gestures,7144);
+    assert.equal(arm.won,270);
+  }
+  assert.equal(competition.summaries.at(-1).totals.used,104);
+  assert.equal(result.switched.filter(t=>!t.same).length,8);
+  assert.equal(result.switched.reduce((n,x)=>n+x.commands,0),-40);
+  const metric=full.summaries[0].totals;
+  metric.performed=metric.formulated+1;
+  assert.throws(()=>diagnose(withheld,full,competition));
+});
