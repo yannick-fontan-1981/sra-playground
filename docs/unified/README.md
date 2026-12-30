@@ -17596,3 +17596,18 @@ Deux fichiers AC/v1 contiennent exclusivement des parcours de développement de 
 L'examinateur lit `samples[].audit`. La méthode ne reçoit que les `events` au fil de l'eau. Pour un identifiant local, `before` donne la grille publique, le menu, l'état et les droits d'observer et de prévoir. `chosen` donne la commande publique déjà fixée ou le retour hôte. Le pronostic doit être gelé avant `after` qui fournit l'observation et le crédit. Aucun accès à la solution, au nom ou au numéro du niveau. Aucune nomination, autorisation d'agir ou dépense de gestes. Budget de recherche AC, 32 branches et cible p95 de 2 ms hors capteurs.
 
 L'[exporteur](../../scripts/unified/public-questions.mjs) et la [comparaison des gardes](../../scripts/unified/assignment-gates.mjs) vérifient les réceptions et le premier blocage dans le code. Les deux modes de mesure restent hors du registre des politiques de qualification. Les 29 tests ciblés passent. La preuve des sorties anticipées impose une réexécution sur copie propre. Pour chaque décision, on retire le seul champ d'audit ajouté et on exige l'identité de la décision complète, de la commande et du rejeu par rapport à l'archive.
+
+<a id="gardes-u595"></a>
+### U595g–h · Séparer une abstention justifiée d'une lecture qui manque
+
+Sur [la révision commune de mesure](https://github.com/yannick-fontan-1981/sra-playground/commit/5b5f72cff55fb48a41024530629b6814df43ad57), les [six parcours avec initiative](evidence/U595g-gates.json.gz) et les [quatre sans initiative](evidence/U595h-gates.json.gz) sont rejoués. Les 370 commandes et les 370 décisions complètes sont identiques aux références après retrait du seul champ de mesure. Sept tests contrôlent les relevés. Les gardes figurent uniquement dans la preuve de l'examinateur. Elles n'entrent dans aucune requête AC.
+
+| Situation de développement | Commandes de jeu | Retours hôte | Appels au calcul | Gestes effectués sous cette responsabilité |
+|---|---:|---:|---:|---:|
+| Deux parcours intacts | 34 | 0 | 0 | 0 |
+| Deux palettes avec initiative | 96 | 6 | 96 | 96 |
+| Deux palettes en attendant un exemple | 172 | 62 | 130 | 58 |
+
+Le premier blocage des 34 commandes intactes est la protection de la méthode habituelle, avec un inventaire nominal présent. Sur les quatre parcours sans initiative, 42 commandes précèdent une lecture offerte alors qu'une lecture disjointe attend une première mesure. Des 130 calculs autorisés, 70 ne construisent pas de candidat, deux coïncident avec la commande déjà prévue et 58 prennent la main. Ces 72 absences d'activation se retrouvent à l'identique sur les deux palettes du même jeu. Les occurrences ne sont donc pas des transferts indépendants. Le partenaire AC peut maintenant comparer la valeur d'une mesure précoce à celle déjà conservée par `updateSigns`.
+
+Reproduire depuis le répertoire de développement ayant servi à U593g et U593i, avec `node scripts/unified/assignment-gates.mjs <racine> <sortie.json.gz>`, puis avec l'argument final `retainedWait`. La comparaison porte sur l'apprentissage possible au moment du geste. Aucun gain de score ne peut en être déduit.
