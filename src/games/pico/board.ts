@@ -1,4 +1,5 @@
-export type State = { player: number; boxes: number[] };
+import { pushStep, type State } from '../../gsa/push-step.ts';
+export type { State } from '../../gsa/push-step.ts';
 export function board(text: string) {
   const rows = text.split('\n');
   const width = Math.max(...rows.map((row) => row.length));
@@ -15,15 +16,6 @@ export function board(text: string) {
     for (const d of directions) if (cells[p + d] !== '#') floor.add(p + d);
   }
   if (goals.length !== start.boxes.length || find('@+').length !== 1) throw Error('Invalid board');
-  function step(state: State, id: number): State {
-    const d = directions[id - 1];
-    if (!d) throw RangeError('Expected a direction');
-    const player = state.player + d;
-    if (!floor.has(player)) return state;
-    if (!state.boxes.includes(player)) return { player, boxes: state.boxes };
-    if (!floor.has(player + d) || state.boxes.includes(player + d)) return state;
-    return { player, boxes: state.boxes.map((p) => (p === player ? p + d : p)) };
-  }
   return {
     width,
     height: rows.length,
@@ -32,7 +24,7 @@ export function board(text: string) {
     goals,
     directions,
     floor,
-    step,
+    step: pushStep(floor, directions),
     solved: (s: State) => s.boxes.every((p) => goals.includes(p)),
   };
 }

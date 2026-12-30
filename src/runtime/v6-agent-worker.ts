@@ -10,12 +10,16 @@ const scope = self as unknown as {
   addEventListener(type: 'message', callback: (event: MessageEvent<V6WorkerRequest>) => void): void;
   postMessage(message: V6WorkerResponse): void;
 };
-const service = new V6AgentService((recovery = defaultRecoveryPack) => createNativeV6Runtime(undefined, {
-  recovery: recovery.solver ? recovery : { ...recovery, familyAgenda: recovery.familyAgenda ?? defaultBrowserFamilyAgenda },
-}));
+let service: V6AgentService | undefined;
 let active = false;
 scope.addEventListener('message', event => {
   const { id, operation } = event.data;
+  const mode = event.data.experimentalTransport;
+  const experimentalTransport = mode === 'relay' || mode === 'portfolio' ? mode : mode === true;
+  service ??= new V6AgentService((recovery = defaultRecoveryPack) => createNativeV6Runtime(undefined, {
+    experimentalTransport,
+    recovery: recovery.solver ? recovery : { ...recovery, familyAgenda: recovery.familyAgenda ?? defaultBrowserFamilyAgenda },
+  }));
   const identity = { id, sessionId: operation.sessionId, sequence: operation.sequence };
   if (active) { scope.postMessage({ ...identity, error: { code: 'invalid', message: 'The native V6 solver is already processing an operation.' } }); return; }
   active = true;

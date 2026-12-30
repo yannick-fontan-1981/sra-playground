@@ -120,8 +120,9 @@ import { learnCorrespondenceId, learnRepeatedCellsId } from './learn-corresponde
 import { learnMaterialAssemblyId, materialAssemblyId } from './material-assembly.ts';
 
 import {conditionalId} from './conditional-experiment.ts';
+import { transportPortfolioId } from './transport-portfolio.ts';
 export const standalonePlanningGroups = [
-  { id: observedPressureRecoveryGroup, families: [frameContactTrialId, verifyOrderedFeedbackId, observedActorCompositionId, publicInputExplorationId, receptionAccessId, observedRouteInterventionId, observedCarrierReductionId, markedCompartmentFlowId, verifyContactOrderId, navigateRevealedGridId, legendRecolorId] },
+  { id: observedPressureRecoveryGroup, families: [transportPortfolioId, frameContactTrialId, verifyOrderedFeedbackId, observedActorCompositionId, publicInputExplorationId, receptionAccessId, observedRouteInterventionId, observedCarrierReductionId, markedCompartmentFlowId, verifyContactOrderId, navigateRevealedGridId, legendRecolorId] },
   { id: observedMechanicsGroup, families: [frameContactTrialId, observedActorCompositionId, markedCollectionId, visibleConfigurationCoverageId, markedCompartmentFlowId, animationContactId,
     observedRelayRouteId, observedPrefixQuotasId, observedCarrierReductionId, observedLinePlacementId, observedPolePairId, verifyPreviewPlacementId, learnTransportAccessId,
     learnTurnPostsId, learnDirectionalReceptionId, verifyOrderedFeedbackId,

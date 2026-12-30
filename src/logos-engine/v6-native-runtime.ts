@@ -4,7 +4,7 @@ import { officialLossRationale } from '../sic/choice-recovery-rationale.ts';
  * Native migration runtime for explicitly registered V6 families.
  * This transfer boundary does not claim complete V6 router/V5 SRC parity.
  */
-import { measureNativeObservation, ObservedInputDomain, v6Canonical } from './v6-native-observer.ts';
+import { measureNativeObservation, ObservedInputDomain, shareMeasuredComponents, v6Canonical } from './v6-native-observer.ts';
 import type { LocusWitness, MeasuredObservation } from './v6-native-observer.ts';
 import { OrderedSupportTransfer } from './v6-ordered-support.ts';
 import type { OrderedSupportPolicy } from './v6-ordered-support.ts';
@@ -166,6 +166,8 @@ import { exposedViewValues } from './v6-occluded-catalogue-observation.ts';
 import { createSicReceptionAccess, learnReceptionAccessId } from '../sic/reception-access.ts';
 import { createSicVerifyMarkerPlacement } from '../sic/marker-coverage.ts';
 import { createObservedActorComposition } from '../sic/observed-actor-composition.ts';
+import { createRelayTeamPortfolio } from '../sic/relay-team.ts';
+import { nativeTransport, type NetworkObserver, type NativeTransportOptions } from '../sic/native-transport.ts';
 import { standalonePlanningGroups } from '../sic/standalone-families.ts';
 import { createCompositionTrials, compositionFamily, compositionPrior, cycleGroup } from '../sic/test-observed-compositions.ts';
 import { createPreparedEffects, preparedEffectsId } from '../sic/test-prepared-effects.ts';
@@ -364,6 +366,17 @@ export interface NativeV6RuntimeConfiguration {
   informationPreference?: import('../sic/information-preference.ts').InformationPreference;
   /** The same registered instances acquire passive evidence in source order. */
   acquisitionFamilies?: { supports: SupportNavigation; recall: NativeFamily; framed?: FramedTransfer; outline?: OutlineService; inventory?: ObservedInventory; reaction?: OrderedReaction; reactive?: ReactiveContact; chart?: ChartNavigation; recolor?: TopologicalRecolor; axial?: AxialQuestion; window?: WindowQuestion; recruitment?: OrderedRecruitment; workshop?: RankedWorkshop; symbols?: SymbolTransactions; morphology?: NativeMorphologyFamily; feedback?: NativeFeedbackFamily; fields?: AddressedMaterial; binding?: ObservedBinding; preparations?: LinkedTemporalPreparation; preview?: NativePreviewPacking; selectedRigid?: NativeSelectedRigid };
+}
+
+// A session retains the evidence of earlier levels. Size its index once
+// from the declared campaign, including a smaller session cap when present.
+// Reserve four entries per ticket (observation, transition, evidence and
+// composition) as a sizing estimate, not a bound on individual writes.
+// The kernel continues to enforce an absolute ceiling on every transaction.
+export function campaignNodeLimit(budgets: NativeBudgets): number {
+  const total = budgets.levelActionCaps.reduce((sum, cap) => sum + cap, 0);
+  const actions = Math.min(total, budgets.maxActions ?? total);
+  return Math.max(16_384, Math.min(65_536, 4 * actions));
 }
 
 export class NativeV6Runtime implements NativeV6Backend {
@@ -632,7 +645,7 @@ export class NativeV6Runtime implements NativeV6Backend {
     this.levelActiveTimeMs = v6LevelActiveTimeMs(input.budgets.parallelWorkers);
     this.initialized = true; this.sessionId = input.sessionId; this.current = freeze(structuredClone(input.observation)); this.budgets = freeze(structuredClone(input.budgets));
     await this.timed(this.current.level, async () => {
-      this.knowledge = new NativeKnowledgeStore(this.sourceDigest, this.sessionId, undefined, execution.yieldControl);
+      this.knowledge = new NativeKnowledgeStore(this.sourceDigest, this.sessionId, campaignNodeLimit(input.budgets), execution.yieldControl);
       await this.knowledge.commit(this.families.flatMap(family => [
         { id: `family_state:${family.id}`, kind: 'family_state' as const, family: family.id, value: familyCheckpoint(family),
           relations: [{ relation: 'controlled_by', target: `family_activation:${family.id}` }] },
@@ -1653,7 +1666,8 @@ export class NativeV6Runtime implements NativeV6Backend {
     if (this.familyAgendaReceipt?.mode === 'active') this.sicFamilyActions += 1;
     this.actions += 1; this.levelActions.set(first.level, (this.levelActions.get(first.level) ?? 0) + 1); this.current = freeze(structuredClone(outcome.observation));
     await this.timed(first.level, async () => {
-      this.observation = freeze(await measureNativeObservation(this.current!, this.actions + this.recoveryCount + 1, this.sessionId));
+      const measured = await measureNativeObservation(this.current!, this.actions + this.recoveryCount + 1, this.sessionId);
+      this.observation = freeze(shareMeasuredComponents(before, measured));
       const after = this.observation;
       let result = await prefix.family.after(prefix.proposal, prefix.index, before, after,
         first.frame_rows, this.current!.frame_rows, this.current!.frame_packet,
@@ -3065,7 +3079,7 @@ export async function loadNativeV6Declarations(): Promise<NativeV6Declarations> 
 }
 /** Identifies native declarations/version, not a Python runtime or source binary. */
 export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
-  options: { now?: () => number; recovery?: import('../sic/active-recovery.ts').RecoveryPack; coherenceEvidence?: import('../sic/expected-coherence.ts').EvidenceMask; reviseLinkedSource?: boolean } = {}): Promise<NativeV6Runtime> {
+  options: { experimentalTransport?: boolean | 'relay' | 'portfolio'; transportNetwork?: NetworkObserver; transportOptions?: Pick<NativeTransportOptions, 'settings' | 'observe' | 'worker'>; now?: () => number; recovery?: import('../sic/active-recovery.ts').RecoveryPack; coherenceEvidence?: import('../sic/expected-coherence.ts').EvidenceMask; reviseLinkedSource?: boolean } = {}): Promise<NativeV6Runtime> {
   const recovery = compileRecoveryPack(options.recovery);
   const loaded = declarations ?? await loadNativeV6Declarations();
   const symmetry = loaded.strategy.declarations[0]?.configuration.regular_field_correspondence;
@@ -3087,7 +3101,11 @@ export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
     const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(manifest)));
     const sourceDigest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
     return new NativeV6Runtime({ sourceDigest, groups, families: [
-      createMeasureAndMatch(options.coherenceEvidence, options.reviseLinkedSource), createFrameContactTrial(), createCompositionTrials(), createPreparedEffects(recovery.informationPreference, recovery, routeIntervention.reviewCompletion), createCursorRoleMemory(), createObservedActorComposition(),
+      options.experimentalTransport === 'relay' ? createRelayTeamPortfolio() : nativeTransport({
+        ...options.transportOptions,
+        experimental: options.experimentalTransport === true,
+        network: options.transportNetwork,
+      }), createMeasureAndMatch(options.coherenceEvidence, options.reviseLinkedSource), createFrameContactTrial(), createCompositionTrials(), createPreparedEffects(recovery.informationPreference, recovery, routeIntervention.reviewCompletion), createCursorRoleMemory(), createObservedActorComposition(),
       createSicFieldRepair(symmetry), createSicVerifyContactOrder(policy, recovery), createSicVerifyContactOrder(policy, recovery, learnContactOrderId), createSicSupportTransfer(support), createSicLearnSupportMoves(), createSicLearnSupportMoves(learnObservedSupportsId),
       createSicVerifyParallelSymbolPrefixes(), createSicPeriodicProfileAlignment(),
       createSicLearnGridAccess(), createSicMoveMaskedPieces(learnSelectedAccessId), createSicTranslateCoupledPieces(learnContactAccessId),
