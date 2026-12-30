@@ -144,7 +144,25 @@ export function sideAccess(w: World, goals: readonly number[] = w.goals, reverse
   }
   const empty: number[] = [];
   const choices = (p: number, at: number) => targets.get(p * w.size + sides.get(p)[at]!) ?? empty;
-  return { choices, dead: (p: number, at: number) => !choices(p, at).length };
+  // A side test only asks if the row is empty. A bulk traversal can
+  // answer that for every operator position in the same component.
+  // Limit the additional index to 128 KiB, keeping sparse models lazy.
+  const emptySides = w.size <= 1024 ? new Array<Uint32Array | undefined>(w.size) : undefined;
+  function dead(p: number, at: number) {
+    if (!emptySides || at < 0 || at >= w.size) return !choices(p, at).length;
+    let row = emptySides[p];
+    if (!row) {
+      const parts = sides.get(p);
+      row = new Uint32Array(Math.ceil(w.size / 32));
+      for (let i = 0; i < w.size; i++) {
+        const anchor = parts[i]!;
+        if (anchor < 0 || !targets.has(p * w.size + anchor)) row[i >>> 5] = row[i >>> 5]! | (1 << i);
+      }
+      emptySides[p] = row;
+    }
+    return !!(row[at >>> 5]! & (1 << at));
+  }
+  return { choices, dead };
 }
 
 export class Locks {

@@ -76,6 +76,15 @@ test('Affected room pairs agree with independent floods for every relocation, in
   assert.ok(hits > 0 && builds > 0 && moves > 1000);
 });
 
+test('The last room of a single word retains both incoming and outgoing contacts', () => {
+  const top = ['@ *', ...Array(31).fill('   ')].join('#');
+  const w = new World(readGrid([top, ' '.repeat(top.length)]), false);
+  const layout = new Rooms(w);
+  assert.equal(layout.groups.length, 32);
+  const mask = w.mask(layout.groups.flatMap((cells, i) => (i >= 29 || i === 0 || i === 14 ? cells : [])));
+  assert.ok(verify(layout, [mask], 13).moves > 0);
+});
+
 test('Losses across multiple 32-bit words count a disconnected pair once, even when both directions change', () => {
   const top = ['@ *', ...Array(72).fill('   ')].join('#');
   const w = new World(readGrid([top, ' '.repeat(top.length)]), false);
