@@ -10,23 +10,26 @@ import {bench,signature} from './interventions.mjs';
 
 const action=t=>[t.action,t.point?.x,t.point?.y].join('/');
 const valid=t=>Number.isInteger(t.action)&&t.action>0&&t.action<=6;
+export function alternative(steps,{i,kind,correct}){
+  const a=steps[i],next=steps[i+1];
+  assert(valid(a)&&valid(next)&&a.level===next.level);
+  assert.equal(action(a)===action(next),correct);
+  let first=i,last=i+1;
+  while(first&&steps[first-1].level===a.level)first--;
+  while(steps[last+1]?.level===a.level)last++;
+  const tail=Array.from({length:last-i},(_,j)=>i+1+j);
+  const sequence=correct?tail.slice(1):[i,...tail];
+  const recovery=sequence.some(k=>!valid(steps[k]));
+  return {kind,first,last,sequence,recovery,added:!correct};
+}
 export function proposals(steps,results,p){
   const tasks=new Map();
   for(const {i,scores,correct,kind}of results){
     const repeat=scores[p.candidate]>p.cut,old=scores[p.reference]>p.cut;
     if(old===repeat)continue;
-    const a=steps[i],next=steps[i+1];
-    assert(valid(a)&&valid(next)&&a.level===next.level);
-    assert.equal(action(a)===action(next),correct);
-    let first=i,last=i+1;
-    while(first&&steps[first-1].level===a.level)first--;
-    while(steps[last+1]?.level===a.level)last++;
-    const tail=Array.from({length:last-i},(_,j)=>i+1+j);
-    const sequence=correct?tail.slice(1):[i,...tail];
-    const recovery=sequence.some(k=>!valid(steps[k]));
+    const proposal=alternative(steps,{i,kind,correct});
     assert(!tasks.has(i+1));
-    tasks.set(i+1,{kind,first,last,sequence,recovery,added:!correct,
-      predictsReference:repeat===correct});
+    tasks.set(i+1,{...proposal,predictsReference:repeat===correct});
   }
   return tasks;
 }
@@ -68,7 +71,10 @@ async function compare(state,b,row,pos,t){
   return {result,state};
 }
 export async function run(row,q,p){
-  const tasks=proposals(row.steps,q.results,p),items=[];
+  return compareTasks(row,q,proposals(row.steps,q.results,p));
+}
+export async function compareTasks(row,q,tasks){
+  const items=[];
   const h=dispatcher(row.seed),b=bench(h,row);
   try{
     let state=await b.prefix(0);

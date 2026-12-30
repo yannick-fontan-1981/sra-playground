@@ -16368,3 +16368,20 @@ Coût de laboratoire, 361 836 commandes publiques dont 291 670 reprises de préf
 **Confusion à conserver.** Le même changement a permis l'expérience et introduit une cause possible. Refaire le calcul en permettant à une nouvelle surface d'imposer sa propre priorité. Les quatre formulations rejetées redeviennent compatibles dans cette extension. L'expérience contredit donc leur application sans condition. Elle ne réfute pas leur version restreinte. Pour conclure davantage, il faudrait produire le même recouvrement en modifiant la présence du nouveau participant ou conserver sa présence en modifiant le recouvrement vers une réponse opposée. Si cette différence ne change aucune action envisageable, la question peut attendre.
 
 **Procédure de reprise.** Le générateur travaille à partir d'un désaccord déjà localisé. La décision de faire varier la participation est une intervention de conception. Le calcul choisit ensuite les situations, les approches et les prévisions avant mesure. Le pilote ordinaire ne choisit pas encore seul cette famille d'élargissement. Les dix essais ont demandé 26 gestes et 26 annulations vérifiées. Les 524 gestes du parcours d'origine, y compris les quatorze derniers après les essais, donnent un total de 576. Le second rejeu a vérifié les mêmes 576 commandes. DC22 reste exclu des gains à l'aveugle. Aucune modification du pilote par défaut.
+
+<a id="repetition-masquee"></a>
+### U527y, U527z et U550a · Quand l'anticipation agit sur la répétition en autonomie
+
+[Hypothèse initiale](evidence/U527a-protocol.json) · [Réaction déjà observée](evidence/U527y-verdict.json) · [Avec prévision d'un pas de plus](evidence/U527z-verdict.json) · [Comparaison de nécessité](#repeter-causalement)
+
+Deux campagnes de 138 jeux avec rejeu intégral, même source 405b196d, sans aide pendant la partie. Les résultats des interventions de U519b sont restés inconnus de ces modèles. Le pilote initial conserve l'autorité sur les plans en cours. Les deux variantes n'interviennent que dans le choix entre des déplacements simples d'exploration.
+
+| Traitement | Choix modifiés | Répétitions ajoutées ou omises | Jeux | Niveaux | Gestes | Annulations et remises à zéro | CPU du pilote en secondes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| U447z | 0 | 0 et 0 | 62 | 455 | 16 541 | 27 et 5 | 3 224 |
+| Réaction observée | 123 | 65 et 58 | 62 | 455 | 16 539 | 26 et 5 | 3 691 |
+| Réaction et prévision | 140 | 101 et 39 | 61 | 453 | 16 487 | 24 et 5 | 4 251 |
+
+La première variante économise deux gestes sur le panel et augmente le coût de calcul. Aucun des 138 scores ne change. L'autre perd deux niveaux dans deux jeux, dont un jeu terminé. 135 des 140 interventions modifient la situation visible. Aucune ne produit de crédit directement ou au geste suivant. Les deux campagnes sont compatibles avec la limite observée dans U519b, sans établir que les pertes ont la même cause. **Aucun nouveau jeu recevable.** Garder U447z. Les mesures de coût reflètent aussi la charge de la machine. Les échecs individuels du panel restent fermés.
+
+**Contrôle suivant.** Les 1 488 questions de U519b avaient été retenues parce que les deux premiers raisonnements s'opposaient. Pour tester une autre manière d'apprendre la nécessité d'une opération, [fixer les questions sans regarder les prévisions ni les décisions ultérieures](evidence/U550a-protocol.json). [Échantillonnage](../../scripts/unified/sample-repetitions.mjs) · [Tests](../../tests/unified/sample-repetitions.test.mjs). Sur 7 692 possibilités après un mouvement dans le corpus admis, retenir 1 283 cas répartis sur les 29 univers concernés, au plus 48 par source. La fonction de sélection dépend de l'indice de l'opération et d'une constante d'expérience. Les résultats antérieurs ne sont réutilisés qu'après cette sélection et sur une séquence rigoureusement identique. Un jeu où les autres gestes du programme sont fournis reste une expérience de laboratoire.
