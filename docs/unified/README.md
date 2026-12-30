@@ -17880,3 +17880,23 @@ Un désaccord entre la sonde seule et la sonde précédée du geste établit une
 | Les deux | 25/25 | 627 | 610 | 88,766 | 96,610 |
 
 Sur chaque présentation l'économie est de neuf gestes sur CATL et de huit sur ISOS. L'écart provient dès la première révision d'un choix différent après le même historique. Les deux autres parcours sont inchangés entre les bras. Les deux transformations ont une interaction nulle sur les scores et l'économie de gestes. Les temps CPU ne vont pas tous dans le même sens. Ces quatre succès étaient acquis, sans transfert indépendant établi. Trois tests protègent le calcul contre les régressions compensées, les parcours incomplets et les fausses économies. Pour reproduire sur les huit dossiers rejoués, utiliser `node scripts/unified/denial-robustness.mjs <racine> <preuve.json.gz>`.
+
+<a id="reponse-u602"></a>
+### U602b–d · Un geste sans effet visible peut rendre le suivant efficace
+
+[Plan figé](#preparation-u602) · [40 admissions](evidence/U602a-pairs.json.gz) · [20 autres](evidence/U602b-pairs.json.gz) · [Retour et suite](evidence/U602d-continuation.json.gz). Les 45 gestes ordinaires silencieux des parcours U596d donnent 32 contextes de mise au point et 13 de vérification. Dans 23 puis 9, plusieurs commandes initiales gardent l'observation identique et peuvent donc être comparées à nombre égal de gestes. Un seul contexte modifie la réponse d'une commande ultérieure, au début de SC25 dans le premier groupe. Aucun effet de l'identité du premier geste observé pour les sondes retenues. Les matrices ont coûté 19 926 commandes, dont 19 263 de préfixes. Une absence d'effet à cet horizon laisse les effets plus lointains ouverts.
+
+**Ce que montre le contre-exemple.** Chacun des trois premiers clics est sans effet visible. Deux clics distincts deviennent efficaces après chaque premier clic, même quand les cibles diffèrent. Le troisième reste sans effet. La répétition ciblée n'est donc pas nécessaire sur cette observation. Le [contrôle de la suite](../../scripts/unified/hidden-continuation.mjs) ajoute toutes les directions autorisées et vérifie les 16 commandes qui suivaient la première.
+
+| Préfixe avant les mêmes 16 commandes | Observation initiale retrouvée | Suite gagnante |
+|---|---:|---:|
+| Aucun geste | 1/1 | 0/1 |
+| Un geste parmi trois clics et quatre directions | 7/7 | 7/7 |
+| Un geste puis annulation | 7/7 | 0/7 |
+| Un geste puis réinitialisation | 7/7 | 0/7 |
+
+Les sept suites gagnantes ont les mêmes empreintes. Après annulation ou réinitialisation, les quatorze suites reproduisent exactement les retours de la branche sans geste. 387 commandes supplémentaires. Ce résultat isole une dépendance à l'histoire. Il ne permet pas de trancher entre un délai initial et une préparation commune. L'agent avait déjà réussi le niveau. La nouvelle preuve est celle de l'examinateur, pas celle d'une règle inventée par l'agent. Aucune condition de jeu n'est ajoutée au pilote.
+
+L'apprentissage doit garder la possibilité d'un état latent lorsque la même opération sur la même observation produit ensuite des effets incompatibles. Une restauration visuelle ne suffit pas pour réutiliser une prévision issue d'une autre histoire. L'incertitude doit rester explicite tant que le contraste n'est pas mesuré. Ne pas imposer une répétition systématique aux 44 autres situations. Les neuf tests ciblés passent.
+
+Pour reproduire, lancer `node scripts/unified/hidden-prefix.mjs <U596d> development <U602a>` et la même commande pour `confirmation` et U602b, puis `node scripts/unified/hidden-continuation.mjs <U596d> <preuve.json.gz>`. Les deux premiers fichiers suivent les chemins de preuve liés ci-dessus.
