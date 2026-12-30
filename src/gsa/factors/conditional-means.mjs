@@ -31,9 +31,9 @@ export function examine(problem){
 }
 
 export class Contexts{
-  constructor(counts=substitutionCounts(),{imagine=true}={}){this.counts=counts;this.imagine=imagine;this.boundary()}
+  constructor(counts=substitutionCounts(),{imagine=true,avoidRepeat=false}={}){this.counts=counts;this.imagine=imagine;this.avoidRepeat=avoidRepeat;this.boundary()}
   boundary(){
-    this.inactive=new Set();this.tested=new Set();this.covered=undefined;
+    this.inactive=new Set();this.tested=new Set();this.covered=this.omit=undefined;
   }
   observe(input,from,local){
     if(local){
@@ -42,6 +42,7 @@ export class Contexts{
     }else this.inactive.delete(input);
   }
   arrive(field,end,background){
+    this.omit=undefined;
     if(end===field.start)return;
     const t=field.items.get(end);
     this.covered=t&&!t.open&&!t.samples.includes(background)?describe(t):undefined;
@@ -52,6 +53,7 @@ export class Contexts{
     const m=this.counts;
     m.tests++;this.tested.add(tag(input,before));
     if(end===before){m.stationary++;return false}
+    if(this.avoidRepeat)this.omit=input;
     if(!this.imagine||test.next.to===end){m.verified++;return true}
     m.different++;return false;
   }
@@ -70,7 +72,7 @@ export class Contexts{
       // A weaker alternative retries a locally associated instrument at
       // contact, without forecasting a destination or a continuation.
       if(this.covered?.id!==field.start)return;
-      const local=instruments.filter(t=>this.covered.signs.includes(t.signs[0])&&!tried(t.input,field.start));
+      const local=instruments.filter(t=>t.input!==this.omit&&this.covered.signs.includes(t.signs[0])&&!tried(t.input,field.start));
       if(local.length!==1)return;
       const {input}=local[0];
       m.plans++;

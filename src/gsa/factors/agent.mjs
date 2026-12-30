@@ -381,6 +381,9 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    checkHistory:!!checkpoint.checkHistory&&!cut.includes('checkhistory'),
+    avoidRepeat:!!checkpoint.avoidRepeat&&!cut.includes('avoidrepeat'),
+    checkPersistence:!!checkpoint.checkPersistence&&!cut.includes('checkpersistence'),
     checkCalibration:!!checkpoint.checkCalibration&&!cut.includes('checkcalibration'),
     reopenContext:!!checkpoint.reopenContext&&!cut.includes('reopencontext'),
     imagineMeans:!!checkpoint.imagineMeans&&!cut.includes('imaginemeans'),
@@ -665,6 +668,9 @@ export class Reasoner{
     if(options.discoverPreconditions||options.composePreconditions)this.prerequisites=new Prerequisites({
       counts:this.stats.prerequisites=prerequisiteCounts(),probe:options.discoverPreconditions,compose:options.composePreconditions,
       substitution:(options.reopenContext||options.imagineMeans)&&(this.stats.substitution=substitutionCounts()),
+      avoidRepeat:options.avoidRepeat,
+      checkHistory:options.checkHistory,
+      checkPersistence:options.checkPersistence,
       imagine:options.imagineMeans,checkCalibration:options.checkCalibration,
       visit:options.seekCapability,rebind:options.acquireCapability,reuse:options.reuseCompletion,
       acquisition:(options.seekCapability||options.acquireCapability)&&(this.stats.acquisition=acquisitionCounts())

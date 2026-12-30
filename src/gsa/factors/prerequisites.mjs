@@ -1,6 +1,7 @@
 // An intervention can be an instrument for a later operation. The world
 // model competes for the first gesture, then pays the same public cost as
 // the other proposals. Every subsequent observation can revoke the plan.
+import {PersistentTerms} from './persistent-terms.mjs';
 import {Contexts} from './conditional-means.mjs';
 import {Acquisition} from './instrument-discovery.mjs';
 import {opKey} from './effects.mjs';
@@ -13,15 +14,16 @@ const equal=(a,b)=>a.length===b.length&&a.every((t,i)=>t===b[i]);
 const changes=steps=>steps.filter(k=>typeof k==='string');
 const physical=(plan,actual)=>actual(plan.command,plan);
 export class Prerequisites{
-  constructor({counts=prerequisiteCounts(),probe=true,compose=true,visit=false,rebind=false,reuse=false,acquisition,substitution,imagine,checkCalibration=false}={}){
-    if(substitution)this.contexts=new Contexts(substitution,{imagine});
+  constructor({counts=prerequisiteCounts(),probe=true,compose=true,visit=false,rebind=false,reuse=false,acquisition,substitution,imagine,avoidRepeat,checkCalibration=false,checkPersistence=false,checkHistory=false}={}){
+    if(checkHistory)this.unique=new PersistentTerms();
+    if(substitution)this.contexts=new Contexts(substitution,{imagine,avoidRepeat});
     if(visit||rebind){this.acquisition=new Acquisition(acquisition);this.visit=visit;this.rebind=rebind}
-    Object.assign(this,{counts,probe,compose,reuse,checkCalibration});this.boundary();
+    Object.assign(this,{counts,probe,compose,reuse,checkCalibration,checkPersistence});this.boundary();
   }
   boundary(){
-    this.binding=this.pending=this.current=undefined;
+    this.binding=this.pending=this.current=this.earlier=undefined;
     this.links=new Map();this.spent=new Set();this.blocked=new Set();
-    this.stopped=this.calibrated=false;this.acquisition?.boundary();this.contexts?.boundary();
+    this.stopped=this.calibrated=false;this.acquisition?.boundary();this.contexts?.boundary();this.unique?.reset();
   }
   decide(scene,menu,main,options,left,actual,graph){
     this.pending=this.current=undefined;
@@ -124,8 +126,19 @@ export class Prerequisites{
     if(!this.binding){
       if(menu.includes(6)&&move(c.d)){
         this.binding=identifyReceiver(s,n,c);
-        if(this.binding)m.bindings++;
+        if(this.binding){
+          m.bindings++;
+          // Use an observation withheld from fitting. The same test for
+          // role persistence applies before and after the demonstration.
+          // A failure withdraws this interpretation, not the trial data.
+          if(this.unique?.allows(this.binding.actor.kind)===false||
+             this.checkPersistence&&this.earlier&&!refresh(this.earlier,this.binding)){
+            this.binding=undefined;m.invalidated++;
+          }
+        }
       }
+      if(this.checkPersistence)this.earlier=this.binding?undefined:s;
+      if(this.unique&&!this.binding)this.unique.include(s.objects?.filter(t=>t.copies===1).map(t=>t.kind));
       return;
     }
     const binding=refresh(n,this.binding);

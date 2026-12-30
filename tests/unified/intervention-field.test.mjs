@@ -67,3 +67,29 @@ test('unused locally effective commands do not justify directing the agent',()=>
   const plans=menu.map(d=>({command:d===6?{d,p:a.binding.signatures[0].subject.point}:{d}}));
   assert.equal(a.decide(n,menu,plans[0],plans,33,c=>c),undefined);
 });
+
+test('the same persistence claim is checked on an earlier image excluded from fitting, and may be revised',()=>{
+  for(const scale of [1,2])for(const turn of [false,true]){
+    const menu=[1,2,3,4,6],d=turn?2:4,mover={d};
+    const opt={scale,turn,recode:turn},old=sample({...opt,at:18});
+    const s=sample(opt),n=sample({...opt,at:3});
+    const model=new Prerequisites({checkPersistence:true});
+    model.observe(old,{d:5},s,false,false,menu);
+    model.observe(s,mover,n,false,false,menu);
+    assert.equal(model.counts.bindings,1);
+    assert.equal(model.counts.invalidated,1);
+    assert(!model.binding);
+    model.observe(n,{d:turn?1:3},s,false,false,menu);
+    model.observe(s,mover,n,false,false,menu);
+    assert(model.binding);
+    assert(!model.earlier);
+    model.boundary();assert(!model.earlier);
+    model.observe(s,mover,n,false,false,menu);
+    assert(model.binding);
+    assert.equal(model.counts.invalidated,1);
+    const original=new Prerequisites();
+    original.observe(old,{d:5},s,false,false,menu);
+    original.observe(s,mover,n,false,false,menu);
+    assert(original.binding);
+  }
+});

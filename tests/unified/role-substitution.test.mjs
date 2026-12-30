@@ -123,3 +123,35 @@ test('a model must admit the calibration example before directing a competing de
   for(const [at,correct]of [[1,true],[3,false],[4,false],[0,false],[25,false]])
     assert.equal(explainsDeparture({departure:[at,0]},field),correct);
 });
+
+import {PersistentTerms} from '../../src/gsa/factors/persistent-terms.mjs';
+
+test('a claim may require the stability of a role across all available observations in scope',()=>{
+  const history=new PersistentTerms();
+  assert.equal(history.allows('v'),null);
+  history.include(['v','u']);history.include(null);history.include(['u','x','v']);
+  assert.equal(history.allows('v'),true);
+  history.include(['u']);history.include(['v','u']);
+  assert.equal(history.allows('v'),false);
+  assert.equal(history.allows('u'),true);
+  assert.equal(history.seen,4);history.reset();
+  assert.equal(history.allows('v'),null);
+  history.include([]);assert.equal(history.allows('u'),false);
+});
+test('a retry control can suppress an immediate reversal while still permitting a later trial',()=>{
+  for(const avoidRepeat of [false,true]){
+    const c=new Contexts(undefined,{imagine:false,avoidRepeat});
+    const command='activate',opt={rotate:false,scale:1,recolor:n=>n,command};
+    const {binding,field,label}=line(opt);
+    const ask=()=>c.choose(field,binding,[3,4,6],new Map(),new Set(),20,new Set(),new Map([[command,1]]));
+    c.observe(command,field.start,true);
+    c.arrive(field,label(3),binding.field.color);field.start=label(3);
+    const now=ask();
+    assert.equal(now.next.input,command);
+    c.arrive(field,label(6),binding.field.color);
+    assert(c.confirm(now,command,label(3),label(6)));field.start=label(6);
+    assert.equal(!!ask(),!avoidRepeat);
+    c.arrive(field,field.start,binding.field.color);
+    assert(ask());
+  }
+});
