@@ -372,6 +372,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    approachChoice:!!checkpoint.approachChoice&&!cut.includes('approachchoice'),
+    stalledApproach:!!checkpoint.stalledApproach&&!cut.includes('stalledapproach'),
     preparedVisits:!!checkpoint.preparedVisits&&!cut.includes('preparedvisits'),
     hideArrival:!!checkpoint.hideArrival&&!cut.includes('hidearrival'),
     isolateVisits:!!checkpoint.isolateVisits&&!cut.includes('isolatevisits'),
@@ -537,7 +539,7 @@ export function configuration(policy){
 const lessonFields=[
   'conditions','sites','purposes','precedence','delivery','rewrite','recurrence','pair','layout',
   'partners','mobility','effects','relationship','judges','contacts','discrimination','autonomy',
-  'credence','orientation','transport','coupling','entry','identity','inferences','change','classes','preconditions','peers','votes','directions','meanings','responsePrior','meaningPrior','pairedPrior','receiving','destinations','encounters'
+  'credence','orientation','transport','coupling','entry','identity','inferences','change','classes','preconditions','peers','votes','directions','meanings','responsePrior','meaningPrior','pairedPrior','receiving','destinations','encounters','approaches'
 ];
 export function agent(options,examples=[]){
   if(examples.length!==(options.fresh?0:1))throw Error('Expected one anonymous role model or an empty control');
@@ -559,7 +561,7 @@ function justification(models,t){
   return {id:t.i,box:t.bbox,clauses,...t.assumed&&{assumed:true}};
 }
 export class Reasoner{
-  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes,preconditions,peers,votes,directions,meanings,responsePrior,meaningPrior,pairedPrior,receiving,destinations,encounters){
+  constructor(models,options={},methods,conditions,prior,purposes,precedence,delivery,rewrite,recurrence,pair,layout,partners,mobility,effects,relationship,judges,contacts,discrimination,autonomy,credence,orientation,transport,coupling,entry,identity,inferences,change,classes,preconditions,peers,votes,directions,meanings,responsePrior,meaningPrior,pairedPrior,receiving,destinations,encounters,approaches){
     if(options.reservationLaws)options={...options,reservations:{
       examined:0,alternatives:0,replaced:0,fragments:0,assignments:0,trials:0,reassigned:0,
       delayed:0,compared:0,decisive:0}};
@@ -622,7 +624,9 @@ export class Reasoner{
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
     if(options.effectInquiry){
       this.encounters=new EffectInquiry(encounters,{local:options.effectRevision,test:options.effectTests,channels:options.effectChannels,
-        stalledOnly:options.effectStuck});
+        stalledOnly:options.effectStuck,
+        ...options.approachChoice&&{approaches,stalled:options.stalledApproach}});
+      if(this.encounters.approach)this.stats.approach=this.encounters.approach.counts;
       this.stats.encounterTests=this.encounters.counts;
     }
     if(options.receiverPaths){

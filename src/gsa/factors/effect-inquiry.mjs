@@ -1,6 +1,7 @@
 // An uncertain object may be worth addressing, but a predicted reaction
 // does not license interrupting a plan. Compare only free investigations.
 // A useful test must separate rival choices, not merely rival descriptions.
+import {ApproachChoice} from './approach-choice.mjs';
 import {Encounters,response} from './encounters.mjs';
 import {Channels,keepActor,channelCounters} from './operation-channels.mjs';
 import {validate,projections} from './encounter-effects.mjs';
@@ -34,9 +35,11 @@ export class EffectInquiry{
       for(const k of channelCounters.split(' '))this.counts[k]=0;
       this.channels=new Channels(this.counts);
     }
+    if(settings.approaches)this.approach=new ApproachChoice(settings.approaches,settings);
     this.settings=settings;this.boundary();
   }
   boundary(restored=false){
+    this.approach?.reset();
     this.sensor.reset();this.pending=undefined;this.stuck=false;
     if(!restored){this.seen=new Set();this.probed=new Map();this.channels?.clear()}
   }
@@ -93,6 +96,11 @@ export class EffectInquiry{
     m.options+=rows.length;
     const start=rows[0],stall=this.stuck||start.used;
     m.stalled+=+stall;
+    if(this.approach){
+      this.pending=this.approach.propose(s,rows,this.sensor.window,this.prior,stall);
+      if(this.pending)m.proposed++;
+      return this.pending;
+    }
     if(!stall&&this.settings.stalledOnly)return;
     this.score(rows);
     const inquiry=this.settings.test&&contrast(rows,left,restoration);
@@ -134,6 +142,7 @@ export class EffectInquiry{
         m.learners++;m.contradictions=this.memory.contradictions;
       }
     }
+    this.approach?.observe(s,c,q,this.sensor.window,credit||loss?undefined:n,value,this.pending,key);
     this.channels?.observe(s,c,n,credit||loss);
     const pending=this.pending;this.pending=undefined;
     if(pending){
@@ -147,7 +156,8 @@ export class EffectInquiry{
         else if(loss)m.loss++;
         else if(reply.remote==null)m.unseen++;
         else{
-          if(!pending.proof.switchInput)m[reply.remote===(pending.proof.forecast>.5)?'verified':'refuted']++;
+          if(pending.proof.approach)m[(value>0)===(pending.proof.forecast>.5)?'verified':'refuted']++;
+          else if(!pending.proof.switchInput)m[reply.remote===(pending.proof.forecast>.5)?'verified':'refuted']++;
           m[reply.remote?'outside':reply.inside?'nearby':'unchanged']++;
           m.other+=+!!(reply.remote&&reply.inside);
         }

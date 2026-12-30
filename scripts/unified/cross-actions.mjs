@@ -11,12 +11,15 @@ import {interior,quality} from '../../src/gsa/factors/response-learning.mjs';
 import {Encounters,response} from '../../src/gsa/factors/encounters.mjs';
 import {decode} from './distill-records.mjs';
 
-function study({trace,audit,source},reference){
+import {RelationsOfAction} from '../../src/gsa/factors/approach-fields.mjs';
+
+function study({trace,audit,source},reference,extra){
+  const relations=extra?new RelationsOfAction():undefined;
   const groups=[];
   let sensor=new Encounters(),s,seen,series,episode=-1,position=0;
   for(const [i,event]of trace.events.entries()){
     if(typeof event.d==='string'){
-      s=undefined;sensor.reset();continue;
+      s=undefined;sensor.reset();relations?.reset();continue;
     }
     if(!s){
       s=scan(decode(event.frame,event.w));
@@ -28,38 +31,41 @@ function study({trace,audit,source},reference){
     const commands=[{d:event.d,...event.xy&&{p:event.xy}},
       ...forks.map(({command:{action:d,point}})=>({d,...point&&{p:[point.x,point.y]}}))];
     const readings=commands.map(c=>sensor.propose(s,c));
+    const descriptions=relations&&readings.map((r,j)=>r&&relations.describe(s,commands[j],r,sensor.window));
     const next=trace.events[i+1],n=!event.credit&&next?scan(decode(next.frame,next.w)):undefined;
     const outcomes=[{result:after,rows:n?.rows},...forks.map(({result,frame})=>({result,rows:decode(frame,event.w)}))];
     const matched=reference.episodes[episode][position++];
     assert.equal(matched.length,commands.length);
     const choices=[];
-    let fact;
+    let fact,realValue;
     for(const [j,r]of readings.entries()){
       const q=outcomes[j],credit=q.result.won>before.won,defeat=q.result.state==='GAME_OVER';
       const value=quality(seen,q.rows,credit,defeat);
       assert(Number.isInteger(value));
       assert.equal(matched[j].value,value);
+      if(j===0)realValue=value;
       if(!r)continue;
       const {input,site,local,context}=r;
       const observed=credit||defeat?{}:response(s,r,q.rows);
       if(j===0)fact=observed;
-      choices.push({input,site,local,context,real:j===0,credit,defeat,novel:value>0,observed});
+      choices.push({input,site,local,context,real:j===0,credit,defeat,novel:value>0,observed,...descriptions?.[j]});
     }
     if(choices.length)series.push(choices);
+    relations?.observe(s,commands[0],readings[0],sensor.window,n,realValue>0);
     sensor.learn(s,after.state==='GAME_OVER'?undefined:n,commands[0],readings[0],fact);
     s=n;
   }
   assert.equal(groups.length,reference.episodes.length);
   return {code:source.code,episodes:groups};
 }
-export function collect(data){
+export function collect(data,extra=false){
   matchSet(data.map(t=>t.source),successes);
   const previous=read(evidence+'U350a-observations.json.gz');
   matchSet(previous,successes);
   const rows=data.map(group=>{
     const ref=previous.find(t=>t.code===group.source.code);
     assert.equal(ref.hash,group.source.hash);assert.equal(ref.proof,group.audit.proof);
-    return study(group,ref);
+    return study(group,ref,extra);
   });
   const totals={};
   for(const input of ['address','approach','activate','any']){

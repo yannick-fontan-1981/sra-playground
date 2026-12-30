@@ -13436,3 +13436,28 @@ Expérience prévue avec quatre variantes sur les huit professeurs de U402a comp
 L’effet local progresse face à la révision antérieure dans 24 jeux et recule dans 12. L’effet distant recule en moyenne. On ne généralise pas la substitution. Le [contrôle des expériences](../../scripts/unified/scope-effects.mjs) réserve les deux derniers gestes candidats et ouvre, sur demande, la réponse d’un autre geste du même menu. Le retour est supposé possible en un geste pour ce diagnostic optimiste. Sur 31 couples contrastés en zone dont un test est effectivement lisible, on passe de 18 à 25 points. Un seul cas exploitable pour la nouveauté, deux pour le franchissement. Aucun couple d’expériences sélectionné dans ces menus de quatre choix au plus. Les réussites du cas construit ne préjugent donc pas des occasions en jeu.
 
 Sur 9 960 paires de gestes de conséquences opposées pour la nouveauté, 1 153 avaient les trois mêmes descriptions. Parmi elles, 941 approches d’une zone sans objet délimité des deux côtés. Pour le franchissement, 19 paires indiscernables sur 736. Le prochain contrôle mesure séparément l’apport de l’histoire de l’action, du trajet observé et des relations avec les repères de la scène. 28 tests réussis.
+
+### U394h, U385z et U405b · Contrôles de coopération
+
+- [Six conditions à source fixe](evidence/U394h-joined.json). Sur les quatorze témoins, conserver les conditions d’activation donne 14/14 et 112 niveaux, comme le pilote initial. Y ajouter l’enquête sur les trajets ramène à 13/14 et 107 niveaux, comme l’enquête seule. En masquant la compétence d’origine on passe de 54 à 55 niveaux, toujours trois parties. Le coût de la substitution exclut cette combinaison.
+- [U385z, natif masqué](evidence/U385z-verdict.json). L’apprentissage conjoint des commandes sans couverture partielle des entrées termine 59/138 jeux et 436/931 niveaux en 15 742 gestes. Deux jeux et douze niveaux perdus face à U350p, aucun gain. Rejet.
+- [U405b, développement à révision fixe](evidence/U405b-preparations.json). Sur les huit jeux des 21 départs incomplets de U402a, en masquant seulement les trajets directs vers une arrivée, la préparation apprise fait remonter de 6 à 7 jeux et de 49 à 52 niveaux sur 57. De 1 891 à 2 004 gestes. Les 49 niveaux communs gardent chacun leur coût. Les trois franchissements retrouvés appartiennent au même jeu professeur. Il reste à distinguer le rôle de l’héritage et celui de la mesure en cours de partie.
+
+### U407a–d · Que sait-on de la façon dont on aborde la zone ?
+
+Les [8 622 situations de développement](evidence/U407a-roles.json.gz) reproduisent les lectures de U400a lorsqu’on retire trois descriptions supplémentaires. Elles portent sur la commande et sa relation à la précédente, le trajet réellement parcouru et la position relative aux repères. Une prévision de déplacement ne vaut jamais visite. Les coordonnées et les numéros d’action restent locaux. Les [apprentissages](evidence/U407b-rules.json.gz) excluent à chaque fois la famille évaluée selon U28. Les effets des gestes alternatifs sont réservés au calcul des scores.
+
+[Classement par effet](evidence/U407b-transfer.json), avec partage du point en cas d’égalité au premier rang. La moyenne concerne les trois vues ajoutées. La combinaison donne le même poids à cette moyenne et aux estimations antérieures.
+
+| Effet | Menus contrastés | Antérieur | Commande | Trajet | Géométrie | Moyenne | Combinaison |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Local | 4 366 | 3 017,0 | 3 315,1 | 3 041,3 | 2 825,2 | 3 414,0 | 3 359,2 |
+| Distant | 3 192 | 2 226,3 | 2 222,0 | 2 048,3 | 2 062,3 | 2 231,0 | 2 266,5 |
+| Nouveauté ou franchissement | 4 128 | 2 911,5 | 3 383,5 | 2 942,7 | 2 908,0 | 3 345,5 | 3 269,7 |
+| Franchissement | 283 | 210,7 | 210,0 | 202,9 | 174,7 | 226,7 | 232,7 |
+
+Pour la nouveauté, les 1 153 paires auparavant indiscernables sont toutes séparables. La moyenne ordonne correctement 762 paires, en inverse 390 et en laisse une à égalité. Pour le franchissement, 14 bien ordonnées, quatre inversées et une à égalité. La qualité du classement laisse ouverte la question du remplacement d’une décision déjà préparée.
+
+[Remplacement ponctuel sur 7 864 choix documentés](evidence/U407c-alternatives.json). Le professeur a franchi 295 fois parmi 301 possibilités immédiates. Prendre systématiquement le meilleur autre geste dont la probabilité prévue de franchissement est supérieure change 4 529 choix, récupère deux franchissements, en annule 46 et crée neuf défaites immédiates. Se limiter aux répétitions sur le même intérieur, exiger une prévision de franchissement préservée et une nouveauté accrue avec un geste inédit change onze choix et apporte trois nouveautés sans perte immédiate. L’avenir après ce changement demeure inconnu.
+
+Les deux variantes expérimentales réemploient le même [classement](../../src/gsa/factors/approach-choice.mjs), exigent une marge couvrant le coût estimé de la substitution et réservent les engagements existants. La seconde accepte aussi un arrêt du progrès. [Contrôle de démarrage](evidence/U407d-trial.json) sur trois témoins courts, 20 niveaux et 459 gestes rejoués. Aucune sollicitation du nouveau choix sur ces trois témoins. Il faut donc tester sur les répétitions constatées dans le développement avant de conclure à une application en jeu. 343 tests réussis, y compris la reproduction intégrale de U407c après mise en commun.
