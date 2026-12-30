@@ -2,6 +2,7 @@
 // least one newly visible pixel at the proposed location. An occluder
 // must itself have been predicted and verified.
 import {key,move} from './scene.mjs';
+import {forecastView,projectedReading,registerPrediction,registerReading} from './projected-witnesses.mjs';
 import {opKey} from './effects.mjs';
 import {places,refresh} from './intervention-field.mjs';
 import {matchesFootprint,movedFootprint} from './indirect-move.mjs';
@@ -41,12 +42,12 @@ export function readPlacement(scene,prior,place,pose,recover){
 }
 
 export class PlacementControl{
-  constructor(stats=placementCounts(),{positions=true,cover=true,recover=true}={}){
-    Object.assign(this,{stats,positions,cover,recover});this.boundary();
+  constructor(stats=placementCounts(),{positions=true,cover=true,recover=true,reader,mode='infer'}={}){
+    Object.assign(this,{stats,positions,cover,recover,reader,mode});this.boundary();
   }
   boundary(){
     this.disabled=false;
-    this.pending=this.program=this.projection=undefined;
+    this.pending=this.program=this.projection=this.memory=undefined;
   }
   fail(){
     this.stats.contradicted++;
@@ -54,6 +55,7 @@ export class PlacementControl{
   }
   refresh(scene,binding){
     const c=this.projection;
+    if(!this.disabled&&c?.view)return projectedReading(scene,binding,c.view).binding;
     if(!this.disabled&&c)return readPlacement(scene,binding,c.place,c.pose,this.recover)?.binding;
   }
   offer({lesson,temporal,links,scene,binding,field,candidates,menu,blocked,left,initial,actual}){
@@ -80,6 +82,12 @@ export class PlacementControl{
       uses:q.uses.filter(t=>t.index>=i).map(t=>({...t.relation,after:t.index-i})),
       forecast:{position:q.arrivals[i],...q.poses[i]},alternative:'independent support, different partner or insufficient conditions'};
     this.pending={proof,input,terminal,proposal,place:q.arrivals[i],pose:atPose(lesson,q.poses[i].center,q.poses[i].rotated)};
+    if(this.reader&&!terminal){
+      const view=forecastView(binding,this.pending.place,this.pending.pose,this.memory,this.mode);
+      this.pending.view=view;
+      proof.witnesses=view.plan.summary;
+      registerPrediction(this.reader,view);
+    }
     return {choice,proof};
   }
   observe({prior,n,c,credit,over,temporal}){
@@ -90,11 +98,17 @@ export class PlacementControl{
     if(!move(p.input))m.inputs++;
     if(p.terminal)m.terminal++;
     if(credit||over||p.terminal||!n){
+      if(this.reader&&this.memory?.debts.length)this.reader.unfinished+=this.memory.debts.length;
       if(p.terminal&&credit){m.verified++;m.credited++;this.disabled=true}
       else this.fail();
       return;
     }
-    const obs=readPlacement(n,prior.binding,p.place,p.pose,this.recover);
+    const obs=p.view?projectedReading(n,prior.binding,p.view):readPlacement(n,prior.binding,p.place,p.pose,this.recover);
+    if(p.view){
+      registerReading(this.reader,obs);
+      if(!obs.binding){this.fail();return}
+      this.memory=obs.verdict.next;
+    }
     if(!obs||key(obs.binding.actor.p)!==p.place){this.fail();return}
     const field=places(n,obs.binding);
     const values=new Map([...field.items.values()].filter(t=>t.id!==field.start).map(t=>[t.id,t.samples.join('.')]));
@@ -109,7 +123,7 @@ export class PlacementControl{
     for(const [t,index]of update)t.index=index;
     if(p.input===q.turn)m.turns++;
     if(q.uses.some(t=>t.index===q.index))m.substitutions++;
-    if(obs.partial){this.projection={place:p.place,pose:p.pose};m.overlaps++}
+    if(obs.partial){this.projection={place:p.place,pose:p.pose,view:p.view};m.overlaps++}
     m.verified++;q.index++;
   }
 }

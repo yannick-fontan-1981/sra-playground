@@ -19,6 +19,7 @@ import {ApplyPurpose,purposeCounts} from './apply-purpose.mjs';
 import {OpenArgument,argumentCounts} from './open-argument.mjs';
 import {CreditAgreement,agreementCounts} from './credit-agreement.mjs';
 import {placementCounts} from './placement-control.mjs';
+import {proofCounts} from './projected-witnesses.mjs';
 import {alignmentCounts} from './relative-alignment.mjs';
 import {instrumentCounts} from './instrument-conditions.mjs';
 import {temporalCounts} from './temporal-uses.mjs';
@@ -398,6 +399,11 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    projectWitness:!!checkpoint.projectWitness&&!cut.includes('projectwitness'),
+    storeWitness:!!checkpoint.storeWitness&&!cut.includes('storewitness'),
+    reverseWitness:!!checkpoint.reverseWitness&&!cut.includes('reversewitness'),
+    strictWitness:!!checkpoint.strictWitness&&!cut.includes('strictwitness'),
+    fixedWitness:!!checkpoint.fixedWitness&&!cut.includes('fixedwitness'),
     readPaid:!!checkpoint.readPaid&&!cut.includes('readpaid'),
     usePaid:!!checkpoint.usePaid&&!cut.includes('usepaid'),
     priorPaid:!!checkpoint.priorPaid&&!cut.includes('priorpaid'),
@@ -791,7 +797,10 @@ export class Reasoner{
       instruments:options.compareContacts&&(this.stats.instruments=instrumentCounts()),
       discriminate:options.discriminateAxes,
       placement:options.placeSupport&&(this.stats.placement=placementCounts()),
-      positioning:{positions:options.testPositions,cover:options.includeOverlay,recover:options.preserveActor},
+      positioning:{positions:options.testPositions,cover:options.includeOverlay,recover:options.preserveActor&&!options.projectWitness,
+        reader:options.projectWitness&&(this.stats.witnesses=proofCounts()),
+        mode:options.strictWitness?'strict':options.fixedWitness?'fixed':options.reverseWitness?'reverse':
+          options.storeWitness?'keep':'infer'},
       align:options.alignHoles&&(this.stats.alignment=alignmentCounts()),paired:options.testAlignment,
       temporal:options.trackPeriods&&(this.stats.temporal=temporalCounts()),
       timing:{relations:options.variablePartners,distinct:options.knownControls,informative:options.moreQuestions,

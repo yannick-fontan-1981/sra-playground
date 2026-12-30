@@ -1,0 +1,10 @@
+{
+  "phase": "U541",
+  "question": "Does accepting a contested projection predict a subsequent visible consequence? Can a simpler explanation such as no movement or an irrelevant background survive it?",
+  "scope": "Follow-up after U540 descriptive results. All 2,197 prospective interferences in the admitted U435 histories must be accounted for. Do not open hidden games or use subsequent images to decide which assignments to accept. Count all alternatives, not only the successful interpretations. No action recommendation.",
+  "design": [
+    "For every earlier overlap prediction, generate where the mover would be if its displacement repeated one step further, before reading the results. Keep the cases in which the next command truly repeats, the boundary permits a visible reading, and the same image dimensions remain. Ground truth is observable agreement of all pixels in the next predicted mover, its reidentification as a connected component, and restoration of all pixels of initial supports. No use of the new visibility verifier as the scoring criterion. Out-of-bounds movement is an ordinary miss.",
+    "Compare all forecasts, matching the whole mover at step two, a compatible unchanged assignment, all pixels assignable without a witness, geometrically consistent overlap, and additional partial mover assignments where a simple whole mover match is absent. Score the union preserving earlier hypotheses, identify extra true and false forecasts and exclude predictions also compatible with no motion. Include counts for two predictions in the same situation when another less consistent forecast offers a local contrast. Repeated decisions and object fragments are related, not independent trials.",
+    "A visible return cannot establish identity behind an occluder. Separate the stricter result with unchanged supports and a recovered connected component at step three. The exposed DC22 trajectory and the autonomous panel continue to have separate roles."
+  ]
+}

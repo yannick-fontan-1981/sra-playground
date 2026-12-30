@@ -16157,3 +16157,55 @@ Le facteur préparé autorise la recombinaison par familles. Le facteur local aj
 **Que signifie « séparément » ?** Conserver trois groupes d'explications distincts, en accord avec le dernier geste sur l'activité et sur chacune des deux propriétés respectivement. À défaut de mesure exploitable pour un terme, revenir à son estimation initiale. Le choix s'améliore globalement face à la fréquence conjointe dans 27 univers et recule dans 23. L'erreur quadratique augmente et le témoin décalé égale pratiquement le score sur les paires inédites. Cette option ne justifie aucune prise de contrôle du pilote. L'expérience fournit des fins hypothétiques dont certaines sont utiles à une sélection. Elle ne dit pas si ces fins changent l'issue du jeu.
 
 **Reproduction.** Dans cette branche avec Node 24, les trois examens peuvent être reproduits à partir des données U534b et U28 par `node scripts/unified/combine-consequences.mjs`, `node scripts/unified/conserve-consequences.mjs` puis `node scripts/unified/supply-joint-requirements.mjs`. Leurs empreintes portent sur les décisions ou leurs résumés vérifiables. Les chronométrages en sont exclus. Les résultats U537 contiennent 60 signatures dans 27 univers qui satisfont simultanément trois conditions. Elles sont intégralement dans les 24 premières du mélange, hors de toutes les propositions de recombinaison préparée seule et hors de tous les exemples entiers même locaux. Cette comparaison se vérifie en filtrant les décisions visibles avec `hybrid.held[3] === 1`, `!static.possible` et `!paid.possible`.
+
+<a id="transformer-la-verification"></a>
+## U539 à U541 · Une variation de modèle doit-elle engendrer sa propre manière de vérifier ?
+
+**Règle de conception.** Quand deux causes prévues revendiquent une même observation, imaginer que l'une pourrait cacher l'autre. Déduire du plan, **avant chaque geste**, ce qui reste obligatoire, les endroits précis où plusieurs lectures seraient acceptables et ce qu'il faudra retrouver une fois la concurrence disparue. Quand l'observation contredit la prévision, localiser d'abord la contradiction. Elle peut porter sur le phénomène ou sur la façon dont il est censé apparaître. Pour éviter qu'une nouvelle explication permette de tout excuser, exiger un témoignage positif de chaque cause et confronter l'explication au cas plus simple où rien n'a bougé.
+
+### U539 · Du plan à ses conditions de vérification
+
+[Protocole](evidence/U539a-protocol.json) · [Raisonnement commun](../../src/gsa/factors/witness-conditions.mjs) · [Liaison aux images](../../src/gsa/factors/projected-witnesses.mjs) · [Contrôle en jeu](../../src/gsa/factors/placement-control.mjs) · [Tests](../../tests/unified/witness-conditions.test.mjs) · [Comparaison](../../scripts/unified/compare-witnesses.mjs) · [Rejeux et prévisions](evidence/U539i-verification.json)
+
+Une opération fournit les valeurs qu'elle prévoit d'écrire et l'identité de leurs parties. Le vérificateur groupe les prédictions par mesure. Si un seul participant est prévu, sa valeur est obligatoire. Si plusieurs donnent des valeurs différentes, le résultat doit provenir d'un des participants prévus. Un ordre entre eux doit rendre compte de toutes les mesures en concurrence dans cette observation. Un cycle est une contradiction. Une valeur ambiguë, une observation manquante ou un participant sans aucun signe public laissent un doute. Dans ces situations le pilote suspend le plan. Une mesure couverte reste attendue à son prochain emplacement visible. La vérification est locale aux prédictions. Elle ne peut pas prouver la persistance d'un objet entièrement masqué.
+
+La partie sémantique du vérificateur ignore les positions, les couleurs et les rôles du jeu. L'adaptateur conserve le rattachement aux participants, projette leurs contours et vérifie aussi les contraintes du plan. Les tests incluent toutes les permutations de présentation et d'ordre optique de trois et quatre sujets de l'exercice, les ordres contradictoires, un matériau non prévu, la réapparition, sa réfutation et les gestes où le recouvrement persiste. Les contrôles U539 repartent de la première image avec les mêmes programmes de planification et sans intervention d'un professeur. L'ancien traitement particulier de l'occultation de l'acteur est désactivé dans toutes les variantes du nouveau lecteur.
+
+| Contrôle sur DC22 exposé | Gestes du plan final vérifiés | Niveaux | Gestes de la partie | CPU du pilote, secondes |
+| --- | ---: | ---: | ---: | ---: |
+| Lecteur de référence | 50 | 6 | 524 | 69,17 |
+| Présence complète des trois sujets | 31 | 5 | 603 | 80,33 |
+| Toujours le mobile devant | 34 | 5 | 603 | 78,72 |
+| Ordre déduit à chaque observation | 50 | 6 | 524 | 67,36 |
+| Conserver l'ordre entre les observations | 35 | 5 | 603 | 87,94 |
+| Contredire systématiquement l'ordre appris | 32 | 5 | 603 | 80,48 |
+
+**Isoler la contribution.** Les six versions calculent les 50 mêmes commandes pour le plan final. L'ancien lecteur et le lecteur qui infère l'ordre à chaque observation conservent la même empreinte sur les 524 gestes. Sur 49 prévisions visuelles, dix images comportent des conflits. Sur 5 292 prédictions élémentaires le nouveau lecteur met en attente 40 vérifications puis les retrouve toutes. Deux images seulement occultent le mobile lui-même. Le dernier geste se vérifie par le crédit. Le refus dès la première superposition concerne aussi les autres parties prévues. Ce contrôle strict est donc plus exigeant que celui de U442 qui maintenait le traitement de la surface et retirait seulement la reconnaissance partielle de l'acteur.
+
+**Limite nouvelle.** Mémoriser sans condition l'ordre reconnu à l'intérieur du plan permet de confirmer dix prévisions élémentaires puis fait échouer la 36ᵉ action du plan. La capacité à vérifier une lecture locale se transporte. La permanence du rapport entre les participants ne se transporte pas automatiquement. Le plan existait déjà. Ces expériences étudient l'exécution sur un cas ouvert, sans lui attribuer une nouvelle victoire à l'aveugle. Les temps dépendent de la charge de la machine. Ils ne mesurent pas isolément le coût du vérificateur.
+
+### U540 et U541 · Le même raisonnement devant un déplacement observé
+
+[Prévisions U540](evidence/U540a-protocol.json) · [Calcul des conflits](../../scripts/unified/evidence-after-motion.mjs) · [Bilan](evidence/U540b-appearances.json) et [détails](evidence/U540b-appearances.json.gz) · [Protocole de contrôle U541](evidence/U541a-protocol.json) · [Mesure ultérieure](../../scripts/unified/test-uncovering.mjs) · [Résultats](evidence/U541b-uncover.json) et [détails](evidence/U541b-uncover.json.gz) · [Tests](../../tests/unified/test-uncovering.test.mjs)
+
+**Retirer le plan fourni.** Utiliser les 3 925 répétitions de gestes dans les trajectoires admises de U435, sans DC22. Prévoir pour chaque partie qui vient de se déplacer la même translation une seconde fois. Identifier les objets déjà immobiles qui occupent cette position. Le second geste est donné par la trajectoire. Exclure les 117 crédits sans image comparable. Il reste 14 730 projections, dont 188 hors cadre, 12 345 sans support immobile délimité et 2 197 avec superposition dans 33 univers. Une seule observation peut comporter plusieurs parties.
+
+Accepter toute valeur prévue à l'endroit d'un conflit laisse passer 1 251 projections. Exiger la présence de chaque partie et la cohérence de l'ordre en laisse **119 dans 18 univers**. L'ordre fixe avec le mobile au premier plan en accepte 81. L'ordre opposé en accepte 34. Quatre autres demandent une composition plus complexe. Dans 38 cas répartis sur six univers, le mobile est partiellement masqué. Dans six de ces cas, une explication immobile reste compatible. La grande majorité des refus du nouveau lecteur portent sur des identités que l'écran ne permet pas de vérifier ou des valeurs non prévues. Un refus ne prouve pas une disparition.
+
+**Mesurer une conséquence qui n'a pas servi à accepter la prévision.** Sur les 2 197 cas, on dispose d'une troisième exécution de la même commande dans 1 082 cas, à 530 instants. Les autres se répartissent entre 1 019 actions différentes, 91 crédits et cinq retours. Avant de lire la prochaine image, prévoir une translation supplémentaire. Demander à l'examinateur une forme à la position prévue, un composant entier du même type et le retour des supports initiaux. Cela reste une condition visuelle stricte, qui pénalise aussi un nouvel écran légitime.
+
+| Critère sur la deuxième observation | Projections | Pixels attendus à la troisième | Composant entier et supports retrouvés |
+| --- | ---: | ---: | ---: |
+| Toute la série comparable | 1 082 | 702 | 395 |
+| Toutes les valeurs compatibles sans vérifier l'attribution | 646 | 374 | 277 |
+| Tous les pixels du mobile visibles | 579 | 514 | 256 |
+| Témoignages de tous les participants et ordre compatible | 62 | 56 | 43 |
+| Dont mobile partiel, immobilité encore possible | 4 | 1 | 0 |
+| Dont mobile partiel, immobilité exclue | 16 | 15 | **14** |
+| Conserver le mobile visible et ajouter ces 16 prévisions | 595 | 529 | 270 |
+
+L'union ajoute donc quatorze prévisions vérifiées et deux échecs au critère strict. Les quatorze réussites correspondent à neuf instants dans deux univers. La preuve de présence sous la surface reste indirecte. L'absence de comparaisons appariées au même instant entre les seize cas et le contrôle relâché empêche de déclarer la méthode universellement meilleure. Sur les 62 cas acceptés, la reprise de l'ordre antérieur ne modifie aucune des 47 confirmations du vérificateur en troisième observation. Une seule des huit prévisions de priorité a pu être confirmée. Ce nombre de 47 autorise encore des occultations, contrairement aux 43 de l'examinateur indépendant.
+
+### Qualification native de U535
+
+[Verdict masqué](evidence/U535z-verdict.json) de `counted-factoredusepaid`, 138 jeux, 931 niveaux. La préférence d'activité qui a raccourci la trajectoire de DC22 intervient 67 fois sur 1 164 consultations avec prévisions, dont 810 réponses initialement imprévues. 43 changements physiques et 24 réponses silencieuses. Aucun crédit sur le geste modifié ni sur le geste suivant. 61 jeux, 448 niveaux, 16 138 gestes rejoués, 27 annulations et cinq remises à zéro, environ 3 580 secondes CPU du pilote. Face à U447z, aucun niveau gagné, sept perdus dans deux jeux, un jeu complet perdu. **Variante rejetée.** Une raison supplémentaire d'exiger un effet sur la suite avant de confier le choix à une prévision de réaction physique.
