@@ -8,6 +8,7 @@ import {PreferenceRecall} from './preference-recall.mjs';
 import {boundaryCounts} from './domain-transfer.mjs';
 import {supportCounts} from './participant-support.mjs';
 import {participationCounts} from './participation-experiment.mjs';
+import {peerCounts} from './peer-preferences.mjs';
 import {ConnectPlans,linkCounts} from './connect-plans.mjs';
 import {PlanInventory} from './plan-inventory.mjs';
 import {ComparativeOrder,priorityCounts} from './compare-order.mjs';
@@ -395,6 +396,9 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    learnRecipient:!!checkpoint.learnRecipient&&!cut.includes('learnrecipient'),
+    continuousRecipient:!!checkpoint.continuousRecipient&&!cut.includes('continuousrecipient'),
+    transferRecipient:!!checkpoint.transferRecipient&&!cut.includes('transferrecipient'),
     connectPlans:!!checkpoint.connectPlans&&!cut.includes('connectplans'),
     useRecipient:!!checkpoint.useRecipient&&!cut.includes('userecipient'),
     anyRecipient:!!checkpoint.anyRecipient&&!cut.includes('anyrecipient'),
@@ -742,6 +746,8 @@ export class Reasoner{
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
     if(options.connectPlans)this.links=new ConnectPlans({models:recipientWeights,stats:this.stats.links=linkCounts(),
+      learn:options.learnRecipient,continuous:options.continuousRecipient,transmit:options.transferRecipient,
+      tracking:options.learnRecipient?(this.stats.peerPreferences=peerCounts()):undefined,
       apply:options.useRecipient,unchanged:options.flatRecipient,any:options.anyRecipient,previous:options.priorRecipient});
     if(options.traceOrderPlans)this.planInventory=new PlanInventory();
     if(options.compareOrderPairs)this.orderPair=new ComparativeOrder({models:orderWeights,stats:this.stats.orderPair=priorityCounts(),
@@ -1542,7 +1548,8 @@ export class Reasoner{
     if(e.precursors&&p.plan.movement?.depth&&credit)e.precursors.credit++;
     const event=transition(p.s,p.c,n,p.ref);
     const observedInput=p.meaning?{...p.c,d:p.meaning.pressed}:p.c;
-    this.links?.observe(p.s.raw??p.s,observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,o.frame_hash!==p.snapshot.hash);
+    this.links?.observe(p.s.raw??p.s,observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,o.frame_hash!==p.snapshot.hash,
+      this.options.learnRecipient?p.observation.available_action_refs.map(x=>Number(x.slice(6))):undefined);
     this.orderPair?.observe(p.s.raw??p.s,observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,o.frame_hash!==p.snapshot.hash);
     this.creditAgreement?.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit);
     this.argument?.observe(p.s.raw??p.s,observedInput,o.frame_hash!==p.snapshot.hash,credit);
