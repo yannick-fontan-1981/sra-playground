@@ -10,7 +10,15 @@ export type HubSource<S, A> = {
   rank(s: S): HubRank;
   moves(s: S): Iterable<InverseEdge<S, A> & { estimate: number }>;
 };
-export type GeneratorOptions = { topK?: number; cells?: boolean; period?: number; bytesPerNode?: number };
+export type GeneratorOptions = {
+  topK?: number;
+  cells?: boolean;
+  period?: number;
+  bytesPerNode?: number;
+  bestPast?: boolean;
+  advisors?: boolean;
+  typesEvery?: number;
+};
 
 // Reverse beam. A narrow beam is allowed to miss a path but can never
 // produce a negative verdict. A suffix is complete all the way to a root.
@@ -22,9 +30,19 @@ export function* generateHubs<S, A>(
   options: GeneratorOptions = {},
 ): Search<A, TrialResult<A>> {
   const { topK = 16, cells = true, period = 256, bytesPerNode = 1024 } = options;
-  if (![topK, period, bytesPerNode].every((v) => Number.isSafeInteger(v) && v > 0))
+  const typesEvery = options.typesEvery ?? 2;
+  if (![topK, period, bytesPerNode, typesEvery].every((v) => Number.isSafeInteger(v) && v > 0))
     throw RangeError('Invalid hub generator bounds');
-  type Node = { s: S; key: string; parent?: Node; actions: A[]; rank: HubRank; live: boolean };
+  type Node = {
+    s: S;
+    key: string;
+    parent?: Node;
+    actions: A[];
+    rank: HubRank;
+    live: boolean;
+    best: HubRank;
+    weight: number;
+  };
   type Group = { queue: Queue<Node>; visits: number; live: number };
   const all = new Queue<Node>(),
     groups = new Map<string, Group>(),
@@ -32,25 +50,27 @@ export function* generateHubs<S, A>(
   const goal = model.key(start);
   let expanded = 0,
     stored = 0;
-  function add(s: S, key: string, actions: A[], parent?: Node) {
+  function add(s: S, key: string, actions: A[], parent?: Node, score?: HubRank, advised = false) {
     const charge = bytesPerNode + 2 * key.length + 64 * actions.length;
     if (stored + charge > lease.bytes) return false;
     stored += charge;
-    const rank = model.rank(s),
-      node = { s, key, actions, parent, rank, live: true };
+    const rank = score ?? model.rank(s),
+      best = options.bestPast && parent && parent.best.cost <= rank.cost ? parent.best : rank,
+      weight = parent ? parent.weight + Number(!advised) : 0,
+      node = { s, key, actions, parent, rank, live: true, best, weight };
     seen.add(key);
     all.push(node, rank.cost);
     if (cells) {
-      const group = groups.get(rank.group) ?? { queue: new Queue<Node>(), visits: 0, live: 0 };
-      group.queue.push(node, rank.cost);
+      const group = groups.get(best.group) ?? { queue: new Queue<Node>(), visits: 0, live: 0 };
+      group.queue.push(node, options.advisors ? weight : rank.cost);
       group.live++;
-      groups.set(rank.group, group);
+      groups.set(best.group, group);
     }
     return true;
   }
   function take() {
     let q = all;
-    if (cells && expanded % 2) {
+    if (cells && (expanded + 1) % typesEvery === 0) {
       let fewest = Infinity;
       for (const cell of groups.values())
         if (cell.live && cell.visits < fewest) {
@@ -61,7 +81,7 @@ export function* generateHubs<S, A>(
     for (let n = q.pop(); n; n = q.pop()) {
       if (!n.live) continue;
       n.live = false;
-      const group = groups.get(n.rank.group);
+      const group = groups.get(n.best.group);
       if (group) {
         group.visits++;
         group.live--;
@@ -108,10 +128,13 @@ export function* generateHubs<S, A>(
       candidates.sort((a, b) => a.estimate - b.estimate);
       if (candidates.length > topK) candidates.pop();
     }
-    for (const e of candidates)
-      if (!add(e.state, e.key, e.actions, n)) {
+    const scores = options.advisors ? candidates.map((e) => model.rank(e.state)) : [];
+    const best = Math.min(n.rank.cost, ...scores.map((s) => s.cost));
+    const advisor = best < n.rank.cost ? scores.findIndex((s) => s.cost === best) : -1;
+    for (const [i, e] of candidates.entries())
+      if (!add(e.state, e.key, e.actions, n, scores[i], i === advisor)) {
         yield batch();
-        if (!add(e.state, e.key, e.actions, n)) break scan;
+        if (!add(e.state, e.key, e.actions, n, scores[i], i === advisor)) break scan;
       }
     if (expanded % period === 0) yield batch();
   }

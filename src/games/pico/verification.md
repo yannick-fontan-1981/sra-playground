@@ -35,8 +35,16 @@ Une priorité peut exiger un mécanisme complémentaire. Les variantes de hub em
 | hub-beam | 52 170 | 494 | WIN |
 | anytime | 53 330 | 494 | WIN |
 | retarget | 51 786 | 494 | WIN |
+| fest-B | 52 170 | 494 | WIN |
+| fest-D | 52 170 | 494 | WIN |
+| fest-E | 52 170 | 494 | WIN |
+| fest-F | 52 170 | 494 | WIN |
 
-Ces neuf configurations sont appelées directement. Une branche du portefeuille peut gagner avant que les autres ne produisent un plan. La recherche sélective de cibles seule n’a pas résolu la grille 17 dans le budget de 60 000 développements. Les configurations hub-beam et retarget maintiennent en parallèle une recherche directe avec quatre cinquièmes du budget. Les tests pico-hubs, pico-retarget, pico-anytime et pico-ring isolent les mécanismes concernés.
+Ces treize configurations sont appelées directement. Une branche du portefeuille peut gagner avant que les autres ne produisent un plan. La recherche sélective de cibles seule n’a pas résolu la grille 17 dans le budget de 60 000 développements. Les configurations hub-beam, retarget et fest-B/D/E/F maintiennent en parallèle une recherche directe avec quatre cinquièmes du budget. Les quatre valeurs identiques pour fest-B/D/E/F ne démontrent donc pas une victoire de chaque générateur seul. Les tests pico-hubs, pico-retarget, pico-anytime et pico-ring isolent les mécanismes concernés.
+
+## Relay TS
+
+Un second contrôle direct dans Chrome a rejoué les propositions de `relayTeam` depuis les observations publiques, sans solution préalable et sans moteur compact. Le moteur a crédité les 20 grilles en 5 967 actions, avec 578 envois de preuves, 217 validations et 21 670 consultations positives. Le niveau 10 a nécessité la libération du graphe des cibles intermédiaires pour que la recherche directe dispose de toute la réservation. Il a été crédité en 332 actions, le 17 en 494. Ce contrôle ne mesure pas le temps d’affichage des plans dans le lecteur.
 
 ## Partage des preuves
 

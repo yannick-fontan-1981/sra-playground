@@ -4,6 +4,27 @@ import { generateHubs } from '../src/gsa/hub-generator.ts';
 import { transportHubs } from '../src/gsa/hub-transport.ts';
 import { finish } from '../src/gsa/search-coordinator.ts';
 import { transportGraph } from '../src/gsa/push-portfolio.ts';
+import { pullOrder, soloDistances } from '../src/gsa/pull-order.ts';
+
+test('Pull variants rank by assigned or summed distances and optionally penalize bridges', () => {
+  const b = board('###########\n#@  $$ .. #\n#         #\n#### ######\n###########');
+  const [a, d, e, f] = ['B', 'D', 'E', 'F'].map((style) => pullOrder(b, style)(b.start));
+  assert.equal(a.distance, 6);
+  assert.equal(d.distance, 12);
+  assert.equal(e.distance, d.distance);
+  assert.equal(f.distance, a.distance);
+  assert.equal(a.outside, 0);
+  assert.ok(e.outside > 0);
+  assert.equal(e.outside, f.outside);
+  assert.ok(f.cost > a.cost);
+  assert.ok(d.cost < a.cost);
+});
+test('The operator cannot turn a load through a blind bend by changing sides for free', () => {
+  const b = board('#######\n#@ $  #\n### ###\n###.###\n#######');
+  const dist = soloDistances(b, b.goals[0]);
+  assert.equal(dist.get(b.goals[0]), 0);
+  assert.equal(dist.has(b.start.boxes[0]), false);
+});
 import { board } from '../src/games/pico/board.ts';
 import { componentCuts } from '../src/gsa/component-cuts.ts';
 

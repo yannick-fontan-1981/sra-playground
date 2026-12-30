@@ -11,6 +11,7 @@ export type RelayJob = {
   goals: number[];
   start: State;
   limit: number;
+  remaining: number;
   variant: RelayVariant;
 };
 export type RelayAnswer = { strategy: string; moves: number[]; expanded: number } | undefined;
@@ -34,7 +35,7 @@ export function relayTeam(b: PushSpace, start: State, remaining: number, options
   const lanes = trials.map(({ variant, proofs, limit = 60000, share = 1 }) => {
     if (!Number.isSafeInteger(limit) || limit < 1) throw RangeError('Invalid trial limit');
     return {
-      job: { ...scene, variant, limit },
+      job: { ...scene, variant, limit, remaining },
       share,
       proofScope: proofs === false ? undefined : scope,
       proofMode: proofs || undefined,

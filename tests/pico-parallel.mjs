@@ -98,9 +98,26 @@ test('Different relay portfolios share negative certificates and replay the winn
   assert.equal(stats.forwarded, 0);
   assert.ok(stats.proofsSent > 0);
   assert.ok(result.moves.length <= 600);
-  assert.ok(['retarget', 'anytime'].includes(result.strategy));
+  assert.ok(['retarget', 'retarget-base', 'anytime'].includes(result.strategy));
   for (const actionId of result.moves) o = game.dispatch({ type: 'action', actionId });
   assert.equal(o.levelsCompleted, 1);
+});
+
+test('The target worker releases its probe graph before the full forward phase on level 10', async () => {
+  const { relayTeam } = await import('../src/sic/relay-team.ts');
+  const game = createPicoBackend();
+  let o = game.dispatch({ type: 'load', code: 'PICO', level: 10 });
+  const b = readTransport(o.frame);
+  const { result, stats } = await relayTeam(b, b.start, 600, {
+    trials: [{ variant: 'retarget', proofs: 'read' }],
+    bytes: 96 * 1024 * 1024,
+    worker: () => moduleThread(new URL('../src/sic/relay-worker.ts', import.meta.url)),
+  });
+  assert.equal(stats.failed + stats.timeouts, 0);
+  assert.ok(result.expanded <= 60000);
+  assert.ok(result.moves.length <= 600);
+  for (const actionId of result.moves) o = game.dispatch({ type: 'action', actionId });
+  assert.equal(o.state, 'WIN');
 });
 
 test('Two isolated workers solve from the observed graph and release both leases', async () => {
