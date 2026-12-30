@@ -7,6 +7,7 @@ import {
   type ProofTable,
   type ProofUpdate,
 } from './deadlock-proofs.ts';
+import { validPenalty, type Penalty } from './projection-cost.ts';
 // Path mail contains complete prefixes or suffixes. Negative information
 // uses a separate, explicitly scoped channel and a local verifier.
 export type Witness<A> = { key: string; reverse: boolean; actions: A[] };
@@ -22,7 +23,7 @@ export function finish<A, R>(steps: Search<A, R>): R {
 export type Command<J, A> = {
   job?: J;
   lease: Omit<Lease<A>, 'proofs'>;
-  exchange?: { mode: ProofMode; proofs: ClosedSet[] };
+  exchange?: { mode: ProofMode; proofs: ClosedSet[]; hints?: Penalty[] };
 };
 export type Reply<A, R> = ({ done: false; value: Checkpoint<A> } | { done: true; value: R }) & {
   exchange?: ProofUpdate;
@@ -39,7 +40,7 @@ export function serveSearch<J, A, R>(run: (job: J, lease: Lease<A>) => Search<A,
       lease.proofs = message.exchange ? proofTable(message.exchange.mode) : undefined;
       iterator = run(message.job, lease);
     }
-    if (message.exchange) lease.proofs?.receive(message.exchange.proofs);
+    if (message.exchange) lease.proofs?.receive(message.exchange.proofs, message.exchange.hints);
     if (!iterator) throw Error('Missing search job');
     const step = iterator.next();
     const extra = lease.proofs ? { exchange: lease.proofs.flush() } : {};
@@ -111,6 +112,7 @@ export async function coordinate<J, A, R>(options: PoolOptions<J, A, R>) {
     mail: Witness<A>[];
     pending?: number;
     inbox: ClosedSet[];
+    hints: Penalty[];
   };
   const live = new Map<number, Entry>();
   let free = bytes,
@@ -143,6 +145,7 @@ export async function coordinate<J, A, R>(options: PoolOptions<J, A, R>) {
       const lane = lanes[e.id]!;
       if (lane.proofScope) {
         msg.exchange = { mode: lane.proofMode ?? 'exchange', proofs: e.inbox.splice(0) };
+        if (e.hints.length) msg.exchange.hints = e.hints.splice(0);
         stats.proofsSent += msg.exchange.proofs.length;
       }
       e.pending = undefined;
@@ -188,6 +191,17 @@ export async function coordinate<J, A, R>(options: PoolOptions<J, A, R>) {
         stats.proofsAccepted += update.accepted;
         stats.proofHits += update.hits;
         stats.proofsRejected += update.rejected;
+        if (lane.proofMode !== 'read' && Array.isArray(update.hints)) {
+          for (const hint of update.hints.slice(0, batchSize))
+            if (validPenalty(hint)) {
+              for (const peer of live.values()) {
+                const dest = lanes[peer.id]!;
+                if (peer === e || dest.proofScope !== lane.proofScope || dest.proofMode === 'write') continue;
+                if (peer.hints.length === batchSize) peer.hints.shift();
+                peer.hints.push(hint);
+              }
+            }
+        }
         if (lane.proofMode !== 'read' && Array.isArray(update.proofs))
           for (const proof of update.proofs.slice(0, batchSize)) {
             if (!validProof(proof)) {
@@ -249,7 +263,7 @@ export async function coordinate<J, A, R>(options: PoolOptions<J, A, R>) {
       const reserved = Math.floor((bytes * 0.8 * lane.share) / total);
       try {
         const worker = options.worker(id);
-        const e: Entry = { worker, id, reserved, mail: [], inbox: [] };
+        const e: Entry = { worker, id, reserved, mail: [], inbox: [], hints: [] };
         live.set(id, e);
         stats.started++;
         free -= reserved;

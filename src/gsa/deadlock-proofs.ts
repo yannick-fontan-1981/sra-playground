@@ -1,3 +1,4 @@
+import { validPenalty, type Penalty } from './projection-cost.ts';
 // A proof describes a closed set in a relaxation, never an opinion about
 // a heuristic score. Scope is assigned by the coordinator, not by senders.
 export type ClosedSet = { rule: string; states: string[] };
@@ -23,6 +24,9 @@ export function proofTable(mode: ProofMode, capacity = 512) {
   const incoming = new Map<string, ClosedSet>(),
     known = new Set<string>();
   const out: ClosedSet[] = [];
+  // Scores are advisory only and have no route to the verified set.
+  const penalties = new Map<string, number>(),
+    scores: Penalty[] = [];
   let accepted = 0,
     hits = 0,
     rejected = 0;
@@ -42,8 +46,20 @@ export function proofTable(mode: ProofMode, capacity = 512) {
       const p = { rule, states: [...states] };
       if (validProof(p)) out.push(p);
     },
-    receive(batch: readonly ClosedSet[]) {
+    penalty(key: string) {
+      return penalties.get(key);
+    },
+    advise(key: string, extra: number) {
+      const p = { key, extra: Math.min(255, extra) };
+      if (mode !== 'read' && scores.length < batchSize && validPenalty(p)) scores.push(p);
+    },
+    receive(batch: readonly ClosedSet[], hints: readonly Penalty[] = []) {
       if (mode === 'write') return;
+      for (const p of hints.slice(0, batchSize))
+        if (validPenalty(p)) {
+          if (penalties.size >= capacity) penalties.delete(penalties.keys().next().value!);
+          penalties.set(p.key, p.extra);
+        }
       for (const p of batch.slice(0, batchSize)) {
         if (!validProof(p)) {
           rejected++;
@@ -102,7 +118,13 @@ export function proofTable(mode: ProofMode, capacity = 512) {
       return true;
     },
     flush() {
-      const update = { proofs: out.splice(0), accepted, hits, rejected };
+      const update = {
+        proofs: out.splice(0),
+        accepted,
+        hits,
+        rejected,
+        ...(scores.length ? { hints: scores.splice(0) } : {}),
+      };
       accepted = hits = rejected = 0;
       return update;
     },

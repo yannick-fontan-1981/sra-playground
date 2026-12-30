@@ -1,5 +1,6 @@
 import { readTransport, pose, type Scene } from '../gsa/observed-transport.ts';
 import { parallelTransport } from '../gsa/parallel-transport.ts';
+import type { Report } from '../gsa/search-coordinator.ts';
 import { planPushes } from '../gsa/push-portfolio.ts';
 import {
   sicObservedTransportDeadlock,
@@ -20,7 +21,7 @@ type Memory = {
   recovered?: string;
   rejected?: string;
 };
-type Candidate = { moves: number[]; strategy: string };
+type Candidate = { moves: number[]; strategy: string; workers?: Report };
 
 function forecast(scene: Scene, route: number[]) {
   let s = scene.start;
@@ -40,7 +41,8 @@ function same(rows: NativeRows, p: Offer, position: string) {
   return !!b && b.layout === p.layout && pose(b.start) === position;
 }
 export function createTransportPortfolio(
-  engine?: 'experimental' | ((scene: Scene) => Promise<Candidate | undefined>),
+  engine?: 'experimental' | ((scene: Scene, remaining: number) => Promise<Candidate | undefined>),
+  isolated = false,
 ): NativeFamily<Offer> {
   let m: Memory = {};
   return {
@@ -55,15 +57,16 @@ export function createTransportPortfolio(
       const scene = readTransport(rows);
       if (!scene || scene.solved(scene.start) || m.rejected === scene.layout) return null;
       const position = pose(scene.start);
-      let candidate =
+      let candidate: Candidate | undefined =
         m.layout === scene.layout && m.expected === position && m.route?.length
           ? { moves: m.route, strategy: m.strategy! }
           : typeof engine === 'function'
-            ? await engine(scene)
+            ? await engine(scene, remaining)
             : undefined;
-      let workers;
+      let workers = candidate?.workers;
       let steps = candidate && forecast(scene, candidate.moves);
       if (!steps || !candidate || candidate.moves.length > remaining) {
+        if (isolated) return null;
         const parallel =
           typeof engine !== 'function' && typeof Worker !== 'undefined'
             ? await parallelTransport(scene, scene.start, remaining, {

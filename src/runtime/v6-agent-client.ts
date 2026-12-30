@@ -2,7 +2,8 @@ import { V6AgentError } from './v6-agent-protocol.ts';
 import type { V6AgentOperation, V6AgentResult, V6AgentTransport, V6WorkerResponse } from './v6-agent-protocol.ts';
 
 // Capture at page load, before navigation can update the level URL.
-export const experimentalTransport = new URLSearchParams(globalThis.location?.search).get('transport') === 'experimental';
+const transport = new URLSearchParams(globalThis.location?.search).get('transport');
+export const experimentalTransport = transport === 'relay' ? 'relay' : transport === 'experimental';
 
 interface Pending {
   operation: V6AgentOperation;

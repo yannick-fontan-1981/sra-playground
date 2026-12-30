@@ -4,6 +4,7 @@ import { projectionRetries } from './projection-retries.ts';
 import { inverseBarriers } from './inverse-barriers.ts';
 import type { PushSpace, Push } from './push-portfolio.ts';
 import type { State } from './push-step.ts';
+import { projectedCost } from './projection-cost.ts';
 
 type Reach = (s: State) => { anchor: number; parent: Map<number, number> };
 type Moves = (s: State, reverse: boolean) => Iterable<[Push, State]>;
@@ -165,15 +166,44 @@ export function zoneProofs(
   const adjacency = new Set(directions);
   if (variants?.clusterCorners)
     for (const x of directions) for (const y of directions) if (x !== y && x !== -y) adjacency.add(x + y);
-  function cluster(s: State, limit: number) {
+  function* groups(s: State) {
     const pending = new Set(s.boxes);
     for (const seed of pending) {
       const group = [seed];
       pending.delete(seed);
       for (const p of group) for (const d of adjacency) if (pending.delete(p + d)) group.push(p + d);
-      if (group.length >= 2 && group.length <= 5 && prove(s, group, false, limit)) return true;
+      if (group.length >= 2 && group.length <= 5) yield group;
     }
+  }
+  function cluster(s: State, limit: number) {
+    for (const group of groups(s)) if (prove(s, group, false, limit)) return true;
     return false;
+  }
+  const costs = new Map<string, number>();
+  function penalty(s: State, limit: number, estimate: (p: number) => number) {
+    let total = 0;
+    for (const boxes of groups(s)) {
+      const reduced = { player: s.player, boxes };
+      const id = 'cluster/' + key(reduced);
+      let extra = table?.penalty(id) ?? costs.get(id);
+      if (extra === undefined && costs.size < 512) {
+        const cost = projectedCost(
+          reduced,
+          key,
+          (t) => t.boxes.every((x) => goals.includes(x)),
+          function* (t) {
+            for (const [a, next] of single(t, false)) if (live.has(a.from + a.delta)) yield next;
+          },
+          limit,
+        );
+        const lower = boxes.reduce((sum, p) => sum + estimate(p), 0);
+        extra = cost === undefined ? 0 : Math.max(0, cost - lower);
+        costs.set(id, extra);
+        if (extra) table?.advise(id, extra);
+      }
+      total += extra ?? 0;
+    }
+    return total;
   }
   // Join pockets transitively through shared boundary loads. This proof
   // does not require a PI frontier and imposes no order on outside moves.
@@ -194,7 +224,7 @@ export function zoneProofs(
     }
     return false;
   }
-  return { prove, inverse, diagonal, cluster, linked };
+  return { prove, inverse, diagonal, cluster, linked, penalty };
 }
 
 function pockets(b: PushSpace, s: State, outside: ReadonlyMap<number, number>) {
