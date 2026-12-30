@@ -1,0 +1,20 @@
+# HT10 · Épreuves réservées de l’atelier
+
+Protocole déterminé après HT09. Le pilote, la mémoire et les données de jeu demeurent figés en HT07. Il s’agit ici d’expériences symboliques indépendantes des observations de jeux. Elles ne comptent ni comme des victoires ni comme des retraits du pilote.
+
+## Séparation avant le retour
+
+Le programme d’examen et les témoins de conception sont enregistrés avant l’appel réservé. La semence réservée est le SHA du premier commit qui enregistre le programme complet avec ce protocole. Une tentative ultérieure garde le même SHA et signale tout changement, y compris un échec du banc. Les semences de chaque famille et de chaque tirage en dérivent par empreinte. Conserver toutes les observations et publier les manques. Aucun choix sur le niveau ou le titre d’un jeu.
+
+- **Représentation.** Les 32 couples, 16 recodages chacun, sens, origine et unité tirés séparément. Réserver les unités de 8 à 23 et les origines de module supérieur à 200. Vérifier les deux prédictions et les deux choix inverses même si les étiquettes de réponse sont permutées. La transformation conserve la structure de l’exemple. Ce contrôle ne produit pas une nouvelle situation physique.
+- **Nouvelles structures.** 128 tirages par famille, tailles de 6 à 8, contre 3 à 5 dans l’atelier de conception. Dans les expériences de registres, la taille compte les rôles, pas les pixels. Les tirages varient les noms et les connexions. Archiver séparément les entrées distinctes. Conserver également les situations qui n’autorisent pas une conclusion.
+- **Critères.** Toute exclusion d’une possibilité réalisable, validation d’une suite interdite, acceptation d’une fausse preuve ou violation d’une réservation est une erreur. Les cas où la relaxation accepte trop de possibilités doivent être dénombrés. Les contrôles de désaccord, d’information absente et de retrait de budget ne doivent jamais faire certifier une réussite. Aucun seuil de rapidité.
+
+## Confrontations indépendantes
+
+1. **Itinéraire dirigé.** Énumérer tous les chemins simples qui épuisent les obligations. Énumérer séparément les affectations d’entrées. Comparer l’impossibilité, chaque arête retenue et les pénuries justifiées. Prévoir des cycles déconnectés pour lesquels l’affectation existe sans trajet.
+2. **Comptes croisés.** Comparer les activations possibles à l’ensemble des sous-ensembles, puis énumérer les préfixes réellement autorisés. Une affectation peut ignorer une contrainte d’ordre. Les valeurs écartées doivent être absentes de toutes les solutions. Si une priorité est proposée, vérifier l’effet et les hypothèses rivales.
+3. **Reprise.** Déplacer un porteur qui occupe déjà une destination souhaitée, puis rétablir le but après un ou plusieurs transferts. Un interpréteur séparé paie chaque sélection, dépôt et éventuelle confirmation. Opposer reprise légale, perte de condition, réponse absente, instruction supplémentaire après le but et budget insuffisant. Éprouver l’effet conjoint des disponibilités de l’attente et de la sortie. Laisser la méthode commune choisir ses sondes avant les réponses. Garder l’ambiguïté d’une observation manquante et rouvrir une hypothèse contredite. Déplacer la condition découverte sur un support de remplacement. Vérifier que la réservation commune attribue des supports distincts, que la suite périmée est refusée et que la nouvelle est confirmée par le second interpréteur.
+4. **Transmission et ressources.** Partager une preuve de fermeture entre deux tables indépendantes, la relire avec et sans sortie ajoutée, changer le domaine, retirer le partage et borner le travail. Puis faire varier les poids de réservation, l’avance consentie et l’ordre de restitution. Vérifier les engagements existants et le solde final. Ces tests portent sur les lois des tables et du gestionnaire. Ils ne mesurent ni l’ordonnancement physique des threads ni la mémoire totale du processus.
+
+Les contrôles de conception peuvent évoluer avant le gel. En cas de défaut découvert après le gel, garder l’échec et distinguer la correction d’un résultat obtenu du premier coup.

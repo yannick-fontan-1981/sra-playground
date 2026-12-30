@@ -6,6 +6,9 @@ if(new Set(checkpoints).size!==checkpoints.length)throw Error('Ambiguous checkpo
 // Extend a checkpoint by capabilities instead of assigning a fresh
 // position in the historical ladder. All fitted inputs stay unchanged.
 const overlays={
+  factoredcontinuityproof:['factoredexclusive',{continueDistribution:true}],
+  factoredexclusive:['factoredsharedparticipants',{exclusive:true}],
+  factoredexclusiverank:['factoredexclusive',{rankRoute:true}],
   factoredrebindonly:['factoredvariablecontrols',{fixedResponses:true}],
   factoredrevisiononly:['factoredvariablecontrols',{fixedRoles:true}],
   factoredadaptive:['factoredselfaudit',{variableControls:true,forgetCoverage:true}],
@@ -432,6 +435,7 @@ export const switches=`
   dependent motionprior carrymotion resizemotion groundmotion remoteaccess deadends motionbound
   entries propagation transfermotion
   pursuit trackcredit trackestimate trackproof trackweight
+  exclusive rankproof resumewitness
   preconditions coverrule conversion reassign bypass clearing segments identity tally rollover multiplicity returns rebind planvote itinerary confidencepath visitall ray product balance portagreement marginals controls controlmemory controlrank glyphs prefixes antecedents lettertransfer formtransfer glyphorbit interruption exemplar filmevidence access linkedaccess accesscontrol accessbudget
   probevalue counterlimit network signalrecall signalagreement flow jointtasks discriminants regional coincident relay landing vacated directcontest oriented singleimage fragments layerprediction obligations framecontest recoverycontest sustain recompose
   occluded exposed parallelsource interlock opposition markedsites jointrefusal approach indication diagnosis assignmentorder transportcut relayexchange contributions coverorder calibration field settle retention seamspace driftclock crossing releaseforce fieldrecall compass lexicon fixedpigment wholeglyph glyphfilm prefixmemory

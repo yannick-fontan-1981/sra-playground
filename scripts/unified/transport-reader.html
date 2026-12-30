@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>HID × GSA · Du geste à la règle</title>
+<style>
+:root{--ink:#192a36;--muted:#50616a;--teal:#006658;--soft:#e0f2eb;--line:#cbd6d5;--paper:#f4f6f3;--white:#fff;
+  font:16px/1.46 system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{margin:0}
+header,main,footer{max-width:1200px;margin:auto;padding:0 clamp(16px,3.7vw,50px)}
+header{padding-top:24px}
+.eyebrow,small{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.045em;color:var(--muted)}
+.eyebrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;text-transform:uppercase}
+h1{margin:9px 0 16px;font-weight:630;line-height:1.12;font-size:clamp(1.65rem,3vw,2.3rem);letter-spacing:-.04em}
+h2{margin:0;font-size:1.21rem;letter-spacing:-.025em}
+h3{margin:0;font-size:1.02rem}
+nav,.controls,.transport,.between,.inline{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.between{justify-content:space-between}
+nav{gap:2px;border-bottom:1px solid var(--line)}
+nav button{background:none;border:0;border-radius:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--muted)}
+nav button[aria-pressed=true]{color:var(--teal);border-bottom-color:var(--teal);background:transparent}
+button,select,input{font:inherit;font-weight:520;color:var(--ink);height:40px;max-width:100%;min-width:0}
+button,select,input[type=number]{border:1px solid var(--line);border-radius:8px;background:var(--white);padding:0 12px}
+button,select,summary{cursor:pointer}
+button:hover:not(:disabled){background:var(--soft)}
+button[aria-pressed=true]:not(nav button){background:var(--teal);color:var(--white);border-color:var(--teal)}
+:focus-visible{outline:3px solid #cf761a;outline-offset:3px}
+button:disabled{cursor:default;opacity:.5}
+label{display:grid;gap:4px;min-width:0;font-size:.85rem;color:var(--muted);font-weight:600}
+input,select{font-size:1rem}
+input[type=range]{accent-color:var(--teal);flex:1;min-width:68px}
+input[type=number]{width:86px}
+.controls{gap:12px;align-items:end;margin:18px 0}
+.control-wide{flex:1;max-width:580px;min-width:210px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2vw,24px);min-width:0}
+.transport{margin:12px 0;gap:10px;font-size:.92rem}
+.transport button{width:42px;font-size:1.27rem;padding:0}
+.transport output{min-width:84px;color:var(--muted)}
+.layout{display:grid;gap:16px;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);align-items:start}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.6vw,20px)}
+figure{margin:0;min-width:0}
+canvas{width:100%;height:auto;display:block;background:#eff3f1;border-radius:4px;image-rendering:pixelated}
+figcaption{color:var(--muted);font-size:.9rem;margin-bottom:7px}
+#verdict{padding:5px 10px;border-radius:7px;background:var(--soft);color:var(--teal);font-size:.86rem;font-weight:600}
+p{margin:10px 0;font-size:.95rem}
+aside p,footer p{color:var(--muted)}
+dl{margin:8px 0}
+dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+dt{color:var(--muted)}
+dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+aside h3{margin-top:14px}
+#linkage{color:var(--teal);margin:0 0 16px;font-weight:550;max-width:95ch}
+#shortage h3{margin:20px 0 8px}
+#shortage p{margin-top:0}
+#shortage dl>div{padding-block:6px}
+#shortage canvas{align-self:center}
+#note,#diagnosis{font-size:.91rem;margin-top:12px;white-space:pre-line}
+#note{color:var(--muted)}
+#controlsAlt{margin-top:12px}
+details{margin-top:12px}
+summary{font-weight:550;color:var(--teal);padding:8px 0}
+pre{overflow-wrap:anywhere;white-space:pre-wrap;word-break:break-word;background:var(--paper);border-radius:8px;padding:13px;max-height:520px;overflow:auto;font-size:.79rem}
+#readerStatus{margin:14px 0;color:var(--muted)}
+#readerStatus[role=alert]{color:#9d3220}
+footer{padding-block:14px 26px}
+footer p{max-width:90ch;font-size:.84rem}
+#contract{display:grid;gap:12px}
+.contracts{display:grid;gap:20px;grid-template-columns:1fr 1fr;margin-bottom:16px}
+.contracts p{margin:4px 0 0}
+#axes{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px;margin-top:12px}
+#axes button{padding:5px 10px;min-height:52px;height:auto;text-align:left;font-size:.92rem}
+#axes button span{display:block;font-size:.77rem;opacity:.88}
+[hidden]{display:none!important}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.frames{max-width:600px;margin:auto}.contracts{grid-template-columns:1fr}}
+@media(max-width:540px){header{padding-top:16px}nav button{font-size:.91rem;padding:0 8px}
+.controls{gap:9px}#shortage .frames{grid-template-columns:1fr}#shortage canvas{max-width:260px;margin:auto}.panel{border-radius:12px}.control-wide{min-width:100%}
+button,select,input{min-height:44px}.transport{gap:6px}.transport output{min-width:auto}
+#axes{grid-template-columns:repeat(2,minmax(0,1fr))}input[type=number]{width:77px;padding:0 7px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow"><span>SRA Agent · HID × GSA</span><span id="version"></span></div>
+  <h1>Du geste à la règle</h1>
+  <nav aria-label="Dossier d’expérience">
+    <button data-code="THER">THER</button><button data-code="ZIPP">ZIPP</button><button data-code="HANO">HANO</button>
+    <button data-code="PICO">PicoKosmos</button><button data-code="axes">Généralisation</button>
+  </nav>
+</header>
+<main>
+  <p id="readerStatus" role="status">Lecture du dossier…</p>
+  <div id="session" hidden>
+    <div class="controls">
+      <label>Niveau<select id="level"></select></label>
+      <label>Geste<input type="number" id="at" min="1" step="1"></label>
+      <label class="control-wide" id="policy">Condition de l’essai<select id="arm"></select></label>
+      <button id="example">Cas documenté</button>
+    </div>
+    <p id="linkage"></p>
+    <div class="layout">
+      <section class="panel" aria-label="États observés">
+        <div class="between"><h2 id="where"></h2><span id="verdict"></span></div>
+        <div class="transport">
+          <button id="prev" aria-label="Geste précédent">←</button>
+          <input type="range" id="step" min="1" step="1" aria-label="Geste dans le niveau">
+          <button id="next" aria-label="Geste suivant">→</button>
+          <output id="number" for="step"></output>
+        </div>
+        <div class="frames">
+          <figure><figcaption id="startLabel">Avant le geste</figcaption><canvas width="512" height="512" id="before" role="img" aria-label="État initial du geste"></canvas></figure>
+          <figure><figcaption id="endLabel">Après le geste</figcaption><canvas width="512" height="512" id="after" role="img" aria-label="Retour du moteur"></canvas></figure>
+        </div>
+        <div id="controlsAlt" class="inline" aria-label="Essais des quatre directions" hidden></div>
+        <p id="note"></p>
+        <div class="inline" id="focusSteps"></div>
+        <div id="shortage" hidden>
+          <h3>Si le trajet empruntait cette liaison</h3>
+          <div class="frames">
+            <canvas width="512" height="512" id="cut" role="img" aria-label="Origines et arrivées en concurrence dans la branche écartée"></canvas>
+            <div><p>Le trait pointillé marque la liaison simulée. Les trois origines rondes se disputent les deux arrivées carrées.</p>
+            <dl id="choices"></dl></div>
+          </div>
+        </div>
+      </section>
+      <aside class="panel" aria-live="polite">
+        <small id="source"></small>
+        <h2 id="name"></h2>
+        <dl id="measures"></dl>
+        <p id="diagnosis"></p>
+        <h3 id="what"></h3>
+        <p id="principle"></p>
+        <div class="inline" id="cross"></div>
+        <details id="derivation" hidden>
+          <summary>Vérifier le lien avec Sokoban</summary>
+          <p id="why"></p>
+          <pre id="core"></pre>
+        </details>
+      </aside>
+    </div>
+    <details class="panel"><summary>Lire les prédictions et les retours enregistrés</summary><pre id="raw"></pre></details>
+  </div>
+  <section id="theory" hidden>
+    <div class="controls"><label class="control-wide">Origine et objet de la connaissance<select id="topic"></select></label></div>
+    <div class="panel" id="contract">
+      <div class="between"><h2 id="rule"></h2><small id="signature"></small></div>
+      <div class="contracts" id="explain"></div>
+      <h3>Élargissement sur les quatorze dimensions</h3>
+      <div id="axes"></div>
+      <div aria-live="polite"><h3 id="axisName"></h3><p id="axisPrompt"></p><p id="axisVerdict"></p></div>
+      <div id="applications" class="inline"></div>
+      <details><summary>Examiner l’expérience symbolique</summary><pre id="axisRaw"></pre></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Revue symbolique de Codex, hors du pilote. Les jeux présentés étaient déjà résolus. Les conditions ont le même départ et le même budget. Un exemple favorable ne suffit pas à établir une généralisation autonome.</p>
+</footer>
+<script type="application/json" id="payload">__EMBEDDED_EVIDENCE__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const text=(id,s)=>{$(id).textContent=s};
+const data=JSON.parse($('payload').textContent),source=data.source;
+const labels={marcher:'Déplacement libre',approcher:'Préparation de l’appui',differer:'Choix différé',eviter:'Réservation exclusive',continuer:'Série d’opérations',ouvrir:'Ouverture d’accès',fermer:'Fermeture d’accès',liberer:'Retrait et reprise',relayer:'Échange de rôles',placer:'Occupation locale',fin:'Crédit du moteur',decaler:'Transfert élémentaire',
+  cout:'Coût conjoint',inverse:'Recherche depuis la fin',stationnement:'Position d’attente',zones:'Composantes accessibles',enclave:'Zone enclavée',fermeture:'Région sans sortie',nouveaute:'Nouveauté',perimetre:'Cible révisable',jonction:'Raccord de recherches',pivots:'Pivots',reprise:'Candidature révisée',evenements:'Rotation des voies',plongee:'Plongée inverse',facteurs:'Assemblage des projets',relais:'Relèvement de solution',raffinement:'Réduction du coût',ordonnancement:'Affinité des workers',memoire:'Prêt de mémoire',partage:'Partage de preuves',repere:'Changement de repère'};
+const names=['Abstraction','Substitution','Quantification','Réciprocité','Inversion','Composition','Décomposition','Conditionnalité','Temporalité','Variabilité','Contrôlabilité','Échelle','Transposition','Récursivité'];
+const prompts=['Changer le nom et le sens des coordonnées.','Remplacer un porteur sans perdre ses responsabilités.','Comparer zéro, une ou plusieurs occurrences et deux demandes concurrentes.','Permuter deux valeurs et conserver la direction.','Rechercher toutes les causes compatibles.','Confier le résultat à une autre opération, vérifier les rôles, la durée et le coût.','Isoler les parties modifiées et masquer des informations.','Changer un seul facteur à la fois.','Éprouver les limites temporelles et le changement d’ordre.','Faire varier une constante apparente.','Comparer deux états sous chacune de deux lois.','Changer l’unité en préservant les impossibilités.','Transporter un cas dans trois autres représentations.','Réexaminer une distinction après contradiction.'];
+const policyNames={active:'Transfert actif',control:'Témoin antérieur',noPriority:'Sans priorité',noReservation:'Sans réservation',noContinuation:'Sans reprise',neither:'Retrait conjoint',adverse:'Essai avec classement des trajets'};
+const origins={THER:'eviter',ZIPP:'eviter',HANO:'liberer'};
+const examples={PICO:[2,144],THER:[1,1],ZIPP:[5,1],HANO:[3,3]};
+const directions=['','Haut','Bas','Gauche','Droite'];
+let code='THER',level=1,step=1,arm='active',selected,lab,axis=0,serial=0;
+const cache=new Map();
+function element(tag,content){const el=document.createElement(tag);el.textContent=content;return el}
+function button(parent,label,go,pressed){
+  const b=element('button',label);b.onclick=go;
+  if(pressed!=null)b.setAttribute('aria-pressed',String(pressed));
+  $(parent).append(b);return b;
+}
+function option(parent,value,label){const o=element('option',label);o.value=value;$(parent).append(o)}
+function pair(label,value){const row=document.createElement('div');row.append(element('dt',label),element('dd',value));$('measures').append(row)}
+const pretty=t=>JSON.stringify(t,null,2);
+const integer=(v,n)=>Math.max(1,Math.min(n,Number.isSafeInteger(+v)?+v:1));
+async function unpack(key,encoded){
+  if(!cache.has(key)){
+    const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    cache.set(key,new Response(stream).json());
+  }
+  return cache.get(key);
+}
+function pixels(id,s,point){
+  const c=$(id),g=c.getContext('2d');
+  const colors=lab.palette??lab.screens[lab.policies[arm].key].palette;
+  for(let i=0;i<4096;i++){
+    g.fillStyle=colors[parseInt(s[i],16)];g.fillRect((i%64)*8,Math.floor(i/64)*8,8,8);
+  }
+  if(!point)return;
+  for(const [color,width] of [['#182228',6],['#fff',3]]){
+    g.strokeStyle=color;g.lineWidth=width;g.beginPath();
+    g.arc(point.x*8+4,point.y*8+4,20,0,2*Math.PI);g.stroke();
+  }
+}
+function plan(id,fact,actor,items){
+  const c=$(id),ctx=c.getContext('2d'),{width:w,height:h,floor}=lab;
+  const unit=Math.floor(504/Math.max(w,h));
+  ctx.fillStyle='#d4deda';ctx.fillRect(0,0,512,512);
+  const xy=i=>[(512-w*unit)/2+(i%w+.5)*unit,(512-h*unit)/2+(Math.floor(i/w)+.5)*unit];
+  function round(i,r,color){const [x,y]=xy(i);ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,unit*r,0,2*Math.PI);ctx.fill()}
+  for(const i of floor){
+    const [x,y]=xy(i);
+    ctx.fillStyle='#f9fbfa';ctx.fillRect(x-unit/2+1,y-unit/2+1,unit-2,unit-2);
+  }
+  for(const i of fact.goals)round(i,.16,'#207868');
+  for(const i of items){
+    const [x,y]=xy(i);
+    ctx.fillStyle=fact.goals.includes(i)?'#00705f':'#b7681e';
+    ctx.fillRect(x-.43*unit,y-.43*unit,unit*.86,unit*.86);
+    ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font='600 '+Math.floor(unit*.37)+'px system-ui';ctx.fillText(String(i),x,y);
+  }
+  round(actor,.34,'#3254bf');round(actor,.13,'#fff');
+}
+function explainCut(frame,example){
+  $('shortage').hidden=false;$('choices').replaceChildren();
+  pixels('cut',frame);
+  const ctx=$('cut').getContext('2d');
+  const xy=k=>example.points[k].map(q=>q*8+4);
+  const [a,b]=example.condition;
+  const [x0,y0]=xy(a),[x1,y1]=xy(b);
+  ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.lineWidth=5;
+  ctx.strokeStyle='#ffc452';ctx.setLineDash([9,6]);ctx.stroke();ctx.setLineDash([]);
+  ctx.beginPath();ctx.moveTo(x1-15,y1-12);ctx.lineTo(x1,y1);ctx.lineTo(x1-15,y1+12);ctx.stroke();
+  ctx.font='bold 26px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const k of [a,b]){
+    const [x,y]=xy(k);ctx.fillStyle='#ffc452';ctx.fillText(String(k),x,y-22);
+  }
+  for(const k of example.needs.concat(example.offers)){
+    const [x,y]=xy(k);ctx.fillStyle='#7ce4e3';ctx.beginPath();
+    if(example.needs.includes(k))ctx.arc(x,y,24,0,2*Math.PI);
+    else{ctx.fillStyle='#fcde79';ctx.rect(x-23,y-23,46,46)}
+    ctx.fill();ctx.fillStyle='#14242d';ctx.fillText(String(k),x,y);
+  }
+  example.needs.forEach((n,k)=>{
+    const row=element('div','');row.append(element('dt','De '+n),element('dd','vers '+example.domains[k].join(' ou ')));
+    $('choices').append(row);
+  });
+}
+function jump(target,name){
+  button('focusSteps',name,()=>{step=target;selected=undefined;present()},target===step);
+}
+function goTheory(key){
+  code='axes';$('topic').value=key;axis=0;openCase();
+}
+function gotoExample(target){
+  code=target;[level,step]=examples[code];selected=code==='PICO'?data.proof.shortages.PICO.alternative:undefined;arm='active';openCase();
+}
+function showSource(){
+  const e=lab.events[step-1],p=e.proposal,r=source.rules[p.role],f=p.facts,o=e.observation;
+  const d=selected??p.action[0],option=f.options.find(t=>t.d===d);
+  const actual=o.returns.find(t=>t.id==='etat/'+d).actual;
+  const forecast=p.proposals.find(t=>t.id==='etat/'+d).expected;
+  const alt=o.alternate.find(t=>t.command[0]===d);
+  const count=actual[1].filter(x=>f.goals.includes(x)).length;
+  text('linkage',r.model);
+  text('where','PicoKosmos · Niveau '+level);
+  text('source','HID · Geste global '+p.index);
+  text('name',labels[p.role]);
+  text('verdict',alt?'Autre commande':o.credit?'Crédit obtenu':'Choix de FA2');
+  text('startLabel','Avant · schéma');
+  text('endLabel','Retour · '+directions[d].toLowerCase());
+  plan('before',f,f.player,f.items);plan('after',f,actual[0],actual[1]);
+  $('controlsAlt').hidden=false;$('controlsAlt').replaceChildren();
+  for(const a of f.options){
+    button('controlsAlt',directions[a.d]+(a.d===p.action[0]?' · FA2':''),()=>{selected=a.d;present()},a.d===d);
+  }
+  text('note','Schéma des positions observées. Rond bleu pour le joueur, points verts pour les cibles. Chaque numéro indique la position actuelle de la charge. Les commandes alternatives ont été essayées sur une copie.');
+  pair('Commande',directions[d]);
+  pair('Joueur',f.player+' → '+actual[0]);
+  if(option.push)pair('Charge',option.push.join(' → '));
+  if(option.stop)pair('Obstacle',option.stop==='wall'?'Mur':'Place occupée');
+  pair('Cibles occupées',f.amount+' → '+count+' sur '+f.goals.length);
+  pair('Accès',f.base.reach+' → '+(option.reach??f.base.reach));
+  pair('Prévision de l’état',pretty(actual)===pretty(forecast)?'Conforme':'Contredite');
+  if(alt)pair('Retour sur la copie',alt.recovery==='undo'?'1 annulation vérifiée':alt.recovery==='idle'?'État inchangé':'Rejeu du préfixe');
+  if(option.cut){
+    pair('Charges concernées',option.cut.items.join(', '));
+    pair('Cibles disponibles',option.cut.targets.join(', ')||'Aucune');
+    text('diagnosis','Même en retirant les obstacles dus aux autres charges, il manque '+option.deficit+' destination'+(option.deficit>1?'s':'')+'. La copie a été restaurée après cet essai.');
+  }else{
+    const debt=lab.record.debts.find(t=>t.step===step);
+    if(debt&&!alt){
+      pair('Total rétabli','Geste '+(step+debt.total));
+      pair('Place '+debt.vacant+' réoccupée','Geste '+(step+debt.place));
+      jump(step+debt.place,'Voir la réoccupation');
+      jump(step+debt.total,'Voir le retour du compte');
+    }
+    text('diagnosis',r.signal+' '+r.rival);
+  }
+  text('what','Principe étudié pour le choix de FA2');
+  text('principle',r.principle);
+  button('cross','Élargissement',()=>goTheory(p.role));
+  for(const target of Object.keys(origins))if(origins[target]===p.role)button('cross',target,()=>gotoExample(target));
+  text('raw',pretty({question:r,lecture:e}));
+}
+function showGame(){
+  const row=lab.policies[arm],baseline=lab.policies.control;
+  text('linkage',{
+    THER:'Dans Sokoban, deux caisses ne peuvent pas prendre la même cible. Ici, chaque cellule remplie utilise une place dans le total de sa ligne et une autre dans celui de sa colonne.',
+    ZIPP:'Les cibles des caisses deviennent des arrivées à réserver. Pour un trajet sans répétition, deux pas différents ne peuvent pas entrer sur la même case.',
+    HANO:'Comme une caisse déjà sur sa cible, un disque bien placé peut bloquer une opération. L’agent vérifie quand le progrès perdu sera retrouvé et à quel prix.'
+  }[code]);
+  const at=row.cost.slice(0,level-1).reduce((s,v)=>s+v,0)+step-1;
+  const tick=row.tickets[at],s=row.steps[at],frames=lab.screens[row.key].frames;
+  const m=row.metrics[level-1],old=baseline.metrics[level-1],ex=lab.example;
+  const last=step===row.cost[level-1];
+  text('where',code+' · Niveau '+level);
+  text('source','Geste global '+(at+1)+' · '+policyNames[arm]);
+  text('verdict',last?'Crédit obtenu':'Clic en ('+s.point.x+', '+s.point.y+')');
+  text('startLabel','Avant · clic entouré');
+  text('endLabel',last?(level===row.cost.length?'Victoire':'Niveau suivant'):'Retour du moteur');
+  pixels('before',frames[at],s.point);pixels('after',frames[at+1]);
+  $('controlsAlt').hidden=true;
+  text('note',last?'Le crédit du moteur confirme la réussite. L’image de transition peut déjà montrer le niveau suivant.':'Images natives du même parcours. Le cercle est ajouté au premier état pour repérer le clic.');
+  pair('Niveau','Témoin → essai choisi');
+  pair('Gestes',old.actions+' → '+m.actions);
+  if(code==='THER'){
+    text('name','Deux marges, une même cellule');
+    pair('Nœuds de contrôle',old.support+' → '+m.support);
+    pair('Valeurs retirées',m.removed);
+    const flow=tick.course.flow;
+    pair('Cellules ajoutées prévues',flow.added.join(', ')||'Aucune');
+    if(level===ex.level&&step===1&&m.first.x===ex.point.x){
+      pair('Cellules modifiées au rejeu',ex.seen.join(', '));
+      pair('Objectifs des lignes',tick.initial.y.join(' · '));
+      pair('Objectifs des colonnes',tick.initial.x.join(' · '));
+    }
+    const causes=tick.course.selected?.flow?.causes?.possible??[];
+    pair('Effets compatibles',causes.map(t=>({prefix:'Préfixe',independent:'Case seule',suffix:'Suffixe',whole:'Tout'}[t]??t)).join(' · ')||'Indéterminés');
+    text('diagnosis',step===1&&level===ex.level?(m.first.x===ex.point.x?
+      'La rangée du bas doit être pleine. Il manque alors une case dans la colonne centrale. En cliquant au centre, deux cases s’allument. Le clic seul, le segment opposé et la chaîne entière auraient donné des réponses différentes.':
+      'Une seule case change. Ce retour est compatible avec un remplissage depuis la base et avec une activation isolée.'):'Les observations sont comparées aux variations attendues des lignes et des colonnes.');
+    text('what','Réservation et priorité');
+    text('principle','Vérifier les dépenses simultanées dans les deux marges. Parmi les choix nécessaires, privilégier celui qui sépare plusieurs effets possibles.');
+  }else if(code==='ZIPP'){
+    text('name','Une entrée par site');
+    pair('Développements',old.expanded+' → '+m.expanded);
+    pair('Vérifications ajoutées',m.checks);
+    pair('Arcs refusés',m.refused);
+    pair('Impasse par affectation',m.blocked);
+    if(tick.frame)pair('Clic interne',[tick.frame.command.data.x,tick.frame.command.data.y].join(', '));
+    const q=row.tickets[at-step+1].initial?.proof?.example;
+    if(q){
+      pair('Arc hypothétique',q.from+' → '+q.to);
+      pair('Origines en concurrence',q.needs.join(', '));
+      pair('Arrivées disponibles',q.offers.join(', ')||'Aucune');
+      if(step===1&&level===ex.level&&q.from===ex.condition[0]&&q.to===ex.condition[1]){
+        explainCut(frames[at],ex);
+      }
+    }
+    text('diagnosis',q?'Cette branche a été écartée en simulation. Le repère du calcul peut être réfléchi par rapport à l’image.':'Les développements comptent les états de la recherche initiale du trajet. Le retrait de la réservation permet de comparer ce calcul à gestes identiques.');
+    text('what','Condition de refus');
+    text('principle','Si un pas consomme une arrivée exclusive indispensable à plusieurs autres sites, vérifier les alternatives avant de le retenir. Une affectation complète peut encore contenir un cycle.');
+  }else{
+    text('name','Reprendre après un détour');
+    const a=tick.distribution,c=a?.continuation;
+    pair('Développements retenus',old.developed+' → '+m.developed);
+    pair('Reprises du niveau',m.reused);
+    pair('Transitions revérifiées',m.verified);
+    pair('Phase',a?.phase==='apply'?'Dépôt':a?.phase==='select'?'Sélection':'Identification');
+    if(a)pair('Registre avant le clic',a.ledger.split('/').map(t=>t||'∅').join(' | '));
+    if(c){
+      pair('Suite simulée',c.projected+' déplacements');
+      pair('Coût restant prévu',c.cost+' gestes');
+    }
+    if(level===ex.level&&arm==='active'){
+      const off=at+1-step;
+      pair('Disques sur la cible',ex.counts.join(' → '));
+      text('diagnosis','Au geste '+(ex.index-off)+', la suite prévoit une baisse au geste '+(ex.first-off)+', puis un retour du compte au geste '+(ex.recovered-off)+'. La cible accueille alors un disque différent.');
+      for(const [when,caption] of [[ex.index,'Prévision'],[ex.first,'Retrait'],[ex.recovered,'Retour']]){
+        jump(when-off,caption+' · '+(when-off));
+      }
+    }else text('diagnosis','Le compteur de développements concerne les propositions de distribution retenues. Il exclut les autres candidatures et le travail de vérification.');
+    text('what','Condition de reprise');
+    text('principle','Retrouver le registre et la sélection attendus. Revérifier les transferts, les ressources et le coût jusqu’au premier état complet.');
+  }
+  const key=origins[code];
+  button('cross','PicoKosmos',()=>{
+    code='PICO';level=key==='eviter'?2:1;
+    step=key==='eviter'?144:source.firstLoss;
+    selected=key==='eviter'?2:undefined;openCase();
+  });
+  button('cross','Élargissement',()=>goTheory(key));
+  text('raw',pretty({geste:s,decision:tick,mesures:m,temoin:old,exempleDuTransfertActif:ex,empreinte:row.receipt}));
+}
+function showTheory(){
+  const tag=$('topic').value,obj=source.relations.find(t=>t.contract.key===tag);
+  const t=obj.contract,entry=obj.axes[axis],checks=entry.principle;
+  text('rule',labels[t.key]);text('signature',t.contract.from+' → '+t.contract.to+' · '+t.contract.formula+' / '+t.contract.method);
+  $('explain').replaceChildren();
+  for(const [k,label] of [['model','Modèle'],['principle','Principe'],['rival','Hypothèse concurrente'],['test','Intervention'],['guard','Limite de validité']]){
+    const item=document.createElement('div');item.append(element('h3',label),element('p',t[k]));$('explain').append(item);
+  }
+  const provenance=document.createElement('div');
+  const events=source.byRule[t.key];
+  provenance.append(element('h3',events?'Gestes observés':'Sources techniques'),
+    element('p',events?events.count+' gestes de PicoKosmos':t.modules.map(q=>q+'.ts').join(' · ')));
+  $('explain').append(provenance);
+  $('axes').replaceChildren();
+  function status(q){return q.principle.status==='distinguished'?'Distinction vérifiée':!q.applied?'Hors domaine':q.principle.status==='unknown'?'Inconnu':'Sans contraste'}
+  obj.axes.forEach((q,i)=>button('axes',names[i],()=>{
+    axis=i;showTheory();$('axes').children[i].focus({preventScroll:true});
+  },axis===i).append(element('span',status(q))));
+  text('axisName',names[axis]);text('axisPrompt',prompts[axis]);
+  text('axisVerdict',status(entry)+' · '+(entry.applied?'Variation applicable au modèle.':'Pas de variation applicable dans les exemples disponibles.'));
+  text('axisRaw',pretty({contrat:t,mesure:entry}));
+  $('applications').replaceChildren();
+  if(events)button('applications','Premier geste observé',()=>{
+    code='PICO';level=events.level;step=events.step;selected=undefined;openCase();
+  });
+  for(const k of Object.keys(origins))if(origins[k]===t.key)button('applications',k,()=>gotoExample(k));
+}
+function derivation(){
+  const el=$('derivation'),p=data.proof,orig=code==='PICO';
+  el.hidden=true;
+  if(!orig&&arm!=='active')return;
+  let x=p.shortages[code];
+  const source=orig&&level===x.level&&step===x.step&&selected===x.alternative;
+  if(x&&(source||!orig&&level===x.level&&step===1)){
+    el.hidden=false;
+    text('why',{
+      PICO:'La commande vers le bas laisse deux charges en concurrence pour la même cible. Cette pénurie suffit à réfuter la branche.',
+      THER:'S’il manque la case en bas à gauche, le total de la ligne exige trois cases pour deux places. Dans le calcul complet, la suppression des cinq attributions imposées ramène la même impasse à deux demandes pour une offre.',
+      ZIPP:'Le site 11 n’a que l’arrivée 10. En la réservant, les sites 5 et 1 ne peuvent plus viser que 0. C’est le même conflit que deux caisses pour une cible.'
+    }[code]);
+    const q=x.residual;
+    text('core',[
+      'Obligations initiales · '+x.initial.needs.length,
+      'Offres initiales · '+x.initial.offers.length,
+      ...x.forced.map(([a,b])=>'Attribution forcée · '+a+' → '+b),
+      'Concurrence · '+q.needs.join(' et '),
+      'Offre unique · '+q.offers.join(', '),
+      'Après renommage · '+JSON.stringify(x.signature)
+    ].join('\n'));
+    return;
+  }
+  x=p.recoveries[code];
+  if(x&&level===x.level&&(!orig||[x.drop,x.occupied,x.recovered].includes(step))){
+    el.hidden=false;
+    const a=p.recoveries.PICO,b=p.recoveries.HANO;
+    text('why','Dans PicoKosmos, réoccuper la place ne suffit pas à retrouver le compte précédent. Dans HANO, le compte revient avec un autre disque. Conserver le registre exact permet de tester la suite.');
+    text('core',[
+      'PicoKosmos · niveau '+a.level,
+      'Retrait au geste '+a.drop,
+      'Réoccupation au geste '+a.occupied,
+      'Compte rétabli au geste '+a.recovered,
+      'Cibles · '+a.counts.join(' → '),'',
+      'HANO · niveau '+b.level,
+      'Prévision au geste '+b.forecast,
+      'Disque '+b.outgoing+' retiré au geste '+b.drop,
+      'Disque '+b.incoming+' posé au geste '+b.recovered,
+      'Disques sur la cible · '+b.counts.join(' → ')
+    ].join('\n'));
+  }
+}
+function present(){
+  const size=code==='PICO'?lab.events.length:lab.policies[arm].cost[level-1];
+  step=integer(step,size);
+  for(const id of ['step','at']){$(id).max=size;$(id).value=step}
+  $('prev').disabled=step===1;$('next').disabled=step===size;
+  text('number',step+' sur '+size);
+  $('measures').replaceChildren();$('cross').replaceChildren();
+  $('focusSteps').replaceChildren();$('shortage').hidden=true;
+  if(code==='PICO')showSource();else showGame();
+  derivation();
+}
+async function openCase(){
+  const turn=++serial,study=code==='PICO',theory=code==='axes';
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.code===code)));
+  $('theory').hidden=!theory;$('session').hidden=true;
+  $('readerStatus').hidden=theory;
+  try{
+    if(theory){showTheory();return}
+    $('readerStatus').setAttribute('role','status');
+    text('readerStatus','Lecture des observations…');
+    const dataSet=study?await unpack('PICO-'+level,source.levels[level-1].data):await unpack(code,data.targets[code]);
+    if(serial!==turn)return;
+    lab=dataSet;
+    const count=study?source.levels.length:lab.policies[arm].cost.length;
+    $('level').replaceChildren();for(let i=1;i<=count;i++)option('level',i,i+' / '+count);
+    $('level').value=level;$('arm').value=arm;$('policy').hidden=study;
+    present();
+    $('readerStatus').hidden=true;$('session').hidden=false;
+  }catch(err){
+    $('readerStatus').hidden=false;
+    $('readerStatus').setAttribute('role','alert');
+    text('readerStatus','Lecture impossible. Utiliser un navigateur récent avec décompression gzip. '+err.message);
+  }
+}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{
+  if(b.dataset.code==='axes')goTheory(origins[code]??'eviter');else gotoExample(b.dataset.code);
+};
+$('level').onchange=()=>{level=+$('level').value;step=1;selected=undefined;openCase()};
+$('arm').onchange=()=>{arm=$('arm').value;present()};
+$('prev').onclick=()=>{step--;selected=undefined;present()};
+$('next').onclick=()=>{step++;selected=undefined;present()};
+$('step').oninput=()=>{step=+$('step').value;selected=undefined;present()};
+$('at').onchange=()=>{step=+$('at').value;selected=undefined;present()};
+$('example').onclick=()=>gotoExample(code);
+$('topic').onchange=()=>{axis=0;showTheory()};
+for(const [k,v] of Object.entries(policyNames))option('arm',k,v);
+for(const {contract:t} of source.relations)option('topic',t.key,(source.rules[t.key]?'Geste · ':'Technique · ')+labels[t.key]);
+text('version','Pilote HT07 · '+data.frozen.slice(0,10));
+const openAnchor=()=>{
+  const id=location.hash.slice(1);
+  if(id==='axes')goTheory('eviter');
+  else gotoExample(Object.hasOwn(examples,id)?id:'THER');
+};
+window.addEventListener('hashchange',openAnchor);openAnchor();
+</script>
+</body>
+</html>

@@ -84,15 +84,15 @@ export function describeField(s,g,mixed=false){
   return {edges,start,goal,sites:cells.map(t=>t.p),required:directed?[]:g.indices,box:g.box,step:g.step,
     support:directed?arrows:cells.length,law:directed?'directed':'coverage',...partial&&{partial:true}};
 }
-export function route(model,left,derive=true,library){
+export function route(model,left,derive=true,library,exclusive){
   const result=(derive&&library?.recall(model,left))||(derive&&(model.law==='directed'?
-    descent(model,left):slices(model,left)))||tour({...model,limit:left,propagate:derive});
+    descent(model,left):slices(model,left)))||tour({...model,limit:left,propagate:derive,exclusive});
   if(!result?.path.length)return;
   const {edges,start,goal,required,box,step,support,law}=model;
   return {steps:result.path,support,proof:{law,box,step,places:edges.length,
     edges:edges.reduce((n,t)=>n+t.length,0),start,goal,obligations:required.length,
     ...model.domains&&{domains:model.domains,samples:model.samples},expanded:result.expanded,cuts:result.cuts,
-    backward:result.backward,forced:result.forced,eliminations:result.eliminations,construction:result.construction}};
+    ...result.exclusive&&{exclusive:result.exclusive},backward:result.backward,forced:result.forced,eliminations:result.eliminations,construction:result.construction}};
 }
 export function proposals(s,menu,left,options={},library,journeys){
   const point=menu.includes(6);
@@ -100,7 +100,7 @@ export function proposals(s,menu,left,options={},library,journeys){
   const out=[];
   const derive=options.relative!==false;
   const propose=m=>{
-    const p=route(m,left,derive,library)||journeys&&point&&alternateJourney(m,left,journeys);
+    const p=route(m,left,derive,library,options.exclusive)||journeys&&point&&alternateJourney(m,left,journeys);
     if(!p)return;
     if(options.channelTests&&derive&&m.sites){
       if(!p.proof.revisits)p.navigation=navigation(m);

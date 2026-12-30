@@ -1,0 +1,685 @@
+{
+  "frozen": "4c58ab4f956d02a8a93cdcd616ce78f1def8b327",
+  "hid": {
+    "teacher": "dd64ace84eea6858e7ed198447514fa7b14b250c60dfea158e675707ec31bfea",
+    "ledger": "f687c6abba89a20c981ac8dfb3046d0da90a97f1a5071f23e068e1b34b9c7186",
+    "levels": [
+      {
+        "level": 1,
+        "gestures": 347,
+        "pushes": 93,
+        "alternatives": 1041,
+        "undo": 606
+      },
+      {
+        "level": 2,
+        "gestures": 224,
+        "pushes": 55,
+        "alternatives": 672,
+        "undo": 441
+      },
+      {
+        "level": 3,
+        "gestures": 465,
+        "pushes": 107,
+        "alternatives": 1395,
+        "undo": 869
+      },
+      {
+        "level": 4,
+        "gestures": 446,
+        "pushes": 99,
+        "alternatives": 1338,
+        "undo": 931
+      },
+      {
+        "level": 5,
+        "gestures": 258,
+        "pushes": 61,
+        "alternatives": 774,
+        "undo": 494
+      },
+      {
+        "level": 6,
+        "gestures": 371,
+        "pushes": 77,
+        "alternatives": 1113,
+        "undo": 749
+      },
+      {
+        "level": 7,
+        "gestures": 333,
+        "pushes": 77,
+        "alternatives": 999,
+        "undo": 636
+      },
+      {
+        "level": 8,
+        "gestures": 328,
+        "pushes": 88,
+        "alternatives": 984,
+        "undo": 703
+      },
+      {
+        "level": 9,
+        "gestures": 575,
+        "pushes": 126,
+        "alternatives": 1725,
+        "undo": 1102
+      },
+      {
+        "level": 10,
+        "gestures": 468,
+        "pushes": 103,
+        "alternatives": 1404,
+        "undo": 934
+      },
+      {
+        "level": 11,
+        "gestures": 258,
+        "pushes": 75,
+        "alternatives": 774,
+        "undo": 536
+      },
+      {
+        "level": 12,
+        "gestures": 508,
+        "pushes": 135,
+        "alternatives": 1524,
+        "undo": 998
+      },
+      {
+        "level": 13,
+        "gestures": 437,
+        "pushes": 130,
+        "alternatives": 1311,
+        "undo": 855
+      },
+      {
+        "level": 14,
+        "gestures": 467,
+        "pushes": 100,
+        "alternatives": 1401,
+        "undo": 866
+      },
+      {
+        "level": 15,
+        "gestures": 447,
+        "pushes": 113,
+        "alternatives": 1341,
+        "undo": 865
+      },
+      {
+        "level": 16,
+        "gestures": 235,
+        "pushes": 57,
+        "alternatives": 705,
+        "undo": 487
+      },
+      {
+        "level": 17,
+        "gestures": 494,
+        "pushes": 167,
+        "alternatives": 1482,
+        "undo": 916
+      },
+      {
+        "level": 18,
+        "gestures": 297,
+        "pushes": 67,
+        "alternatives": 891,
+        "undo": 559
+      },
+      {
+        "level": 19,
+        "gestures": 404,
+        "pushes": 93,
+        "alternatives": 1212,
+        "undo": 816
+      },
+      {
+        "level": 20,
+        "gestures": 384,
+        "pushes": 103,
+        "alternatives": 1152,
+        "undo": 719
+      }
+    ],
+    "gestures": 7746,
+    "probes": 23238,
+    "undo": 15082,
+    "restored": 15082,
+    "unchanged": 8156,
+    "losses": 473,
+    "differentDates": 379,
+    "shortages": 1608,
+    "collective": 2
+  },
+  "widening": {
+    "witness": "8ed65dfa19529ef89532184f8d235064d92d61e1bf5deeb9f50113061fc55de9",
+    "design": {
+      "cases": 64,
+      "correct": 64,
+      "confused": 0,
+      "proof": "36f3c71da70beb0d834e692571793d0c67d83a477e84f3b881a2981e869254b7"
+    },
+    "gestures": 12,
+    "technical": 20,
+    "gestureAxes": {
+      "asked": 168,
+      "model": 147,
+      "principle": 116
+    },
+    "technicalAxes": {
+      "asked": 280,
+      "model": 247,
+      "principle": 195
+    },
+    "activeOrigins": [
+      "eviter",
+      "liberer"
+    ],
+    "heldOut": {
+      "seed": "bdc635e1c6925c3bb23d09e20b0b0ce37c67e0e5",
+      "proof": "f0bf2334d346d8fa0a3016af16616dbdb956350486970d87c7f5d6471bdf5126",
+      "representations": 512,
+      "differentInputs": 509,
+      "measurements": {
+        "route": {
+          "count": 128,
+          "distinct": 127,
+          "rejected": 52,
+          "unresolved": 35,
+          "paths": 151,
+          "extra": 315,
+          "refused": 139
+        },
+        "prefix": {
+          "count": 128,
+          "distinct": 128,
+          "rejected": 62,
+          "unresolved": 1,
+          "order": 13,
+          "solutions": 112,
+          "extra": 36,
+          "removed": 300,
+          "priorities": 40
+        },
+        "distribution": {
+          "count": 128,
+          "distinct": 128,
+          "paid": 2804,
+          "restored": 639,
+          "probes": 512,
+          "spent": 1001,
+          "masked": 128,
+          "conflict": 128
+        },
+        "exchange": {
+          "count": 128,
+          "distinct": 128,
+          "accepted": 128,
+          "reused": 128,
+          "rejected": 128,
+          "returned": 128
+        }
+      }
+    }
+  },
+  "admissions": {
+    "source": "4c58ab4f956d02a8a93cdcd616ce78f1def8b327",
+    "node": "v24.22.3",
+    "inputs": "d986aa3e3ce4fd6f18dd873e464287000c76e52f2c22324472a5ed957f0754fb",
+    "modules": "a1d3c40af20a367add44c98462d20a2cdff93965b4dd38a7b194698a7dda972e",
+    "trajectories": 39,
+    "replayed": 2418,
+    "games": 3,
+    "levels": 16,
+    "achieved": 16,
+    "commands": 186,
+    "overviews": [
+      {
+        "code": "HANO",
+        "costs": [
+          6,
+          10,
+          14,
+          30
+        ],
+        "budgets": [
+          80,
+          80,
+          80,
+          80
+        ],
+        "memory": "249a960faf33e5ccc1069fb63afba0d9ec42933210f5bc15221a9a6e469ccb7b",
+        "withdrawal": "noContinuation",
+        "interventions": {
+          "control": {
+            "won": 4,
+            "gestures": 60,
+            "changed": [],
+            "calculations": {
+              "developed": 929,
+              "pricing": 6032,
+              "recipients": 5478,
+              "verified": 0,
+              "reused": 0,
+              "temporary": 0
+            }
+          },
+          "active": {
+            "won": 4,
+            "gestures": 60,
+            "changed": [],
+            "calculations": {
+              "developed": 32,
+              "pricing": 724,
+              "recipients": 1674,
+              "verified": 278,
+              "reused": 52,
+              "temporary": 24
+            }
+          },
+          "noReservation": {
+            "won": 4,
+            "gestures": 60,
+            "changed": [],
+            "calculations": {
+              "developed": 32,
+              "pricing": 724,
+              "recipients": 1674,
+              "verified": 278,
+              "reused": 52,
+              "temporary": 24
+            }
+          },
+          "noPriority": {
+            "won": 4,
+            "gestures": 60,
+            "changed": [],
+            "calculations": {
+              "developed": 32,
+              "pricing": 724,
+              "recipients": 1674,
+              "verified": 278,
+              "reused": 52,
+              "temporary": 24
+            }
+          },
+          "noContinuation": {
+            "won": 4,
+            "gestures": 60,
+            "changed": [],
+            "calculations": {
+              "developed": 929,
+              "pricing": 6032,
+              "recipients": 5478,
+              "verified": 0,
+              "reused": 0,
+              "temporary": 0
+            }
+          },
+          "neither": {
+            "won": 4,
+            "gestures": 60,
+            "changed": [],
+            "calculations": {
+              "developed": 929,
+              "pricing": 6032,
+              "recipients": 5478,
+              "verified": 0,
+              "reused": 0,
+              "temporary": 0
+            }
+          },
+          "adverse": {
+            "won": 4,
+            "gestures": 60,
+            "changed": [],
+            "calculations": {
+              "developed": 929,
+              "pricing": 6032,
+              "recipients": 5478,
+              "verified": 0,
+              "reused": 0,
+              "temporary": 0
+            }
+          }
+        },
+        "representations": {
+          "native": {
+            "changed": [],
+            "physicalChange": false
+          },
+          "mirror": {
+            "changed": [],
+            "physicalChange": false
+          },
+          "combined": {
+            "changed": [],
+            "physicalChange": false
+          },
+          "palette": {
+            "changed": [],
+            "physicalChange": false
+          }
+        }
+      },
+      {
+        "code": "THER",
+        "costs": [
+          3,
+          3,
+          4,
+          4,
+          5,
+          6
+        ],
+        "budgets": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          80
+        ],
+        "memory": "c55556c39a4657e05634b897fba99df875961bceb18b3ff0f81fd906a27bf7c9",
+        "withdrawal": "noReservation",
+        "interventions": {
+          "control": {
+            "won": 6,
+            "gestures": 25,
+            "changed": [],
+            "calculations": {
+              "support": 106,
+              "matchings": 0,
+              "removed": 0
+            }
+          },
+          "active": {
+            "won": 6,
+            "gestures": 25,
+            "changed": [
+              1,
+              2
+            ],
+            "calculations": {
+              "support": 88,
+              "matchings": 6,
+              "removed": 18
+            }
+          },
+          "noReservation": {
+            "won": 6,
+            "gestures": 25,
+            "changed": [],
+            "calculations": {
+              "support": 106,
+              "matchings": 0,
+              "removed": 0
+            }
+          },
+          "noPriority": {
+            "won": 6,
+            "gestures": 25,
+            "changed": [],
+            "calculations": {
+              "support": 88,
+              "matchings": 6,
+              "removed": 18
+            }
+          },
+          "noContinuation": {
+            "won": 6,
+            "gestures": 25,
+            "changed": [
+              1,
+              2
+            ],
+            "calculations": {
+              "support": 88,
+              "matchings": 6,
+              "removed": 18
+            }
+          },
+          "neither": {
+            "won": 6,
+            "gestures": 25,
+            "changed": [],
+            "calculations": {
+              "support": 106,
+              "matchings": 0,
+              "removed": 0
+            }
+          },
+          "adverse": {
+            "won": 6,
+            "gestures": 25,
+            "changed": [
+              1,
+              2
+            ],
+            "calculations": {
+              "support": 88,
+              "matchings": 6,
+              "removed": 18
+            }
+          }
+        },
+        "representations": {
+          "native": {
+            "changed": [
+              1,
+              2
+            ],
+            "physicalChange": true
+          },
+          "mirror": {
+            "changed": [
+              1,
+              2
+            ],
+            "physicalChange": true
+          },
+          "combined": {
+            "changed": [
+              1,
+              2
+            ],
+            "physicalChange": true
+          },
+          "palette": {
+            "changed": [
+              1,
+              2
+            ],
+            "physicalChange": true
+          }
+        }
+      },
+      {
+        "code": "ZIPP",
+        "costs": [
+          8,
+          15,
+          15,
+          15,
+          24,
+          24
+        ],
+        "budgets": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          80
+        ],
+        "memory": "c55556c39a4657e05634b897fba99df875961bceb18b3ff0f81fd906a27bf7c9",
+        "withdrawal": "noReservation",
+        "interventions": {
+          "control": {
+            "won": 6,
+            "gestures": 101,
+            "changed": [],
+            "calculations": {
+              "expanded": 116,
+              "checks": 0,
+              "refused": 0,
+              "blocked": 0,
+              "ranked": 0
+            }
+          },
+          "active": {
+            "won": 6,
+            "gestures": 101,
+            "changed": [],
+            "calculations": {
+              "expanded": 111,
+              "checks": 13,
+              "refused": 30,
+              "blocked": 1,
+              "ranked": 0
+            }
+          },
+          "noReservation": {
+            "won": 6,
+            "gestures": 101,
+            "changed": [],
+            "calculations": {
+              "expanded": 116,
+              "checks": 0,
+              "refused": 0,
+              "blocked": 0,
+              "ranked": 0
+            }
+          },
+          "noPriority": {
+            "won": 6,
+            "gestures": 101,
+            "changed": [],
+            "calculations": {
+              "expanded": 111,
+              "checks": 13,
+              "refused": 30,
+              "blocked": 1,
+              "ranked": 0
+            }
+          },
+          "noContinuation": {
+            "won": 6,
+            "gestures": 101,
+            "changed": [],
+            "calculations": {
+              "expanded": 111,
+              "checks": 13,
+              "refused": 30,
+              "blocked": 1,
+              "ranked": 0
+            }
+          },
+          "neither": {
+            "won": 6,
+            "gestures": 101,
+            "changed": [],
+            "calculations": {
+              "expanded": 116,
+              "checks": 0,
+              "refused": 0,
+              "blocked": 0,
+              "ranked": 0
+            }
+          },
+          "adverse": {
+            "won": 6,
+            "gestures": 101,
+            "changed": [],
+            "calculations": {
+              "expanded": 117,
+              "checks": 15,
+              "refused": 42,
+              "blocked": 2,
+              "ranked": 3
+            }
+          }
+        },
+        "representations": {
+          "native": {
+            "changed": [],
+            "physicalChange": false
+          },
+          "mirror": {
+            "changed": [],
+            "physicalChange": false
+          },
+          "combined": {
+            "changed": [],
+            "physicalChange": false
+          },
+          "palette": {
+            "changed": [],
+            "physicalChange": false
+          }
+        }
+      }
+    ]
+  },
+  "masked": {
+    "before": {
+      "tag": "U235hta",
+      "digest": "50896bf0d44241022d1299e04d092796ca1c1ee812e07a250809ba9221b8b549",
+      "policy": "counted-factoredsharedparticipants",
+      "games": 138,
+      "finished": 62,
+      "won": 455,
+      "levels": 931,
+      "gestures": 16541,
+      "undo": 27,
+      "reset": 5,
+      "cumulativeMs": 1653472,
+      "cpuUs": 2147051000,
+      "recordedAt": "2026-12-30T16:04:14.787Z",
+      "codeManifest": "eeff32cfa38bbe772ea6ad1d8be40303dd164a5c1e32a1fe16ca03319a5f05e3",
+      "files": 670,
+      "lostGamesAgainstU209n": 0,
+      "lostLevelsAgainstU209n": 0,
+      "candidates": 0,
+      "recoveries": 2,
+      "enrolled": 0
+    },
+    "after": {
+      "tag": "U235htb",
+      "digest": "3e176b98bbb36e682f4bf99dc61844dbb5ff23986b005ccefa2334e41ffd6047",
+      "policy": "counted-factoredcontinuityproof",
+      "games": 138,
+      "finished": 62,
+      "won": 455,
+      "levels": 931,
+      "gestures": 16541,
+      "undo": 27,
+      "reset": 5,
+      "cumulativeMs": 2651504,
+      "cpuUs": 3240779000,
+      "recordedAt": "2026-12-30T16:33:29.738Z",
+      "codeManifest": "eeff32cfa38bbe772ea6ad1d8be40303dd164a5c1e32a1fe16ca03319a5f05e3",
+      "files": 670,
+      "lostGamesAgainstU209n": 0,
+      "lostLevelsAgainstU209n": 0,
+      "candidates": 0,
+      "recoveries": 2,
+      "enrolled": 0
+    },
+    "delta": {
+      "finished": 0,
+      "won": 0,
+      "gestures": 0,
+      "undo": 0,
+      "reset": 0
+    },
+    "equalScores": true,
+    "equalTrajectories": false,
+    "equalPrior": true,
+    "sameModules": true
+  }
+}
