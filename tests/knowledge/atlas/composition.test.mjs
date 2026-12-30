@@ -194,3 +194,13 @@ test('simulation, expiry, visual reset and cross-episode tickets are isolated',(
   populate(e,scene,3);e.reset();assert.equal(outcome(e,project).status,'missing');
   assert.throws(()=>e.revise({retract:[h]}));
 });
+test('probe-major and scenario-major matrices do not share a port, even on square examples',()=>{
+  const e=episode(book);
+  populate(e,{'inquiry.decisions':[0,0,1],'inquiry.panels':[[0,1],[0,0],[1,0]],
+    'inquiry.pairs':[[0,2],[1,2]]});
+  const k='mobilization.inquiry.decisionTree';
+  assert.equal(outcome(e,k).status,'missing');
+  assert.deepEqual(outcome(e,'mobilization.relevance.differentiate').value,[0]);
+  populate(e,{'inquiry.probes':[[0,0,1],[1,0,0]]});
+  assert.equal(outcome(e,k).value,1);
+});
