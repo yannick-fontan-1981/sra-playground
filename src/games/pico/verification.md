@@ -52,16 +52,19 @@ Un contrôle séparé dans Chrome a lancé deux workers expérimentaux pour chaq
 
 ## Parcours dans SRA Agent
 
-Charger [la première grille en mode expérimental](/?game=PICO&level=1&transport=experimental), ouvrir **SRA Agent** puis choisir **Solve All**. La session native commence au niveau 1. À l’entrée du niveau 17, le compteur indiquait 3 841 actions. Au crédit suivant, il indiquait 4 335. Les deux recherches expérimentales peuvent échanger des chemins pendant ce parcours. Le test `tests/pico-parallel.mjs` les lance aussi séparément, chacune dans un seul worker.
+Charger la première grille en [Experimental TS](/?game=PICO&level=1&transport=experimental) ou [Relay TS](/?game=PICO&level=1&transport=relay), ouvrir **SRA Agent** puis cliquer une seule fois sur **Solve All**. Le lecteur doit avancer sans intervention et annoncer WIN avec 20 crédits.
 
-Le parcours lancé depuis le niveau 1 le 29 décembre 2026 a abouti à **WIN, 20 niveaux résolus, 5 071 actions et 326 plans**. Le navigateur a démarré deux workers de transport par grille et aucun appel au service de transport Go n’a été enregistré. La sélection du plan dépend de l’ordre d’arrivée des workers. Les coûts ci-dessous sont ceux de cette exécution.
+Deux parcours locaux ont abouti à WIN. Le navigateur a démarré 40 workers de transport par campagne et aucune requête vers le service Go n’a été enregistrée. Les coûts dépendent de l’ordre d’arrivée des workers. Chaque ligne indique les actions du parcours observé, marches comprises.
 
-| Niveaux | Actions par grille |
-| --- | --- |
-| 1 à 5 | 231, 138, 223, 257, 168 |
-| 6 à 10 | 229, 233, 202, 381, 300 |
-| 11 à 15 | 228, 308, 217, 281, 236 |
-| 16 à 20 | 209, 494, 195, 304, 237 |
+| Niveaux | Experimental TS | Relay TS |
+| --- | --- | --- |
+| 1 à 5 | 231, 142, 201, 205, 154 | 213, 114, 209, 372, 154 |
+| 6 à 10 | 229, 239, 202, 389, 332 | 221, 335, 180, 567, 332 |
+| 11 à 15 | 264, 308, 213, 373, 242 | 264, 487, 505, 267, 212 |
+| 16 à 20 | 223, 494, 195, 304, 235 | 203, 494, 195, 408, 235 |
+| Total | 5 175 actions, 332 plans | 5 967 actions, 383 plans |
+
+La campagne Experimental TS accompagnait le développement des options supplémentaires. Le parcours Relay TS a été relancé intégralement après les derniers changements de code (2b8f921288, intégré dans 89cd9c22a1). Les 20 décomptes de cette dernière exécution correspondent au contrôle direct. Le compteur est passé de 4 635 à 5 129 au niveau 17. Le test **Run to next level** du build de production Relay TS a fait avancer la sélection au niveau 2 en 213 actions.
 
 Le premier essai avait atteint la limite de temps au niveau 17 après 544 actions. Le raffinement itératif a raccourci le trajet avant exécution, sans changer le plafond d’actions ni le temps de jeu.
 
