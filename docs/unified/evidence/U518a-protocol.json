@@ -1,0 +1,17 @@
+{
+  "phase": "U518",
+  "question": "Can the procedure used to condition a world transformation be reused to condition a reasoning principle? After a gesture changed the situation, should the same gesture be used once more?",
+  "basis": "U511 omitted 3925 consecutive command repetitions by construction. Audit all decisions for which a second ordinary operation was observed, excluding public recovery and level changes. No timing signal. Predict a witnessed decision rather than judging which of multiple actions would have worked. U435 public history and U511 menu audit only.",
+  "method": [
+    "Transform use once into use again while the relevant circumstance persists. Compare automatic repetition, channel, recent repetition and visible effect, then imagine what another identical displacement would meet. Compare the front of each moving part at the last step to the front one step ahead, using the public views only. Ask the same question of a repeated click and the neighbourhood of the affected point. No identity, coordinates, colour literal, absolute direction, level or number of a move in an episode.",
+    "Reuse exactly the U517 generator of conditional decisions, support minimum and depths. Separate projection, prior history, last public reaction and channel. Use U28 exclusion sets before learning. Check a reversal of the movement as a control. Compare the truth of the next action only after description. Score signed change, errors, coverage and losses relative to the same decision rule without forecasting.",
+    "If forecasting repeatability is useful, study whether this principle should carry over a displacement, change the target or lead to an interruption before a planned repetition. Agreement with an existing solution is not credit or an order test."
+  ],
+  "depths": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "minSources": 3
+}

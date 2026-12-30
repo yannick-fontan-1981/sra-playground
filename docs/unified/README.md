@@ -15726,3 +15726,24 @@ Sur 2 263 exercices déplaçables sans aucun arrêt anticipé, 569 admettent un 
 Les trois budgets représentent 671, 2 477 et 7 873 propositions. Espérance en cas d'égalité de rang. Avec quatre questions successives au plus, le premier choix passe de 30,7 à 55,8 sur les paires de mouvements et de 30 à 46,3 ailleurs. Mais l'erreur de probabilité augmente dans 29 des 47 univers éligibles. Sur les 1 606 propositions auxquelles le modèle combiné accorde au moins 50 %, seules **180** sont correctes. Un seuil de confiance appris sur d'autres univers serait trompeur.
 
 **Pour enrichir un principe de décision**, distinguer « laquelle de mes inventions examiner en premier ? » et « y en a-t-il seulement une à laquelle je peux me fier ? ». La première question peut tirer profit des différences internes. La seconde exige des circonstances communes et une vérification dans le monde courant. Les deux opérations isolées et leur ordre inverse servent ici au laboratoire. La réussite d'un choix de cellule ne prouve aucune progression autonome.
+
+<a id="quand-repeter"></a>
+### U518 et U519a · Transposer la recherche de conditions à un principe de décision
+
+[Protocole](evidence/U518a-protocol.json) · [Situation anticipée](../../src/gsa/factors/repeat-circumstances.mjs) · [Comparaison](../../scripts/unified/anticipate-reuse.mjs) · [Descripteurs](evidence/U518b-anticipation.json.gz) · [Bilan](evidence/U518c-reuse.json) · [Arbres et choix](evidence/U518c-reuse.json.gz) · [Tests](../../tests/unified/repeat-circumstances.test.mjs)
+
+**Élargir « faire une fois » en « recommencer tant que la circonstance le permet ».** Pour chaque déplacement possible d'une partie, prévoir ce que rencontrerait le front de cette partie si elle effectuait le même déplacement une fois de plus. Comparer aux matières qu'elle vient de recouvrir et de découvrir. Imaginer aussi le retour pour vérifier si une simple représentation plus riche suffit. Les mêmes opérations de U517 sélectionnent les questions à poser à chaque embranchement. Le numéro de niveau, les coordonnées, la direction absolue, la couleur et l'identité de l'univers restent absents des règles.
+
+**Confronter la prévision à la prochaine décision des autres compétences.** Conserver les 3 925 répétitions exclues de U511. Pour chacune des 10 181 transitions ordinaires, figer les propriétés avant d'attacher la réponse. Apprendre sur les univers autorisés des autres groupes U28. Comparer les choix au seuil de la moitié. L'erreur quadratique donne le même poids à chaque univers. Dans les cinq plis, les règles utilisant la projection testent entre autres si toutes les parties reconnues rencontreraient une matière différente sur tout leur front.
+
+| Lecture | Choix retrouvés | Sur les 7 692 mouvements | Sur les 2 172 clics | Sur les 317 autres | Erreur par univers |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Toujours changer | 6 256 | 3 914 | 2 049 | 293 | 0,2337 |
+| Type de geste et passé, profondeur 2 | 6 591 | 4 255 | 2 045 | 291 | **0,1423** |
+| Ajouter l'effet, profondeur 4 | 6 498 | 4 164 | 2 045 | 289 | 0,1511 |
+| Ajouter le pas suivant, profondeur 4 | **6 850** | **4 519** | 2 042 | 289 | 0,1428 |
+| Imaginer l'inverse à la place, profondeur 4 | 6 432 | 4 098 | 2 045 | 289 | 0,1546 |
+
+**Écart à contrôler.** L'anticipation du pas suivant modifie 1 488 prédictions par rapport à la seule lecture du passé et de l'effet à profondeur égale. 920 accords supplémentaires avec la démonstration et 568 perdus. 23 univers gagnent des accords, sept en perdent. Même en écartant le meilleur, le solde reste +311. Sur les 3 272 choix de répétition proposés, seuls 1 933 coïncident avec une répétition réalisée. Pour les clics le gain est négatif. L'usage d'un principe commun ne présuppose pas la pertinence d'une même circonstance dans tous les domaines.
+
+[Protocole de vérification](evidence/U519a-protocol.json) et [essai sur les désaccords](../../scripts/unified/extra-repetition.mjs). Au même point du parcours, enlever ou ajouter une seule répétition, sans changer les autres commandes jusqu'à la fin du niveau. Toutes les questions sur lesquelles les règles se distinguent sont retenues. Les [tests](../../tests/unified/extra-repetition.test.mjs) séparent arrêt technique, dépassement du budget et échec d'une suite effectivement essayée. Le choix observé est une manière de réussir. Il peut y en avoir d'autres.

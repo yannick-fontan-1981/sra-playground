@@ -1,0 +1,13 @@
+{
+  "phase": "U519",
+  "question": "Does forecasting the next circumstance help preserve actual public level credit, or only resemble a demonstration more closely?",
+  "context": "U518 teacher agreement has already been measured, including 1488 differences between reply4 and repeat4. Freeze the entire list of disagreements, with no filtering by whether the reference decision is matched and no new model selection. U435 admitted public runs only. Counterfactual exercise with continued access to reference actions, not independent autonomous decisions.",
+  "method": [
+    "Replay the identical public prefix that ends in A. Compare using A once more or continuing without that one repetition. If the next demonstration action is A, delete exactly this occurrence. Otherwise insert A immediately before the next action. Preserve all following public commands through the end of that level. Include empty and already complete continuations, record unavailable actions, recovery suffixes, terminal failures and budget separately. Never cross a public credit.",
+    "Use the actual per-level limit, counting all earlier actions of the prefix. Count every laboratory replay and verified restoration separately from the original trajectory. A branch that cannot execute because of an unavailable gesture or a budget ceiling is not a direct causal comparison of two accomplished operations. Preserve both the paid and the strict outcome. Check all later public reactions on the restored path before accepting a comparison.",
+    "Report changes in credit under this one decision at a time, the number of interchangeable gestures, games with gains and losses, and the possibility of rejoining the public states on the retained suffix after a discrepancy. Since two rules agree on all other decisions, their paired difference is the same there by construction. Do not add these hypothetical credits to native evaluation progress."
+  ],
+  "reference": "reply4",
+  "candidate": "repeat4",
+  "cut": 0.5
+}
