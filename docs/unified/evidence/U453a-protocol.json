@@ -1,0 +1,24 @@
+{
+  "phase": "U453",
+  "question": "Can an executable requirement of a continuation select its preparation better than simple next-action associations on a different universe?",
+  "scope": "U452 admitted native tasks only. The examiner supplies future commands for one frozen conditional question. No access to the outcome, gesture of origin, selection timestamp, display coordinates or command literals as transferable predicates. The tested subject, including known equivalent variants, is excluded as a donor by the U28 cohort partition.",
+  "estimates": [
+    "At choice time: history up to the current scene, menu of actual offers, target continuation (W), no outcome. Compare uniform, repeat the first action of W, relate candidate B to W[0], to all commands of W, and to the progression and endpoint of W under an explicit hypothetical motion. Interpret the path in the current scene and preserve unknowns.",
+    "After one trial: additionally observe only the immediate finite response to B for nonterminal B and recompute the relation. Do not allow an immediate credit to enter as a property of the context. Compare only candidates without an early public boundary for this estimate. Do not claim these observations are predictions.",
+    "Separate availability in the genuine menu from the outcomes attainable with a supplied demonstration. Never fill a missing candidate from the reference for scoring. Ties are shared equally. Count won trials, gain, loss, alternatives different from reference, unique and unresolved. Report on ambiguous tables separately.",
+    "Induce preferences between contrary outcomes of actions with the same continuation from the same start. Each source universe has at most one vote per distinction. Require corroboration in more than one training universe. Group conditions identical or opposite on all contrast pairs, prefer the simplest expression and keep signed support.",
+    "Separately test the transfer of a decision on a new episode of the same universe using only strictly preceding examples. Retrospective contrastive trials used as lessons must be labelled as such.",
+    "Keep directions, shapes and colors as local variables. Transfer only qualitative spatial, temporal and relational facts including changes. Split by universe, never by individual actions."
+  ],
+  "controls": [
+    "uniform",
+    "repeat",
+    "first",
+    "chain",
+    "sweep",
+    "observedFirst",
+    "observedChain",
+    "observedSweep"
+  ],
+  "caveat": "A known command continuation is only a conditional target. The following challenge must generate possible continuations in play and predict the value of reaching them."
+}
