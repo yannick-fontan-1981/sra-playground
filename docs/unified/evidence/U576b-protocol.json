@@ -1,0 +1,41 @@
+{
+  "from": "U573f",
+  "decision": "What state suffices to resume a particular forecast, under the current model? Compare a return to the original state and a return to the ability to achieve the intended effect.",
+  "limits": {
+    "horizon": 192,
+    "queriesPerLevel": 6,
+    "predictionsPerSearch": 4096,
+    "proposalsPerSearch": 2048,
+    "maxReplacement": 2,
+    "maxBranches": 12,
+    "maxChanges": 3
+  },
+  "controls": [
+    "No editing",
+    "Same full simulation without intervention",
+    "Equal intermediate state required",
+    "Omission only",
+    "Resume by effect"
+  ],
+  "source": "Both movement and coupled-transport offers. Use only an existing projected terminal condition in the first test. No external action, model, subgoal or binding.",
+  "refusals": [
+    "Invalid or unfinished initial forecast",
+    "Unverified condition or attempt to remove an experiment",
+    "Forbidden first action",
+    "Missing predicted transition",
+    "Endpoint damage",
+    "Search truncated before proof"
+  ],
+  "scope": "60 admitted titles for development, then masked 138 games with the same rules as U447z. No investigation of a failed holdout. No recategorization of an exposed title.",
+  "cost": "Report search, predictions, calls at the budget limit, cost in gestures, replay and peak usage separately. Successful edits alone do not establish a gain in wins.",
+  "reserve": {
+    "type": "Enumerate transition systems from unopened seeds and compare every accepted plan with a reference interpreter. Also vary redundancy, delayed debt, binding ambiguity, occupancy and terminal failure. No old trajectories in runtime.",
+    "seeds": [
+      61279,
+      66913,
+      77867,
+      99017
+    ],
+    "samplesEach": 128
+  }
+}

@@ -16898,3 +16898,45 @@ Le problème posé à l'ancien arbre d'enquête était de commander une mesure e
 **Adaptation au joueur.** [Portée d'un refus](../../src/gsa/factors/conditional-refusal.mjs) · [Comparaison des futurs](../../src/gsa/factors/choose-fork.mjs) · [Essais](../../tests/unified/conditional-refusal.test.mjs). À partir de la dernière prévision de mobilité contredite, construire une explication qui concerne toutes les entrées vers la destination pour le même acteur. Garder l'explication locale. Une seule entrée réussie par le passé peut réfuter l'extension. Si la différence n'affecte aucun geste prévu, ne rien engager. Sinon comparer un chemin commun aux deux modèles et une approche dont la première divergence observable ouvre deux suites. Les recherches puisent dans la même enveloppe. La borne optimiste de la relation initiale est réutilisable car la variante ne fait que supprimer des possibilités. L'interdiction étendue n'est pas apprise sur la foi d'un détour.
 
 Un cas construit de mouvements couplés exige effectivement une lecture. Pour M0R0, le premier essai ouvert choisit un détour qui fonctionne dans les deux modèles. Les retraits préliminaires préservent ce parcours même sans lecture. Il reste donc à distinguer la valeur de la génération d'un détour de celle de l'expérience. Reproduire avec `node scripts/unified/refusal-verdict.mjs ../essai-U575 all ../comparaison-U575.json.gz`. Les 555 tests ciblés passent. Toutes les modifications du pilote sont optionnelles.
+
+<a id="filiation-u576"></a>
+## U576a-b · De la filiation à une question réutilisable
+
+[Registre par élément](evidence/U576a-lineage.json.gz) · [Calcul](../../scripts/unified/archetype-lineage.mjs) · [Protocole avant développement](evidence/U576b-protocol.json)
+
+Les 501 contrôles de `node scripts/unified/expansion-coverage.mjs --check U448e` reproduisent les contrats de 226 modèles et 226 principes. Sur les 207 couples antérieurs aux deux admissions, la filiation donne 22 formes de relation et 16 méthodes. Les 19 couples suivants conservent leur énoncé et leurs limites. Aucune affectation forcée à une forme antérieure. Les identifiants, les couples et leurs origines restent du côté examinateur.
+
+| Mesure sur les 60 jeux d'origine de U573f | Modèles | Principes |
+|---|---:|---:|
+| Renvoi à une fonction appelée sur le jeu source | 173 | 169 |
+| Fonction appelée uniquement sur le jeu source | 98 | 95 |
+| Fonction appelée sur au moins un autre jeu du groupe | 86 | 82 |
+| Renvoi à une adresse partagée avec un autre contrat | 61 | 66 |
+| Nom de fonction différent entre l'admission ultérieure et la mesure | 3 | 5 |
+
+Les 8 écarts concernent les admissions de M0R0. Une mesure plus récente peut volontairement viser une sous-opération. Le registre expose les deux noms. Parmi les 207 couples, 30 désignent exactement la même adresse des deux côtés. 131 ont deux adresses propres. Parmi ces 131, 41 ont leurs deux fonctions appelées sur le jeu source et ensemble dans un autre titre. Ni la circulation d'une preuve entre ces appels, ni la résolution grâce à cette circulation ne sont établies. Les titres déjà résolus restent du développement.
+
+**Choix d'extension.** Le chemin utilisé par U572 exigeait une réussite antérieure d'un type particulier et une nouvelle situation compatible. La suite d'un plan prévisionnel offre une autre entrée. L'opération voulue est de calculer à la demande les conditions suffisantes pour exécuter la suite et conserver son effet. La règle générale se déduit du but et de la simulation, sans imposer l'identité de tous les objets intermédiaires. Une suite qui atteint la bonne position mais perd une ressource exigée plus tard sert de contre-exemple.
+
+### Quatorze questions pour la reprise d'un plan et pour la révision de la méthode
+
+Chaque ligne est un essai à réaliser. La présence d'une ligne ne vaut ni implémentation ni validation.
+
+| Question | Ce qu'on fait varier en jeu | Ce qu'on préserve | Ce qui réfuterait la proposition | Comment réviser l'enrichissement |
+|---|---|---|---|---|
+| Abstraction | Omettre une différence d'état | Effet final simulé | La suite échoue malgré la ressemblance | Remettre la différence et comparer deux témoins |
+| Substitution | Changer le moyen ou le porteur | Possibilité de reprendre | Le remplaçant bloque l'action suivante | Rechercher un autre moyen par effet |
+| Quantification | De un à plusieurs besoins | Toutes les obligations nécessaires | Une seule obligation suffit en apparence | Tester la suppression de chaque obligation |
+| Réciprocité | Échanger qui fournit et qui reçoit | Dépendance réellement réversible | Le retour n'est pas défini | Conserver une relation orientée |
+| Inversion | Partir de la suite à exécuter | Condition de réussite | Une préparation supposée nécessaire est évitable | Comparer avec son omission |
+| Composition | Intercaler une courte préparation | Effets secondaires admissibles | Le coût ou la perte invalide la suite | Conditionner le deuxième moyen au premier |
+| Décomposition | Découper un intervalle | Continuité des états | Deux segments valides isolés sont incompatibles | Vérifier la jonction avant de conclure |
+| Conditionnalité | Changer un seul fait à l'entrée | Même prédiction sous les mêmes prémisses | L'action change de portée | Réintroduire uniquement la condition discriminante |
+| Temporalité | Avancer ou reporter la préparation | Échéance et durée suffisantes | Une dette se manifeste plus tard | Simuler jusqu'au but et mesurer le retour |
+| Variabilité | Garder plusieurs effets possibles | Décision admissible sous chaque hypothèse retenue | Les suites exigent des choix incompatibles | Remettre l'enquête en concurrence avec le détour |
+| Contrôlabilité | Retirer une intervention | Effet attribuable au moyen | Le même effet survient spontanément | Réviser la cause supposée puis la stratégie |
+| Échelle | Modifier longueur et nombre de candidats | Coût de recherche borné | Une coupure devient une impossibilité | Compter les abandons et conserver la question |
+| Transposition | Changer le simulateur ou le repère | Contrat causal de reprise | Besoin d'un rôle ou ordre prédéfini | Séparer adaptateur et calcul de la condition |
+| Récursivité | Réexaminer un moyen déjà composé | Progrès strict ou nouvelle information | Retour à la même demande sans apprentissage | Partager les sous-problèmes et couper ce cycle |
+
+La comparaison suivante utilise les simulateurs existants du déplacement relatif et du transport par formation. Le registre des 226 couples ne fournit aucun enchaînement au pilote. Les formes d'appel construites à partir d'une suite restent sans portée lorsqu'aucun futur n'est encore proposé. Cette limite relève d'une autre expérience.
