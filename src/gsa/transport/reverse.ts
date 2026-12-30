@@ -3,6 +3,7 @@ import { Walk, World, ordered, type Shift } from './world.ts';
 import type { Resolved } from './options.ts';
 import { Run, canonicalKey, type Session, type Trial } from './run.ts';
 import { assignment, exactDistances } from './distances.ts';
+import { diagram } from './diagnostics.ts';
 import { Buckets, randomSequence, TypeSample } from './ordering.ts';
 import { Records } from './records.ts';
 import { supply } from './supply.ts';
@@ -106,6 +107,8 @@ export function* reverse(w: World, cfg: Resolved, t: ReverseTrial = {}): Session
   const mask = new Uint8Array(w.size);
   let best = -1,
     bestH = Infinity,
+    plainBest = -1,
+    plainH = Infinity,
     last = 0,
     nextWalk = 0,
     published = -1;
@@ -218,6 +221,10 @@ export function* reverse(w: World, cfg: Resolved, t: ReverseTrial = {}): Session
           place = !u && k < home.length && !cfg['rev-supply-nomacro'];
         }
       }
+      if (t.diagnostics?.best && h < plainH) {
+        plainBest = id;
+        plainH = h;
+      }
       if (h < bestH && (!connected || walk.count === w.cells.length - boxes.length)) {
         best = id;
         bestH = h;
@@ -269,6 +276,10 @@ export function* reverse(w: World, cfg: Resolved, t: ReverseTrial = {}): Session
   } finally {
     offer();
     t.trace?.inverse(db, best, bestH, s);
+    if (plainBest >= 0)
+      t.diagnose?.(
+        `best h=${plainH} nodes=${db.count}\n` + diagram(w, db.state(plainBest), 'reverse').trimEnd(),
+      );
     if (sp) Object.assign(s.extra, sp.metrics);
     contacts?.close();
     s.bytes = bytes();

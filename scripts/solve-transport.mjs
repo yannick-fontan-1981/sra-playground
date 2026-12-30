@@ -5,6 +5,7 @@ import { basename, dirname, extname } from 'node:path';
 import { finish } from '../src/gsa/search-coordinator.ts';
 import { readCollection, readGrid, decodeRoute } from '../src/gsa/transport/collection.ts';
 import { defaults } from '../src/gsa/transport/defaults.ts';
+import { diagnosticSettings } from '../src/gsa/transport/diagnostics.ts';
 import { describe, prepareFiles, fileReporter } from '../src/gsa/transport/interchange.ts';
 import { diagonalMode, readOptions, resolveOptions } from '../src/gsa/transport/options.ts';
 import { parallelPortfolio } from '../src/gsa/transport/portfolio.ts';
@@ -101,6 +102,7 @@ async function main(args) {
     return 0;
   }
   const data = prepareFiles(w, cfg, files);
+  data.diagnostics = diagnosticSettings(env);
   if (cfg['fx-trace']) files.write(cfg['fx-trace'], '');
   if (env.P4WIT) (data.inspection ??= {}).witness = true;
   const oracle = env.SOKSOLV_SOLUTION?.trim();

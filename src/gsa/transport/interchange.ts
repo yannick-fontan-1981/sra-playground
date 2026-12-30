@@ -6,6 +6,8 @@ import { knownPath } from './known-path.ts';
 import type { State } from '../push-step.ts';
 import { decodeRoute, encodeRoute } from './collection.ts';
 import { drawBoard, exportTargetPlan, readTargets } from './hub-io.ts';
+import { diagram } from './diagnostics.ts';
+import type { Candidate } from './hub-pool.ts';
 import type { LaneData } from './native-lane.ts';
 import type { Resolved } from './options.ts';
 import { EventOrder } from './placement.ts';
@@ -102,6 +104,29 @@ export function fileReporter(w: World, cfg: Resolved, files: Files, data: LaneDa
   const { write, append, log } = files;
   return (type: string, value: unknown) => {
     switch (type) {
+      case 'diagnostic':
+        log(String(value));
+        break;
+      case 'hub-ranking': {
+        const file = data.diagnostics?.hubDump;
+        if (!file) break;
+        const { best, hubs } = value as { best?: State; hubs: State[] };
+        const draws = hubs.map((state) => 'HUB\n' + diagram(w, state, 'hub'));
+        if (best) draws.unshift('BEST\n' + diagram(w, best, 'hub'));
+        write(file, draws.join(''));
+        break;
+      }
+      case 'commit': {
+        const file = data.diagnostics?.commits;
+        const { c, target } = value as { c: Candidate; target: Endpoint };
+        if (!file || c.id < 0) break;
+        append(
+          file,
+          `COMMIT tier ${c.tier} id ${c.id} t_ms ${Math.trunc(performance.now() - start)}\n` +
+            diagram(w, target.state, 'hub'),
+        );
+        break;
+      }
       case 'target': {
         const { lane, target, work, commit, runs } = value as {
           lane: string;
@@ -199,8 +224,19 @@ export function fileReporter(w: World, cfg: Resolved, files: Files, data: LaneDa
 
 export function describe(level: string, w: World, out: Outcome, elapsed = out.stats.ms, measured = 0) {
   const { stats: s, route } = out;
-  const { winner, portfolio, memory, meet, exchange, relay, errors, pull_phase, forward_ms, ...other } =
-    s.details ?? {};
+  const {
+    winner,
+    portfolio,
+    memory,
+    meet,
+    exchange,
+    relay,
+    errors,
+    pull_phase,
+    forward_ms,
+    generation,
+    ...other
+  } = s.details ?? {};
   const circular = w.solved(w.start.boxes);
   const solution =
     route &&
@@ -214,14 +250,36 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
   const reason =
     out.end === 'memory' && Array.isArray(errors) && errors.includes('memory (fuse)')
       ? 'memory (fuse)'
-      : out.end === 'observed'
-        ? s.engine + ' done'
-        : out.end;
+      : generation && out.end === 'exhausted'
+        ? 'hub ended'
+        : out.end === 'observed'
+          ? s.engine + ' done'
+          : out.end;
   const extra = s.extra;
   const summaries: Record<string, unknown> = {};
   let leader = '',
     maximum = -1;
   const rows = { ...(portfolio as Record<string, Summary> | undefined) };
+  const generator = rows['hub-gen'] ?? rows.hub;
+  const inspection = (generator?.stats?.details?.generation ?? generation) as
+    Record<string, unknown> | undefined;
+  if (inspection) {
+    const prefixed = Object.fromEntries(Object.entries(inspection).map(([k, v]) => ['hubgen_' + k, v]));
+    summaries['hub-gen-fwd'] = {
+      nodes: 0,
+      end: '',
+      ms: 0,
+      h0: 0,
+      extra: {
+        ...prefixed,
+        hub_mode: true,
+        hub_tier_seen: inspection.tier_seen,
+        hub_eligible: inspection.eligible,
+        hub_pool: inspection.pool,
+        hub_scanned: inspection.scanned,
+      },
+    };
+  }
   if (rows.hf?.stats || (s.engine === 'hf' && pull_phase)) {
     const metrics = rows.hf?.stats ?? s;
     const pull = pull_phase as { end: string; stats: Metrics } | undefined;
