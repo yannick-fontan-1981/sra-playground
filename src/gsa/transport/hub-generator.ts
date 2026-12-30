@@ -47,7 +47,7 @@ export function freedom(w: World, occ: Uint8Array, b: number) {
   for (let d = 0; d < w.degree; d++) {
     const p = w.next(b, d),
       q = w.next(p, d);
-    if (q >= 0 && !occ[p] && !occ[q]) n++;
+    if (q >= 0 && !occ[p] && (q === b || !occ[q])) n++;
   }
   return n;
 }
