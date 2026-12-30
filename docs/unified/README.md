@@ -13542,3 +13542,30 @@ Trois contrôles en développement avec rejeu natif, une révision fixe par comp
 Le [comparateur](../../src/gsa/factors/trip-order.mjs) évalue sur le graphe orienté des points de vue combien coûte chaque ordre de deux mesures et si l’on peut encore les réaliser. [Reporter sans renoncer](evidence/U412a-trial.json), [préférer la progression immédiate](evidence/U412b-trial.json) puis [enregistrer aussi l’offre écartée](evidence/U412c-trial.json) ne suffisent pas. Sur 174 enquêtes, 24 présentent aussi un trajet proposé par la mémoire. Sept ont le même premier geste. Dix distances sont comparables et concordent. Aucun arbitrage ne change. 369 tests ciblés réussis.
 
 [Contrôle des 782 gestes avant et après instrumentation](evidence/U412c-divergence.json). Sur le parcours encore incomplet de LS20, après 93 commandes identiques dans la dernière épreuve, les deux premiers gestes possibles coûtent chacun douze pas jusqu’au site dans un budget de quatorze. Aucun ne dévoile immédiatement de nouvelle surface. L’un peut toutefois modifier une condition satisfaite. Prochain test en développement, transmettre la position prévue des autres objets et les effets appris du contact, indépendamment du choix de trajet. Le score masqué reste une mesure séparée.
+
+### U398z · Une perte native suffit à rejeter une variante
+
+[Examen masqué](evidence/U398z-verdict.json) après U398e, 60 jeux et 442 niveaux en 15 864 gestes, 27 annulations et huit réinitialisations. Les 53 commandes préservées en développement n’expliquent pas à elles seules l’écart. Sur le panel, une partie et six niveaux de moins que U350p, aucune addition. Variante écartée. Aucune analyse d’un échec individuel.
+
+### U413a–b · Reconnaître un parent malgré une différence précoce
+
+Le type, la cohérence, la relation, le rôle et l’opération restent fixes. [Le lecteur](../../src/gsa/factors/context-lenses.mjs) considère les 32 sous-ensembles possibles de position, matière apparente, taille, multiplicité et historique. Un changement de position peut donc préserver tout le raisonnement relatif aux quatre autres indices. Une expérience ne vaut toujours qu’une observation par projection et chaque donneur a une voix. Une observation ambiguë est écartée. Les groupes d’apprentissage et d’examen reprennent la partition U354a, sans apport du jeu lui-même.
+
+[Comparaison chronologique](evidence/U413b-subsets.json) sur les 60 parcours autorisés. 67 racines, 1 952 descriptions, 10 869 décisions dont 5 817 menus ont des résultats inégaux. Une fois les gestes classés, seule l’issue du geste joué est transmise. Les ex æquo se partagent un point. L’erreur est la moyenne des carrés des écarts entre probabilité et fait public sur les 27 582 effets retenus par les cinq méthodes à données identiques.
+
+| Lecture du contexte | Meilleur résultat classé premier | Dont franchissements | Erreur |
+| --- | ---: | ---: | ---: |
+| Préfixe dans l’ordre initial | 3 153,67 | 166,50 | 0,05537 |
+| Historique avant position | 3 088,33 | 173,67 | 0,05627 |
+| Plus de caractéristiques en commun | 3 288,83 | 169,67 | 0,05537 |
+| Moyenne des projections | 3 148,42 | 174,83 | 0,04795 |
+| Poids appris selon les erreurs passées | 3 207,75 | 173,50 | 0,04511 |
+
+La proximité gagne 135,17 points contre le préfixe, avec 29 jeux en hausse et 17 en baisse. L’apprentissage réduit l’erreur de 18,5 %. La référence historique, enrichie aussi par les autres gestes des donneurs, atteint 3 295,92 points et 184,83 franchissements pondérés. Aucun remplacement justifié à ce stade. Les chiffres décrivent des alternatives rejouées et un jugement sur une étape. Le gain de parties autonomes reste à mesurer. Prochain essai, fournir les mêmes expériences supplémentaires à chaque lecture puis comparer les désaccords à coût égal.
+
+376 tests ciblés réussis. Reproduction depuis la racine avec les archives autorisées. Les deux fichiers temporaires ne sont jamais lus par le pilote.
+
+```sh
+node scripts/unified/semantic-events.mjs events.json.gz
+node scripts/unified/semantic-subsets.mjs events.json.gz priors.json.gz subsets.json
+```

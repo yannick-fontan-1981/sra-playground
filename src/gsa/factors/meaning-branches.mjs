@@ -260,3 +260,5 @@ export class MeaningTree extends KnowledgeBranches{
       branch:path.slice(0,depth),specific:path.slice(depth)};
   }
 }
+
+export {valid as validMeaning};
