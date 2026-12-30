@@ -1,0 +1,21 @@
+{
+  "purpose": "Infer which parts of an action law may have to be made variable, using paired public returns from the existing HID bench. No tested action or fork outcome is supplied to the autonomous pilot.",
+  "cohort": "Frozen 60 HID sessions and 207 model/principle origins, before the two open diagnostics. Count references separately from witnessed contrasts.",
+  "comparison": "Compare the same physical input A on two adjacent public states S and B(S) using the executed command and recorded alternatives, no intervening level or undo/reset. Distinguish repetition A=B, distinct preparation, external credit and reversal. No assumption of identical hidden state from the same public pixels.",
+  "effects": [
+    "silent to visible",
+    "visible to silent",
+    "ordinary to credit",
+    "credit to ordinary",
+    "different observed change only",
+    "same result as the initial state after B then A",
+    "response without changing the public view on B"
+  ],
+  "limits": [
+    "Not all commands were tried. The second menu was sampled conditional on the demonstration.",
+    "Count a matched contrast once per input and report how many origins were exposed. Multiple references to a row are not independent replications.",
+    "This is a discovery sample and a source of designs, not a test of transfer. Exclude the two open diagnostics.",
+    "An exact restoration of public state does not guarantee restoration of hidden history. An action with a delayed effect is not proved useless."
+  ],
+  "next": "Project the useful contrast before looking at the two A outcomes, evaluate in other universes, and compare blind policies only on aggregate scores. Test self-generated commands independent of the historical menu."
+}

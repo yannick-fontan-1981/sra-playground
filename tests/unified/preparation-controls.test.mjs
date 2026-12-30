@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {digest,evidence,read} from '../../scripts/unified/harness.mjs';
+import {match,summary} from '../../scripts/unified/paired-history.mjs';
+import {inspect,panel,analyze} from '../../scripts/unified/preparation-controls.mjs';
+const rows=()=>read(evidence+'U444b-preparations.json.gz');
+const node=(hash,won=0,state='NOT_FINISHED')=>({hash,won,version:1,state});
+const probe=(action,r)=>({kind:'control',command:{action},restored:'source',result:r});
+test('a return to the starting state is different from a new use',()=>{
+  const before=node('source'),after=node('next');
+  const first={before,after,forks:[probe(2,before)]};
+  const second={before:after,after:before,forks:[]};
+  const e=[{d:1,menu:[1,2]},{d:2,menu:[1,2]}];
+  let [v]=match(e,[first,second],0);
+  assert(v.activated&&v.reverse&&!v.fresh);
+  second.after=node('finish',1,'WIN');
+  [v]=match(e,[first,second],0);
+  assert(v.fresh&&v.chosen&&v.gained);
+  first.forks[0].result=node('different');
+  [v]=match(e,[first,second],0);
+  assert(v.gained&&!v.fresh);
+  assert.deepEqual(match([{...e[0],credit:true},e[1]],[first,second],0),[]);
+  assert.deepEqual(match([e[0],{...e[1],d:'undo'}],[first,second],0),[]);
+  first.forks[0].restored='wrong';assert.throws(()=>match(e,[first,second],0));
+});
+test('an interaction on progress can be invisible on an activity test',()=>{
+  const t=(action,credited=false)=>({cmd:{action},credited,before:'start',after:'next',effect:{state:'NOT_FINISHED'}});
+  const r={a:t(1),b:t(2),c:t(3),ba:t(1,true),bd:t(4),ca:t(1),cd:t(4)};
+  const v=inspect(r);
+  assert.equal(v.level,1);assert.equal(v.activity,0);
+  assert(v.visible&&v.gained&&v.only&&v.activeAll);
+  assert.equal(inspect({...r,ca:t(1,true)}).level,0);
+  assert(!inspect({...r,cd:t(4,true)}).only);
+});
+test('a missing branch or different public intermediate film cannot support a complete contrast',()=>{
+  const q=read(evidence+'U240a-interactions.json.gz').cases.flatMap(t=>t.cases)
+    .find(t=>panel(t)?.c);
+  assert(q);
+  const b=structuredClone(q);
+  b.trials.find(t=>t.altered[0]===false&&t.altered[1]===true).history[0].film='different';
+  assert(!inspect(panel(b)).complete);
+  assert(!inspect(panel({...q,trials:q.trials.filter(t=>t.altered[0]!==true)})).complete);
+  assert(!panel({...q,trials:q.trials.filter(t=>t.altered[0]!=null)}));
+});
+test('both summaries are recoverable, retaining exposure gaps and separating activity from credit',()=>{
+  const a=rows(),b=read(evidence+'U444c-controls.json.gz');
+  assert.equal(digest(a.lessons),a.summary.source);
+  const {source,scope,...m}=a.summary;
+  assert.deepEqual(summary(a.lessons,207),m);
+  assert.equal(m.touched.decisions,207);
+  assert.equal(m.distinct.gained.pairs,102);
+  assert.equal(m.alreadyActive.pairs,80);
+  const library=read('docs/unified/distillation/widening.json');
+  const repeat=analyze(read(evidence+'U240a-interactions.json.gz'),library,a);
+  assert.deepEqual(repeat,b);
+  const v=b.summary.counts;
+  assert.equal(v.all.total.origins,207);
+  assert.equal(v.all.complete.origins,191);
+  assert.equal(v.distinct.complete.origins,178);
+  assert.equal(v.distinct.strict.pairs,61);
+  assert.equal(v.distinct.strictAllMoving.pairs,39);
+});
