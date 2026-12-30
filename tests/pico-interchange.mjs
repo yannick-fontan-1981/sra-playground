@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { collectHeap, thread } from '../scripts/transport-pool.mjs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -92,6 +93,20 @@ test('Fourth planner output is produced before fallback, can be read back and ca
   assert.throws(() => search(io, { strategy: 'macro', 'plan-file': 'events' }), /Invalid plan/);
 });
 
+test('An isolated worker can collect and measure memory without a process-wide GC flag', async (t) => {
+  await collectHeap();
+  const worker = thread(1);
+  t.after(() => worker.terminate());
+  const response = await new Promise((resolve, reject) => {
+    worker.onerror = ({ message }) => reject(new Error(message));
+    worker.onmessage = ({ data }) => resolve(data);
+    worker.postMessage({ id: 0, collect: true });
+  });
+  assert.equal(response.id, 0);
+  assert.equal(response.error, undefined);
+  assert.ok(Number.isFinite(response.measured) && response.measured >= 0);
+});
+
 test('Native command line searches in a worker, replays a solution and flushes both V8 profiles', (t) => {
   const folder = mkdtempSync(join(tmpdir(), 'gsa cli '));
   t.after(() => rmSync(folder, { recursive: true, force: true }));
@@ -102,6 +117,7 @@ test('Native command line searches in a worker, replays a solution and flushes b
   function invoke(...args) {
     return spawnSync(process.execPath, [script, ...args, path, '1'], {
       cwd: folder,
+      env: { ...process.env, SOKSOLV_FUSEPROF: 'out/tripped' },
       encoding: 'utf8',
       timeout: 30000,
     });
@@ -121,6 +137,7 @@ test('Native command line searches in a worker, replays a solution and flushes b
     'out/stats',
   );
   assert.equal(data.status, 0, data.stderr);
+  assert.equal(existsSync(join(folder, 'out/tripped')), false);
   const result = JSON.parse(data.stdout),
     p = readGrid(rows);
   assert.equal(result.level, 'a-world-1');

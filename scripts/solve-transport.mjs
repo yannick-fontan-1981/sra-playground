@@ -12,7 +12,7 @@ import { refuteOne } from '../src/gsa/transport/refute.ts';
 import { World } from '../src/gsa/transport/world.ts';
 import { meetingAudit } from '../src/gsa/transport/meet-audit.ts';
 import { checkGridWitness } from '../src/gsa/transport/witness-check.ts';
-import { thread } from './transport-pool.mjs';
+import { collectHeap, thread } from './transport-pool.mjs';
 
 const output = (fn) => (file, data) => {
   mkdirSync(dirname(file), { recursive: true });
@@ -27,21 +27,31 @@ const files = {
 
 function pool(cfg) {
   const jobs = [];
+  const fuse = cfg['mem-fuse'] ? process.env.SOKSOLV_FUSEPROF : undefined;
   function worker(i) {
-    if (!cfg.cpuprofile && !cfg.memprofile) return thread(i);
+    if (!cfg.cpuprofile && !cfg.memprofile && !fuse) return thread(i);
     const suffix = jobs.length ? '.worker-' + jobs.length : '';
     const name = (p) => p && p + suffix;
     const { promise, resolve } = Promise.withResolvers();
     jobs.push(promise);
-    return thread(i, { cpu: name(cfg.cpuprofile), heap: name(cfg.memprofile) }, (err, profiles) =>
-      resolve({ err, profiles }),
+    return thread(
+      i,
+      { cpu: name(cfg.cpuprofile), heap: name(cfg.memprofile), fuse: name(fuse) },
+      (err, profiles) => resolve({ err, profiles }),
     );
   }
-  async function flush() {
+  async function flush(result) {
+    const trip = result?.stats.details?.errors?.includes('memory (fuse)');
+    if (trip) {
+      const { mapped, tracked } = result.stats.details.memory;
+      files.log('MEMFUSE mapped=' + mapped + ' tracked=' + tracked + ' limit=' + cfg.mem * 1048576);
+    }
     for (const job of jobs) {
       const { err, profiles } = await job;
       if (err) throw err;
-      for (const [file, value] of profiles) files.write(file, JSON.stringify(value));
+      for (const [file, value, purpose] of profiles) {
+        if (purpose !== 'fuse' || trip) files.write(file, JSON.stringify(value));
+      }
     }
   }
   return { worker, flush };
@@ -118,7 +128,7 @@ async function main(args) {
   const { worker, flush } = pool(cfg);
   if (cfg.memtrace) files.write(cfg.memtrace, '');
   const started = performance.now();
-  let result;
+  let result, collecting;
   try {
     result = await parallelPortfolio(w, cfg, {
       ...data,
@@ -127,11 +137,21 @@ async function main(args) {
       write: files.write,
       report,
       trace: cfg.memtrace ? (sample) => files.append(cfg.memtrace, JSON.stringify(sample) + '\n') : undefined,
-      collect: () => globalThis.gc?.(),
+      collect: () => {
+        collecting ??= collectHeap()
+          .catch((e) => files.log(e.message))
+          .finally(() => {
+            collecting = undefined;
+          });
+      },
     });
   } finally {
-    await flush();
+    await collecting;
+    await flush(result);
   }
+  const meet = result.stats.details?.meet;
+  if (env.SOKSOLV_DEBUG_MEET && meet)
+    files.log('perimeters: backward ' + meet.back + ' keys inserted, forward ' + meet.front);
   if (oracle)
     files.log(
       'SOLORACLE ' +
