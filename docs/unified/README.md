@@ -15255,3 +15255,33 @@ Exemple W054. Deux commandes identiques sélectionnent 1. L'une des règles remp
 Pour les 226, 5 992 354 essais comparables sur 5 992 786 donnent 12 147 contrastes, ramenés à 190 oppositions et 172 paires de lois distinctes dans 47 fiches et 15 méthodes associées. Aucun avantage par insertion au début. Dans le premier témoin trouvé pour chacune des 190, 46 montrent déjà deux états différents avant l'intervention, 30 commencent à différer lors de l'acceptation de la nouvelle étape. **114 donnent encore la même réponse juste après celle-ci** et ne divergent que plus tard. Le premier témoin dépend de l'ordre de recherche.
 
 **Limite de contrôle.** Pour 156 des 160 interventions internes, les séquences ne sont pas de même longueur. L'intervention suppose alors de pouvoir adresser un rang commun. Dans 154 cas, un témoin intervient même au moment où l'une des séquences vient de finir. Conserver séparément les 34 cas qui évitent cette hypothèse supplémentaire. Aucune preuve qu'un joueur ait accès aux étapes internes d'une commande. La transposition légitime consiste à intercaler une action disponible entre deux commandes publiques ou à en simuler l'effet. Aucun gain de score imputé à cette expérience.
+
+<a id="remonter-les-liaisons"></a>
+### U494 · Une autre compétence peut-elle réaliser le changement intermédiaire ?
+
+[Procédure](evidence/U494a-protocol.json) · [Construction](../../src/gsa/factors/possible-intermediaries.mjs) · [Examen](../../scripts/unified/find-intermediaries.mjs) · [Résultats](evidence/U494b-intermediaries.json) · [Chaînes](evidence/U494b-intermediaries.json.gz) · [Tests](../../tests/unified/possible-intermediaries.test.mjs)
+
+**Commencer sans but imposé.** Pour chaque paire orientée d'origines distinctes, poser la question « une modification permise à l'entrée de A changerait-elle le résultat de B ? ». Faire précéder B d'une ou deux autres relations si nécessaire. N'autoriser aucune répétition d'univers source dans une chaîne. À chaque jointure, exiger même rôle et même représentation. Vérifier ensuite les deux valeurs, puis l'existence de deux résultats distincts par propagation de deux entrées dans les mêmes lois. Les quantités exigent la bonne largeur. Les autres valeurs doivent appartenir au vocabulaire de l'exemple destinataire et les vecteurs avoir la même largeur. Les noms sont transmis littéralement. Le principe du dernier participant choisit parmi les contrastes d'entrée possibles. Révision vérifiée dans les deux sens et en cas d'observation manquante. Le refus sous budget insuffisant est testé.
+
+Figer sur l'exemple 1 le premier chemin concluant le plus court, en dernière égalité par l'ordre du catalogue. Passer **tous** les participants à l'exemple 2. Le principe peut y choisir une autre paire d'entrées. Refaire le calcul séparément avec exactement les deux valeurs d'entrée choisies dans le premier exemple.
+
+| Test | Bibliothèque limitée aux 207 couples initiaux | Bibliothèque des 226 couples |
+| --- | ---: | ---: |
+| Paires orientées entre sources distinctes | 41 736 | 49 770 |
+| Paires ayant au moins un chemin de rôle et format compatibles | 3 551 | 4 773 |
+| Chemins testés | 6 048 | 9 925 |
+| Deux valeurs comparables arrivent au bout, même résultat | 1 039 | 1 815 |
+| Différence transmise au bout | 568 | 786 |
+| Le principe terminal retient un contraste | 562 | 780 |
+| Paires retenues par chemin direct, puis avec 1 et 2 intermédiaires supplémentaires | 164 + 164 + 148 | 212 + 203 + 178 |
+| **Total après dédoublonnage par paire** | **476** | **593** |
+| Même chemin, question retenue sur l'exemple 2 | 132 + 141 + 126 = **399** | 176 + 170 + 150 = **496** |
+| Dont au moins une loi diffère | 356 | 447 |
+| Dont au moins une entrée initiale du choix diffère | 183 | 224 |
+| Contrôle distinct, les deux entrées du premier choix restent discriminantes sous les lois du second exemple | 386 | 480 |
+
+**Un cas de composition.** W014 filtre les effets qui satisferaient plusieurs contraintes, W087 transforme l'hypothèse de but en positions possibles, W033 en ressources et W188 en plan. La première loi de W014 sur [0, 1] donne [1], mais sur [0] donne l'ensemble vide. Les deux réponses restent distinctes à travers les trois compétences suivantes. La dernière méthode de révision dispose de deux choix. Dans la seconde situation la question oppose [0] et [1]. La conservation du symbole 1 est ici une hypothèse de correspondance. Il faut vérifier la correspondance des référents avant toute utilisation réelle. De même, l'exemple illustratif W217 de U492 appartient au diagnostic DC22, il ne peut servir de preuve de découverte à l'aveugle.
+
+**Où l'élargissement s'arrête.** Sur les 226 couples, les chemins choisis n'emploient que 88 producteurs distincts, 93 destinataires, 42 fiches comme intermédiaire et 16 méthodes terminales. Ces groupes se recouvrent. Le total de 593 se décompose en 212 paires déjà directement reliées et 381 supplémentaires. Pour ces dernières, 380 n'ont aucun raccord direct de même rôle et représentation, et une seule n'avait pas de seconde valeur exploitable en direct. Enlever séparément un maillon intérieur interdit le raccord dans les 559 essais. On n'a donc **aucune** preuve ici de réparation d'un raccord direct lisible mais indifférent. Un chemin différent qui réussissait aussi à l'étape 1 permettrait de récupérer six choix en échec à l'étape 2, constat rétrospectif.
+
+L'abandon du contrôle de domaine ferait monter de 786 à 1 707 les chemins transmettant une différence, au prix de valeurs sans justification. Le calcul porte sur deux exemples symboliques connus par contrat. Il ne prouve ni la validité des correspondances numériques, ni l'indépendance des variantes apparentées, ni un transfert natif. U493 mesure séparément les interventions temporelles publiques pendant le calcul de ces compositions.
