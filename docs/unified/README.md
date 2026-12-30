@@ -16288,3 +16288,43 @@ Parmi les 207 couples historiques de modèles et principes, 100 permettent ici l
 | Après désaccord, rappel exact exigé | 9, 0 et 5 | 50 | 6 | 524 | 62,37 |
 
 Les cinq parties partent de la même ouverture publique, sans réception d'actions d'un professeur. Les plans sont identiques. Les quatre gagnantes reproduisent les mêmes 524 gestes que U539. Le lecteur privé des circonstances s'arrête sur la contradiction du 36ᵉ geste du plan, avec quatre témoignages différés encore ouverts. Les autres en retrouvent 40 sur 40. Les cinq règles compatibles prévues par le diagnostic U542 sont effectivement construites pendant le parcours de la version révisable. **Zéro prévision après désaccord n'exige de reconnaître une combinaison de circonstances inédite.** Le contrôle de rappel ne consulte que des réponses à situations identiques pour prévoir, mais effectue la même vérification de cohérence à la réception. Ces essais n'attribuent aucune victoire à la révision, ni aucun avantage de vitesse sur la base d'un seul essai par version. DC22 reste un cas de développement. Le pilote de référence sur le panel reste U447z.
+
+<a id="experience-accessible"></a>
+## U547 et U548 · Quand une bonne expérience est impossible à faire
+
+**Le maillon à ajouter à la procédure d'élargissement.** Inventer ce qui ferait diverger les prévisions. Puis inverser la question. Quelles circonstances maintenues par tous les moyens connus rendent cette divergence impossible ? Faire varier d'abord ces circonstances. Chercher un autre moyen pour les produire. Ne pas obliger le pilote à trancher entre deux lois qui justifient encore la même suite. Chaque étape a deux versions. À la conception, lister les types de différences, leurs effets possibles et les opérations qui pourraient les produire. En jeu, les lier aux participants réels, retirer les possibilités incompatibles avec les faits, calculer les expériences accessibles, leur coût et ce qu'elles permettraient de décider.
+
+### U547 · Transformer l'ambiguïté en expériences à inventer
+
+[Protocole](evidence/U547a-protocol.json) · [Prédicats génériques](../../src/gsa/factors/contrast-catalogue.mjs) · [Construction](../../scripts/unified/invent-contrasts.mjs) · [Résultats et arbres vérifiables](evidence/U547b-contrasts.json) · [Tests](../../tests/unified/contrast-catalogue.test.mjs)
+
+**Exemple.** Un sujet de quatre parties l'emporte dans une compétition portant sur trois parties, après avoir perdu sur deux. « Au moins trois » et « plus de la moitié » expliquent ces faits. Si la taille passe à six et que trois parties sont en concurrence, les deux hypothèses répondent différemment. On peut imaginer ce contraste avant de savoir si l'on pourra l'observer. Changer seulement le nombre de mesures sans changer la grandeur totale peut laisser cette différence invisible.
+
+Le concepteur prépare six comparaisons pour chaque quantité, deux pour chaque indicateur qualitatif, avec les valeurs du domaine fini. La somme des parts vaut toujours le tout. Énumérer jusqu'au double de la taille initiale, sans imposer d'ordre entre les autres concurrents. Sur 320 formulations avant prise en compte des réponses, les deux observations retiennent 28 règles portant sur cinq mesures. Certaines sont synonymes dans le domaine considéré. Le calcul réutilise les deux solveurs de diagnostic et de décision. Il vérifie les feuilles avec chacune des règles qui pourrait être vraie.
+
+| Domaine envisagé | Situations | Fonctions distinctes des 28 règles | Questions différentes à inversion près | Nombre maximal de questions pour les distinguer |
+| --- | ---: | ---: | ---: | ---: |
+| Deux cas déjà vus | 2 | 1 | 0 | 0 |
+| Taille quatre, deux parts | 3 | 2 | 1 | 1 |
+| Taille quatre, nombre de parts libre | 6 | 3 | 2 | 2 |
+| Taille variable de deux à huit, deux parts | 28 | 13 | 15 | 4 |
+| Taille variable de deux à huit, parts libres | 112 | 14 | 20 | 4 |
+| Éprouver les mêmes règles jusqu'à douze | 606 | 19 | 31 | 5 |
+
+Dans le domaine de 112 situations, le premier choix proposé distribue deux parties sur trois à un participant. On peut aussi poser une question plus précise. Comment prévoir le résultat d'un cas sans l'essayer ni en essayer un autre qui donnerait exactement la même information ? Exclure la même partition et son inverse. Sur les vingt questions, quinze se résolvent avec deux autres questions. Cinq restent impossibles. Les calculs n'atteignent pas les bornes de recherche. Ces essais sont construits et supposent chaque expérience disponible à coût unitaire. L'examen jusqu'à douze illustre pourquoi le nombre de classes reste relatif au domaine. Il n'existe ici aucune preuve d'exhaustivité hors du catalogue.
+
+### U548 · Limiter le même calcul aux moyens constatés par le joueur
+
+[Protocole](evidence/U548a-protocol.json) · [Premier désaccord](../../scripts/unified/public-reversal.mjs) et [mesures](evidence/U548b-origin.json) · [Positions et vérification](../../src/gsa/factors/contrast-routes.mjs) · [Essais](../../scripts/unified/measure-contrasts.mjs) · [Preuves](evidence/U548c-access.json) · [Tests](../../tests/unified/contrast-routes.test.mjs)
+
+Rejouer DC22 jusqu'au premier contre-exemple dans le plan de U546b. Après 510 gestes, quatre translations ont été vérifiées avant d'envisager d'autres mouvements. Conserver le même sujet, les deux sources stationnaires et le dernier fond visible avant leur recouvrement. Calculer les positions où il reste au moins un témoin possible du sujet hors de la partie disputée et où les autres sources restent vérifiables. Les différences de couleur signalent des origines possibles sans décider de l'ordre. Le premier examen distingue les composantes connexes. L'autre admet aussi que des parties de même couleur puissent remplir le même rôle. Ne donner aucune information de la suite au calcul des trajets.
+
+| Position potentielle du sujet sous ces hypothèses | Mêmes composantes | Même paire de matériaux | Questions qui séparent les règles |
+| --- | ---: | ---: | ---: |
+| Toutes les translations entières dans l'image | 8 | 63 | 0 |
+| Positions compatibles avec le pas mesuré, sans tenir compte des obstacles | 4 | 26 | 0 |
+| Destinations différentes du départ à quatre gestes au plus à travers ces positions | 3 | 19 | 0 |
+
+**Résultat natif.** Dans le deuxième examen les dix-neuf destinations théoriques correspondent à huit cas sans contact, huit à deux parties et trois à trois parties. Aucun cas à une partie qui séparerait certaines règles. Avant tout essai, fixer le plus court représentant de chaque couverture. Trois trajets de un, un et deux gestes confirment respectivement la priorité du mobile pour trois parties, l'autre priorité pour deux et la disparition du contact. Le troisième trajet n'observe plus la relation. Vérifier à chaque étape que l'immobilité ne rend pas aussi bien compte de l'image. Les quatre annulations rétablissent à chaque fois la vue publique attendue. La fin du parcours initial fonctionne encore. Coût total de 532 gestes, dont 524 pour la référence et huit pour les essais avec retour. **Aucune des 28 règles n'est éliminée.** Les dix-neuf positions ont été calculées, trois trajets ont été essayés. Aucune conclusion sur toutes les commandes possibles du jeu.
+
+**Diagnostic.** Le budget restant était de 93 gestes. Ajouter uniquement de la profondeur à ces déplacements, en gardant la même paire de rôles et la même géométrie, ne peut pas produire ce contraste. Même la borne optimiste sur tous les décalages entiers est nulle. C'est une raison mesurable d'élargir le raisonnement sur ce qui peut participer à l'observation ou sur ce qui change la géométrie, avant d'augmenter le budget. Si un participant supplémentaire est nécessaire à l'expérience, son éventuelle influence doit devenir elle-même une hypothèse concurrente.
