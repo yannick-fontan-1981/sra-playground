@@ -411,6 +411,7 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    readAssignmentGate:!!checkpoint.readAssignmentGate&&!cut.includes('readassignmentgate'),
     learnProtected:!!checkpoint.learnProtected&&!cut.includes('learnprotected'),
     retainProtected:!!checkpoint.retainProtected&&!cut.includes('retainprotected'),
     initialProposal:!!checkpoint.initialProposal&&!cut.includes('initialproposal'),
@@ -865,7 +866,7 @@ export class Reasoner{
       counts:this.stats.creditAgreement=agreementCounts(),weights:contributions,
       confirm:options.checkContribution,apply:options.applyCredit});
     if(options.studyAssignment)this.roleFit=new MeaningAssignment(this.stats.meaningAssignment=roleFitCounts(),
-      {active:options.useAssignment,identity:options.namedEdges,joint:!options.independentEdges,unbound:options.anonymousRoles,
+      {inspect:options.readAssignmentGate,active:options.useAssignment,identity:options.namedEdges,joint:!options.independentEdges,unbound:options.anonymousRoles,
         reverse:options.reverseAlphabet,signs:options.disjointSigns&&(this.stats.distantSigns=signCounts())});
     if(options.readObligation)this.cohort=new RelationalPurpose(this.stats.jointPurpose=obligationCounts(),
       {active:options.useObligation,examples:options.testExamples,revise:options.updateScope,reuse:options.resumeEffects,listen:options.shareEdits,
@@ -1313,7 +1314,10 @@ export class Reasoner{
       access=occasion;plan=accessPlan(e,s,menu,this.methods,this.predictor,access);
       if(move(occasion.d))plan.inputProjection={control:occasion.d,observed:true};
     }
+    const knownInventories=this.options.readAssignmentGate&&(e.inventories?.length??0);
+    const initialWaiting=this.options.readAssignmentGate&&this.stats.distantSigns?.pending;
     const signViews=this.roleFit&&distantViews(e,s,menu,this.stats.distantSigns,this.options.waitForSigns,this.options.retainSigns);
+    const waiting=this.options.readAssignmentGate&&initialWaiting!=null?this.stats.distantSigns.pending-initialWaiting:0;
     const fitRoles=this.roleFit?.consider(signViews,s,menu,plan,c=>e.tried.has(opKey(c)),actualInput,
       !!(access||test||continuation),exhaustedBefore,left);
     const estimate=this.cohort?.consider(s.raw??s,menu,plan,c=>e.tried.has(opKey(c)),actualInput,
@@ -1581,6 +1585,9 @@ export class Reasoner{
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
     if(this.inferences?.visits?.inspected)question.visitInspection=this.inferences.visits.inspected;
+    if(this.options.readAssignmentGate&&this.roleFit?.gate)
+      question.assignmentGate={...this.roleFit.gate,inventory:knownInventories,waiting,
+        offered:!!fitRoles,authorized:!!cohort?.proof?.assignment};
     if(vote)question.debate=vote.proof;
     if(departure)question.recurrence=departure.proof;
     if(handover)question.routeAuthority=handover.proof;
