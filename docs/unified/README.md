@@ -16851,3 +16851,14 @@ Le passif consomme en plus 124 540 développements et 790 488 opérations auxili
 5. **Transfert.** Aucun jeu nouveau. Sur le développement symbolique, l'indication d'une seule condition de vacance à la variante privée de l'inversion permet de retrouver le moyen. Sur la réserve, 24 cas possibles réussis et huit impossibles sans fausse solution, même résultat pour la référence et la largeur. Les 32 duplications avec 100 objets supplémentaires conservent les résultats et les nombres de développements, avec au plus 600 opérations d'inspection supplémentaires. Les noms des commandes et des rôles sont permutés à nouveau. Ces répétitions n'augmentent pas le nombre de familles indépendantes.
 
 **Prochaine expérience.** Après une reprise observée, réexaminer le besoin de nouvelles interventions sur le budget résiduel. Comparer le coût minimal strict à une marge explicite pour les changements de contrôle après une contradiction. Aucun remplacement du pilote de référence.
+
+<a id="reprise-u573"></a>
+## U573 · Le sous-objectif suivant est-il encore nécessaire ?
+
+[Protocole](evidence/U573a-protocol.json) · [Arbitrage de la suite](../../src/gsa/factors/reconsider.mjs) · [Déclenchement sur retour observé](../../src/gsa/factors/demand-policy.mjs) · [Comparaison reproductible](../../scripts/unified/return-verdict.mjs).
+
+Après avoir observé la reprise du contrôle attendu, on conserve le but et les réponses corrigées. S'il reste des interventions futures, on cherche une suite qui garde le contrôle présent. La recherche puise dans le solde des développements de la précédente. La variante stricte accepte uniquement un coût inférieur ou égal. La variante prudente ajoute au seuil un geste par changement de contrôle restant après une contradiction sur le terrain courant. Cette marge reste une hypothèse de coût à vérifier. En cas de coupure, le chemin encore valide reste disponible.
+
+Développement ouvert. Dans un premier essai le test strict reproduit la perte au niveau 6. La marge autorise au contraire une suite directe un geste plus longue en simulation, avec deux changements de contrôle évités. Le résultat doit être répliqué sur un même SHA. `node scripts/unified/return-verdict.mjs ../essai-U573 all ../comparaison-U573.json.gz`.
+
+Le [banc masqué](../../scripts/unified/panel-session.mjs) accepte maintenant U447z comme point de comparaison fixe explicite. Premier passage obligatoire sur le SHA original, avec contrôle des 138 crédits par empreinte, de la trajectoire, des modules et du pilote. La liste des crédits reste en mémoire de l'examinateur. Les [exclusions](distillation/active-hid.json) restent à l'extérieur du pilote. Les compteurs de pics de recherche de ce mécanisme sont des maxima, les autres compteurs sont cumulés. La session historique U340z reste disponible et inchangée par défaut. Le panel a déjà été utilisé dans le passé, toute affirmation de transfert indépendant exige des contrôles supplémentaires.

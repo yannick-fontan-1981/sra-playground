@@ -402,6 +402,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    reviewReturn:!!checkpoint.reviewReturn&&!cut.includes('reviewreturn'),
+    strictReserve:!!checkpoint.strictReserve&&!cut.includes('strictreserve'),
     needTrace:!!checkpoint.needTrace&&!cut.includes('needtrace'),
     needDrive:!!checkpoint.needDrive&&!cut.includes('needdrive'),
     needPassive:!!checkpoint.needPassive&&!cut.includes('needpassive'),

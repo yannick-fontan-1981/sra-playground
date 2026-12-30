@@ -5,7 +5,7 @@ import {unit} from './scene.mjs';
 import {repairMotion} from './participant-revision.mjs';
 import {compileField} from './role-field.mjs';
 import {outcomeFrom,sceneBinding} from './participant-outcomes.mjs';
-import {requestPlan,afterDemand} from './demand-policy.mjs';
+import {requestPlan,afterDemand,reviewReturn} from './demand-policy.mjs';
 import {composeMotion} from './participant-plans.mjs';
 
 export const motionCounts=()=>({learned:0,fields:0,attempts:0,expanded:0,relaxed:0,cut:0,
@@ -59,6 +59,9 @@ export class VariableControls{
     }
     const ctx=this.context,{field,state}=ctx;
     if(!matches(s,ctx,state)){this.open=false;this.stats.interrupted++;return}
+    const review=ctx.reviewDue&&ctx.steps?
+      reviewReturn(compile(ctx),ctx,remaining,this.options,this.demand):undefined;
+    if(review)this.stats.expanded+=review.expanded??0;
     if(!ctx.steps){
       const domain=compile(ctx);
       const {steps,method,meter}=this.demand&&!this.directOnly?
@@ -89,6 +92,7 @@ export class VariableControls{
       conditions:field.linked.length,mode:state.mode,remaining:route.length,
       selection:steps[0].op.select,cost:ctx.cost,corrections:ctx.repairs,verified:ctx.confirmed??0,
       predicted:steps[0].state.places.map(x=>field.points[x])};
+    if(review)proof.review=review;
     if(ctx.invention)proof.invention=ctx.invention;
     if(ctx.cost&&this.options.needTrace){
       const {field,signs,goals,merge,laws,forbidden}=ctx;

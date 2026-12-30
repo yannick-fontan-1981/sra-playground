@@ -64,7 +64,7 @@ export function codeAudit(cwd,sha,modules){
 // per-case trace. Names, nested values and vector counters cannot be
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
-  ['demand','demand','attempts direct obligations guarded tested considered rejected projected prepared combined breadth links forecast matched resumed invalidated forgotten verified credit open cuts developed peak auxiliary maxAuxiliary'],
+  ['demand','demand','attempts direct obligations guarded tested considered rejected projected prepared combined breadth links forecast matched resumed invalidated forgotten verified credit open cuts developed peak auxiliary maxAuxiliary reviews reviewCost reviewCuts replaced avoided'],
   ['participantStudy','participantStudy','transitions available queries alternatives proposed first covered protected eligible compared useful switched repeated monitored executed interrupted response readings tracked missing stationary shifted fresh freshActions beforeAndAfter mobileActions next nextCredit immediate credited attempts moved newlyActive restored stale'],
   ['scopeResearch','scopeResearch','monitored reversals eligible triggered prepared held changed contexts references laws informative departures consequences proposed deferred protected attempts moves blocked verified measurements challenged conditional claims retained returned undone abandoned finished credit'],
   ['scopes','scopes','asked predicted right wrong unobserved learned refined conditional recalled unforeseen aliases suspended alternatives'],
@@ -235,7 +235,8 @@ export function aggregateOnly(rows,expected){
       for(const record of raw){
         const v=record[name];
         assert(Number.isSafeInteger(v)&&v>=0);
-        sum+=v;
+        const maximum=target==='demand'&&(name==='peak'||name==='maxAuxiliary');
+        sum=maximum?Math.max(sum,v):sum+v;
       }
       assert(Number.isSafeInteger(sum));
       totals[name]=sum;
@@ -329,9 +330,19 @@ export async function evaluate(cwd,policy,tag,workers=3,families=false,session){
       independentGeneralization:'not established',replay:arm.proof,examined:checked.size,...result};
     if(session){
       const {compareArms}=await import('./factorial-floor.mjs');
-      verdict.baseline=compareArms(verdict,arm.rows,read(evidence+'U340z-verdict.json'),session,tag);
       const {auditAdditions}=await import('./audit-additions.mjs');
-      verdict.qualification=auditAdditions(verdict.baseline);
+      if(session.anchor==='U447z'){
+        // Authenticate the original pilot, snapshot and credit vector
+        // exactly once. Keep the comparison fixed for every candidate.
+        const {compareBaseline}=await import('./compare-baseline.mjs');
+        const anchor=read(evidence+'U447z-verdict.json');
+        verdict.baseline={key:'U447z',...compareBaseline(verdict,arm.rows,anchor,session)};
+        const exposed=read('docs/unified/distillation/active-hid.json').rows.map(r=>r.code);
+        verdict.qualification=auditAdditions(verdict.baseline,exposed);
+      }else{
+        verdict.baseline=compareArms(verdict,arm.rows,read(evidence+'U340z-verdict.json'),session,tag);
+        verdict.qualification=auditAdditions(verdict.baseline);
+      }
     }
     save(log,verdict);
     return verdict;

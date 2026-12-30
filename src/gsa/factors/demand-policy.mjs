@@ -1,9 +1,10 @@
 // Experimental portfolio. A passive proposal is compared only on
 // identical inputs. Withdrawals never fall back to a historic shortcut.
 import {constructPlan} from './construct-plan.mjs';
-import {composeMotion} from './participant-plans.mjs';
+import {reconsider} from './reconsider.mjs';
+import {composeMotion,motionSearch} from './participant-plans.mjs';
 
-export const demandFields='attempts direct obligations guarded tested considered rejected projected prepared combined breadth links forecast matched resumed invalidated forgotten verified credit open cuts developed peak auxiliary maxAuxiliary';
+export const demandFields='attempts direct obligations guarded tested considered rejected projected prepared combined breadth links forecast matched resumed invalidated forgotten verified credit open cuts developed peak auxiliary maxAuxiliary reviews reviewCost reviewCuts replaced avoided';
 export const demandCounts=()=>Object.fromEntries(demandFields.split(' ').map(k=>[k,0]));
 export function requestPlan(d,ctx,remaining,options,stats){
   const scale=options.smallerSearch?0.25:options.largerSearch?2:1;
@@ -31,6 +32,7 @@ export function requestPlan(d,ctx,remaining,options,stats){
   ctx.invention={...log,meter,passive:!!options.needPassive,
     predicted:steps?.map(t=>t.op.select==null?t.op.input:{select:t.op.select})};
   if(options.needPassive)return composeMotion(d,ctx.state,{remaining});
+  if(options.reviewReturn)ctx.account={limit:meter.limit,used:meter.expanded};
   ctx.pending=log.links??[];
   ctx.paid=0;
   return trial;
@@ -42,6 +44,7 @@ export function afterDemand(ctx,stats,forget){
     if(l.diff?.at===paid)stats.matched++;
     if(l.resume===paid){
       stats.resumed++;
+      if(ctx.account)ctx.reviewDue=true;
       if(forget){
         stats.forgotten++;
         ctx.steps=undefined;ctx.pending=undefined;
@@ -49,4 +52,34 @@ export function afterDemand(ctx,stats,forget){
       }
     }
   }
+}
+
+// A new review draws from the unused balance of the previous search.
+// Subsequent public contradictions still trigger normal model repair.
+export function reviewReturn(d,ctx,remaining,options,stats){
+  ctx.reviewDue=false;
+  const account=ctx.account;
+  const changes=ctx.steps.reduce((n,t)=>n+Number(t.op.select!=null),0);
+  if(!changes||!account)return;
+  const request={price:ctx.steps.length,changes,uncertain:ctx.repairs>0,remaining,
+    allowance:account.limit-account.used,strict:options.strictReserve};
+  const {steps,proof}=reconsider(request,(horizon,limit)=>{
+    const budget={limit,expanded:0,exact:true,cut:false};
+    const steps=motionSearch(d,ctx.state,horizon,budget,false);
+    return {steps,expanded:budget.expanded,cut:budget.cut};
+  });
+  const charge=proof.expanded??0;
+  account.used+=charge;
+  stats.developed+=charge;stats.reviewCost+=charge;
+  stats.peak=Math.max(stats.peak,account.used);
+  stats.reviews++;
+  if(proof.cut)stats.reviewCuts++;
+  if(steps){
+    stats.replaced++;
+    stats.avoided+=changes;
+    ctx.steps=steps;
+    ctx.pending=[];
+    ctx.paid=0;ctx.method='established';
+  }
+  return proof;
 }
