@@ -34,6 +34,22 @@ test('HF can reach the requested pull target with all perimeter meetings disable
   );
   assert.equal(extra.perimeter_candidate, undefined);
 });
+test('The non-Festival HF advisors consider the original basin and route blockers', () => {
+  const cfg = resolveOptions({
+    strategy: 'hf',
+    nodes: 500,
+    mem: 256,
+    'no-meet': true,
+    'hf-pull-nodes': 100,
+    'hf-festival': false,
+  });
+  for (const [i, expected] of [106, 143].entries()) {
+    const w = new World(readGrid(boards[i].split('\n')));
+    const { stats, end } = finish(hf(w, cfg));
+    assert.equal(end, 'timeout');
+    assert.deepEqual([stats.extra.pull_nodes, stats.nodes, stats.stored], [100, 400, expected]);
+  }
+});
 test('An exact successor takes precedence over the other pending HF candidate', () => {
   let t = 0;
   const { extra, moves, pushes } = solve('hf', 13, {}, { mailClock: () => (t += 5) });
