@@ -60,7 +60,7 @@ export function trappedPull(g: Geometry, state: State, dist: Int32Array, limit: 
         for (let d = 0; d < w.degree; d++) {
           const q = w.next(p, d),
             x = w.next(q, d);
-          if (x >= 0 && !fixed[q] && !fixed[x] && dist[q]! >= 0) {
+          if (x >= 0 && !fixed[q] && (x === p || !fixed[x]) && dist[q]! >= 0) {
             fixed[p] = 0;
             changed = true;
             break;

@@ -24,8 +24,10 @@ export function pullFreeze(
       const d = forwardOrder ? w.degree - 1 - i : i;
       const q = w.next(p, d),
         r = w.next(q, d);
-      if (r < 0 || pending[q] || pending[r] || dist[q]! < 0) continue;
-      const block = (occ[q] ? check(q) : 0) || (occ[r] ? check(r) : 0);
+      // Opposite ports can connect the same two sites. The operator may
+      // arrive at the site that this load vacates in the same transfer.
+      if (r < 0 || pending[q] || (r !== p && pending[r]) || dist[q]! < 0) continue;
+      const block = (occ[q] ? check(q) : 0) || (r !== p && occ[r] ? check(r) : 0);
       if (!block) {
         mobile[p] = 1;
         result = 0;

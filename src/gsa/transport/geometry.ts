@@ -218,7 +218,7 @@ export class Locks {
             for (let d = 0; d < w.degree; d++) {
               const p = w.next(b, d),
                 q = w.next(p, d);
-              if (q < 0 || !flood.has(p) || used[q]) continue;
+              if (q < 0 || !flood.has(p) || (q !== b && used[q])) continue;
               used[b] = 0;
               changed = true;
               break;

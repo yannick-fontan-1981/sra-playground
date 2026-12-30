@@ -92,7 +92,7 @@ export function access(
       const fresh = i !== index && !before.has(stance);
       if (!vacated && (!fresh || (explorer && !record))) continue;
       const target = pull ? w.next(q, d) : q;
-      if (target < 0 || occ[target] || dist[q]! < 0) continue;
+      if (target < 0 || (target !== b && occ[target]) || dist[q]! < 0) continue;
       const k = b * w.degree + d;
       if (fresh) {
         explorer = true;
