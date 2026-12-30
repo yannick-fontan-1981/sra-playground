@@ -15762,3 +15762,31 @@ Les trois budgets représentent 671, 2 477 et 7 873 propositions. Espérance en 
 Même version 6a6e075c pour les deux essais. Temps CPU cumulés respectifs 3 901,89 et 3 981,256 secondes, 26 et 25 annulations, six redémarrages chacun. Aucune nouvelle résolution et respectivement un et cinq jeux perdus. Même les trois crédits qui suivent immédiatement un choix différent ne prouvent pas que ce choix était indispensable. Deux rejets.
 
 **Correction d'exécution du témoin.** Deux lancements U506y sans verdict. Un essai indépendant sur le groupe de développement a révélé une collision avec le préfixe réservé à l'effacement des différences entre leçons. Le répartiteur arrêtait le lancement avant le premier choix. L'identifiant de l'édition est renommé `unchangedrecipient`, les paramètres internes et la méthode de comparaison sont conservés. Un test vérifie désormais pour chaque édition qu'elle est transmise sans réécriture par les contrôles de l'enseignant. Sur DC22 exposé, cinq changements de décision et cinq effets visibles, zéro niveau en 27 gestes rejoués lorsque le classement suppose l'image inchangée. Aucune conclusion d'ensemble tirée de ce témoin local.
+
+<a id="changer-ce-qui-compte"></a>
+### U520 · Le même procédé avec les 207 modèles et les 207 principes historiques
+
+[Protocole](evidence/U520a-protocol.json) · [Descripteurs sans valeur littérale](../../src/gsa/factors/portable-assumptions.mjs) · [Épreuve](../../scripts/unified/recover-assumptions.mjs) · [Résultats pour toutes les profondeurs](evidence/U520b-reconstruction.json) · [Fiches, candidats et contrôles](evidence/U520b-reconstruction.json.gz) · [Tests](../../tests/unified/portable-assumptions.test.mjs)
+
+**Question sur le modèle.** À partir du premier exemple de chaque fiche, sans annoncer le second, quel changement d'hypothèse proposer et quelle conséquence conserver ? Application du partitionnement de U517 aux rôles des valeurs qui restent, disparaissent, apparaissent, se répètent ou sont partagées avec un autre terme. Entraînement séparé sur les modifications exactes des autres fiches ou sur leurs effets. Les 105 ensembles de donneurs excluent le pli, l'univers, les mêmes rôles dans les deux sens et les exercices partageant la même amorce. Il s'agit de 207 fiches et de **22 interprètes de modèles et 16 méthodes d'enquête** en commun.
+
+Les 10 607 propositions brutes de l'inventaire, toutes essayées pour délimiter l'espace et préparer les donneurs, contiennent le second effet dans 192 cas et la modification exacte dans 163. Cela donne deux limites pour ce générateur. 791 307 associations d'une proposition à un ensemble d'entraînement avant les divisions d'arbres. Pour chaque comparaison, le même budget de 2 524 évaluations de modifications, de une à seize par fiche selon l'épreuve U427. Quatre conséquences distinctes conservées au plus. Les 207 scores de référence ont été contrôlés un à un sur U427.
+
+| Ce qui gouverne le choix | Premier effet retrouvé | Effet parmi les quatre | Modification exacte conservée |
+| --- | ---: | ---: | ---: |
+| Fréquence des modifications sur les autres fiches | 74 | 127 | 72 |
+| Même génération, reclasser les effets après simulation | 60 | 133 | 72 |
+| Prévoir l'effet avant simulation, profondeur 1 | 74 | 125 | 70 |
+| Prévoir l'effet avant simulation, profondeur 5 | 46 | 115 | 44 |
+| Prévoir la modification exacte avant simulation, profondeur 5 | 63 | 129 | 71 |
+
+Le reclassement après simulation récupère douze effets et en perd six. Il récupère et perd onze modifications exactes. Il coûte 14 premiers choix nets. Il n'y a pas de supériorité générale des arbres. La variation du second exemple est une invention de l'auteur, parmi d'autres légitimes. L'examen mesure sa reconstruction. Elle n'est jamais fournie en objectif. Le programme tient même séparées les investigations qui retrouvent une conséquence et celles qui retrouvent son mécanisme.
+
+**Question sur le principe.** Pour chaque menu, transformer **chacun** de ses effets proposés en intention hypothétique à tour de rôle. Faire tourner l'ordre des possibilités en conservant l'intention, puis changer l'intention en conservant l'ordre. Le vérificateur peut ensuite se demander si le résultat historique figure dans les réponses. Dans le menu de référence, 196 fiches ont au moins deux effets différents, onze restent indécidables par ce contrôle.
+
+| Réponse de l'adaptateur employé par cette épreuve | Fiches | Méthodes |
+| --- | ---: | --- |
+| Suit le changement d'intention dans tous les ordres essayés | 114 | Réaffectation, régression, simulation, composition, vérification, robustesse, réservation, restauration, minimisation |
+| Suit l'ordre, reste indifférent à l'intention | 82 | Sondage, calibration, séparation, contraste, isolation, décomposition, révision |
+
+**Lacune de composition.** Une enquête peut fournir une différence parfaitement valide et ne donner aucune raison de la préférer à une autre. Dans ces sept adaptateurs, la question sur la suite est absente ou n'intervient pas dans le choix des témoins. Cela se lit aussi dans [l'interface de l'exercice](../../scripts/unified/widening-inquiry.mjs). Il serait faux d'en conclure que les 82 principes sont défectueux en partie ou qu'on les a corrigés en leur donnant le bon objectif. Le changement à tester est de faire générer les conditions possibles de l'action suivante par les modèles, puis de demander à l'enquête de séparer en priorité les explications qui ne permettent **aucune suite commune**. Quand poursuivre reste possible dans toutes les explications, on peut différer la question.

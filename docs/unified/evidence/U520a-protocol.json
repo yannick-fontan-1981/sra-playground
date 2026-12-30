@@ -1,0 +1,19 @@
+{
+  "phase": "U520",
+  "question": "Can the same operator that learned where to transport an edit and when to repeat a decision learn which assumption to change and which possible consequence to test across all historical HID pairs?",
+  "scope": "Exploratory comparison. U427 aggregate scores known. A preliminary scan of the full single-edit library found a missing historical outcome in 15 cases and a missing exact alteration in 44. These numbers are bounds for this catalogue only. The second experiment is an author proposal in a finite teaching problem. It is not the only valid generalisation and its recovery is not a game credit.",
+  "method": [
+    "Start from the entire U427 library of 207 historical pairs. Use its donor exclusion rules for each item: omit the universe, the entire exclusion cohort, the same role interfaces in either direction, and donors with the same opening on either side. Do not send a source code, case ID or expected result to any inference or ranking function. For the second experiment, make output and exact alteration available to scoring only, after generation.",
+    "Compare relative edit frequencies with reusable questions about what was preserved, gained, lost or shared. No absolute numeric literal, member name from a scene or occurrence index. Learn with the same conditional partitioner as U517 and U518, using the historical effect or the exact alteration of other cases as separate objectives. Keep at most min(16, input-only capacity) interpreter calls per item as in U427. Charge training and inspection of possible edits separately. Freeze scores before any effect is executed.",
+    "After simulation, keep no more than four distinct outcomes differing from the starting one. Compare the initial order with a second ranking using facts about invariants of the consequence. Evaluate both exact alteration and output. A demonstration of the same answer does not prove that the exact same mechanism was discovered. Report paired gains and losses. Include a complete menu as a ceiling only.",
+    "For every retained consequence in turn, treat it as a hypothetical objective for the associated reasoning method. Vary the order of the same menu without inserting the hidden answer, then change the hypothetical objective without changing the order. Which methods genuinely condition on a sought consequence? Distinguish a method suited to finding any investigation from one suited to obtaining a given result. Measure this sensitivity independently of agreement with the hidden exercise. Do not count dispatch, activation or synthetic results as native progress."
+  ],
+  "depths": [
+    1,
+    3,
+    5
+  ],
+  "minimum": 3,
+  "calls": 16,
+  "keep": 4
+}
