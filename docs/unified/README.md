@@ -18328,3 +18328,20 @@ Sur DIM6, 61/237 avec le fragment initial, 78/237 avec les parties communes, 210
 **Limite.** Avec le pilote complet, les trajectoires restent identiques. Sur 7 141 occasions, la nouvelle faculté observe 4 277 gestes de tiers et réduit ses hypothèses 46 fois. Sur 2 332 appels en l’absence de couverture, 2 019 n’ont pas de représentation exploitable et les autres ne produisent aucune offre. Sur les dix admissions seules, un seul besoin reste découvert en 4 231 occasions. Une autre politique de concurrence indépendante fait retenir 104 gestes et modifie huit parcours, conserve 80 niveaux, coûte 40 gestes supplémentaires. La différence de différences vaut −6 niveaux. Il y a recouvrement des services rendus, aucun gain indépendant démontré. L’expérience suivante laisse la modélisation former son besoin dès la première observation et se réviser sur les gestes d’autrui.
 
 **Reproduction.** Depuis les six couples révision et politique de `stagedArms`, `node scripts/unified/requested-couplings.mjs <dossier-essais> <sortie.json.gz> staged`. Les 20 tests sur les comparaisons de rôles, les conditions et les récepteurs passent. Les contrôles empêchent un changement de commande compté comme un gain ou une divergence entre les dix dossiers et leur inclusion dans les quarante.
+
+<a id="effets-u616"></a>
+### U616a–b · Quelles conséquences le mouvement a-t-il ailleurs ?
+
+Sur les mêmes 40 parcours ouverts que U615, 18 jeux fournissent 4 625 retours lisibles pour une localisation proposée, parmi 4 774 occasions. Un retour lisible ne garantit pas que le bon objet a été repéré. L’observateur décrit le voisinage relativement à la direction envisagée et au dernier événement mesuré. Il cherche parmi ses 32 derniers exemples des conditions expliquant les différences, avec au plus trois prémisses, des contre-exemples des deux côtés et un accord des explications les plus courtes. Toute prévision précède le retour. L’historique est local au niveau et au repère.
+
+| Effet demandé | Événements observés | Prévisions | Justes | Répéter le dernier | Majorité | Corrections / erreurs introduites face au dernier |
+|---|---:|---:|---:|---:|---:|---:|
+| Changement hors départ et arrivée | 2 355 | 1 135 | 1 016 | 840 | 764 | 248 / 72 |
+| Loin des deux emplacements | 1 631 | 673 | 599 | 586 | 552 | 56 / 43 |
+| Dans le prolongement du geste | 989 | 1 229 | 1 126 | 967 | 932 | 220 / 61 |
+
+Les questions se recouvrent. Les deux témoins sont mesurés sur les mêmes gestes que chaque prévision émise, y compris les absences prévues. La couverture n’est que de 24,5 %, 14,6 % et 26,6 % des 4 625 retours. Sur les 347 changements annoncés dans le prolongement, 279 sont effectivement visibles. Autoriser des conjonctions au lieu de termes isolés porte la couverture de cette question de 608 à 1 229. Les 621 prévisions qui mobilisent une conjonction comprennent 560 réponses justes. Le contexte spatial sans histoire suffit déjà à 1 122 réponses justes sur 1 223 prévisions, sur un ensemble différent.
+
+**Répartition.** Face au dernier résultat, le premier test progresse dans 11 jeux et recule dans un, le deuxième dans 7 contre 2, le troisième dans 9 contre 2. SS02 apporte à lui seul 79 des 176 corrections nettes du premier test et 73 des 159 du troisième. Les effets lointains restent fragiles. Un changement simultané peut aussi venir d’un compteur ou d’un déplacement de caméra. Aucun contrôle causal ni gain en jeu ne découle de cette relecture.
+
+**Reproduction.** [Descriptions datées](evidence/U616a-observed.json.gz) puis [prévisions et détail par univers](evidence/U616b-forecasts.json.gz). `node scripts/unified/contact-forecasts.mjs observe <captures-U596s> <descriptions.json.gz>` puis `node scripts/unified/contact-forecasts.mjs grade <descriptions.json.gz> <prévisions.json.gz>`. Les 16 tests sur la lecture, l’inférence et le porteur passent, dont la réfutation d’une règle, le maintien de l’information avant retour et la rupture de l’historique.
