@@ -15055,3 +15055,38 @@ Cette reconstitution s'appuie sur le [dossier HID](distillation/decisions/DC22.j
 6. **Mesurer le transfert après gel.** Le développement utilise les situations construites et les parcours admis. Les analogies excluent les variantes apparentées du cas évalué. Les résultats masqués ne servent qu'à compter les gains, coûts et pertes. Pour un nouveau succès intégral vérifier l'absence de conditions propres au jeu, le rejeu, l'attribution et la non-régression avant admission HID. DC22 reste exclu. L'absence de victoire ne donne aucun droit d'inspection supplémentaire.
 
 **La limite actuelle.** Le [test de 545 préparations](#atteindre-la-condition) en réalise 129 et n'établit aucun gain avec la condition annoncée. [Dans 1 542 essais](#effet-sur-la-suite), chaque action de la suite reste active alors que l'issue a changé. [La sélection des préparations](#rejeu-des-preparations) a coûté un ou deux niveaux lorsqu'elle a agi. L'effort suivant vise donc à apprendre quelle distinction doit être conservée pour une suite et sous quelle circonstance il faut même inverser une préférence apprise. Le critère de promotion reste le progrès autonome sans perte.
+
+<a id="condition-du-classement"></a>
+### U483–U484 · Quelle circonstance devrait inverser une préférence ?
+
+[Protocole U483](evidence/U483a-protocol.json) · [Opérateur](../../src/gsa/factors/context-preference.mjs) · [Expérience](../../scripts/unified/compare-contexts.mjs) · [Scores](evidence/U483b-ordering.json) · [Calculs](evidence/U483b-ordering.json.gz) · [Plan de contrôle](evidence/U484a-protocol.json) · [Permutation](../../scripts/unified/swap-contexts.mjs) · [Résultats](evidence/U484b-permutations.json) · [Tirages](evidence/U484b-permutations.json.gz)
+
+**Élargir le principe de choix.** Une propriété commune à tous les moyens d'un menu n'en distingue aucun. Elle pourrait pourtant indiquer quand il faut rechercher une autre propriété et quand il faut l'éviter. En apprentissage, pour les préparations de chaque préfixe testé, comparer les fréquences de chaque propriété entre les réussites et les échecs à suite égale. Puis se demander quelle circonstance commune prédit le sens de cette préférence à travers les situations. Comparer les prédictions avec et sans cette circonstance en retirant tour à tour chaque univers d'apprentissage. Un univers dispose au total d'une voix par distinction. Les partitions identiques, même inversées, ne donnent droit qu'à un essai de sélection.
+
+**Deux réglages.** Accepter le meilleur gain de log-vraisemblance strictement positif, ou exiger en plus qu'il dépasse le logarithme du nombre de partitions distinctes testées pour la règle. Chaque branche demande au moins trois sources. Si la nouvelle préférence s'oppose à la première, comparer l'abstention locale à l'inversion du signe à poids inchangé et au nouvel ajustement des poids.
+
+**Mesure.** Même corpus [U452–U453](#moyens-interchangeables), 400 situations issues des 60 parcours admis, cinq plis U28, variantes apparentées écartées. Les 400 positions sont conservées. La suite est fournie à l'examinateur. Seulement 254 menus contiennent une solution pour cette suite. Un point est la réussite d'un choix, divisé entre les ex æquo. Les colonnes de droite bénéficient de la première image obtenue après chaque moyen admissible. Les essais ont été payés dans le laboratoire. Usages distincts avant et après essai. Contrôle de la reconstruction des choix parents et du choix après inversion de l'ordre des menus et des sources. 199 tests ciblés réussis.
+
+| Classement | Avant essai | Gains / pertes sur le parent | Après essai | Gains / pertes sur le parent |
+| --- | ---: | ---: | ---: | ---: |
+| Répéter le début de la suite | 113,125 | 40,625 / 41 | 113,41 | 44,14 / 65,23 |
+| Parent avec projection du trajet | 113,5 | — | 134,5 | — |
+| Suspendre, libre | 117,5 | 11 / 7 | 140 | 8 / 2,5 |
+| Inverser, libre | 120,5 | 19 / 12 | 144 | 14 / 4,5 |
+| Réestimer, libre | 118,25 | 17,75 / 13 | 140 | 15 / 9,5 |
+| Suspendre, pénalisé | 115,5 | 2 / 0 | 135,5 | 1 / 0 |
+| Inverser, pénalisé | 116,5 | 3 / 0 | 138,5 | 4 / 0 |
+| Réestimer, pénalisé | 117,25 | 4,75 / 1 | 137 | 4 / 1,5 |
+
+**Effet propre de l'inversion.** Avec pénalité, inverser au lieu de seulement suspendre apporte 1 point avant et 3 après, aucune perte face à la suspension. Sans pénalité, l'inversion avant essai donne un changement net de −1, 0, −2, +9 et +1 selon le pli. Après essai, +3, +1, +4, +2 et −0,5. La comparaison à la seule relation au premier geste après essai donne 138,5 contre 138 pour le bras pénalisé, avec 18 points gagnés et 17,5 perdus. Les zéros de la table concernent donc la comparaison au parent seulement.
+
+**Contrôle de la condition.** Garder les options, leur description et les poids intacts. Échanger uniquement les réponses aux questions communes. Le tableau donne l'espérance exacte des échanges possibles avec conservation des points fixes et, entre parenthèses, le nombre de permutations sur 1 024 atteignant au moins le résultat effectif. Les groupes de test restent séparés. Le contrôle assorti préserve la longueur de la suite et les types de commandes proposés.
+
+| Inversion | Contexte réel | Dans le pli | À menu et longueur comparables | Dans le même univers |
+| --- | ---: | ---: | ---: | ---: |
+| Avant, libre | 120,50 | 114,69 (45) | 122,77 (851) | 119,42 (315) |
+| Avant, pénalisé | 116,50 | 114,77 (87) | 115,98 (282) | 116,08 (232) |
+| Après, libre | 144,00 | 131,36 (0) | 140,19 (105) | 140,22 (71) |
+| Après, pénalisé | 138,50 | 135,07 (8) | 137,23 (237) | 137,38 (321) |
+
+**Décision.** Ne pas confondre un mécanisme utile globalement et l'identification d'une bonne condition locale. Avant le premier essai, l'avantage tombe ou s'inverse une fois le type de tâche préservé. Après observation il reste un signal à vérifier. En réglage libre, retirer la seule condition « toutes les préparations changent l'image » améliore le total de trois points. Les effets de chaque retrait se recouvrent. Ces comparaisons restent exploratoires et dépendantes. Aucune promotion. La prochaine question porte sur le moyen de décider quelle observation acheter, puis d'en tenir compte au moment utile sans recevoir la suite.
