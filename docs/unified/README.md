@@ -15631,3 +15631,26 @@ Sur 194 questions avant le premier niveau gagné, le lecteur local seul est à 5
 Sur la dernière ligne, l'identité des relations apporte 42,5 points et en perd 23,5 dans les corrections par rapport au choix initial. 16 univers progressent et 11 reculent. Le gain net reste de 13 en retirant le meilleur univers. Mais les deux dernières lignes nécessitent **de connaître aussi la réponse adverse** pour constituer le groupe. La seule observation réellement disponible au moment de choisir ne donne pas ce droit. Les 110 points de U500 ne prouvent donc pas qu'un moteur sait utiliser les relations mieux qu'un indicateur grossier dans un monde inconnu.
 
 **Conséquence pour l'enrichissement du raisonnement.** Après avoir inventé une nouvelle règle, inventer aussi une raison plus simple de son succès. Conserver l'information qui suffit à cette explication concurrente en supprimant le reste. Repérer la condition exacte sous laquelle la règle plus riche reprend l'avantage. Si cette condition est invisible au moment de décider, elle devient elle-même l'objet d'une enquête, à prévoir ou à produire par une expérience accessible. Sans cela le bénéfice reste entre les mains de l'examinateur.
+
+<a id="predire-un-effet-conjoint"></a>
+### U514 · Où apparaîtrait un effet que ni A ni B ne produisent seuls ?
+
+[Protocole exploratoire](evidence/U514a-protocol.json) · [Reconstitution](../../scripts/unified/recover-order-views.mjs) · [Empreintes](evidence/U514b-fixtures.json) · [Invention](../../src/gsa/factors/emerging-sites.mjs) · [Comparaison](../../scripts/unified/predict-sites.mjs) · [Bilan](evidence/U514c-sites.json) · [Détail](evidence/U514c-sites.json.gz) · [Tests](../../tests/unified/emerging-sites.test.mjs)
+
+**Élargissement proposé.** À chaque composition, ajouter l'hypothèse que A change le référentiel d'un effet de B. Si A déplace un participant, transporter les changements de B avec lui. Essayer également ce que chacune des deux seules commandes changerait en étant répétée, le déplacement commun d'un même participant, le croisement de lignes et de colonnes, une prolongation à travers les régions modifiées. Même traitement pour les deux sens. Partir de trois observations publiques, le départ et chaque réponse séparée au même départ. Les deux résultats combinés restent indisponibles pendant cette construction.
+
+**Qu'est-ce qui mérite une prévision ?** Nouvelle exécution de U509, 47 266 gestes comptés, mêmes images et animations contrôlées par empreinte, mêmes coûts. Dans 977 exercices des parcours admis les quatre transitions ont un effet visible et on reste au même niveau. Pour **501 des 624** ordres dont l'inversion perd le crédit de la suite, il existe une position inchangée par les deux gestes isolés mais différente selon l'ordre. Pour 77 autres le changement hors des deux effets est entièrement commun aux deux ordres. Parmi les 353 inversions qui conservent le crédit, 65 ont la différence recherchée. Sur les 32 univers où l'on trouve les deux issues, la proportion est supérieure dans 17, inférieure dans cinq, égale dans dix. Écart moyen à poids égal de +28,3 points. L'écart des taux globaux est en partie un effet de composition, notamment du nombre de déplacements et de clics dans chaque groupe.
+
+| Hypothèse sur les deux sens | Cas où elle propose | Cas où elle touche sur 566 | Cas où elle couvre toutes les positions visées | Positions proposées | Positions exactes | Espérance uniforme à taille égale |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Déplacer chaque modification de l'autre commande | 764 | 343 | 141 | 89 964 | 4 580 | 672 |
+| Restreindre au voisinage du participant déplacé | 673 | 301 | 120 | 31 267 | 3 226 | 268 |
+| Additionner les deux mouvements du même participant | 381 | 133 | 3 | 5 067 | 562 | 21 |
+| Prolonger chaque mouvement isolé | 745 | 76 | 5 | 24 832 | 2 323 | 282 |
+| Croiser rangées et colonnes | 950 | 318 | 158 | 189 950 | 4 846 | 1 712 |
+| Prolonger les régions alignées | 582 | 82 | 17 | 41 256 | 1 263 | 355 |
+| Prolonger dans toutes les directions | 911 | 159 | 24 | 187 555 | 3 011 | 1 787 |
+
+Les positions communes aux deux réponses combinées comptent parmi les erreurs. La couverture intégrale autorise des positions superflues. L'espérance uniforme est calculée dans les seules positions éligibles de chaque scène. La restriction de voisinage vise juste à **10,3 %** sur les positions proposées. Hors des paires de déplacements, elle touche encore 120 cas sur 222. Sur les 2 694 positions qu'elle trouve dans un sens unique et où seul un des ordres produit le changement, elle anticipe le bon sens 2 211 fois. Ce sous-ensemble est défini après l'expérience. Les positions d'un même objet sont fortement dépendantes.
+
+**Limites.** Un troisième emplacement peut appartenir au même mobile ou à une animation. Un tirage uniforme est un témoin trop faible pour attribuer le résultat à la direction du déplacement. Les deux réponses simples sont déjà connues et la démonstration fournit les deux candidats. Aucune victoire ni prédiction du meilleur ordre avant enquête ne se déduit de cette association.
