@@ -13,6 +13,13 @@ const signal=(code:string,name:string,description:string):PlaygroundEntry=>({
 });
 export const EXPERIMENTAL_GAMES: readonly PlaygroundEntry[] = [
   {
+    code: 'PICO', id: 'pico-v1', name: 'PicoKosmos', group: 'experimental',
+    family: 'sokoban', levels: 20, availability: 'playable',
+    description: 'Twenty original Sokoban puzzles by Aymeric du Peloux · http://membres.lycos.fr/nabokos',
+    sourcePath: 'src/games/pico/backend.ts',
+    sourceUrl: SOURCE_REPOSITORY + '/blob/feat/gsa-world-models/src/games/pico/backend.ts',
+  },
+  {
     code: 'HDDM', id: 'hddm-v1', name: 'Handles & Dimensions', group: 'experimental',
     family: 'dimensions', levels: 8, availability: 'playable',
     description: 'Eight puzzles combining directional handles, shared loads, pressure plates and exchanges.',
