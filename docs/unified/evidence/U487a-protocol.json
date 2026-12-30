@@ -1,0 +1,14 @@
+{
+  "phase": "U487",
+  "question": "If two rival laws always agree even after changing a common parameter, do two jointly varied common assumptions expose a real disagreement? How does a contrary observation alter the test chosen by the principle?",
+  "source": "U473 closed domains. Test only the 1245 still indistinguishable pairs of rules after varying one shared parameter at any enumerated input. Preserve the other 1004 successes. This is a symbolic study, separate from the native examiner.",
+  "limits": {
+    "edits": 5,
+    "inputs": 512
+  },
+  "method": [
+    "Take the existing shared reversible edits of the two laws. Admit different, non-overlapping paths. Each operation must also be generated after the other under BOTH laws, with exactly the same local edit and result in either order. Keep the initial disagreement intact. Verify the unmodified laws and both single edits at the same input. Missing readings do not qualify.",
+    "Enumerate all admitted pairs on all closed inputs until the first contrast per path pair. Count tests needing a new input, disjoint top-level operands, observations silent under one branch, unique pairs of laws with no anchor, and newly served subjects. Compute an example in which changing any one of the three coordinates alone or any two does not suffice. Prefer a witnessed contrast requiring both a clear input and two parameter changes. No claim about unlimited closure.",
+    "Use the subject's own inquiry method to check the selected test. Require the same preference under independent proposal reordering when there is one possible intervention, explicit budget refusal, correct handling of both possible answers, abstention on missing evidence and rejection or suspension when neither answer fits. Verify the outcome of every retained contrast. Count the 207 historical recipients separately. Distinguish a paired logical test from a realizable physical action."
+  ]
+}

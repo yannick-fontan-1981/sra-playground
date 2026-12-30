@@ -15103,3 +15103,36 @@ Cette reconstitution s'appuie sur le [dossier HID](distillation/decisions/DC22.j
 **Déclenchement.** Après deux essais sans changement au cours d'un choix ordinaire de clic ou à l'épuisement du choix, reprendre le dernier repère actif et retirer les commandes déjà essayées. Une seule relance payée tant que l'image reste inchangée. Un retour ou une fin de niveau invalide cette liaison temporelle en conservant les exemples. Une variante permet d'anticiper le choix si les deux raisonnements proposent le même premier point admissible. Les deux raisonnements ont des données en commun. Leur accord ne constitue pas une preuve d'indépendance.
 
 Les variantes `effectoperand`, `inputoperand`, `jointoperand`, `earlyoperand` et `mixedoperand` isolent respectivement effet, commande, accord, accord anticipé et combinaison de l'accord anticipé avec la relance par effet. `studyoperand` observe. U447z reste la référence. 216 tests ciblés réussis. DC22 exposé conserve ses 6 niveaux en 524 gestes dans le contrôle `mixedoperand`, tous les gestes vérifiés au rejeu natif. 24 consultations, aucun accord, une intervention sans réaction visible et aucun crédit apporté. La sélection de l'emplacement et l'efficacité du geste restent à qualifier séparément.
+
+<a id="difference-effacee"></a>
+### U487 · Une différence peut être empêchée, effacée et recréée
+
+[Protocole](evidence/U487a-protocol.json) · [Opération](../../src/gsa/factors/joint-conditions.mjs) · [Examinateur](../../scripts/unified/joint-conditions.mjs) · [Résultats](evidence/U487b-joint.json) · [Témoins](evidence/U487b-joint.json.gz) · [Tests](../../tests/unified/joint-conditions.test.mjs)
+
+**Règle d'enrichissement pour le concepteur.** Partir du point où deux règles divergent. Remonter à ce qui doit être présent pour qu'elles donnent une réponse différente. Puis redescendre le long des opérations suivantes. À chaque étape vérifier ce qui pourrait éliminer la différence ou fournir le même résultat indépendamment de la cause recherchée. Une intervention qui supprime une seule de ces causes de confusion peut parfaitement avoir un effet apparent nul. Il faut envisager de les supprimer simultanément. Appliquer le même contrôle à un mécanisme de décision. Une distinction peut être supprimée par un filtre de candidature ou son effet sur le résultat peut être recréé par un autre raisonnement.
+
+**Exemple calculé W058.** Deux premières étapes diffèrent sur la conservation d'un objet 3. Les deux apportent 2. La seconde étape ordinaire élimine 3 puis le fournit systématiquement. Si on lui interdit seulement de le fournir, elle continue de le perdre. Si elle le garde mais continue de le fournir, l'inventaire final l'inclut toujours. Modifier les deux ne suffit même pas si l'objet manque au départ.
+
+| Situation expérimentale avec 1 et 3 au départ | Première loi perd 3 | Première loi conserve 3 |
+| --- | --- | --- |
+| Étape suivante inchangée | 2, 3 | 2, 3 |
+| Elle préserve 3 | 2, 3 | 2, 3 |
+| Elle cesse de fournir 3 | 2 | 2 |
+| Elle préserve 3 et cesse de le fournir | 2 | 2, 3 |
+
+Les quatre témoins avec 0 et 1 au départ laissent les lois d'accord. L'expérience nécessite ici trois changements coordonnés. Les nombres représentent des éléments d'un ensemble symbolique, sans correspondance imposée avec un jeu.
+
+**Population et précautions.** Reprendre les 1 245 oppositions de U473 encore indiscernables après modification simple d'une condition sur tous les points du domaine clos considéré. Exiger deux modifications de sous-termes disjoints. Chacune doit aussi être engendrée après l'autre dans chacune des deux hypothèses avec le même résultat dans les deux ordres et retour exact. À entrée égale, vérifier que les lois d'origine et chaque changement isolé produisent une réponse lisible et identique entre rivales. Pour chaque contraste retenu, le principe associé reçoit une seule possibilité discriminante au milieu de contrôles indisponibles. L'essai vérifie son acceptation, le refus sous budget réduit et la révision sous chacune des réponses, une absence de mesure et une observation imprévue. Ce contrôle ne mesure pas la sélection entre plusieurs bonnes questions.
+
+| Décompte | 207 premiers couples | 226 actuels |
+| --- | ---: | ---: |
+| Oppositions reprises | 1 198 | 1 245 |
+| Paires de changements admissibles | 123 564 | 124 913 |
+| Évaluations des deux lois pendant la recherche | 6 978 104 | 7 014 088 |
+| Oppositions nouvellement distinguées | 95 | 95 |
+| Dont un changement d'entrée est nécessaire dans cette recherche | 28 | 28 |
+| Oppositions sans distinction à ce stade | 1 103 | 1 150 |
+
+Sur les 226, 842 oppositions possèdent au moins deux changements communs et 596 admettent au moins une paire recevable. 1 505 paires révèlent un contraste réparti sur **95 oppositions**, dont 67 à l'entrée initiale. Un témoin à trois changements existe pour 52 oppositions, dont 24 ont aussi un autre moyen à l'entrée initiale. Au total 74 couples de lois distincts après dédoublonnage littéral et inversion, 33 destinataires, 13 méthodes de questionnement et cinq familles de fonctions. Les deux modifications portent toujours sur des constituants distincts d'un même champ de premier niveau. Aucune nouvelle fiche entièrement privée de test ne reçoit ici son premier test.
+
+**Interprétation.** Avec les 1 004 contrastes précédents, on distingue 1 099 oppositions sur 2 249 dans ce domaine. L'algorithme a ici énuméré les paires. Le raisonnement sur la disparition d'une différence est tiré de cette expérience. Il reste à mesurer s'il peut guider la recherche plus économiquement, puis à trouver des opérations réellement disponibles pour produire ces circonstances. Aucune victoire imputée à ces calculs.
