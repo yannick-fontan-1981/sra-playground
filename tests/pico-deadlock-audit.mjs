@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { World } from '../src/gsa/transport/world.ts';
+import { World, replay } from '../src/gsa/transport/world.ts';
+import { closedRoot, searchGraph } from '../src/gsa/transport/observed.ts';
 import { readGrid } from '../src/gsa/transport/collection.ts';
 import { assignment } from '../src/gsa/transport/distances.ts';
 import { Geometry } from '../src/gsa/transport/geometry.ts';
@@ -180,3 +181,31 @@ for (const pull of [false, true])
       assert.ok(audited > 100 && branches > 100 && dead > 100, JSON.stringify({ audited, branches, dead }));
     },
   );
+
+test('Two ports to one neighbour can reverse a load on an apparently empty leaf', async () => {
+  // Push left, swap over a second pair of ports and push right. The
+  // operator could not get behind the load without visiting station 0.
+  const problem = {
+    edges: [
+      [-1, 1, 1, 1],
+      [0, 2, 0, 0],
+      [1, -1, -1, -1],
+    ],
+    opposite: [1, 0, 3, 2],
+    goals: [2],
+    start: { player: 2, boxes: [1] },
+  };
+  assert.ok(replay(problem, [1, 3, 2])?.solved);
+  for (const close of [false, true]) {
+    const w = new World(problem, close);
+    assert.equal(closedRoot(w, 32), undefined);
+    for (const strategy of ['full', 'reverse', 'fa2', 'all']) {
+      const result = await searchGraph(problem, 3, {
+        settings: { strategy, nodes: 1024, 'close-holes': close },
+      });
+      assert.ok(result?.moves, JSON.stringify({ strategy, result }));
+      assert.equal(result.moves.length, 3);
+      assert.ok(replay(problem, result.moves)?.solved);
+    }
+  }
+});
