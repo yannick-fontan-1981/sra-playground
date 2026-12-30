@@ -1,3 +1,4 @@
+import type { SearchTrace } from './search-trace.ts';
 import type { Journal } from './contacts.ts';
 import type { RelayObserver } from './relay-observer.ts';
 import { LocalVerdicts } from './local-verdicts.ts';
@@ -9,6 +10,7 @@ import type { Engine, Resolved } from './options.ts';
 export interface Trial {
   log?: (line: string) => void;
   observer?: RelayObserver;
+  trace?: SearchTrace;
   contacts?: Journal;
   original?: World;
   prefix?: Shift[];
@@ -235,10 +237,10 @@ export class Run {
     this.ending = end;
     const s = this.stats;
     s.ms = Math.trunc(performance.now() - this.started);
-    if (route) {
-      s.best_h = 0;
-      s.best_packed = this.w.goals.length;
-    }
+    // Packed is the largest value on a selected node. Phases may outnumber
+    // goals, and a winning successor may never have been selected itself.
+    if (route) s.best_h = 0;
+    s.best_packed ??= -1;
     return { end, stats: s, ...(route ? { route } : this.best ? { best: this.best } : {}) };
   }
 }

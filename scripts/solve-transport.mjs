@@ -53,6 +53,13 @@ async function main(args) {
     return 0;
   }
   const { values, rest } = readOptions(args);
+  const env = process.env;
+  if (env.SOKSOLV_COMPACT === '0') values.compact ??= false;
+  if (env.SOKSOLV_CLOSE_HOLES === '0') values['close-holes'] ??= false;
+  if (env.SOKSOLV_EXACT_REACH === '1') values['exact-reach'] ??= true;
+  if (env.SOKSOLV_DIAG_DEAD)
+    values['diag-dead'] ??=
+      { all: 'true', 1: 'true', 0: 'false' }[env.SOKSOLV_DIAG_DEAD] ?? env.SOKSOLV_DIAG_DEAD;
   const cfg = resolveOptions(values);
   const [file, number = '1'] = rest;
   if (!file || rest.length > 2) throw Error('Expected FILE.xsb [1-based index], following the options');
@@ -83,7 +90,30 @@ async function main(args) {
     return 0;
   }
   const data = prepareFiles(w, cfg, files);
-  const report = fileReporter(w, cfg, files, data);
+  if (cfg['fx-trace']) files.write(cfg['fx-trace'], '');
+  if (env.P4WIT) (data.inspection ??= {}).witness = true;
+  const oracle = env.SOKSOLV_SOLUTION?.trim();
+  if (oracle) {
+    const commands = decodeRoute(w.problem, oracle, w.solved(w.start.boxes));
+    if (!commands) throw Error('Invalid diagnostic solution');
+    (data.inspection ??= {}).oracle = commands;
+  }
+  const handle = fileReporter(w, cfg, files, data);
+  const seen = new Map();
+  function report(type, value) {
+    if (type !== 'oracle') return handle(type, value);
+    for (const row of value) {
+      const prior = seen.get(row.lane);
+      if (!prior) seen.set(row.lane, row);
+      else {
+        prior.Min = Math.min(prior.Min, row.Min);
+        prior.Max = Math.max(prior.Max, row.Max);
+        if (!prior.Hits) prior.first_hit_s = row.first_hit_s;
+        prior.Hits += row.Hits;
+        prior.stored_probed += row.stored_probed;
+      }
+    }
+  }
   const { worker, flush } = pool(cfg);
   if (cfg.memtrace) files.write(cfg.memtrace, '');
   const started = performance.now();
@@ -101,6 +131,14 @@ async function main(args) {
   } finally {
     await flush();
   }
+  if (oracle)
+    files.log(
+      'SOLORACLE ' +
+        JSON.stringify({
+          solution_pushes: oracle.match(/[UDLR]/g)?.length ?? 0,
+          lanes: [...seen.values()].sort((a, b) => a.lane.localeCompare(b.lane)),
+        }),
+    );
   const json = describe(level, w, result, performance.now() - started, process.resourceUsage().maxRSS * 1024);
   console.log(JSON.stringify(json, null, 2));
   return json.solved ? 0 : 1;
