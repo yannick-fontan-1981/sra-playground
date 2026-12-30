@@ -16328,3 +16328,22 @@ Rejouer DC22 jusqu'au premier contre-exemple dans le plan de U546b. Après 510 g
 **Résultat natif.** Dans le deuxième examen les dix-neuf destinations théoriques correspondent à huit cas sans contact, huit à deux parties et trois à trois parties. Aucun cas à une partie qui séparerait certaines règles. Avant tout essai, fixer le plus court représentant de chaque couverture. Trois trajets de un, un et deux gestes confirment respectivement la priorité du mobile pour trois parties, l'autre priorité pour deux et la disparition du contact. Le troisième trajet n'observe plus la relation. Vérifier à chaque étape que l'immobilité ne rend pas aussi bien compte de l'image. Les quatre annulations rétablissent à chaque fois la vue publique attendue. La fin du parcours initial fonctionne encore. Coût total de 532 gestes, dont 524 pour la référence et huit pour les essais avec retour. **Aucune des 28 règles n'est éliminée.** Les dix-neuf positions ont été calculées, trois trajets ont été essayés. Aucune conclusion sur toutes les commandes possibles du jeu.
 
 **Diagnostic.** Le budget restant était de 93 gestes. Ajouter uniquement de la profondeur à ces déplacements, en gardant la même paire de rôles et la même géométrie, ne peut pas produire ce contraste. Même la borne optimiste sur tous les décalages entiers est nulle. C'est une raison mesurable d'élargir le raisonnement sur ce qui peut participer à l'observation ou sur ce qui change la géométrie, avant d'augmenter le budget. Si un participant supplémentaire est nécessaire à l'expérience, son éventuelle influence doit devenir elle-même une hypothèse concurrente.
+
+<a id="repeter-causalement"></a>
+## U519b · Une démonstration indique-t-elle le geste nécessaire ?
+
+[Plan de comparaison U518](#quand-repeter) · [Protocole fixé avant les essais](evidence/U519a-protocol.json) · [Interventions](../../scripts/unified/extra-repetition.mjs) · [Bilan](evidence/U519b-repetitions.json) et [détail des 1 488 essais](evidence/U519b-repetitions.json.gz)
+
+**Le verdict s'inverse.** Dans U518, prévoir le déplacement suivant pour décider de répéter un geste améliorait de 352 le nombre d'accords avec la démonstration. Sur les 1 488 désaccords avec la lecture de la dernière réaction, la règle avec anticipation suit 920 fois le professeur contre 568. Si la démonstration emploie un geste deux fois, essayer de supprimer la seconde exécution. Sinon, en insérer une. Reprendre la suite identique jusqu'à la fin du niveau. **Deux décisions opposées peuvent être également bonnes.** Lorsque les deux gestes possibles préservent la fin, ils ne départagent plus les deux règles.
+
+| Intervention dans les 30 univers concernés | Comparaisons entièrement exécutées | Les deux réussissent | Avantage à la prévision | Avantage à la réaction seule | Solde |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Omettre la répétition | 533 | 11 | 280 | 242 | +38 |
+| Ajouter une répétition | 934 | 596 | 118 | 220 | −102 |
+| Ensemble | 1 467 | 607 | 398 | 462 | **−64** |
+
+La prévision aide dans huit univers et nuit dans seize. Avec les dix-neuf dépassements de budget comptés comme pertes de l'alternative, le solde passe à −67. Deux autres suites incluent une opération de retour, exclues des deux décomptes. Sur les 540 essais qui retrouvent une observation publique du parcours en cours, huit s'en séparent ensuite. Une vue identique ne suffit donc pas à certifier que deux suites sont identiques. Cela ne permet pas d'identifier ce qui est resté différent.
+
+**Ce qu'il faut distiller.** Une répétition peut être indispensable, acceptable ou nuisible à la suite. Les choix observés n'ont pas tous la même force comme exemples de ce qu'il faudrait faire. Un échec en poursuivant les mêmes commandes prouve seulement que cette suite précise a perdu sa validité dans le budget retenu. Un agent capable de changer de plan pourrait récupérer. Ces essais avec suite fournie étudient les conséquences d'une seule alternative. Ils ne représentent pas 1 467 parties autonomes.
+
+Coût de laboratoire, 361 836 commandes publiques dont 291 670 reprises de préfixes, 52 667 gestes d'essai, 8 648 tentatives de retour dont 8 140 réussies par annulation. Le reste concerne les parcours de référence. Il a fallu rétablir 1 128 fois le contexte par rejeu du début. Le contrôle vérifie chaque état du parcours de départ après le retour. Le résultat de ce long essai n'était pas disponible pour l'entraînement des variantes U527.
