@@ -1,3 +1,4 @@
+import { BlockerIndex } from './blockers.ts';
 import { Walk, type World } from './world.ts';
 import { Sides, relaxedDistances, exactDistances } from './distances.ts';
 
@@ -203,7 +204,11 @@ export class Hotspots {
   private readonly exact: boolean;
   private readonly skipGoals: boolean;
   private readonly base: Int32Array[];
+  private index?: BlockerIndex;
   private readonly rows = new Map<number, Uint8Array>();
+  get bytes() {
+    return this.rows.size * this.w.size + (this.index?.bytes ?? 0);
+  }
   constructor(w: World, pull: boolean, aware = false, goalFree = false, base?: Int32Array[]) {
     this.w = w;
     this.pull = pull;
@@ -219,21 +224,21 @@ export class Hotspots {
   row(p: number) {
     const old = this.rows.get(p);
     if (old) return old;
-    const w = this.w,
-      out = new Uint8Array(w.size);
+    const w = this.w;
+    if (!this.exact) {
+      this.index ??= new BlockerIndex(w, this.pull, this.base);
+      const row = this.index.row(p, this.skipGoals);
+      this.rows.set(p, row);
+      return row;
+    }
+    const out = new Uint8Array(w.size);
     if (!this.skipGoals || !w.goal[p]) {
-      const block = w.mask([p]),
-        sides = this.exact ? new Sides(w, [p]) : undefined;
+      const sides = new Sides(w, [p]);
       for (const [j, g] of w.goals.entries()) {
         const base = this.base[j]!;
-        const d =
-          g === p
-            ? undefined
-            : sides
-              ? exactDistances(w, [g], !this.pull, undefined, sides)
-              : relaxedDistances(w, [g], !this.pull, block);
+        const d = exactDistances(w, [g], !this.pull, undefined, sides);
         for (const x of w.cells)
-          if (x !== p && (!this.skipGoals || !w.goal[x]) && base[x]! >= 0 && (!d || d[x]! < 0)) out[x] = 1;
+          if (x !== p && (!this.skipGoals || !w.goal[x]) && base[x]! >= 0 && d[x]! < 0) out[x] = 1;
       }
     }
     this.rows.set(p, out);

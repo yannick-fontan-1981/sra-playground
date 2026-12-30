@@ -157,6 +157,7 @@ export function* eventSearch(w: World, cfg: Resolved, t: EventTrial = {}): Sessi
     active * 368 +
     cells.list.length * 256 +
     policy.checks.local.bytes +
+    policy.hot.bytes +
     policy.checks.zones.bytes +
     w.size * 512;
   function expose(node: Head, offset = 0, seen?: Uint8Array) {
