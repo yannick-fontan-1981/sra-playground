@@ -58,6 +58,14 @@ export class Records {
   player(id: number) {
     return this.page(id)[this.pos(id)]!;
   }
+  /** The caller has already established a lower path cost or guarded
+   * against cycles. Updating a predecessor leaves the key immutable. */
+  relink(id: number, parent: number, action: Shift) {
+    const p = this.page(id),
+      at = this.pos(id);
+    p[at + 1] = parent + 1;
+    p[at + 2] = action.from * this.degree + action.dir;
+  }
   parent(id: number) {
     return this.page(id)[this.pos(id) + 1]! - 1;
   }
