@@ -1,0 +1,121 @@
+{
+  "phase": "U478",
+  "question": "Can another model supply an actual change of context, or has the design of the experiment simply assumed that the common condition is free?",
+  "scope": "U473 closed questions only. Each earlier contract is tried as a possible producer. No game data. Roles below are explicit hypotheses about the meaning of parameters and must compete against shuffled roles. Reuse each source's two observed symbolic anchors and generated alternatives. No recoding of output values to make a match.",
+  "methods": [
+    "For every U473 closed question enumerate the same accepted edits. Keep whole operands at their semantic width even when only one element changed. Require compatible port format and exact old and new values from a different producer under a fixed source law. The value cannot be synthesized by splicing two incompatible clauses. Treat unknowns as unknown and never infer that a symbolic input can be supplied in play.",
+    "Distinguish a source law and origin from the two admitted sample anchors, a sample law with other input, and a speculative variant. Count single-model producer witnesses, not combinations of arbitrary local symbol names. Require a source with an admissible input to explain a change in the receiver's input as well as the change of context in the stricter arm. Reject a second producer identical to either the first or the receiver.",
+    "Contrast untyped evidence, a declared role, and all nontrivial cyclic shifts of producer role names at identical inputs and outputs. Count the effect of the labels separately. Verify a proposed path with the recipient method including reservation, missing answers and both outcomes. Count changes whose recipient predictions differ for the resulting value, by formula and source type. Report independent projections and conventionalized roles cautiously."
+  ],
+  "fields": {
+    "path.targets": [
+      "goal",
+      "set",
+      0
+    ],
+    "path.edges": [
+      "access",
+      "tuple",
+      1
+    ],
+    "reach.edges": [
+      "access",
+      "tuple",
+      1
+    ],
+    "reach.blocked": [
+      "access",
+      "set",
+      0
+    ],
+    "order.events.add": [
+      "effect",
+      "set",
+      0
+    ],
+    "order.events.remove": [
+      "effect",
+      "set",
+      0
+    ],
+    "order.events.needs": [
+      "resource",
+      "set",
+      0
+    ],
+    "order.events.forbid": [
+      "threat",
+      "set",
+      0
+    ],
+    "retention.steps.acquire": [
+      "resource",
+      "set",
+      0
+    ],
+    "retention.steps.keep": [
+      "resource",
+      "set",
+      0
+    ],
+    "intersection.sets": [
+      "group",
+      "set",
+      1
+    ],
+    "collection.sets": [
+      "group",
+      "set",
+      1
+    ],
+    "product.constraints": [
+      "support",
+      "set",
+      2
+    ],
+    "difference.add": [
+      "effect",
+      "set",
+      0
+    ],
+    "difference.remove": [
+      "effect",
+      "set",
+      0
+    ],
+    "chain.links": [
+      "effect",
+      "tuple",
+      2
+    ],
+    "shield.replies": [
+      "offer",
+      "set",
+      2
+    ],
+    "visible.layers": [
+      "signal",
+      "tuple",
+      1
+    ],
+    "partition.tuples": [
+      "attribute",
+      "tuple",
+      1
+    ],
+    "closure.rules.needs": [
+      "evidence",
+      "set",
+      0
+    ],
+    "closure.rules.add": [
+      "effect",
+      "set",
+      0
+    ]
+  },
+  "limits": {
+    "edits": 5,
+    "inputs": 512
+  }
+}

@@ -14909,3 +14909,36 @@ Interaction −1. Aucun cas gagné uniquement avec les deux. Le dernier bras dif
 **U477.** Partir des interventions simulables. Chercher un A pour lequel B modifierait les contacts de l'entité en mouvement, avec un autre C laissant la relation inchangée. [L'opérateur de comparaison](../../src/gsa/factors/expose-effects.mjs) utilise les prédictions fournies par une représentation. Sa [première application](../../src/gsa/factors/operation-context.mjs) concerne le mouvement. 62 propositions dans 18 univers. A seul retrouve les participants attendus 36 fois. B donne les contacts exacts 10 fois. Seuls neuf essais satisfont simultanément les contrôles sur A, B et C. Dans six, A retrouve encore les participants à destination après B et après C. Dans trois, l'identification échoue après B seulement. Deux résistent à BB et aucun à AB. Aucun crédit. Quand les mouvements commutent géométriquement, AB et BA visent la même destination. Une même anomalie dans les deux ordres peut signaler une condition de destination. La disparition du repère peut aussi indiquer transformation ou occultation. Aucune conclusion de blocage sans vérification. 10 008 gestes dont 556 expérimentaux. 33 tests ciblés réussis pour l'ensemble.
 
 **Conséquence.** À chaque application, exiger trois contrôles distincts. Le moyen doit réellement changer la condition. La variation de la condition doit modifier une conséquence de l'opération en aval. Cette conséquence doit avoir de la valeur pour une suite. Les réussites isolées sous la première ou la deuxième condition ne justifient pas de promouvoir une stratégie. Examiner aussi le cas où les deux ordres atteignent un même obstacle.
+
+<a id="fournir-le-contexte"></a>
+### U478 · D'où viendrait le changement d'une constante ?
+
+[Plan et hypothèses de rôles](evidence/U478a-protocol.json) · [Résultats](evidence/U478b-routes.json) · [Programmes proposés](evidence/U478b-routes.json.gz) · [Protocole des contrôles](evidence/U478c-protocol.json) · [Mesures](evidence/U478d-controls.json) · [Tirages](evidence/U478d-controls.json.gz)
+
+Le changement d'un paramètre peut devenir la **sortie d'une autre relation**. Pour chaque question de U473 dont le voisinage d'entrée est clos, refaire la recherche. Conserver l'opérande entier même si un seul de ses éléments varie. Exiger la même valeur de départ et la même valeur finale pour les deux lois du destinataire. Chercher un producteur distinct qui donne ces deux valeurs avec une seule loi, au bon format et sans réétiquetage. Si l'entrée du destinataire doit elle aussi varier, demander une seconde source, distincte des deux premières. Rejouer les opérations et réviser sous les deux réponses possibles. Vérifier le refus sous budget insuffisant et la suspension du jugement sous réponse absente.
+
+**Exemple de composition.** Dans la question de conservation W008, W198 fait passer l'occupation de [1] à [1, 2] en calculant la fermeture de deux points de départ. W090, sous la même succession d'événements, produit une ressource [2] puis aucun apport. Avec l'occupation [1, 2] et l'apport [2], les deux lois de conservation donnent [1, 2]. Sans cet apport, elles donnent [1] et [1, 2]. La chaîne coûte trois opérations symboliques et une opération de retour pour le principe de restauration. Les deux producteurs emploient une loi d'exemple. L'occupation part d'une autre entrée de cette loi. Rien ne garantit encore que les commandes d'un environnement permettent ces opérations ni que les étiquettes locales désignent les mêmes objets.
+
+**Économie.** Indexer les paires de sorties avant les requêtes. 87 805 évaluations symboliques, 230 092 transitions candidates et 37 294 clés distinctes. Un même producteur peut être réutilisé. Les rôles des paramètres sont des hypothèses explicites choisies après l'étude de U473. Ils ne font pas partie des faits d'un jeu.
+
+| Filtres et variantes | Destinataires historiques | Tous les destinataires |
+| --- | ---: | ---: |
+| Questions distinguées sous changement commun | 946 | 1 004 |
+| Paramètre entier comparable, avec une convention de rôle | 919 | 972 |
+| Chaîne complète en ignorant les noms des rôles | 848 | 901 |
+| Producteur du paramètre avec rôle, entrée encore libre | 736 | 784 |
+| Chaîne complète avec rôles | **662** | **709** |
+| Dont les seules lois d'exemple suffisent | 440 | 466 |
+| Dont chaque producteur peut aussi partir de sa première valeur d'exemple | 216 | 232 |
+
+Les 709 questions ont 80 destinataires, 12 familles de calcul, 15 méthodes de raisonnement et 17 destinataires figurant parmi les 27 initialement sans contraste. La chaîne retenue garde l'entrée inchangée 584 fois et utilise une deuxième préparation 125 fois. Pour les 207 premiers, 75 destinataires et 15 des 25 auparavant sans contraste. La restriction porte sur les destinataires et conserve les 226 sources.
+
+**Les rôles guident-ils la recherche ?** À valeurs et fonctions constantes, les 20 décalages cycliques des noms de rôles fournissent entre 458 et 675 chaînes complètes, moyenne 548,25. Ce premier test change la fréquence par rôle. Les 1 024 permutations suivantes gardent exactement les effectifs de chaque rôle à l'intérieur de chaque groupe. Toutes les propositions d'une source reçoivent une même étiquette lors du tirage. Les mesures d'origine sont recalculées avant les témoins.
+
+| Support admis | Rôles proposés | Moyenne des 512 permutations par format | Au moins autant | Moyenne des 512 permutations par fonction | Au moins autant |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Point de départ et loi d'exemple | 232 | 231,7 | 255 | 253,9 | 398 |
+| Loi d'exemple | 466 | 378,3 | 10 | 419,2 | 59 |
+| Variantes admises | 709 | 606,3 | 4 | 646,7 | 11 |
+
+L'avantage descriptif est surtout visible quand la construction de variantes est ouverte. Il disparaît sous l'exigence la plus stricte. Les sujets et les questions partagent les mêmes fonctions. Cette analyse exploratoire ne garantit ni la validité sémantique des étiquettes ni leur contribution à une victoire. Aucun mécanisme n'est promu sur cette seule base.

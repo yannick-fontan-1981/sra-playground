@@ -1,0 +1,12 @@
+{
+  "phase": "U478c",
+  "question": "Is the measured assignment of ports exceptional after controlling the frequency of producer labels and their dependence on the formula?",
+  "scope": "Exploratory sensitivity test of the empirical role choices in U478, no game. The 20 original cyclic controls do not preserve the number of contracts per role. A large score on the first test can therefore reflect opportunities inherent in the ontology.",
+  "method": [
+    "Build the same exact candidate sets before assigning labels. Recompute U478 counts with the original labels. Preserve every numeric offer, question, orientation, schema and exclusion. Never split a producer or give the same producer two roles in one trial.",
+    "Use 512 fixed-seed shuffles among producers with the same output format and 512 within exactly the same formula. Each permutation preserves all role counts, including roles with many realizations. Also compare support restricted to sample starts and to sample laws. Report the empirical tail descriptively. Contracts and law pairs are not independent and the chosen annotations are hypotheses.",
+    "Measure how many questions admit a legal preparation and how often the observed score is reached or exceeded. Do not credit generalization or learning on real images."
+  ],
+  "trials": 512,
+  "seed": 478031
+}
