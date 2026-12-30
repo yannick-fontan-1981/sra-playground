@@ -13716,3 +13716,9 @@ Sélection rétrospective sur ces mêmes données, avec récurrence de professeu
 | Autre intervention native | 394 | 1 | 0 / 0 | 0 / 0 |
 
 L’alerte différée signale 24/38 impasses et 31/1 773 succès. Les deux réunies en signalent 29/38 et 32/1 773. Une exploration qui finit par réussir peut donc déclencher une alerte. L’alerte justifie de comparer des propositions. Chaque proposition doit encore démontrer son intérêt et respecter une préparation en cours. Les résultats sont rétrospectifs, conditionnés à ces expériences, sans consultation des échecs du panel masqué.
+
+### U420a · Détecter une impasse pendant la partie et ouvrir un choix
+
+Le pilote expérimental enregistre ce qu’il a fait et les effets qu’il a effectivement mesurés. Il peut rouvrir le choix d’une exploration après alerte. Une préparation reste protégée. Un retour délibéré, le raccourcissement confirmé du trajet ou la fin du niveau referment cette autorisation. Trois usages séparables permettent de comparer les prédictions des branches, leur révision conditionnelle et les arbres d’expériences.
+
+[Essai de câblage](evidence/U420a-trial.json) sur trois professeurs en privant le pilote de la reconnaissance d’une destination. L’alerte différée en ligne coïncide exactement avec la relecture des 333 gestes vérifiés. Elle ouvre 169 comparaisons possibles. Le sélecteur sémantique compare 241 gestes lors de 86 décisions et trouve 46 situations avec des règles ajustées, dont 44 avec des contradictions. Une seule décision donne un arbre conditionnel à plusieurs étages, en accord avec la proposition initiale. Aucun changement et aucun niveau regagné. Les hypothèses départagent surtout nouveauté et répétition. Le problème expérimental suivant consiste à tester la fonction d’un objet et la conséquence attendue d’une interaction atteignable. 412 tests ciblés réussis. Toutes les options restent expérimentales.

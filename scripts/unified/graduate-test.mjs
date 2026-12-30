@@ -64,6 +64,7 @@ export function codeAudit(cwd,sha,modules){
 // per-case trace. Names, nested values and vector counters cannot be
 // smuggled into a verdict through diagnostic fields.
 const measurements=[
+  ['recoveryWindow','recoveryWindow','episodes decisions checked returned released either signaled openings allowed menus blocked changed executed interrupted progress restored credits afterChange'],
   ['contextTrials','contextTrials','frames free protected available candidates choices excluded multiple matched informative expected issued interrupted counterfactual shaped saved retrievable unseen measured closer worse equal flip liveLoss conditionalLoss applied decisive ranked reranked displaced chosen supported contradicted'],
   ['contextLenses','contextLenses','decisions assessed contextual singleton ensemble incomplete disagreement ambiguous nonprefix reused revised ignored proposed selected correct contrary missing carried achieved blocked interrupted'],
   ['visitContinuity','visitContinuity','eligible followed carried broken absent changed diverted shifted slowed confirmed continuation protected competing closed proposed executed interrupted credited'],

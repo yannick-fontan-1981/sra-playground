@@ -5,6 +5,7 @@ import {consumerCounts} from './consumer-relations.mjs';
 import {ProjectedChoice} from './forecast-debate.mjs';
 import {RelativeEdits} from './relative-edits.mjs';
 import {PreferenceRecall} from './preference-recall.mjs';
+import {RecoveryWindow,counts as reviewCounts} from './recovery-window.mjs';
 import {SemanticSearch} from './semantic-search.mjs';
 import {RouteAuthority} from './route-authority.mjs';
 import {RecurringPaths} from './recurring-paths.mjs';
@@ -374,6 +375,8 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    reviewCourse:!!checkpoint.reviewCourse&&!cut.includes('reviewcourse'),
+    earlyReview:!!checkpoint.earlyReview&&!cut.includes('earlyreview'),
     contextTrials:!!checkpoint.contextTrials&&!cut.includes('contexttrials'),
     applyContext:!!checkpoint.applyContext&&!cut.includes('applycontext'),
     contextLenses:!!checkpoint.contextLenses&&!cut.includes('contextlenses'),
@@ -672,6 +675,7 @@ export class Reasoner{
       this.recall=new PreferenceRecall(this.responsePrior,options.centeredRecall);
       this.stats.preferenceRecall=this.recall.counts;
     }
+    if(options.reviewCourse)this.recoveryWindow=new RecoveryWindow(this.stats.recoveryWindow=reviewCounts(),options.earlyReview);
     if(options.semanticSearch){
       this.semanticSearch=new SemanticSearch();
       this.stats.semanticSearch=this.semanticSearch.counts;
@@ -715,6 +719,7 @@ export class Reasoner{
     this.world=episode();
     this.addresses?.boundary();
     this.meaningChoice?.boundary();
+    this.recoveryWindow?.boundary();
     if(this.options.terminalGrowth){
       this.terminalChoice??=new TerminalChoice(this.responsePrior,this.stats.terminalChoices??=terminalCounts());
       this.terminalChoice.boundary();
@@ -1057,8 +1062,9 @@ export class Reasoner{
       pulse||likeness||signalTrial||conditional||responseChoice?.proof.switched?undefined:open,left,tried,actualInput);
     if(finishing?.proof.changed)plan={...finishing.choice,bodies:plan.bodies,
       options:plan.options,margin:finishing.proof.gain};
+    const permission=this.recoveryWindow?.request(o.frame_hash,plan,actualInput(plan.command,plan),open);
     const semantic=this.meaningChoice?.decide(plan,
-      pulse||likeness||signalTrial||conditional||responseChoice?.proof.switched||finishing?.proof.changed?undefined:open,
+      permission===false||pulse||likeness||signalTrial||conditional||responseChoice?.proof.switched||finishing?.proof.changed?undefined:open,
       left,tried,actualInput,this.options.roleComparison||this.options.successGrammar?c=>({
         fixed:e.responseLearning?.priorScore(s.raw??s,c),
         terminal:this.terminalChoice?.terminalRank?.get(opKey(c))
@@ -1078,7 +1084,7 @@ export class Reasoner{
       conditional?.proof.switched||signalTrial?.proof.changed||likeness?.proof.switched||pulse?.proof.switched);
     if(handover)plan={...handover.choice,bodies:plan.bodies,options:plan.options,margin:handover.proof.margin};
     const learnedTest=this.semanticSearch?.decide(plan,
-      departure||vote||handover||semantic?.proof.switched||finishing?.proof.changed||
+      permission===false||departure||vote||handover||semantic?.proof.switched||finishing?.proof.changed||
       responseChoice?.proof.switched||conditional?.proof.switched||signalTrial?.proof.changed||
       likeness?.proof.switched||pulse?.proof.switched?undefined:open,left,tried,actualInput);
     if(learnedTest)plan={...learnedTest.choice,bodies:plan.bodies,options:plan.options,margin:learnedTest.proof.margin};
@@ -1098,6 +1104,7 @@ export class Reasoner{
       b.canUndo?1:b.canReset?1+this.history.length:undefined);
     if(encounter)plan={...encounter.choice,bodies:plan.bodies,options:plan.options,margin:encounter.proof.margin};
     const c=plan.command,a=action(c);
+    const review=this.recoveryWindow?.propose(plan,actualInput(c,plan));
     if(this.stats.marginals&&plan.course){
       const proof=plan.course.proof;
       if(proof.law==='marginals')this.stats.marginals.paths++;
@@ -1235,6 +1242,7 @@ export class Reasoner{
     if(departure)question.recurrence=departure.proof;
     if(handover)question.routeAuthority=handover.proof;
     if(learnedTest)question.semanticSearch=learnedTest.proof;
+    if(review)question.recoveryWindow=review;
     if(echo)question.preferenceRecall=echo.proof;
     if(receiver)question.receiver=receiver.proof;
     if(encounter)question.encounter=encounter.proof;
@@ -1299,6 +1307,7 @@ export class Reasoner{
       this.world.responseLearning?.restore();
       this.terminalChoice?.boundary();
       this.meaningChoice?.boundary(restored);
+      this.recoveryWindow?.restore();
       this.addresses?.boundary();
       this.world.pulse?.interrupt();
       this.world.futureChoice?.interrupt();
@@ -1409,6 +1418,7 @@ export class Reasoner{
       this.stats[matched==null?'unknown':matched?'yes':'no']++;
       observed.push({id:q.id,actual:actual??null,matched,proof});
     }
+    this.recoveryWindow?.observe(p.snapshot.hash,p.plan,observedInput,o.frame_hash,p.facts,observed,credit);
     const planRecord=this.options.planGuard&&naming&&!p.meaning.key&&
       reviewMotion(p.plan,p.facts,observed,this.stats.planGuard);
     if(naming&&!p.meaning.key&&!planRecord?.kept)
