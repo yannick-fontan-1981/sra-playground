@@ -17866,3 +17866,17 @@ Les trajectoires du témoin passif reproduisent U594z. Les 32 991 commandes on
 [Plan des interventions](../../scripts/unified/hidden-prefix.mjs). Étendre U601 à toutes les commandes ordinaires qui laissent l'observation publique identique dans les 60 trajectoires U596d. L'égalité comprend les pixels, la position dans le parcours, l'état public et le menu. Depuis un même préfixe vérifié, comparer une commande seule à son emploi après chaque intervention silencieuse. Choisir jusqu'à trois sondes, dont le geste original et le prochain geste distinct de même modalité lorsqu'il existe. Ce recours à l'avenir n'est permis que chez l'examinateur. Chaque intervention redémarre au premier niveau et reconstitue le préfixe entier. S'il y a deux gestes initiaux silencieux, les comparer aussi à nombre égal de gestes.
 
 Un désaccord entre la sonde seule et la sonde précédée du geste établit une dépendance à l'histoire sur ces trajectoires. Pour attribuer l'effet à l'identité du premier geste, deux interventions initiales silencieuses de même durée doivent donner des suites différentes pour la même sonde. Si l'effet se retrouve après plusieurs interventions différentes, un délai ou une condition commune restent possibles. Si seule la répétition exacte change le résultat, l'hypothèse d'une confirmation ciblée reste ouverte. Aucune de ces comparaisons ne révèle directement un état privé. Les deux groupes U597 sont comptés séparément. Les 16 tests ciblés passent.
+
+<a id="resultats-u600"></a>
+### U600i · Même économie après permutation, quart de tour et combinaison
+
+[Protocole U600a](#perception-u600) · [Contrôles](../../scripts/unified/denial-robustness.mjs) · [Mesures](evidence/U600i-crossed.json.gz). Les 32 trajectoires des quatre jeux déjà connus ont été vérifiées par rejeu natif, soit 4 956 commandes. Les deux pilotes de `2c31d4555` conservent ici le seuil d'un seul refus et la même mémoire dans chaque paire. Le témoin perd uniquement le droit de suspendre une proposition.
+
+| Présentation | Niveaux dans chaque bras | Témoin, gestes | Révision, gestes | CPU témoin en s | CPU révision en s |
+|---|---:|---:|---:|---:|---:|
+| Native | 25/25 | 629 | 612 | 153,436 | 135,640 |
+| Permutation | 25/25 | 629 | 612 | 170,170 | 121,109 |
+| Quart de tour | 25/25 | 627 | 610 | 110,563 | 80,923 |
+| Les deux | 25/25 | 627 | 610 | 88,766 | 96,610 |
+
+Sur chaque présentation l'économie est de neuf gestes sur CATL et de huit sur ISOS. L'écart provient dès la première révision d'un choix différent après le même historique. Les deux autres parcours sont inchangés entre les bras. Les deux transformations ont une interaction nulle sur les scores et l'économie de gestes. Les temps CPU ne vont pas tous dans le même sens. Ces quatre succès étaient acquis, sans transfert indépendant établi. Trois tests protègent le calcul contre les régressions compensées, les parcours incomplets et les fausses économies. Pour reproduire sur les huit dossiers rejoués, utiliser `node scripts/unified/denial-robustness.mjs <racine> <preuve.json.gz>`.
