@@ -6,7 +6,12 @@ import type { EventTrial, eventSearch } from './fa2.ts';
 import type { EventOrder, Plan } from './placement.ts';
 import { FourSearch } from './plan-four.ts';
 
+/** One ring may run in several workers over its lifetime. Turns belong to
+ * the whole search, including slices spent generating alternate plans. */
+export type RingPhase = { single: boolean; used: number };
 export interface TeamTrial extends EventTrial {
+  eventPhase?: RingPhase;
+  listen?: boolean;
   receivePlan?: () => EventOrder | undefined;
   onSlot?: (name: string, expanded: number, planning: boolean) => void;
 }
@@ -60,16 +65,26 @@ export class EventRing {
   private readonly own: boolean;
   private readonly solo: boolean;
   private turns = 0;
+  private readonly single: boolean;
+  private kills: string[] = [];
   private readonly cap: number;
   constructor(run: Run, t: TeamTrial, engine: Search) {
     this.run = run;
     this.engine = engine;
     this.t = t;
     const { cfg } = run;
+    this.single = !!t.eventPhase?.single;
+    this.turns = t.eventPhase?.used ?? 0;
     this.solo = cfg['fa2-lane-solo'] && Number.isFinite(run.limit);
     this.own = this.solo || cfg['plan4-scope'] === 'macro';
     this.cap = this.solo ? Math.max(1, Math.floor(run.limit / 1024)) : Infinity;
     const names = cfg['fa2-stream-sources'].split(',');
+    if (this.single) {
+      this.add('v2', false);
+      this.add('p4', true);
+      this.add('fest', false);
+      return;
+    }
     this.add('v2', true);
     this.add('p4', this.own);
     this.add('fest', cfg['fa2-festplan']);
@@ -167,11 +182,11 @@ export class EventRing {
   private *execute(slot: Slot): Session {
     const { run, t } = this,
       { w, cfg } = run;
-    const kind = slot.index === 1 ? 'p4own' : slot.index ? slot.name : cfg['fa2-plan'];
+    const kind = slot.index === 1 ? (this.loaded ? 'v2' : 'p4own') : slot.index ? slot.name : cfg['fa2-plan'];
     let plan: Plan | undefined;
     let order: EventOrder | undefined;
     if (slot.index === 1 && this.loaded) order = this.loaded;
-    else if (slot.index) {
+    else if (slot.index && !t.savedPlan) {
       plan = yield* this.makePlan(slot, kind);
       if (!plan?.order?.entries.length) return absent();
       const key = identity(plan.order);
@@ -200,7 +215,15 @@ export class EventRing {
         slot.stale = slot.work + 1024 - at;
       },
     };
-    return yield* this.engine(w, cfg, opts);
+    // A solo budget is measured in baton hand-offs. An engine's own
+    // timeout must not allow another one to consume the very same turn.
+    const byTurns = this.solo || this.single;
+    const settings = byTurns
+      ? { ...cfg, nodes: Number.MAX_SAFE_INTEGER }
+      : slot.index === 1 && this.loaded && cfg.nodes
+        ? { ...cfg, nodes: Math.max(1, cfg.nodes - (run.stats.extra.p4_at ?? 0)) }
+        : cfg;
+    return yield* this.engine(w, settings, byTurns ? { ...opts, maxNodes: undefined } : opts);
     function absent(duplicate = false) {
       if (duplicate) run.count('duplicate_' + slot.name);
       return new Run(w, cfg, 'fa2').end('inapplicable');
@@ -223,6 +246,8 @@ export class EventRing {
         .filter((s) => s.live && s.memory)
         .sort((a, b) => b.stale - a.stale || b.memory - a.memory)[0];
       if (!victim) break;
+      if (this.kills.length < 32)
+        this.kills.push(victim.index + '@' + victim.stale + '/' + Math.trunc(victim.memory / 1048576) + 'MB');
       victim.reason = 'memory';
       this.release(victim);
       run.count('evicted_' + victim.name);
@@ -249,8 +274,15 @@ export class EventRing {
     }
     // Like the lane recorder, report the primary engine separately from
     // the winning configuration and total work across all time slices.
-    stats.nodes = this.slots[0]!.work;
-    stats.stored = this.slots[0]!.stored;
+    if (this.kills.length) details.fa2_ring_kills = this.kills;
+    if (this.single) {
+      stats.extra.ring_revive = 1;
+      stats.extra.fa2_revive_nodes = this.slots[1]!.work;
+      details.fa2_revive_end = out.route ? '' : out.end;
+      if (out.route) details.fa2_won = 'revive';
+    }
+    stats.nodes = this.slots[this.single ? 1 : 0]!.work;
+    stats.stored = this.slots[this.single ? 1 : 0]!.stored;
     stats.extra.fa2_turns = this.turns;
     stats.work = this.slots.reduce((v, s) => v + s.work, 0);
     if (out.stats !== this.run.stats) Object.assign(stats.extra, this.run.stats.extra);
@@ -260,7 +292,8 @@ export class EventRing {
   }
   *solve(): Session {
     const { run, slots } = this;
-    let current: Slot | undefined = slots[0];
+    let current: Slot | undefined = slots[this.single ? 1 : 0];
+    if (this.single && !this.t.original) this.loaded = this.t.receivePlan?.();
     try {
       while (current) {
         const slot: Slot = current;
@@ -274,7 +307,7 @@ export class EventRing {
         const step = (slot.job ??= this.execute(slot)).next();
         slot.work = step.done ? step.value.stats.work : step.value.expanded;
         this.t.onSlot?.(slot.name, slot.work, slot.planning);
-        if (!slot.index) this.receive();
+        if (!this.single && (!slot.index || !slots[0]!.live)) this.receive();
         if (step.done) {
           slot.reason = step.value.end;
           slot.stored = step.value.stats.stored;
@@ -299,6 +332,33 @@ export class EventRing {
           this.reclaim();
         }
         current = this.next(slot);
+        // The macro search can finish its plan after the v2 search has
+        // exhausted its frontier. Park without occupying a worker. A single
+        // wake-up means either a plan arrived or its producer retired.
+        if (
+          !current &&
+          !this.single &&
+          !this.own &&
+          !this.loaded &&
+          this.t.listen &&
+          run.trial.lease &&
+          this.turns < this.cap &&
+          run.deadline - performance.now() > 300
+        ) {
+          this.receive();
+          if (!this.loaded) {
+            const idle = {
+              stored: 0,
+              request: 0,
+              expanded: slots.reduce((sum, s) => sum + s.work, 0),
+              witnesses: [],
+              idle: true,
+            };
+            yield idle;
+            this.receive();
+          }
+          if (slots[1]!.live) current = slots[1];
+        }
       }
       const memory = slots.some((s) => s.reason === 'memory');
       if (
@@ -310,17 +370,27 @@ export class EventRing {
         run.deadline - performance.now() > 1000 &&
         this.turns < this.cap
       ) {
-        run.count('ring_revive');
-        const opts: EventTrial = {
+        // Only the coordinator can select a verified relay root and
+        // rebind the worker's proof namespace to the reduced problem.
+        if (this.t.eventPhase) {
+          run.count('ring_retry');
+          return this.annotate(run.end('memory'));
+        }
+        // Stand-alone callers have a fixed lease and no relay bank. One
+        // single-plan retry is possible, with no fresh turn allocation.
+        const retry: TeamTrial = {
           ...this.t,
-          order: this.loaded,
-          kind: 'p4own',
           deadline: run.deadline,
-          maxNodes: Math.min(run.limit, (this.cap - this.turns) * 1024),
+          eventPhase: { single: true, used: this.turns },
         };
-        const revived = yield* this.engine(run.w, run.cfg, opts);
-        slots[1]!.work += revived.stats.work;
-        return this.annotate(revived, revived.route ? slots[1] : undefined);
+        const revived = yield* new EventRing(
+          new Run(run.w, run.cfg, 'fa2', retry),
+          retry,
+          this.engine,
+        ).solve();
+        revived.stats.work += slots.reduce((sum, s) => sum + s.work, 0);
+        revived.stats.nodes += slots[0]!.work;
+        return revived;
       }
       return this.annotate(
         run.end(memory ? 'memory' : slots.some((s) => s.reason === 'timeout') ? 'timeout' : 'exhausted'),
