@@ -6,7 +6,7 @@ import {sameSequence as same} from './collections.mjs';
 import {granular,interpret,mural,remaining} from './insets.mjs';
 import {inferPeerIssue,peerCounts} from './peer-purpose.mjs';
 import {ordinary} from './cohort-purpose.mjs';
-import {different,evidence,learnScope,proposeInterventions,courses} from './interventions.mjs';
+import {different,evidence,learnScope,proposeInterventions,courses,estimates} from './interventions.mjs';
 import {reviseIntervention} from './response-patterns.mjs';
 import {obligations} from './scope-study.mjs';
 import {opKey} from './effects.mjs';
@@ -172,6 +172,80 @@ export function observeAlternative(g,c,n){
   return {changed:observed.changed.length,remaining:total(after,g.allowed)};
 }
 
+// A protected decision rules out a nomination, not an observation.
+// The auxiliary interpretation never receives the other plan, its
+// intended effect or its result before making its own prediction.
+export const witnessFields='windows opened watched received altered partial exact wrong lost closed exhausted available accepted used fromOther denied transferred'.split(' ');
+export const witnessCounts=()=>Object.fromEntries(witnessFields.map(k=>[k,0]));
+const initialize=g=>({...g,history:evidence(),visited:new Set()});
+const validIssue=(g,s)=>{
+  const values=g.read(s);
+  return !!values&&same(values,g.values);
+};
+export class WitnessWindow{
+  constructor(stats,carry){
+    this.stats=stats;
+    this.carry=carry;
+  }
+  inspect(s,prior,examples){
+    if(this.examined)return;
+    this.examined=true;
+    this.stats.windows++;
+    const reading=deriveIssue(s,prior,examples);
+    if(!reading||reading.values.length>128)return;
+    this.stats.opened++;
+    this.issue=initialize(reading);
+  }
+  project(s,c){
+    const g=this.issue,m=this.stats;
+    this.pending=undefined;
+    if(!g)return;
+    if(g.history.samples.length>=rounds){m.exhausted++;this.issue=undefined;return}
+    if(c.d!==6||!c.p||!validIssue(g,s))return;
+    const i=g.positions.findIndex(p=>same(p,c.p));
+    if(i<0)return;
+    const op=courses(g.signals,options)[i];
+    const choices=estimates(op,i,g.history,options);
+    const forecast=choices.length===1?update(g.values,choices[0],letters(g.values,g.allowed,g.history).next):undefined;
+    m.watched++;
+    if(!forecast)m.partial++;
+    this.pending={id:opKey(c),forecast};
+  }
+  observe(c,n,credit){
+    const g=this.issue,p=this.pending,m=this.stats;
+    this.pending=undefined;
+    if(!g)return;
+    if(credit){m.closed++;this.issue=undefined;return}
+    if(!p||p.id!==opKey(c)||!n){m.lost++;this.issue=undefined;return}
+    const participation=observeAlternative(g,c,n);
+    if(!participation){m.lost++;this.issue=undefined;return}
+    m.received++;
+    if(p.forecast)m[same(g.values,p.forecast)?'exact':'wrong']++;
+    if(participation.changed)m.altered++;
+    if(!participation.remaining){m.closed++;this.issue=undefined}
+  }
+  take(s){
+    const g=this.issue,m=this.stats;
+    this.issue=this.pending=undefined;
+    if(!g?.history.samples.length)return;
+    if(!validIssue(g,s)){m.lost++;return}
+    m.available++;
+    if(!this.carry){m.denied++;return}
+    m.accepted++;
+    g.priorObservations=g.history.samples.length;
+    m.transferred+=g.priorObservations;
+    return g;
+  }
+}
+
+// Diagnostic only. Execute the pre-existing nomination gate after a
+// fixed number of non-host commands, irrespective of effects or success.
+export function proposalWindow(settings,elapsed){
+  if(!settings.withholdProposal||!settings.initialProposal)return settings;
+  const allowance=settings.longerWindow?2:1;
+  return elapsed<allowance?{...settings,withholdProposal:undefined}:settings;
+}
+
 export class RelationalPurpose{
   constructor(stats=obligationCounts(),options={}){
     this.stats=stats;this.options=options;
@@ -180,16 +254,22 @@ export class RelationalPurpose{
   interrupt(){
     this.considered=false;
     this.issue=this.pending=undefined;
+    if(this.options.witness)this.window=new WitnessWindow(this.options.witness,this.options.carry);
   }
   consider(s,menu,main,tried,actual,guarded,exhausted,left){
     const m=this.stats;
     if(!menu.includes(6)||left<1)return;
-    if(guarded||!exhausted&&!ordinary(main)){m.guarded++;return}
+    if(guarded||!exhausted&&!ordinary(main)){
+      m.guarded++;
+      if(!this.considered)this.window?.inspect(s,this.prior,this.options.examples);
+      return;
+    }
     if(!this.considered){
       this.considered=true;
-      const g=deriveIssue(s,this.prior,this.options.examples,m);
+      const prior=this.window?.take(s);
+      const g=prior??deriveIssue(s,this.prior,this.options.examples,m);
       if(!g)return;
-      this.issue={...g,history:evidence(),visited:new Set()};
+      this.issue=prior??initialize(g);
       m.started++;
     }
     const g=this.issue;
@@ -203,6 +283,7 @@ export class RelationalPurpose{
       prior,focus:command.p,remaining:total(g.values,g.allowed),expected:scope.map(i=>prediction?.[i]??null),
       competitor:'a different set of changes or an unnecessary goal',
       scope,uncertain:act.tentative,earlier:g.history.samples.length,revised:act.revised,
+      ...g.priorObservations&&{priorObservations:g.priorObservations},
       ...proof&&{cost:proof.spent,forecast:proof.path,conjectures:proof.conjectures,
         restored:proof.restored,pending:proof.pending}};
     m.proposed++;
@@ -214,6 +295,7 @@ export class RelationalPurpose{
     return {...command,proof:{cohort:record,alternatives:prior?[prior]:[],actions:[6]}};
   }
   observe(s,c,n,credit){
+    this.window?.observe(c,n,credit);
     const p=this.pending,g=this.issue,m=this.stats;
     this.pending=undefined;
     if(!p||opKey(c)!==p.id){
@@ -232,7 +314,13 @@ export class RelationalPurpose{
       return;
     }
     const {index,scope,prediction,op,proof,tentative}=p.act;
-    if(p.issued)m.acted++;
+    if(p.issued){
+      m.acted++;
+      if(g.priorObservations){
+        this.options.witness.fromOther++;
+        if(!g.counted){g.counted=true;this.options.witness.used++}
+      }
+    }
     m.paid++;
     if(tentative)m.unknown++;
     if(!g.history.samples.length)m.begun++;

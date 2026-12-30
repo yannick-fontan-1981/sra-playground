@@ -21,7 +21,7 @@ import {OpenArgument,argumentCounts} from './open-argument.mjs';
 import {distantViews,updateSigns,signCounts} from './distant-signs.mjs';
 import {MeaningAssignment,concur} from './assignment-questions.mjs';
 import {assignmentCounts as roleFitCounts} from './meaning-assignment.mjs';
-import {RelationalPurpose,obligationCounts} from './relational-purpose.mjs';
+import {RelationalPurpose,obligationCounts,proposalWindow,witnessCounts} from './relational-purpose.mjs';
 import {PeerPurpose,peerCounts as peerPurposeCounts} from './peer-purpose.mjs';
 import {CohortPurpose,purposeCounts as cohortCounts} from './cohort-purpose.mjs';
 import {OccasionStudy,occasionCounts} from './occasion-study.mjs';
@@ -411,6 +411,10 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    learnProtected:!!checkpoint.learnProtected&&!cut.includes('learnprotected'),
+    retainProtected:!!checkpoint.retainProtected&&!cut.includes('retainprotected'),
+    initialProposal:!!checkpoint.initialProposal&&!cut.includes('initialproposal'),
+    longerWindow:!!checkpoint.longerWindow&&!cut.includes('longerwindow'),
     retainSigns:!!checkpoint.retainSigns&&!cut.includes('retainsigns'),
     disjointSigns:!!checkpoint.disjointSigns&&!cut.includes('disjointsigns'),
     waitForSigns:!!checkpoint.waitForSigns&&!cut.includes('waitforsigns'),
@@ -865,6 +869,7 @@ export class Reasoner{
         reverse:options.reverseAlphabet,signs:options.disjointSigns&&(this.stats.distantSigns=signCounts())});
     if(options.readObligation)this.cohort=new RelationalPurpose(this.stats.jointPurpose=obligationCounts(),
       {active:options.useObligation,examples:options.testExamples,revise:options.updateScope,reuse:options.resumeEffects,listen:options.shareEdits,
+        witness:options.learnProtected&&(this.stats.guardedLearning=witnessCounts()),carry:options.retainProtected,
         bypass:options.bypassCheck});
     else if(options.studyPeers)this.cohort=new PeerPurpose(this.stats.peerPurpose=peerPurposeCounts(),
       {active:options.applyPeers,continueAfter:options.continuePeers});
@@ -1271,7 +1276,8 @@ export class Reasoner{
       if(this.frontier)records=plans;
     };
     if(this.peers&&this.access)e.peers=this.peers.trial(s.raw??s,this.access.anchor(o));
-    let plan=propose(e,s,menu,left,this.options,this.methods,this.predictor,agreements,this.space,this.sequence,test?.act,this.study,this.delivery,this.revision,this.transactions);
+    const nomination=proposalWindow(this.options,e.measuredCommands??0);
+    let plan=propose(e,s,menu,left,nomination,this.methods,this.predictor,agreements,this.space,this.sequence,test?.act,this.study,this.delivery,this.revision,this.transactions);
     this.frontier?.present(o,records);
     if(plan?.course?.live?.retry&&!this.options.noRecovery&&this.initial.hash!==o.frame_hash){
       const prior=this.history.at(-1),tried=e.restarts??=new Set();
@@ -1564,6 +1570,7 @@ export class Reasoner{
     const forecasts=this.predictor.slate(prior.b,c);
     const weighted=this.predictor.question(prior.b,prior.focus,true);
     const field=this.options.regular&&c.d===6?inspectField(e,s,menu,c.p,remaining):undefined;
+    this.cohort?.window?.project(s.raw??s,c);
     const inventory=forecastInventory(e,s,c);
     const witnesses=this.options.sharedTrials&&observers(this.inferences?.probes,s,c,test);
     const anticipatedChange=c.p&&e.responseHistory?.forecast(s.raw??s,e.previous,c.p);
@@ -1717,6 +1724,7 @@ export class Reasoner{
     if(e.precursors&&p.plan.movement?.depth&&credit)e.precursors.credit++;
     const event=transition(p.s,p.c,n,p.ref);
     const observedInput=p.meaning?{...p.c,d:p.meaning.pressed}:p.c;
+    if(this.options.initialProposal)e.measuredCommands=(e.measuredCommands??0)+1;
     this.links?.observe(p.s.raw??p.s,observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,o.frame_hash!==p.snapshot.hash,
       this.options.learnRecipient?p.observation.available_action_refs.map(x=>Number(x.slice(6))):undefined);
     this.paid?.observe(p.s.raw??p.s,observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,

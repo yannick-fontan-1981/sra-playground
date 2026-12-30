@@ -1,0 +1,47 @@
+[
+  {
+    "tag": "U594g",
+    "mode": "intact",
+    "policy": "counted-factoredrenewedsigns"
+  },
+  {
+    "tag": "U594h",
+    "mode": "observed",
+    "policy": "counted-factoredobserverroles"
+  },
+  {
+    "tag": "U594i",
+    "mode": "full",
+    "policy": "counted-factoredreceivedroles"
+  },
+  {
+    "tag": "U594j",
+    "mode": "once",
+    "policy": "counted-factoredbriefopeningwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U594k",
+    "mode": "observeOnce",
+    "policy": "counted-factoredbriefobserverwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U594l",
+    "mode": "carryOnce",
+    "policy": "counted-factoredbriefhandoverwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U594m",
+    "mode": "twice",
+    "policy": "counted-factoredextendedopeningwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U594n",
+    "mode": "observeTwice",
+    "policy": "counted-factoredextendedobserverwithoutnominationreconciliation"
+  },
+  {
+    "tag": "U594o",
+    "mode": "carryTwice",
+    "policy": "counted-factoredextendedhandoverwithoutnominationreconciliation"
+  }
+]

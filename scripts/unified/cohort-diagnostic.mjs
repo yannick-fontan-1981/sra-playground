@@ -42,6 +42,7 @@ export async function audit(root,variants=policies){
       const group=initial.open.includes(code)?'open':'reserved';
       const counts=q.unified.knowledge.factored.jointPurpose??q.unified.knowledge.factored.peerPurpose??q.unified.knowledge.factored.cohortPurpose;
       const roles=q.unified.knowledge.factored.meaningAssignment;
+      const witnesses=q.unified.knowledge.factored.guardedLearning;
       const choices=[],assignments=[];
       for(const [i,t]of q.unified.decisions.entries()){
         const {cohort:proof,assignment}=t.modeling?.question?.access??{};
@@ -49,12 +50,14 @@ export async function audit(root,variants=policies){
         if(!proof)continue;
         const r=steps[i];
         choices.push({i,level:r.level,prior:proof.prior,actual:[r.action,r.point?.x,r.point?.y],
-          remaining:proof.remaining,hypothesis:proof.goal,expected:proof.expected,before:i?steps[i-1].after:opening,after:r.after});
+          remaining:proof.remaining,hypothesis:proof.goal,expected:proof.expected,before:i?steps[i-1].after:opening,after:r.after,
+          ...proof.priorObservations&&{priorObservations:proof.priorObservations}});
       }
       if(roles)assert.equal(assignments.length,roles.active);
       if(counts)assert.equal(choices.length,counts.acted);
+      if(witnesses)assert.equal(choices.filter(t=>t.priorObservations).length,witnesses.fromOther);
       results.push({code,group,hash,physical:evidence.physical,won,levels,finished,paid:steps.length,
-        reached:evidence.reached,counts,choices,...roles&&{roles,assignments}});
+        reached:evidence.reached,counts,choices,...roles&&{roles,assignments},...witnesses&&{witnesses}});
     }
     assert.equal(summary.gestures,results.reduce((n,t)=>n+t.paid,0));
     assert.equal(summary.won,results.reduce((n,t)=>n+t.won,0));

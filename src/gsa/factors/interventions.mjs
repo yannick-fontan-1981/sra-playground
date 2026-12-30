@@ -81,7 +81,7 @@ export function learnScope(history,op,variable,values,after,ref){
   history.samples.push(result);
   return result;
 }
-function estimates(op,variable,h,options){
+export function estimates(op,variable,h,options){
   if(h.failed.has(variable))return [];
   const local=h.specific.get(variable);
   if(local)return [local];
