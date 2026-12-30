@@ -63,7 +63,7 @@ if (parentPort && workerData?.transport) {
     });
   });
 }
-export function thread(index, profile, onProfiles) {
+export function thread(index, profile, onProfiles, withheldLane) {
   const worker = new Worker(new URL(import.meta.url), {
     name: 'transport-' + index,
     workerData: { transport: true, profile },
@@ -72,6 +72,7 @@ export function thread(index, profile, onProfiles) {
   });
   let stopped = false,
     flushed = false,
+    withheld,
     watchdog;
   const finish = (err, profiles) => {
     if (!profile || flushed) return;
@@ -83,6 +84,9 @@ export function thread(index, profile, onProfiles) {
     onmessage: null,
     onerror: null,
     postMessage(data) {
+      // Fault injection for the command-line shutdown test. Other sessions
+      // on this thread still deliver their normal progress and replies.
+      if (withheldLane && data.job?.engine === withheldLane) withheld = data.id;
       worker.postMessage(data);
     },
     terminate() {
@@ -95,7 +99,11 @@ export function thread(index, profile, onProfiles) {
       worker.postMessage({ endProfile: true });
     },
   };
-  worker.on('message', (data) => (data.profiles ? finish(null, data.profiles) : port.onmessage?.({ data })));
+  worker.on('message', (data) => {
+    if (data.profiles) return finish(null, data.profiles);
+    if (data.outcome && data.id === withheld) return;
+    port.onmessage?.({ data });
+  });
   worker.on('error', (error) => port.onerror?.({ message: error.stack ?? error.message }));
   worker.on('exit', (code) => {
     finish(Error('Worker exited without flushing profiles'));

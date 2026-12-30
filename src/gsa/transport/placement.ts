@@ -129,6 +129,7 @@ export class Plan {
   readonly w: World;
   order?: EventOrder;
   rules?: Rules;
+  compileVisits = 0;
   useEventSites = true;
   constructor(w: World, phases: Phase[], expanded = 0) {
     this.w = w;

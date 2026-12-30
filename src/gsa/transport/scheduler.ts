@@ -210,6 +210,9 @@ export interface SearchWorker {
 }
 export interface ParallelOptions extends PortfolioOptions {
   worker: (index: number) => SearchWorker;
+  /** Only already dispatched work may report a result during this interval. */
+  shutdownGraceMs?: number;
+  onLate?: (engines: Engine[]) => void;
   onProgress?: (state: { engine: Engine; work: number; used: number; total: number }) => void;
 }
 
@@ -217,6 +220,9 @@ export interface ParallelOptions extends PortfolioOptions {
  * sessions when the processor limit is smaller than the portfolio. */
 export async function concurrent(w: World, cfg: Resolved, opts: ParallelOptions): Promise<Outcome> {
   const scheduler = new Scheduler(w, cfg, opts);
+  const grace = opts.shutdownGraceMs ?? 0;
+  if (!Number.isFinite(grace) || grace < 0) throw RangeError('Invalid worker shutdown interval');
+  const cutoff = scheduler.root.deadline + grace;
   const workers = new Map<number, SearchWorker>();
   return new Promise<Outcome>((resolve, reject) => {
     let closed = false,
@@ -256,6 +262,14 @@ export async function concurrent(w: World, cfg: Resolved, opts: ParallelOptions)
       try {
         if (timer !== undefined) clearTimeout(timer);
         const now = performance.now();
+        if (now >= scheduler.root.deadline && !scheduler.done && !opts.signal?.aborted && !opts.stopped?.()) {
+          const pending = scheduler.slots.flatMap((s) => (s.flight?.lane ? [s.flight.lane.name] : []));
+          if (pending.length && now < cutoff) {
+            timer = setTimeout(pump, Math.max(1, Math.min(opts.stopped ? 50 : 1000, cutoff - now)));
+            return;
+          }
+          if (pending.length) opts.onLate?.(pending.sort());
+        }
         scheduler.tick(now);
         if (scheduler.done) return close();
         for (const [i, worker] of workers) {
@@ -284,6 +298,7 @@ export async function concurrent(w: World, cfg: Resolved, opts: ParallelOptions)
           workers.set(i, worker);
           worker.onmessage = ({ data }) => {
             if (closed) return;
+            if (performance.now() >= cutoff) return pump();
             try {
               const name = scheduler.slots[i]?.flight?.lane?.name;
               scheduler.reply(i, data);

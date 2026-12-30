@@ -49,7 +49,8 @@ export interface Analysis {
   outside?: number;
   distance?: (from: number, to: number) => number;
   inside?: (p: number) => boolean;
-  prepare?: (choose: (k: number) => void) => void;
+  prepare?: (choose: (k: number) => void) => boolean | void;
+  prepared?: 'place' | 'clear';
 }
 export interface Flavor {
   pull: boolean;
@@ -168,7 +169,10 @@ export function advise(a: Analysis, f: Flavor, cfg: Resolved) {
     }
     if (m.displaces) choose(7, i);
   }
-  if (votes[0]! < 0) a.prepare?.((k) => choose(0, k));
+  if (votes[0]! < 0 && a.prepare) {
+    const clear = a.prepare((k) => choose(0, k));
+    if (votes[0]! >= 0) a.prepared = clear ? 'clear' : 'place';
+  }
   return votes;
 }
 

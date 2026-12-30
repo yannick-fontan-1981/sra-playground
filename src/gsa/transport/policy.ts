@@ -106,7 +106,10 @@ export class TransportPolicy implements Policy {
     };
     this.g = new Geometry(w);
     this.prices = pull ? assignment(w, w.goals, false) : forwardAssignment(w, w.goals, cfg['exact-reach']);
-    if (pf && cfg['pf-reach']) this.reachPrices = assignment(w, w.goals, false, true, run.w.start.player);
+    if (pf && cfg['pf-reach']) {
+      this.reachPrices = assignment(w, w.goals, false, true, run.w.start.player);
+      run.stats.extra.pf_reach = 1;
+    }
     this.dist = this.prices.nearest;
     this.checks = new Checks(
       this.g,
@@ -126,7 +129,10 @@ export class TransportPolicy implements Policy {
     if (pf) this.pf = new PullScores(w, this.rooms, cfg, pf);
     this.targets = target?.state.boxes ?? w.goals;
     this.target = w.mask(this.targets);
-    if (target && (options.regRel || cfg['hf-reg-rel'])) this.ignore = targetPockets(w, target);
+    if (target && (options.regRel || cfg['hf-reg-rel'])) {
+      this.ignore = targetPockets(w, target);
+      run.count('regrel_targets');
+    }
     this.matching =
       this.pf?.prices ?? (target ? forwardAssignment(w, this.targets, cfg['exact-reach']) : this.prices);
   }
@@ -234,19 +240,10 @@ export class TransportPolicy implements Policy {
     const barrier =
       f.pull || audit?.bypass
         ? undefined
-        : selectBarrier(
-            this.g,
-            occ,
-            area,
-            dist,
-            cfg,
-            f.hf,
-            audit
-              ? (kind) => {
-                  audit.barrier = kind;
-                }
-              : undefined,
-          );
+        : selectBarrier(this.g, occ, area, dist, cfg, f.hf, (kind) => {
+            if (kind === 'corral-frontier') run.count('frontier_corrals');
+            if (audit) audit.barrier = kind;
+          });
     if (barrier) run.count('corrals');
     // The multi-advisor variant still votes on opening blocked routes
     // and approaching the original goal basin when scoring a temporary target.
@@ -254,7 +251,8 @@ export class TransportPolicy implements Policy {
     const { packed, phase } = this.packing(boxes, occ);
     const incremental = cfg['lazy-child'];
     const fragments = incremental ? this.rooms.changing(occ) : undefined;
-    const childRegions = branchRegions(w, this.ignore);
+    const childRegions = branchRegions(w);
+    const relevant = this.ignore && branchRegions(w, this.ignore);
     const packing = !this.spread && !options.target ? options.plan?.children?.(occ, incremental) : undefined;
     const outside = new Map<number, number>();
     const misplaced = (child: number[], from: number, to: number, next: number) => {
@@ -328,7 +326,9 @@ export class TransportPolicy implements Policy {
           continue;
         }
         run.count('generated');
-        const conn = childRegions(used, from, to);
+        const all = childRegions(used, from, to);
+        const conn = relevant && all > 1 ? relevant(used, from, to) : all;
+        if (conn !== all) this.run.count('regrel_adjusted');
         const room = fragments?.child(used, from, to) ?? this.rooms.score(used);
         const { phase: advance, packed: nextPacked } =
           packing?.(from, to, used) ??

@@ -73,7 +73,8 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
       if (policy.w.solved(n.state.boxes) && w.walk(n.state).has(w.start.player))
         return run.win(tree.path(n.id));
     } else {
-      if (w.solved(n.state.boxes) && (!t.allowGoal || t.allowGoal(tree, n))) return run.win(tree.path(n.id));
+      if (w.solved(n.state.boxes) && (!t.allowGoal || t.allowGoal(tree, n)))
+        return run.win(tree.path(n.id, true));
       if (target && n.state.boxes.every((p) => policy.target[p])) {
         const route = validated(w, [...tree.path(n.id), ...target.actions]);
         if (route) return run.end('solved', route);
@@ -200,9 +201,29 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
     s.bytes = measure();
     s.extra.cells = tree.frontier.cells.length;
     s.extra.open_cells = tree.frontier.cells.filter((c) => c.data.length > 0).length;
+    s.extra.max_cell_queue = tree.frontier.cells.reduce((n, c) => Math.max(n, c.data.length), 0);
+    s.extra.pair_table_tried = policy.checks.local.pairsTried;
+    s.extra.pair_table_dead = policy.checks.local.pairsDead;
     s.extra.novel = tree.novel.count;
     s.extra.best = tree.best?.id ?? -1;
-    for (const [k, v] of Object.entries(policy.checks.zones.stats)) s.extra['dz_' + k] = v;
+    const z = policy.checks.zones.stats;
+    for (const [k, v] of Object.entries(z)) s.extra['dz_' + k] = v;
+    const details = (s.details ??= {});
+    details.best_cell = tree.frontier.bestCell;
+    if (!pull && cfg['corral-dead'] > 0)
+      details.dz = {
+        Calls: z.attempts,
+        Matching: z.matching,
+        Corrals: z.corrals,
+        Searches: z.checks,
+        CacheHits: z.hits,
+        Rechecks: z.rechecks,
+        Dead: z.dead,
+        Frozen: z.frozen,
+        Unknown: z.unknown,
+        Opened: z.opened,
+        States: z.states,
+      };
   }
 }
 

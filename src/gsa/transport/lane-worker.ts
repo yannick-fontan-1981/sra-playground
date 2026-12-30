@@ -52,6 +52,8 @@ export interface Dispatch {
     bytes: number;
     letters: Letters;
     remaining: number;
+    /** Comparable across contexts with distinct performance time origins. */
+    until?: number;
     full: boolean;
     backFull: boolean;
   };
@@ -128,7 +130,10 @@ class LaneSession {
       renewals: this.renewals,
       phase: setup.phase,
       elastic: cfg['elastic-mem'],
-      deadline: performance.now() + first.remaining,
+      deadline: Math.min(
+        performance.now() + first.remaining,
+        (first.until ?? Infinity) - performance.timeOrigin,
+      ),
       end: setup.end,
       prefix: setup.prefix,
       original: setup.original ? load(setup.original) : undefined,
