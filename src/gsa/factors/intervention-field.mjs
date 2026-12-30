@@ -68,10 +68,16 @@ export function explainsDeparture(binding,field){
   return !!origin&&origin.id!==field.start&&origin.open;
 }
 
+export function allowedPlacement(field,object,x=object.x,y=object.y){
+  const [l,t,r,b]=field.bbox;
+  if(x>=l&&y>=t&&x+object.a-1<=r&&y+object.b-1<=b)return true;
+  return !!field.extra&&object.mask.every(([i,j])=>contains(field.bbox,[x+i,y+j])||field.extra.has(key([x+i,y+j])));
+}
+
 export function refresh(s,binding){
   const actor=s.kinds.get(binding.actor.kind),goal=s.label(binding.goal.point);
   if(actor?.length!==1||goal?.signature!==binding.goal.signature||
-     !aligned(actor[0],binding.actor,binding.stride)||!encloses(binding.field.bbox,actor[0]))return;
+     !aligned(actor[0],binding.actor,binding.stride)||!allowedPlacement(binding.field,actor[0]))return;
   const signatures=[];
   for(const {subject,role} of binding.signatures){
     const t=s.label(subject.point);
@@ -83,12 +89,13 @@ export function refresh(s,binding){
 
 export function places(s,binding){
   const {field,actor,goal,stride}=binding;
-  const [x0,y0,x1,y1]=field.bbox;
+  const [x0,y0,x1,y1]=field.span??field.bbox;
   const offset=[actor.p[0]-actor.x,actor.p[1]-actor.y];
   const start=key(actor.p),target=key(goal.p);
   const items=new Map();
   for(let y=y0+(actor.y-y0)%stride;y+actor.b-1<=y1;y+=stride){
     for(let x=x0+(actor.x-x0)%stride;x+actor.a-1<=x1;x+=stride){
+      if(field.extra&&!allowedPlacement(field,actor,x,y))continue;
       const p=[x+offset[0],y+offset[1]],id=key(p);
       const samples=actor.mask.map(([dx,dy])=>s.rows[y+dy][x+dx]);
       const empty=samples.every(v=>v===field.color);

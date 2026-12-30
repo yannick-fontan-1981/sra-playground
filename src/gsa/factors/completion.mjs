@@ -27,7 +27,7 @@ export function transition(state,edge,laws){
   const old=state.flags;
   if(!permits(old,edge))return;
   const trip=laws.get(edge.to);
-  if(!permits(old,trip))return;
+  if(!permits(edge.checkAfter?apply(old,edge):old,trip))return;
   let flags=apply(old,edge),at=edge.to;
   const run=events=>{
     for(const event of events??[]){

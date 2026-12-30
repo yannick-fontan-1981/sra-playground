@@ -17,21 +17,25 @@ export function asCompletion({sites,start,goal,facts=[],inputs=[],transitions=[]
   if(!allowed.has(start)||!allowed.has(goal.at)||!permits(flags,laws.get(start)))return {status:'empty',expanded:0};
   if(start===goal.at&&permits(flags,guard(goal)))return {status:'found',steps:[],expanded:0};
   const options=[];
+  const writes=t=>{
+    const e={flip:bits(t.flip),set:bits(t.add),clear:bits(t.drop)};
+    if(e.flip&(e.set|e.clear)||e.set&e.clear)throw Error('Conflicting modifications');
+    return e;
+  };
   for(const [command,group] of by(transitions,t=>t.input)){
     const edges=new Map();
     for(const t of group){
-      if(t.flip||t.add||t.drop||edges.has(t.from)||!allowed.has(t.to)||!allowed.has(t.from))
+      if((!t.checkAfter&&(t.flip||t.add||t.drop))||edges.has(t.from)||!allowed.has(t.to)||!allowed.has(t.from))
         throw Error('Expected a deterministic change of place');
-      edges.set(t.from,{to:t.to,...guard(t)});
+      edges.set(t.from,{to:t.to,...guard(t),...t.checkAfter&&{...writes(t),checkAfter:true}});
     }
     options.push({command,edge:s=>edges.get(s.at)});
   }
   for(const t of inputs){
     if(t.to!=null)throw Error('Use a transition to change place');
-    const effect={flip:bits(t.flip),set:bits(t.add),clear:bits(t.drop),...guard(t)};
-    if(effect.flip&(effect.set|effect.clear)||effect.set&effect.clear)throw Error('Conflicting modifications');
+    const effect={...writes(t),...guard(t)};
     options.push({command:t.input,edge:s=>{
-      if(t.from!=null&&t.from!==s.at)return;
+      if((t.from!=null&&t.from!==s.at)||t.except?.has(s.at))return;
       // Staying in place after an intervention is itself conditional.
       if(!permits(apply(s.flags,effect),laws.get(s.at)))return;
       return {...effect,to:s.at};

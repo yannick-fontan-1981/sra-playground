@@ -43,6 +43,7 @@ export function contrast(row,receipt,checked){
         ...following?.actor&&{positionConfirmed:following.actor.join(',')===v.site},
         following:following?.question};
     });
+    const revision=guided.map(i=>q[i].revision).find(Boolean);
     const proposals=guided.filter(i=>q[i].means);
     const attempts=proposals.filter(i=>q[i].means.after===0);
     const causes=attempts.map(i=>{
@@ -68,7 +69,7 @@ export function contrast(row,receipt,checked){
     const continuation=indices.filter(i=>i>=first).map(i=>actionOf(steps[i]));
     return {level,credit:level<=won,gestures:indices.length,budget:receipt.budgets[level-1],
       directed:guided.length,probes:guided.filter(i=>q[i].question==='probe').length,
-      ...journeys.length&&{journeys},...schedules.length&&{schedules},...investigations.length&&{investigations},...causes.length&&{causes},planned:planned.length,changed:guided.filter(i=>q[i].initial!==q[i].selected).length,
+      ...revision&&{revision},...journeys.length&&{journeys},...schedules.length&&{schedules},...investigations.length&&{investigations},...causes.length&&{causes},planned:planned.length,changed:guided.filter(i=>q[i].initial!==q[i].selected).length,
       joint:planned.filter(i=>q[i].conditional).length,
       ...witness&&{firstPlan:{after:first-indices[0],length:witness.length,
         changes:q[first].conditional,witness:digest(witness),matchesEntireSuffix:digest(continuation)===digest(witness)}}};
@@ -80,7 +81,8 @@ export function contrast(row,receipt,checked){
     substitution:receipt.unified.knowledge.factored.substitution,
     temporal:receipt.unified.knowledge.factored.temporal,
     participation:receipt.unified.knowledge.factored.participation,
-    support:receipt.unified.knowledge.factored.projectedSupport};
+    support:receipt.unified.knowledge.factored.projectedSupport,
+    boundaries:receipt.unified.knowledge.factored.boundaries};
 }
 export function study(dir,definitions){
   const {code,opening}=read(evidence+'U423d-comparison.json');

@@ -5,6 +5,7 @@ import {consumerCounts} from './consumer-relations.mjs';
 import {ProjectedChoice} from './forecast-debate.mjs';
 import {RelativeEdits} from './relative-edits.mjs';
 import {PreferenceRecall} from './preference-recall.mjs';
+import {boundaryCounts} from './domain-transfer.mjs';
 import {supportCounts} from './participant-support.mjs';
 import {participationCounts} from './participation-experiment.mjs';
 import {temporalCounts} from './temporal-uses.mjs';
@@ -384,6 +385,9 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    jointEffects:!!checkpoint.jointEffects&&!cut.includes('jointeffects'),
+    rememberDomain:!!checkpoint.rememberDomain&&!cut.includes('rememberdomain'),
+    adaptDomain:!!checkpoint.adaptDomain&&!cut.includes('adaptdomain'),
     forgetVisit:!!checkpoint.forgetVisit&&!cut.includes('forgetvisit'),
     resurvey:!!checkpoint.resurvey&&!cut.includes('resurvey'),
     projectSupport:!!checkpoint.projectSupport&&!cut.includes('projectsupport'),
@@ -682,7 +686,8 @@ export class Reasoner{
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
     if(options.discoverPreconditions||options.composePreconditions)this.prerequisites=new Prerequisites({
       counts:this.stats.prerequisites=prerequisiteCounts(),probe:options.discoverPreconditions,compose:options.composePreconditions,
-      resurvey:options.resurvey,
+      simultaneous:options.jointEffects,resurvey:options.resurvey,
+      domains:options.rememberDomain&&(this.stats.boundaries=boundaryCounts()),adopt:options.adaptDomain,
       support:options.projectSupport&&(this.stats.projectedSupport=supportCounts()),
       sharing:{coupled:options.usePartner,substitution:options.joinTransfers,retain:!options.forgetVisit},
       participation:options.participantTrial&&(this.stats.participation=participationCounts()),

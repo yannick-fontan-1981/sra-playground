@@ -12,9 +12,12 @@ const tag=(input,from)=>JSON.stringify([input,from]);
 const signs=samples=>[...new Set(samples)];
 export const describe=t=>({kind:'context',id:t.id,group:[...t.samples].sort((a,b)=>a-b).join('.'),signs:signs(t.samples)});
 
-export function examine(problem){
+export function examine(problem,simultaneous=false){
   return (proposals,at,horizon,limit)=>{
-    const p={...problem,goal:{at},transitions:problem.transitions.concat(proposals)};
+    const q=simultaneous?combinedConsequences(problem,proposals):
+      {...problem,transitions:problem.transitions.concat(proposals)};
+    if(!q)return {status:'incompatible',expanded:0};
+    const p={...q,goal:{at}};
     const plan=asCompletion(p,{horizon,limit});
     if(!plan.steps)return plan;
     const uses=[];
@@ -30,8 +33,27 @@ export function examine(problem){
   };
 }
 
+// If a command already has an observed effect, a proposed change of
+// place must keep it. The intervention cannot be split into two free
+// choices. Contexts that do not change place still use the old rule.
+export function combinedConsequences(problem,proposals){
+  const inputs=(problem.inputs??[]).map(x=>({...x,except:new Set(x.except)}));
+  const transitions=[...problem.transitions];
+  for(const t of proposals){
+    const common=inputs.filter(x=>x.input===t.input&&(x.from==null||x.from===t.from));
+    if(!common.length){transitions.push(t);continue}
+    if(common.length!==1||t.flip||t.add||t.drop)return;
+    const [prior]=common;
+    if(prior.except.has(t.from))return;
+    prior.except.add(t.from);
+    transitions.push({...t,checkAfter:true,add:prior.add,drop:prior.drop,flip:prior.flip,
+      need:[...t.need??[],...prior.need??[]],avoid:[...t.avoid??[],...prior.avoid??[]]});
+  }
+  return {...problem,inputs,transitions};
+}
+
 export class Contexts{
-  constructor(counts=substitutionCounts(),{imagine=true,avoidRepeat=false}={}){this.counts=counts;this.imagine=imagine;this.avoidRepeat=avoidRepeat;this.boundary()}
+  constructor(counts=substitutionCounts(),{imagine=true,avoidRepeat=false,simultaneous=false}={}){this.simultaneous=simultaneous;this.counts=counts;this.imagine=imagine;this.avoidRepeat=avoidRepeat;this.boundary()}
   boundary(){
     this.inactive=new Set();this.tested=new Set();this.covered=this.omit=undefined;
   }
@@ -59,7 +81,7 @@ export class Contexts{
   }
   choose(field,binding,menu,links,blocked,left,visited,candidates){
     const m=this.counts;
-    const instruments=binding.signatures.filter(t=>this.inactive.has(t.role)&&candidates.has(t.role))
+    const instruments=binding.signatures.filter(t=>(this.inactive.has(t.role)||this.simultaneous&&links.has(t.role))&&candidates.has(t.role))
       .map(t=>({input:t.role,signs:[t.subject.color]}));
     if(!instruments.length||left<1)return;
     m.considered++;
@@ -88,7 +110,7 @@ export class Contexts{
     if(!base)return;
     const goals=[{at:field.target},...marks.filter(t=>!visited.has(t.id)).map(t=>({at:t.id,reserve:1}))];
     const result=means({start:field.start,edges:base.transitions,goals,proposals:out,
-      solve:examine(base),remaining:left});
+      solve:examine(base,this.simultaneous),remaining:left});
     m.demands+=result.demands;m.expanded+=result.expanded;m.simulations+=result.simulations;
     if(result.cut)m.cut++;
     const q=result.best;

@@ -1,6 +1,7 @@
 // An intervention can be an instrument for a later operation. The world
 // model competes for the first gesture, then pays the same public cost as
 // the other proposals. Every subsequent observation can revoke the plan.
+import {Boundaries} from './domain-transfer.mjs';
 import {MovingSupport} from './participant-support.mjs';
 import {Participation} from './participation-experiment.mjs';
 import {TemporalUses} from './temporal-uses.mjs';
@@ -17,12 +18,13 @@ const equal=(a,b)=>a.length===b.length&&a.every((t,i)=>t===b[i]);
 const changes=steps=>steps.filter(k=>typeof k==='string');
 const physical=(plan,actual)=>actual(plan.command,plan);
 export class Prerequisites{
-  constructor({counts=prerequisiteCounts(),probe=true,compose=true,visit=false,rebind=false,reuse=false,acquisition,substitution,imagine,avoidRepeat,checkCalibration=false,checkPersistence=false,checkHistory=false,temporal,timing,participation,support,sharing,resurvey}={}){
+  constructor({counts=prerequisiteCounts(),probe=true,compose=true,visit=false,rebind=false,reuse=false,acquisition,substitution,imagine,avoidRepeat,checkCalibration=false,checkPersistence=false,checkHistory=false,temporal,timing,participation,support,sharing,resurvey,domains,adopt,simultaneous}={}){
+    if(domains)this.domains=new Boundaries(domains,{adopt});
     if(support){this.supply=new MovingSupport(support,sharing);this.resurvey=resurvey}
     if(participation)this.participation=new Participation(participation);
     if(temporal)this.temporal=new TemporalUses(temporal,timing);
     if(checkHistory)this.unique=new PersistentTerms();
-    if(substitution)this.contexts=new Contexts(substitution,{imagine,avoidRepeat});
+    if(substitution)this.contexts=new Contexts(substitution,{imagine,avoidRepeat,simultaneous});
     if(visit||rebind){this.acquisition=new Acquisition(acquisition);this.visit=visit;this.rebind=rebind}
     Object.assign(this,{counts,probe,compose,reuse,checkCalibration,checkPersistence});this.boundary();
   }
@@ -115,7 +117,7 @@ export class Prerequisites{
     const terminal=(substitution?means.next.to:destination)===field.target;
     const proposal=opKey(physical(choice,actual));
     const proof={question,actor:binding.actor.p,target:binding.goal.p,stride:binding.stride,
-      channels:binding.channels,mapped:this.links.size,cost:steps.length,
+      ...binding.revised&&{revision:binding.revised},channels:binding.channels,mapped:this.links.size,cost:steps.length,
       initial:opKey(physical(main,actual)),selected:proposal,
       ...visit&&{visit:visit.id,possible:'new affordance',equivalents:visit.peers},
       ...means&&{means:{at:means.goal.at,after:means.index,proposal:means.next,rivals:means.rivals,links:means.uses.length}},
@@ -137,6 +139,13 @@ export class Prerequisites{
     const pending=this.pending,prior=this.current,m=this.counts;
     this.pending=this.current=undefined;
     if(this.stopped)return;
+    if(credit&&this.domains&&prior?.binding){
+      const inquiry=this.supply?.pending??this.temporal?.pending??pending;
+      const terminal=(inquiry?.proof?.terminal??inquiry?.terminal)&&
+        (inquiry.proposal??inquiry.selected)===opKey(c);
+      if(terminal)this.domains.learn(prior.binding,c);
+      if(prior.binding.revised)this.domains.counts[terminal?'confirmed':'wrong']++;
+    }
     if(this.supply?.pending){
       const proposal=this.supply.observe({prior,s,scene:n,after:!credit&&!over&&n?refresh(n,this.binding):undefined,
         command:c,credit,lesson:this.participation.lesson,acquisition:this.acquisition});
@@ -168,7 +177,7 @@ export class Prerequisites{
     }
     if(!this.binding){
       if(menu.includes(6)&&move(c.d)){
-        this.binding=identifyReceiver(s,n,c);
+        this.binding=identifyReceiver(s,n,c)??this.domains?.recover(s,n,c);
         if(this.binding){
           m.bindings++;
           // Use an observation withheld from fitting. The same test for
