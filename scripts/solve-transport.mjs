@@ -11,6 +11,7 @@ import { parallelPortfolio } from '../src/gsa/transport/portfolio.ts';
 import { refuteOne } from '../src/gsa/transport/refute.ts';
 import { World } from '../src/gsa/transport/world.ts';
 import { meetingAudit } from '../src/gsa/transport/meet-audit.ts';
+import { checkGridWitness } from '../src/gsa/transport/witness-check.ts';
 import { thread } from './transport-pool.mjs';
 
 const output = (fn) => (file, data) => {
@@ -77,7 +78,9 @@ async function main(args) {
   if (cfg['meet-audit']) {
     const pathFile = cfg['meet-audit-path'],
       targetFile = cfg['meet-audit-targets'];
-    const path = pathFile ? decodeRoute(w.problem, files.read(pathFile).trim()) : undefined;
+    const path = pathFile
+      ? decodeRoute(w.problem, files.read(pathFile).trim(), w.solved(w.start.boxes), 'witness')
+      : undefined;
     if (pathFile && !path) throw Error('Invalid reference path');
     // Preserve unsigned 64-bit identifiers beyond Number.MAX_SAFE_INTEGER.
     const targets = targetFile
@@ -94,7 +97,7 @@ async function main(args) {
   if (env.P4WIT) (data.inspection ??= {}).witness = true;
   const oracle = env.SOKSOLV_SOLUTION?.trim();
   if (oracle) {
-    const commands = decodeRoute(w.problem, oracle, w.solved(w.start.boxes));
+    const commands = decodeRoute(w.problem, oracle, w.solved(w.start.boxes), 'witness');
     if (!commands) throw Error('Invalid diagnostic solution');
     (data.inspection ??= {}).oracle = commands;
   }
@@ -140,6 +143,10 @@ async function main(args) {
         }),
     );
   const json = describe(level, w, result, performance.now() - started, process.resourceUsage().maxRSS * 1024);
+  if (json.solved) {
+    const issue = checkGridWitness(levels[index - 1], json.solution);
+    if (issue) throw Error('Invalid solution on the original grid. ' + issue);
+  }
   console.log(JSON.stringify(json, null, 2));
   return json.solved ? 0 : 1;
 }

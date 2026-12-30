@@ -9,7 +9,8 @@ export function readCollection(text: string) {
     if (rows.length) result.push(rows);
     rows = [];
   }
-  for (const line of text.replace(/^\uFEFF/, '').split(/\r?\n/)) {
+  for (const raw of text.replace(/^\uFEFF/, '').split('\n')) {
+    const line = raw.replace(/\r+$/, '');
     if (line.includes('#') && /^[# _@+$*.-]+$/.test(line)) rows.push(line);
     else if (rows.length && /^[ _-]+$/.test(line) && /[-_]/.test(line)) rows.push(line);
     else close();

@@ -274,7 +274,10 @@ export class World {
         const q = this.next(p, d);
         if (q < 0 || blocked[q]) continue;
         const stop = inverse ? this.next(q, d) : p;
-        if (stop < 0 || (blocked[stop] && inverse) || !walk.has(inverse ? q : this.back(p, d))) continue;
+        // Two opposite ports may lead to the same neighbour. The load
+        // vacates p in this step, so its operator may arrive there.
+        if (stop < 0 || (inverse && stop !== p && blocked[stop]) || !walk.has(inverse ? q : this.back(p, d)))
+          continue;
         const boxes = state.boxes.slice();
         boxes[index] = q;
         yield {
