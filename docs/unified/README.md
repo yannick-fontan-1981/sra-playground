@@ -16209,3 +16209,40 @@ L'union ajoute donc quatorze prévisions vérifiées et deux échecs au critère
 ### Qualification native de U535
 
 [Verdict masqué](evidence/U535z-verdict.json) de `counted-factoredusepaid`, 138 jeux, 931 niveaux. La préférence d'activité qui a raccourci la trajectoire de DC22 intervient 67 fois sur 1 164 consultations avec prévisions, dont 810 réponses initialement imprévues. 43 changements physiques et 24 réponses silencieuses. Aucun crédit sur le geste modifié ni sur le geste suivant. 61 jeux, 448 niveaux, 16 138 gestes rejoués, 27 annulations et cinq remises à zéro, environ 3 580 secondes CPU du pilote. Face à U447z, aucun niveau gagné, sept perdus dans deux jeux, un jeu complet perdu. **Variante rejetée.** Une raison supplémentaire d'exiger un effet sur la suite avant de confier le choix à une prévision de réaction physique.
+
+<a id="portee-hypothese"></a>
+## U542 à U544 · L'agent a-t-il découvert la condition ou reconnu un cas antérieur ?
+
+### U542 · L'endroit exact où la généralisation de la priorité échoue
+
+[Protocole](evidence/U542a-protocol.json) · [Rejeu public](../../scripts/unified/competition-audit.mjs) · [Mesures](evidence/U542b-contests.json) · [Prévisions](../../scripts/unified/check-context.mjs) et [résultat](evidence/U542c-scope.json) · [Révision minimale](../../src/gsa/factors/scoped-forecast.mjs) et [tests](../../tests/unified/scoped-forecast.test.mjs)
+
+À quatre reprises, le plan prévoit que le participant mobile et le même bord écrivent sur les mêmes positions. Le nombre de positions en conflit est prévisible avant le geste. L'identité du participant visible est révélée par le geste. Au deuxième passage, le lecteur qui conservait l'ordre entre les observations a raison d'attendre le premier résultat. C'est son arrêt définitif devant ce désaccord qui coûte le niveau.
+
+| Geste du plan final de DC22 | Positions en concurrence avec le bord sur quatre | Le mobile l'emporte-t-il ? | Prévision conditionnelle avant lecture |
+| ---: | ---: | --- | --- |
+| 35 | 2 | Non | Inconnue |
+| 36 | 3 | Oui | Non, contradiction |
+| 37 | 3 | Oui | Oui |
+| 38 | 2 | Non | Non |
+
+**Transformation du raisonnement.** Conserver toutes les observations, y compris le contre-exemple. Pour chaque paire de réponses opposées, lister les circonstances qui diffèrent. Chercher les ensembles minimaux d'une ou deux circonstances qui distinguent toutes ces paires. Une règle ainsi obtenue peut encore être compatible avec plusieurs explications. Ne lui attribuer une prédiction que si toutes les explications minimales retenues couvrent le cas et donnent la même réponse. Suspendre la prévision si les données se contredisent à description identique ou si la recherche est tronquée. Les identifiants du jeu, coordonnées absolues, ordre temporel, valeurs des couleurs et observations simultanées n'entrent pas dans ce choix.
+
+**L'explication reste ouverte.** Le nombre de positions en concurrence, le nombre restant, la fraction, la majorité stricte et le rang le plus petit se confondent ici. Pour les distinguer, imaginer d'autres tailles et répartitions. Distinguer une prévision confirmée d'une propriété causale identifiée. Le relevé rétrospectif sur dix observations de U539b donne quatorze groupes vérifiables. Révision conditionnelle, 11 justes, une erreur et deux abstentions. Première ou dernière réponse, 10, 2 et 2. Majorité, 9, 2 et 3. Mémoire exacte, 9, 0 et 5. Elle retrouve elle aussi les gestes 37 et 38. La nouvelle condition n'a donc pas démontré son utilité propre dans ces deux cas. L'explication par variation de taille est une hypothèse à départager, sans nouvelle observation du jeu.
+
+### U543 et U544 · Même question à l'échelle des entrées communes
+
+[U543, protocole](evidence/U543a-protocol.json) · [Descripteurs](../../src/gsa/factors/conditioned-role.mjs) · [Comparaison](../../scripts/unified/condition-generalization.mjs) · [Résultats](evidence/U543b-conditions.json) et [par entrée](evidence/U543b-conditions.json.gz) · [U544, protocole](evidence/U544a-protocol.json) · [Concurrents](../../src/gsa/factors/conditional-forecasts.mjs) et [tests](../../tests/unified/conditional-forecasts.test.mjs) · [Contrôles](../../scripts/unified/novel-conditions.mjs) · [Résultats](evidence/U544b-signatures.json) et [par entrée](evidence/U544b-signatures.json.gz)
+
+Parmi les 207 couples historiques de modèles et principes, 100 permettent ici le contrôle demandé sur 164 des 414 points de départ. Les 107 autres manquent de lois complètes distinctes ou d'actions comparables. L'expérience sollicite 17 formes de relation. Les 16 appellations de méthodes associées indiquent la provenance des hypothèses. Elles ne prouvent aucune exécution des 207 principes en jeu. Retirer des prévisions chaque loi évaluée ainsi que toutes les copies de ses réponses. Les autres imaginent des prérequis simples, conjoints ou alternatifs. Pour chaque exigence, retenir la réponse d'une entrée et fournir gratuitement les réponses des autres au mécanisme de révision. 1 156 lois mises de côté à tour de rôle, 24 414 questions, 191 102 décisions corrélées. Les 226 entrées actuelles sont aussi détaillées dans les bilans.
+
+**Premier contrôle trompeur.** Sur les 97 670 situations avec retours antérieurs contradictoires et description globale nouvelle, le vote des lois préparées a raison 84 735 fois. La révision par les propriétés de l'entrée seule donne 79 952. La révision par la configuration des prévisions donne 87 869, soit 4 219 corrections et 1 085 pertes. En combinant les deux, 86 980. Pourtant une entrée d'apparence nouvelle peut encore provoquer exactement les mêmes avis qu'une ancienne.
+
+| Désaccord dans les réponses antérieures | Cas | Vote de départ juste | Rappel exact avec repli sur le vote | Révision selon les avis | Écart au vote |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Avis déjà rencontrés ensemble | 92 368 | 83 785 | 87 732 | 87 729 | +3 944 |
+| Combinaison des avis inédite | 32 126 | 26 593 | 26 593 | 26 346 | −247 |
+| Dont aucune loi seule ou inversée n'explique le passé | 6 675 | 5 206 | 5 206 | 5 035 | −171 |
+| Dont nouvelle combinaison de conditions soutenue | 822 | 649 | 649 | 478 | −171 |
+
+**Conséquence.** Dans la deuxième ligne la révision améliore 11 entrées et en détériore 46. Les 387 corrections ne compensent pas 634 pertes. La perte persiste après regroupement des répétitions en 16 181 problèmes décrits par les seuls avis et réponses d'apprentissage. Le choix de la meilleure loi seule gagne 35 cas puis perd 240 sans sa meilleure entrée. Il faut donc mesurer séparément le rappel, la sélection d'une loi existante et l'invention d'une condition sur une situation réellement différente. La suite cherchera si une nouvelle expérience permettrait de payer la révision uniquement là où elle se justifie. Aucun retour individuel du panel masqué n'est utilisé.
