@@ -17677,3 +17677,14 @@ Le [relevé des admissions](evidence/U596e-admissions.json.gz) part du [pilote U
 | Ensemble | 232/251 | 224/251 | 230/251 |
 
 Les groupes portent sur l'éligibilité de l'effet demandé. Aucun résultat contrefactuel du pilote entier ne se déduit de ces sous-totaux. Sur les 400 niveaux, le stade maximal est l'absence de question dans 303, une demande insatisfaite dans 67, une règle dans 29, un accord sur une action dans 1. Tous étaient déjà résolus. Les deux obstacles principaux sont la description du contexte et le lien d'une réponse avec un choix encore ouvert. La prochaine expérience doit vérifier la prédiction de la prochaine observation avant de donner du poids à une nouvelle distinction.
+
+<a id="protocole-u597"></a>
+### U597a · Distinguer les conditions qui modifient l'effet d'une opération
+
+Hypothèse de développement. Lorsqu'une même description annonce des conséquences incompatibles, les relations visibles en amont de la commande et l'histoire des opérations peuvent faire émerger une condition nouvelle. GSA doit décider de la question à partir de son propre plan. Les rôles, les valeurs attendues et les conjonctions sont ouverts. L'identité d'un jeu, ses numéros de niveau et les coordonnées ou couleurs absolues sont exclus du vocabulaire des règles.
+
+Le premier passage conserve les 60 parcours publics de [U596d](#admissions-u596). Trier les 60 identifiants par empreinte de la chaîne `U597/` suivie de l'identifiant, via `digest` du banc. Affecter les 40 premiers à la mise au point et les 20 suivants à la confirmation interne après gel. Ces deux ensembles ont déjà été résolus et étudiés. Aucun ne peut apporter de nouvelle victoire recevable. On ne consulte aucune autre trajectoire pour ce diagnostic.
+
+Une prévision précède son retour. Seuls les retours déjà mesurables alimentent les 32 cas précédents d'une même modalité. Un changement de niveau, un retour hôte ou une image non mesurable casse la continuité spatiale et temporelle. Exiger deux témoins de chaque polarité pour expliquer une différence. Chercher les conditions minimales dans les deux sens, jusqu'à trois conditions et 256 développements par sens. Conserver les conditions jusque-là indiscernables. En cas de lecture manquante, de désaccord ou de recherche inachevée, ne pas imposer de choix.
+
+Comparer mémoire récente seule, relations spatiales seules et ensemble, puis une condition seule contre la composition. Confronter les prévisions au dernier effet et à la majorité sur les mêmes occasions. Compter aussi les abstentions, les cas supplémentaires où U596 n'avait aucune prévision, les coûts, les jeux améliorés et dégradés. En complément, appliquer la persistance en cas d'abstention pour comparer tous les bras sur un dénominateur fixe. Une différence limitée à la description des observations ne justifie pas de prendre la main. Avant toute promotion, isoler une différence de décision sur un plan encore ouvert et comparer les gains nets en jeu.
