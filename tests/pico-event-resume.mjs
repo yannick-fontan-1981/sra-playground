@@ -110,4 +110,6 @@ test('A positive sub-quantum solo budget grants exactly one handoff', () => {
   assert.equal(r.stats.nodes, 1024);
   assert.equal(r.stats.extra.fa2_turns, 1);
   assert.equal(r.stats.extra.fa2_p4_nodes, 0);
+  assert.equal(r.stats.details.fa2_p4_end, 'fa2: plan4 incomplete');
+  assert.equal(r.stats.details.fa2_v2_end, 'timeout');
 });

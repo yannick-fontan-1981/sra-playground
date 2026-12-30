@@ -242,7 +242,7 @@ export function* factor(w: World, cfg: Resolved, t: FactorTrial = {}): Session {
   const { active, trivial } = boxComponents(w, cfg['factor-free']);
   run.stats.extra.groups = active.length;
   run.stats.extra.trivial = trivial.length;
-  if (active.length < 2) return run.end('inapplicable');
+  if (active.length < 2) return run.inapplicable('factor: fewer than 2 box components');
   const search = new FactorSearch(run, t.onJob),
     { jobs } = search;
   const pool = Number.isFinite(run.limit) ? run.limit : 200000;

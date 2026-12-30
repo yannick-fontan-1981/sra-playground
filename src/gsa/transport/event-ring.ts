@@ -15,6 +15,12 @@ export interface TeamTrial extends EventTrial {
   receivePlan?: () => EventOrder | undefined;
   onSlot?: (name: string, expanded: number, planning: boolean) => void;
 }
+export function unavailablePlan(name: string, duplicate = false) {
+  if (name.startsWith('stream:')) return 'fa2: stream plan ' + name.slice(7) + ' incomplete or duplicate';
+  if (name === 'fest') return duplicate ? 'fa2: festival plan duplicate' : 'fa2: festival plan incomplete';
+  return 'fa2: plan4 incomplete';
+}
+
 export const streams = ['b', 'bf', 'fsbf'] as const;
 type Search = typeof eventSearch;
 type Slot = {
@@ -256,15 +262,19 @@ export class EventRing {
   }
   private annotate(out: Outcome, slot?: Slot) {
     const { stats } = out;
-    for (const s of this.slots) stats.extra['fa2_' + s.name.replace(':', '_') + '_nodes'] = s.work;
     const details = (stats.details ??= {});
     for (const s of this.slots) {
-      const reason = s.reason ?? 'timeout';
-      details['fa2_' + s.name.replace(':', '_') + '_end'] =
+      if (this.single || (!s.live && !s.reason)) continue;
+      const key = 'fa2_' + s.name.replace(':', '_');
+      stats.extra[key + '_nodes'] = s.work;
+      // When the baton stops, pending generators return with no plan.
+      // Only a slot that already entered search reports a search timeout.
+      const reason = s.reason ?? (s.planning ? 'inapplicable' : 'timeout');
+      details[key + '_end'] =
         reason === 'solved'
           ? ''
-          : reason === 'inapplicable' && s.name.startsWith('stream:')
-            ? 'fa2: stream plan ' + s.name.slice(7) + ' incomplete or duplicate'
+          : reason === 'inapplicable'
+            ? unavailablePlan(s.name, !!this.run.stats.extra['duplicate_' + s.name])
             : reason;
     }
     if (slot) {

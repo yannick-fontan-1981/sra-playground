@@ -307,6 +307,12 @@ export class Run {
     if (!route) throw Error('Unreplayable route in ' + this.stats.engine);
     return this.end('solved', route);
   }
+  /** Preserve a diagnostic for external reports without changing the
+   * typed status used by the scheduler. */
+  inapplicable(reason: string) {
+    (this.stats.details ??= {}).endReason = reason;
+    return this.end('inapplicable');
+  }
   end(end: End, route?: Route): Outcome {
     this.ending = end;
     const s = this.stats;
