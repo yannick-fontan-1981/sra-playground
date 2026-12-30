@@ -17706,3 +17706,19 @@ Les [40 jeux de mise au point](evidence/U597b-conditions.json.gz) donnent 1 31
 Le lecteur conjoint corrige 8 erreurs de persistance et en introduit 2. Le solde est positif sur 3 jeux, nul sur 37. L'interaction descriptive des deux sources vaut +1 réponse avec repli sur le dernier effet. Sur les 100 réponses demandant une conjonction, 94 sont exactes, contre 92 par persistance. Il subsiste 597 historiques trop courts, 383 échecs d'explication, 92 coupes de budget et 22 ambiguïtés. Le calcul conjoint a pris 1,81 ms au 95e centile et jusqu'à 39,40 ms sous charge, hors lecture des relations (0,25 ms et 20,00 ms). Aucun changement de geste dans cette mesure à parcours fixe.
 
 La comparaison initiale à dénominateur constant reste inférieure à la simple majorité. Avant l'ouverture des 20 confirmations, on ajoute une lecture secondaire avec la majorité en cas d'abstention pour chaque bras, sans modifier le code du lecteur. Elle donnerait 1 136/1 270 en développement pour le lecteur conjoint. Reproduire par `node scripts/unified/condition-admissions.mjs <U596d-natif> <captures-publiques> development`, puis remplacer le dernier argument par `confirmation` sur la même révision.
+
+<a id="confirmation-u597"></a>
+### U597c · Une règle simple résiste, la composition ne se confirme pas
+
+Sur les [20 jeux réservés parmi les réussites connues](evidence/U597c-conditions.json.gz) et la [révision gelée](https://github.com/yannick-fontan-1981/sra-playground/commit/217f04368f42a36fd52420263a04f4b62175d60c), 3 404 commandes dont 3 retours hôtes et 130 victoires de niveau. Les 3 271 autres observations correspondent toutes au retour public. 902 demandes, 879 mesurables. La majorité seule prédit 797 réponses justes, la persistance 781. Le calcul U596 assorti de la persistance en prédit 780.
+
+| Source | Justes / réponses | Dernier effet sur ces cas | Majorité sur ces cas | Total avec repli dernier | Total avec repli majorité |
+|---|---:|---:|---:|---:|---:|
+| Histoire | 84/97 | 88 | 91 | 777 | 790 |
+| Espace | 37/38 | 34 | 30 | 784 | 804 |
+| Un prédicat | 47/47 | 43 | 39 | 785 | 805 |
+| Conjonctions admises | 134/149 | 135 | 134 | 780 | 797 |
+
+L'interaction des deux sources est nulle avec chacun des replis. Les 102 réponses composées donnent 87 lectures exactes, contre 92 et 95. La condition unique ne se prononce que sur 47/879 cas, répartis entre **deux jeux**. Le lecteur complet améliore trois jeux face à la persistance et en dégrade un, pour un solde de −1 prévision. Deux recherches ont épuisé le budget. Coût conjoint observé de 2,07 ms au 95e centile, maximum 12,92 ms, hors capteur à 0,34 et 15,29 ms.
+
+Au total les 123 prévisions simples sur 2 149 retours mesurables ne concernent que quatre jeux. Les 17 réponses négatives sont toutes attachées à une intention de trajet. Une action peut préparer utilement la suite sans produire l'effet immédiat examiné. Avant un arbitrage, vérifier si le plan exige effectivement cet effet à cette étape. Le lecteur reste hors du pilote. Zéro gain de niveau attribuable à ce diagnostic. Les [tests de cohérence](../../tests/unified/condition-admissions.test.mjs) recalculent les tableaux à partir des demandes et des réponses, et les rapprochent des commandes de U596d.
