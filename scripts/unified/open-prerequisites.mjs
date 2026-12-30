@@ -35,6 +35,14 @@ export function contrast(row,receipt,checked){
         inputs:v.conditional,actualPrefix:matches,full:v.cost===matches&&matches===actual.length,
         witness:digest(v.witness)};
     });
+    const journeys=guided.filter(i=>q[i].question==='mobileSupport'&&q[i].after===0).map(i=>{
+      const v=q[i],emitted=steps.slice(i,Math.min(i+v.cost,indices.at(-1)+1)).map(actionOf);
+      const following=q[i+v.cost];
+      return {after:i-indices[0],length:v.cost,witness:digest(v.witness),emitted:digest(emitted),
+        full:digest(emitted)===digest(v.witness),positions:v.positions,changes:v.changes,
+        ...following?.actor&&{positionConfirmed:following.actor.join(',')===v.site},
+        following:following?.question};
+    });
     const proposals=guided.filter(i=>q[i].means);
     const attempts=proposals.filter(i=>q[i].means.after===0);
     const causes=attempts.map(i=>{
@@ -60,7 +68,7 @@ export function contrast(row,receipt,checked){
     const continuation=indices.filter(i=>i>=first).map(i=>actionOf(steps[i]));
     return {level,credit:level<=won,gestures:indices.length,budget:receipt.budgets[level-1],
       directed:guided.length,probes:guided.filter(i=>q[i].question==='probe').length,
-      ...schedules.length&&{schedules},...investigations.length&&{investigations},...causes.length&&{causes},planned:planned.length,changed:guided.filter(i=>q[i].initial!==q[i].selected).length,
+      ...journeys.length&&{journeys},...schedules.length&&{schedules},...investigations.length&&{investigations},...causes.length&&{causes},planned:planned.length,changed:guided.filter(i=>q[i].initial!==q[i].selected).length,
       joint:planned.filter(i=>q[i].conditional).length,
       ...witness&&{firstPlan:{after:first-indices[0],length:witness.length,
         changes:q[first].conditional,witness:digest(witness),matchesEntireSuffix:digest(continuation)===digest(witness)}}};
@@ -70,7 +78,9 @@ export function contrast(row,receipt,checked){
     steps:steps.length,cpuUs,ms,measures:receipt.unified.knowledge.factored.prerequisites,
     acquisitions:receipt.unified.knowledge.factored.acquisition,
     substitution:receipt.unified.knowledge.factored.substitution,
-    temporal:receipt.unified.knowledge.factored.temporal};
+    temporal:receipt.unified.knowledge.factored.temporal,
+    participation:receipt.unified.knowledge.factored.participation,
+    support:receipt.unified.knowledge.factored.projectedSupport};
 }
 export function study(dir,definitions){
   const {code,opening}=read(evidence+'U423d-comparison.json');

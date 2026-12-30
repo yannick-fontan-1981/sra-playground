@@ -1,6 +1,8 @@
 // An intervention can be an instrument for a later operation. The world
 // model competes for the first gesture, then pays the same public cost as
 // the other proposals. Every subsequent observation can revoke the plan.
+import {MovingSupport} from './participant-support.mjs';
+import {Participation} from './participation-experiment.mjs';
 import {TemporalUses} from './temporal-uses.mjs';
 import {PersistentTerms} from './persistent-terms.mjs';
 import {Contexts} from './conditional-means.mjs';
@@ -15,7 +17,9 @@ const equal=(a,b)=>a.length===b.length&&a.every((t,i)=>t===b[i]);
 const changes=steps=>steps.filter(k=>typeof k==='string');
 const physical=(plan,actual)=>actual(plan.command,plan);
 export class Prerequisites{
-  constructor({counts=prerequisiteCounts(),probe=true,compose=true,visit=false,rebind=false,reuse=false,acquisition,substitution,imagine,avoidRepeat,checkCalibration=false,checkPersistence=false,checkHistory=false,temporal,timing}={}){
+  constructor({counts=prerequisiteCounts(),probe=true,compose=true,visit=false,rebind=false,reuse=false,acquisition,substitution,imagine,avoidRepeat,checkCalibration=false,checkPersistence=false,checkHistory=false,temporal,timing,participation,support,sharing,resurvey}={}){
+    if(support){this.supply=new MovingSupport(support,sharing);this.resurvey=resurvey}
+    if(participation)this.participation=new Participation(participation);
     if(temporal)this.temporal=new TemporalUses(temporal,timing);
     if(checkHistory)this.unique=new PersistentTerms();
     if(substitution)this.contexts=new Contexts(substitution,{imagine,avoidRepeat});
@@ -25,7 +29,7 @@ export class Prerequisites{
   boundary(){
     this.binding=this.pending=this.current=this.earlier=undefined;
     this.links=new Map();this.spent=new Set();this.blocked=new Set();
-    this.stopped=this.calibrated=false;this.acquisition?.boundary();this.contexts?.boundary();this.unique?.reset();this.temporal?.boundary();
+    this.stopped=this.calibrated=false;this.acquisition?.boundary();this.contexts?.boundary();this.unique?.reset();this.temporal?.boundary();this.participation?.boundary();this.supply?.boundary();
   }
   decide(scene,menu,main,options,left,actual,graph){
     this.pending=this.current=undefined;
@@ -48,6 +52,15 @@ export class Prerequisites{
       if(!candidates.has(name))candidates.set(name,p);
     }
     const links=this.compose?this.links:new Map();
+    const secondary=()=>this.participation?.offer(scene,binding,candidates,left,opKey(physical(main,actual)),actual);
+    if(this.participation?.started){
+      const t=secondary();
+      if(t)return t;
+      const supplied=this.supply?.choose({scene,binding,field,candidates,menu,left,initial:opKey(physical(main,actual)),
+        actual,links,blocked:this.blocked,visited:this.acquisition.visited,lesson:this.participation.lesson,
+        inactive:this.contexts?.inactive});
+      if(supplied)return supplied;
+    }
     if(this.temporal?.active){
       const t=this.temporal.decide(scene,binding,field,candidates,menu,links,this.blocked,left,opKey(physical(main,actual)),actual);
       if(t)return t;
@@ -74,7 +87,10 @@ export class Prerequisites{
           steps=means.steps;question='substitute';
         }else{
           visit=this.acquisition.choose(field,binding,menu,links,this.blocked,left);
-          if(!visit)return;
+          if(!visit){
+            this.participation?.begin(scene,binding,candidates);
+            return secondary();
+          }
           steps=visit.steps;question='acquire';
         }
       }else{
@@ -115,6 +131,16 @@ export class Prerequisites{
     const pending=this.pending,prior=this.current,m=this.counts;
     this.pending=this.current=undefined;
     if(this.stopped)return;
+    if(this.supply?.pending){
+      const proposal=this.supply.observe({prior,s,scene:n,after:!credit&&!over&&n?refresh(n,this.binding):undefined,
+        command:c,credit,lesson:this.participation.lesson,acquisition:this.acquisition});
+      if(this.rebind&&proposal)this.binding=proposal;
+      return;
+    }
+    if(this.participation?.pending){
+      this.participation.observe(s,c,n,prior.binding,!credit&&!over&&n?refresh(n,this.binding):undefined);
+      return;
+    }
     if(this.temporal?.active){
       const change=this.temporal.observe(prior,c,n,credit,over);
       if(change?.blocked)this.blocked.add(change.blocked);

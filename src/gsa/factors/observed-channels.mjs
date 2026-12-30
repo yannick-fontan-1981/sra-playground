@@ -74,9 +74,12 @@ export function conditioned(problem,channels,admit,accept){
   const byId=new Map(sites.map(t=>[t.id,t]));
   const assigned=new Set(),facts=[...problem.facts??[]],inputs=[...problem.inputs??[]];
   for(const c of channels){
-    if(inputs.some(t=>t.input===c.input))return;
+    const edges=c.moves??c.states.map((_,i)=>({from:i,to:successor(c,i),input:c.input}));
+    const assignedInputs=new Set(edges.map(e=>e.input));
+    if(inputs.some(t=>assignedInputs.has(t.input))||transitions.some(t=>assignedInputs.has(t.input)))return;
     const flags=c.states.map(()=>Symbol('observed condition'));
     if(!flags[c.index])throw Error('Unknown condition');
+    if(c.states.some(row=>row.length!==c.ids.length||row.some(x=>x==null)))return;
     facts.push(flags[c.index]);
     for(const [j,k]of c.ids.entries()){
       if(assigned.has(k))return;
@@ -88,8 +91,13 @@ export function conditioned(problem,channels,admit,accept){
         if(accept)for(const e of incoming.get(k)??[])if(!accept(row[j],e))e.avoid.push(flags[i]);
       }
     }
-    for(const [i,flag]of flags.entries()){
-      inputs.push({input:c.input,need:[flag],drop:[flag],add:[flags[successor(c,i)]]});
+    const used=new Map();
+    for(const {input,from,to}of edges){
+      if(!flags[from]||!flags[to]||input==null||from===to)return;
+      if(!used.has(input))used.set(input,new Set());
+      if(used.get(input).has(from))return;
+      used.get(input).add(from);
+      inputs.push({input,need:[flags[from]],drop:[flags[from]],add:[flags[to]]});
     }
   }
   return {...problem,sites,facts,inputs,transitions};

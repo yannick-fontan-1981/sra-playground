@@ -5,6 +5,8 @@ import {consumerCounts} from './consumer-relations.mjs';
 import {ProjectedChoice} from './forecast-debate.mjs';
 import {RelativeEdits} from './relative-edits.mjs';
 import {PreferenceRecall} from './preference-recall.mjs';
+import {supportCounts} from './participant-support.mjs';
+import {participationCounts} from './participation-experiment.mjs';
 import {temporalCounts} from './temporal-uses.mjs';
 import {substitutionCounts} from './conditional-means.mjs';
 import {acquisitionCounts} from './instrument-discovery.mjs';
@@ -382,6 +384,10 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    projectSupport:!!checkpoint.projectSupport&&!cut.includes('projectsupport'),
+    usePartner:!!checkpoint.usePartner&&!cut.includes('usepartner'),
+    joinTransfers:!!checkpoint.joinTransfers&&!cut.includes('jointransfers'),
+    participantTrial:!!checkpoint.participantTrial&&!cut.includes('participanttrial'),
     scopeBlocks:!!checkpoint.scopeBlocks&&!cut.includes('scopeblocks'),
     keepMembership:!!checkpoint.keepMembership&&!cut.includes('keepmembership'),
     trackPeriods:!!checkpoint.trackPeriods&&!cut.includes('trackperiods'),
@@ -674,6 +680,9 @@ export class Reasoner{
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
     if(options.discoverPreconditions||options.composePreconditions)this.prerequisites=new Prerequisites({
       counts:this.stats.prerequisites=prerequisiteCounts(),probe:options.discoverPreconditions,compose:options.composePreconditions,
+      support:options.projectSupport&&(this.stats.projectedSupport=supportCounts()),
+      sharing:{coupled:options.usePartner,substitution:options.joinTransfers},
+      participation:options.participantTrial&&(this.stats.participation=participationCounts()),
       temporal:options.trackPeriods&&(this.stats.temporal=temporalCounts()),
       timing:{scopeBlocks:options.scopeBlocks,reclassify:options.keepMembership,other:options.testPeers,compose:options.composePeriods,induce:options.inferMaterial},
       substitution:(options.reopenContext||options.imagineMeans)&&(this.stats.substitution=substitutionCounts()),
