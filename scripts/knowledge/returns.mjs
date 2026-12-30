@@ -40,7 +40,7 @@ const matches=(scene,items,field)=>items.every(t=>{
   const x=scene.label(t[field]);
   return x?.color===t.color&&key(x.p)===key(t[field]);
 });
-function observe(events){
+function observe(events,project){
   let pending;
   const rows=[],commands=[];
   for(let k=0;k<events.length;k+=3){
@@ -49,20 +49,23 @@ function observe(events){
     assert(before.rights.observe&&before.rights.predict);
     commands.push([command.d??command.host,...command.p??[null,null]]);
     const prediction=forecast(pending,command);
+    const alternative=project?.(pending,command,before);
     const after=events[k+2];
     assert(after.phase==='after'&&after.id===before.id);
     const n=after.credit?undefined:scan(after.observation.rows);
     if(prediction)rows.push({id:before.id,held:prediction.filter(t=>t.held).length,
+      ...project&&{alternative:!!alternative?.items&&!!n&&matches(n,alternative.items,'expected'),
+        diagnostics:alternative?.diagnostics},
       expected:n&&matches(n,prediction,'expected'),free:n&&matches(n,prediction,'free')});
     pending=command.p&&n?readSelection(scan(before.observation.rows),n,command.p):undefined;
   }
   return {rows,physical:digest(commands)};
 }
-export function inspect(){
+export function inspect(project){
   const data=evidence('U595i-public.json.gz','1319253a83f8349531d66abe7652a01e90c33cc4dabbdca9831f5af1b2ce8ee7');
   const runs=data.samples.map(({events,audit})=>{
     assert.equal(digest(events),audit.events);
-    const run=observe(events);
+    const run=observe(events,project);
     assert.equal(run.physical,audit.physical);
     return run;
   });
