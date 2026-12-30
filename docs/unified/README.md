@@ -15181,3 +15181,24 @@ Au-delà des branches déjà vérifiées, 1 727 moyens essayés dont 78 avec iss
 U489 conserve les priorités pendant les quatre premiers essais puis aux puissances de deux. Entre ces points, tirage sans remise. Dans l'autre variante, une réponse uniforme, illisible ou répétée arrête la poursuite prioritaire. Un effet matériel nouveau peut la relancer. Les deux dernières colonnes sont des moyennes sur 32 tirages. Pour 16 essais, la recherche ciblée facture 34 970 évaluations des lois, la dispersion après ciblage 54 696 en moyenne, l'adaptation 46 478. Les calculs sont partagés à entrée et modifications identiques. La construction préalable de l'ensemble des paires admissibles reste nécessaire ici et ne figure pas dans ces coûts.
 
 **Interaction.** À 16 essais, ordre par entrée 22, ciblage seul 58, dispersion seule 42,97, ensemble 56,38. Interaction de **−22,59** oppositions en moyenne. Le ciblage donne 28 des 28 cas de conservation et 28 des 32 produits de contraintes, mais un seul des 25 cas de succession d'événements et aucun des huit cas de fermeture. Le bénéfice de la priorité par symbole est très inégal. Les dix tests ajoutés vérifient notamment le renommage, les budgets et la causalité temporelle du choix. Le critère suivant consiste à se demander si l'opération supposée différente a seulement été atteinte lors de la simulation.
+
+<a id="premisse-inactive"></a>
+### U490 · À quelles conditions la question se pose-t-elle enfin ?
+
+[Protocole](evidence/U490a-protocol.json) · [Lecture des prémisses](../../src/gsa/factors/consulted-parameters.mjs) · [Mesure](../../scripts/unified/trace-conditions.mjs) · [Résultats](evidence/U490b-reads.json) · [Détail](evidence/U490b-reads.json.gz) · [Contrôles](../../tests/unified/consulted-parameters.test.mjs)
+
+**Question à industrialiser.** Dans mes deux simulations, ai-je seulement eu besoin de consulter ce sur quoi je suis en désaccord ? Une action imaginable pourrait rendre cette prémisse pertinente sans changer la réponse finale à elle seule. En chercher ensuite une seconde qui en fasse dépendre le résultat. Par exemple, une interruption empêche de consulter une règle. Lever l'interruption peut encore laisser cette règle sans effet si sa condition est fausse. Satisfaire la condition et lever l'interruption ensemble peut départager les deux explications.
+
+Seules les lectures de paramètres des deux **modèles symboliques internes** sont relevées. Aucune donnée privée d'un environnement. Toutes les réponses instrumentées sont comparées à leur calcul habituel. Sur 3 524 166 combinaisons de deux interventions et d'une entrée, 419 580 sont écartées. Soit les deux interventions touchent des termes jamais lus, soit l'une laisse l'autre sans consultation chez les deux rivales. Vérification exhaustive sur le corpus, aucun des 9 110 contrastes observables n'y est perdu. Une intervention simple rend le terme disputé pertinent dans 1 459 combinaisons concluantes sur 38 des 95 oppositions distinguables. Pour huit oppositions tous les contrastes trouvés partent d'une situation où le terme disputé était ignoré.
+
+| Essais doubles disponibles par opposition | Après filtrage, ordre U488 | Priorité aux lectures nouvellement utiles | Alternance sans répétition | Gains et pertes de l'alternance sur la première colonne de résultats |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 19 | 28 | 28 | +15 / −6 |
+| 4 | 36 | 44 | 45 | +11 / −2 |
+| 16 | 62 | 68 | **78** | +16 / 0 |
+| 64 | 77 | 75 | 87 | +11 / −1 |
+| 256 | 82 | 89 | 91 | +9 / 0 |
+
+**Pourquoi deux voies ?** Avec 16 essais la nouvelle priorité seule trouve les huit cas de clôture contre zéro mais tombe de 28 à 20 pour les contraintes conjointes. Une règle déjà consultée peut être masquée par une autre cause. L'alternance conserve ces deux idées. Le résultat à 16 est identique sur les 1 198 oppositions des 207 couples initiaux et les 1 245 des 226 couples actuels. Ce sont les mêmes 95 possibilités résolubles.
+
+**Coût et portée.** L'alternance à 16 paie 16 874 évaluations pour les essais doubles en plus de 691 678 calculs de contrôle avec 17 941 361 lectures comptées. Les contrôles simples auraient pu être mémorisés au stade précédent. Le calcul de toutes les paires et le prix des traces subsistent. Cette comparaison rétrospective ne démontre aucun gain de temps sur une recherche directe commencée à froid, ni de partie gagnée. La propriété de filtrage vérifiée sur ces fonctions pures ne se transpose pas telle quelle à un environnement inconnu.

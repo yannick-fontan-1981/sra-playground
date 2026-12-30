@@ -1,0 +1,22 @@
+{
+  "phase": "U490",
+  "question": "Can we see a change becoming relevant in the reasoning program before the final answers disagree?",
+  "scope": "Instrument only executions of the engine's own finite symbolic laws. No game code, solver internals, teacher traces or hidden observations. The same 1245 U487 questions. Designed after U488 and therefore a retrospective engineering assessment.",
+  "method": [
+    "Trace paths read in the two simulated laws before and after each one of the licensed shared edits. Use a conservative path read for a changed subterm, including reading an entire replaced container. Obtain the ordinary outputs at the same time. The two single changes must be readable and their answers agree. For each pair count whether the altered premise was even consulted originally, becomes consulted under one of the changes, or remains inactive under both single tests.",
+    "A pair of edits can be screened out if neither address is read before any edit, if applying either edit by itself leaves the address of the other unread in BOTH rival computations, or if a required control is not comparable. This is a finite filter for the specific pure symbolic programs tested. Compare exhaustively to every double-edit contrast and fail if the filter loses one. Do not assume a blanket guarantee for other languages or mutable state.",
+    "For every surviving query rank by whether a single change makes a never consulted disputed field enter use, whether one change makes the other newly relevant, then by the elements under dispute. Compare to the very same screening ordered by elements and input alone. Also interleave the two lists. Calculate coverage at the previous budgets and total number of newly evaluated laws. Account separately for charged prior measurements, number of paths read and unfiltered square generation. Include the original 207 subjects and the 226 current subjects.",
+    "Check output equivalence of instrumented and ordinary execution. Do not interpret a read or reactivated argument as evidence of causal benefit until a downstream change has been independently verified."
+  ],
+  "limits": {
+    "edits": 5,
+    "inputs": 512
+  },
+  "budgets": [
+    1,
+    4,
+    16,
+    64,
+    256
+  ]
+}
