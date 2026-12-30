@@ -13618,3 +13618,38 @@ Vérifier les quatre combinaisons de prévision de contact et de continuité au 
 [Le lecteur](../../src/gsa/factors/projected-context.mjs) est disponible sur la branche expérimentale. Les variantes héritent du même pilote et de son choix initial. L’une conserve le lecteur historique, les autres disposent des projections à poids égaux, à poids appris ou sans donneurs. La décision lit seulement des projections anonymes sélectionnées hors du pli à évaluer. La mise à jour repose sur l’action effectivement exécutée. Une proposition interrompue n’enseigne rien.
 
 [Essai court](evidence/U415a-trial.json) sur les trois témoins les plus courts parmi ceux où plus de 80 comparaisons sont disponibles et où le classement change entre U354a et U413c. Vingt niveaux, 164 gestes rejoués. Parmi les 466 prévisions retenues, 401 sont vérifiées, 26 sont contredites et 39 restent sans mesure. 128 utilisent surtout une combinaison hors de l’ordre initial. 33 désaccords entre projections, **aucune commande modifiée**. Étendre la mesure aux 60 témoins et séparer les désaccords qui changent le choix de l’expérience des divergences sur des détails sans effet décisionnel. 391 tests ciblés réussis.
+
+### U414p · Interaction isolée en développement
+
+[Quatre conditions](evidence/U414p-persistence.json) sur la révision `4b6ea589d`, même retrait de la proposition de simple arrivée, deux parties depuis la première image et rejeux natifs indépendants.
+
+| Prévision des contacts | Suivi d’un projet partagé | Parties | Niveaux | Gestes |
+| --- | --- | ---: | ---: | ---: |
+| Sans | Sans | 1 | 14 | 782 |
+| Avec | Sans | 1 | 14 | 782 |
+| Sans | Avec | 1 | 14 | 782 |
+| Avec | Avec | 2 | 15 | 778 |
+
+Interaction de **+1 partie, +1 niveau et −4 gestes**. Une partie exige simultanément les deux contributions dans cette expérience. Les quatorze niveaux communs prennent 653 gestes dans chaque configuration. Sur LS20, le maintien de la condition autorise le trajet. Sa progression mesurée défend ensuite ce trajet contre un détour. L’agent intact sait déjà franchir ce niveau. Le compteur des nouvelles victoires natives reste à zéro.
+
+### U416a–b · Qu’apprend-on du geste déjà choisi ?
+
+Le [comparateur](../../src/gsa/factors/context-question.mjs) cherche deux politiques opposées qui font appel à des propriétés différentes du même rôle. Il écarte les ambiguïtés d’objet et fusionne les mêmes comportements avant de calculer la valeur de l’essai. La [révision](../../src/gsa/factors/context-revision.mjs) garde les réponses indéterminées. L’assesseur lit les autres issues après la prévision et les isole de l’apprentissage en ligne.
+
+[10 869 décisions](evidence/U416a-questions.json). Sur 46 444 ensembles de gestes ayant le même parent, 39 822 ont aussi les mêmes circonstances. Sur les autres, les comparaisons par type d’effet trouvent 5 535 désaccords, 626 inversions de choix et 549 tests susceptibles d’influencer la décision, répartis sur 428 images. Le choix de test conserve le geste joué dans 325 cas. En cas d’égalité il peut être favorisé. Remplacer le geste historique dans les 103 autres cas améliore une conséquence immédiate, en dégrade 49 et en laisse 53 inchangées. Dix-sept franchissements sont perdus et aucun n’est gagné. L’archive provient de parties réussies, elle avantage fortement le geste historique.
+
+[Erreur quadratique moyenne des prévisions](evidence/U416b-revision.json). Les effets connus du geste historique sont utilisés pour réviser les hypothèses portant sur les autres gestes. Toutes les colonnes portent sur les mêmes mesures à l’intérieur de chaque ligne.
+
+| Mesure | Nombre | Avant révision | Après révision | Demi-correction | Lecteur U413c au moment de la prévision |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Autre geste sur la même image | 634 | 0,23688 | 0,15935 | 0,17860 | 0,20776 |
+| Après substitution du test suggéré, contrôle hors ligne | 146 | 0,22261 | 0,23748 | 0,22669 | 0,21161 |
+| Première mesure ultérieure de la même description | 229 | 0,22766 | 0,18103 | 0,16546 | 0,15814 |
+| Dont dans le même épisode | 132 | 0,22608 | 0,20773 | 0,17518 | 0,13452 |
+
+Le gain sur l’image de départ vaut 32,7 % contre les classes avant révision, 23,3 % contre le lecteur chronologique. 33 des 46 parties mesurables s’améliorent et onze se dégradent face aux classes avant révision. Pour les deux dernières lignes, une prévision plus récente portant sur le même chemin remplace la précédente et une première mesure la consomme. La persistance aveugle perd face au lecteur existant. Il reste à déterminer si la conservation de circonstances fonctionnelles ou un retour vérifié justifie le réemploi. Les 21 tests du comparateur, du lecteur et de la révision passent. Aucun geste du pilote par défaut n’est modifié.
+
+```sh
+node scripts/unified/context-questions.mjs events.json.gz donors.json.gz priors.json.gz questions.json
+node scripts/unified/context-revision.mjs events.json.gz donors.json.gz priors.json.gz revision.json
+```
