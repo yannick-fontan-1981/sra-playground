@@ -22,7 +22,14 @@ function stable(group,n){
 const expected=p=>p.pledge??p.relation;
 const distance=p=>p.route?.length??0;
 const sibling=(s,c)=>c.p?s.label(c.p)?.kind:channel(c);
-const key=(p,s,c,bind)=>JSON.stringify([p.relation,expected(p),channel(c),bind?sibling(s,c):null]);
+// A shared channel (two moves or two choices) is not evidence of a
+// shared operator. Only rebind the operand if both roles can be read.
+export function denialKey(p,s,c,options){
+  const role=options.bind?sibling(s,c):undefined;
+  const kind=options.keepOperator?c.d:channel(c);
+  const operand=options.keepOperator&&c.p&&role==null?opKey(c):role??null;
+  return JSON.stringify([p.relation,expected(p),kind,operand]);
+}
 
 export class DenialScope{
   constructor(counts=scopeCounts(),options={}){
@@ -41,7 +48,7 @@ export class DenialScope{
     if(!offers.length)return offers;
     m.inspected++;
     if(!this.buckets.size)return offers;
-    const first=offers[0],id=key(first,s,first.command,o.bind);
+    const first=offers[0],id=denialKey(first,s,first.command,o);
     const group=this.buckets.get(id);
     if(!group)return offers;
     m.proposed++;
@@ -50,7 +57,7 @@ export class DenialScope{
     const proof={relation:first.relation,pledge:expected(first),candidate:opKey(first.command),
       witnesses:[...group.examples].map(([input,ref])=>({input,ref}))};
     if(left<2){m.expiring++;return offers}
-    const retained=offers.filter(p=>key(p,s,p.command,o.bind)!==id||distance(p)<group.shortest);
+    const retained=offers.filter(p=>denialKey(p,s,p.command,o)!==id||distance(p)<group.shortest);
     if(!retained.length||retained[0].utility<-.8){
       m.noPeer++;return offers;
     }
@@ -89,7 +96,7 @@ export class DenialScope{
       }
     }
     m.total++;
-    this.pending={id:key(plan,s,c,this.options.bind),claim:expected(plan),ref,action,record,
+    this.pending={id:denialKey(plan,s,c,this.options),claim:expected(plan),ref,action,record,
       anchor:this.options.local?anchor(s,c):undefined,group:trial?.group,
       aligned:action===opKey(plan.command),length:distance(plan)};
     return record;

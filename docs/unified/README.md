@@ -18008,3 +18008,12 @@ Sur les [60 admissions de développement](evidence/U606a-owners.json.gz), 44 uti
 - Pour les remplacements suivants, vérifier que le nouveau raisonnement ne reçoit ni le nom retiré, ni ses offres rejetées, ni un correctif propre à une admission. Réserver une comparaison entre offre déjà présente et construction nouvelle, une vérification dans le pilote intact, puis l'évaluation indépendante.
 
 **Reproduction.** Dans `scripts/unified/nomination-recovery.mjs`, `freeze` reçoit le répertoire U599n et la destination du recensement. `run` reçoit ce recensement, le groupe, la politique, une racine de sortie et le nombre de travailleurs. `audit` remplace ce nombre par le répertoire témoin et le chemin de la preuve. Les deux groupes utilisent des sorties séparées. La branche du pilote reste inchangée dans ce lot.
+
+<a id="operateur-u607"></a>
+### U607a · Deux commandes du même type peuvent exercer des effets opposés
+
+Le bras U605f termine les 60 jeux ouverts, 400 niveaux et 10 555 commandes vérifiées. Deux parcours diffèrent de U599p. Sur SS07, le geste 140 dément une prévision et GSA écarte une autre direction au geste 141. Le parcours coûte six commandes de plus. Sur SS10 le même enchaînement aux gestes 6 et 7 coûte neuf commandes. Dans les deux cas le comparateur avait confondu la famille d'entrées avec l'opération elle-même. Le témoin exact de même source et la comparaison complète restent en cours.
+
+**Changement.** Dans `operatordenials`, la [portée d'un refus](../../src/gsa/factors/denial-scope.mjs) dépend de l'opérateur public et du rôle visible de son argument. Deux opérateurs distincts ne partagent plus un refus par leur seule appartenance à un même canal. Si l'argument n'a aucun rôle lisible, le refus reste attaché à ce seul argument. Le pilote peut encore appliquer une même opération à un autre membre reconnu de la même classe. Cette égalité provisoire de rôle peut être démentie. Le droit à une vérification de U605 reste distinct.
+
+Comparer `withoutkeepoperator` au traitement sur les quatre parcours concernés par les nouvelles suspensions, SC25 et les deux admissions ayant bénéficié de la révision U599. Contrôler les commandes et l'effet du changement avec la même mémoire. Éprouver le résultat complet sous masque si cette correction épargne les gains antérieurs. 862 tests réussis. Aucune modification de la référence.

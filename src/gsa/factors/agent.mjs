@@ -420,6 +420,7 @@ export function configuration(policy){
     actEffect:!!checkpoint.actEffect&&!cut.includes('acteffect'),
     exploreEffect:!!checkpoint.exploreEffect&&!cut.includes('exploreeffect'),
     singleEffect:!!checkpoint.singleEffect&&!cut.includes('singleeffect'),
+    keepOperator:!!checkpoint.keepOperator&&!cut.includes('keepoperator'),
     readIntent:!!checkpoint.readIntent&&!cut.includes('readintent'),
     useIntent:!!checkpoint.useIntent&&!cut.includes('useintent'),
     retryIntent:!!checkpoint.retryIntent&&!cut.includes('retryintent'),
@@ -1014,6 +1015,7 @@ export class Reasoner{
     this.intentObserver?.boundary();
     if(this.options.readDenials)this.world.denials=new DenialScope(this.stats.denials??=denialCounts(),{
       active:this.options.useDenials,bind:this.options.bindDenials,one:this.options.oneDenial,
+      keepOperator:this.options.keepOperator,
       local:this.options.anchorDenials,continue:this.options.followAlternatives,observer:this.intentObserver
     });
     this.prerequisites?.boundary();this.creditAgreement?.interrupt();this.occasions?.interrupt();this.cohort?.interrupt();this.roleFit?.interrupt();this.argument?.boundary();this.purpose?.boundary();this.operand?.boundary();this.orderPair?.interrupt();this.planInventory?.clear();this.links?.clear();this.reuse?.clear();this.paid?.clear();this.participantStudy?.clear();
