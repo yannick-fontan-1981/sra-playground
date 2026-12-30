@@ -1,4 +1,4 @@
-import { Run, type Session, type Outcome } from './run.ts';
+import { Run, SearchHistory, type Session, type Outcome } from './run.ts';
 import { phaseOf, raceTrace } from './hub-trace.ts';
 import { Slice, sameGoal, approach } from './slices.ts';
 import { endpoint, type FessTrial } from './fess.ts';
@@ -81,6 +81,7 @@ export function* hubPull(w: World, cfg: Resolved, t: Alternation = {}): Session 
   const shared = t.shared ?? ledger();
   const layers = new Strata(cfg['hub-race-sig'] === 1);
   const attempts: Attempt[] = [];
+  const history = cfg.trace ? new SearchHistory(run.started) : undefined;
   let last: ReturnType<typeof phaseOf>;
   const peers: Perimeter[] = [];
   const pull: FessTrial = {
@@ -136,7 +137,7 @@ export function* hubPull(w: World, cfg: Resolved, t: Alternation = {}): Session 
           base = approach(
             run,
             tip,
-            { ...t.forward, maxNodes: race ? 0 : cfg.nodes },
+            { ...t.forward, history, maxNodes: race ? 0 : cfg.nodes },
             [reverse.perimeter],
             base,
           );
@@ -176,7 +177,7 @@ export function* hubPull(w: World, cfg: Resolved, t: Alternation = {}): Session 
       const candidate = endpoint(reverse.tree, layer.node)!;
       run.count('race_trials');
       t.onTarget?.(candidate, reverse.work, true);
-      const front = approach(run, candidate, t.forward ?? {}, [reverse.perimeter]);
+      const front = approach(run, candidate, { ...t.forward, history }, [reverse.perimeter]);
       const initial = w.start.boxes.filter((p) => candidate.state.boxes.includes(p)).length;
       front.bestOn = initial;
       let window = Math.max(trial.budget, unit),

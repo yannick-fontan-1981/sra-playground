@@ -1,3 +1,4 @@
+import { roomPairs, RoomUse } from './room-pairs.ts';
 import { BlockerIndex } from './blockers.ts';
 import { Walk, type World } from './world.ts';
 import { Sides, relaxedDistances, exactDistances } from './distances.ts';
@@ -25,6 +26,7 @@ export class Rooms {
   readonly labels: Int32Array;
   readonly groups: number[][] = [];
   readonly adjacent: Set<number>[] = [];
+  private use?: RoomUse;
   private readonly distances = new Map<number, Int32Array>();
   constructor(w: World) {
     this.w = w;
@@ -123,6 +125,12 @@ export class Rooms {
    * through a doorway falls back to a full traversal. */
   changing(occ: Uint8Array, festival = false) {
     if (this.groups.length < 2) return { parent: 0, child: () => 0 };
+    // Bounding the matrix keeps very large sparse networks on the
+    // traversal path without limiting the number of rooms a model may use.
+    if (festival && this.groups.length <= 2048) {
+      this.use ??= new RoomUse(this.groups.length);
+      return roomPairs(this, occ, this.use);
+    }
     const gaps = this.groups.map((_, i) => this.gaps(i, occ, festival));
     const parent = festival ? new Set(gaps.flat()).size : gaps.reduce((n, list) => n + list.length, 0);
     const internal = (p: number, i: number) =>

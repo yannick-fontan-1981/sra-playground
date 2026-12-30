@@ -223,6 +223,39 @@ export function fileReporter(w: World, cfg: Resolved, files: Files, data: LaneDa
   };
 }
 
+/** The interchange format has two scopes. The public Stats record belongs
+ * to the calling strategy. A full or reverse child returns a route and an
+ * expansion count. FA2 owns a store but its event filters run outside the
+ * main move generator. Keep the actual local counters separately as well. */
+function searchCounts(extra: Metrics['extra'], stored: number) {
+  return {
+    stored,
+    generated: extra.generated ?? 0,
+    duplicates: extra.duplicates ?? 0,
+    pruned_dead_square: extra.dead_square ?? 0,
+    pruned_2x2: extra.square ?? 0,
+    pruned_goal_area: extra['goal-area'] ?? 0,
+    pruned_side_dead: extra.side ?? 0,
+    pruned_inefficient: extra.inefficient ?? 0,
+    pruned_cluster: extra.cluster ?? 0,
+    pruned_freeze: (extra.freeze ?? 0) + (extra['pull-freeze'] ?? 0),
+    pruned_assignment: extra.assignment ?? 0,
+    pruned_corridor_flow: extra['corridor-flow'],
+    pruned_frozen_hall: extra['frozen-hall'],
+    pruned_diag: extra.diagonal,
+    pruned_pair: (extra.pair ?? 0) + (extra['pair-side'] ?? 0),
+    pruned_corral_dead: extra.zone,
+
+    corral_expansions: extra.corrals ?? 0,
+  };
+}
+function counters(s: Metrics) {
+  const local = searchCounts(s.extra, s.stored);
+  if (s.engine === 'full' || s.engine === 'reverse') return { ...searchCounts({}, 0), native: local };
+  if (s.engine === 'fa2') return { ...searchCounts({}, s.stored), native: local };
+  return local;
+}
+
 export function describe(level: string, w: World, out: Outcome, elapsed = out.stats.ms, measured = 0) {
   const { stats: s, route } = out;
   const {
@@ -355,7 +388,15 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
       summaries[name] = meta;
       continue;
     }
-    const { h0, best_h = h0, best_packed, improvements, stored, ms, samples } = stats;
+    const { stored, ms } = stats;
+    // FA2 has a finish-only recorder. Its internal priority changes
+    // are observable but do not vote in the common progress meter.
+    const event = name === 'fa2';
+    const h0 = event ? 0 : stats.h0,
+      best_h = event ? 0 : (stats.best_h ?? h0),
+      best_packed = event ? -1 : stats.best_packed,
+      improvements = event ? [] : stats.improvements,
+      samples = event ? undefined : stats.samples;
     const progress = h0 && best_h !== undefined ? Math.round((1 - best_h / h0) * 1000) / 1000 : 0;
     if (progress > maximum) {
       maximum = progress;
@@ -386,6 +427,17 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
       samples,
       progress,
       last_improve_ms: improvements.at(-1)?.[0] ?? 0,
+      ...(event
+        ? {
+            native: {
+              h0: stats.h0,
+              best_h: stats.best_h,
+              best_packed: stats.best_packed,
+              improvements: stats.improvements,
+              samples: stats.samples,
+            },
+          }
+        : {}),
       tracked_mb: Math.round(stats.bytes / 104857.6) / 10,
       extra: records,
     };
@@ -407,34 +459,18 @@ export function describe(level: string, w: World, out: Outcome, elapsed = out.st
     solution,
     strategy,
     stats: {
-      generated: 0,
-      duplicates: 0,
       ...extra,
-      stored: s.stored,
+      ...counters(s),
       path_advisors: other.path_advisors ?? Array<number>(8).fill(0),
       plan_complete: extra.plan_complete === undefined ? undefined : !!extra.plan_complete,
       plan4_exp: extra.plan4_expanded,
-      pruned_dead_square: extra.dead_square ?? 0,
-      pruned_2x2: extra.square ?? 0,
-      pruned_goal_area: extra['goal-area'] ?? 0,
-      pruned_side_dead: extra.side ?? 0,
-      pruned_inefficient: extra.inefficient ?? 0,
-      pruned_cluster: extra.cluster ?? 0,
       regrel_targets: extra.regrel_targets ?? 0,
       regrel_adjusted: extra.regrel_adjusted ?? 0,
-      pruned_freeze: (extra.freeze ?? 0) + (extra['pull-freeze'] ?? 0),
-      pruned_assignment: extra.assignment ?? 0,
-      pruned_corridor_flow: extra['corridor-flow'],
-      pruned_frozen_hall: extra['frozen-hall'],
-      pruned_diag: extra.diagonal,
-      pruned_pair: (extra.pair ?? 0) + (extra['pair-side'] ?? 0),
-      pruned_corral_dead: extra.zone,
       novel_moves: extra.novel,
       goal_macros: advisors[0],
       conn_advisor: advisors[1],
       room_advisor: advisors[2],
       advisors,
-      corral_expansions: extra.corrals,
       h0: s.h0,
       best_h: s.best_h,
       best_packed: s.best_packed,
