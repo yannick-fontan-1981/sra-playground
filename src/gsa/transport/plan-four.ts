@@ -11,6 +11,7 @@ import { pullFreeze } from './bottlenecks.ts';
 import type { Resolved } from './options.ts';
 
 export interface FourOptions extends BaseOptions {
+  inspect?: (planner: FourSearch, plan: Plan) => void;
   festival?: boolean;
   alternative?: boolean;
   bestFirst?: boolean;
@@ -196,6 +197,7 @@ export class FourSearch extends BaseSearch {
       head.sort((a, b) => Number(a.until >= 0) - Number(b.until >= 0) || b.to - a.to);
       out.order = new EventOrder([...head, ...fp.entries.slice(fp.initial)], fp.initial);
     }
+    if (out) (this.t as FourOptions).inspect?.(this, out);
     return out;
   }
 }
