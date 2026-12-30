@@ -15500,3 +15500,32 @@ Les 32 arrêts anticipés sont inclus uniquement dans la première colonne. Pour
 **Erreur de placement de l'intervention.** À peine quatre des 1 323 premiers choix remplissent les conditions visibles nécessaires de U497. Un seul a un contraste de projection. Le pilote n'autorise cette comparaison qu'après les autres arbitrages, dans trois familles ordinaires de réponses. Cet essai laisse de côté l'essentiel des situations de travail où le raisonnement devrait construire un lien.
 
 **Régression observée avant qualification.** Sur DC22 exposé, la version qui laisse la comparaison complète changer le choix atteint 3/6 en 210 gestes rejoués. Sur 72 confrontations elle impose 22 gestes, dont 13 avec changement visible, suivis six fois de l'autre commande. Aucune de ces interventions n'est suivie d'un crédit immédiat ni au geste suivant. Sur sept prévisions de contenu contrôlées, une exacte et six partielles. Aucune intervention n'exigeait l'ajout du contenu par rapport au seul score de disponibilité. Enregistrer l'expérience, conserver le pilote U447z et écarter cette version du déploiement.
+
+<a id="information-avant-de-revenir"></a>
+### U499 et U500 · Le simulateur manque-t-il d'une prévision ou se trompe-t-il sur son contenu ?
+
+[Protocole de mesure](evidence/U499a-protocol.json) · [Observations](evidence/U499b-material.json.gz) · [Résultats](evidence/U499c-order-effects.json) · [Comparaisons](evidence/U499c-order-effects.json.gz) · [Révision après un geste](evidence/U500a-protocol.json) · [Décision](../../src/gsa/factors/review-first.mjs) · [Résultats](evidence/U500b-review.json) · [Témoins](evidence/U500b-review.json.gz) · [Tests](../../tests/unified/review-first.test.mjs)
+
+**Exercice avec deux mesures.** Les deux gestes et le moment sont fournis. Mesurer séparément la première réponse de chaque commande depuis le même départ et comparer les films et observations avec U493c. 26 687 gestes, dont 10 593 de référence, 1 789 essais, 1 789 tentatives de retour dont 1 733 annulations vérifiées, 56 reconstructions de préfixe et 12 516 gestes répétés. Sur les 1 323 ordres utiles, l'analogie de modifications prédit exactement 386 changements de rôles sur 976. L'extrapolation d'un déplacement en prédit exactement 73 sur 157. Plusieurs modèles peuvent proposer sur le même geste. La comparaison porte sur la modification des propriétés supposées utiles au second geste, sans exiger l'image entière.
+
+| Information fournie pour le classement des 1 323 ordres utiles | Points |
+| --- | ---: |
+| Prévision actuelle | 780,5 |
+| Remplacer son seul contenu par la mesure quand une prévision existe | 819 |
+| Réapprendre aussi les coefficients sur les contenus mesurés | 818 |
+| Disposer de deux lectures réelles avec une représentation commune, réapprise | 978,5 |
+
+Le dernier contrôle change simultanément l'accès à l'information et la représentation. On ne peut attribuer l'intégralité de son écart à la disponibilité seule. La différence entre 780,5 et 819 isole un défaut de contenu à couverture constante.
+
+**Une seule réponse.** Choisir un premier geste avec l'historique et les propriétés déjà visibles. Reconsidérer l'ordre en comparant ce qu'il change pour le second geste à une réponse habituelle, apprise sur les autres univers compatibles. En cas d'égalité initiale, chaque départ pèse une moitié. L'issue et la réponse réellement observée de l'autre côté ne sont accessibles qu'au correcteur ou au dernier témoin de la table. La suite gagnante reste fournie pour l'évaluation.
+
+| Révision | Changements d'ordre sur 1 757 essais | Gains | Pertes | Points sur les 1 323 ordres utiles |
+| --- | ---: | ---: | ---: | ---: |
+| Garder le choix | 0 | 0 | 0 | 780,5 |
+| Suivre la prévision | 257 | 97,5 | 97,5 | 780,5 |
+| Supposer une contribution adverse nulle | 4 | 4 | 0 | 784,5 |
+| Supposer la contribution adverse habituelle | 271,5 | 173,5 | 63,5 | 890,5 |
+| Lui substituer sa prévision disponible | 324,5 | 179 | 78 | 881,5 |
+| Donner les deux mesures à la révision | 312 | 191,5 | 70,5 | 901,5 |
+
+**Précaution décisive.** La comparaison à la moyenne paraît apporter 110 points dans 25 univers, avec recul dans huit. [Le contrôle des gestes sans changement visible](#ordre-activite) montre pourquoi l'attribution de ce gain à la compréhension des rôles serait fausse. Le coût de 543 gestes pour les retours reste théorique ici. U501 vérifie ce que le joueur peut réellement récupérer.

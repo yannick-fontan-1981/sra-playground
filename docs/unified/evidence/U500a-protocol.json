@@ -1,0 +1,12 @@
+{
+  "phase": "U500",
+  "question": "Can the engine identify an order using one paid observation instead of comparing two futures revealed by a teacher?",
+  "scope": "U496 orders with both U499 readings validated and U493 outcomes available. No inspection outside development. The unordered pair and decision point are supplied in all arms. Exploratory response to U499 subset results, no native autonomy claim.",
+  "method": [
+    "Retain the cross-world appearance/history score as prior. Learn a new contribution from each side's actual changed roles at training time only. Fit with whole-world votes and the same transitive U28 exclusions. On test, propose the first gesture from the prior and allow exactly its effect to be read. When indifferent average both possible starting orientations. Also evaluate a balanced uninformative first guess. Neither the sign of the credited sequence nor the other measured response may enter the single-observation reader.",
+    "Compare continuation with no review, a forecast, a correction assuming no effect for an unobserved gesture, a learned mean of possible effects from the same channel combination, and substitution of an available forecast of the alternative. The two true responses are an information-rich diagnostic. Keep all denominators, ordered pairs, rewards of either order, costs under hypothetical recovery and compatible estimates of gains and harms. A null proposal or unavailable prediction retains the original preference. Verify independence from replacing the missing measurement.",
+    "Select a candidate recovery protocol to replay only if the single-observation review improves held-out choices. Only a verified public reversal with enough remaining budget can count as an executed correction. No use of unobservable game internals or success orientation. Report trial benefit separately from the ability to propose the right actions."
+  ],
+  "reviewMargin": 0,
+  "stabilizer": 0.25
+}
