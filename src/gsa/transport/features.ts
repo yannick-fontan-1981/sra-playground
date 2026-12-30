@@ -293,7 +293,30 @@ export function weigh(
   return votes;
 }
 
-export function ranked(w: World, moves: Choice[], cfg: Resolved, f: Flavor) {
+/** Keep exactly the ordered prefix used by the next window. The remainder
+ * still participates in counts, and is regenerated when the window slides. */
+export function rankPrefix(keys: number[][], need: number) {
+  const order = keys.map((_, i) => i);
+  const compareAt = (a: number, b: number) => compare(keys[a]!, keys[b]!) || a - b;
+  if (need <= 0 || need * 4 > order.length) return order.sort(compareAt);
+  const greater = (i: number, j: number) => compareAt(order[i]!, order[j]!) > 0;
+  function down(i: number) {
+    for (let j = i * 2 + 1; j < need; j = i * 2 + 1) {
+      if (j + 1 < need && greater(j + 1, j)) j++;
+      if (!greater(j, i)) break;
+      [order[i], order[j]] = [order[j]!, order[i]!];
+      i = j;
+    }
+  }
+  for (let i = (need >> 1) - 1; i >= 0; i--) down(i);
+  for (let j = need; j < order.length; j++)
+    if (greater(0, j)) {
+      [order[j], order[0]] = [order[0]!, order[j]!];
+      down(0);
+    }
+  return order.slice(0, need).sort(compareAt).concat(order.slice(need));
+}
+export function ranked(w: World, moves: Choice[], cfg: Resolved, f: Flavor, need = moves.length) {
   const keys = moves.map((m, i) => {
     const key = (w.labels[m.to]! * w.degree + m.dir + (m.index << 16)) | 0;
     return [
@@ -306,13 +329,10 @@ export function ranked(w: World, moves: Choice[], cfg: Resolved, f: Flavor) {
       i,
     ];
   });
-  return moves
-    .map((_, i) => i)
-    .sort((a, b) => compare(keys[a]!, keys[b]!))
-    .map((i) => {
-      const m = moves[i]!;
-      Object.assign(m, bounded(m, cfg));
-      m.facts = [];
-      return m;
-    });
+  return rankPrefix(keys, need).map((i) => {
+    const m = moves[i]!;
+    Object.assign(m, bounded(m, cfg));
+    m.facts = [];
+    return m;
+  });
 }

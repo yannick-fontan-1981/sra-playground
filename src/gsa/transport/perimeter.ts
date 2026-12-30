@@ -1,13 +1,13 @@
 import type { SearchTree } from './tree.ts';
-import type { TransportPolicy } from './policy.ts';
-import type { SearchNode, Choice } from './features.ts';
+import type { TransportPolicy, Proposal } from './policy.ts';
+import type { SearchNode } from './features.ts';
 import { canonicalKey, validated } from './run.ts';
 import { replaced } from './routes.ts';
 import type { Shift, World } from './world.ts';
 import type { FessTrial } from './fess.ts';
 
 type Ref = { id: number; via: Shift[] };
-function location(n: SearchNode, m?: Choice) {
+function location(n: SearchNode, m?: Proposal) {
   const s = n.state;
   return m ? canonicalKey(replaced(s.boxes, m.index, m.to), m.anchor) : canonicalKey(s.boxes, s.player);
 }
@@ -26,8 +26,8 @@ export class Perimeter {
   attach = (tree: SearchTree, _policy: TransportPolicy) => {
     this.tree = tree;
   };
-  record = (n: SearchNode, m: Choice) => {
-    if (n.offset > 0 || this.refs.size >= this.limit) return;
+  record = (n: SearchNode, m: Proposal) => {
+    if ((n.offset > 0 && this.tree?.run.cfg['clean-perimeter']) || this.refs.size >= this.limit) return;
     const key = location(n, m);
     if (!this.refs.has(key)) this.refs.set(key, { id: n.id, via: m.via });
   };

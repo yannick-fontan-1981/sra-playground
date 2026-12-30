@@ -214,7 +214,7 @@ export function four(w: World, cfg: Resolved, t: FourOptions = {}): Plan | undef
     if (other?.complete) return other;
   }
   if (fallback && performance.now() < (t.deadline ?? Infinity))
-    return v2(w, cfg, { ...t, limit: 4096, beam: 48 }) ?? plan;
+    return v2(w, cfg, { ...t, limit: 4096, beam: cfg['plan3-beam'] }) ?? plan;
   return plan;
 }
 export function anytime(w: World, cfg: Resolved, t: FourOptions = {}) {
