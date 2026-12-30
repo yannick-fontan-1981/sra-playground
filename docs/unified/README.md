@@ -13417,3 +13417,22 @@ Le [nouveau raisonnement](../../src/gsa/factors/prepared-visits.mjs) retrouve le
 Expérience prévue avec quatre variantes sur les huit professeurs de U402a comportant une désignation initiale manquante. Témoin habituel, masquage du seul trajet final après accord sans intervention ni ravitaillement restant, proposition indépendante avec masque puis sans masque. Une cinquième version désactive le réemploi de la conséquence des visites. La préparation, les autres observations et les commandes publiques restent disponibles. La compétence et le masquage sont tous deux désactivés par défaut.
 
 [Essai de démarrage](evidence/U405a-trial.json) sur les trois contrôles les plus courts de U386d, dont un également présent dans U402a. 20 niveaux en 459 gestes intégralement rejoués. Sur 5 136 comparaisons, une proposition et aucune sélection. La présélection ne constitue donc pas un test positif de coopération. 335 tests réussis.
+
+### U402h · Rejet de la désignation directe
+
+[À même révision](evidence/U402h-destinations.json) sur les huit contrôles comportant les 21 cas manquants, le pilote initial et la reconstruction du repère conservent les 57 niveaux en 2 289 gestes. Ajouter les destinations proposées après le déplacement ramène à cinq parties et 39 niveaux en 1 689 gestes, que le réexamen soit systématique ou seulement en cas de vacance. Trois jeux et 18 niveaux perdus. Huit annonces de franchissement et aucune confirmation, seize visites insuffisantes. Les deux variantes sont retirées de la sélection pour le panel natif.
+
+### U406a · Que vaut le choix d’une expérience sur les observations du développement ?
+
+[Épreuve chronologique](evidence/U406a-effects.json) des 8 622 situations autorisées, dont 7 942 avec plusieurs gestes mesurables. On sélectionne jusqu’à six propriétés visibles, en conservant deux indices jusque-là confondus lorsqu’ils se séparent sur les possibilités présentes. Les dix derniers contextes distincts renseignés peuvent réfuter une explication locale. Les conséquences des gestes alternatifs ne sont jamais conservées d’une décision à l’autre. Les scores des deux premières colonnes de méthodes reproduisent U400c à l’unité près. Un succès de classement donne un point partagé entre ex æquo.
+
+| Effet | Situations contrastées | Hérité | Révision U400c | Lois locales | Suspensions U404c |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Dans la zone | 4 366 | 3 017,0 | 3 078,8 | 3 136,0 | 3 135,3 |
+| À distance | 3 192 | 2 226,3 | 2 375,8 | 2 298,6 | 2 296,0 |
+| Situation nouvelle ou franchissement | 4 128 | 2 911,5 | 2 918,0 | 2 908,6 | 2 909,3 |
+| Franchissement | 283 | 210,7 | 208,7 | 208,5 | 208,0 |
+
+L’effet local progresse face à la révision antérieure dans 24 jeux et recule dans 12. L’effet distant recule en moyenne. On ne généralise pas la substitution. Le [contrôle des expériences](../../scripts/unified/scope-effects.mjs) réserve les deux derniers gestes candidats et ouvre, sur demande, la réponse d’un autre geste du même menu. Le retour est supposé possible en un geste pour ce diagnostic optimiste. Sur 31 couples contrastés en zone dont un test est effectivement lisible, on passe de 18 à 25 points. Un seul cas exploitable pour la nouveauté, deux pour le franchissement. Aucun couple d’expériences sélectionné dans ces menus de quatre choix au plus. Les réussites du cas construit ne préjugent donc pas des occasions en jeu.
+
+Sur 9 960 paires de gestes de conséquences opposées pour la nouveauté, 1 153 avaient les trois mêmes descriptions. Parmi elles, 941 approches d’une zone sans objet délimité des deux côtés. Pour le franchissement, 19 paires indiscernables sur 736. Le prochain contrôle mesure séparément l’apport de l’histoire de l’action, du trajet observé et des relations avec les repères de la scène. 28 tests réussis.
