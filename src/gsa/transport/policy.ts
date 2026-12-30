@@ -120,7 +120,7 @@ export class TransportPolicy implements Policy {
     this.rooms = new Rooms(w);
     this.routes = new Routes(w);
     this.hot = new Hotspots(w, pull, false, false, this.prices.maps);
-    if (!pull && !hf)
+    if (!pull && (!hf || !cfg['hf-one-advisor']))
       this.basin = this.rooms.basin(cfg.nodes ? Infinity : Math.min(run.deadline, performance.now() + 100));
     if (pull) this.spread = spreadFrom(w);
     if (pf) this.pf = new PullScores(w, this.rooms, cfg, pf);
@@ -248,7 +248,9 @@ export class TransportPolicy implements Policy {
               : undefined,
           );
     if (barrier) run.count('corrals');
-    const counts = f.hf || f.pf ? [] : this.hot.counts(boxes);
+    // The multi-advisor variant still votes on opening blocked routes
+    // and approaching the original goal basin when scoring a temporary target.
+    const counts = (f.hf && cfg['hf-one-advisor']) || f.pf ? [] : this.hot.counts(boxes);
     const { packed, phase } = this.packing(boxes, occ);
     const incremental = cfg['lazy-child'];
     const fragments = incremental ? this.rooms.changing(occ) : undefined;

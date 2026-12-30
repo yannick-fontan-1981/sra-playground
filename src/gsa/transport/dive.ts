@@ -73,9 +73,9 @@ class Axis {
   take() {
     if (!this.size) return;
     this.size--;
-    if (++this.turn % 2) return this.order.find((c) => c.queue.size)!.queue.pop();
+    if (++this.turn % 2) return this.order.find((c) => c.queue.size)!.queue.popEntry();
     const live = this.order.filter((c) => c.queue.size);
-    return live[++this.cursor % live.length]!.queue.pop();
+    return live[++this.cursor % live.length]!.queue.popEntry();
   }
 }
 const infinity = 1 << 20;
@@ -160,6 +160,7 @@ export function* diveLane(real: World, cfg: Resolved, t: DiveTrial = {}): Sessio
   const { evaluate, land, crowd } = landmarks(w, g);
   const rank1 = cfg['dive-ret'] !== 'r2',
     rank2 = cfg['dive-ret'] !== 'r1';
+  const debug = t.diagnostics?.dive ? t.diagnose : undefined;
   const pressure = t.crowd || cfg['dive-a'];
   const roots =
     t.end === undefined ? real.regions(real.goals) : [real.walk({ boxes: real.goals, player: t.end }).anchor];
@@ -185,6 +186,10 @@ export function* diveLane(real: World, cfg: Resolved, t: DiveTrial = {}): Sessio
         s.extra.dive_free_depth = table.depth(id);
         s.extra.dive_free_dist = d;
       }
+      if (debug && returns < 400)
+        debug(
+          `free id=${id} u=${isolated} on=${on} revh=${Math.min(h, infinity)} pre=${prefix} dist=${d} depth=${table.depth(id)} exp=${s.nodes}`,
+        );
       if (rank1) r1.add([isolated, -on], Math.min(h, infinity), id);
       if (rank2) r2.add([isolated, -prefix], -d, id);
       t.onDive?.(state, [isolated, -on, -prefix, d, h], id);
@@ -212,7 +217,13 @@ export function* diveLane(real: World, cfg: Resolved, t: DiveTrial = {}): Sessio
         id = queue.pop()!;
       } else {
         returns++;
-        id = (returns % 2 ? (r2.take() ?? r1.take()) : (r1.take() ?? r2.take()))!;
+        const axis = r2.size && (returns % 2 || !r1.size) ? r2 : r1;
+        const entry = axis.take()!;
+        id = entry.value;
+        if (debug && returns < 400)
+          debug(
+            `ret ax=${Number(axis === r2)} key=[${entry.score[0]} 0 0 0] id=${id} depth=${table.depth(id)} cells=${axis.order.length}`,
+          );
       }
       if (!table.get(id, expandedField)) {
         table.set(id, expandedField, 1);
@@ -303,6 +314,10 @@ export function* diveLane(real: World, cfg: Resolved, t: DiveTrial = {}): Sessio
             best = left;
             run.offer(true, table.key(next), table.transfers(next), true);
           }
+          if (debug && placed === boxes.length)
+            debug(
+              `allstart id=${next} home=${r.walk.has(real.start.player)} player=${w.labels[r.anchor]} real=${w.labels[real.start.player]} exp=${s.nodes}`,
+            );
           if (placed === boxes.length && r.walk.has(real.start.player)) {
             s.extra.dive_solved_depth = table.depth(next);
             return run.win(table.transfers(next));

@@ -38,6 +38,31 @@ function search(io, opts, env = {}) {
   return describe('trial', game, out);
 }
 
+test('Planner and dive diagnostics follow actual queue choices and remain opt-in', () => {
+  const macro = sandbox();
+  const opts = {
+    strategy: 'macro',
+    'macro-alt-plan': false,
+    'plan4-exp': 500,
+    'plan4-init-exp': 450,
+    nodes: 500,
+  };
+  search(macro, opts, { P4DBG: '1', P4TRACE: '1' });
+  assert.equal(macro.events.filter((x) => x.startsWith('T ')).length, 27);
+  assert.deepEqual(macro.events.slice(0, 3), [
+    ' U103 dbg onbase 0 onelim 0 exp 0 nb 6 free 6 elim 1 unreach 1 sinks false',
+    ' dbg onbase 0 onelim 0 exp 1 nb 6 free 6 elim 1 unreach 0 sinks true',
+    'T 2 R par 0 3,4->2,3 E w=0 cell=0',
+  ]);
+  const dive = sandbox();
+  search(dive, { strategy: 'dive', 'dive-pair': false, nodes: 750 }, { DIVE_DEBUG: '1' });
+  assert.equal(dive.events.length, 1119);
+  assert.equal(dive.events[0], 'free id=12 u=4 on=5 revh=2 pre=0 dist=1 depth=1 exp=1');
+  assert.equal(dive.events.filter((x) => x.startsWith('ret ')).length, 399);
+  const silent = sandbox();
+  search(silent, opts);
+  assert.deepEqual(silent.events, []);
+});
 test('Isolated hub generation exports the actual ranked positions and directional reach counts', () => {
   const io = sandbox();
   const out = search(

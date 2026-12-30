@@ -50,7 +50,18 @@ test('Forced sub-solves stay independent from the full problem mailbox', () => {
   const cfg2 = { ...cfg, 'factor-free': 0 };
   const lease = { bytes: 256 << 20, mail: [] };
   const jobs = [];
-  const out = finish(factor(w, cfg2, { lease, solo: false, onJob: (j) => jobs.push(j) }));
+  const events = [];
+  const out = finish(
+    factor(w, cfg2, {
+      lease,
+      solo: false,
+      onJob: (j) => jobs.push(j),
+      diagnostics: { factors: true },
+      diagnose: (x) => events.push(x),
+    }),
+  );
+  assert.equal(events.filter((x) => x.startsWith('factor: sub ') && x.includes('solved=true')).length, 2);
+  assert.ok(events.some((x) => x.includes('schedule round 0 ok=true')));
   assert.equal(out.end, 'solved');
   assert.equal(jobs.filter((j) => j.reason === 'solved').length, 2);
   assert.equal(out.stats.extra.sub_solved, 2);

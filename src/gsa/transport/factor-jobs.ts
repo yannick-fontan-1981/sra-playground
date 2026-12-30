@@ -187,6 +187,13 @@ export class Jobs {
     run.stats.work += charged;
     run.stats.bytes = this.bytes;
     run.count('sub_expanded', n * weight);
+    if (run.trial.diagnostics?.factors) {
+      const part = old ? 'resume ' + lane : 'sub ' + lane + ' boxes=' + task.boxes.length;
+      const elapsed = ((performance.now() - run.started) / 1000).toFixed(1);
+      run.trial.diagnose?.(
+        `factor: ${part} cap=${cap} nodes=${n} solved=${!!result.moves} why=${result.moves ? '' : result.reason} used=${this.used}/${this.pool} t=${elapsed}s`,
+      );
+    }
     this.log?.({ lane, cap, nodes: n, resumed: !!old, reason: result.reason, used: this.used });
     return result;
   }

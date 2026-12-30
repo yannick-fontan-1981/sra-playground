@@ -160,6 +160,7 @@ export class EventRing {
     const bestFirst = kind === 'stream:bf' || kind === 'stream:fsbf';
     for (let retry = 0; retry <= (kind === 'stream:b' ? 1 : 0); retry++) {
       const p = new FourSearch(run.w, cfg, {
+        ...t.planning,
         lane: 12,
         deadline: run.deadline,
         stopped: t.stopped,

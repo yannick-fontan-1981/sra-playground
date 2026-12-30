@@ -115,8 +115,13 @@ export function* macroLane(w: World, cfg: Resolved, t: MacroTrial = {}): Session
         if (!pending) return;
         pending.t.maxBytes = run.lease.bytes - tree.bytes();
         pending.step(cfg['plan4-anytime-ratio'] > 0 ? cfg['plan4-anytime-ratio'] : Infinity);
+        if (tree.run.stats.nodes % 5000 === 0)
+          pending.t.planLog?.debug?.(`p4 step N=${tree.run.stats.nodes} exp=${pending.expanded}`);
         planned = pending.expanded;
         if (pending.active && !pending.stopped()) return;
+        pending.t.planLog?.debug?.(
+          `p4 retire exp=${pending.expanded} done=${pending.done} exh=${pending.exhausted} max=${pending.limit} fails=${pending.failures}`,
+        );
         const ready = pending.done ? pending.plan() : undefined;
         pending = undefined;
         if (!ready?.complete) return;

@@ -78,6 +78,10 @@ class ForwardPosts {
       const state = this.prefix.length
         ? this.run.trial.original?.follow(this.run.trial.original.start, actions)
         : prefixEnd;
+      if (this.run.trial.diagnostics?.relay)
+        this.run.trial.diagnose?.(
+          `relay: flush lane ${stats.engine} exp ${stats.work} best ${t.id} on ${t.on} h ${t.h} ${tag}`,
+        );
       if (
         state &&
         this.bank.submit({ source: stats.engine + tag, actions, on: t.on, state, expanded: stats.work })
@@ -153,6 +157,8 @@ class BackPosts {
     const { tree, depth, attempted, champions, layers } = this;
     const { stats, w } = tree.run;
     if (this.closed || this.store.backFull() || (!done && stats.nodes < this.at)) return;
+    const debug = tree.run.trial.diagnostics?.relay ? tree.run.trial.diagnose : undefined;
+    debug?.(`relay-back: step exp ${stats.nodes} nodes ${tree.nodes.length} done ${done}`);
     if (done) this.closed = true;
     while (this.at <= stats.nodes) this.at *= 2;
     for (let i = depth.length; i < tree.nodes.length; i++) {
@@ -178,16 +184,16 @@ class BackPosts {
       attempted.add(id);
       const on = node.state.boxes.reduce((count, p) => count + w.goal[p]!, 0);
       const actions = tree.path(id);
-      if (
-        this.store.submit({
-          source: stats.engine,
-          on,
-          state: node.state,
-          actions,
-          depth: depth[id],
-          expanded: stats.work,
-        })
-      ) {
+      const submitted = this.store.submit({
+        source: stats.engine,
+        on,
+        state: node.state,
+        actions,
+        depth: depth[id],
+        expanded: stats.work,
+      });
+      debug?.(`relay-back: post id ${id} depth ${depth[id]} on ${on} ok ${submitted} of ${picks.size}`);
+      if (submitted) {
         tree.run.count('relay_back_posts');
         return;
       }
