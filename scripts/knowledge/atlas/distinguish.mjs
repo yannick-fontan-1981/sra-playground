@@ -61,7 +61,7 @@ export function skeleton(f){
     .replace(/\s+/g,'');
 }
 
-function compare(f,g,fixtures){
+export function compare(f,g,fixtures){
   let n=0,nearest;
   for(const order of permutations(units(f.roles),units(g.roles))){
     let different,commonResult,overlap=0;
@@ -83,9 +83,11 @@ function compare(f,g,fixtures){
 export function audit(forms,probes){
   const seen=new Map(),structure=new Map(),flags=[],examples=new Map(),untested=[],faults=[];
   let comparisons=0,alignments=0;
+  const influences=new Map(),coverage=new Map();
   for(const f of forms){
     const sig=signature(f),code=skeleton(f);
-    const checked=new Set();
+    const checked=new Map();
+    coverage.set(f.id,0);
     for(const ex of probes.get(f.id)){
       const a=ex.slice(0,-1),expected=ex.at(-1);
       let predicted;
@@ -103,11 +105,15 @@ export function audit(forms,probes){
           const args=a.slice();args[i]=value;
           try{
             const b=applyForm(f,args);
-            if(b.status==='found'&&!equal(b.value,predicted.value)){checked.add(i);break}
+            if(b.status==='found'&&!equal(b.value,predicted.value)){
+              checked.set(i,{role:role.role,args:a,replacement:value,first:predicted.value,second:b.value});
+              break;
+            }
           }catch(e){faults.push({id:f.id,args,error:e.message});break}
         }
       }
     }
+    influences.set(f.id,[...checked.entries()].sort(([a],[b])=>a-b).map(([,v])=>v));
     for(const [i,r] of f.roles.entries())if(!checked.has(i))untested.push(f.id+' '+r.role);
     for(const g of structure.get(code)??[])flags.push({a:f.id,b:g.id,issue:'anonymized structure'});
     if(!structure.has(code))structure.set(code,[]);
@@ -119,8 +125,18 @@ export function audit(forms,probes){
         alignments+=c.n;
         if(c.issue)flags.push({a:f.id,b:g.id,issue:c.issue,order:c.order});
         else {
-          examples.set(f.id,{other:g.id,...c.witness});
-          if(!examples.has(g.id))examples.set(g.id,{other:f.id,...c.witness,reversed:true});
+          const {args,order,a,b}=c.witness;
+          for(const x of [f,g])coverage.set(x.id,coverage.get(x.id)+1);
+          const reverse=order.map((_,i)=>order.indexOf(i));
+          // Store a directly replayable comparison in the subject's argument order.
+          for(const [subject,opponent,witness] of [
+            [f,g,{args,order,a,b}],
+            [g,f,{args:order.map(i=>args[i]),order:reverse,a:b,b:a}]
+          ]){
+            const old=examples.get(subject.id);
+            const rank=(subject.topic===opponent.topic?2:0)+(subject.family===opponent.family?1:0);
+            if(!old||old.rank<rank)examples.set(subject.id,{other:opponent.id,rank,...witness});
+          }
         }
       }catch(e){faults.push({id:f.id,other:g.id,error:e.stack.slice(0,300)})}
     }
@@ -129,7 +145,7 @@ export function audit(forms,probes){
   }
   const counts={forms:forms.length,shapes:seen.size,comparisons,alignments,paired:examples.size,
     flags:flags.length,unused:untested.length,faults:faults.length};
-  return {counts,flags,untested,faults,examples};
+  return {counts,flags,untested,faults,examples,influences,coverage};
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
   const {forms,probes}=await readAtlas(process.argv[2]);

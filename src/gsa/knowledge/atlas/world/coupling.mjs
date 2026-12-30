@@ -58,9 +58,9 @@ export default chapter('world','coupling',"Dépendances physiques, commandes par
   ["rotate","centers:path pivots:path linked:edges","aboutPivots:path","Où se retrouvent les centres reliés à des pivots après une succession ordonnée par indice de quarts de tour autour de chaque pivot déclaré ?",
     (a,p,e)=>{for(const [i,j] of e){if(!a[i]||!p[j])return;const [x,y]=diff(a[i],p[j]);a[i]=plus(p[j],[-y,x])}return a},
     "Ajouter à un centre un second pivot distinct","linked Vérifier le sens et l'ordre des rotations."],
-  ["alignment","desired:path constrained:path","commonShift:p","Quel déplacement entier unique doit appliquer un support rigide pour aligner simultanément chaque paire, si toutes les contraintes sont compatibles ?",
-    (a,b)=>{if(!a.length||a.length!==b.length)return;const d=diff(a[0],b[0]);if(a.every((p,i)=>same(diff(p,b[i]),d)))return d},
-    "Modifier une seule des positions requises","constrained Vérifier si le groupe peut se déformer."],
+  ["alignment","desired:path constrained:path drives:path","commonStroke:seq","Quelle course entière commune aligne toutes les pièces selon leurs vecteurs d'entraînement propres, sous la forme d'une valeur unique ou d'un ensemble vide en cas de contradiction ?",
+    (a,b,c)=>{if(!a.length||a.length!==b.length||a.length!==c.length)return;let stroke;for(const [i,p] of a.entries())for(const [j,v] of p.entries()){const d=v-b[i][j],k=c[i][j];if(!k){if(d)return [];continue}if(d%k||stroke!=null&&d/k!==stroke)return [];stroke=d/k}if(stroke!=null)return [stroke]},
+    "Coupler deux pièces qui partent en sens opposés pour une même course","drives Vérifier le rapport et le sens de chaque entraînement."],
   ["counterOrders","rank:seq rivals:edges","muted:set","Quelles unités ne peuvent pas tirer faute d'une priorité strictement supérieure à toutes leurs concurrentes locales, une égalité bloquant les deux ?",
     (a,e)=>{if(e.some(([x,y])=>a[x]==null||a[y]==null))return;const s=new Set();for(const [x,y] of e){if(a[x]<=a[y])s.add(x);if(a[y]<=a[x])s.add(y)}return [...s]},
     "Introduire une égalité entre voisins sans modifier le classement global des autres","rivals Vérifier la portée locale de la concurrence."]

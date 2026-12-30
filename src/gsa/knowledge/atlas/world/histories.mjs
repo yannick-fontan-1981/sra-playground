@@ -1,9 +1,9 @@
 import {chapter} from '../contracts.mjs';
 
 export default chapter('world','histories',"Histoire, mémoire cachée et restauration",[
-  ["prefixes","frames:seq actions:seq","ambiguousFrames:edges","Quelles paires d'images de retour identiques sont précédées de commandes différentes ?",
-    (f,a)=>{if(f.length!==a.length||a.length>90)return;return a.flatMap((x,i)=>a.flatMap((y,j)=>i<j&&x!==y&&f[i]===f[j]?[[i,j]]:[]))},
-    "Remplacer le premier geste tout en retrouvant exactement la même image","actions Ne conclure à un état caché qu'après une conséquence mesurable."],
+  ["prefixes","frames:seq commands:seq","firstDivergences:rows","Après deux événements différents donnant la même vue, quel premier écart observable apparaît sous une suite commune de commandes réelles, avant toute nouvelle bifurcation des commandes ?",
+    (f,a)=>{if(f.length!==a.length||f.length>75)return;const out=[];for(let i=0;i<f.length;i++)for(let j=i+1;j<f.length;j++){if(a[i]===a[j]||f[i]!==f[j])continue;for(let n=1;j+n<f.length&&a[i+n]===a[j+n];n++)if(f[i+n]!==f[j+n]){out.push([i,j,n]);if(out.length>512)return;break}}return out},
+    "Conserver la vue initiale et une première réponse commune puis faire diverger la seconde réponse","commands Censurer toute divergence postérieure à un changement de la suite contrôlée."],
   ["equality","before:seq commands:seq after:seq","historyConflicts:edges","Quels couples d'essais de même avant et même geste imposent des observations différentes au retour ?",
     (a,c,b)=>{if(a.length!==b.length||a.length!==c.length||a.length>90)return;const m=new Map(),e=[];a.forEach((x,i)=>{const k=x+','+c[i];if(!m.has(k))m.set(k,[]);for(const j of m.get(k))if(b[i]!==b[j])e.push([j,i]);m.get(k).push(i)});return e},
     "Présenter le même avant après deux préparations indépendantes","before Vérifier l'égalité du menu et de l'observation à la bonne échelle."],

@@ -56,9 +56,9 @@ export default chapter('world','goal',"Conditions d’achèvement et rôles fonc
   ["cost","goalTimes:seq penalties:seq total:n","resultBudget:z","Combien reste-t-il de budget au dernier accomplissement si chaque tour jusqu'à cette date consomme une unité plus les pénalités encourues à cette date ou avant ?",
     (a,p,t)=>{if(!a.length||a.some(x=>x<0||x>=p.length))return;const last=Math.max(...a);return t-last-1-p.slice(0,last+1).reduce((s,x)=>s+x,0)},
     "Déplacer une pénalité après le dernier accomplissement","goalTimes Vérifier si la dernière étape consomme elle aussi une unité."],
-  ["deliver","tokens:seq slots:sets","wrongSlots:set","Quels emplacements portent un contenu incompatible avec leur règle locale si une valeur négative est admise seulement par les cases facultatives vides ?",
-    (a,r)=>{if(a.length!==r.length)return;return a.flatMap((x,i)=>(x<0?!r[i].length:r[i].includes(x))?[]:[i])},
-    "Permuter deux contenus légalement présents mais mal situés","slots Vérifier les emplacements qui doivent rester vides."],
+  ["deliver","loads:seq destinations:seq unloading:seq","obstructedLoads:set","Quels chargements placés successivement au sommet d'une pile devront être temporairement déplacés pour livrer chaque destination dans l'ordre prescrit ?",
+    (a,d,u)=>{if(a.length!==d.length||new Set(a).size!==a.length||new Set(u).size!==u.length)return;const order=new Map(u.map((x,i)=>[x,i]));if(d.some(x=>!order.has(x)))return;let earliest=Infinity;return a.filter((x,i)=>{const v=order.get(d[i]),blocked=v>earliest;earliest=Math.min(earliest,v);return blocked})},
+    "Déplacer une livraison urgente sous une livraison tardive","unloading Vérifier la possibilité de reprendre les chargements déplacés."],
   ["pass","passage:cells path:path exit:cells","transitWindow:i","Entre quelles dates la première traversée quitte-t-elle la zone de passage pour déboucher directement sur une sortie distincte ?",
     (c,p,e)=>{const s=new Set(c.map(String)),t=new Set(e.map(String));let enter;for(const [i,x] of p.entries()){const k=String(x);if(s.has(k))enter??=i;else{if(enter!=null&&t.has(k))return [enter,i];enter=undefined}}},
     "Quitter le passage du mauvais côté puis y revenir","exit Vérifier qu'une simple visite ne vaut pas franchissement."]
