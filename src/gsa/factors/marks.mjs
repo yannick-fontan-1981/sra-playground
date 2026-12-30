@@ -59,6 +59,9 @@ export function emblems(m){
 }
 export function correspond(s,n,c,d,phase){
   const m=emblems(tiles(s,d,phase)),q=emblems(tiles(n,d,m.phase));
+  return mapEdits(m,q,c);
+}
+export function mapEdits(m,q,c){
   const fields=[];
   for(const [tag,old] of m.signs){
     const list=q.signs.get(tag);

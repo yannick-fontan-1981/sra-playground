@@ -18374,3 +18374,22 @@ Les questions se recouvrent. Les deux témoins sont mesurés sur les mêmes gest
 Les cinq catégories totalisent 16 452 appels. La compétence a anticipé 6 948 retours, 111 observations de gestes tiers ont réduit ses hypothèses. Six des sept commandes retenues ont un retour non terminal conforme et une reprise du plan. Aucune n’a directement achevé de niveau. Une commande retenue ne prouve pas que le témoin aurait choisi autrement. Les appels manqués sont des occurrences potentiellement répétées, pas 6 109 problèmes distincts. Fonctions mobilisées pour 205 modèles et 194 principes sur 226, 124 couples avec deux fonctions distinctes appelées pour une même décision.
 
 **Incident de mesure.** L’essai initial sur `08a211546` n’a pas rendu de verdict. Sur les 40 admissions, le vérificateur plus récent exigeait onze compteurs absents de cette révision. La même vérification passe avec l’examinateur contemporain et avec les deux politiques sur U614c. Le passage retenu reprend les 138 jeux sur U614c après cette vérification, sans ajouter de compteurs fictifs. Les résultats individuels des échecs sont restés fermés. Les tests de progression et de restitution passent, avec vérification des six chapitres et des 14 axes.
+
+<a id="mouvements-u618"></a>
+### U618a · Distinguer une interaction locale d’un mouvement simultané
+
+**Invention en cours d’épisode.** Quand une partie reconnaissable disparaît à un endroit et réapparaît ailleurs, GSA construit plusieurs prévisions à partir des positions et du sens du geste. La prochaine fois, le groupe peut rester en place, continuer dans sa direction, suivre l’orientation du geste, réagir seulement dans une position relative particulière ou propager l’effet à travers ses voisins. Le déplacement propre et le déplacement commun du fond sont traités séparément. Une observation contradictoire rouvre les possibilités. La longueur d’une file n’est pas inscrite dans la règle. Plafond de six groupes suivis simultanément, cinq prévisions par groupe et par geste, 32 résultats discriminants retenus par groupe.
+
+**Mesure sur les 40 parcours ouverts.** [Engagements et retours](evidence/U618a-accounts.json.gz), jamais de résultat individuel masqué. Les 4 774 occasions de U615 donnent 4 402 déplacements du porteur conformes. 357 groupes proposés au fil des séquences. Sur 5 218 questions concernant ces groupes, 256 sans déplacement du porteur vérifiable, 548 sans relecture de la marque et 4 414 mesurées. Parmi les 4 356 où au moins deux mécanismes possibles donnent des résultats différents, les modèles maintenus conduisent à 3 595 réponses unanimes et 761 abstentions. Une question concerne un groupe de marques, plusieurs questions peuvent concerner un seul geste. Le plafond écarte 1 557 candidatures potentiellement répétées.
+
+| Même ensemble de 3 595 réponses | Prévisions exactes |
+|---|---:|
+| Immobilité | 2 418 |
+| Réaction locale systématique | 2 947 |
+| Réaction avec propagation systématique | 2 951 |
+| Meilleur mécanisme sur les retours antérieurs du groupe | 3 398 |
+| Accord des mécanismes encore compatibles | 3 427 |
+
+Face au meilleur mécanisme courant, 49 corrections, 20 détériorations et neuf désaccords où les deux méthodes échouent. Le témoin aurait aussi raison dans 230 des 761 abstentions. Sur 1 304 prévisions où seules les deux formes de contact restent envisageables, 293 annoncent un déplacement, dont 287 confirmés. La comparaison reste conditionnelle à l’observation du mouvement du porteur et à la conservation du marqueur. Deux modes peuvent être d’accord pour de mauvaises raisons. Un déplacement concomitant ne prouve ni la causalité du geste ni l’intention d’un objet.
+
+`node scripts/unified/motion-accounts.mjs <captures-U596s> <résultat.json.gz>` et `node --test tests/unified/motion-accounts.test.mjs`. Le témoin cumulatif est recalculé par `compareAccounts` à partir des seules prévisions antérieures. 19 tests avec les contrôles de lecture et de mouvement. Étape suivante, laisser la représentation construire une hypothèse de destination, en déduire l’expérience qui changerait le choix et rejeter l’hypothèse si l’effet anticipé ne survient pas.
