@@ -30,7 +30,7 @@ export interface Policy {
 }
 
 export class SearchTree {
-  readonly run: Run;
+  run: Run;
   policy: Policy;
   readonly nodes: SearchNode[] = [];
   readonly seen = new Map<string, SearchNode>();
@@ -43,10 +43,10 @@ export class SearchTree {
   moveCount = 0;
   reused = 0;
   lastAdded?: SearchNode;
-  constructor(run: Run, policy: Policy) {
+  constructor(run: Run, policy: Policy, seed?: bigint) {
     this.run = run;
     this.policy = policy;
-    this.frontier = new Frontier(run.cfg);
+    this.frontier = new Frontier(run.cfg, seed);
   }
   bytes() {
     return (
@@ -262,7 +262,8 @@ export class SearchTree {
           m.skip = visited.dead || (!improves && node.depth + m.via.length >= visited.depth);
         }
       }
-    const free = flavor.hf && cfg['hf-unweighted'] && stats.work < Math.trunc((limit * 3) / 4);
+    const window = this.run.trial.horizon?.() ?? limit;
+    const free = flavor.hf && cfg['hf-unweighted'] && stats.work < Math.trunc((window * 3) / 4);
     const votes = weigh(node, a, flavor, cfg, this.novel, this.groups.exits, free);
     for (const [j, k] of votes.entries()) if (k >= 0) this.run.count('advisor_' + j);
     const moves = ranked(w, a.moves, cfg, flavor);
@@ -353,7 +354,10 @@ export class SearchTree {
   }
   /** Re-evaluate the same physical states against a new destination.
    * Invalidate old tickets and reopen on demand. */
-  retarget(policy: Policy) {
+  retarget(policy: Policy, run = this.run) {
+    if (run.w !== this.run.w || policy.flavor.pull !== this.policy.flavor.pull)
+      throw Error('Cannot retarget a tree to different transport rules');
+    this.run = run;
     this.policy = policy;
     this.reused = this.nodes.length;
     this.frontier = new Frontier(this.run.cfg);
@@ -364,6 +368,7 @@ export class SearchTree {
     for (const node of this.nodes) {
       Object.assign(node, policy.evaluate(node.state));
       node.dead = false;
+      node.weight = 0;
       node.open = undefined;
       node.marks = undefined;
       node.offset = node.total = node.next = node.left = node.live = 0;
@@ -384,6 +389,7 @@ export class SearchTree {
       }
     }
     for (const n of this.nodes) {
+      if (n.parent >= 0) this.record(this.nodes[n.parent]!, n);
       this.lazy(n, -1);
       this.note(n);
     }

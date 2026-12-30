@@ -17,6 +17,8 @@ export interface TransportProblem {
   labels?: readonly number[];
   /** Only use geometry-dependent accelerators for a proven rectangular embedding. */
   stride?: number;
+  /** Optional padded row count for rectangular interchange. */
+  height?: number;
 }
 
 export function observeGraph(space: PushSpace, start: State): TransportProblem {

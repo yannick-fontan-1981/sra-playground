@@ -104,8 +104,9 @@ export class Frontier {
   private round = 0;
   private turn = 0;
   count = 0;
-  constructor(cfg: Resolved) {
+  constructor(cfg: Resolved, seed?: bigint) {
     this.cfg = cfg;
+    if (seed !== undefined) this.draw = randomSequence(seed);
   }
   project(history: History) {
     const name = history.cell.join('/');

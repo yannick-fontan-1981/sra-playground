@@ -52,7 +52,15 @@ export class EventPolicy {
       cfg['fa2-goalhot'],
       cfg['hot-sides'] ? undefined : this.prices.maps,
     );
-    this.checks = new Checks(new Geometry(w), this.dist, cfg, run.lease.proofs, false, cfg['fa2-dz']);
+    this.checks = new Checks(
+      new Geometry(w),
+      this.dist,
+      cfg,
+      run.lease.proofs,
+      false,
+      cfg['fa2-dz'],
+      run.trial.local,
+    );
     this.routes = new Routes(w);
     if (plan?.order) {
       this.zones = new EventZones(w, plan.order, cfg['fa2-ooptail']);

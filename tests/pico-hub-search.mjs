@@ -1,0 +1,113 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { finish } from '../src/gsa/search-coordinator.ts';
+import { boards } from '../src/games/pico/levels.ts';
+import { readGrid } from '../src/gsa/transport/collection.ts';
+import { resolveOptions } from '../src/gsa/transport/options.ts';
+import { World, replay } from '../src/gsa/transport/world.ts';
+import { LocalVerdicts } from '../src/gsa/transport/local-verdicts.ts';
+import { DeadZones } from '../src/gsa/transport/zones.ts';
+import { Geometry } from '../src/gsa/transport/geometry.ts';
+import { assignment } from '../src/gsa/transport/distances.ts';
+import { hubGen } from '../src/gsa/transport/hub-gen.ts';
+import { hubPull } from '../src/gsa/transport/hub-pull.ts';
+import { hubStrata, strataSnapshot } from '../src/gsa/transport/strata.ts';
+
+const world = (i) => new World(readGrid(boards[i - 1].split('\n')));
+const options = (strategy, patch = {}) => resolveOptions({ strategy, nodes: 48000, mem: 512, ...patch });
+test('Window extensions adjust the HF weighting threshold as well as the expansion allowance', () => {
+  const w = world(9),
+    commits = [];
+  const { stats, route } = finish(
+    hubGen(w, options('hub-gen'), {
+      initialExpansions: 7200,
+      nextExpansions: 2048,
+      onCommit(c, t) {
+        commits.push([c.cost, t.actions.length]);
+      },
+    }),
+  );
+  assert.deepEqual(commits, [
+    [11, 129],
+    [11, 73],
+  ]);
+  assert.equal(stats.extra.hub_extensions, 1);
+  assert.deepEqual([stats.nodes, stats.work, route.commands.length], [5966, 5966 + 9248, 875]);
+  assert.ok(replay(w.problem, route.commands).solved);
+});
+test('Both room and half-depth strata retain valid tails under alternative rankings', () => {
+  const w = world(1);
+  for (const [festx, expected] of [
+    ['B', [1071, 121, 71]],
+    ['D', [1041, 114, 67]],
+    ['E', [1041, 116, 68]],
+    ['F', [1067, 118, 71]],
+  ]) {
+    let rows;
+    const { stats } = finish(
+      hubStrata(w, options('hub-strata', { festx, nodes: 3000 }), {
+        report(t, sets) {
+          rows = strataSnapshot(t, sets);
+        },
+      }),
+    );
+    assert.deepEqual([stats.stored, stats.extra.v0_added, stats.extra.v1_added], expected);
+    assert.equal(rows.length, 129);
+    for (const { target } of rows) assert.ok(w.solved(w.follow(target.state, target.actions).boxes));
+  }
+});
+test('Independent forward trials and the continuing base search agree on a replayable route', () => {
+  const w = world(7);
+  const r = finish(hubPull(w, options('hub-pull')));
+  const s = r.stats,
+    e = s.extra;
+  assert.deepEqual(
+    [s.stored, e.race_strata, e.race_trials, e.race_base_exp, e.race_fwd_exp, r.route.commands.length],
+    [16026, 8, 1, 8170, 4096, 299],
+  );
+  assert.ok(replay(w.problem, r.route.commands).solved);
+});
+test('A separate global work cap and cancellation apply even when child windows can grow', () => {
+  const w = world(1);
+  for (const [engine, start] of [
+    ['hub-pull', hubPull],
+    ['hub-gen', hubGen],
+  ]) {
+    const c = options(engine);
+    const r = finish(start(w, c, { maxNodes: 1500 }));
+    assert.equal(r.end, 'timeout');
+    assert.equal(r.stats.work, 1500);
+    const halted = finish(start(w, c, { stopped: () => true }));
+    assert.equal(halted.end, 'canceled');
+  }
+});
+
+test('Corral results stay local to the exact board, forbidden sites and sharing mode', () => {
+  const w = world(1);
+  const cfg = options('hub-pull');
+  const dist = assignment(w, w.goals, true, cfg['exact-reach']).nearest;
+  const memo = new LocalVerdicts(w);
+  const check = (model = w, mode = 'share', d = dist) =>
+    new DeadZones(new Geometry(model), d, cfg, undefined, memo, mode);
+  const state = { player: 24, boxes: [7, 13, 18, 23, 29, 31] };
+  const a = check();
+  assert.equal(a.dead(state), true);
+  assert.ok(a.stats.blocked > 0);
+  const b = check(w, 'read');
+  assert.equal(b.dead(state), true);
+  assert.ok(b.stats.shared > 0);
+  const d = dist.slice();
+  d[w.start.player] = d[w.start.player] === -1 ? 0 : -1;
+  for (const isolated of [check(w, 'private'), check(world(1)), check(w, 'share', d)]) {
+    isolated.dead(state);
+    assert.equal(isolated.stats.shared, 0);
+  }
+});
+test('Disabling challenger trials leaves the base search running through later windows', () => {
+  const w = world(1),
+    cfg = options('hub-pull', { nodes: 3000, 'hub-race-trials': false });
+  const { route, stats } = finish(hubPull(w, cfg));
+  assert.equal(stats.extra.race_base_exp, 13382);
+  assert.equal(route.commands.length, 425);
+  assert.ok(replay(w.problem, route.commands).solved);
+});

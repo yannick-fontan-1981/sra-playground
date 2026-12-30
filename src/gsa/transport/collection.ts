@@ -41,7 +41,15 @@ export function readGrid(rows: readonly string[]): TransportProblem {
   }
   const ids = new Map(labels.map((p, i) => [p, i]));
   const edges = labels.map((p) => [-width, width, -1, 1].map((d) => ids.get(p + d) ?? -1));
-  const problem = { edges, opposite: [1, 0, 3, 2], labels, stride: width, start: { player, boxes }, goals };
+  const problem = {
+    edges,
+    opposite: [1, 0, 3, 2],
+    labels,
+    stride: width,
+    height: rows.length + 2,
+    start: { player, boxes },
+    goals,
+  };
   validateProblem(problem);
   return problem;
 }

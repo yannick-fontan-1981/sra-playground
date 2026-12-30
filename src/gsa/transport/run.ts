@@ -1,3 +1,4 @@
+import { LocalVerdicts } from './local-verdicts.ts';
 import type { State } from '../push-step.ts';
 import type { Checkpoint, Lease, Search, Witness } from '../search-coordinator.ts';
 import { ordered, replay, World, type Shift } from './world.ts';
@@ -5,9 +6,12 @@ import type { Engine, Resolved } from './options.ts';
 
 export interface Trial {
   phase?: number;
+  local?: LocalVerdicts;
   /** In inverse search one may have to end on a specific side of the targets. */
   end?: number;
   maxNodes?: number;
+  /** A renewable scoring horizon, independent of cancellation. */
+  horizon?: () => number;
   deadline?: number;
   lease?: Lease<Shift>;
   stopped?: () => boolean;
@@ -75,6 +79,10 @@ export class Run {
   private readonly mail = [new Map<string, Shift[]>(), new Map<string, Shift[]>()] as const;
   private pending: Witness<Shift>[] = [];
   private lastWork = 0;
+  private local?: LocalVerdicts;
+  get verdicts() {
+    return (this.local ??= this.trial.local?.w === this.w ? this.trial.local : new LocalVerdicts(this.w));
+  }
   best?: Witness<Shift>;
   constructor(w: World, cfg: Resolved, engine: Engine, trial: Trial = {}) {
     this.w = w;
