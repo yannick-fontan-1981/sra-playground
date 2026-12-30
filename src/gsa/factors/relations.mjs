@@ -1,6 +1,7 @@
 // Bind competing roles on the current observation. Movement and pointing
 // are independent operations. A stationary site can be a destination,
 // interaction locus and landmark at the same time.
+import {motionFrom} from './shared-motion.mjs';
 import {unit,move,key,at,contains,taxicab,locus} from './scene.mjs';
 import {identity as useIdentity} from './possible-uses.mjs';
 import {preferResponse} from './action-evidence.mjs';
@@ -198,7 +199,10 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   if(options.registration&&observed?.scene===s)register(s,observed.current,plans,menu,left,e,options);
   e.permutations?.offer(e,s,menu,left,plans);
   e.courses?.offer(s,menu,left,plans,e.accord?.quantity);
+  const visits=e.inferences?.visits;
+  if(visits?.motion)visits.share=motionFrom(s,e.accord?.offers?.groups,e.accord?.drift);
   e.inferences?.offer(s,menu,left,plans);
+  if(visits?.motion)visits.share=undefined;
   e.companion?.offer(e,s.raw??s,menu,left,plans);
   if(options.repair)offerRepair(e,s,menu,left,plans);
   if(experiment){

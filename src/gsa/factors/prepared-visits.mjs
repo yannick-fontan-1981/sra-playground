@@ -3,6 +3,7 @@
 // the outcome of the final contact separately from the intervening
 // operations. Never read a proposed goal or path from another planner.
 import {surfaceCounts,fallback,anticipate,examineSurface} from './surface-transfer.mjs';
+import {motionCounts,composeMotion,nextMotion,confirmMotion,collectMotion} from './shared-motion.mjs';
 import {Passage,answer} from './passage.mjs';
 import {routes} from './receiver-route.mjs';
 import {readComparisons,ComparisonsOverTime} from './condition-witness.mjs';
@@ -47,11 +48,12 @@ export class PreparedVisits{
     this.sensor=new Passage(true);
     this.counts=visitCounts();
     if(options.inferSurface)this.surface=surfaceCounts();
+    if(options.sharedMotion)this.motion=motionCounts();
     this.induction=new EffectScope(fields);
     this.boundary();
   }
   boundary(){
-    this.sensor.reset();
+    this.sensor.reset();this.share=undefined;
     this.stream=new ComparisonsOverTime();
     this.refusals=new Set();this.changed=new Set();this.settled=new Set();
     this.current=this.previous=this.earlier=this.lastLanding=undefined;
@@ -97,13 +99,23 @@ export class PreparedVisits{
     }
     if(!goals.size)return;
     const {receiving,destinations}=this.options.movingPriors;
-    const attempt=possible=>routes(view,this.sensor,receiving,destinations,menu,left,this.refusals,
-      new Set(),undefined,{goals,avoid:this.changed,possible});
-    let {plans,stats}=attempt();
-    counts.estimated+=stats.expanded;
-    if(!plans.length&&this.surface){
-      const more=fallback(attempt,view,this.sensor,this.options,this.surface,menu,left);
-      if(more){plans=more.plans;counts.estimated+=more.stats.expanded}
+    const search=shift=>{
+      const attempt=possible=>routes(view,this.sensor,receiving,destinations,menu,left,this.refusals,
+        new Set(),undefined,{goals,avoid:this.changed,possible,shift});
+      let {plans,stats}=attempt();
+      counts.estimated+=stats.expanded;
+      if(!plans.length&&this.surface){
+        const more=fallback(attempt,view,this.sensor,this.options,this.surface,menu,left);
+        if(more){plans=more.plans;counts.estimated+=more.stats.expanded}
+      }
+      return plans;
+    };
+    let plans=search();
+    if(this.motion){
+      this.motion.asked++;
+      if(this.share)this.motion.available++;
+      const shift=this.share?.(view,this.motion);
+      if(shift)plans=composeMotion(search(shift),plans,this.motion);
     }
     counts.proposals+=plans.length;
     if(!plans.length)return;
@@ -116,14 +128,18 @@ export class PreparedVisits{
     const {steps,risk,uncertain}=first;
     counts.offered++;
     const surface=this.surface&&anticipate(first,this.surface);
-    const proof={law:'preparedVisit',phase:'projection',destination:first.name,...surface&&{surface},
+    const shift=this.motion&&nextMotion(first,this.motion);
+    const proof={law:'preparedVisit',phase:'projection',destination:first.name,...surface&&{surface},...shift&&{shift},
       facts:q.facts,observations:q.t.observed,changes:q.t.changes,
       agreement:q.t.holds,learned:q.learned,remaining:steps,risk,uncertain,
-      alternatives:goals.size,projected:at(view.actor.p,unit[d])};
+      alternatives:goals.size,projected:shift?.after===0?shift.to:at(view.actor.p,unit[d])};
     return {command:{d},proof,terminal:steps===1,view,suffix:steps,
       utility:2+first.consensus+(q.learned===true?1:0)-risk/Math.max(1,steps)};
   }
-  effect(n,test){return answer(test.view,test.command.d,n).kind==='moves'}
+  effect(n,test){
+    if(test.proof?.shift?.after===0)return confirmMotion(test.view,n,test.proof.shift)===true;
+    return answer(test.view,test.command.d,n).kind==='moves';
+  }
   observe(s,n,c,credit,test){
     const {d}=c,counts=this.counts;
     const {view,offers}=this.read(s);
@@ -134,8 +150,9 @@ export class PreparedVisits{
     if(this.surface)examineSurface(this.surface,test,d,reply,credit);
     if(!credit)this.sensor.observe(s,n,d,view,reply);
     if(!view)return;
-    const {actor,m}=view,position=at(actor.p,unit[d]),where=key(position);
-    const moved=reply.kind==='moves';
+    const shifted=this.motion&&collectMotion(this.motion,view,n,test,d,credit);
+    const {actor,m}=view,position=at(actor.p,unit[d]),where=key(shifted?test.proof.shift.to:position);
+    const moved=shifted===true||reply.kind==='moves';
     const site=m.at(position);
     if(test){
       counts.selected++;
@@ -159,6 +176,7 @@ export class PreparedVisits{
       if(study.removed)counts.narrowed++;
       if(study.conflict)counts.contradicted++;
     }
-    return {ok:!!test&&(credit?test.terminal:moved&&!test.terminal),credit:!!credit};
+    const expected=test?.proof?.shift?.after===0?shifted===true:moved;
+    return {ok:!!test&&(credit?test.terminal:expected&&!test.terminal),credit:!!credit};
   }
 }

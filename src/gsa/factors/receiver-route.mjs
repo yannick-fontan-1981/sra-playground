@@ -54,8 +54,12 @@ export function routes(view,tracker,rules,prior,allowed,left,refusals=new Set(),
       if(trial)transit=true;
       if(!transit&&!goals.has(to))continue;
       const risk=tile.known?0:(1-estimate)*(tile.ordinary?1:2)+(trial?1:0);
-      choices.push({command:d,project:()=>({state:to,risk,uncertain,estimate,transit,
-        ...trial&&{trial},description:tile.description})});
+      const landing=condition?.shift?.(map.get(to).t);
+      const target=landing?key(landing.to):to;
+      if(landing&&(target===name||!surface.has(target)||
+        (condition.avoid.has(target)&&!goals.has(target))))continue;
+      choices.push({command:d,project:()=>({state:target,risk,uncertain,estimate,transit,
+        ...landing&&{landing},...trial&&{trial},description:tile.description})});
     }
     return choices;
   };
