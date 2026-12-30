@@ -1,6 +1,8 @@
 // Bind competing roles on the current observation. Movement and pointing
 // are independent operations. A stationary site can be a destination,
 // interaction locus and landmark at the same time.
+import {tripInspection} from './visit-inspection.mjs';
+import {preferVisit} from './trip-order.mjs';
 import {motionFrom} from './shared-motion.mjs';
 import {unit,move,key,at,contains,taxicab,locus} from './scene.mjs';
 import {identity as useIdentity} from './possible-uses.mjs';
@@ -192,6 +194,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   if(options.completion)proposeValues(e,s,menu,options,plans);
   assign(s,menu,options.transferTests?{...options,horizon:left}:options,e,plans);
   if(space)space.offer(e,s,menu,left,plans,options);
+  if(options.tripOrder&&e.surface?.vistas)e.surface.vistas.comparison=undefined;
   const field=e.surface?.offer(e,s,menu,left,bodies,plans,options);
   e.accord?.offer(e,s,menu,left,bodies,plans,field);
   forecaster?.analogy?.offer(e,s,plans,left);
@@ -200,6 +203,7 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   e.permutations?.offer(e,s,menu,left,plans);
   e.courses?.offer(s,menu,left,plans,e.accord?.quantity);
   const visits=e.inferences?.visits;
+  if(visits?.options.inspectVisits)visits.inspection=visits.inspected=undefined;
   if(visits?.motion)visits.share=motionFrom(s,e.accord?.offers?.groups,e.accord?.drift);
   if(visits?.recall&&field?.scene?.remembered){
     visits.imagined=field.scene;
@@ -237,8 +241,14 @@ export function propose(e,s,menu,left,options,methods,forecaster,agreements=[],s
   // Withdraw the right to nominate, preserving the public actions and
   // observation channels available to the other contributors.
   const sorted=eligibleForChoice(plans,options.withholdProposal).sort((a,b)=>b.utility-a.utility);
+  if(visits?.options.inspectVisits)visits.inspected=tripInspection(visits,sorted,e.surface?.vistas?.comparison);
   if(!experiment)e.registerExperiments?.(sorted);
   if(!sorted.length)return;
+  if(!experiment&&visits?.order){
+    const ranked=preferVisit(sorted,e.surface?.vistas?.comparison,visits.order,options.compareOrder,
+      options.contrastProgress);
+    if(ranked)return {...ranked,bodies,options:sorted.length,margin:ranked.utility-sorted[0].utility};
+  }
   if((e.possibleEnds||e.deferred||e.opportunities||e.futureChoice)&&forecaster&&!experiment&&left>0){
     const id=p=>opKey(p.command),tried=p=>!!use(e,p.command);
     const projection=projections(forecaster);

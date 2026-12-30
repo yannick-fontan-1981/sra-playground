@@ -5,6 +5,8 @@
 import {surfaceCounts,fallback,anticipate,examineSurface} from './surface-transfer.mjs';
 import {motionCounts,composeMotion,nextMotion,confirmMotion,collectMotion} from './shared-motion.mjs';
 import {RecalledSites} from './recalled-sites.mjs';
+import {proposalSummary} from './visit-inspection.mjs';
+import {orderCounts} from './trip-order.mjs';
 import {Passage,answer} from './passage.mjs';
 import {routes} from './receiver-route.mjs';
 import {readComparisons,ComparisonsOverTime} from './condition-witness.mjs';
@@ -55,6 +57,7 @@ export class PreparedVisits{
     if(options.inferSurface)this.surface=surfaceCounts();
     if(options.sharedMotion)this.motion=motionCounts();
     if(options.recalledSites)this.recall=new RecalledSites();
+    if(options.tripOrder)this.order=orderCounts();
     this.induction=options.reviseScope?new ScopedEffects(fields,visitAxes):new EffectScope(fields);
     if(options.reviseScope)this.branches=this.induction.counts;
     this.boundary();
@@ -98,6 +101,7 @@ export class PreparedVisits{
   propose(s,menu,left){
     if(left<1||!menu.some(move))return;
     const {view,offers}=this.read(s);
+    if(this.options.inspectVisits)this.inspection={ready:!!view,left,visible:proposalSummary(offers)};
     if(!view)return;
     const memory=this.recall?.read(s,view,this.imagined,this.stream,this.options.directRecall);
     const current=this.plan(view,offers,menu,left,this.share);
@@ -110,6 +114,7 @@ export class PreparedVisits{
       if(u.learned)c.inherited++;
       if(u.open)c.candidates++;
     }
+    if(this.inspection)this.inspection.possible=proposalSummary(hoped);
     if(!hoped.size)return;
     c.projected++;
     const plan=this.plan(memory.view,hoped,menu,left,this.forecast);
@@ -170,7 +175,7 @@ export class PreparedVisits{
       facts:q.facts,observations:q.t.observed,changes:q.t.changes,...q.revision&&{revision:q.revision},
       agreement:q.t.holds,learned:q.learned,remaining:steps,risk,uncertain,
       alternatives:goals.size,projected:shift?.after===0?shift.to:at(view.actor.p,unit[d])};
-    return {command:{d},proof,terminal:steps===1,view,suffix:steps,
+    return {command:{d},proof,terminal:steps===1,view,suffix:steps,...this.order&&{site:q.place.p},
       utility:2+first.consensus+(q.learned===true?1:0)-risk/Math.max(1,steps)};
   }
   effect(n,test){
@@ -197,6 +202,13 @@ export class PreparedVisits{
       counts[credit?'credit':moved?'moves':reply.kind==='stays'?'stayed':'missed']++;
       if(test.command.d!==d)counts.interrupted++;
     }else if(offers.size)counts.carried++;
+    if(test?.proof?.order){
+      if(test.command.d!==d)this.order.diverted++;
+      else{
+        this.order.issued++;
+        this.order[credit?'credited':moved?'supported':'stalled']++;
+      }
+    }
     this.recall?.observe(test,credit,moved,where);
     if(moved)this.lastLanding=where;
     if(credit||moved)this.refusals.delete(key(actor.p)+'>'+where+'|'+site?.code);

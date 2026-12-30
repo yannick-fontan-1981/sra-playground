@@ -372,6 +372,10 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    inspectVisits:!!checkpoint.inspectVisits&&!cut.includes('inspectvisits'),
+    contrastProgress:!!checkpoint.contrastProgress&&!cut.includes('contrastprogress'),
+    tripOrder:!!checkpoint.tripOrder&&!cut.includes('triporder'),
+    compareOrder:!!checkpoint.compareOrder&&!cut.includes('compareorder'),
     recalledSites:!!checkpoint.recalledSites&&!cut.includes('recalledsites'),
     directRecall:!!checkpoint.directRecall&&!cut.includes('directrecall'),
     reviseScope:!!checkpoint.reviseScope&&!cut.includes('revisescope'),
@@ -718,6 +722,7 @@ export class Reasoner{
     if(this.inferences?.visits?.motion)this.stats.sharedMotion=this.inferences.visits.motion;
     if(this.inferences?.visits?.branches)this.stats.scopeBranches=this.inferences.visits.branches;
     if(this.inferences?.visits?.recall)this.stats.recalledSites=this.inferences.visits.recall.counts;
+    if(this.inferences?.visits?.order)this.stats.tripOrder=this.inferences.visits.order;
     if(this.inferences?.motifs)this.stats.motifs=this.inferences.motifs;
     if(this.inferences?.activationCounts)this.stats.dependency=this.inferences.activationCounts;
     if(this.inferences?.queryCounts)this.stats.conditionTests=this.inferences.queryCounts;
@@ -1209,6 +1214,7 @@ export class Reasoner{
       transaction:plan.transactionProof,rewrite:plan.rewrite?.details,allocation:plan.allocation,delivery:plan.delivery,experiment:test,practice:plan.practice,sequence:plan.sequence,purpose:plan.purpose,prospect:this.prospects.propose(plan,graph,ref),spatial:plan.field?.receipt,counterfactual:plan.tested,condition:{...weighted,score:prior.score},operation:plan.operation,relation:plan.relation,alternatives:plan.options,margin:plan.margin,
       discovery:plan.discovery,expansion:plan.expanded,cut:plan.cut,steps:plan.route,terms:plan.terms.map(t=>justification(this.models,t)),
       echoes:[...new Set(graph.models.map(t=>t.schema))],hypotheses:facts.map(({read,...q})=>q)};
+    if(this.inferences?.visits?.inspected)question.visitInspection=this.inferences.visits.inspected;
     if(vote)question.debate=vote.proof;
     if(departure)question.recurrence=departure.proof;
     if(handover)question.routeAuthority=handover.proof;

@@ -3,6 +3,7 @@
 // region alone. Recalculate the frontier and the need for supplies at
 // every observation.
 import {move,key,at,taxicab} from './scene.mjs';
+import {SurveyGraph} from './trip-order.mjs';
 import {destination} from './carrier.mjs';
 import {motionModels} from './supports.mjs';
 import {potential} from './supplies.mjs';
@@ -60,6 +61,7 @@ export class Viewpoints{
     const reading=e.accord?.quantity?.current;
     const supplies=potential(s,reading,g);
     const budget=reading?.remaining??left;
+    const graph=options.tripOrder?new SurveyGraph(center,Math.min(budget,left)):undefined;
     const model=motionModels(e,s,bodies,options)[0];
     const drift=e.accord?.drift.projector(s,g);
     this.counts.set(key(center),(this.counts.get(key(center))??0)+1);
@@ -80,13 +82,17 @@ export class Viewpoints{
           p=push.to;
         }
         const id=key(p);
-        if(seen.has(id))continue;
+        if(seen.has(id)){
+          if(graph)graph.remember(v.at,d,p,view(p).points.filter(k=>!baseline.has(k)).length);
+          continue;
+        }
         seen.add(id);
         const cost=length+1;
         const marked=supplies.get(id)?.same&&!e.accord?.rejected.has(id);
         const reserve=budget-cost;
         if(reserve<1&&!marked)continue;
         const gain=view(p),fresh=gain.points.filter(k=>!baseline.has(k));
+        graph?.remember(v.at,d,p,fresh.length);
         const next={at:p,places:edge.state,route:[...v.route,d],risk:v.risk+edge.risk,
           first:v.first??edge.state,points:v.points??fresh,via:v.via??(marked?cost:undefined)};
         queue.push(next);
@@ -98,6 +104,7 @@ export class Viewpoints{
       }
     }
     if(!best||best.merit<=0)return;
+    if(graph){graph.truncated=seen.size>600;this.comparison=graph}
     const route=best.route;
     const display=e.accord?.certified.size;
     const expected=best.points.length;
