@@ -16822,3 +16822,32 @@ Avec l'examinateur de U571b, exécuter `node scripts/unified/demand-report.mjs .
 * Plafonds par appel de 400 000 développements, 250 000 opérations auxiliaires comptées et budget gestuel du niveau. Les unités de travail des deux algorithmes n'ont pas le même coût CPU. Relever séparément la mémoire maximale du processus, la durée, les pics et les abandons. Les compteurs de reprise distinguent sélection visible du contrôle, prédiction vérifiée sur le déplacement ultérieur et crédit de fin du niveau.
 
 Reproduire depuis ce commit avec Node 24 et un dossier vide. `node scripts/unified/demand-experiment.mjs ../essai-U572 all ../comparaison-U572.json.gz` lance le témoin et les variantes puis rejoue indépendamment chaque trace. `node scripts/unified/demand-lab.mjs reserved ../reserve-U572.json.gz` exécute la réserve symbolique. La qualification porte sur les empreintes et résultats, les temps sont indicatifs. Le premier essai local a révélé une régression. Aucune promotion ni intégration à SIC.
+
+<a id="verdict-u572"></a>
+### U572j–k · Une suite possible dans les dix simulations, un niveau perdu en jeu
+
+[Source figée c41e0151c](https://github.com/yannick-fontan-1981/sra-playground/tree/c41e0151c6938ef07d669ade9614db5df57d63e6) · [Comparaison native et contrôles de développement](evidence/U572k-comparison.json.gz) · [Réserve construite](evidence/U572j-reserve.json.gz) · [Question suivante enregistrée](evidence/U573a-protocol.json).
+
+Sur un checkout propre, 13 parcours depuis la première image, **3 350 gestes rejoués**. Même empreinte physique pour U447z et le passif sur les deux diagnostics. Le témoin reproduit aussi U571a. Les coûts ci-dessous concernent M0R0 entier. Les développements et opérations auxiliaires portent sur le planificateur de participants. Les CPU et pics mémoire portent sur le processus de décision, avec des exécutions concurrentes.
+
+| Édition | Niveaux / 6 | Gestes | Premier écart | Développements | Auxiliaires | CPU s | Pic Kio |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| U447z | 6 | 202 | — | 493 983 | 788 452 | 46,69 | 560 180 |
+| Passif, calcul témoin | 6 | 202 | — | 493 983 | 788 452 | 46,69 | 545 656 |
+| Actif | 5 | 209 | 153 | 167 796 | 1 412 104 | 42,17 | 533 700 |
+| Sans inversion | 2 | 112 | 44 | 441 | 0 | 18,67 | 520 200 |
+| Sans composition | 2 | 112 | 44 | 441 | 1 508 | 22,48 | 478 728 |
+| Sans suite mémorisée | 6 | 209 | 153 | 179 896 | 945 892 | 34,47 | 578 540 |
+| Largeur simple | 2 | 112 | 44 | 400 000 | 0 | 25,08 | 536 392 |
+| Budget ÷ 4 | 5 | 209 | 153 | 11 268 | 76 392 | 47,98 | 533 256 |
+| Budget × 2 | 5 | 209 | 153 | 167 796 | 1 412 104 | 36,30 | 551 544 |
+
+Le passif consomme en plus 124 540 développements et 790 488 opérations auxiliaires pour les propositions silencieuses. La largeur atteint le plafond au niveau 3. Le petit budget interrompt la projection au niveau 6. Doubler les plafonds reproduit exactement le parcours actif. Les temps individuels ne suffisent pas à établir une accélération CPU.
+
+1. **Préparation.** Test d'accessibilité optimiste, inversion des conditions, composition de contrôles et reprise. Les sept éditions de contrôle renseignent leurs effets dans cette architecture. Les retraits sans inversion ou sans moyens retirent aussi le recours à la préparation historique, comme annoncé. Ils ne prouvent aucune supériorité face à U447z.
+2. **Construction autonome.** Trois occupants nécessaires à déplacer au geste 44, quatre sélections avec retour au 65. La première différence contrefactuelle est prévue au 73. Le modèle est déjà révisé au 68. La prévision initiale n'est donc pas créditée rétrospectivement. Au niveau 4 la nouvelle préparation trouve un déplacement utile et sa suite jusqu'au crédit. Les dix simulations sur états du témoin trouvent les mêmes longueurs que lui, sans recevoir ses chemins.
+3. **Décision.** Au geste 153 l'actif commence par un déplacement au lieu d'une sélection, tout en projetant 37 gestes. 41 422 développements contre 180 409. Quatre refus de déplacement sont ensuite intégrés. À état public encore identique entre les deux nouvelles variantes, la décision change au geste 185. La suite conservée commande une nouvelle sélection, celle recalculée poursuit le mouvement.
+4. **Résolution.** Le mécanisme actif régresse d'un niveau. L'oubli du suffixe et son recalcul rétablissent 6/6 au dernier geste disponible, sept gestes de plus que le témoin. DC22 reste à 6/6 en 524 gestes pour témoin, passif et actif, sans solliciter cette compétence. Les 526 tests ciblés ont réussi.
+5. **Transfert.** Aucun jeu nouveau. Sur le développement symbolique, l'indication d'une seule condition de vacance à la variante privée de l'inversion permet de retrouver le moyen. Sur la réserve, 24 cas possibles réussis et huit impossibles sans fausse solution, même résultat pour la référence et la largeur. Les 32 duplications avec 100 objets supplémentaires conservent les résultats et les nombres de développements, avec au plus 600 opérations d'inspection supplémentaires. Les noms des commandes et des rôles sont permutés à nouveau. Ces répétitions n'augmentent pas le nombre de familles indépendantes.
+
+**Prochaine expérience.** Après une reprise observée, réexaminer le besoin de nouvelles interventions sur le budget résiduel. Comparer le coût minimal strict à une marge explicite pour les changements de contrôle après une contradiction. Aucun remplacement du pilote de référence.

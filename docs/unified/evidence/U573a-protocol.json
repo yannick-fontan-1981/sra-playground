@@ -1,0 +1,23 @@
+{
+  "id": "U573a",
+  "predecessor": "c41e0151c6938ef07d669ade9614db5df57d63e6",
+  "status": "Open development after initial falsification. No protected failure used.",
+  "observation": "After a confirmed return, forgetting the suffix restored the exposed diagnostic. The first different command was 185. A shorter projected suffix required more handoffs.",
+  "hypothesis": "The receiver can now suffice. Renew a planned intervention only if keeping the current control fails or costs more than an explicit margin for future changes of control.",
+  "trigger": "Public change of control at the planned return, placements still checked and at least one further change scheduled.",
+  "proposals": "Re-evaluate identical remaining goal once with no further transfer. Do not alter the prior or its roles. Charge the new search to the remaining expansion allowance of the originating call. Leave the continuation unchanged on exhaustion.",
+  "variants": {
+    "unchanged": "U572 active",
+    "recheck": "One command of reserve per remaining change of control, after any observed refutation in this episode. Zero before.",
+    "short": "Same test with no reserve",
+    "forget": "U572 recompute the entire suffix",
+    "reference": "U447z unchanged"
+  },
+  "checks": [
+    "Validate before action",
+    "Track action, expiry, failure, resumption, return cost, credit and alternative price",
+    "Test independently chosen symbolic cases with a useless transfer, a genuinely needed transfer and insufficient slack",
+    "Native diagnostics only before broadening. No credit towards the ten."
+  ],
+  "exclusions": "Unchanged. This correction is motivated by an open diagnostic. It cannot prove generalisation there."
+}
