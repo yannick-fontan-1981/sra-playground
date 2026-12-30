@@ -1,6 +1,7 @@
 // An intervention can be an instrument for a later operation. The world
 // model competes for the first gesture, then pays the same public cost as
 // the other proposals. Every subsequent observation can revoke the plan.
+import {TemporalUses} from './temporal-uses.mjs';
 import {PersistentTerms} from './persistent-terms.mjs';
 import {Contexts} from './conditional-means.mjs';
 import {Acquisition} from './instrument-discovery.mjs';
@@ -14,7 +15,8 @@ const equal=(a,b)=>a.length===b.length&&a.every((t,i)=>t===b[i]);
 const changes=steps=>steps.filter(k=>typeof k==='string');
 const physical=(plan,actual)=>actual(plan.command,plan);
 export class Prerequisites{
-  constructor({counts=prerequisiteCounts(),probe=true,compose=true,visit=false,rebind=false,reuse=false,acquisition,substitution,imagine,avoidRepeat,checkCalibration=false,checkPersistence=false,checkHistory=false}={}){
+  constructor({counts=prerequisiteCounts(),probe=true,compose=true,visit=false,rebind=false,reuse=false,acquisition,substitution,imagine,avoidRepeat,checkCalibration=false,checkPersistence=false,checkHistory=false,temporal,timing}={}){
+    if(temporal)this.temporal=new TemporalUses(temporal,timing);
     if(checkHistory)this.unique=new PersistentTerms();
     if(substitution)this.contexts=new Contexts(substitution,{imagine,avoidRepeat});
     if(visit||rebind){this.acquisition=new Acquisition(acquisition);this.visit=visit;this.rebind=rebind}
@@ -23,7 +25,7 @@ export class Prerequisites{
   boundary(){
     this.binding=this.pending=this.current=this.earlier=undefined;
     this.links=new Map();this.spent=new Set();this.blocked=new Set();
-    this.stopped=this.calibrated=false;this.acquisition?.boundary();this.contexts?.boundary();this.unique?.reset();
+    this.stopped=this.calibrated=false;this.acquisition?.boundary();this.contexts?.boundary();this.unique?.reset();this.temporal?.boundary();
   }
   decide(scene,menu,main,options,left,actual,graph){
     this.pending=this.current=undefined;
@@ -46,6 +48,10 @@ export class Prerequisites{
       if(!candidates.has(name))candidates.set(name,p);
     }
     const links=this.compose?this.links:new Map();
+    if(this.temporal?.active){
+      const t=this.temporal.decide(scene,binding,field,candidates,menu,links,this.blocked,left,opKey(physical(main,actual)),actual);
+      if(t)return t;
+    }
     const plan=reach(field,menu,links,this.blocked,left);
     m.expansions+=plan.expanded;
     if(plan.status==='bounded')m.cutoffs++;
@@ -109,6 +115,11 @@ export class Prerequisites{
     const pending=this.pending,prior=this.current,m=this.counts;
     this.pending=this.current=undefined;
     if(this.stopped)return;
+    if(this.temporal?.active){
+      const change=this.temporal.observe(prior,c,n,credit,over);
+      if(change?.blocked)this.blocked.add(change.blocked);
+      return;
+    }
     const asked=pending&&pending.proposal===opKey(c)?pending:undefined;
     if(asked){
       m.predicted++;if(asked.terminal)m.terminations++;
@@ -177,7 +188,8 @@ export class Prerequisites{
       if(match)m.verified++;else m.contradicted++;
       return;
     }
-    const observed=consequence(before,places(n,binding));
+    const after=places(n,binding),observed=consequence(before,after);
+    if(!observed?.length&&asked?.proof.question==='probe')this.temporal?.begin(s,current,role,before,after);
     if(start===end)this.contexts?.observe(role,start,!observed?.length);
     this.spent.add(role);
     this.acquisition?.measured(role,!!observed?.length);

@@ -25,6 +25,16 @@ export function contrast(row,receipt,checked){
         predicted:digest(q[i].witness),
         followed:digest(q[i].witness)===digest(steps.slice(i,i+q[i].cost).map(actionOf))}));
     const witness=first!=null?q[first].witness:undefined;
+    const schedules=guided.filter(i=>q[i].question==='interleave'&&
+      (q[i-1]?.question!=='interleave'||q[i-1].cost!==q[i].cost+1||
+        digest(q[i-1].witness.slice(1))!==digest(q[i].witness))).map(i=>{
+      const v=q[i],actual=steps.slice(i,indices.at(-1)+1).map(actionOf);
+      let matches=0;
+      for(const t of v.witness){if(t!==actual[matches])break;matches++}
+      return {after:i-indices[0],periods:v.periods.map(t=>t[0]),length:v.cost,uses:v.uses.length,
+        inputs:v.conditional,actualPrefix:matches,full:v.cost===matches&&matches===actual.length,
+        witness:digest(v.witness)};
+    });
     const proposals=guided.filter(i=>q[i].means);
     const attempts=proposals.filter(i=>q[i].means.after===0);
     const causes=attempts.map(i=>{
@@ -50,7 +60,7 @@ export function contrast(row,receipt,checked){
     const continuation=indices.filter(i=>i>=first).map(i=>actionOf(steps[i]));
     return {level,credit:level<=won,gestures:indices.length,budget:receipt.budgets[level-1],
       directed:guided.length,probes:guided.filter(i=>q[i].question==='probe').length,
-      ...investigations.length&&{investigations},...causes.length&&{causes},planned:planned.length,changed:guided.filter(i=>q[i].initial!==q[i].selected).length,
+      ...schedules.length&&{schedules},...investigations.length&&{investigations},...causes.length&&{causes},planned:planned.length,changed:guided.filter(i=>q[i].initial!==q[i].selected).length,
       joint:planned.filter(i=>q[i].conditional).length,
       ...witness&&{firstPlan:{after:first-indices[0],length:witness.length,
         changes:q[first].conditional,witness:digest(witness),matchesEntireSuffix:digest(continuation)===digest(witness)}}};
@@ -59,7 +69,8 @@ export function contrast(row,receipt,checked){
   return {policy,hash,view,source,fingerprint,opening,won,levels,physical:proof.physical,
     steps:steps.length,cpuUs,ms,measures:receipt.unified.knowledge.factored.prerequisites,
     acquisitions:receipt.unified.knowledge.factored.acquisition,
-    substitution:receipt.unified.knowledge.factored.substitution};
+    substitution:receipt.unified.knowledge.factored.substitution,
+    temporal:receipt.unified.knowledge.factored.temporal};
 }
 export function study(dir,definitions){
   const {code,opening}=read(evidence+'U423d-comparison.json');

@@ -1,0 +1,244 @@
+// When a projected decision has erased a visible effect, keep an
+// alternative reading of the affected variables. Look for an operation
+// under which the distinction matters and use it as an experiment.
+import {at,key,unit,move,contains} from './scene.mjs';
+import {opKey} from './effects.mjs';
+import {problemOf,places,refresh} from './intervention-field.mjs';
+import {markedPlaces} from './instrument-discovery.mjs';
+import {alternativesOf,means} from './role-substitution.mjs';
+import {examine,describe} from './conditional-means.mjs';
+import {EvidenceSeries,agrees,conditioned,differenceOf,successor} from './observed-channels.mjs';
+
+export const names='claimed explored same reorders ignored siblings varied channels aliases partial readings repeated forecasts confirmed conflicts plans combined composed bounded simulations expanded steps shifted inferred blocked changed verified credited abandoned';
+export const temporalCounts=()=>Object.fromEntries(names.split(' ').map(k=>[k,0]));
+const code=t=>t.samples.join('.');
+const read=field=>new Map([...field.items.values()].filter(t=>t.id!==field.start).map(t=>[t.id,code(t)]));
+const scope=(from,to,reading)=>JSON.stringify([from,to,reading]);
+const reserve=(field,left)=>left>1&&field.target!==field.start;
+
+// The ordered contents of a carrier can change while its membership
+// stays fixed. Preserve the command for a different use in that case.
+export function permutationOnly(before,after){
+  const delta=differenceOf(before,after);
+  const signature=x=>x.split('.').sort().join('.');
+  return !!delta.length&&delta.every(k=>signature(before.get(k))===signature(after.get(k)));
+}
+
+// Same surrounding object gives a testable alternative to same colour or
+// shape. A sibling is still just a possible command in the public menu.
+export function siblings(scene,binding,input){
+  const anchor=binding.signatures.find(t=>t.role===input)?.subject;
+  if(!anchor)return [];
+  const surfaces=new Set(anchor.largeNeighbors.map(t=>t.i));
+  return scene.objects.filter(t=>t!==anchor&&t.copies===1&&t.area>1&&
+    !contains(binding.field.bbox,t.point)&&t.largeNeighbors.some(n=>surfaces.has(n.i)))
+    .map(t=>({input:key(t.point),signature:t.signature,signs:[t.color]}));
+}
+
+export function orderedUses({field,menu,links,blocked,background,channels,dormant,barred,refused,local=new Set(),
+  remaining,limit=16384}){
+  const states=new Set(channels.flatMap(c=>c.ids));
+  const allowed=v=>!barred.has(v)&&!v.split('.').every(s=>Number(s)===background);
+  const items=new Map(field.items);
+  const values=markedPlaces(field,background,new Set()).map(t=>describe(items.get(t.id)));
+  const {out,cut}=alternativesOf({values,instruments:dormant,refuted:refused});
+  if(cut)return {cut:true};
+  const prospective=new Set(out.flatMap(t=>[t.from,t.to]));
+  for(const [k,t]of items){
+    const open=k===field.start||k===field.target||states.has(k)||prospective.has(k)||t.open&&allowed(code(t));
+    items.set(k,{...t,open});
+  }
+  const world=problemOf({...field,items},menu,links,blocked);
+  if(!world)return {impossible:true};
+  const problem=conditioned(world,channels,allowed,(v,e)=>!local.has(scope(e.from,e.to,v)));
+  if(!problem)return {conflict:true};
+  const solve=examine(problem);
+  const baseline=solve([],field.target,remaining,limit);
+  const first={expanded:baseline.expanded,simulations:1};
+  if(baseline.status==='found')return {...first,best:baseline};
+  if(!out.length||first.expanded>=limit)return {...first,cut:first.expanded>=limit};
+  // Reuse the already paid negative trial in the regression pass.
+  const test=means({start:field.start,edges:problem.transitions,goals:[{at:field.target}],proposals:out,
+    remaining,limit:limit-first.expanded,solve:(rules,goal,left,effort)=>{
+      if(!rules.length)return {...baseline,expanded:0};
+      return solve(rules,goal,left,effort);
+    }});
+  if(test.best){
+    // Recover every forecast position, including during a reconfiguration.
+    // Uses retain the actual guessed bindings, not a precomputed pathway.
+    const indices=new Map(test.best.uses.map(t=>[t.index,t.relation]));
+    let from=field.start;
+    test.best.arrivals=test.best.steps.map((input,i)=>{
+      if(indices.has(i))from=indices.get(i).to;
+      else if(move(input))from=key(at(items.get(from).p,unit[input],field.stride));
+      return from;
+    });
+  }
+  return {...test,expanded:first.expanded+test.expanded,simulations:Math.max(1,test.simulations)};
+}
+
+export class TemporalUses{
+  constructor(stats=temporalCounts(),{other=true,compose=true,induce=true,reclassify=false,scopeBlocks=false}={}){
+    Object.assign(this,{stats,other,compose,induce,reclassify,scopeBlocks});this.boundary();
+  }
+  boundary(){
+    this.pending=this.active=this.queue=this.program=this.series=undefined;
+    this.channels=[];this.dormant=[];this.excluded=new Set();this.local=new Set();this.barred=new Set();this.good=new Set();
+    this.disabled=false;
+  }
+  begin(scene,binding,input,before,after){
+    if(this.active||this.disabled||before.start!==after.start)return;
+    const a=read(before),b=read(after);
+    if(!differenceOf(a,b).length)return;
+    const m=this.stats;
+    if(this.reclassify&&permutationOnly(a,b)){m.reorders++;return}
+    m.claimed++;
+    this.active=true;
+    this.queue=this.other?siblings(scene,binding,input):[];
+    m.siblings+=this.queue.length;
+    this.series=new EvidenceSeries(input,a);
+    this.series.append(b);
+    this.good.add(binding.example.join('.'));
+  }
+  abandon(){
+    this.disabled=true;this.stats.abandoned++;this.active=false;
+    this.program=this.series=this.pending=undefined;
+  }
+  decide(scene,binding,field,candidates,menu,links,blocked,left,initial,actual){
+    this.pending=undefined;
+    if(!this.active||this.disabled)return;
+    const m=this.stats;
+    let question,input,steps,arrival,extra={};
+    if(this.series){
+      if(!reserve(field,left)||this.series.readings.length>32){m.partial++;this.abandon();return}
+      input=this.series.input;question='repeat';steps=[input];arrival=field.start;
+    }else{
+      while(this.queue.length){
+        const t=this.queue.shift();
+        if(links.has(t.input)||!candidates.has(t.input)||scene.label(t.input.split(',').map(Number))?.signature!==t.signature){
+          m.ignored++;continue;
+        }
+        if(!reserve(field,left))break;
+        input=t.input;question='sibling';steps=[input];arrival=field.start;extra={candidate:t};break;
+      }
+      if(!steps){
+        if(!this.compose||!this.channels.length){this.abandon();return}
+        if(!this.program){
+          const simulation=orderedUses({field,menu,links,blocked,background:binding.field.color,
+            channels:this.channels,dormant:this.dormant,barred:this.barred,local:this.local,remaining:left,
+            refused:(input,from)=>this.excluded.has(input+'@'+from)});
+          m.simulations+=simulation.simulations??0;m.expanded+=simulation.expanded??0;
+          if(simulation.cut)m.bounded++;
+          if(simulation.conflict)m.conflicts++;
+          if(!simulation.best?.steps.length){this.abandon();return}
+          this.program={...simulation.best,index:0};
+          m.plans++;
+          if(this.channels.length>1)m.combined++;
+          if(this.program.uses.length)m.composed++;
+        }
+        const program=this.program;
+        steps=program.steps.slice(program.index);
+        if(steps.length>left){this.abandon();return}
+        input=steps[0];arrival=program.arrivals[program.index];question='interleave';
+        extra={uses:program.uses.filter(t=>t.index>=program.index).map(t=>({...t.relation,after:t.index-program.index}))};
+      }
+    }
+    const choice=candidates.get(input);
+    if(!choice){m.ignored++;this.abandon();return}
+    const proposal=opKey(actual(choice.command,choice));
+    const channel=this.channels.find(c=>c.input===input);
+    const stage=channel?successor(channel):undefined;
+    const terminal=field.target===arrival;
+    const proof={question,actor:binding.actor.p,target:binding.goal.p,stride:binding.stride,
+      initial,selected:proposal,cost:steps.length,witness:steps,terminal,
+      conditional:steps.filter(t=>!move(t)).length,
+      periods:this.channels.map(t=>[t.period,t.transient,t.index]),...extra,
+      forecast:{position:arrival,...channel&&{stage,sites:channel.ids.length}},
+      alternative:question==='interleave'?'context or recurrence refuted':'same reading or a different successor'};
+    this.pending={input,choice,proof,proposal,arrival,terminal,channel,stage};
+    return {choice,proof};
+  }
+  observe(prior,command,scene,credit,over){
+    const p=this.pending,m=this.stats;
+    this.pending=undefined;
+    if(!p||p.proposal!==opKey(command)){this.abandon();return}
+    const {proof,input,arrival}=p;
+    if(proof.question==='interleave')m.forecasts++;
+    m.steps++;if(proof.initial!==p.proposal)m.changed++;
+    if(credit||over||!scene){
+      if(credit&&p.terminal){m.verified++;m.credited++}
+      else m.conflicts++;
+      this.active=false;return;
+    }
+    const binding=refresh(scene,prior.binding);
+    if(!binding){m.conflicts++;this.abandon();return}
+    const before=prior.field,after=places(scene,binding),values=read(after);
+    const match=arrival===after.start;
+    if(proof.question!=='interleave'){
+      if(!match){m.conflicts++;this.abandon();return}
+      if(proof.question==='sibling'){
+        m.explored++;
+        if(this.reclassify&&permutationOnly(read(before),values)){
+          m.reorders++;this.dormant.push(proof.candidate);
+          this.excluded.add(input+'@'+before.start);
+          return;
+        }
+        this.series=new EvidenceSeries(input,read(before));
+      }else m.repeated++;
+      const next=this.series.append(values);
+      m.readings++;
+      if(next.status==='periodic'){
+        const c=next.channel;
+        if(this.channels.some(v=>v.ids.some(k=>c.ids.includes(k)))){
+          m.conflicts++;this.abandon();return;
+        }
+        m.channels++;m.aliases+=c.overlap;m.varied+=c.ids.length;
+        this.channels.push(c);this.series=undefined;
+      }else if(next.status!=='open'){
+        if(next.status==='stationary'){
+          if(proof.candidate){
+            this.dormant.push(proof.candidate);this.excluded.add(input+'@'+before.start);
+          }
+          m.same++;
+        }else m.partial++;
+        this.series=undefined;
+      }
+      return;
+    }
+    if(p.channel){
+      if(agrees(p.channel,values,p.stage)!==true){
+        m.conflicts++;this.abandon();return;
+      }
+      m.confirmed++;p.channel.index=p.stage;
+    }
+    if(this.channels.some(t=>agrees(t,values)===false)){
+      m.conflicts++;this.abandon();return;
+    }
+    const attempted=before.items.get(arrival);
+    if(!match){
+      if(move(input)&&after.start===before.start&&attempted){
+        m.blocked++;
+        const material=code(attempted);
+        if(this.induce&&!this.good.has(material)){
+          m.inferred++;this.barred.add(material);
+        }
+        this.program=undefined;
+        if(this.scopeBlocks&&this.channels.some(c=>c.ids.includes(arrival))){
+          this.local.add(scope(before.start,arrival,material));
+          return;
+        }
+        return {blocked:before.start+'/'+arrival};
+      }
+      m.conflicts++;this.abandon();return;
+    }
+    if(move(input)&&attempted)this.good.add(code(attempted));
+    if(before.start!==after.start&&!move(input))m.shifted++;
+    m.verified++;
+    if(++this.program.index===this.program.steps.length){
+      // A projected terminal observation without public credit rejects
+      // this goal interpretation, even when its location was correct.
+      if(p.terminal)m.conflicts++;
+      this.abandon();
+    }
+  }
+}

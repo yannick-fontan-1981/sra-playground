@@ -10,7 +10,7 @@ export const substitutionCounts=()=>({inactive:0,changes:0,considered:0,possible
   simulations:0,expanded:0,cut:0,plans:0,composed:0,exploratory:0,approaches:0,tests:0,verified:0,stationary:0,different:0});
 const tag=(input,from)=>JSON.stringify([input,from]);
 const signs=samples=>[...new Set(samples)];
-const describe=t=>({kind:'context',id:t.id,group:[...t.samples].sort((a,b)=>a-b).join('.'),signs:signs(t.samples)});
+export const describe=t=>({kind:'context',id:t.id,group:[...t.samples].sort((a,b)=>a-b).join('.'),signs:signs(t.samples)});
 
 export function examine(problem){
   return (proposals,at,horizon,limit)=>{
