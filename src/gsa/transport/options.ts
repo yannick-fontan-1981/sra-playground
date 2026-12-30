@@ -1,4 +1,5 @@
 import { defaults, integers, type Option, type Settings } from './defaults.ts';
+import { numericFlag } from './numeric-flags.ts';
 
 export type { Settings, Option } from './defaults.ts';
 
@@ -30,44 +31,11 @@ export function engineName(value: string): Engine {
   return name as Engine;
 }
 
-function duration(s: string) {
-  const sign = s[0] === '-' ? -1 : 1;
-  s = s.replace(/^[+-]/, '');
-  if (s === '0') return 0;
-  if (!s) throw RangeError('Missing duration');
-  const unit: Record<string, number> = {
-    ns: 1e-6,
-    us: 1e-3,
-    µs: 1e-3,
-    μs: 1e-3,
-    ms: 1,
-    s: 1000,
-    m: 60000,
-    h: 3600000,
-  };
-  let sum = 0;
-  while (s) {
-    const part = /^(\d+(?:\.\d*)?|\.\d+)(ns|us|µs|μs|ms|s|m|h)/.exec(s);
-    if (!part) throw RangeError('Invalid duration ' + s);
-    sum += Number(part[1]) * unit[part[2]!]!;
-    s = s.slice(part[0].length);
-  }
-  return sign * sum;
-}
-
 export function diagonalMode(value: string) {
   if (value === 'target') return value;
   if (/^(?:true|t|1|all|)$/i.test(value)) return 'true';
   if (/^(?:false|f|0|off)$/i.test(value)) return 'false';
   throw RangeError('Invalid choice for diag-dead');
-}
-
-function unsignedSeed(token: string) {
-  if (!/^(?:[1-9](?:_?\d)*|0(?:_?[0-7])*|0x(?:_?[a-f\d])+|0o(?:_?[0-7])+|0b(?:_?[01])+)$/i.test(token))
-    throw RangeError('Invalid unsigned seed');
-  const n = BigInt(token.replaceAll('_', '').replace(/^0(?=\d)/, '0o'));
-  if (n >= 1n << 64n) throw RangeError('Seed exceeds 64 bits');
-  return n > Number.MAX_SAFE_INTEGER ? n : Number(n);
 }
 
 export function readOptions(args: readonly string[]) {
@@ -94,14 +62,10 @@ export function readOptions(args: readonly string[]) {
     if (v === undefined) throw RangeError('Expected a value for ' + raw);
     let parsed: string | boolean | number | bigint;
     if (key === 'diag-dead') parsed = diagonalMode(v);
-    else if (key === 'seed') parsed = unsignedSeed(v);
     else if (typeof sample === 'boolean') {
       if (!/^(?:true|t|1|false|f|0)$/i.test(v)) throw RangeError('Invalid switch ' + raw);
       parsed = /^(?:true|t|1)$/i.test(v);
-    } else if (typeof sample === 'number') {
-      if (!v.trim()) throw RangeError('Missing number ' + key);
-      parsed = key === 'retarget-slice' || key === 'festb-unit' ? duration(v) : Number(v);
-    } else parsed = v;
+    } else parsed = typeof sample === 'number' ? numericFlag(key, v) : v;
     Object.assign(values, { [key]: parsed });
     i++;
   }
