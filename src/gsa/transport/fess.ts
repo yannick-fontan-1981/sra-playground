@@ -1,0 +1,146 @@
+import { liveRoots } from './inverse-zones.ts';
+import type { World, Endpoint, Shift } from './world.ts';
+import { Run, canonicalKey, validated, type Session, type Trial, type End } from './run.ts';
+import type { Engine, Resolved } from './options.ts';
+import { SearchTree } from './tree.ts';
+import { TransportPolicy, type Settings } from './policy.ts';
+import type { Choice, SearchNode } from './features.ts';
+
+export interface FessTrial extends Trial, Settings {
+  engine?: Engine;
+  roots?: number[];
+  onTree?: (tree: SearchTree, policy: TransportPolicy) => void;
+  onStep?: (tree: SearchTree, node: SearchNode, move: Choice) => void;
+  onBest?: (best: Endpoint) => void;
+  onStore?: (tree: SearchTree, n: SearchNode) => Shift[] | undefined;
+  afterApply?: (tree: SearchTree) => Shift[] | undefined;
+  onTick?: (tree: SearchTree) => End | undefined;
+}
+export function endpoint(tree: SearchTree, node = tree.best): Endpoint | undefined {
+  return node ? { state: node.state, actions: tree.path(node.id) } : undefined;
+}
+
+export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
+  const run = new Run(w, cfg, t.engine ?? cfg.strategy, t),
+    s = run.stats;
+  const policy = new TransportPolicy(run, t);
+  const tree = new SearchTree(run, policy);
+  t.onTree?.(tree, policy);
+  const pull = policy.flavor.pull,
+    initial = policy.w.start;
+  const measure = () => tree.bytes() + policy.checks.local.bytes + policy.checks.zones.bytes + w.size * 256;
+  if (initial.boxes.some((x) => policy.dist[x]! < 0)) return run.end('unreachable');
+  s.h0 = policy.scoreH(initial.boxes);
+  if (w.solved(w.start.boxes)) return run.win([]);
+  let roots = t.roots ?? (pull ? w.regions(w.goals) : [w.walk(w.start).anchor]);
+  if (t.pf && pull) {
+    const available = liveRoots(policy.w, roots, policy.dist, cfg['pf-zone-dead']);
+    run.count('zones_dead', roots.length - available.length);
+    roots = available;
+  }
+  const target = t.target;
+  const complete = (n: SearchNode) => {
+    if (pull) {
+      if (policy.w.solved(n.state.boxes) && w.walk(n.state).has(w.start.player))
+        return run.win(tree.path(n.id));
+    } else {
+      if (w.solved(n.state.boxes)) return run.win(tree.path(n.id));
+      if (target && n.state.boxes.every((p) => policy.target[p])) {
+        const route = validated(w, [...tree.path(n.id), ...target.actions]);
+        if (route) return run.end('solved', route);
+      }
+    }
+    const joined = t.onStore?.(tree, n);
+    if (joined) {
+      const route = validated(w, joined);
+      if (route) {
+        run.count('perimeter');
+        return run.end('solved', route);
+      }
+    }
+    if (run.inbox(pull).size)
+      return run.meet(pull, canonicalKey(n.state.boxes, n.state.player), () => tree.path(n.id));
+  };
+  for (const player of roots) {
+    if (pull && t.end !== undefined && !w.walk({ boxes: w.goals, player }).has(t.end)) continue;
+    const root = tree.root({ boxes: initial.boxes, player });
+    if (root) {
+      const solved = complete(root);
+      if (solved) return solved;
+    }
+  }
+  let published = -1;
+  function offer() {
+    const n = tree.best;
+    if (n && n.id !== published) {
+      const route = tree.path(n.id);
+      run.offer(pull, canonicalKey(n.state.boxes, n.state.player), route, true);
+      t.onBest?.({ state: n.state, actions: route });
+      published = n.id;
+    }
+  }
+  try {
+    for (;;) {
+      const stop = run.stop();
+      if (stop) {
+        offer();
+        return run.end(stop);
+      }
+      if (run.due(128)) {
+        const requested = t.onTick?.(tree);
+        if (requested) {
+          offer();
+          return run.end(requested);
+        }
+        if (!cfg['no-meet']) offer();
+        const end = yield* run.checkpoint(measure(), Math.max(1048576, w.goals.length * 262144));
+        if (end) {
+          offer();
+          return run.end(end);
+        }
+        for (const key of run.inbox(pull).keys()) {
+          const match = tree.seen.get(key);
+          if (match) {
+            const result = run.meet(pull, key, () => tree.path(match.id));
+            if (result) return result;
+          }
+        }
+      }
+      const choice = tree.select();
+      if (!choice) {
+        offer();
+        return run.end('exhausted');
+      }
+      const { node, move } = choice;
+      t.onStep?.(tree, node, move);
+      run.step(policy.scoreH(node.state.boxes), node.actual.packed, node.state);
+      const added = tree.apply(node, move);
+      // The selected successor has priority over candidates generated
+      // during the preceding open. Duplicates still drain the mailbox.
+      if (added) {
+        const solved = complete(added);
+        if (solved) return solved;
+      }
+      const path = t.afterApply?.(tree);
+      if (path) {
+        const joined = validated(w, path);
+        if (joined) {
+          run.count('perimeter_candidate');
+          return run.end('solved', joined);
+        }
+      }
+      if (added) tree.schedule(added);
+    }
+  } finally {
+    s.bytes = measure();
+    s.extra.cells = tree.frontier.cells.length;
+    s.extra.open_cells = tree.frontier.cells.filter((c) => c.data.length > 0).length;
+    s.extra.novel = tree.novel.count;
+    s.extra.best = tree.best?.id ?? -1;
+    for (const [k, v] of Object.entries(policy.checks.zones.stats)) s.extra['dz_' + k] = v;
+  }
+}
+
+export function pull(w: World, cfg: Resolved, t: FessTrial = {}) {
+  return fess(w, cfg, { ...t, engine: 'pull', pull: true });
+}
