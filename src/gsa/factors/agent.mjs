@@ -8,6 +8,7 @@ import {PreferenceRecall} from './preference-recall.mjs';
 import {boundaryCounts} from './domain-transfer.mjs';
 import {supportCounts} from './participant-support.mjs';
 import {participationCounts} from './participation-experiment.mjs';
+import {OpenArgument,argumentCounts} from './open-argument.mjs';
 import {CreditAgreement,agreementCounts} from './credit-agreement.mjs';
 import {placementCounts} from './placement-control.mjs';
 import {alignmentCounts} from './relative-alignment.mjs';
@@ -389,6 +390,10 @@ export function configuration(policy){
     returnChecks:!!checkpoint.returnChecks&&!cut.includes('returnchecks'),
     unitChecks:!!checkpoint.unitChecks&&!cut.includes('unitchecks'),
     partialUnits:!!checkpoint.partialUnits&&!cut.includes('partialunits'),
+    argumentStudy:!!checkpoint.argumentStudy&&!cut.includes('argumentstudy'),
+    applyArguments:!!checkpoint.applyArguments&&!cut.includes('applyarguments'),
+    expandArguments:!!checkpoint.expandArguments&&!cut.includes('expandarguments'),
+    linkArguments:!!checkpoint.linkArguments&&!cut.includes('linkarguments'),
     recallCredit:!!checkpoint.recallCredit&&!cut.includes('recallcredit'),
     applyCredit:!!checkpoint.applyCredit&&!cut.includes('applycredit'),
     checkContribution:!!checkpoint.checkContribution&&!cut.includes('checkcontribution'),
@@ -706,6 +711,8 @@ export class Reasoner{
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
+    if(options.argumentStudy)this.argument=new OpenArgument({counts:this.stats.arguments=argumentCounts(),
+      apply:options.applyArguments,early:options.expandArguments,query:options.linkArguments});
     if(options.recallCredit)this.creditAgreement=new CreditAgreement({
       counts:this.stats.creditAgreement=agreementCounts(),weights:contributions,
       confirm:options.checkContribution,apply:options.applyCredit});
@@ -808,7 +815,7 @@ export class Reasoner{
     this.semanticSearch?.boundary();
     this.recall?.boundary();this.receiver?.boundary();this.encounters?.boundary();
     this.world=episode();
-    this.prerequisites?.boundary();this.creditAgreement?.interrupt();
+    this.prerequisites?.boundary();this.creditAgreement?.interrupt();this.argument?.boundary();
     this.addresses?.boundary();
     this.meaningChoice?.boundary();
     this.recoveryWindow?.boundary();
@@ -1120,9 +1127,14 @@ export class Reasoner{
     if(!access&&(exhausted||!test&&this.access?.repeated(o,plan))){
       access=this.access?.request(b,this.initial,this.history.at(-1));
       if(!access&&exhausted)access=this.frontier?.request(b,this.initial,this.history.at(-1));
+      if(!access&&exhausted)access=this.argument?.ask(s.raw??s,menu,plan,left,c=>e.tried.has(opKey(c)),true,test||continuation);
       if(!access&&exhausted)return;
       if(access?.host)return returnTo({...access,ref,
         rationale:'a verified earlier branch still offers a new experiment',question:access.proof});
+      if(access)plan=accessPlan(e,s,menu,this.methods,this.predictor,access);
+    }
+    if(!access&&!exhausted&&this.argument){
+      access=this.argument.ask(s.raw??s,menu,plan,left,c=>e.tried.has(opKey(c)),false,test||continuation);
       if(access)plan=accessPlan(e,s,menu,this.methods,this.predictor,access);
     }
     const actualInput=(c,p)=>{
@@ -1406,7 +1418,7 @@ export class Reasoner{
       this.world.likeness?.interrupt();
       this.world.conditional?.restore();
       this.world.responseLearning?.restore();
-      this.prerequisites?.boundary();this.creditAgreement?.interrupt(true);
+      this.prerequisites?.boundary();this.creditAgreement?.interrupt(true);this.argument?.boundary(true);
       this.terminalChoice?.boundary();
       this.meaningChoice?.boundary(restored);
       this.recoveryWindow?.restore();
@@ -1465,6 +1477,7 @@ export class Reasoner{
     const event=transition(p.s,p.c,n,p.ref);
     const observedInput=p.meaning?{...p.c,d:p.meaning.pressed}:p.c;
     this.creditAgreement?.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit);
+    this.argument?.observe(p.s.raw??p.s,observedInput,o.frame_hash!==p.snapshot.hash,credit);
     if(this.prerequisites)this.prerequisites.observe(p.s.raw??p.s,observedInput,n?.raw??n,credit,
       o.state==='GAME_OVER',p.observation.available_action_refs.map(x=>Number(x.slice(6))));
     this.authority?.observe(observedInput,o.state==='NOT_FINISHED'?(n?.raw??n):undefined,credit,o.state==='GAME_OVER');

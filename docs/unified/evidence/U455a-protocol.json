@@ -1,0 +1,13 @@
+{
+  "phase": "U455",
+  "baseline": "U447z",
+  "scope": "Sealed native trials from the first frame. The pilot receives no continuation, no saved trajectory, no code, no failure report and no contributions of a professor during play. The existing U447z held-out contributions remain frozen. The new learner starts empty for each game.",
+  "question": "Can a missing operand be generated in play, at a point where the current interpretation cannot supply a productive action?",
+  "comparison": [
+    "Reproduce the baseline with a measurement of fallbacks, unresolved moves, ordinary click decisions, silence, repeated attempts and the estimated source of the offer. Replay every action.",
+    "For the conservative intervention, use the unprompted learner when there is no remaining proposal, or when at least two public actions left the frame unchanged, a local precedent exists and an ordinary click is under consideration. Respect protected experiments, undo, restart, routes and the actual public menu.",
+    "If a broader intervention is run, include the first non-response or a candidate rejected in the same visible circumstance. Compare again with the same baseline. A derived option can use the initial click as a hypothetical future input. This is a prediction of an intention only.",
+    "Count only actual trials. Separate response, later reuse and public credit. Every action is paid. Restore interrupts a chain but preserves learned evidence. No improvements with a lost level can qualify."
+  ],
+  "criteria": "All 138 games replayed from the initial state. Paired checks against the incumbent. Learner activity, click reachability or actions changed cannot be counted as additional wins."
+}
