@@ -1,0 +1,10 @@
+{
+  "phase": "U551c",
+  "question": "Are the last 24,427 unseparated pairs on the 207 historical entries identical, or did we fail to change the right circumstance?",
+  "scope": "Post-U551 extension. Compare only answers and the domain of each fixed relation on the intended integer words and exact arithmetic. No player action is assumed capable of producing these arguments. Source is the full cohort of indistinguishable pairs in U551, also report all 226.",
+  "design": [
+    "Reuse U491 separating families for all supported forms. Restore the observations on every pair separated in U551 as a positive control. For unseparated cases use the full finite tests where supported. Return unknown when the proof is unavailable. For every new prediction difference preserve a verifiable input and outputs. A difference of definedness alone never counts as two distinct comparable answers.",
+    "Add separate controls for a sum constrained along a path, phase, exchange and assignment with repeated demands. Describe the assumptions under which the family is complete. Compare every new finite family to enumerations on small cases, including zero, identity, empty results and missing values. Do not extrapolate exact integer arithmetic through a machine overflow.",
+    "Count and distinguish different laws yielding the same final measurement while spending different intermediate states. Track what has to be observed or varied to restore an informative contrast. A physical use still needs verification of controllability and of the importance of this distinction downstream."
+  ]
+}
