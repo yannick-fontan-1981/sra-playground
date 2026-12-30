@@ -18017,3 +18017,20 @@ Le bras U605f termine les 60 jeux ouverts, 400 niveaux et 10 555 commandes véri
 **Changement.** Dans `operatordenials`, la [portée d'un refus](../../src/gsa/factors/denial-scope.mjs) dépend de l'opérateur public et du rôle visible de son argument. Deux opérateurs distincts ne partagent plus un refus par leur seule appartenance à un même canal. Si l'argument n'a aucun rôle lisible, le refus reste attaché à ce seul argument. Le pilote peut encore appliquer une même opération à un autre membre reconnu de la même classe. Cette égalité provisoire de rôle peut être démentie. Le droit à une vérification de U605 reste distinct.
 
 Comparer `withoutkeepoperator` au traitement sur les quatre parcours concernés par les nouvelles suspensions, SC25 et les deux admissions ayant bénéficié de la révision U599. Contrôler les commandes et l'effet du changement avec la même mémoire. Éprouver le résultat complet sous masque si cette correction épargne les gains antérieurs. 862 tests réussis. Aucune modification de la référence.
+
+<a id="controle-u607"></a>
+### U605f–i et U607b–d · La portée d’un refus dépend de la commande
+
+**[Trois lectures des 60 admissions](evidence/U605i-intent.json.gz).** Même source `f7800fa25`, mêmes ouvertures, mémoires et budgets. Les 31 545 gestes sont vérifiés. U605h reproduit les 60 parcours de U599p. La seule perte de U605g est celle de SC25. Le gain de U605f sur U605g restaure donc un résultat déjà atteint. Les six retours hôtes de chaque bras comprennent trois annulations et trois réinitialisations.
+
+| Bras | Jeux | Niveaux | Commandes | Verdicts univoques | CPU cumulé (s) |
+|---|---:|---:|---:|---:|---:|
+| U605h · Lecture | 60 | 400 | 10 540 | 10 058 | 1 781,594 |
+| U605g · Révision immédiate | 59 | 394 | 10 450 | 9 959 | 1 854,752 |
+| U605f · Vérification autorisée | 60 | 400 | 10 555 | 10 072 | 1 938,796 |
+
+Sur U605f, 10 166 déclarations accompagnent 10 549 commandes ordinaires. 541 verdicts deviennent possibles sur des situations auparavant mixtes ou indéterminées. 15 changent de signe. Parmi les verdicts connus, le prédicteur fournit 18 pronostics dont 14 corrects et 3 fausses alertes. Le lecteur rétrospectif a raison 8 fois sur 9. La seule expérience de répétition activée est justement celle de SC25. Aucun usage ultérieur de la nouvelle distinction d'histoire n'est observé.
+
+**[Retrait de l'identité de l'opérateur](evidence/U607d-operator.json.gz).** À la source `92517798b`, le retrait reproduit U605f sur les sept admissions retenues. Sur 40 substitutions, quatre étendent un refus entre opérateurs différents. Deux gardent la même commande. Les deux autres ajoutent six gestes sur SS07 et neuf sur SS10. La correction conserve les 36 substitutions entre arguments distincts d'une même opération. Les sept parcours reviennent à U599p, de 2 179 à 2 164 commandes, toujours 50/50 niveaux, 4 343 commandes rejouées. Temps CPU cumulés de 350,844 puis 380,953 s sur ces exécutions. Il n'y a pas d'amélioration de score ou de vitesse établie. Le contrôle sous masque est une question séparée.
+
+**Vérification.** Après les trois rejeux de U605f/g/h, lancer `node scripts/unified/intent-comparison.mjs <racine> <preuve.json.gz> full`. Après les deux de U607b/c, lancer `node scripts/unified/operator-comparison.mjs <racine> <preuve.json.gz>`. Les [18 tests ciblés](../../tests/unified/operator-comparison.test.mjs) comprennent la concordance des parcours avec et sans maintien de l'opérateur.
