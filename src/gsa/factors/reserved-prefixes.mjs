@@ -10,7 +10,10 @@ export function reservePrefixes(domains,coord,x,y,{prefer=true}={}){
   if(new Set(sites).size!==sites.length||sites.length>128||
     ![...x,...y].every(n=>Number.isSafeInteger(n)&&n>=0))return;
   const links=new Map(sites.map(i=>[i,coord(i)]));
-  for(const [a,b] of links.values())if(x[a]==null||y[b]==null)return;
+  for(const pair of links.values()){
+    if(!Array.isArray(pair)||pair.length!==2||!pair.every(Number.isInteger)||
+      x[pair[0]]==null||y[pair[1]]==null)return;
+  }
   if(domains.some((row,k)=>row.some((t,j)=>t.end!==t.prefix.length||
     j>0&&row[j-1].end>=t.end||t.prefix.some((i,m)=>paths[k][m]!==i))))return;
 

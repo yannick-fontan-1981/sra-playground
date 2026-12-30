@@ -61,7 +61,9 @@ export function tour({edges,start,goal,required=[],limit=edges.length,budget=800
     }
     const options=edges[i].filter(e=>!seen.has(e.to)&&(!need.length||e.to===need[0])&&(!inferred||inferred.options.includes(e.to)));
     let ranked=edges;
-    if(audit&&options.length>1){
+    // A projection is optional. Once its own allowance is spent the
+    // original search continues, without classifying the residual.
+    if(audit&&options.length>1&&audit.checks<1024){
       const proof=reserveRoute(edges,i,goal,all);
       if(proof){
         audit.checks++;

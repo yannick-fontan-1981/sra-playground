@@ -1,3 +1,4 @@
+import { verifyContinuation } from '../verified-continuation.ts';
 import { finish, type Report } from '../search-coordinator.ts';
 import type { PushSpace } from '../push-portfolio.ts';
 import type { State } from '../push-step.ts';
@@ -116,11 +117,9 @@ export async function searchObserved(
   const result = await searchGraph(observeGraph(scene, start), remaining, options);
   if (!result || 'deadlock' in result) return result;
   // A valid graph route must also execute under the public transition API.
-  let s = start;
-  for (const id of result.moves) {
+  const proof = verifyContinuation(start, result.moves, remaining, (s, id) => {
     const next = scene.step(s, id);
-    if (next === s || scene.solved(s)) return;
-    s = next;
-  }
-  if (scene.solved(s)) return result;
+    return next === s ? undefined : next;
+  }, (s) => scene.solved(s));
+  if (proof) return result;
 }

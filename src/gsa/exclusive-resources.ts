@@ -8,13 +8,15 @@ type Domains = readonly (readonly number[])[];
  * Column labels are compact indices, not positions. */
 export function match(choices: Domains, columns: number) {
   if (!Number.isSafeInteger(columns) || columns < 0) throw RangeError('Invalid resource count');
+  for (const row of choices)
+    for (const j of row)
+      if (!Number.isInteger(j) || j < 0 || j >= columns) throw RangeError('Unknown resource');
   const rowOf = new Int32Array(columns).fill(-1),
     slotOf = new Int32Array(choices.length).fill(-1);
   const seen = new Uint32Array(columns);
   let size = 0;
   function assign(i: number, stamp: number): boolean {
     for (const j of choices[i]!) {
-      if (!Number.isInteger(j) || j < 0 || j >= columns) throw RangeError('Unknown resource');
       if (seen[j] === stamp) continue;
       seen[j] = stamp;
       const other = rowOf[j]!;
@@ -48,6 +50,7 @@ export function reserve(choices: Domains, count: number) {
   const { slotOf, rowOf, size, witness } = match(choices, count);
   const exact = size === choices.length;
   const possible = new Map<number, Uint8Array>();
+  let incoming: number[][] | undefined;
   function residual(row: number, col: number) {
     const rest = choices.filter((_, i) => i !== row).map((a) => a.filter((c) => c !== col));
     return match(rest, count);
@@ -66,10 +69,14 @@ export function reserve(choices: Domains, count: number) {
       if (count > choices.length)
         for (let j = 0; j < count; j++) if (rowOf[j] === -1) q.push(j);
       for (const j of q) seen[j] = 1;
+      if (!incoming) {
+        incoming = Array.from({ length: count }, () => []);
+        for (let j = 0; j < choices.length; j++)
+          for (const k of choices[j]!) incoming[k]!.push(slotOf[j]!);
+      }
       for (const c of q)
-        for (let j = 0; j < choices.length; j++) {
-          const linked = slotOf[j]!;
-          if (!seen[linked] && choices[j]!.includes(c)) {
+        for (const linked of incoming[c]!) {
+          if (!seen[linked]) {
             seen[linked] = 1;
             q.push(linked);
           }

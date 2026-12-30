@@ -1,5 +1,6 @@
 // Hypotheses of completed distributions. One state transition and one
 // cost model apply whether the objective is grouping or assignment.
+import {retain,continueDistribution,advanceDistribution} from './confirmed-distribution.mjs';
 import {compose,transfer,complete,identity,lifting} from './allocation.mjs';
 import {chronology} from './timing.mjs';
 import {imprint,inferReferences,previews} from './references.mjs';
@@ -122,7 +123,7 @@ function nominate(spec,places,focus,left,verify,patterns,estimate,scope,stock,co
   if(path.length>left)return;
   const phase=trail.moves.length?(focus==null?'select':'apply'):'confirm';
   const [from,to]=trail.moves[0]??[];
-  return {phase,path,from,to,...recipientsProof&&{recipientsProof},object:from!=null?places[from].at(-1):undefined,expanded:trail.expanded??0,cut:trail.cut??false,subdivision:trail.subdivision,
+  return {phase,path,moves:trail.moves,from,to,...recipientsProof&&{recipientsProof},object:from!=null?places[from].at(-1):undefined,expanded:trail.expanded??0,cut:trail.cut??false,subdivision:trail.subdivision,
     ...residual&&{residual:{projection:residual.projection,observed:residual.observed,
       remaining:residual.remaining,next:residual.moves.length?stock.expect(from,to):null}},
     ...(budgeted&&{pricing:{paid:budgeted.paid,procedure:budgeted.spent,upper:budgeted.upper,
@@ -183,7 +184,9 @@ export class Commitments{
     const h=this.current;
     if(!h)return;
     const {spec,places,focus}=h;
-    const v=nominate(spec,places,focus,left,menu.includes(5),patterns,this.options.liftTests,this.options.scopeTests,h.stock,this.options.reservations);
+    const resume=this.options.continueDistribution&&!h.stock&&spec.precedence;
+    const v=(resume&&continueDistribution(spec,places,focus,left,menu.includes(5),h.saved))||
+      nominate(spec,places,focus,left,menu.includes(5),patterns,this.options.liftTests,this.options.scopeTests,h.stock,this.options.reservations);
     if(!v){this.abandon();return}
     const phase=v.phase;
     if(phase==='apply'&&!q?.mark){this.abandon();return}
@@ -191,10 +194,14 @@ export class Commitments{
     const command=Array.isArray(target)?{d:6,p:target}:{d:target};
     const t=terms(scene,command.p??spec.sites.at(-1).p);
     if(!t.length){this.abandon();return}
+    if(resume&&!v.continuation){
+      h.saved=retain(spec,places,focus,v.moves);
+      if(h.saved)h.saved.origin=scene.observation;
+    }
     const prior=h.observed+Number(!!h.spec.explanation);
     const predicted=prior/(prior+1);
     const application={phase,from:v.from,to:v.to,object:v.object,proposal:h.claim,
-      ...v.recipientsProof&&{recipients:v.recipientsProof},
+      ...v.recipientsProof&&{recipients:v.recipientsProof},...v.continuation&&{continuation:v.continuation},
       ledger:identity(places),observed:h.observed,...v.residual&&{residual:v.residual},...v.pricing&&{pricing:v.pricing},...v.subdivision&&{subdivision:v.subdivision}};
     plans.push({command,terms:t,relation:'distribute',route:v.path,allocation:application,
       expanded:v.expanded,cut:v.cut,utility:1+predicted});
@@ -287,6 +294,7 @@ export class Commitments{
       }
     }else this.confirmed=false;
     const result={phase:t.phase,confirmed:this.confirmed,complete:complete(h.spec,h.places),...witness&&{witness}};
+    if(h.saved)h.saved=advanceDistribution(h.saved,t.phase,this.confirmed,h.places);
     if(!this.confirmed)this.abandon();
     return result;
   }
