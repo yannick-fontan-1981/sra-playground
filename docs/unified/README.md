@@ -13784,3 +13784,16 @@ Le [planificateur](../../src/gsa/factors/precondition-search.mjs) applique le m�
 La première [liaison à la perception](../../src/gsa/factors/intervention-field.mjs) utilise un déplacement effectivement mesuré, un autre objet de forme compatible et un groupe d’entrées reliées à une zone par des motifs colorés. Les rôles sont provisoires. L’uniformité du support, la correspondance des axes et la réversibilité des transformations sont des hypothèses restrictives. [Douze configurations synthétiques](../../tests/unified/intervention-field.test.mjs) varient échelle, orientation et palette. Le pilote [propose une expérience](../../src/gsa/factors/prerequisites.mjs), mesure les changements d’accès et les réutilise comme préconditions de mouvements. À chaque retour il vérifie le déplacement ou l’effet prévu. Le calcul peut reprendre une commande classée loin derrière le choix initial. Le lien inscrit dans le graphe reste une attente. La vérification d’un effet observé ne suffit pas à l’attribuer causalement.
 
 450 tests ciblés passent. Comparer sur une seule version du code le socle, les essais seuls, la planification seule et les deux ensemble avec [le contrôle des prévisions](../../scripts/unified/open-prerequisites.mjs). Les mesures sur le cas ouvert ne décident pas du remplacement du pilote.
+
+### U424e · Une coopération indispensable pour franchir le premier niveau dans cet essai
+
+[Quatre essais et quatre rejeux natifs](evidence/U424e-prerequisite.json) sur la source 6829c1d35, même empreinte du code, même première observation et mêmes budgets. Chaque pilote est neuf et autonome. DC22 reste un cas de développement exposé.
+
+|Découverte active|Composition des conditions|Niveaux|Gestes au premier niveau|
+|---|---|---:|---:|
+|Non|Non|0/6|27|
+|Oui|Non|0/6|27|
+|Non|Oui|0/6|27|
+|Oui|Oui|1/6|26|
+
+L’essai seul découvre deux changements de conditions, tous deux réels. La composition seule n’obtient aucune matière à composer. Ensemble, après ses cinq premiers gestes, le pilote prévoit les **21 suivants**, dont trois interventions sur l’environnement. L’empreinte de cette première prévision est identique à celle de la totalité de la suite effective. Le niveau est franchi au geste 26. Au deuxième niveau, deux essais sans plan final, arrêt après 53 gestes. Rejeu de 79 gestes. Interaction de +1 niveau sur cet exemple, zéro nouveau jeu. Le choix des hypothèses ayant bénéficié de la comparaison avec le professeur, seule la résolution en exécution est autonome.
