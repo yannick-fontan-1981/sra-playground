@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {render,aggregate,insert} from '../../scripts/unified/archetype-progress.mjs';
+import {read} from '../../scripts/unified/harness.mjs';
+import {review} from '../../scripts/unified/admission-comparison.mjs';
+
+const get=s=>read('docs/unified/evidence/'+s);
+test('The overview consumes authenticated aggregate counts without a failure list',()=>{
+  const v=get('U587z-verdict.json'),anchor=get('U447z-verdict.json');
+  const t=aggregate(v,anchor);
+  assert.equal(t.eligible,0);
+  assert.deepEqual(t.levels,[0,0]);
+  assert.throws(()=>aggregate({...v,replay:[]},anchor));
+  assert.throws(()=>aggregate({...v,baseline:{...v.baseline,gains:1}},anchor));
+  assert.throws(()=>aggregate({...v,examined:137},anchor));
+  assert.throws(()=>aggregate({...v,code:{...v.code,literalMatches:['leak']}},anchor));
+  assert.throws(()=>aggregate(v,{...anchor,trajectory:'substitute'}));
+});
+test('Progress can be regenerated without overwriting history or duplicating a cohort',()=>{
+  const tags=['U587w','U587x','U587y','U587z'];
+  const summary=render(tags);
+  assert.match(summary,/62\/138/);
+  assert.match(summary,/455\/931/);
+  assert.match(summary,/0\/10/);
+  assert.throws(()=>render([...tags,tags[0]]));
+  assert.throws(()=>render(['../input']));
+  const historical='[Priorité U427 · Enrichir]\nConserver cet historique.';
+  const doc=insert('A\n'+historical,summary);
+  assert(doc.endsWith(historical));
+  assert.equal(insert(doc,summary),doc);
+  assert.throws(()=>insert(doc+summary,summary));
+});
+test('Different admissions and unverified counts are refused',()=>{
+  const a=get('U592t-admitted.json.gz');
+  review(a);
+  a.trials.at(-1).counts.meaningAssignment.active++;
+  assert.throws(()=>review(a));
+  const b=get('U592t-admitted.json.gz');
+  b.trials[0].results.pop();
+  assert.throws(()=>review(b));
+});

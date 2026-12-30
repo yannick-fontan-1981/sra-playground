@@ -2,6 +2,32 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
+<!-- unified-progress -->
+<a id="avancement"></a>
+## Avancement du chantier par archétypes
+
+**Dernière évaluation vérifiée U587z** · 62/138 jeux, 455/931 niveaux, 16 493 commandes dont 27 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+
+| Lot | Preuve acquise | Question encore ouverte |
+|---|---|---|
+| [1. Modèles et principes](#filiation-u576) | 226 modèles et 226 principes recensés, 14 questions. Sur les 207 couples historiques, les fonctions de 86 modèles et 82 principes sont aussi appelées ailleurs dans le groupe étudié. | Pour 41 des 131 couples à fonctions distinctes et propres, les deux sont appelées sur le jeu source et ensemble dans un autre. Quelle décision dépend des deux ? |
+| [2. Sous-objectif et reprise](#comparaison-u575) | M0R0, diagnostic ouvert, finit 6/6 en 198 gestes au lieu de 202. Sur le panel, la reprise économise 48 gestes. | Réussir un univers inédit grâce au sous-objectif. |
+| [3. Anticipation](#controle-u574) | 12/16 situations construites réservées réussies, 8 sans lecture, 4 en imposant une utilité immédiate. | 4 situations restent ouvertes. Le bénéfice indépendant en jeu reste à mesurer. |
+| [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent 26 gestes sur deux admissions. | Retrouver les variables quand aucun organe ne dispose du même code de couleurs. |
+| [5. Révision des méthodes](#signes-u593) | Le moteur peut reconnaître une remise à zéro implicite et écarter la dernière mesure incertaine. | Vérifier les changements de contexte et les interactions avec les autres compétences. |
+| [6. Extension et coopération](#interaction-ht-u587) | HT intégré, 66 068 gestes contrôlés sur quatre passages. Interaction sur les niveaux de 0. | Dans [U592s](#admissions-u592), 0 appel au calcul des affectations sur les 60 admissions intactes. Distinguer apprentissage et autorisation de décider. |
+
+| Essai masqué | Jeux | Niveaux | Gains / pertes de jeux | Gains / pertes de niveaux | Gestes | CPU observé en s | Nouvelles réussites éligibles |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [U587w](evidence/U587w-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 541 | 2 664,316 | 0 |
+| [U587x](evidence/U587x-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 541 | 2 753,449 | 0 |
+| [U587y](evidence/U587y-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 2 858,766 | 0 |
+| [U587z](evidence/U587z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 3 555,533 | 0 |
+
+Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
+
+<!-- /unified-progress -->
+
 [Priorité U427 · Enrichir les moyens d’une action](#enrichir-les-moyens) · [Plan U382–U391 · Reconnaître une variante](#transfert-par-branches)
 
 <!-- codex-questions -->
@@ -17455,3 +17481,14 @@ Vérification des résultats publiés par `node scripts/unified/assignment-effec
 **Attribution.** Les quatre empreintes de scores sont identiques jeu par jeu. Aucune progression ni perte de niveau, aucune entrée recevable dans les dix recherchées. Chacun des six couples de conditions diffère en trajectoire. Retirer le transport change donc bien des décisions, même avec reprise active. À l'échelle du panel, l'économie de 48 gestes appartient à la reprise seule. L'interaction entre les deux facteurs vaut zéro sur les scores, le nombre de commandes et les deux types de retour. Les réductions de recherche observées dans HT sur des problèmes particuliers restent des observations locales. Aucun effet positif conjoint démontré sur la résolution.
 
 **Coût et décision.** Le CPU mesuré varie de +3,3 % pour HT seul à +33,5 % pour la combinaison par rapport au témoin. Chaque condition n'a été chronométrée qu'une fois avec d'autres tâches en parallèle. Ces chiffres justifient un contrôle de coût avant promotion, sans permettre d'attribuer une pénalité stable au transport. La fusion [f85645875](https://github.com/yannick-fontan-1981/sra-playground/commit/f856458754670cec1c94281458dddabc7337cd09) reste sur `feat/gsa-world-models`. Aucune activation par défaut. Recalcul par `node scripts/unified/crossed-transport.mjs`. La suite confronte l'apport des réservations à une affectation de rôles inventée en jeu [U592](#affectations-u592) puis à l'absence d'un vocabulaire visuel commun [U593](#signes-u593).
+
+<a id="admissions-u592"></a>
+### U591n, U592s–t et U594a · Suivre l'usage réel sur les admissions intactes
+
+[Suivi des six lots](#avancement) · [Comparaison sur les admissions](evidence/U592t-admitted.json.gz) · [Vérificateur des trois passages](../../scripts/unified/admission-comparison.mjs) · [Calcul du tableau](../../scripts/unified/archetype-progress.mjs).
+
+Les trois éditions U578d, U591n et U592s terminent les 60 jeux de développement et leurs 400 niveaux en 10 557 gestes chacune, dont trois annulations et trois réinitialisations. Contrôle de 31 671 gestes au total, dont 21 114 pour les deux nouveaux passages. Les départs, limites et souvenirs sont les mêmes par jeu. La seule variation de parcours entre U578d et U591n concerne THER. Les trajectoires de U591n et U592s sont identiques. Ces éditions proviennent de révisions différentes. Les attributions causales reposent sur les comparaisons contrôlées, notamment [U587](#interaction-ht-u587).
+
+**Absence d'usage sur les réussites intactes.** Le raisonnement sur les obligations concurrentes compteur `jointPurpose` enregistre 7 482 passages où un choix protégé ou une commande déjà structurée écarte la proposition, et zéro ouverture d'enquête. Le calcul d'affectation `meaningAssignment` ne reçoit aucun appel. Le système sait donc récupérer certaines situations perturbées, mais la valeur d'apprendre pendant une action décidée ailleurs reste à isoler sur ces parcours.
+
+**À chaque point de reprise**, présenter les six lots et les variations réelles, y compris les résultats nuls, séparer jeux et niveaux, donner les coûts et le nombre de réussites indépendantes recevables. Signaler la prochaine expérience qui départagera deux interprétations. Pour vérifier, lancer `node scripts/unified/admission-comparison.mjs`, puis `node scripts/unified/archetype-progress.mjs --check U587w U587x U587y U587z` sur cette version. Pour actualiser le suivi, passer à `--write` avec les étiquettes des verdicts effectivement vérifiés. La commande ne consulte aucun jeu masqué individuellement.
