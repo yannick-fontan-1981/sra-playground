@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { World } from '../src/gsa/transport/world.ts';
+import { Walk, World } from '../src/gsa/transport/world.ts';
 import { readGrid } from '../src/gsa/transport/collection.ts';
-import { deletionCounts, branchRegions } from '../src/gsa/transport/articulation.ts';
+import { deletionCounts, branchRegions, SiteCuts } from '../src/gsa/transport/articulation.ts';
+import { Extractions } from '../src/gsa/transport/extraction.ts';
 import { Rooms, regions } from '../src/gsa/transport/rooms.ts';
 import { Plan, EventOrder } from '../src/gsa/transport/placement.ts';
 import { rankPrefix } from '../src/gsa/transport/features.ts';
@@ -53,6 +54,43 @@ test('Deletion counts agree with a fresh flood, including isolated ignored fragm
         }
     }
 });
+test('Every port after a deletion keeps the exact anchor and the order of extraction paths', () => {
+  const roll = samples();
+  for (const w of [hall, loop]) {
+    const cuts = new SiteCuts(w),
+      scan = new Walk(w),
+      routes = new Extractions(w);
+    for (let trial = 0; trial < 48; trial++) {
+      const fixed = w.mask(w.cells.filter(() => roll(5) === 1));
+      cuts.measure(fixed);
+      assert.equal(cuts.components, regions(w, fixed));
+      for (const b of w.cells) {
+        if (fixed[b]) continue;
+        assert.equal(cuts.anchors[b], scan.visit(b, fixed).anchor);
+        fixed[b] = 1;
+        assert.equal(cuts.regions[b], regions(w, fixed));
+        for (let i = 0; i < w.degree; i++) {
+          const at = w.next(b, i);
+          assert.equal(cuts.sides[b * w.degree + i], scan.visit(at, fixed).anchor);
+        }
+        fixed[b] = 0;
+      }
+      const free = w.cells.filter((p) => !fixed[p]);
+      const from = free[0],
+        player = free[1];
+      if (player === undefined) continue;
+      const state = { player, boxes: [from, ...w.cells.filter((p) => fixed[p])] };
+      const original = Array.from(routes.moves(state, from), (m) => [m.to, m.player, routes.path(m.last)]);
+      const indexed = Array.from(routes.placements(from, w.walk(state).anchor, cuts), (m) => [
+        m.to,
+        m.player,
+        routes.path(m.last),
+      ]);
+      assert.deepEqual(indexed, original);
+    }
+  }
+});
+
 test('Moving endpoints preserve doorway counts, plan progress and event credit', () => {
   const roll = samples();
   const rooms = new Rooms(hall);
