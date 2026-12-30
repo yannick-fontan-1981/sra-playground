@@ -1,3 +1,6 @@
+import { readStates, formatSteps } from './event-replay.ts';
+import type { Diagnosis } from './path-diagnostic.ts';
+import { knownPath } from './known-path.ts';
 import type { State } from '../push-step.ts';
 import { decodeRoute, encodeRoute } from './collection.ts';
 import { drawBoard, exportTargetPlan, readTargets } from './hub-io.ts';
@@ -20,6 +23,14 @@ export type Files = {
 };
 export function prepareFiles(w: World, cfg: Resolved, { read }: Pick<Files, 'read'>) {
   const data: LaneData & { seed?: number[] } = {};
+  if (cfg['fa2-replay']) data.frames = readStates(w, read(cfg['fa2-replay']));
+  if (cfg.strategy === 'pathdiag') {
+    if (!cfg['pd-sol'] || !cfg.nodes) throw Error('Path diagnosis requires -nodes and -pd-sol');
+    const commands = decodeRoute(w.problem, read(cfg['pd-sol']).trim(), w.solved(w.start.boxes));
+    if (!commands) throw Error('Invalid reference path');
+    knownPath(w, commands);
+    data.reference = commands;
+  }
   if (cfg['plan-file']) {
     data.savedPlan = JSON.parse(read(cfg['plan-file']));
     EventOrder.read(w, data.savedPlan!);
@@ -102,6 +113,17 @@ export function fileReporter(w: World, cfg: Resolved, files: Files, data: LaneDa
             Object.entries(stats)
               .map(([k, v]) => k + '=' + v)
               .join(' '),
+        );
+        break;
+      }
+      case 'fa2-replay':
+        for (const line of formatSteps(value as Parameters<typeof formatSteps>[0])) log(line);
+        break;
+      case 'pathdiag': {
+        const d = value as Diagnosis;
+        if (cfg['pd-out']) append(cfg['pd-out'], JSON.stringify(d) + '\n');
+        log(
+          `PATHDIAG ${d.level} ${d.lane} macros=${d.macros} div=${d.div_step} cause=${d.cause} detail=${d.detail} ${d.soundness ?? ''}`,
         );
         break;
       }

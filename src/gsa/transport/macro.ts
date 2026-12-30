@@ -177,7 +177,7 @@ export function* macro(w: World, cfg: Resolved, t: MacroTrial = {}): Session {
       maxNodes,
       label: alternative ? 'alternate' : 'base',
     })),
-    { next },
+    { next, finishFirstTurn: true, preferPrimary: true },
   );
   out.stats.extra.macro_alt_won = Number(!!out.route && out.stats.extra.slot === 1);
   return out;

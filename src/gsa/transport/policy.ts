@@ -41,7 +41,14 @@ export interface PlacementGuide {
   prepare?: (s: State, occ: Uint8Array, a: Analysis) => void;
 }
 export type Proposal = Pick<Choice, 'from' | 'to' | 'dir' | 'via' | 'anchor' | 'index'>;
+export interface Audit {
+  current?: number;
+  bypass?: boolean;
+  barrier?: string;
+  reject: (rule: string, from?: number, to?: number) => void;
+}
 export interface Settings {
+  audit?: Audit;
   pull?: boolean;
   connectivityFirst?: boolean;
   pf?: PullStyle;
@@ -211,13 +218,31 @@ export class TransportPolicy implements Policy {
       { cfg } = run;
     const { state } = node,
       { boxes } = state;
+    if (options.audit) options.audit.current = node.id;
     if (!this.feasible(state)) {
       run.count('assignment');
+      options.audit?.reject('assignment');
       return { parent: zero(), phase: -1, moves: [] };
     }
     const occ = w.mask(boxes),
       area = w.walk(state);
-    const barrier = f.pull ? undefined : selectBarrier(this.g, occ, area, dist, cfg, f.hf);
+    const audit = options.audit;
+    const barrier =
+      f.pull || audit?.bypass
+        ? undefined
+        : selectBarrier(
+            this.g,
+            occ,
+            area,
+            dist,
+            cfg,
+            f.hf,
+            audit
+              ? (kind) => {
+                  audit.barrier = kind;
+                }
+              : undefined,
+          );
     if (barrier) run.count('corrals');
     const counts = f.hf || f.pf ? [] : this.hot.counts(boxes);
     const { packed, phase } = this.packing(boxes, occ);
@@ -273,19 +298,26 @@ export class TransportPolicy implements Policy {
     const record = cfg['access-novelty'] && f.novelty > 0;
     const unpacked = !f.hf && !f.pf && packed < (node.history.cell[1] ?? 0);
     for (const [index, from] of boxes.entries()) {
-      if (barrier && !barrier.includes(from)) continue;
+      if (barrier && !barrier.includes(from)) {
+        audit?.reject(audit.barrier!, from);
+        continue;
+      }
       if (!cfg['transactional-open'] && run.stop(true)) break;
       for (const route of this.routes.enumerate(state, from, f.pull, dist, area, occ)) {
         const { to, dir, walk, occ: used, anchor, side, player, via } = route;
         if (!cfg['clean-perimeter'] && options.perimeter)
           options.perimeter(node, { index, from, to, dir, via, anchor });
-        if (to === from && f.hf && cfg['hf-no-return']) continue;
+        if (to === from && f.hf && cfg['hf-no-return']) {
+          audit?.reject('no-return', from, to);
+          continue;
+        }
         const child = replaced(boxes, index, to);
         const reason = f.pull
           ? checks.inverse(route, f.pf && cfg['pf-ineff'])
           : checks.forward(child, route, f.hf, this.target, options.plan?.required);
         if (reason) {
           run.count(reasons[reason]!);
+          audit?.reject(reasons[reason]!, from, to);
           continue;
         }
         run.count('generated');

@@ -11,6 +11,10 @@ export interface Slot {
 export interface SwitchPolicy {
   next?: (finished: number, live: number[], pulses: (Checkpoint<Shift> | undefined)[]) => number;
   onEnd?: (slot: number, out: Outcome) => void;
+  /** A sibling waiting to start observes cancellation at its first
+   * search turn. Its planner may issue several zero-work checkpoints. */
+  finishFirstTurn?: boolean;
+  preferPrimary?: boolean;
 }
 /** Co-operative lane sharing. Only one search executes at once, and every
  * suspended queue keeps its reservation until it is disposed. */
@@ -48,6 +52,25 @@ export function* interleave(run: Run, slots: Slot[], policy: SwitchPolicy = {}):
         open.delete(active);
         policy.onEnd?.(active, last);
         pulses[active] = undefined;
+        if (last.route && policy.finishFirstTurn) {
+          for (const i of open) {
+            if (pulses[i]) continue;
+            while (!run.trial.stopped?.() && performance.now() < run.deadline) {
+              if (distribute() > run.lease.bytes) break;
+              const pending = jobs[i]!.next();
+              if (pending.done) {
+                results[i] = pending.value;
+                pulses[i] = undefined;
+                open.delete(i);
+                policy.onEnd?.(i, pending.value);
+                break;
+              }
+              const pulse = (pulses[i] = pending.value);
+              if (pulse.expanded) break;
+              if (run.trial.lease) yield { ...pulse, stored: distribute(), expanded: last.stats.work };
+            }
+          }
+        }
         if (last.route || last.end === 'canceled') break;
       } else {
         const c = (pulses[active] = step.value);
@@ -71,6 +94,10 @@ export function* interleave(run: Run, slots: Slot[], policy: SwitchPolicy = {}):
       }
     }
     if (!last) return run.end('inapplicable');
+    if (policy.preferPrimary && !last.route && last.end !== 'canceled' && results[0]) {
+      active = 0;
+      last = results[0];
+    }
     const stats = last.stats;
     let total = 0;
     for (const [i, s] of slots.entries()) {

@@ -22,6 +22,46 @@ export interface Layout extends State {
   parent?: Layout;
   via?: Proposal;
   choices: Proposal[];
+  buffer?: Int32Array;
+}
+/** Scores and endpoints account for most of a wide planning frontier.
+ * Store an ordered list once, materializing only the active proposal.
+ * Cell IDs remain full signed words. Region and occupancy counts have
+ * already been bounded by priority(). */
+const words = 6;
+function compact(n: Layout) {
+  if (n.choices.length < 3) return;
+  const data = (n.buffer = new Int32Array(n.choices.length * words));
+  let j = 0;
+  for (const m of n.choices) {
+    data[j++] = m.from;
+    data[j++] = m.to;
+    data[j++] = m.player;
+    data[j++] = m.key[0];
+    data[j++] = (m.key[1] << 9) | (m.key[2] << 1) | Number(m.remove);
+    data[j++] = m.key[3];
+  }
+  n.choices = [];
+}
+export function countOffers(n: Layout) {
+  return n.buffer ? n.buffer.length / words : n.choices.length;
+}
+export function offerAt(n: Layout, index: number): Proposal | undefined {
+  const a = n.buffer;
+  if (!a) return n.choices[index];
+  const j = index * words;
+  if (j < 0 || j >= a.length) return;
+  const info = a[j + 4]!;
+  return {
+    from: a[j]!,
+    to: a[j + 1]!,
+    player: a[j + 2]!,
+    remove: !!(info & 1),
+    key: [a[j + 3]!, info >>> 9, (info >>> 1) & 255, a[j + 5]!],
+  };
+}
+function offerBytes(n: Layout) {
+  return n.buffer ? 112 + n.buffer.byteLength : n.choices.length * 188;
 }
 export interface BaseOptions extends Planning {
   maxBytes?: number;
@@ -109,6 +149,7 @@ export class BaseSearch {
   weighted = false;
   single = true;
   retained = 0;
+  private offerStorage = 0;
   constructor(w: World, cfg: Resolved, t: BaseOptions = {}, four = false) {
     this.marked = new Uint8Array(w.size);
     this.flood = new Walk(w);
@@ -234,11 +275,13 @@ export class BaseSearch {
     }
     this.order(n, remove, park, area, mask);
     this.retained += n.choices.length;
+    if (!this.t.onChoice) compact(n);
+    this.offerStorage += offerBytes(n);
     this.expanded++;
     this.enqueue(n);
   }
   protected enqueue(n: Layout) {
-    const m = n.choices[n.next];
+    const m = offerAt(n, n.next);
     if (!m) return;
     const key = this.single ? '*' : (this.cfg['plan4-bestpast'] ? n.past : n.key).slice(0, 3).join(',');
     let q = this.cell.get(key);
@@ -326,7 +369,7 @@ export class BaseSearch {
   }
   get bytes() {
     return (
-      this.retained * 188 +
+      this.offerStorage +
       this.visited.size * (440 + 24 * this.w.goals.length) +
       this.reach.length * this.w.size * 4
     );
@@ -349,12 +392,14 @@ export class BaseSearch {
         break;
       }
       const weight = this.weighted ? n.weight + Number(n.next >= n.preferred) : 0;
-      const m = n.choices[n.next++]!;
+      const m = offerAt(n, n.next++)!;
       this.t.onChoice?.(n, m);
       this.enqueue(n);
-      if (n.next >= n.choices.length) {
-        this.retained -= n.choices.length;
+      if (n.next >= countOffers(n)) {
+        this.retained -= countOffers(n);
+        this.offerStorage -= offerBytes(n);
         n.choices = [];
+        n.buffer = undefined;
       }
       if (this.reject(n, m)) continue;
       const free = m.remove ? n.free.filter((i) => i !== this.baseAt[m.to]) : n.free;
