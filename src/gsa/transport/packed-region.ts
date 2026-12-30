@@ -1,3 +1,4 @@
+import type { RowReach } from './row-reach.ts';
 import type { World } from './world.ts';
 
 /** Dense 2-word flood for small arbitrary graphs. Site ids in the public
@@ -76,23 +77,26 @@ export class PackedRegion {
 
 /** Reusable search arena. An integer code is used only when all ids,
  * including the side, fit exactly in a JavaScript integer. */
-export class PackedProbe {
-  readonly area: PackedRegion;
+class ProbeQueue {
+  private readonly index: Int32Array;
+  private readonly size: number;
   private readonly table = new Float64Array(4096);
   private readonly stamp = new Uint32Array(4096);
-  private readonly players = new Int32Array(1024);
-  private readonly cells = new Int32Array(8192);
-  private readonly depth = new Uint16Array(1024);
-  private readonly child = new Int32Array(8);
+  protected readonly players = new Int32Array(1024);
+  protected readonly cells = new Int32Array(8192);
+  protected readonly depth = new Uint16Array(1024);
+  protected readonly child = new Int32Array(8);
   private epoch = 0;
-  private n = 0;
-  private stored = 0;
+  protected n = 0;
+  protected stored = 0;
   constructor(w: World) {
-    this.area = new PackedRegion(w);
+    this.size = w.cells.length;
+    this.index = new Int32Array(w.size).fill(-1);
+    w.cells.forEach((p, i) => (this.index[p] = i));
   }
   get bytes() {
     return (
-      this.area.bytes +
+      this.index.byteLength +
       this.table.byteLength +
       this.stamp.byteLength +
       this.players.byteLength +
@@ -101,10 +105,10 @@ export class PackedProbe {
       this.child.byteLength
     );
   }
-  private remember(player: number, depth: number) {
-    const { index, cells } = this.area;
+  protected remember(player: number, depth: number) {
+    const { index, size } = this;
     let code = index[player]!;
-    for (let j = 0; j < this.n; j++) code = code * cells.length + index[this.child[j]!]!;
+    for (let j = 0; j < this.n; j++) code = code * size + index[this.child[j]!]!;
     const low = code | 0,
       high = Math.floor(code / 4294967296);
     let i = Math.imul(low ^ high ^ (low >>> 16), 0x7feb352d) >>> 20;
@@ -126,9 +130,7 @@ export class PackedProbe {
       states.add(this.cells.subarray(i * 8, i * 8 + this.n).join(',') + '/' + this.players[i]!);
     return states;
   }
-  // Negative is exhaustive failure, zero is inconclusive. The root has
-  // already been normalized and tested for completion.
-  test(boxes: number[], anchor: number, dist: Int32Array, cap: number) {
+  protected reset(boxes: number[], anchor: number) {
     this.epoch = (this.epoch + 1) >>> 0;
     if (!this.epoch) {
       this.stamp.fill(0);
@@ -136,11 +138,41 @@ export class PackedProbe {
     }
     this.n = boxes.length;
     this.stored = 0;
-    const n = this.n,
-      { area, child, cells } = this;
-    const { w, bitLo, bitHi } = area;
-    child.set(boxes);
+    this.child.set(boxes);
     this.remember(anchor, 0);
+  }
+  protected move(offset: number, i: number, q: number) {
+    const { cells, child, n } = this;
+    let out = 0,
+      inserted = false;
+    for (let j = 0; j < n; j++) {
+      if (i === j) continue;
+      const b = cells[offset + j]!;
+      if (!inserted && q < b) {
+        child[out++] = q;
+        inserted = true;
+      }
+      child[out++] = b;
+    }
+    if (!inserted) child[out] = q;
+  }
+}
+
+export class PackedProbe extends ProbeQueue {
+  readonly area: PackedRegion;
+  constructor(w: World) {
+    super(w);
+    this.area = new PackedRegion(w);
+  }
+  override get bytes() {
+    return super.bytes + this.area.bytes;
+  }
+  // Negative is exhaustive failure, zero is inconclusive. The root has
+  // already been normalized and tested for completion.
+  test(boxes: number[], anchor: number, dist: Int32Array, cap: number) {
+    this.reset(boxes, anchor);
+    const { n, area, cells } = this;
+    const { w, bitLo, bitHi } = area;
     for (let head = 0; head < this.stored; head++) {
       if (this.stored > cap) return 0;
       const offset = head * 8,
@@ -166,19 +198,57 @@ export class PackedProbe {
           if (remaining === 1 && !w.goal[p] && w.goal[q]) return depth;
           if (this.stored > cap) continue;
           const player = area.flood(p, l ^ bitLo[p]! ^ bitLo[q]!, h ^ bitHi[p]! ^ bitHi[q]!);
-          let out = 0,
-            inserted = false;
-          for (let j = 0; j < n; j++) {
-            if (i === j) continue;
-            const b = cells[offset + j]!;
-            if (!inserted && q < b) {
-              child[out++] = q;
-              inserted = true;
-            }
-            child[out++] = b;
-          }
-          if (!inserted) child[out] = q;
+          this.move(offset, i, q);
           this.remember(player, depth);
+        }
+      }
+    }
+    return -1;
+  }
+}
+
+/** Row floods keep the parent supports in a small mask while children
+ * normalize their own sides. No state object or string key per edge. */
+export class RowProbe extends ProbeQueue {
+  private readonly rows: RowReach;
+  private readonly w: World;
+  private readonly support = new Uint8Array(8);
+  constructor(w: World, rows: RowReach) {
+    super(w);
+    this.rows = rows;
+    this.w = w;
+  }
+  override get bytes() {
+    return super.bytes + this.rows.bytes + this.support.byteLength;
+  }
+  test(boxes: number[], anchor: number, dist: Int32Array, cap: number) {
+    this.reset(boxes, anchor);
+    const { n, w, rows, support, cells } = this,
+      child = this.child.subarray(0, n);
+    for (let head = 0; head < this.stored; head++) {
+      if (this.stored > cap) return 0;
+      const offset = head * 8,
+        depth = this.depth[head]! + 1;
+      rows.normalize(this.players[head]!, cells, undefined, offset, n);
+      let remaining = n;
+      for (let i = 0; i < n; i++) {
+        const p = cells[offset + i]!;
+        remaining -= w.goal[p]!;
+        let mask = 0;
+        for (let d = 0; d < w.degree; d++) {
+          const t = w.next(p, d);
+          if (t >= 0 && dist[t]! >= 0 && rows.freeAt(t) && rows.has(w.back(p, d))) mask |= 1 << d;
+        }
+        support[i] = mask;
+      }
+      for (let i = 0; i < n; i++) {
+        const p = cells[offset + i]!;
+        for (let bits = support[i]!; bits; bits &= bits - 1) {
+          const q = w.next(p, 31 - Math.clz32(bits & -bits));
+          if (remaining === 1 && !w.goal[p] && w.goal[q]) return depth;
+          if (this.stored > cap) continue;
+          this.move(offset, i, q);
+          this.remember(rows.normalize(p, child), depth);
         }
       }
     }

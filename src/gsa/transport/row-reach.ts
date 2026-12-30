@@ -110,9 +110,18 @@ export class RowReach implements Region {
   }
   /** Inverse search knows the occupied sites, so it need not clear or
    * rebuild a per-vertex mask just to obtain the operator component. */
-  normalize(player: number, boxes: readonly number[], permanent?: readonly number[]) {
+  normalize(
+    player: number,
+    boxes: ArrayLike<number>,
+    permanent?: readonly number[],
+    offset = 0,
+    count = boxes.length - offset,
+  ) {
     this.free.set(this.usable);
-    for (const p of boxes) this.free[this.word[p]!] = this.free[this.word[p]!]! & ~this.bit[p]!;
+    for (let i = offset; i < offset + count; i++) {
+      const p = boxes[i]!;
+      this.free[this.word[p]!] = this.free[this.word[p]!]! & ~this.bit[p]!;
+    }
     if (permanent)
       for (const p of permanent) this.free[this.word[p]!] = this.free[this.word[p]!]! & ~this.bit[p]!;
     this.previous = -1;
@@ -130,6 +139,9 @@ export class RowReach implements Region {
     this.anchor = -1;
     this.reference = undefined;
     this.bound = undefined;
+  }
+  freeAt(site: number) {
+    return !!(this.free[this.word[site]!]! & this.bit[site]!);
   }
   has(site: number) {
     return this.anchor >= 0 && !!(this.reached[this.word[site]!]! & this.bit[site]!);
