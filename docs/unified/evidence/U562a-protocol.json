@@ -1,0 +1,9 @@
+{
+  "phase": "U562",
+  "scope": "Follow-up on all 72 delayed responses of U560 in 13 previously admitted worlds, excluding diagnostic and masked outcomes. The first changed response is known only by the examiner from the earlier comparison. This is a causal timing experiment under a fixed continuation, not prospective autonomous play.",
+  "question": "Is the first later change of a stationary witness the actual deadline for preparing its prerequisite?",
+  "design": [
+    "Keep the original choice of A and the entire later command sequence up to public credit. Starting at the same prefix, move A successively just after the first movement, after each following movement up to and including the first changed response found under omission. Execute all 329 candidate positions (verify the total from the data). In particular compare the two adjacent positions immediately before and after the first observed difference. Protect gesture count. At each prefix verify agreement with the omission where the actions are identical and verify each undo or rebuild before continuing. Stop at credit, terminal state, unavailable command or exhausted budget. Treat a premature credit separately if A has not yet run.",
+    "Compare success, damage, reversals and ties for the adjacent slots. Ask whether the entire sequence of slots succeeds up to that deadline and fails at the deadline, whether some earlier delays were already damaging, whether the final delay still allows success, and whether a later position redeems an earlier failure. The common endpoint or late witness alone need not be a necessary condition. Repeat on the subset where immediate directions agreed for all earliest changed witnesses. Preserve the observed gesture, replay and computation costs. No branch assumes an engine state which a player cannot reach."
+  ]
+}

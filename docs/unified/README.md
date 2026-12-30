@@ -16584,3 +16584,31 @@ Réserver une place sur quatre aux participants sans mouvement antérieur et com
 Les 36 sources de développement U557 fournissent cinq apprentissages séparés. Les 138 entrées d'évaluation se répartissent en 50, 25, 25, 25 et 13 cas avec respectivement 27, 30, 31, 23 et 33 sources admises. Vérification de l'empreinte de chaque arbre réentraîné et de chacune des 115 026 estimations du laboratoire. Le parent de l'expérience isole la leçon. Seuls les prédicats relationnels, les scores et les effectifs agrégés atteignent le pilote.
 
 Après une opération, le lecteur construit de nouvelles questions sur les destinataires possibles des directions communes aux deux menus. Il garde les questions ouvertes même si un autre raisonnement décide du geste. Seules les alternatives d'exploration élémentaire sans engagement peuvent être reclassées. Le surplus de réponses attendues doit payer la différence d'utilité des commandes et dégager un choix strict. Une lecture passive, le meilleur score individuel et la somme pour tous les destinataires constituent trois politiques séparées. L'activation d'une nouvelle partie après la commande ne démontre pas la nécessité de la préparation. Les 466 tests ciblés passent. Les versions sont expérimentales, sans changement de pilote par défaut.
+
+<a id="delai-de-preparation"></a>
+## U560 et U562 · Quand faut-il préparer une opération dont l'effet se verra plus tard ?
+
+[Questions avant les essais](evidence/U560a-protocol.json) · [Omission d'une opération](../../scripts/unified/omit-preparation.mjs) · [Reçus](evidence/U560b-delays.json) et [historiques](evidence/U560b-delays.json.gz) · [Suivi à deux branches](../../scripts/unified/delayed-motion.mjs) · [Mesures](evidence/U560c-delayed-motion.json) et [détail](evidence/U560c-delayed-motion.json.gz) · [Tests](../../tests/unified/delayed-motion.test.mjs)
+
+**Expérience sur les seules réussites admises.** Dans les 24 univers de U554, chaque clic ou activation A suivi d'une direction B déjà proposée donne une question. Garder le départ, omettre A et jouer toutes les autres commandes du niveau à l'identique tant qu'elles sont offertes. Le premier B reproduit dans les 737 cas mesurables les empreintes obtenues indépendamment en U554. Un parcours avec retour est exclu. Sur les 17 univers concernés, 674 suites épuisent leurs gestes prévus sans crédit, 62 s'arrêtent plus tôt et une seule gagne. Coût total de 197 058 commandes publiques dont 26 377 de comparaison et 2 842 annulations vérifiées. Il faut 618 reconstructions. La dépendance porte sur une suite précise. Une autre stratégie peut réussir.
+
+**Quand le mouvement change.** Tant que les deux branches permettent d'identifier sans interruption la même composante unique, au même endroit et de même apparence, comparer chaque déplacement avant une autre opération. Parmi 4 312 comparaisons, la première différence apparaît dès B dans 123 parcours et entre le deuxième et le vingtième déplacement dans 72 autres. Dans ces 72 cas répartis sur 13 univers, la préparation est associée à 63 mises en mouvement, huit arrêts et une réorientation. Dans 47 cas, toutes les directions communes testées immédiatement donnaient exactement le même déplacement de chaque premier témoin différé. Une autre partie peut déjà avoir réagi. Parmi les 542 parcours sans différence de ce type, 541 perdent tout de même le crédit. Une transformation, la disparition d'une partie, un changement de participant ou une différence plus tardive échappent à cette mesure.
+
+[Protocole de décalage](evidence/U562a-protocol.json) · [Exécution](../../scripts/unified/conditional-deadline.mjs) · [Mesures](evidence/U562b-deadline.json) et [détail](evidence/U562b-deadline.json.gz) · [Contrôles](../../tests/unified/conditional-deadline.test.mjs)
+
+**À quel moment est-il déjà trop tard ?** Sur les 72 cas différés, déplacer A après le premier, puis le deuxième déplacement, et ainsi de suite jusqu'au premier écart de mouvement. La longueur et le contenu du programme restent constants. Comparer les vues à coût égal après la permutation. Les 1 493 préfixes de gestes communs ont les mêmes empreintes que sous omission. Les 329 ordres testés demandent 16 177 commandes d'essai, 119 928 au total, 1 381 annulations vérifiées et 307 reconstructions.
+
+| Question posée sur les suites gagnantes | 72 parcours | Dont mouvement identique dans chaque direction au départ |
+|---|---:|---:|
+| Parcours étudiés | 72 | 47 |
+| Première perte dès le décalage d'un geste | 70 | 46 |
+| Première perte au deuxième décalage | 1 | 1 |
+| Première perte au cinquième décalage | 1 | 0 |
+| Réussite en préparant juste avant le premier écart mesuré | 0 | 0 |
+| Réussite en préparant juste après cet écart | 0 | 0 |
+| Rétablissement après un premier échec | 0 | 0 |
+| Ordres gagnants sur les positions testées | 5 / 329 | 1 / 241 |
+
+**Enseignement pour l'enrichissement.** Distinguer l'instant où on peut produire une condition, le premier geste qui en dépend et le premier effet que l'on sait mesurer. Pour chaque règle conditionnelle, composer deux ordres, calculer les possibilités préservées après chaque ordre et prolonger jusqu'à une décision différente. Les cinq décalages gagnants retrouvent la vue attendue dès que A est réinsérée. Un des cinq s'en écarte à nouveau plus tard. Aucune des 324 suites perdantes ne rejoint la vue de référence après la permutation. C'est une piste de mesure sur un ensemble sélectionné pour sa sensibilité à l'ordre. Dans un univers neuf, il faudra prévoir des suites concurrentes à partir des seuls effets appris. Le pilote ne dispose pas du trajet gagnant de l'examinateur.
+
+**Reproduction.** Pour chaque expérience, utiliser le répertoire natif admis U435 et les observations U435 et U554. Lancer `omit-preparation.mjs <admis> <laboratoire> 0 1`, puis avec `-1 1` pour vérifier et regrouper. Lancer `delayed-motion.mjs <laboratoire> --save`, puis `conditional-deadline.mjs <admis> <cache-décalages> 0 1` et la même commande avec `-1 1`. Les images restent en cache local. Les reçus publiés permettent de vérifier les comparaisons par empreinte.

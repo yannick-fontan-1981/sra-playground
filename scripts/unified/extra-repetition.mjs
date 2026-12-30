@@ -6,7 +6,7 @@ import {existsSync} from 'node:fs';
 import {digest,evidence,read,save,game,sum} from './harness.mjs';
 import {admitted} from './observed-repertoire.mjs';
 import {dispatcher} from '../hid/native.mjs';
-import {bench,signature} from './interventions.mjs';
+import {bench,signature,visible} from './interventions.mjs';
 
 const action=t=>[t.action,t.point?.x,t.point?.y].join('/');
 const valid=t=>Number.isInteger(t.action)&&t.action>0&&t.action<=6;
@@ -33,7 +33,7 @@ export function proposals(steps,results,p){
   }
   return tasks;
 }
-async function compare(state,b,row,pos,t){
+export async function compare(state,b,row,pos,t,record){
   const level=row.steps[pos].level;
   const allowance=game.get(row.code).budgets[level-1]-(pos-t.first);
   assert(allowance>=t.last-pos+1);
@@ -48,6 +48,7 @@ async function compare(state,b,row,pos,t){
     state=await b.call(cmd);
     const after=signature(state),credit=state.levelsCompleted>=level;
     history.push({k,before,after,credit,film:digest(state.frames),same:after===row.steps[k].after});
+    if(record?.(t,k))history.at(-1).observation=visible(state);
     if(credit){reason='credit';break}
     if(state.state!=='NOT_FINISHED'){reason='terminal';break}
   }
@@ -73,7 +74,7 @@ async function compare(state,b,row,pos,t){
 export async function run(row,q,p){
   return compareTasks(row,q,proposals(row.steps,q.results,p));
 }
-export async function compareTasks(row,q,tasks){
+export async function compareTasks(row,q,tasks,record=undefined){
   const items=[];
   const h=dispatcher(row.seed),b=bench(h,row);
   try{
@@ -81,7 +82,7 @@ export async function compareTasks(row,q,tasks){
     for(const [pos]of row.steps.entries()){
       const t=tasks.get(pos);
       if(t){
-        const out=await compare(state,b,row,pos,t);
+        const out=await compare(state,b,row,pos,t,record);
         items.push(out.result);state=out.state;
       }
       state=await b.advance(pos);
