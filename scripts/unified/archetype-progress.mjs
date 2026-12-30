@@ -45,7 +45,7 @@ export function render(tags){
   const opened=record('U575g-comparison.json.gz').runs.active.find(x=>x.code==='M0R0').run;
   const control=record('U571a-native.json.gz').rows.find(x=>x.code==='M0R0').run;
   const transport=record('U587z-comparison.json');
-  const unaltered=record('U592t-admitted.json.gz');
+  const unaltered=record('U594u-native.json.gz');
   review(unaltered);
   const ordinary=unaltered.trials.at(-1);
   const p=record('U592p-effects.json');
@@ -71,7 +71,7 @@ export function render(tags){
     '| [3. Anticipation](#controle-u574) | '+saved.active.solved+'/'+saved.active.situations+' situations construites réservées réussies, '+saved.noRead.solved+' sans lecture, '+saved.immediate.solved+' en imposant une utilité immédiate. | '+saved.active.open+' situations restent ouvertes. Le bénéfice indépendant en jeu reste à mesurer. |',
     '| [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent '+diff+' gestes sur deux admissions. | Sur chacune des deux [palettes modifiées](#comparaison-u593), partir à la recherche de la cause donne '+measured('retained')+' niveaux sur 12, contre '+measured('retainedWait')+' en attendant un exemple. |',
     '| [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit '+(paired[0].won-challenge.results.totals.find(t=>t.key==='joint').won)+' niveaux sur la première palette. | Vérifier les changements de contexte et les interactions avec les autres compétences. |',
-    '| [6. Extension et coopération](#interaction-ht-u587) | HT intégré, '+number(transport.replayed)+' gestes contrôlés sur quatre passages. Interaction sur les niveaux de '+signed(transport.effects.won.interaction)+'. | Dans [U592s](#admissions-u592), '+ordinary.counts.meaningAssignment.calls+' appel au calcul des affectations sur les '+ordinary.summary.games+' admissions intactes. Distinguer apprentissage et autorisation de décider. |',
+    '| [6. Extension et coopération](#interaction-ht-u587) | HT intégré, '+number(transport.replayed)+' gestes contrôlés sur quatre passages. Interaction sur les niveaux de '+signed(transport.effects.won.interaction)+'. | Dans [U594s](#questions-u595), '+ordinary.counts.guardedLearning.received+' observations partagées sur les '+ordinary.summary.games+' admissions intactes, '+ordinary.counts.guardedLearning.fromOther+' geste en faisant usage. Examiner si le plan demande le même effet que celui appris. |',
     '',
     '| Essai masqué | Jeux | Niveaux | Gains / pertes de jeux | Gains / pertes de niveaux | Gestes | CPU observé en s | Nouvelles réussites éligibles |',
     '|---|---:|---:|---:|---:|---:|---:|---:|'];

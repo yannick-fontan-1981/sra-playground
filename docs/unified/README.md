@@ -6,7 +6,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
 
-**Dernière évaluation vérifiée U591z** · 62/138 jeux, 455/931 niveaux, 16 493 commandes dont 27 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+**Dernière évaluation vérifiée U592z** · 62/138 jeux, 455/931 niveaux, 16 493 commandes dont 27 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
 | Lot | Preuve acquise | Question encore ouverte |
 |---|---|---|
@@ -15,7 +15,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [3. Anticipation](#controle-u574) | 12/16 situations construites réservées réussies, 8 sans lecture, 4 en imposant une utilité immédiate. | 4 situations restent ouvertes. Le bénéfice indépendant en jeu reste à mesurer. |
 | [4. Enquête et décision](#affectations-u592) | À noms masqués pour un seul raisonnement, les affectations compatibles économisent 26 gestes sur deux admissions. | Sur chacune des deux [palettes modifiées](#comparaison-u593), partir à la recherche de la cause donne 12 niveaux sur 12, contre 7 en attendant un exemple. |
 | [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit 3 niveaux sur la première palette. | Vérifier les changements de contexte et les interactions avec les autres compétences. |
-| [6. Extension et coopération](#interaction-ht-u587) | HT intégré, 66 068 gestes contrôlés sur quatre passages. Interaction sur les niveaux de 0. | Dans [U592s](#admissions-u592), 0 appel au calcul des affectations sur les 60 admissions intactes. Distinguer apprentissage et autorisation de décider. |
+| [6. Extension et coopération](#interaction-ht-u587) | HT intégré, 66 068 gestes contrôlés sur quatre passages. Interaction sur les niveaux de 0. | Dans [U594s](#questions-u595), 18 observations partagées sur les 60 admissions intactes, 0 geste en faisant usage. Examiner si le plan demande le même effet que celui appris. |
 
 | Essai masqué | Jeux | Niveaux | Gains / pertes de jeux | Gains / pertes de niveaux | Gestes | CPU observé en s | Nouvelles réussites éligibles |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -24,6 +24,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U587y](evidence/U587y-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 2 858,766 | 0 |
 | [U587z](evidence/U587z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 3 555,533 | 0 |
 | [U591z](evidence/U591z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 3 655,312 | 0 |
+| [U592z](evidence/U592z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 493 | 2 940,002 | 0 |
 
 Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
 
@@ -17564,3 +17565,23 @@ Recalcul du [contraste](evidence/U594r-effects.json) avec `node scripts/unified/
 ### U594t · Vérifier séparément le pilote et le compteur
 
 Les révisions de `inventory` puis `interventions` ont déplacé deux emplacements mesurés. Une vérification sur la copie propre a détecté les deux empreintes périmées avant le passage instrumenté. Les essais locaux sans compteur et leurs rejeux restent valides. Les deux politiques U593 et U594 seront comparées sur le même commit avec le compteur régénéré. Les 371 adresses des 103 fichiers sont vérifiées par `node scripts/unified/compile-family-spans.mjs`.
+
+<a id="questions-u595"></a>
+### U592z, U594s–u et U595a–b · Quel effet le plan cherche-t-il à apprendre ?
+
+Le [verdict U592z](evidence/U592z-verdict.json) authentifie la reprise, la mémoire et les 16 493 commandes. Les 138 scores restent identiques à U447z, 62 jeux terminés et 455 niveaux. Un geste est pris en charge par le calcul des affectations après 21 appels. Le parcours diffère de U591z, sans lecture apprise ni confirmation d'une victoire immédiate pour ce geste. Le temps CPU cumulé atteint 2 940,002 s dans cette exécution. Aucun nouvel admis.
+
+Le [nouveau passage natif](evidence/U594u-native.json.gz) compare U593i et U594s. Sur les 60 jeux de développement, 400/400 et les mêmes 10 557 gestes. L'observateur des rôles examine 296 occasions, ouvre 4 enquêtes, lit 18 réponses dont 5 confirmations et 3 réfutations, puis aucune mesure n'est reprise pour décider.
+
+**Décalage de la demande.** L'[audit](evidence/U595a-demand.json.gz) relie chaque prévision issue de l'induction par exemples à l'effet privilégié par le plan avant l'action. Les 10 551 décisions ordinaires contiennent 92 602 lectures de faits. Dans 7 926 décisions une prévision au moins est démentie. Dans 60 d'entre elles aucune autre ne se confirme. Une prévision accessoire démentie ne suffit donc pas à diagnostiquer l'échec du plan. L'effet privilégié lui-même est observé vrai 9 847 fois, faux 304 fois et reste inconnu 400 fois.
+
+| Effet privilégié | Demandes | Présent dans les deux questions de l'inducteur | Prévision explicite sur cet effet |
+|---|---:|---:|---:|
+| Déplacement | 7 854 | 0 | 0 |
+| Effet au point visé | 1 247 | 1 247 | 34 |
+| Effet à distance | 395 | 395 | 49 |
+| Réponse dans la région | 1 055 | 366 | 0 |
+
+Dans 7 391 décisions, l'inducteur émet 11 719 prévisions. Des règles de même complexité divergent 1 104 fois sur 920 décisions. Seulement trois divergences portent sur l'effet privilégié. Le module cherche notamment à savoir si un mobile va avancer ou dévier et le plan demande si quelque chose va bouger. Les prévisions de déplacement existent dans d'autres composants. Cette mesure localise une rupture de communication avec un inducteur particulier. Elle ne permet pas encore de décider si une nouvelle expérience serait rentable.
+
+Recalcul avec `node scripts/unified/question-fit.mjs <dossier-des-60-rejoués>`. La prochaine expérience comparera à contexte identique la question historique, la question posée à la demande, son utilisation passive et son éventuel pouvoir de décision. Conserver les désaccords pertinents séparés des autres, suivre les hypothèses invalidées, les gestes différents et le bénéfice après leur coût.

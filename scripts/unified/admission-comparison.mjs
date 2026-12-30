@@ -11,7 +11,7 @@ export const historical=[
   ['U591n','relationalhandover'],
   ['U592s','bindinghandover'],
 ];
-const markers=['jointPurpose','meaningAssignment','distantSigns'];
+const markers=['jointPurpose','meaningAssignment','distantSigns','guardedLearning'];
 const common=q=>({seed:q.seed,memory:q.memoryDigest,opening:q.opening,limits:q.budgets});
 export function compareAdmissions(root,variants=historical){
   const cases=new Map(),trials=[];
@@ -45,6 +45,11 @@ export function compareAdmissions(root,variants=historical){
           sums[key]=(sums[key]??0)+n;
         }
         if(k==='distantSigns'){uses[k]=stats.parsed;continue}
+        if(k==='guardedLearning'){
+          uses[k]=q.unified.decisions.filter(t=>t.modeling?.question?.access?.cohort?.priorObservations>0).length;
+          assert.equal(uses[k],stats.fromOther);
+          continue;
+        }
         const field=k==='jointPurpose'?'cohort':'assignment';
         const recorded=q.unified.decisions.filter(t=>t.modeling?.question?.access?.[field]).length;
         assert.equal(recorded,stats[k==='jointPurpose'?'acted':'active']);
@@ -76,7 +81,7 @@ export function review(result){
     assert.equal(t.summary.finished,successes.length);
     assert.equal(t.summary.won,t.results.reduce((s,v)=>s+v.won,0));
     assert.equal(t.summary.gestures,t.results.reduce((s,v)=>s+v.paid,0));
-    for(const [k,stat] of [['jointPurpose','acted'],['meaningAssignment','active'],['distantSigns','parsed']]){
+    for(const [k,stat] of [['jointPurpose','acted'],['meaningAssignment','active'],['distantSigns','parsed'],['guardedLearning','fromOther']]){
       if(!t.counts[k])continue;
       assert.equal(t.counts[k][stat],t.results.reduce((s,v)=>s+v.uses[k],0),k);
     }

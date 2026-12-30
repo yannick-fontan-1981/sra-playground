@@ -72,10 +72,11 @@ export function briefing(tags=currentTags()){
     return '<details><summary><span class="idx">0'+(i+1)+'</span><span>'+html(clean(title).slice(3))+'</span><span class="reading">'+html(captions[i])+'</span></summary><div class="detail"><p>'+html(clean(detail))+'</p><p>'+html(clean(question))+'</p>'+link('README.md'+reference,'Expérience et limites')+'</div></details>';
   }).join('');
   const status=fmt(a.steps)+' gestes · '+a.undo+' annulations · '+a.reset+' réinitialisations · Niveaux gagnés / perdus face à U447z '+a.levels.join(' / ');
-  const last=a.r.jointPurpose;
+  const last=a.r.jointPurpose,fit=get('U595a-demand.json.gz').totals,roles=a.r.meaningAssignment;
   const question='Sur les 60 jeux de développement, la nouvelle perception a produit '+stats.distantSigns.parsed+' lectures possibles et enregistré '+stats.distantSigns.recorded+' transitions. Le calcul des affectations a été appelé '+stats.meaningAssignment.calls+' fois.'+
     (last?' Sur les 138 jeux, la recherche d’obligations communes compte '+last.started+(last.started>1?' enquêtes ouvertes':' enquête ouverte')+' et '+last.proposed+(last.proposed>1?' propositions.':' proposition.'):'')+
-    ' Ces mesures ne permettent pas encore de distinguer une faculté absente d’une hypothèse jamais envisagée.';
+    (roles?' Le calcul des affectations a guidé '+roles.active+' geste(s), dont '+roles.verified+' avec succès immédiat prévu et vérifié.':'')+
+    ' Sur les parcours connus, '+fmt(fit.tied)+' prévisions donnent lieu à un désaccord entre règles de même coût. '+fit.tiedFocus+' portent sur l’effet choisi par le plan. Un désaccord isolé ne démontre aucun besoin de changer de geste.';
   const source=readFileSync(new URL('./archetype-briefing.html',import.meta.url),'utf8');
   const values={
     revision:a.tag+' · '+a.r.source.slice(0,9),
@@ -86,7 +87,7 @@ export function briefing(tags=currentTags()){
       meter('Nouvelles réussites',a.eligible,10,'Éligibles sur cette édition'),
     status,chapters,question,blind:benchmarks,views:treatments,axes:table,
     controls:'Sur les neuf jeux de contrôle, le témoin et la nouvelle lecture ont les mêmes parcours. Ils gagnent '+u.won+'/'+u.levels+' niveaux avec la transformation complète et '+v.won+'/'+v.levels+' avec la transformation réduite. Ces jeux sont exclus des nouvelles réussites.',
-    links:[link('README.md#avancement','Rapport du chantier'),proof('U587z-comparison.json','Intégration de HT'),proof('U593j-paired.json.gz','Rejeux des deux palettes'),proof('U593k-controls.json.gz','Neuf contrôles'),proof('U593l-native.json.gz','Trajectoires de développement')].join('')
+    links:[link('README.md#avancement','Rapport du chantier'),proof('U587z-comparison.json','Intégration de HT'),proof('U593j-paired.json.gz','Rejeux des deux palettes'),proof('U593k-controls.json.gz','Neuf contrôles'),proof('U594u-native.json.gz','Trajectoires de développement'),link('README.md#questions-u595','Les effets demandés par le plan')].join('')
   };
   return source.replace(/\{\{([a-z]+)\}\}/g,(_,k)=>{assert(Object.hasOwn(values,k));return values[k]});
 }
