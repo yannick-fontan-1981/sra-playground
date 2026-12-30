@@ -15202,3 +15202,26 @@ Seules les lectures de paramètres des deux **modèles symboliques internes** so
 **Pourquoi deux voies ?** Avec 16 essais la nouvelle priorité seule trouve les huit cas de clôture contre zéro mais tombe de 28 à 20 pour les contraintes conjointes. Une règle déjà consultée peut être masquée par une autre cause. L'alternance conserve ces deux idées. Le résultat à 16 est identique sur les 1 198 oppositions des 207 couples initiaux et les 1 245 des 226 couples actuels. Ce sont les mêmes 95 possibilités résolubles.
 
 **Coût et portée.** L'alternance à 16 paie 16 874 évaluations pour les essais doubles en plus de 691 678 calculs de contrôle avec 17 941 361 lectures comptées. Les contrôles simples auraient pu être mémorisés au stade précédent. Le calcul de toutes les paires et le prix des traces subsistent. Cette comparaison rétrospective ne démontre aucun gain de temps sur une recherche directe commencée à froid, ni de partie gagnée. La propriété de filtrage vérifiée sur ces fonctions pures ne se transpose pas telle quelle à un environnement inconnu.
+
+<a id="meme-sortie"></a>
+### U491 · Pourquoi plus d'entrées peut ne jamais suffire
+
+[Protocole](evidence/U491a-protocol.json) · [Familles séparatrices](../../src/gsa/factors/separating-inputs.mjs) · [Examen](../../scripts/unified/comparing-readouts.mjs) · [Résultats](evidence/U491b-readout.json) · [Témoins](evidence/U491b-readout.json.gz) · [Tests](../../tests/unified/separating-inputs.test.mjs)
+
+**Deux stratégies méritent d'être distinguées.** Chercher une nouvelle entrée, par exemple un acteur encore jamais considéré. Ou bien changer ensemble les circonstances d'exécution des deux règles. On peut décider pour certaines familles quand la première stratégie est épuisée. On ne peut surtout pas en déduire que les deux explications seront interchangeables dans une autre situation.
+
+| Oppositions précédemment indiscernables par variation de l'entrée autorisée | Total | Même sortie et même domaine pour toute liste d'entiers | Sorties différentes avec une nouvelle entrée | Seul le domaine diffère |
+| --- | ---: | ---: | ---: | ---: |
+| Une intervention sur une condition commune suffit ensuite | 1 004 | 1 002 | 2 | 0 |
+| Deux interventions communes nécessaires dans U487 | 95 | 95 | 0 | 0 |
+| Reste de U487 | 1 150 | 1 147 | 2 | 1 |
+| **Ensemble** | **2 249** | **2 244** | **4** | **1** |
+| Dont sur les 207 couples d'origine | 2 144 | 2 139 | 4 | 1 |
+
+Exemple W054. Deux commandes identiques sélectionnent 1. L'une des règles remplace la sélection et l'autre l'étend. Tant que l'univers ne comporte que 1, elles paraissent identiques sur toute entrée licite. Imaginer au préalable un autre acteur 0 révèle la différence entre 1 seul et 0 avec 1. Dans W134, une couche transparente impose une largeur alors qu'une liste de couches vide accepte toute largeur. Aucune sortie comparable ne les distingue. Signaler un défaut de domaine séparément.
+
+**Argument fini et hypothèses.** Les deux lois sont fixes, les termes sont valides, les listes d'entrée sont formées d'entiers sûrs et l'on observe exactement le résultat de [derive](../../src/gsa/factors/finite-relations.mjs), absence comprise. Quinze interprètes interviennent dans les 2 249 oppositions. Pour les opérations ensemblistes, énumérer les sous-ensembles des noms des deux lois, avec un représentant extérieur. Les éléments extérieurs n'entrent dans aucun test de présence d'un nom et sont tous transmis ou écartés selon les mêmes conditions. Deux représentants extérieurs sont nécessaires pour la sélection exclusive, qui teste aussi la cardinalité. Les réponses indexées utilisent les indices comme noms. Les coûts de chemin sont lus élément par élément. Une partition est déterminée par la présence des étiquettes et leur égalité deux à deux. Pour les couches et les écritures locales, la validité dépend de la largeur. Tester les deux côtés de chaque seuil et les largeurs imposées. Chaque coordonnée ne lit qu'elle-même et les constantes du programme. Pour chaque largeur, il suffit donc d'un vecteur constant par valeur citée et d'un vecteur portant une valeur inédite.
+
+**Contrôle de portée.** 65 498 entrées représentatives, puis 78 715 vérifications supplémentaires incluant répétitions, ordres, symboles négatifs et longueurs variées. Parmi les 7 554 témoins positifs à lois fixes de U456, 5 757 relèvent des interprètes traités. Tous sont détectés. Les 1 797 autres restent en dehors de ce calcul, dont les 14 récupérations de U472 portant sur les coûts d'affectation et les bilans. Les 2 249 occurrences représentent 1 675 paires distinctes après dédoublonnage littéral.
+
+**Conséquence pour la généralisation.** Dans 1 097 des 1 099 cas départagés par U473 ou U487, aucune variation de l'entrée seule, même avec un vocabulaire agrandi, n'aurait pu faire apparaître la différence. Pour chaque information perdue à une frontière, essayer d'imaginer une opération qui aurait besoin de cette information **avant** la frontière. À sortie égale, appliquer ensuite la même fonction déterministe à cette seule sortie ne peut plus séparer les deux mondes. Cette limite vaut pour le calcul spécifié. Elle ne prouve aucune impossibilité dans un jeu.

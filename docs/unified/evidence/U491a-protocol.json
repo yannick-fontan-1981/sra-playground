@@ -1,0 +1,13 @@
+{
+  "phase": "U491",
+  "question": "Is there any input, including new labels or widths, on which these two fixed laws could actually disagree? Avoid spending effort on variation that cannot change the particular readout.",
+  "population": "Every 'same' opposition of U473 and U487. Separately count those already distinguished with one or two common changes, plus remaining cases. Keep the original 207 and current 226 denominators. No game data.",
+  "proof": [
+    "Restrict the proof to the present pure, JSON, integer-list formulas. Enumerate a separating basis for the two unmodified laws, or return outside scope. Compare values, definedness and absence separately. Never treat a missing value as a successful test.",
+    "For set operations (including reach, order and closure) use all subsets of mentioned constants, indices in an indexed filter and one fresh representative. Unmentioned input elements behave identically and independently of all named elements. For exclusive selection include two distinct fresh representatives to test cardinality greater than one. Distances are pointwise. Membership of a partition is determined by definition on singletons and equality on pairs. Independent coordinate overwrites can be tested on constant vectors spanning every guard and a fresh value at widths straddling every validity threshold. Do not extend this proof to further interpreters.",
+    "Check the basis against an independently generated set of inputs including negatives, duplicates, changed widths, permutations and fresh symbols. Confirm the method detects distinguishable controls at fixed parameters. Evaluate equalities only for the specified call and specified outputs, never for every richer context."
+  ],
+  "maxNames": 10,
+  "maxWidth": 64,
+  "samples": 32
+}
