@@ -267,7 +267,7 @@ const overlays={
   factoredprojectboth:['factoredprojectparticipant',{joinTransfers:true}],
   factoredsurveyafterlearning:['factoredprojectboth',{resurvey:true}],
   factoredforgetarrival:['factoredprojectboth',{forgetVisit:true}],
-  factoredsurveywithoutarrival:['factoredforgetarrival',{resurvey:true}]
+  factoredsurveyforgetting:['factoredforgetarrival',{resurvey:true}]
 };
 export const checkpointNames=Object.freeze([...checkpoints,'factoredselfaudit','factoredreadability',...Object.keys(overlays)]);
 export function edition(name){
