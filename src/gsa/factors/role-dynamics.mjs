@@ -1,7 +1,7 @@
 // Construct possible couplings from the displacement of a reference,
 // the place it will occupy and the place it has just released. No
 // remembered contact law or other planner's prediction is an input.
-import {instrument,answer} from './common-probe.mjs';
+import {instrument,answer,memberships} from './common-probe.mjs';
 import {mechanisms} from './relativity.mjs';
 import {transition,identify,compare,configure,indexWorld} from './processes.mjs';
 import {readOccupants,uncover} from './disclosures.mjs';
@@ -57,11 +57,12 @@ export function publicOperation(g,s,c){
 export function commandOf(g,s,op){
   return op<0?{d:6,p:g.cells[s.agents[-op-1]].source}:{d:op};
 }
-export function placement(s){
+const collective=['crates','threats','mirrors','bridges','covered'];
+export function placement(s,sets=false){
   const facts={turn:s.turn};
   for(const [i,p]of s.agents.entries())facts['participant'+i]=p;
-  for(const group of ['crates','threats','mirrors','bridges','covered'])
-    facts[group]=JSON.stringify(s[group]??[]);
+  for(const group of collective)
+    facts[group]=sets?(s[group]??[]):JSON.stringify(s[group]??[]);
   return facts;
 }
 export function projection(g,s,d,op){
@@ -83,7 +84,8 @@ function conditional(g,connections){
 }
 
 export class RoleDynamics{
-  constructor(g,{strict=false,connections=new Connections([]),prior}={}){
+  constructor(g,{strict=false,connections=new Connections([]),prior,separate=false}={}){
+    this.separate=separate;
     this.g=g;this.state=g.base;this.version=0;this.strict=strict;
     this.connections=connections;
     this.candidates=g.tones.map((_,i)=>couplings(g,i));
@@ -98,17 +100,19 @@ export class RoleDynamics{
     const list=move(op)?this.candidates[s.turn]:[{}];
     const models=move(op)?this.live[s.turn]:list;
     const projections=list.map(rule=>projection(this.g,s,op,rule));
-    const rows=projections.map(x=>x.reading);
+    const split=this.separate&&memberships(projections.map(p=>placement(p.state,true)),collective);
+    const rows=split?.rows??projections.map(x=>x.reading);
     const indices=models.map(x=>list.indexOf(x));
     const question=instrument(rows);
     const local=instrument(indices.map(i=>rows[i]));
-    return {question,local,list,indices,models,projections,op,source:identify(s),version:this.version};
+    return {question,local,list,indices,models,projections,op,source:identify(s),version:this.version,
+      ...split&&{measure:s=>split.measure(placement(s,true))}};
   }
   compare(forecast,reading){
     if(forecast.version!==this.version||forecast.source!==identify(this.state)||
       move(forecast.op)&&forecast.models!==this.live[this.state.turn])throw Error('Stale motion question');
     const old=this.state;
-    const measured=placement(reading.state);
+    const measured=forecast.measure?.(reading.state)??placement(reading.state);
     const required=['turn','participant'+old.turn];
     const response=answer(forecast.question,measured,{required,strict:this.strict});
     const matched=answer(forecast.local,measured,{required,strict:this.strict});

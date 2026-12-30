@@ -98,3 +98,38 @@ export function commonProbe(start,{identify,actions,project,goal,allow=()=>true,
   if(best)return {...best,meter};
   return {status:meter.limited?'limited':'open',meter};
 }
+
+// Split a set-valued field only at memberships where the predictions
+// disagree. Preserve the shared remainder as a separately falsifiable
+// premise. Never choose the partition using the actual observation.
+export function memberships(rows,collections,{fields=probeBounds.fields}={}){
+  const axes=[];
+  let count=Object.keys(rows[0]??{}).length;
+  const encode=x=>JSON.stringify(x);
+  for(const name of collections){
+    const lists=rows.map(r=>r[name]);
+    if(!lists.every(a=>Array.isArray(a)&&a.every(known)))return;
+    const sets=lists.map(a=>new Set(a));
+    if(sets.some((s,i)=>s.size!==lists[i].length))return;
+    const items=new Set(lists.flat().filter(x=>sets.some(s=>!s.has(x))));
+    count+=items.size;
+    if(count>fields)return;
+    const entries=Array.from(items,x=>[x,encode([name,x])]);
+    if(entries.some(([,k])=>rows.some(t=>k in t)))return;
+    axes.push({name,entries,items});
+  }
+  function measure(row){
+    const record={...row};
+    for(const {name,entries,items}of axes){
+      const list=row[name];
+      if(!Array.isArray(list)||!list.every(known)||new Set(list).size!==list.length){
+        delete record[name];continue;
+      }
+      const other=list.filter(x=>!items.has(x)).map(encode).sort();
+      record[name]=encode(other);
+      for(const [x,k]of entries)record[k]=list.includes(x);
+    }
+    return record;
+  }
+  return {measure,rows:rows.map(measure)};
+}

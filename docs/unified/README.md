@@ -18073,4 +18073,15 @@ Limites par tentative entre deux frontières publiques, 12 recherches de questio
 
 Avant les résultats, comparaison prévue sur les dix admissions de développement de U606 dont `relative` est le proposant dominant. Même mesure sans sa nomination avec et sans `coupledroles`, lecture silencieuse `passiveroles`, sans recherche de sonde `unaskedroles`, oubli des réductions locales `amnesicroles`. Vérification séparée à compétences intactes. Le moteur reçoit uniquement l'image, les commandes et le budget et n'apprend pas quelle proposition a été retirée. La perte temporaire d'une compétence est un diagnostic de suppléance. Seul le panel masqué à compétences intactes peut établir un gain externe. Les choix par défaut ne changent pas.
 
-Vérifications préalables, 873 tests de la suite ciblée et 5 essais supplémentaires du nouvel organe. Les 371 fonctions et 103 familles suivies par le compilateur conservent leur empreinte.
+Vérifications préalables, 873 tests de la suite ciblée et 5 essais supplémentaires du nouvel organe. Le compilateur conserve l’empreinte de ses 371 fonctions dans 103 fichiers.
+
+<a id="separation-u609"></a>
+### U609a · Une erreur globale peut masquer une prédiction locale correcte
+
+En développement, une action de SS06 au cinquième geste d'un parcours U596 déplace l'acteur et une charge, mais aussi une charge éloignée et un autre objet. Les quatre hypothèses de l'acteur ne prévoient aucune des listes complètes. Si l'on jette la réponse entière, une question pourtant tranchée demeure ouverte. Ce cas a orienté le développement.
+
+Nouvelle opération sur tout ensemble fini. Avant l'action, comparer les ensembles prédits élément par élément. Ne séparer que les appartenances sur lesquelles les hypothèses divergent. Conserver le reste de l'ensemble comme une prémisse commune vérifiable. Le démenti de cette prémisse interdit de revendiquer une bonne explication globale. Il peut laisser une lecture locale quand l'action, le tour et le participant sont compatibles. On ne conserve aucun indice dépendant de la réponse pour construire la mesure. Les ensembles contenant des doublons, mal formés ou dépassant la capacité de représentation ne servent pas à fabriquer une absence.
+
+Pour cette action, passage de quatre candidats à un avec deux contradictions conservées. [Même test que U608a](evidence/U609a-local.json.gz), mêmes 40 parcours publics. Sur les 3 374 prévisions communes, aucune correction et aucune détérioration. Deux nouvelles prévisions unanimes, toutes deux justes, une sur SS06 et une sur SS03. Le nombre de retours qui ont au moins une explication exacte ne change pas, 3 309 sur 3 545. Le résultat porte donc sur la disponibilité de la prévision. Le coût de son usage en jeu reste à mesurer.
+
+Reproduction par `node scripts/unified/operator-survey.mjs <captures> docs/unified/evidence/U609a-local.json.gz development separate`, 16 tests ciblés avec `memberships`, `common-probe` et `role-ensemble`. Ce changement est facultatif et désactivé dans U608.

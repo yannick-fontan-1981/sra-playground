@@ -17,7 +17,7 @@ const command=t=>({d:t.action,...t.point&&{p:[t.point.x,t.point.y]}});
 const host=x=>typeof x.action!=='number';
 const unique=v=>new Set(v).size===1;
 
-export function replayEffects(examples,strict=false){
+export function replayEffects(examples,strict=false,{separate=false,trace}={}){
   const frames=[],t=stats(),suite=[];
   // Detached tournament on identical questions, including a comparator
   // that can pick a single mechanism after all the replies were seen.
@@ -28,7 +28,7 @@ export function replayEffects(examples,strict=false){
     if(issue){
       t.initial++;
       const map=registration(scan(x.view),x.menu);
-      model=map?new RoleDynamics(map,{strict}):undefined;
+      model=map?new RoleDynamics(map,{strict,separate}):undefined;
       acquired=new Set();
       if(model)t.registered++;
       issue=false;
@@ -52,6 +52,7 @@ export function replayEffects(examples,strict=false){
     const predictions=indices.map(j=>keys[j]);
     const all=unique(predictions);
     const correct=all&&predictions[0]===visible;
+    trace?.push({i,all,correct});
     if(all){
       const answers=keys.map(k=>k===visible);
       suite.push({names:forecast.list.map(codeOf),answers});
@@ -86,7 +87,25 @@ export function replayEffects(examples,strict=false){
   return {stats:t,fixed,frames};
 }
 
-export function survey(input,part){
+export function paired(left,right){
+  const score={both:0,improved:0,harmed:0,sameTrue:0,sameFalse:0,
+    leftOnly:0,leftCorrect:0,rightOnly:0,rightCorrect:0,neither:0};
+  assert.equal(left.length,right.length);
+  for(const [i,x]of left.entries()){
+    const y=right[i];
+    assert.equal(x.i,y.i);
+    if(x.all&&y.all){
+      score.both++;
+      if(x.correct===y.correct)score[x.correct?'sameTrue':'sameFalse']++;
+      else score[y.correct?'improved':'harmed']++;
+    }else if(x.all){score.leftOnly++;score.leftCorrect+=+x.correct}
+    else if(y.all){score.rightOnly++;score.rightCorrect+=+y.correct}
+    else score.neither++;
+  }
+  return score;
+}
+
+export function survey(input,part,separate=false){
   const baseline=read('docs/unified/evidence/U596e-admissions.json.gz');
   const records=subset(part).map(code=>{
     const r=read(join(input,code+'.json.gz'));
@@ -94,9 +113,11 @@ export function survey(input,part){
     assert.equal(witness.hash,r.hash);
     assert.equal(r.digest,digest(r.examples));
     assert.equal(witness.paid,r.examples.length);
-    const data=replayEffects(r.examples);
-    const joint=replayEffects(r.examples,true);
-    return {code,hash:r.hash,trace:r.digest,data,strict:joint.stats};
+    const left=[],right=[];
+    const data=replayEffects(r.examples,false,{separate,trace:right});
+    if(separate)replayEffects(r.examples,false,{trace:left});
+    const joint=replayEffects(r.examples,true,{separate});
+    return {code,hash:r.hash,trace:r.digest,data,strict:joint.stats,...separate&&{pair:paired(left,right)}};
   });
   const totals=f=>Object.fromEntries(Object.keys(stats()).map(k=>[k,sum(records,t=>f(t)[k])]));
   const reached=records.filter(t=>t.data.stats.registered).length;
@@ -105,11 +126,12 @@ export function survey(input,part){
   const fixed=Object.fromEntries(names.map(k=>[k,sum(records,t=>t.data.fixed[k]??t.data.stats.independentCorrect)]));
   const hindsight=sum(records,t=>Math.max(t.data.stats.independentCorrect,...Object.values(t.data.fixed)));
   return {scope:'Observed public moves only. No proposal or autonomous score.',fixed,hindsight,
-    part,reached,records,summary:totals(t=>t.data.stats),strict:totals(t=>t.strict)};
+    part,reached,records,...separate&&{separate},summary:totals(t=>t.data.stats),strict:totals(t=>t.strict)};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
-  const [input,target,part='development']=process.argv.slice(2);
-  const result=survey(input,part);
+  const [input,target,part='development',variant]=process.argv.slice(2);
+  assert(variant==null||variant==='separate');
+  const result=survey(input,part,variant==='separate');
   if(target)save(target,result);
   console.log(part,result.reached,JSON.stringify(result.summary),JSON.stringify(result.strict));
 }
