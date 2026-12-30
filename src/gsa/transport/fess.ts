@@ -53,6 +53,7 @@ export function* fess(w: World, cfg: Resolved, t: FessTrial = {}): Session {
   const measure = () =>
     tree.bytes() +
     policy.hot.bytes +
+    policy.matching.transposeBytes +
     policy.routes.bytes +
     policy.checks.local.bytes +
     policy.checks.zones.bytes +
