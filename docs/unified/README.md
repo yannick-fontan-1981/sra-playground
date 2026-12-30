@@ -18290,3 +18290,22 @@ La consultation de U612h échoue souvent faute de représentation disponible. Ce
 - Sur LS19 la correspondance vaut 310/311, sur LS20 356/383, sur SKBN 92/92. Sur DIM6, seulement 61/237 sont lisibles et correspondent. Sur AS66, une seule des 22 tentatives correspond. Un objet animé peut se déplacer comme prévu sans répondre au geste. Il faut distinguer les mouvements spontanés, le changement d’acteur, l’occultation et les effets périphériques. Ces comptes décrivent une correspondance de positions, sans preuve de contrôle ni de résolution.
 
 **Suite.** Construire la connaissance du mobile et de ce qu’il modifie avant d’exiger une destination. Comparer les prévisions acquises avec l’immobilité, la dérive indépendante de la commande et la répétition du dernier effet. Réserver la prise de décision à des interventions vérifiables. Refaire [la mesure](evidence/U615a-availability.json.gz) avec `node scripts/unified/role-availability.mjs <captures-U596s> <sortie.json.gz>` et `node --test tests/unified/role-availability.test.mjs`.
+
+<a id="porteur-u615"></a>
+### U615b–c · Conserver un rôle quand son porteur change
+
+**Hypothèse.** Une partie du motif d’un mobile peut désigner ce qui est actuellement contrôlé alors qu’une autre appartient à l’objet ou à son support. Ces propriétés peuvent cesser de voyager ensemble. Au lieu de fixer une couleur, GSA retient les parties observées ensemble pendant au moins deux déplacements distincts. Il compare les ensembles de formes visibles par inclusion. Il peut reconnaître une composition complète malgré un changement de pigment. En cas de conflit, la continuité avec le dernier déplacement mesuré peut départager des porteurs encore possibles. Elle expire lors d’une commande intermédiaire ou d’une restauration. La position et les pigments témoins du déplacement sont fixés **avant** de voir la réponse. L’observation suivante ne peut pas proposer un autre témoin.
+
+| Lecture à entrée identique | Prévisions de déplacement justes | Immobilité | Autre mouvement | Abstention avant | Illisible après |
+|---|---:|---:|---:|---:|---:|
+| Fragment de départ | 3 318 | 57 | 91 | 1 281 | 27 |
+| Parties communes de couleur inchangée | 4 246 | 67 | 113 | 310 | 38 |
+| Accepter aussi une forme seule en dernier recours | 4 254 | 126 | 113 | 241 | 40 |
+| Composition de formes avant les couleurs | 4 386 | 69 | 114 | 162 | 43 |
+| Composition et continuité vérifiée | **4 402** | 65 | 114 | 149 | 44 |
+
+**Portée réelle.** Sur 4 774 gestes fixés après repérage, l’augmentation de 1 084 correspondances vient d’abord de la couverture. Les deux lectures extrêmes concordent sur les 3 462 retours qu’elles savent toutes deux lire. La dernière rend 1 119 retours supplémentaires mesurables, dont 1 088 déplacements attendus et 31 autres réponses. Elle perd quatre lectures correctes du témoin, une sur SS03 et trois sur SS08. La forme seule en dernier recours est fragile, avec huit déplacements justes de plus et 59 immobilités supplémentaires. Une abstention reste préférable à une attribution forcée.
+
+Sur DIM6, 61/237 avec le fragment initial, 78/237 avec les parties communes, 210/237 par composition et 214/237 avec continuité. Sur tous les épisodes sans représentation initiale de U615a, 1 024/1 360 deviennent 1 197/1 360. Après au moins deux directions différentes déjà conformes dans la même séquence d’observation, la dernière méthode anticipe 4 022 déplacements sur 4 124 retours lisibles. Le meilleur déplacement constant choisi après coup par séquence en explique 1 717 sur 4 581, l’immobilité 65 sur 4 581 et la répétition du dernier déplacement lisible 2 205 sur 4 459 avec historique. Les périmètres diffèrent. Ces associations ne prouvent pas le contrôle causal d’un objet ni la bonne identification de sa fonction.
+
+**Reproduction.** [Trois lectures](evidence/U615b-bearer.json.gz), [composition et continuité](evidence/U615c-bearer.json.gz). `node scripts/unified/bearer-comparison.mjs <captures-U596s> <sortie.json.gz>` puis ajouter `compound` pour les cinq traitements. Les tests `tests/unified/role-bearer.test.mjs` vérifient les conflits, l’ancrage avant retour, l’égalité des trois premières lectures et une dérive systématique. Aucun geste de jeu n’a été choisi par cette analyse. Suite prévue sur la valeur d’une observation de contact pour construire une intention ou une expérience.
