@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {compileAtlas} from '../../../src/gsa/knowledge/atlas/catalogue.mjs';
 import {account} from '../../../src/gsa/knowledge/atlas/consult.mjs';
 import {directAccount} from '../../../src/gsa/knowledge/atlas/direct.mjs';
-import {scopeQuestion,evaluateRange} from '../../../src/gsa/knowledge/atlas/reach-witness.mjs';
+import {scopeQuestion,evaluateRange,sharedExtent} from '../../../src/gsa/knowledge/atlas/reach-witness.mjs';
 import {partitions} from '../../../src/gsa/knowledge/atlas/supply-access.mjs';
 import {createLearner} from '../../../src/gsa/knowledge/atlas/learner.mjs';
 import {indexWorld} from '../../../src/gsa/factors/processes.mjs';
@@ -74,4 +74,18 @@ test('The extent estimate is falsifiable and never counts as a reading',()=>{
   assert.equal(m.candidates[1].length,2);
   assert.throws(()=>createLearner({overReach:true}),/unique trial radius/);
   assert.throws(()=>createLearner({maskExtent:true}),/reach test/);
+});
+
+test('A common parameter survives presentation order, but a tie or a withdrawal must not suggest one',()=>{
+  const rows=r=>r.map(radius=>({radius}));
+  for(const values of [[3,3,1],[1,3,3],[3,1,3],[3,3,8,1]]){
+    const c=sharedExtent(rows(values),account(book));
+    assert.deepEqual(c,{status:'shared',radius:3,advantage:1});
+    assert.deepEqual(sharedExtent(rows(values),directAccount({limit:32})),c);
+  }
+  assert.equal(sharedExtent(rows([5,5,8,8]),account(book)).status,'underdetermined');
+  const reduced=account(book,{withdraw:['reasoning.induction.mode']});
+  assert.equal(sharedExtent(rows([2,3,3]),reduced).radius,undefined);
+  assert.equal(sharedExtent(rows([8,4,4]),{lookup:()=>undefined}).status,'unretrieved');
+  assert.throws(()=>createLearner({minimumExtent:true,poolExtent:true}),/Ambiguous extent/);
 });

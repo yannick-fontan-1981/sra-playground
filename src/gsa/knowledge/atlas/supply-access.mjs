@@ -55,10 +55,17 @@ function loads(s,plates,install){
   next.crates=next.crates.concat(install);
   return next;
 }
-export function accessRequirements(m,budget){
+export function accessRequirements(m,budget,options={}){
   const {state:s,g}=m;
   if(!s.crates.length||g.count>1024||g.conditions.length>32||
      !g.sites.length||g.sites.length!==s.agents.length)return [];
+  // Relax the remaining substrate for a dependency query only. The
+  // projection below still requires an actual mechanism for every gap.
+  const further=options.spanInquiry&&g.conditions.length&&g.water.some(Boolean);
+  const present=further&&partitions(g,s,new Set(),budget);
+  if(further&&!present)return [];
+  const abstract=!!present&&present.dependence(s)>0;
+  const geography=abstract?{...g,water:[]}:g;
   const tasks=[];
   for(const [i,c]of g.conditions.entries()){
     const {plates,linked}=c;
@@ -69,15 +76,15 @@ export function accessRequirements(m,budget){
     const without=plates.map(x=>loads(s,plates,plates.filter(n=>n!==x)));
     const sites=linked.filter(t=>!t.submerged&&!closed(full,t)&&without.every(z=>closed(z,t))).map(t=>t.i);
     if(!sites.length)continue;
-    const boundary=partitions(g,s,new Set(sites),budget);
+    const boundary=partitions(geography,s,new Set(sites),budget);
     if(!boundary)return [];
     const count=boundary.dependence(s);
     if(!count)continue;
     const carriers=plates.filter(x=>s.crates.includes(x));
-    tasks.push({i,plates,sites,count,carriers,boundary});
+    tasks.push({i,plates,sites,count,carriers,boundary,...(abstract&&{abstract:true})});
   }
   if(!tasks.length)return [];
-  const open=partitions(g,s,new Set(),budget);
+  const open=(!abstract&&present)||partitions(geography,s,new Set(),budget);
   if(!open||open.dependence(s))return [];
   return tasks;
 }
@@ -158,14 +165,17 @@ function attempt(m,live,needed,remaining,menu,avoid,budget,options){
 export function supplyAccess(m,goal,remaining,menu,avoid,budget,q,options,record,inspected){
   if(goal.role!=='agents'||!budget.probes||!budget.walks||!budget.tests||!remaining)return;
   const {g,state:s}=m;
-  const tasks=accessRequirements(m,budget);
+  const inspect=record.impasse?.lookFor==='disconnected';
+  if(inspect&&(!menu.includes(6)||m.live.some(row=>row.some(l=>l.area))||
+    !s.agents.some((_,i)=>!inspected.has(i))))return;
+  const tasks=accessRequirements(m,budget,options);
   if(!tasks.length)return;
   const sites=distinct(tasks.flatMap(t=>t.plates));
   if(options.coupledSupply&&sites.length<2)return;
   record.cuts=tasks.map(({boundary,...r})=>r);
   const missing=pending(s,tasks,options);
   if(!missing.length){record.status='paid';return}
-  if(options.reviseScope){
+  if(options.reviseScope&&(inspect||!options.frontierScope)){
     const review=scopeQuestion(m,missing,inspected,menu,remaining,avoid,budget,q,
       ()=>partitions(g,s,new Set(),budget),options);
     if(review){
@@ -174,6 +184,7 @@ export function supplyAccess(m,goal,remaining,menu,avoid,budget,q,options,record
       return {intent:'contrast',path:[-1-review.who.index],uncertain:true,phases:{supply:record}};
     }
   }
+  if(inspect){record.status='no-witness';return}
   if(sites.length>s.crates.length){record.status='short';return}
   if(sites.length>8){record.status='limited';return}
   const brain=reasoning(q,options);
@@ -194,7 +205,8 @@ export function supplyAccess(m,goal,remaining,menu,avoid,budget,q,options,record
   if(!team&&!options.allocationFree){record.status='open';return}
   const live=options.allocationFree?m.live:team.live;
   const prospects=obligations(m,tasks,trace,options);
-  const r=attempt(m,live,prospects,remaining,menu,avoid,budget,options);
+  const r=attempt(m,live,prospects,remaining,menu,avoid,budget,
+    tasks.some(t=>t.abstract)?{...options,finishSupply:false}:options);
   if(!r)return;
   Object.assign(record,{assignment:team?.actors,abilities:team?.coverage,
     roles:live.map((row,i)=>row.map(u=>m.candidates[i].indexOf(u))),

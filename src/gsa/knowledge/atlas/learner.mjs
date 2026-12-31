@@ -127,6 +127,11 @@ const booleanOptions = [
   'finishSupply',
   'coupledSupply',
   'reviseSupply',
+  'spanInquiry',
+  'frontierScope',
+  'poolExtent',
+  'minimumExtent',
+  'carrySupply',
   'reviseScope',
   'tryUnseen',
   'maskExtent',
@@ -202,8 +207,10 @@ export function createLearner(options = {}) {
   if (settings.priceRevision && !settings.exploreRoles) throw Error('A price requires a rival');
   if((settings.underReach||settings.overReach)&&(!settings.guessExtent||settings.underReach&&settings.overReach))
     throw Error('Missing unique trial radius');
-  if((settings.tryUnseen||settings.maskExtent||settings.rejectExtent||settings.guessExtent)&&!settings.reviseScope)
+  if(settings.minimumExtent&&(!settings.reviseScope||settings.poolExtent))throw Error('Ambiguous extent policy');
+  if((settings.tryUnseen||settings.poolExtent||settings.frontierScope||settings.maskExtent||settings.rejectExtent||settings.guessExtent)&&!settings.reviseScope)
     throw Error('Missing reach test');
+  if((settings.carrySupply||settings.spanInquiry)&&!settings.supplyAccess)throw Error('Missing reachability inquiry');
   if(settings.finishSupply&&!settings.supplyStage)throw Error('Missing intermediate goals');
   if(settings.plainSupply&&!settings.allocationFree)throw Error('Missing preimage for role assignment');
   if ((settings.supplyStage||settings.coupledSupply||settings.reviseSupply||settings.reviseScope||settings.allocationFree||settings.permanent||settings.priceSupply)&&!settings.supplyAccess)
@@ -238,7 +245,7 @@ export function createLearner(options = {}) {
     throw Error('The direct control has no atlas withdrawals');
   account(atlas, config); // validate the removals before the first observation
   let imageMenu, m, frameSeen, image, trail, goal, plan, ledger, pending, suggestion, clock, reason;
-  let memory, seen, refuted, learned, resume, budget, turn, inspected, sealed;
+  let memory, seen, refuted, learned, resume, budget, turn, inspected, sealed, extension;
   const effects = [];
   let memo, layer, roleCells, testedRoles, undecided, acquired, deferred;
   let reviewGroup,tracking,choiceReport,contrast;
@@ -252,6 +259,7 @@ export function createLearner(options = {}) {
     memory = new Set();
     if(settings.reviseScope)inspected=new Set();
     if(settings.maskExtent)sealed=new Set();
+    extension=undefined;
     seen = new Map();
     refuted = new Map();
     learned = resume = false;
@@ -488,9 +496,15 @@ export function createLearner(options = {}) {
             if(record.cuts&&!settings.reportEffort)effects.push(record);
             return project;
           };
-          if(settings.reviseSupply)beliefs.blocked=build;
+          if(settings.reviseSupply&&!extension){
+            if(settings.frontierScope){
+              const inquiry=build({lookFor:'disconnected'});
+              if(inquiry)return inquiry;
+            }
+            beliefs.blocked=build;
+          }
           else{
-            const project=build();
+            const project=build(extension);
             if(project)return project;
           }
         }
@@ -663,6 +677,10 @@ export function createLearner(options = {}) {
           pending.probe=bindReading(group,m.state,op,contrast);
         }
         pending.aligned = op === suggestion?.op;
+        if(settings.carrySupply){
+          const step=pending.aligned&&plan?.phases?.supply;
+          extension=step?.impasse?{from:step.impasse.from??step.observation,reviewedAt:turn}:undefined;
+        }
         if(pending.aligned&&settings.reviseScope)pending.range=plan?.phases?.supply?.question;
         const open = suggestion?.open ?? unresolved(m, memory, profiles(atlas, m, imageMenu, without));
         const expected = (pending.expected = pending.aligned

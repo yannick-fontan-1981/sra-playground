@@ -93,3 +93,20 @@ test('Discovery cannot bypass removal, mismatched types or the integral domain',
   assert.throws(()=>createLearner({reviseSupply:true}),/Missing projected/);
   assert.throws(()=>createLearner({plainSupply:true}),/Missing preimage/);
 });
+
+test('Relax only an unresolved obstacle while asking which other conditions must be investigated',()=>{
+  const m=strip(),b=budget(),sensory=m.g.water;
+  const direct=accessRequirements(m,b,{spanInquiry:true})[0];
+  assert.equal(direct.abstract,undefined);
+  m.g.water[8]=1;
+  assert.deepEqual(accessRequirements(m,b),[]);
+  const [provisional]=accessRequirements(m,b,{spanInquiry:true});
+  assert.equal(provisional.abstract,true);
+  assert.deepEqual(provisional.sites,[7]);
+  assert.equal(provisional.count,2);
+  assert.equal(m.g.water,sensory);
+  assert.equal(m.g.water[8],1);
+  assert.equal(partitions(m.g,m.state,new Set(),b).dependence(m.state),2);
+  m.g.wall[6]=1;
+  assert.deepEqual(accessRequirements(m,b,{spanInquiry:true}),[]);
+});

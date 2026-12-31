@@ -34,7 +34,19 @@ const assigned={...actors,allocationFree:false};
 const extent={...actors,reviseScope:true};
 const mute={...extent,maskExtent:true};
 const conjecture={...mute,guessExtent:true};
+const structural={...extent,spanInquiry:true,carrySupply:true,frontierScope:true};
+const retained={...structural,poolExtent:true};
+const hiddenRange={...retained,maskExtent:true,guessExtent:true};
 export const policies={
+  retained,directRetained:{...retained,direct:true},
+  hiddenRange,directHiddenRange:{...hiddenRange,direct:true},
+  firstExtent:{...hiddenRange,poolExtent:false},
+  smallestExtent:{...hiddenRange,poolExtent:false,minimumExtent:true},
+  noMode:{...hiddenRange,withdraw:['reasoning.induction.mode']},
+  genericTest:{...retained,tryUnseen:true},
+  dryOnly:{...retained,spanInquiry:false},
+  noCarry:{...retained,carrySupply:false},
+  afterLimit:{...retained,frontierScope:false},
   extent,directExtent:{...extent,direct:true},
   switchOnly:{...extent,tryUnseen:true},switchMute:{...mute,tryUnseen:true},mute,
   withhold:{...extent,rejectExtent:true},
@@ -181,6 +193,7 @@ function runCase(code,key,view,output){
     'once',code,key,view,output],{timeout:600000,stdio:['ignore','pipe','inherit']});
 }
 export function catalog(set) {
+  if(set==='span')return ['SS09','SS10','SS18'].flatMap(code=>views.map(view=>({code,view})));
   if(set==='extent')return ['SS09','SS10','SS18'].flatMap(code=>views.map(view=>({code,view})));
   if(set==='activation')return ['SS03','SS04','SS09','SS10','SS18'].flatMap(code=>views.map(view=>({code,view})));
   if(set==='needs')return ['SS04','SS07','SS09','SS10'].flatMap(code=>views.map(view=>({code,view})));

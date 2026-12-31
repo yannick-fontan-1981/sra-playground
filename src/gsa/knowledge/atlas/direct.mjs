@@ -520,6 +520,10 @@ export function directAccount({ limit }) {
     return result;
   }
   function lookup(effect,roles) {
+    if(effect==='majorityTable:rows'&&roles.length===2&&roles[0]==='examples:seq'&&roles[1]==='outcomes:seq'){
+      const output='reasoning.induction.mode';
+      return {output,inputs:[output+'#examples',output+'#outcomes']};
+    }
     if(effect==='minimumCost:r'&&roles.length===1&&roles[0]==='costs:matrix'){
       const output='reasoning.constraints.matchingCosts';
       return {output,inputs:[output+'#costs']};

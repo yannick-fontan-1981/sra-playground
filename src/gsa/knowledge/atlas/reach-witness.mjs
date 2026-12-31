@@ -35,6 +35,21 @@ export function reachWitness(m,who,source,site,menu,budget){
   }
 }
 
+// Covering one more independent demand with the same parameter
+// is a reason to test it, not evidence that the value is true.
+export function sharedExtent(witnesses,q){
+  const candidates=witnesses.map(t=>t.radius);
+  if(new Set(candidates).size===1)return {status:'single',radius:candidates[0]};
+  const op=q.lookup('majorityTable:rows',['examples:seq','outcomes:seq']);
+  if(!op)return {status:'unretrieved'};
+  const v=q.ask(op.output,{[op.inputs[0]]:candidates.map(()=>0),[op.inputs[1]]:candidates},
+    'seek-a-common-extent-across-unmet-demands');
+  if(!v.value)return {status:v.status};
+  if(!v.value[0])return {status:'underdetermined'};
+  const [,radius,advantage]=v.value[0];
+  return {status:'shared',radius,advantage};
+}
+
 // An outline is a possible *reading* of a parameter, never a guarantee
 // that the projected effect will happen. Uninformed switching is a control.
 export function scopeQuestion(m,items,seen,menu,remaining,avoid,budget,q,components,settings={}){
@@ -78,6 +93,8 @@ export function scopeQuestion(m,items,seen,menu,remaining,avoid,budget,q,compone
     const which=choices[question.value];
     if(!which)return;
     query={unmet,coupled,...which,variants:['local','extended'],observe:'outline',order:question.value};
+    if(settings.poolExtent)query.pool=sharedExtent(which.witnesses,q);
+    if(settings.minimumExtent)query.pool={status:'minimum',radius:Math.min(...which.witnesses.map(x=>x.radius))};
   }
   budget.probes--;
   budget.investigations--;
@@ -88,7 +105,7 @@ export function evaluateRange(m,result,query,reading,options){
   if(!query)return;
   const {state:s}=m,index=query.who.index;
   if(s.turn!==index||s.agents[index]!==query.who.place)return {status:'unmeasured'};
-  const witness=query.witnesses?.[0];
+  const witness=query.pool?query.witnesses.find(x=>x.radius===query.pool.radius):query.witnesses?.[0];
   const measured=reading.outline?.radius;
   const predicted=witness?.radius;
   const installed=m.live[index].find(l=>l.area);

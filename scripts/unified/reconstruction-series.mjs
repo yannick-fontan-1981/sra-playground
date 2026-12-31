@@ -10,6 +10,13 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  span:{
+    prior:'U656',reference:'extent',primary:'retained',direct:'directRetained',
+    general:['extent','retained','directRetained','hiddenRange','directHiddenRange'],
+    paired:['hiddenRange','firstExtent','smallestExtent'],
+    special:'span',series:['extent','retained','directRetained','hiddenRange','directHiddenRange',
+      'firstExtent','smallestExtent','noMode','genericTest','dryOnly','noCarry','afterLimit']
+  },
   extend:{
     prior:'U655',reference:'actors',primary:'extent',direct:'directExtent',
     general:['actors','extent','directExtent','conjecture','directConjecture'],paired:['conjecture','mute','switchOnly'],
