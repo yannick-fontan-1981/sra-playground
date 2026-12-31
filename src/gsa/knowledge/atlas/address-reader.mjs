@@ -9,6 +9,7 @@ import {inheritExclusion,reacquire} from './address-recovery.mjs';
 import {discover,forecast,adjust} from './address-conditions.mjs';
 import {recoveryMemory} from './address-restoration.mjs';
 import {obligation,witness,discharge} from './address-discharge.mjs';
+import {arrivalMemory} from './address-analogy.mjs';
 import {initialEffort} from './projects.mjs';
 
 function identify(field,p){
@@ -96,11 +97,13 @@ function revise(state,s,n,proposal,receipt,cost,options){
 export function createAddressReader(initial={}){
   let options=initial;
   let priorMenu,step,state,phase,scene,proposal,receipt,cost,reason,budget,investment,previous;
+  const relation=options.carryArrival&&arrivalMemory();
   const memory=options.repair?recoveryMemory(options):undefined;
   const operation=(k,f)=>timed(options,k,f);
   const sense=frame=>operation('sensors',()=>scan(frame));
   function boundary(change){
     options=initial;
+    if(relation)relation.boundary(change);
     memory?.boundary(change);
     if(!change?.host||!budget)budget=initialEffort();
     step=0;previous=state=phase=scene=proposal=receipt=cost=reason=investment=undefined;
@@ -175,6 +178,10 @@ export function createAddressReader(initial={}){
       if(!investment){investment=true;budget.investigations--}
       budget.probes--;
     }
+    if(relation){
+      const application=relation.propose(state,proposal,receipt,cost);
+      if(application)proposal.trace.application=application;
+    }
     const command={d:6,p:h.points[target].p};
     const proof={...log,command,reason:proposal.reason,path:proposal.plan,forecast:receipt,cost:cost.report()};
     options.trace?.(proof);
@@ -202,6 +209,7 @@ export function createAddressReader(initial={}){
       review=operation('revision',()=>revise(state,scene,next,proposal,receipt,cost,options));
       if(review.lack)reason=review.lack;
     }
+    if(relation)relation.settle(state,proposal,receipt,review,cost);
     const report={...review,cost:cost.report()};
     phase=scene=proposal=receipt=cost=undefined;
     return report;

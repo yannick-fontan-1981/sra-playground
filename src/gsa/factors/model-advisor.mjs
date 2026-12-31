@@ -48,6 +48,7 @@ export function publicPolicy(options){
     ...(options.reserveChoice&&options.constructMeans&&{
       priceStock:true,...(options.skipReuseTest&&{uncostedReuse:true})}),
     ...(options.relinkMeans&&{relateFrames:true,relateReadings:true}),
+    ...(options.carryArrival&&{carryArrival:true}),
     ...(options.trackDischarge&&{trackDischarge:true}),
     ...(options.addressMode&&{interpretAddresses:true,noAddressProtection:!!options.noAddressProtection,
       noAddressConditions:!!options.noAddressConditions,noAddressReuse:!!options.noAddressReuse}),

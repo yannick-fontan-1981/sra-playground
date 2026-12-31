@@ -79,6 +79,7 @@ const booleanOptions = [
   'interpretFields',
   'interpretAddresses',
   'trackDischarge',
+  'carryArrival',
   'noAddressProtection',
   'noAddressConditions',
   'noAddressReuse',
@@ -477,6 +478,7 @@ export function createLearner(options = {}) {
   let fieldActive=false,fieldTried=false;
   const secondary=settings.interpretAddresses?createJointFieldReader:createFieldReader;
   const fieldReader=settings.interpretFields&&secondary({
+    ...(settings.carryArrival&&{carryArrival:true}),
     ...(settings.trackDischarge&&{trackDischarge:true}),
     ...(settings.interpretAddresses&&{noProtection:!!settings.noAddressProtection,
       noConditions:!!settings.noAddressConditions,noReuse:!!settings.noAddressReuse}),

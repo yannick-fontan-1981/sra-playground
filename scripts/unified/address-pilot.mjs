@@ -10,6 +10,8 @@ const profiles={
   renew:'addressrenew',guard:'addressguard',strict:'addressstrict',own:'addressown',wait:'addresswait',pixel:'addresspixel',
   paid:'addresspaid',paidlocal:'addresspaiddirect',paidwatch:'addresspaidwatch',
   paidguard:'addresspaidguard',paidown:'addresspaidown',paidstrict:'addresspaidstrict',
+  borrow:'addressborrow',borrowlocal:'addressborrowdirect',borrowwatch:'addressborrowwatch',
+  borrowlate:'addressborrowlate',borrowalways:'addressborrowalways',borrowblocked:'addressborrowblocked',
   watch:'addresspass',local:'addresslocal',freshproject:'addressfreshproject',
   nearproject:'addressnearproject',bareproject:'addressbareproject',
   direct:'addressdirect',near:'addressnear',single:'addresssingle',fresh:'addressfresh'

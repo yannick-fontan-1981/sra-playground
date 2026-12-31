@@ -35,6 +35,14 @@ function continuation(p,incumbent,plan,context,mode,result){
   // A rival point inside the stationary carrier is a plausible
   // selection, but it cannot test the proposed arrival on this turn.
   if(!p.observed&&stay&&mode!=='deferred')return decide('test-arrival',true);
+  // A verified observation from an earlier episode licenses a new
+  // experiment. The first return still has to confirm the new binding.
+  if(!p.observed&&p.application&&mode!=='blocked'){
+    const otherPossible=point&&p.choices.some(v=>v[0]===point[0]&&v[1]===point[1]);
+    if(mode==='firsttest')return decide('unconditional-test',true);
+    if(p.application.scope==='analogous'&&(mode!=='handover'||!otherPossible))
+      return decide('test-analogy',true);
+  }
   return decide('need-a-measurement');
 }
 
@@ -54,7 +62,7 @@ export function reviewAddress({candidate,incumbent,plan,context,mode,remaining})
   const result=(reason,eligible=false)=>({...evidence,reason,eligible});
   if(same)return result('agreement');
   if(!grounded)return result('unsupported');
-  if(["renewed","guarded","strict","personal","deferred","pointwise"].includes(mode))
+  if(["renewed","guarded","strict","personal","deferred","pointwise","blocked","handover","firsttest"].includes(mode))
     return continuation(p,incumbent,plan,context,mode,result);
   if(!uncommitted(plan,context.busy))return result('commitment');
   if(!plan)return result('silent',true);

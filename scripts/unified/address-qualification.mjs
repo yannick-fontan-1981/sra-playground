@@ -90,10 +90,40 @@ function summary(run){
     assert.equal(r.source,manifest.source);
     assert.equal(r.policy,manifest.policy);
     assert.equal(r.view,manifest.view);
-    let last;
+    let last,first;
     for(const event of r.events){
       verifyEvent(r,event,address);
       const p=event.before.trial?.derivation?.field?.project;
+      const application=p?.application,answer=event.after.reply;
+      if(application){
+        assert.equal(application.prediction,'arrival');
+        assert.equal(application.target,p.forecast.target);
+        assert.equal(p.observed,0);
+        if(application.source){
+          assert.equal(last.before.at,event.before.at-1);
+          assert(last.after.reply.credit);
+          assert.deepEqual(application.source,last.after.reply.field.retainedRelation);
+        }
+        if(application.scope==='analogous')
+          assert.deepEqual(application.roles,application.source.roles);
+        if(application.scope==='cold')assert(!application.source);
+        if(event.before.trial.field?.reason==='test-analogy')assert.equal(application.scope,'analogous');
+        const test=answer.field.application;
+        assert.equal(test.scope,application.scope);
+        if(test.status==='confirmed')
+          assert(answer.field.displaced&&answer.field.to===application.target);
+        if(test.status==='contradicted')assert(answer.field.denied);
+        first=event;
+      }
+      if(answer?.field?.retainedRelation){
+        const saved=answer.field.retainedRelation;
+        assert(answer.credit&&p?.continuation.length===1);
+        assert.equal(first.before.level,event.before.level);
+        assert.equal(first.after.reply.field.application.status,'confirmed');
+        assert.deepEqual(saved,{roles:first.before.trial.derivation.field.project.application.roles,
+          effect:'arrival',completion:'credited'});
+        assert.equal(event.before.trial.actualField.forecast.reading.target,p.goal);
+      }
       if(p?.discharge){
         assert.equal(event.before.at,last.before.at+1);
         assert.equal(event.before.level,last.before.level);
@@ -114,7 +144,7 @@ function summary(run){
   }
   const steps=records.flatMap(r=>r.steps);
   const issued=count(responses,t=>t.issued);
-  if(['passive','reference','fields','watch','paidwatch'].includes(arm))assert(!issued);
+  if(['passive','reference','fields','watch','paidwatch','borrowwatch'].includes(arm))assert(!issued);
   return {games:records.length,won:sum(records,t=>t.won),levels:sum(records,t=>t.levels),
     complete:count(records,t=>t.finished),gestures:steps.length,cpuUs:sum(records,t=>t.cpuUs),
     decisionMs:sum(records,t=>t.decisionAndReturnMs),undo:count(steps,t=>t.action==='undo'),
@@ -140,7 +170,9 @@ export function compare(runs){
     for(const key of ['source','fingerprint','node'])assert.equal(r.manifest[key],runs[0].manifest[key]);
     const find=t=>runs.find(q=>q.history===history&&q.arm===t);
     const changes=contrast(find('reference'),r);
-    if(['passive','reference','watch','paidwatch'].includes(arm))assert.deepEqual(changes,[]);
+    if(['passive','reference','watch','paidwatch','borrowwatch'].includes(arm))assert.deepEqual(changes,[]);
+    if(arm==='borrowlocal')assert.deepEqual(contrast(find('borrow'),r),[]);
+    if(arm==='borrowblocked')assert.deepEqual(contrast(find('paid'),r),[]);
     if(arm==='paidlocal')assert.deepEqual(contrast(find('paid'),r),[]);
     if(arm==='local')assert.deepEqual(contrast(find('renew'),r),[]);
     if(arm==='direct')assert.deepEqual(contrast(find('joint'),r),[]);
@@ -168,7 +200,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     const protocols=pairs.map(t=>{
       const [history,...arms]=t.split(',');
       assert(arms.length&&new Set(arms).size===arms.length);
-      assert(arms.includes('reference')&&(arms.includes('passive')||arms.includes('watch')||arms.includes('paidwatch')));
+      assert(arms.includes('reference')&&(arms.includes('passive')||arms.includes('watch')||arms.includes('paidwatch')||arms.includes('borrowwatch')));
       return [history,arms.join(' ')];
     });
     const data=collect(path,set,protocols);

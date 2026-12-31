@@ -591,6 +591,12 @@ const overlays={
   factoredmodeladdresspaidguard:['factoredmodeladdresspaid',{fieldMode:'guarded'}],
   factoredmodeladdresspaidown:['factoredmodeladdresspaid',{fieldMode:'personal'}],
   factoredmodeladdresspaidstrict:['factoredmodeladdresspaid',{fieldMode:'strict'}],
+  factoredmodeladdressborrow:['factoredmodeladdresspaid',{carryArrival:true}],
+  factoredmodeladdressborrowdirect:['factoredmodeladdressborrow',{directModel:true}],
+  factoredmodeladdressborrowwatch:['factoredmodeladdressborrow',{holdField:true}],
+  factoredmodeladdressborrowlate:['factoredmodeladdressborrow',{fieldMode:'handover'}],
+  factoredmodeladdressborrowalways:['factoredmodeladdressborrow',{fieldMode:'firsttest'}],
+  factoredmodeladdressborrowblocked:['factoredmodeladdressborrow',{fieldMode:'blocked'}],
   factoredmodeljointcreditdirect:['factoredmodeljointcredit',{directModel:true}]
 };
 export const checkpointNames=Object.freeze([...checkpoints,'factoredselfaudit','factoredreadability',...Object.keys(overlays)]);
