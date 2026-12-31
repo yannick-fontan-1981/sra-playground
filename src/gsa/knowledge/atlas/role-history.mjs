@@ -1,3 +1,5 @@
+import {competition} from './history-selection.mjs';
+
 // Construct a condition of action in the coordinates of an effect.
 // 0 separates two measured transitions. 1 and 2 address the start
 // and end of the proposed change. No word or length denotes a method.
@@ -102,6 +104,8 @@ function candidates(prefix,rows,width,allowance,cost,options){
 // of measured contrasts onto role histories, after independent reuse.
 export function createHistory(options={}){
   let prior=validate(options.historyEvidence);
+  if(prior.length&&options.historyBank)throw Error('Ambiguous source');
+  const pool=options.historyBank&&competition(options,validate,order,depth);
   const local=[],visits=new Set();
   let from,to,prefix=[],prepared,actual,revoked,ambiguous;
   function plan(state,proposal,receipt,remaining,cost){
@@ -114,14 +118,17 @@ export function createHistory(options={}){
     if(width==null)return {lack:'no-context-induction'};
     const available=remaining-proposal.plan.length+1;
     if(available<=0)return {lack:'no-time-to-compose'};
-    const result=candidates(prefix,rows,width,available,cost,options);
+    const selected=pool?.compare(prefix,proposal.plan.length,remaining,cost);
+    if(selected?.lack)return selected;
+    const result=selected?{best:{word:[selected.role]},alternatives:selected.alternatives.length}:
+      candidates(prefix,rows,width,available,cost,options);
     if(!result.best)return result;
     const {best,alternatives}=result;
     const role=best.word[0],past=context(prefix.concat(role));
     const supports=rows.filter(t=>code(suffix(t.past,width))===code(suffix(past,width)));
     const expect=supports[0]?.effect;
     const possible=options.allowStale?role===END||prefix.includes(END):past.includes(END);
-    const predicted=possible?expect:0;
+    const predicted=selected?(selected.uncertain?null:selected.forecast[0]):possible?expect:0;
     const needsMeasure=predicted==null||best.untried!=null;
     if(needsMeasure&&(!cost.budget.probes||!cost.budget.investigations&&!prefix.length))
       return {lack:'no-experiment-budget'};
@@ -131,7 +138,7 @@ export function createHistory(options={}){
     }
     const request=role===END?to:from;
     prepared={from,to,role,request,past,word:best.word,width,alternatives,
-      ...result.coverage&&{coverage:result.coverage},
+      ...selected&&{selected},...result.coverage&&{coverage:result.coverage},
       source:prior.length,local:local.length,supports:supports.length,
       prediction:predicted??null,contrast:possible?['arrival','unchanged']:['unchanged','unexpected'],
       ...best.untried&&{test:best.untried},...revoked&&{revoked:true}};
@@ -155,6 +162,7 @@ export function createHistory(options={}){
     if(!cost.test(local.length+prior.length+1))return {status:'insufficient'};
     const effect=Number(motion),past=p.past;
     const contrary=p.prediction!==null&&p.prediction!==effect;
+    const verdict=pool?.receive(p.selected,effect,cost);
     const removed=!!(prior.length&&contrary&&!options.holdHistory);
     if(removed){prior=[];revoked=true}
     const old=local.find(t=>code(t.past)===code(past));
@@ -162,8 +170,11 @@ export function createHistory(options={}){
     if(!old)local.push({past:past.slice(),effect});
     if(motion){visits.add(p.from+','+p.to);prefix=[]}
     else prefix.push(p.role);
-    const width=order(prior.concat(local),cost);
+    // The next proposal re-reads the context length. While sources
+    // remain live, billing the same inference twice serves no decision.
+    const width=verdict?.after?undefined:order(prior.concat(local),cost);
     return {status:motion?'arrival':'unchanged',past:past.slice(),effect,contrary,removed,
+      ...verdict&&{selection:verdict},
       width,conflict:!!ambiguous,distinct:visits.size};
   }
   function exportAfterCredit(){
