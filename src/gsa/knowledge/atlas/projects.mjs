@@ -1,6 +1,7 @@
 // Derive competing projects from the current model. The path solver supplies
 // conditional trajectories. It never chooses a goal on behalf of the learner.
 import { route } from '../../factors/routes.mjs';
+import {phased} from './turnstile.mjs';
 import { reach } from '../../factors/travel-space.mjs';
 import { closed, identify, wins } from '../../factors/processes.mjs';
 import { move } from '../../factors/scene.mjs';
@@ -169,6 +170,10 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
   const { g, state } = m,
     { open, gap } = beliefs;
   const pending = settings.noInvestigation ? [] : open;
+  if(settings.prioritizeGate&&beliefs.conditional){
+    const trial=phased(m,menu,remaining,budget);
+    if(trial)return trial
+  }
   if (
     beliefs.recruit &&
     budget.investigations &&

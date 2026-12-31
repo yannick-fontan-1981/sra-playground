@@ -62,6 +62,7 @@ const booleanOptions = [
   'exportPlan',
   'exportEvidence',
   'keepUntilConflict',
+  'prioritizeGate',
   'silhouettes',
   'noConfirmContact',
   'noBands',
@@ -238,6 +239,10 @@ export function createLearner(options = {}) {
     const continuing = !!legal(plan);
     if (!continuing) {
       if (!settings.noInvestigation) {
+        if(settings.prioritizeGate&&profile.dynamicAccess&&!learned&&gap.kind==='conditional'&&open.length){
+          beliefs.open=open.filter(t=>!t.from);
+          beliefs.resume=!!beliefs.open.length
+        }
         const question = settings.supports && supportProblem(m, gap, open, ledger);
         beliefs.frontier = frontier(open, gap, ledger, settings.unlinked || !!question);
         if (question && beliefs.frontier) {
