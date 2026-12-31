@@ -8,6 +8,7 @@ import {expressions} from '../../factors/references.mjs';
 import {infer} from '../../factors/expansion.mjs';
 import {physical,scopes} from '../../factors/program-trace.mjs';
 import {directAccount} from './direct.mjs';
+import {opposite,reconcile} from './reading-order.mjs';
 
 const query=cost=>cost.q??directAccount({limit:1});
 const cells=t=>[t.a,t.b].join();
@@ -81,7 +82,7 @@ export function project(problem,solution,cost){
     reads:physical(problem,route).used};
 }
 
-function solve(scene,e,cost,options){
+function solve(scene,e,cost,options,d){
   const p=e.problem;
   if(!cost.assess(0,scene.objects.length*p.groups.length*4))return;
   const anchor=options.noEmphasis?undefined:emphasis(scene,e);
@@ -99,6 +100,22 @@ function solve(scene,e,cost,options){
     });
     return {e,solutions:[{bindings,root:anchor??p.groups[0].name}],anchor,expanded:0,baseline:true};
   }
+  const backward=options.compareOrder&&opposite(e,d);
+  const forward=sequences(p,cost,linked,options);
+  if(!forward)return;
+  if(!backward){
+    if(!forward.solutions.length)return false;
+    return {e,anchor,...forward};
+  }
+  const reverse=sequences(backward,cost,linked,options);
+  if(!reverse)return;
+  if(!forward.solutions.length&&!reverse.solutions.length)return false;
+  const order=reconcile(scene,e,d,forward.solutions,reverse.solutions,backward,cost);
+  if(!order)return;
+  return {e,anchor,...order,expanded:forward.expanded+reverse.expanded};
+}
+
+function sequences(p,cost,linked,options){
   let result=search(p,cost);
   if(!result)return;
   let expanded=result.expanded;
@@ -109,8 +126,7 @@ function solve(scene,e,cost,options){
     expanded+=result.expanded;
   }
   const solutions=result.solutions.filter(t=>!t.cycle||!options.noCycle);
-  if(!solutions.length)return false;
-  return {e,solutions,anchor,expanded};
+  return {solutions,expanded};
 }
 
 export function interpretations(scene,cost,options={}){
@@ -157,7 +173,7 @@ export function interpretations(scene,cost,options={}){
         const e=expressions({old:scene,candidate:k},template);
         if(!e)continue;
         stats.expressions++;
-        const plan=solve(scene,e,cost,options);
+        const plan=solve(scene,e,cost,options,d);
         if(plan==null)return stop('unfinished-search');
         if(!plan)continue;
         plans.push({...plan,axis:d,matches:matches.length,aperture:!options.noAperture});

@@ -4,6 +4,7 @@
 import {scan,key,taxicab} from '../../factors/scene.mjs';
 import {interpretations,project} from './complementary-roles.mjs';
 import {focus} from './conditional-argument.mjs';
+import {challenge,inspectStart,orient,witness} from './reading-order.mjs';
 import {directAccount} from './direct.mjs';
 import {measure,timed} from './address-effort.mjs';
 import {initialEffort} from './projects.mjs';
@@ -18,7 +19,8 @@ function path(m){
   const {e,axis,expanded,anchor,aperture,matches,solutions}=m;
   return {axis,expanded,anchor,aperture,matches,program:e.problem,
     supply:e.members.map(v=>v.p),slots:e.holes.map(v=>v.p),
-    models:solutions.map(t=>({bindings:t.bindings,root:t.root,cycle:t.cycle}))};
+    ...m.reading&&{reverse:m.backward,reading:m.reading},
+    models:solutions.map(t=>({bindings:t.bindings,root:t.root,cycle:t.cycle,...t.sign&&{sign:t.sign}}))};
 }
 
 function optionsFor(model,holding,cost,policy){
@@ -57,6 +59,8 @@ function align(model,t,i,j){
 }
 function forecast(model,holding,command){
   const {e,placed}=model;
+  if(!command.p&&model.reading?.status==='pending'&&!model.placed.size&&!model.challenged)
+    return challenge(model);
   if(!command.p)return {kind:'test-completion',complete:placed.size===e.members.length};
   const i=at(e.members,command.p),j=at(e.holes,command.p);
   if(!holding){
@@ -74,6 +78,7 @@ function forecast(model,holding,command){
 
 function observe(model,receipt,prior,frame,cost,options){
   if(!receipt)return {lack:'unbound-action'};
+  if(receipt.kind==='test-start')return inspectStart(model,receipt,prior,frame,cost);
   if(receipt.kind==='test-completion')return {lack:'no-credit'};
   if(options.openLoop){
     if(receipt.kind==='test-control')return {holding:receipt,assumed:true};
@@ -113,7 +118,7 @@ function observe(model,receipt,prior,frame,cost,options){
 }
 
 function choose(model,holding,menu,remaining,cost,policy){
-  const {placed,e,solutions}=model;
+  const {placed,e}=model;
   const needed=(e.members.length-placed.size)*2-Number(!!holding);
   if(needed>remaining)return {lack:'insufficient-horizon'};
   if(!needed){
@@ -122,15 +127,23 @@ function choose(model,holding,menu,remaining,cost,policy){
     return {command:{d:keys[0]},reason:'no-open-slot',terminal:true};
   }
   if(!menu.includes(6))return {lack:'no-public-address'};
-  const goal=optionsFor(model,holding,cost,policy);
+  if(policy.challenge&&model.reading?.status==='pending'&&!model.challenged&&
+    !placed.size&&!holding&&remaining>=needed+2&&challenge(model)){
+    const keys=menu.filter(d=>d!==6&&d!==7);
+    if(keys.length===1)return {command:{d:keys[0]},reason:'test-order'};
+  }
+  const oriented=orient(model,holding,cost,policy);
+  if(oriented.lack)return oriented;
+  const goal=oriented.goal??optionsFor(model,holding,cost,policy);
   if(!goal)return {lack:'no-binding'};
-  const {i,j,count,t}=goal;
-  const result=model.baseline?undefined:project(e.problem,t,cost);
-  if(!model.baseline&&!result)return {lack:'unverified-result'};
+  const {i,j,count,t,other,joint}=goal;
+  const result=model.baseline?undefined:project(t.sign===-1?model.backward:e.problem,t,cost);
+  const alternative=other&&project(model.backward,other,cost);
+  if(!model.baseline&&!result||other&&!alternative)return {lack:'unverified-result'};
   const source=holding?holding.side==='target':!policy.reverse;
   const p=source?e.members[i].p:e.holes[j].p;
   return {command:point(p),reason:holding?'try-application':'find-control',
-    support:count,rivals:solutions.length-count,i,j,result};
+    ...joint?{joint,alternative,pairs:count}:{support:count,rivals:model.solutions.length-count},i,j,result};
 }
 
 export function createPlacementReader(options={}){
@@ -163,12 +176,12 @@ export function createPlacementReader(options={}){
       opening=path(model);
     }
     const answer=timed(options,'search',()=>choose(model,holding,menu,remaining,cost,options));
-    if(!answer.command)return stop(answer.lack);
+    if(!answer.command)return stop(answer.lack,model.reading);
     const experiment=!model.placed.size||answer.terminal;
     if(experiment&&!cost.budget.probes)return stop('probe-budget');
     const {command,terminal,...details}=answer;
     const proof={at:atStep,remaining,experiment:!!experiment,...details,path:opening,consumed:[...model.placed],
-      holding,receipt:forecast(model,holding,command),cost:cost.report()};
+      holding,...model.reading&&{reading:model.reading},receipt:forecast(model,holding,command),cost:cost.report()};
     options.trace?.(proof);
     return {command,terminal,proof};
   }
@@ -188,6 +201,7 @@ export function createPlacementReader(options={}){
       else{
         answer=observe(model,last.receipt,rows,frame,cost,options);
         halt=answer.lack;
+        if(model.reading&&answer.displaced)answer.axisEvidence=witness(model,frame,cost);
         holding=answer.holding;
         last.frame=frame;
       }
