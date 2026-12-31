@@ -82,6 +82,8 @@ const booleanOptions = [
   'noSubstitute',
   'noReservation',
   'functional',
+  'recoverFunctions',
+  'projectFunctions',
   'givenRequirements'
 ];
 const knownParents = new Set(atlas.parents.classes.map((c) => c.id));
@@ -91,10 +93,14 @@ export function createLearner(options = {}) {
   const settings = structuredClone(options);
   if (settings.functional && (!settings.silhouettes || settings.globalOnly))
     throw Error('Functional interpretation requires an enabled layer model');
-  if ((settings.givenRequirements || settings.detach) && !settings.functional)
+  if ((settings.givenRequirements || settings.recoverFunctions || settings.projectFunctions || settings.detach) && !settings.functional)
     throw Error('Missing functional interpretation');
+  if ((settings.recoverFunctions && settings.projectFunctions) ||
+      ((settings.projectFunctions || settings.recoverFunctions) && settings.givenRequirements))
+    throw Error('Conflicting origins for the same need');
   const detachable = ['samePlacement','indispensable','substitute','reservation','shortage','support',
-    'protect','trigger','compatible','sideEffects','realization','interference','duration','capacity'];
+    'protect','trigger','compatible','sideEffects','realization','interference','duration','capacity',
+    'concurrent','temporary','carried','reconnect','residual','coeffect'];
   if (settings.detach && (!Array.isArray(settings.detach) || settings.detach.some(t => !detachable.includes(t))))
     throw Error('Unknown functional relation');
   if (settings.sustained && !settings.globalOnly)
@@ -455,6 +461,13 @@ export function createLearner(options = {}) {
       const plan = layer.plan, prior = layer.state;
       const result = absorbLayers(layer, pending, { credit, frame }, ledger, settings, turn, measured);
       if (settings.functional) {
+        if (settings.recoverFunctions || settings.projectFunctions) {
+          layer.residual = undefined;
+          if (result.aligned && result.revision && plan?.construction) {
+            layer.residual = layer.state.agents.map((_,i)=>plan.program
+              .filter(t=>t.d>0&&t.task.i===i).map(t=>t.d));
+          }
+        }
         const updates = updateVisits(layer,plan,turn,result,prior);
         if (updates) result.functions=updates;
       }

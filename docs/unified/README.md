@@ -19024,3 +19024,40 @@ Le dispositif `functional` part de destinations inférées et encore inoccupées
 **Limites.** Les règles de génération des relations sont écrites. La compatibilité des porteurs, les sites, les dépendances et l'ordre sont instanciés en jeu. Les plans décomposés passent de deux à trois. Les cinq autres niveaux utilisent encore une recherche conjointe. Au quatrième niveau le plan infructueux coûte 119 développements de plus. Le bilan total économise 84 développements et 1 043 transitions, avec 24 recherches au lieu de 20. Maximum 29 branches sur 32. Sur le passage C7g, les capteurs et la recherche du lecteur prennent 44 et 113 ms cumulées pour DIM6. Les séries ne sont pas équilibrées pour la vitesse. L'effet de la voie d'accès à l'atlas est nul face au direct. Aucun effet sur les neuf autres départs. Total 41/80 et 1 883 commandes. Aucun jeu indépendant gagné.
 
 Reproduire avec `node scripts/unified/function-depth.mjs sortie.json.gz layers former joint frontier formerOnly claims dynamic local only noExchange noSupport noCircuit noJoin noCapacity withoutBoth noRevision noTiming noOrder noProbes`, puis `node scripts/unified/function-depth.mjs autre.json.gz open former dynamic local`. Tests `node --test tests/knowledge/atlas/function-depth.test.mjs tests/unified/function-depth.test.mjs`. Classer séparément l'absence d'une primitive, une relation non retrouvée, un ancrage incomplet, un refus de budget, un calcul non concluant, une utilisation et son effet mesuré. Prochaine lacune, faire naître un besoin des impossibilités de transport et des dépendances entre buts, y compris sans passage individuel obligatoire.
+
+### C7h–i · Former les tâches à partir des effets manquants
+
+**Question.** Peut-on retirer à la fois l'ordre de préparation historique, le calcul préalable des coupures de C7g et la recherche conjointe de secours ? Sur la seule admission de développement qui suscite le modèle superposé, oui. Le lecteur déduit les positions et les correspondances de l'image, formule les arrivées et les livraisons non satisfaites et interroge les lois de mouvement qu'il vient de proposer. Aucun nom, objectif local, sous-but, ordre ou chemin ne vient du banc.
+
+**Mécanisme.** Chaque sujet projette ses déplacements et ceux de ses charges. Quand une projection demanderait l'appui d'un autre, elle reste conditionnelle. Une intervention sur le modèle teste qui pourrait fournir la fonction requise. Les extrémités des parcours locaux qui y parviennent deviennent des effets disponibles, avec leurs pertes et leurs propres conditions. Les conditions nouvelles renvoient aux fournisseurs à leur tour. Une même position peut conclure une tâche et soutenir une autre. La recherche symbolique déjà présente dans l'atlas compose les effets, puis le modèle simule strictement les positions simultanées. Un départ devenu différent impose une nouvelle recherche locale si nécessaire. Le modèle relit ensuite les services sur le parcours vérifié, distingue le bénéficiaire mobile de la charge et suspend l'attribution en cas de masquage ou de plusieurs fournisseurs suffisants.
+
+**Résultat de développement.** Les 19 conditions de C7h représentent 2 738 commandes rejouées. Les quatre comparaisons C7i en représentent 7 514 sur les dix départs autorisés. La couverture native du lecteur seul y reste à **41/80**. Le score du pilote complet habituel sur ce petit périmètre est déjà de 80/80. Aucun transfert indépendant.
+
+| DIM6 depuis la première image | Niveaux | Gestes | Développements | Transitions |
+|---|---:|---:|---:|---:|
+| Ancienne décomposition seule ou C7g seul | 2 | 66 | 1 791 | 7 160 |
+| C7g avec secours conjoint | 8 | 283 | 14 831 | 86 031 |
+| Reconstruction sans ordre ni secours | 8 | 277 | 6 006 | 24 258 |
+| Même déduction en calcul direct | 8 | 277 | 6 006 | 24 258 |
+| Reconstruction après échec des coupures, sans secours conjoint | 8 | 277 | 3 767 | 15 222 |
+| Reconstruction sans réutilisation du reste du projet | 7 | 272 | 6 050 | 24 412 |
+
+**Premier écart.** Au troisième départ, A ne peut finir sans les appuis 23 et 48. Pour les établir ensemble, B a besoin de 41. Le modèle place A sur 41, mène B à son but 23 tout en plaçant sa caisse sur 48 puis termine A sur 34. Au geste global 69, sur la même image, il descend au lieu d'aller à droite. Ce niveau coûte 23 gestes contre 25. Au cinquième, le rôle de 56 provient du mouvement d'une charge. Sa traversée est vérifiée au geste 139. Les deux services libérés au geste 271 sont différents, même lors d'un seul franchissement.
+
+**Révision.** Au dernier départ, les refus 248 et 272 distinguent deux appuis étrangers aux sites 62 puis 30. La révision garde uniquement les commandes résiduelles du projet aligné. Elle en redérive toutes les conditions depuis les nouvelles hypothèses, puis recontrôle chaque geste sur l'état collectif. Ces projections sont débitées. Une nouvelle recherche par refus suffit, avec 38 puis 3 développements. Sans cette réutilisation, les huit recherches sont épuisées malgré 59 819 développements disponibles. L'échec est imputable ici au budget de recherches distinctes.
+
+**Retraits.** Sans recherche d'une réalisation simultanée, 2 niveaux. Sans prise en compte de l'effet associé à une tâche terminée, 1. Sans capacité de substitution, calcul de la condition d'une charge mobile, placements temporaires, prise en compte des révocations, composition ou reprise depuis un autre départ, aucun départ validé. L'absence de mesure temporelle, de protection du porteur déjà engagé ou des trois exports laisse les 277 gestes inchangés. La protection est néanmoins mise à l'épreuve par un contre-exemple construit. Les contrôles couvrent aussi 128 dispositions faisant varier réflexion, axes, longueur, pression, charge et attribution des rôles, ainsi qu'un cas sans remplacement utile, le refus d'une sélection déjà démentie et une charge non identifiable.
+
+**Bornes.** Un compte de 32 branches intellectuelles par occasion, au plus 22 mesurées en reconstruction sur DIM6, huit recherches, quatre enquêtes, 60 000 développements, 300 000 transitions et 12 288 tests par niveau. La frontière de chaque acteur sert à plusieurs requêtes. La première extension pour répondre à une obligation externe débite une enquête. Le solveur symbolique conserve ses plafonds de douze faits et dix-huit opérations. Le modèle garde une famille limitée de projections, un rôle d'origine par support et des hypothèses de départ héritées de la perception. Un échec à ce stade ne démontre pas une impossibilité. Dans C7i, p95 total observé de 0,89 ms et pointe de recherche de 23,6 ms sur DIM6, jusqu'à 203 ms de p95 sur une autre ouverture. Ces mesures isolées n'établissent pas un gain de vitesse.
+
+Sur les neuf autres départs, ni sollicitation de cette représentation, ni modification d'un seul geste. Le direct à hypothèses identiques obtient les mêmes parcours et interprétations sur les dix. L'apport est celui des relations et du calcul des conditions, sans preuve de supériorité du registre des 900 formes. Le prochain contrôle vise la mobilisation dans le pilote partagé, puis une seconde représentation.
+
+Reproduction avec Node 24 et des destinations neuves.
+
+```powershell
+node scripts/unified/function-depth.mjs C7h-reprise.json.gz layers formerOnly only dynamic reconstructed directConditional recovery jointReserve noResidual noTemporary noCombinedSearch noCombinedEffect noLoad noReconnect noWithdrawal noProtection noSolver noCargo noConditionalTiming noConditionalExports
+node scripts/unified/function-depth.mjs C7i-reprise.json.gz open dynamic reconstructed directConditional recovery
+node --test --test-concurrency=2 tests/knowledge/atlas/*.test.mjs tests/unified/access-*.test.mjs tests/unified/function-*.test.mjs
+```
+
+139 contrôles réussis. [C7h](evidence/C7h-access.json.gz) · [C7i](evidence/C7i-access.json.gz). Aucun changement d'édition active, d'exclusion ni du témoin U447z.

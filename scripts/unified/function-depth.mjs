@@ -10,7 +10,17 @@ import {compare} from './access-experiment.mjs';
 import {createLearner} from '../../src/gsa/knowledge/atlas/learner.mjs';
 
 const detached=(...detach)=>({functional:true,detach});
+const conditional={functional:true,projectFunctions:true,staticSchedule:true};
+const minus=(...detach)=>({...conditional,detach});
 export const depth={
+  reconstructed:conditional,directConditional:{...conditional,direct:true},
+  recovery:{functional:true,recoverFunctions:true,staticSchedule:true},
+  jointReserve:{...conditional,staticSchedule:false},
+  noResidual:minus('residual'),noTemporary:minus('temporary'),noCombinedSearch:minus('concurrent'),
+  noCombinedEffect:minus('coeffect'),noLoad:minus('carried'),noReconnect:minus('reconnect'),
+  noWithdrawal:minus('sideEffects'),noProtection:minus('protect'),noSolver:minus('realization'),
+  noCargo:minus('substitute'),noConditionalTiming:minus('duration'),
+  noConditionalExports:{...conditional,exportPlan:false,exportEvidence:false,exportAccess:false},
   former:{},joint:{globalOnly:true},frontier:{globalOnly:true,sustained:true},
   claims:{functional:true,givenRequirements:true},dynamic:{functional:true},
   local:{functional:true,direct:true},only:{functional:true,staticSchedule:true},
@@ -29,7 +39,7 @@ export function extract(row,report){
     const {project:t}=p;
     const start={i:i+1,at:p.at,prior:i?row.steps[i-1].after:row.opening,command:d.before.candidate.command};
     if(!p.continuing){
-      const decomposition=t.cost?.every(k=>k.kind==='prepare'||k.kind==='finish');
+      const decomposition=t.cost?.every(k=>k.kind==='prepare'||k.kind==='finish'||k.kind==='provide');
       plans.push({...start,cost:t.cost,protocol:t.protocol,length:t.length,
         computed:t.visits,decomposition,goal:p.goals,origin:p.world.origins,items:p.world.objects,
         laws:p.laws,supports:p.supports,ties:p.world.ties,effort:p.effort,branches:p.cost.branches,
@@ -40,7 +50,8 @@ export function extract(row,report){
       const seen=d.replyA?.actual;
       const measurements=d.replyA?.functions??[];
       for(const x of measurements){
-        if(seen)assert.equal(seen.agents[x.actor],x.location);
+        if(seen&&!x.load)assert.equal(seen.agents[x.actor],x.location);
+        if(seen&&x.load&&x.location!=null)assert(seen.boxes[x.actor].includes(x.location));
         if(['released','used'].includes(x.status))assert(seen&&!d.credit);
       }
       uses.push({...start,need:command,measurements,status:d.replyA?.status,credit:d.credit});

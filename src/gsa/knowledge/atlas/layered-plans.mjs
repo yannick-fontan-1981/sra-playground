@@ -2,6 +2,7 @@
 // finite gate model. The image may be sufficient for only part of it.
 import { pairedSurface, layeredWorld, illustrated } from './insignia.mjs';
 import { obligations, routeTasks, stamp } from './pledges.mjs';
+import { reconstruct } from './conditional-projects.mjs';
 import { discover } from './function-projects.mjs';
 import { bindVisits, forecastVisits } from './function-duration.mjs';
 import { jointPath, sustainedPath } from './leases.mjs';
@@ -69,11 +70,22 @@ const directOrders = [
   { scale: 4, reward: 2, approach: 1, early: 0.5, lease: 2 },
   { scale: 6, reward: 0, approach: 0, early: 1, lease: 0 }
 ];
-function build(m, menu, remaining, budget, settings, schedule) {
+function build(m, menu, remaining, budget, settings, protocol, q) {
   const { g, state, rules, tried } = m;
+  const schedule = protocol?.schedule;
   if (schedule) {
     const plan = routeTasks(g, state, schedule, menu, remaining, budget, rules, tried);
     if (plan) return plan;
+  }
+  if (settings.recoverFunctions || settings.projectFunctions) {
+    const {plan,record} = reconstruct(m,q,budget,settings,menu,remaining);
+    protocol.report.conditional=record;
+    if (plan) {
+      Object.assign(protocol.report,plan.construction);
+      protocol.requests=plan.construction.claims;
+      protocol.schedule=plan.cost.map(t=>plan.program[t.at].task);
+      return plan;
+    }
   }
   if (settings.staticSchedule) return;
   if (!settings.globalOnly) return jointPath(g, state, menu, remaining, budget, rules, tried);
@@ -104,17 +116,20 @@ export function proposeLayers(m, profile, q, budget, settings, menu, remaining, 
   const continuing = !!m.plan;
   let protocol;
   if (!continuing) {
-    if (!settings.globalOnly && !m.changes.some((t) => t.kind === 'borrow') && !rules.cargoOnly) {
+    if (!settings.projectFunctions && !settings.globalOnly && !m.changes.some((t) => t.kind === 'borrow') && !rules.cargoOnly) {
       if (settings.functional) {
         const prior = settings.givenRequirements ? obligations(g,s,q,{...settings,requestsOnly:true}) : undefined;
         if (!settings.givenRequirements || prior) protocol = discover(m,q,budget,settings,prior);
       } else protocol = obligations(g, s, q, settings);
     }
-    m.plan = measure('search', () => build(m, menu, remaining, budget, settings, protocol?.schedule));
+    if ((settings.recoverFunctions || settings.projectFunctions) && !protocol)
+      protocol={report:{events:[],trace:[]},requests:[],proof:[]};
+    m.plan = measure('search', () => build(m, menu, remaining, budget, settings, protocol, q));
     if (settings.functional) {
+      m.residual = undefined;
       m.attempt = protocol?.report;
       if (m.plan) {
-        const fallback = m.plan.cost.some(t=>!['finish','prepare'].includes(t.kind));
+        const fallback = m.plan.cost.some(t=>!['finish','prepare','provide'].includes(t.kind));
         m.plan.generation = m.generation = (m.generation ?? 0) + 1;
         if (!fallback) {
           m.plan.visits = bindVisits(m,protocol,m.plan,m.generation,turn,budget);

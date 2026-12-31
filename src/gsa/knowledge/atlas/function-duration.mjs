@@ -1,9 +1,26 @@
 // Bind functions to visits, not to frame numbers. Dates are local to
 // a candidate plan. An interval ends only on an observed distinct exit.
+import {displacement} from './conditional-claims.mjs';
 import {held,accomplished} from './pledges.mjs';
 import {reasoning,reviewFunction} from './function-relations.mjs';
 
-const position=(s,u)=>s.agents[u.actor];
+function position(s,v,prior){
+  if(!v.load)return s.agents[v.actor];
+  const anchor=v.entered?v.entrance:v.approach;
+  if(s.boxes[v.actor].includes(anchor))return anchor;
+  const shift=displacement(prior,s,v.actor);
+  if(shift?.from===anchor)return shift.to;
+}
+function loadedVisit(m,program,i,actor,site,clock){
+  const from=projected(m.state,program,i-1);
+  const move=displacement(from,program[i].state,actor);
+  if(!move||move.to!==site)return;
+  let j=i+1;
+  while(j<program.length&&program[j].state.boxes[actor].includes(site))j++;
+  const exit=j<program.length&&displacement(program[j-1].state,program[j].state,actor);
+  return {approach:move.from,entrance:site,load:true,until:clock+j,
+    outlet:exit?.from===site&&exit.to!==move.from?exit.to:undefined};
+}
 const holds=(s,t)=>held(s,t.from,t);
 const projected=(initial,steps,j)=>j<0?initial:steps[j].state;
 
@@ -17,13 +34,15 @@ export function bindVisits(m,assignment,plan,generation,clock,budget){
       const demand=assignment.report.claims[id];
       const via=demand.via;
       if(!Array.isArray(via))continue;
-      let before=m.state;
-      for(let i=0;i<program.length;i++){
+      const lo=demand.at??0,hi=demand.at==null?program.length:lo+1;
+      let before=projected(m.state,program,lo-1);
+      for(let i=lo;i<hi;i++){
         if(budget.tests<=0)return;
         budget.tests--;
         const next=program[i].state,actor=slot.to;
         const entrance=next.agents[actor];
-        if(!via.includes(entrance)||entrance===before.agents[actor]){before=next;continue}
+        const load=demand.load&&loadedVisit(m,program,i,actor,via[0],clock);
+        if(demand.load?!load:(!via.includes(entrance)||entrance===before.agents[actor])){before=next;continue}
         // A path may use another viable occupancy than the proposed one.
         // Do not label such a movement evidence for the proposed holder.
         if(!holds(before,slot)){before=next;continue}
@@ -35,7 +54,7 @@ export function bindVisits(m,assignment,plan,generation,clock,budget){
         visits.push({channel:visits.length,generation,actor,demand:id,via:slot.site,holder:slot.holder,
           from:slot.from,site:slot.site,approach:before.agents[actor],entrance,
           outlet:outlet!==before.agents[actor]?outlet:undefined,since:clock,start:clock+Math.max(0,at),
-          entry:clock+i,until:clock+exit,entered:false});
+          entry:clock+i,until:clock+exit,entered:false,...load});
         before=next;
       }
     }
@@ -61,8 +80,8 @@ export function forecastVisits(m,q,turn,settings,expected){
     applicable:true,known:present!=null
   },'next-outstanding-support');
   const stages={0:'discharged',1:'maintain',2:'establish',3:'defer','-1':'unknown'};
-  const live=expected.alternatives.map(t=>({actor:position(t.state,close),holder:holds(t.state,close)}));
-  return {channel:close.channel,generation:close.generation,phase:stages[phase]??'unknown',present,
+  const live=expected.alternatives.map(t=>({actor:position(t.state,close,m.state),holder:holds(t.state,close)}));
+  return {channel:close.channel,generation:close.generation,...(close.load&&{load:true}),phase:stages[phase]??'unknown',present,
     entrance:close.entrance,actor:close.actor,holder:close.holder,site:close.site,
     from:close.from,entry:close.entry,until:close.until,live};
 }
@@ -75,13 +94,15 @@ export function updateVisits(m,plan,turn,result,prior){
   for(const v of plan.visits){
     if(v.ended)continue;
     const current=result.actual;
-    const location=current&&position(current,v);
+    const unclear=v.load&&(wasLatent?.some(([k])=>k===v.actor)||result.latent?.some(([k])=>k===v.actor));
+    if(unclear&&turn>=v.entry)v.unmeasured=true;
+    const location=current&&!unclear&&!v.unmeasured?position(current,v,prior):undefined;
     const observed=current&&active(m,v,result.latent);
     const contradiction=turn>=v.start&&turn<v.entry&&observed===false;
     const reading={channel:v.channel,actor:v.actor,generation:plan.generation,date:turn,location,
       applicable:!!current,active:observed,credit:result.status==='credit',contradiction};
     let status=reviewFunction(v,reading);
-    if(!current)status='unknown';
+    if(!current||v.unmeasured||unclear)status='unknown';
     // A later traversal can have exactly the same participant, entrance
     // and outlet. Do not credit it with the evidence from this visit.
     if(turn===v.entry&&location===v.entrance&&prior&&position(prior,v)===v.approach&&
@@ -90,7 +111,8 @@ export function updateVisits(m,plan,turn,result,prior){
     if(status==='released'&&plan.visits.some(w=>w!==v&&!w.ended&&w.start<=turn&&
       w.from===v.from&&w.site===v.site&&w.holder===v.holder))status='used';
     if(!result.continued&&!v.ended&&current)status='reconsider';
-    updates.push({id:v.channel,actor:v.actor,location,active:observed,status,generation:v.generation});
+    updates.push({id:v.channel,actor:v.actor,...(v.load&&{load:true}),location,
+      active:observed,status,generation:v.generation});
   }
   return updates;
 }

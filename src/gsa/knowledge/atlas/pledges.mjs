@@ -123,6 +123,16 @@ export function availableGround(g,s,i,x,assumptions){
         ));
 }
 export function step(g, s, d, assumptions = {}) {
+  return transition(g,s,d,assumptions);
+}
+
+// The only difference from ordinary movement is the source of the
+// access predicate. A conditional route cannot authorize a real move.
+export function requireStep(g,s,d,assumptions,requests) {
+  if(typeof requests!=='function')throw Error('Missing conditional projection');
+  return transition(g,s,d,assumptions,requests);
+}
+function transition(g,s,d,assumptions,requests) {
   const i = s.turn,
     a = s.agents[i];
   if (d < 0) {
@@ -137,8 +147,9 @@ export function step(g, s, d, assumptions = {}) {
     (s.agents.some((y, j) => j !== i && y === a) || s.boxes.some((r, j) => j !== i && r.includes(a)))
   )
     return;
-  const allowed = (x) =>
-    x >= 0 && ground(x) && !g.ties.some((t) => t.receivers.includes(x) && !covered(s, t.site));
+  const allowed = (x,load=false) =>
+    x >= 0 && (requests ? requests(x,load) :
+      ground(x) && !g.ties.some((t) => t.receivers.includes(x) && !covered(s, t.site)));
   const b = g.step[d][a];
   if (!allowed(b)) return;
   const pull = assumptions.laws?.[i] === -1;
@@ -148,7 +159,7 @@ export function step(g, s, d, assumptions = {}) {
   let boxes = s.boxes;
   if (box >= 0) {
     const target = pull ? a : g.step[d][b];
-    if (assumptions.fixedCargo || !allowed(target) || boxes[i].includes(target)) return;
+    if (assumptions.fixedCargo || !allowed(target,true) || boxes[i].includes(target)) return;
     if (
       g.owners[index] === i &&
       (s.agents.includes(index) || s.boxes.some((r, j) => j !== i && r.includes(index)))
@@ -166,6 +177,7 @@ export function step(g, s, d, assumptions = {}) {
 export function accomplished(g, s, task, policy) {
   const { i } = task;
   if (task.kind === 'prepare') return task.requirements.every((t) => held(s, i, t));
+  if (task.kind === 'provide' && !task.requirements.every(t => held(s,i,t))) return false;
   return (
     (policy.cargoOnly || g.destinations[i] == null || s.agents[i] === g.destinations[i]) &&
     (policy.agentOnly || g.cargo[i].sites.every((x) => s.boxes[i].includes(x)))
