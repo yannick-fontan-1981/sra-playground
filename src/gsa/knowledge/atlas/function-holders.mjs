@@ -1,6 +1,7 @@
 // A requirement names a function at a place during a consumer's
 // passage. Its holder is a variable. Two functions can share an event
 // even though two different places cannot share one physical object.
+import {jointProvision} from './joint-effects.mjs';
 import {availableGround,covered} from './pledges.mjs';
 
 const signature=v=>v.role+'/'+v.kind+'/'+v.index;
@@ -68,8 +69,8 @@ function groups(claims,brain){
     const coincident=claims.filter(d=>d.site===site);
     if(coincident.length>1){
       const alternatives=coincident.map(d=>d.allowed.map(a=>a.id));
-      const covered=brain.infer('samePlacement',when('simultaneous','equivalentSite'),
-        {alternatives},'one-placement-many-effects');
+      const covered=jointProvision(brain,alternatives.map(providers=>({slot:site,providers})),
+        'one-placement-many-effects');
       if(covered?.length===1){
         const allowed=coincident[0].allowed.filter(u=>alternatives.every(xs=>xs.includes(u.id)));
         if(allowed.length){

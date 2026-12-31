@@ -108,7 +108,7 @@ export function bindReading(group,state,op,contrast){
   if(!group)return;
   const from=state.agents[state.turn];
   if(contrast?.op===op&&contrast.source===from)
-    return {id:'motion',from,op,readings:contrast.readings,group};
+    return {id:contrast.id,from,op,readings:contrast.readings,fields:contrast.fields,group};
   if(!Number.isInteger(op)||op>=0)return;
   const subject=state.agents[-op-1];
   const k=group.members.findIndex(x=>x.site===subject);

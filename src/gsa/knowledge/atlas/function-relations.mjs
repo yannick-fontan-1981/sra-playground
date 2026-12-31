@@ -5,7 +5,7 @@
 const bindings=[
   ['arrival','world.goal.binding','team.arrivals',['participant','destination'],'misalignment'],
   ['indispensable','world.terrain.bridge',null,['source','target','possibleGround'],'bypass'],
-  ['samePlacement','reasoning.constraints.hitting',null,['simultaneous','equivalentSite'],'differentEffect'],
+  ['samePlacement','reasoning.constraints.hitting',null,['simultaneous','sameOpportunity'],'differentEffect'],
   ['shortage','reasoning.constraints.hall',null,['holders','simultaneous'],'additionalHolder'],
   ['compatible','reasoning.constraints.inject','coupling.distinct',['permitted','exclusive'],'collision'],
   ['realization','reasoning.planning.strips',null,['goals','effects','incompatible'],'brokenCondition'],

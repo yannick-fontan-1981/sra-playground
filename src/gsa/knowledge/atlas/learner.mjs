@@ -10,6 +10,7 @@ import { compileAtlas, record } from './catalogue.mjs';
 import { account } from './consult.mjs';
 import { directAccount } from './direct.mjs';
 import { parseWorld, profiles, purposes, discrepancy } from './habitat.mjs';
+import {readComposite} from './joint-effects.mjs';
 import {chooseQuestion,bindReading,updateBinding} from './project-relevance.mjs';
 import { sharedPremises } from './project-premises.mjs';
 import { selectionQuestion, prepareSelection, reviseSelection, bindings, actionableBinding, motionSensor } from './role-experiment.mjs';
@@ -103,6 +104,10 @@ const booleanOptions = [
   'reviewProject',
   'combineQuestions',
   'forgetSchedule',
+  'jointReads',
+  'singleReading',
+  'noPosition',
+  'noDisplaced',
   'functional',
   'recoverFunctions',
   'projectFunctions',
@@ -113,6 +118,7 @@ const knownParents = new Set(atlas.parents.classes.map((c) => c.id));
 export function createLearner(options = {}) {
   record(options, [], ['withdraw', 'without', 'limit', 'contactSearch', 'detach', ...booleanOptions]);
   const settings = structuredClone(options);
+  if (settings.jointReads&&!settings.combineQuestions)throw Error('Missing optional measurements');
   if (settings.reviewProject && !(settings.exploreRoles&&settings.examineBindings&&settings.publishInquiry))
     throw Error('A membership review requires rival readings and published projections');
   if ((settings.combineQuestions||settings.forgetSchedule)&&!settings.reviewProject)
@@ -302,7 +308,7 @@ export function createLearner(options = {}) {
       if (settings.combineQuestions && plan?.path[0] && group.readings &&
           record.windows.some(x=>x.variable&&x.first===1&&!x.embedded)) {
         contrast=measured('projection',()=>motionSensor(
-          m,cells,group,plan.path[0],budget,ledger,limit));
+          m,cells,group,plan.path[0],budget,ledger,limit,settings));
       }
       choiceReport=measured('arbitration',()=>chooseQuestion(
         ledger,record,group,contrast,{ignoreInstalled:settings.forgetSchedule}));
@@ -682,15 +688,17 @@ export function createLearner(options = {}) {
         ? plan.assumptions?.[m.state.turn]
         : plan?.assigned?.[m.state.turn];
     if (windows) pending.accessMap = observation.map;
-    const measuredRole=pending.probe&&updateBinding(pending.probe,
-      observation.state?.agents?.[observation.state.turn]);
+    const position=observation.state?.agents?.[observation.state.turn];
+    const reading=pending.probe?.fields?
+      readComposite(pending.probe.fields,position,observation.map?.cells):position;
+    const measuredRole=pending.probe&&updateBinding(pending.probe,reading);
     const result = absorb(m, expected, observation, ledger, memory, settings.fixedDynamics);
     if(measuredRole){
       result.observation=measuredRole.event;
       if(measuredRole.event.status!=='unmeasured'){
         tracking=measuredRole.remaining;
         if(settings.reopenQuestion)deferred=tracking;
-        if(pending.probe.id==='motion'&&measuredRole.event.status==='narrowed')
+        if(pending.probe.id!=='selection'&&measuredRole.event.status==='narrowed')
           for(const [i,x]of pending.probe.group.members.entries())
             if(!x.original&&measuredRole.event.options.every(k=>!(k&(1<<i))))testedRoles.add(x.site);
       }

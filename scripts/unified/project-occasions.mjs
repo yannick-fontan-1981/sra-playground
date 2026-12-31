@@ -20,11 +20,16 @@ const passive={...variants.selective,recordPremises:true};
 const protect={...passive,reviewProject:true};
 const deliberation={...protect,combineQuestions:true,reopenQuestion:true,confirmedDynamics:true};
 const act={...deliberation,effectAccess:true};
+const joint={...act,jointReads:true};
 export const policies={
   T0:{},T1:variants.selective,T2:passive,T3:protect,T4:act,T5:{...act,direct:true},
   noTransfer:deliberation,noBundle:{...act,combineQuestions:false},
   noSchedule:{...act,forgetSchedule:true},noRecovery:{...act,reopenQuestion:false},
-  U647:variants.effects,U648:variants.deferred
+  U647:variants.effects,U648:variants.deferred,
+  joint,directJoint:{...joint,direct:true},alone:{...joint,singleReading:true},
+  noPosition:{...joint,noPosition:true},noTrace:{...joint,noDisplaced:true},
+  noProvision:{...joint,detach:['samePlacement']},
+  noOperation:{...joint,withdraw:['reasoning.constraints.hitting']}
 };
 const focus=['SS08','SS10'];
 const bare=({prepared,...p})=>p;

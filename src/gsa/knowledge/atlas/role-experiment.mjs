@@ -2,6 +2,8 @@
 // Derive the rival from inactive bodies in this view. A similarity of
 // pixels only warrants a test, never a new body by itself.
 import { RoleDynamics, codeOf } from '../../factors/role-dynamics.mjs';
+import { reasoning } from './function-relations.mjs';
+import { compositeReading } from './joint-effects.mjs';
 import { copy, identify, indexWorld } from '../../factors/processes.mjs';
 
 function pattern(t) {
@@ -262,14 +264,14 @@ export function actionableBinding(m,cells,group,goal,menu,tried,budget) {
 // Compare the next *already generated* public movement under every
 // remaining assignment. A previous law may remain unknown. Then every
 // live consequence must be compatible with the proposed measurement.
-// Only the position of the current actor is read back. This is a local
-// contrast, not proof of a universal rule for an untried action.
-export function motionSensor(m,cells,role,op,budget,ledger,limit){
+// Use the active position first. When it is ambiguous, the joint
+// interpretation can seek additional evidence from the same operation.
+export function motionSensor(m,cells,role,op,budget,ledger,limit,settings={}){
   if(!(op>=1&&op<=4)||!role?.members?.length||role.members.length>4||
       role.options.length+ledger.cost.branches+5>limit||!budget.tests)return;
   const candidates=role.members.filter(x=>!x.original);
   if(candidates.length!==1)return;
-  const alternatives=[];
+  const alternatives=[],worlds=[];
   const source=m.state.agents[m.state.turn];
   let steps=0;
   for(const mask of role.options){
@@ -301,6 +303,37 @@ export function motionSensor(m,cells,role,op,budget,ledger,limit){
     const positions=[...new Set(live.map(t=>t.state.agents[i]))];
     if(!safe||!positions.length||!positions.every(Number.isSafeInteger))return;
     alternatives.push(positions);
+    if(settings.jointReads){
+      const trace=world.state.agents.indexOf(role.site);
+      worlds.push(live.map(t=>({actor:t.state.agents[i],other:trace<0?null:t.state.agents[trace]})));
+    }
   }
-  return {id:'motion',source,op,at:1,inPlan:true,readings:alternatives,steps};
+  const original={id:'motion',source,op,at:1,inPlan:true,readings:alternatives,steps};
+  return settings.jointReads?
+    reconsiderMotion(original,role,cells,worlds,ledger,budget,settings):original;
+}
+
+// Preserve a projection of the hypothesized occupant as well as the
+// controlled location. Look only at positions suggested by a collision
+// in the alternatives. Do not infer absence from a missing cell.
+function reconsiderMotion(original,role,cells,worlds,ledger,budget,settings){
+  const mark=cells[role.site]?.center;
+  if(!Number.isSafeInteger(mark)||role.original||!role.readings)return original;
+  const spots=[...new Set(worlds.flatMap(rows=>rows.map(t=>t.other)))]
+    .filter(x=>Number.isSafeInteger(x)&&x>=0&&x!==role.site&&cells[x]&&
+      Number.isSafeInteger(cells[x].center)&&cells[x].center!==mark);
+  const fields=[{kind:'position'},...spots.map(at=>({kind:'trace',at,mark}))];
+  if(!spots.length||fields.length>12)return original;
+  const pairs=[];
+  for(const [i,x]of role.readings.entries())for(let j=i+1;j<role.readings.length;j++)
+    if(x!==role.readings[j])pairs.push({i,j});
+  const rows=worlds.map(w=>w.map(({actor,other})=>[actor,...spots.map(p=>other===p)]));
+  const brain=reasoning(ledger,settings);
+  const missing=settings.noPosition?[0]:settings.noDisplaced?spots.map((_,i)=>i+1):[];
+  const cover=compositeReading(brain,rows,pairs,budget,{exclude:missing,single:settings.singleReading});
+  const reconstruction={fields,rows,pairs,cover,events:brain.events,
+    initial:original.readings,basis:'same subject or a stationary signal',withdraw:'a visible reading outside the projection'};
+  if(!cover.chosen)return {...original,reconstruction};
+  return {...original,id:'joint',reconstruction,readings:cover.readings,
+    fields:cover.chosen.map(i=>fields[i])};
 }
