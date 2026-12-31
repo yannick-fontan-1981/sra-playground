@@ -20720,3 +20720,25 @@ Développement C, deux scènes de U713 déjà étudiées. Le lecteur facultatif 
 L’examinateur calcule indépendamment le nombre maximum de réussites d’une même politique adaptative sur les onze règles à poids égal. Ce plafond suppose un trajet minimal fixé, deux adresses par déplacement, un effacement de la préparation à chaque arrivée et la connaissance de l’ensemble des lois. Les seules réponses sont l’immobilité et le déplacement. Le problème serait différent si le trajet ou les adresses changeaient.
 
 Reproduire par `node scripts/unified/history-choice.mjs run <fichier.json.gz>` depuis une copie propre. Dix-sept durées, 14 conditions dont génération intégrale sans souvenir, calcul direct, privations et règles simples. Rejeu et contrôle de chaque décision avant retour. 90 tests ciblés dont un contrôle exhaustif des bornes sur toutes les sous-familles de longueur trois et jusqu’à sept gestes de préparation. Aucune activation native.
+
+### U714b · Le choix des essais rejoint la limite du trajet, la génération rejoint la mémoire
+
+[2 618 essais et 15 394 commandes](evidence/U714b-choice.json.gz), [révision du lecteur](https://github.com/yannick-fontan-1981/sra-playground/commit/26b329bfe47c825904b3b84fc118e1efa8523b2c). Une seule géométrie cible déjà vue. Pour chaque durée de 2 à 18 gestes, une même politique joue les onze lois. Contrôle du préfixe commun, du trajet unique 0 → 3 → 15 et de ses deux adresses, des prévisions et du rejeu. Le plafond de U714a vaut successivement 1, 1, 2, 3, 5, 6, 7, 8, 9, 10 et 11 à partir de douze gestes. Il est atteint à chaque durée. La somme 129/187 compte les variations d’une même scène, sans indépendance statistique.
+
+| Politique | Crédits | Gestes | Gains / pertes du lecteur complet face à cette politique |
+|---|---:|---:|---:|
+| Acquisition locale à froid | 124 | 1 118 | 8 / 3 |
+| Tous les souvenirs | 129 | 1 126 | — |
+| Calcul direct | 129 | 1 126 | 0 / 0 |
+| Génération intégrale sans souvenir | 129 | 1 126 | 0 / 0 |
+| Projection d’une seule commande | 129 | 1 126 | 0 / 0 |
+| Sans coût des liaisons | 127 | 1 143 | 5 / 3 |
+| Sans échéance | 124 | 1 132 | 8 / 3 |
+| Contraste immédiat ou effet immédiat | 67 | 1 367 | 66 / 4 |
+| Sans élimination des hypothèses | 64 | 1 346 | 69 / 4 |
+
+Face au froid, pertes sur 221 en huit gestes, 211 en neuf et 121 en onze. Plusieurs choix atteignent la même limite en sacrifiant des lois différentes. Pour 222 en douze gestes, quatre essais précédents restent sans effet. Au cinquième, le modèle conserve la préparation en cliquant (46,10). En cas d’immobilité, quatre essais entreraient encore dans les quatre gestes disponibles avant la marge à garder pour finir. Revenir à (10,10) imposerait au moins cinq gestes. Le déplacement constaté isole une loi sur cinq. Le projet finit en huit gestes. Le retrait des liaisons change cette cinquième commande et le projet expire.
+
+Aucune attribution au souvenir ni à l’architecture. Les onze sources couvrent exactement la grammaire de profondeur trois, et sa génération sans source comme le direct reproduisent tous les gestes. Une projection plus courte modifie 24 séquences sans changer les crédits. Les preuves mobilisent la révision et l’induction de contexte. Le retrait de cette dernière bloque l’entrée du lecteur, sans prouver qu’il faille apprendre pour résoudre. Maximum 26 branches pour le lecteur complet, 29 en génération, aucune coupure. Temps médian / p95 / maximum par décision en ms, 2,915 / 4,512 / 20,659, hors capteurs et recherche 0,429 / 0,809 / 13,351. Total lecteur 3,60 s, direct 3,46 s, génération 3,47 s. Aucune conclusion de vitesse ou de transfert natif.
+
+Vérifier par `node scripts/unified/history-choice.mjs check docs/unified/evidence/U714b-choice.json.gz`. Remplacer `check` par `trace` et ajouter `12 222 pooled` ou `12 222 noLinks` pour reproduire la bifurcation.
