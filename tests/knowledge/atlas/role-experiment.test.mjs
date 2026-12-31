@@ -50,3 +50,24 @@ test('One signal discriminates one membership without deciding unrelated members
   for(const x of [undefined,3,72])assert(!chooseInterpretation(q,x,account(view)));
   assert(!chooseInterpretation(q,2,account(view,{withdraw:['reasoning.revision.disprove']})));
 });
+
+test('A transfer confirms the selected subject and leaves the membership of its match undecided',async()=>{
+  const {alternativesFor,bindings}=await import('../../../src/gsa/knowledge/atlas/role-experiment.mjs');
+  const first=alternativesFor([{site:2,condition:0,similar:1}],{missing:[9]},plan);
+  assert.deepEqual(first.options,[0,1,2,3]);
+  const q=account(view);
+  assert(!bindings(model,cells,first,q,new Set(),capacity(),32));
+  const candidate=bindings(model,cells,first,q,new Set(),{...capacity(),tests:8},32);
+  assert.deepEqual(candidate.readings,[0,2,0,2]);
+  const found=chooseInterpretation(candidate,2,q);
+  assert.equal(found.left,2);
+  const current={...first,options:first.options.filter(k=>!found.excluded.includes(k))};
+  const m={...model,state:{...model.state,turn:2,agents:[0,1,2]}};
+  const second=bindings(m,cells,current,q,new Set([2]),capacity(),32);
+  assert.equal(second.site,1);
+  assert.deepEqual(second.readings,[2,1]);
+  assert.deepEqual(chooseInterpretation(second,2,q).excluded,[3]);
+  assert.deepEqual(chooseInterpretation(second,1,q).excluded,[1]);
+  assert(!bindings(m,cells,current,q,new Set([1,2]),capacity(),32));
+  assert(!bindings(m,cells,current,q,new Set([2]),capacity(),q.cost.branches+1));
+});

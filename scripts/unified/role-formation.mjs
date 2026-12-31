@@ -10,7 +10,15 @@ import {describe} from './access-construction.mjs';
 import {createLearner} from '../../src/gsa/knowledge/atlas/learner.mjs';
 
 const both={exploreRoles:true,weighDoubt:true};
+const reassignment={exploreRoles:true,examineBindings:true};
+const selective={...reassignment,priceRevision:true};
 export const variants={
+  reassignment,selective,
+  unpriced:{exploreRoles:true,priceRevision:true},
+  directSelective:{...selective,direct:true},
+  noAnalogy:{...selective,withdraw:['reasoning.analogy.agreement']},
+  noCounter:{...selective,withdraw:['reasoning.revision.disprove']},
+  noDiscrimination:{...selective,withdraw:['mobilization.inquiry.worst']},
   initial:{},recognition:{exploreRoles:true},pressure:{weighDoubt:true},both,
   direct:{...both,direct:true},
   noMatch:{...both,withdraw:['reasoning.analogy.agreement']},
@@ -50,10 +58,16 @@ export async function identify(code,version,view='native'){
     cutoff:report.reason,budget:report.budget,cpuUs:raw.cpuUs};
 }
 
-export async function assess(group,output){
+export async function assess(group,output,study='roles'){
+  assert(['roles','membership'].includes(study));
   assert(['opening','disclosed','views'].includes(group));
-  const keys=group==='disclosed'?['initial','recognition','pressure','both','direct']:
-    group==='views'?['initial','both','direct']:Object.keys(variants);
+  const keys=study==='membership'?
+    (group==='views'?['initial','reassignment','selective','directSelective']:
+      ['initial','unpriced','reassignment','selective','directSelective',
+       ...(group==='opening'?['noAnalogy','noCounter','noDiscrimination']:[])])
+    :group==='disclosed'?['initial','recognition','pressure','both','direct']:
+    group==='views'?['initial','both','direct']:
+      ['initial','recognition','pressure','both','direct','noMatch','noReading','noSplit'];
   const names=group==='disclosed'?commonPlaces:['SS10'];
   const arms=[],pairs=[];
   for(const key of keys){
@@ -84,6 +98,6 @@ export async function assess(group,output){
   return result;
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
-  const [out,key]=process.argv.slice(2);
-  await assess(key,out);
+  const [out,key,study]=process.argv.slice(2);
+  await assess(key,out,study);
 }

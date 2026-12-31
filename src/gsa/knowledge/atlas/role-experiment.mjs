@@ -46,12 +46,16 @@ export function rivals(m, cells, open, ledger, tried) {
 // Compete one local reinterpretation at a time against the current
 // model. Other causes of selecting a mark remain open after this test.
 export function selectionQuestion(m, cells, open, goal, plan, menu, remaining,
-  ledger, tried, budget, limit) {
+  ledger, tried, budget, limit, examine = false) {
   if (!menu.includes(6) || !goal?.missing?.length || remaining<2 ||
       plan?.intent!=='expose' || !budget.probes || ledger.cost.branches+3>limit) return;
   const subjects = open.filter(t=>plan.conditions?.includes(t.i));
   const candidates = rivals(m, cells, subjects, ledger, tried);
   if (!candidates.length || budget.tests < candidates.length || budget.edges<2) return;
+  if (examine) {
+    const group=alternativesFor(candidates,goal,plan);
+    return group && bindings(m,cells,group,ledger,tried,budget,limit);
+  }
   const old = m.state.agents[m.state.turn];
   const domain = [old,...candidates.map(t=>t.site)];
   const matrix = candidates.map(t=>domain.map(site=>site===t.site?site:old));
@@ -97,9 +101,10 @@ function rivalWorld(m, role, cells) {
 }
 
 export function prepareSelection(m, cells, role) {
-  const alternate=rivalWorld(m,role,cells);
+  const alternate=role.original?m:rivalWorld(m,role,cells);
   const next=copy(alternate.state);
-  next.turn=next.agents.length-1;
+  next.turn=next.agents.indexOf(role.site);
+  if (next.turn<0) throw Error('Unbound participant');
   return {role,alternate,stay:identify(m.state),select:identify(next)};
 }
 
@@ -117,7 +122,7 @@ export function chooseInterpretation(role, observed, ledger) {
 
 export function reviseSelection(m, pending, image, prior, ledger) {
   const {alternate,role,stay,select}=pending;
-  const old=m.read(image,prior), added=alternate.read(image,prior);
+  const old=m.read(image,prior), added=alternate===m?old:alternate.read(image,prior);
   const moved=added && identify(added.state)===select;
   const stable=old && identify(old.state)===stay;
   // Ambiguity, missing control, an unrelated movement or a simultaneous
@@ -128,11 +133,98 @@ export function reviseSelection(m, pending, image, prior, ledger) {
   const changed=finding.active===role.site;
   const model=changed?alternate:m, reading=changed?added:old;
   const details=model.receive(undefined,reading);
-  return {model,cells:reading.map?.cells,receipt:{
-    aligned:true,explained:true,status:changed?'reclassified':'retained',
+  const assignment=role.members && membership(model,role,finding);
+  const swapped=assignment?.released.length>0;
+  const status=swapped?'reassigned':changed?(role.original?'selected':'reclassified'):'retained';
+  return {model:assignment?.model??model,cells:reading.map?.cells,next:assignment?.next,
+    bound:assignment?.bound,receipt:{
+    aligned:true,explained:true,status,
     prior:role.options.length,left:finding.left,active:finding.active,
-    excluded:finding.excluded,scope:!!details.scope,revised:changed||!!details.revised,
-    ...(changed&&{revision:{kind:'participant',role:model.state.turn,site:role.site}}),
+    excluded:finding.excluded,scope:!!details.scope,revised:swapped||(changed&&!role.original)||!!details.revised,
+    ...(swapped?{revision:{kind:'reassignment',released:assignment.released,bound:assignment.bound}}:
+       changed&&!role.original?{revision:{kind:'participant',role:model.state.turn,site:role.site}}:{}),
     continued:false
   }};
+}
+
+// The answer for one sign cannot determine the status of another.
+// Enumerate local memberships, including the possibility that the
+// original prototype was itself misclassified. Only the resulting
+// control mark is observable. These are provisional exclusion tests.
+export function bindings(m,cells,group,ledger,tried,budget,limit) {
+  const {members,options}=group;
+  if (!options.length || !budget.probes || budget.edges<2 ||
+      ledger.cost.branches+2>limit || members.length>4) return;
+  const from=m.state.agents[m.state.turn];
+  const candidates=members.filter(v=>v.site!==from&&!tried.has(v.site));
+  const cost=candidates.length*options.length;
+  if (!cost || budget.tests<cost) return;
+  const matrix=candidates.map(t=>options.map(mask=>(mask & (1<<members.indexOf(t)))?t.site:from));
+  budget.tests-=cost;
+  const worst=ledger.ask('inquiry.worst',{
+    'inquiry.probes':matrix,'inquiry.remaining':options.map((_,i)=>i)
+  },'unverified-membership').value;
+  if (!worst || Math.min(...worst)>=options.length) return;
+  const j=worst.indexOf(Math.min(...worst)), selected=candidates[j];
+  const source=cells[selected.site]?.source ?? m.g.cells[selected.site]?.source;
+  if (!source || source.length!==2) return;
+  budget.probes--;
+  budget.edges-=2;
+  return {...group,...selected,from,readings:matrix[j],command:{d:6,p:source.slice()}};
+}
+
+export function alternativesFor(candidates,goal,plan) {
+  const a=new Map();
+  for (const x of candidates) {
+    a.set(x.site,{...x,original:false});
+    if (!a.has(x.similar)) a.set(x.similar,{site:x.similar,similar:x.site,original:true});
+  }
+  const members=[...a.values()];
+  if (!members.length || members.length>4) return;
+  return {members,options:Array.from({length:2**members.length},(_,i)=>i),
+    missing:goal.missing.slice(),alternative:{intent:plan.intent,length:plan.path.length}};
+}
+
+function demote(m,site) {
+  const i=m.state.agents.indexOf(site);
+  if (i<0 || m.state.turn===i || m.state.agents.length<=1) return;
+  const g=m.g, hue=g.tones[i];
+  const base=copy(m.state);
+  base.agents.splice(i,1);
+  if (base.turn>i) base.turn--;
+  const tones=g.tones.filter((_,j)=>j!==i);
+  const gates=g.gates.map(({condition,...t})=>({...t}));
+  const bySite=new Map(gates.map(t=>[t.i,t]));
+  const conditions=g.conditions.map(c=>({...c,plates:c.plates.slice(),linked:c.linked.map(t=>bySite.get(t.i))}));
+  // A sign whose control failed is an unassigned cue. Its influence
+  // must still be discovered from a change, not granted by exclusion.
+  conditions.push({hue,plates:[site],linked:[],op:'all'});
+  const world=indexWorld({...g,base,tones,gates,conditions,signal:g.signal??hue});
+  const n=new RoleDynamics(world,{separate:true,calibrate:true});
+  n.surface=m.surface;
+  for (const [j,row] of n.candidates.entries()) {
+    const previous=m.live[g.tones.indexOf(tones[j])],keep=new Set(previous.map(codeOf));
+    const retained=row.filter(t=>keep.has(codeOf(t)));
+    if (retained.length) n.live[j]=retained;
+  }
+  return n;
+}
+
+function membership(m,role,finding) {
+  const {members,missing,alternative}=role;
+  const options=role.options.filter(k=>!finding.excluded.includes(k));
+  const next=options.length>1?{members,options,missing,alternative}:undefined;
+  const added=members.filter((t,i)=>!t.original&&options.every(k=>k&(1<<i)));
+  const removed=members.filter((t,i)=>t.original&&options.every(k=>!(k&(1<<i))));
+  let model=m;
+  const released=[];
+  // A failed selection alone is insufficient. Require positive evidence
+  // of transfer to another sign of its family with the same operator.
+  for(const t of removed){
+    if (!added.some(x=>x.similar===t.site)) continue;
+    const revised=demote(model,t.site);
+    if (revised) { model=revised;released.push(t.site); }
+  }
+  const bound=added.map(x=>model.state.agents.indexOf(x.site)).filter(i=>i>=0);
+  return {next,model,released,bound};
 }

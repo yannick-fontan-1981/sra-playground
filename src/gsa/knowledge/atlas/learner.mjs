@@ -10,7 +10,7 @@ import { compileAtlas, record } from './catalogue.mjs';
 import { account } from './consult.mjs';
 import { directAccount } from './direct.mjs';
 import { parseWorld, profiles, purposes, discrepancy } from './habitat.mjs';
-import { selectionQuestion, prepareSelection, reviseSelection } from './role-experiment.mjs';
+import { selectionQuestion, prepareSelection, reviseSelection, bindings } from './role-experiment.mjs';
 import { initialEffort, stateKey, compose, unresolved, diversify, experiment } from './projects.mjs';
 import { terms, phased } from './turnstile.mjs';
 import { anticipate, absorb } from './learning.mjs';
@@ -88,6 +88,8 @@ const booleanOptions = [
   'groundInquiry',
   'exploreRoles',
   'weighDoubt',
+  'examineBindings',
+  'priceRevision',
   'functional',
   'recoverFunctions',
   'projectFunctions',
@@ -132,6 +134,8 @@ export function createLearner(options = {}) {
     throw Error('Layer control without a layer model');
   if (!settings.composeAccess && (settings.noExchange || settings.noRecovery || settings.noPreparatoryTest))
     throw Error('Missing access composition');
+  if (settings.examineBindings && !settings.exploreRoles) throw Error('Reclassification needs an alternative');
+  if (settings.priceRevision && !settings.exploreRoles) throw Error('A price requires a rival');
   if (settings.recruit && !settings.supports) throw Error('A division of work requires a proposed support');
   if (
     settings.contactSearch !== undefined &&
@@ -157,11 +161,11 @@ export function createLearner(options = {}) {
   account(atlas, config); // validate the removals before the first observation
   let imageMenu, m, frameSeen, image, trail, goal, plan, ledger, pending, suggestion, clock, reason;
   let memory, seen, refuted, learned, resume, budget, turn;
-  let memo, layer, roleCells, testedRoles;
+  let memo, layer, roleCells, testedRoles, undecided, acquired;
   const windows = settings.exportAccess && new AccessWindows({direct:settings.direct,limit});
   const diagnostics = []; // Output only. No decision reads the measurements.
   function renew() {
-    roleCells = undefined;
+    roleCells = undecided = acquired = undefined;
     imageMenu = m = layer = frameSeen = image = plan = goal = undefined;
     memo = settings.carryProof ? {} : undefined;
     memory = new Set();
@@ -273,6 +277,25 @@ export function createLearner(options = {}) {
     const legal = (p) =>
       p?.path.length && permitted(menu, p.path[0]) && !avoid?.has(p.path[0]) && p.path.length <= remaining;
     const continuing = !!legal(plan);
+    function askRole(role, cells) {
+      suggestion = { role, cells, open };
+      plan = undefined;
+      return {command:role.command, terminal:false, proof:{
+        at:turn, gap, goals:hypotheses, open, continuing:false,
+        project:{intent:'identify', length:1, role},
+        calculations:ledger.records.slice(),cost:{...ledger.cost},remaining,effort:{...budget}
+      }};
+    }
+    if (!continuing && undecided) {
+      const group = undecided;
+      undecided = undefined;
+      if (menu.includes(6) && remaining>1 && !settings.noInvestigation &&
+          group.missing.some(site=>goal.missing.includes(site))) {
+        const cells = roleCells ?? m.g.cells;
+        const next = bindings(m,cells,group,ledger,testedRoles,budget,limit);
+        if (next) return askRole(next,cells);
+      }
+    }
     if (!continuing) {
       if (!settings.noInvestigation) {
         const question = settings.supports && supportProblem(m, gap, open, ledger);
@@ -300,7 +323,9 @@ export function createLearner(options = {}) {
         // If the live joint dynamics no longer fit the remaining searches,
         // a safe separating command can be cheaper than planning once per
         // assignment. Do not replace an already affordable complete plan.
-        if (settings.weighDoubt && !open.length && !settings.noProbe && budget.walks &&
+        const unidentified = settings.priceRevision && acquired?.includes(m.state.turn) &&
+          m.live[m.state.turn].length>1;
+        if ((unidentified || settings.weighDoubt && !open.length) && !settings.noProbe && budget.walks &&
             budget.search && budget.edges && ledger.cost.branches+5<=limit) {
           const assignments = m.live.reduce((v,row)=>v*row.length,1);
           if (assignments>budget.walks) {
@@ -327,16 +352,8 @@ export function createLearner(options = {}) {
     if (settings.exploreRoles && !continuing) {
       const cells = roleCells ?? m.g.cells;
       const role = selectionQuestion(m, cells, open, goal, plan, menu, remaining,
-        ledger, testedRoles, budget, limit);
-      if (role) {
-        suggestion = { role, cells, open };
-        plan = undefined;
-        return {command:role.command, terminal:false, proof:{
-          at:turn, gap, goals:hypotheses, open, continuing:false,
-          project:{intent:'identify', length:1, role},
-          calculations:ledger.records.slice(),cost:{...ledger.cost},remaining,effort:{...budget}
-        }};
-      }
+        ledger, testedRoles, budget, limit, settings.examineBindings);
+      if (role) return askRole(role,cells);
     }
     const op = plan.path[0],
       f = forecast(op);
@@ -538,6 +555,8 @@ export function createLearner(options = {}) {
         m = result.model;
       }
       roleCells = result.cells;
+      undecided = result.next;
+      acquired = result.bound ?? (result.receipt.revision?.kind==='participant'?[result.receipt.revision.role]:[]);
       image = current;
       frameSeen = image.rows;
       return result.receipt;
