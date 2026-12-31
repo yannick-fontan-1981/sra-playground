@@ -1,6 +1,7 @@
 // Fit the action alphabet to a goal inferred in the episode. The first
 // transformation is a common translation. Only a separation observed on
 // the same command licenses a different contribution per participant.
+import {application,restrictEffect,allocateInquiry} from './effect-domain.mjs';
 import {firstGoal} from '../../factors/search.mjs';
 import {sameCommand} from '../../factors/scene.mjs';
 import {finance} from './opportunities.mjs';
@@ -12,13 +13,13 @@ const matches = (state,sites)=>state.every((p,i)=>same(p,sites[i]));
 const key = state=>state.flat().join(',');
 const flatten = state=>state.flat();
 const issued = k=>({command:k.command,rule:k.rule,observations:k.samples??0,
-  ...(k.change&&{change:k.change}),...(k.conflict&&{conflict:k.conflict})});
+  ...(k.condition&&{condition:k.condition}),...(k.change&&{change:k.change}),...(k.conflict&&{conflict:k.conflict})});
 
 function closure(world,keys,budget,remaining,settings) {
   const known=keys.filter(k=>k.change);
   const state=positions(world);
   const complete=p=>matches(p,world.sites);
-  const project=(p,k)=>translate(world,p,k.change);
+  const project=(p,k)=>application(k,p)==='excluded'?undefined:translate(world,p,k.change);
   // Reaffirm a suffix only when its operators are still tokened by
   // the same visible controls, current menu and unrefuted hypotheses.
   const steps=world.suffix;
@@ -54,10 +55,11 @@ function closure(world,keys,budget,remaining,settings) {
 }
 
 function project(world,k){
-  const prior=positions(world),future=k?.change&&translate(world,prior,k.change);
+  const prior=positions(world),domain=application(k,prior);
+  const future=k?.change&&domain!=='excluded'&&translate(world,prior,k.change);
   const alternatives=[{law:'unchanged',positions:prior}];
   if(future)alternatives.push({law:k.rule,positions:future});
-  return {alternatives,coverage:'partial',unbound:!future};
+  return {alternatives,coverage:'partial',unbound:!future,...(k?.condition&&{domain})};
 }
 
 export function proposeEffects(world,menu,q,budget,settings,remaining,turn,measured){
@@ -78,12 +80,13 @@ export function proposeEffects(world,menu,q,budget,settings,remaining,turn,measu
   const keys=world.keys.filter(k=>menu.includes(k.command.d));
   const result=measured('search',()=>closure(world,keys,budget,remaining,settings));
   const path=result.path;
-  let command=path?.[0]?.command;
+  let command=path?.[0]?.command,posterior;
   const intent=path?'complete':'investigate';
   if(!command){
     if(settings.noProbe||!budget.probes||result.gap==='search-limit')return {reason:result.gap};
     const options=keys.filter(k=>!k.samples);
     if(!options.length)return {reason:result.gap};
+    if(settings.reviseControls)posterior=allocateInquiry(keys,options,q,budget);
     // One uncommitted attempt can discriminate motion versus rest for
     // each unfilled role. Without evidence the options are exchangeable.
     const i=q.ask('attention.preferred',{
@@ -97,7 +100,8 @@ export function proposeEffects(world,menu,q,budget,settings,remaining,turn,measu
   const forecast=measured('projection',()=>project(world,keys.find(k=>sameCommand(k.command,command))));
   const proof={at:turn,goals:[{role:'occupants',sites:world.sites,missing}],
     gap:{kind:'occupancy',missing,reason:result.gap},project:{intent,length:path?.length??1},
-    displacement:{positions:state,operators:keys.map(issued),forecast,search:result},
+    displacement:{positions:state,operators:keys.map(issued),forecast,search:result,
+      ...(world.allocation&&{allocation:world.allocation}),...(posterior&&{posterior})},
     effort:{...budget},calculations:q.records.slice(),cost:{...q.cost}};
   return {proposal:{command,proof,terminal:path?.length===1},path};
 }
@@ -140,11 +144,16 @@ export function receiveEffects(world,prior,current,proposed,pending,ledger,setti
     return {...receipt,status:!k?'unregistered-control':'unbound-effect'};
   const repeated=k.change&&witnesses[1]===-1;
   const split=change.findIndex(d=>!same(d,change[0]));
-  if(k.conflict||k.change&&!repeated||k.rule==='silent'&&moved(change)){
+  const scope=restrictEffect(k,expected[0].positions,change,ledger,settings,budget);
+  if(scope)receipt.restriction=scope;
+  if(scope?.condition){
+    k.condition=scope.condition;
+    k.rule='conditional-effect';
+  }else if(k.conflict||k.change&&!repeated||k.rule==='silent'&&moved(change)||scope){
     // A rejected stationarity assumption does not explain *why* the
     // response changed. Withdraw only this operator, not all knowledge.
     k.conflict??={at:turn,prior:k.change,actual:change};
-    k.change=undefined;k.rule='withdrawn';
+    k.change=k.condition=undefined;k.rule='withdrawn';
   }else if(!moved(change)){
     k.rule='silent';
   }else if(split>=0&&settings.uniformControl){

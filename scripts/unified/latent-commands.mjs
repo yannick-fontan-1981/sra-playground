@@ -117,6 +117,18 @@ function view(world,state){
       if(shape[y]?.[x]!=='1')draw(goal[i]+x,top+y,4+i);
     if(front)body();
   }
+  if(world.contrast){
+    // Only the observational cues change. The locations of the controls,
+    // the costs, the effect table and the attainable states are invariant.
+    const mark=(u,v,side,c)=>{
+      for(let i=0;i<side;i++)for(let j=0;j<side;j++)draw(u+i,v+j,c);
+    };
+    const {small,plain}=world.contrast;
+    for(const [i,[u,v]] of controls.slice(0,n).entries())
+      mark(u,v,small?1:4,plain?7:7+i);
+    for(let i=0;i<6;i++)mark(3+i*9,55,small?4:1,plain?10+i:10);
+    return rows;
+  }
   if(click)for(const [i,[u,v]] of controls.slice(0,n).entries())
     for(let y=0;y<4;y++)for(let x=0;x<4;x++)draw(u+x,v+y,7+i);
   if(noise)for(let x=3;x<=54;x+=9)draw(x,55,10);
@@ -132,7 +144,8 @@ function decode(world,cmd){
   assert(cmd.d===6&&Array.isArray(cmd.p)&&cmd.p.length===2&&
     cmd.p.every(i=>Number.isInteger(i)&&i>=0&&i<size));
   return controls.slice(0,world.n).findIndex(([x,y])=>{
-    const [a,b]=orient([x,y],world.turn),[u,v]=orient([x+3,y+3],world.turn);
+    const side=world.contrast?.small?0:3;
+    const [a,b]=orient([x,y],world.turn),[u,v]=orient([x+side,y+side],world.turn);
     return cmd.p[0]>=Math.min(a,u)&&cmd.p[0]<=Math.max(a,u)&&
       cmd.p[1]>=Math.min(b,v)&&cmd.p[1]<=Math.max(b,v);
   });
@@ -236,7 +249,7 @@ const distribution=a=>{
   const q=f=>s[Math.max(0,Math.ceil(s.length*f)-1)]??0;
   return {n:s.length,median:q(.5),p95:q(.95),max:q(1),total:s.reduce((m,v)=>m+v,0)};
 };
-function summary(rows,k){
+export function summary(rows,k){
   const results=rows.map(r=>r.arms[k]),steps=results.flatMap(t=>t.trace);
   const total=f=>results.reduce((m,r)=>m+Number(f(r)),0);
   const clocks=results.flatMap(t=>t.clocks);

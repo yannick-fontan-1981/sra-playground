@@ -121,6 +121,7 @@ const booleanOptions = [
   'exploreRoles',
   'priceMembership',
   'reviewOcclusion','continuousRead','forecastOnly',
+  'scopeEffect','instanceOnly','allocateControls','cutControls','byExtent','reviseControls','sharePlaces',
   'observedActions','uniformControl','oneStepOnly','requireContours','invertOcclusion',
   'realign','singlePartner','spendReserved','allowUnbound','basicOrder','omitAssignment','skipSupport','nearOnly','auditRoles',
   'priceStock','seekEarlier','auditEarlier','untimed','durationFirst','sameLawFirst',
@@ -289,6 +290,10 @@ function sighting(m,focus,gap,open,menu,remaining,avoid,budget){
 export function createLearner(options = {}) {
   record(options, [], ['withdraw', 'without', 'limit', 'contactSearch', 'detach', 'repertoire', 'recordRequests', ...booleanOptions]);
   const settings = structuredClone(options);
+  if((settings.scopeEffect||settings.allocateControls)&&!settings.observedActions||
+    settings.instanceOnly&&!settings.scopeEffect||
+    (settings.cutControls||settings.byExtent||settings.reviseControls||settings.sharePlaces)&&!settings.allocateControls||settings.cutControls&&settings.byExtent)
+    throw Error('Missing premise for effect recovery');
   if((settings.uniformControl||settings.oneStepOnly||settings.requireContours||settings.invertOcclusion)&&!settings.observedActions)
     throw Error('Missing action induction');
   if((settings.continuousRead||settings.forecastOnly)&&!settings.reviewOcclusion)
@@ -575,9 +580,10 @@ export function createLearner(options = {}) {
     }
     if (!m && settings.observedActions) {
       if(!carriers){
-        const before=clock.consultation;
-        carriers=measured('sensors',()=>correspondences(image,menu,ledger,budget));
+        const before=clock.consultation,diagnosis={};
+        carriers=measured('sensors',()=>correspondences(image,menu,ledger,budget,settings,diagnosis));
         clock.sensors-=clock.consultation-before;
+        if(!carriers&&diagnosis.reason)return abstain(diagnosis.reason);
       }
       if(carriers){
         profile={assess:id=>atlas.parents.assess(id,carriers.support,without)};

@@ -308,6 +308,29 @@ function calculate(term, v) {
       }
       return ways(tasks);
     }
+    case 'reasoning.evidence.binary': {
+      const successes=v[term+'#confirmations'],failures=v[term+'#refutations'],prior=v[term+'#strength'];
+      if(prior>0)return (successes+prior)/((successes+prior)+(failures+prior));
+      return;
+    }
+    case 'mobilization.attention.concentration': {
+      const shares=v[term+'#shares'];
+      if(shares.some(n=>n<0))return;
+      const total=shares.reduce((a,b)=>a+b,0);
+      if(!total)return;
+      return 1/shares.reduce((sum,n)=>sum+(n/total)**2,0);
+    }
+    case 'reasoning.induction.threshold': {
+      const values=v[term+'#values'],labels=v[term+'#labels'];
+      let lo=-Infinity,hi=Infinity;
+      if(values.length!==labels.length)return;
+      for(let i=0;i<values.length;i++){
+        if(labels[i])hi=Math.min(hi,values[i]);
+        else lo=Math.max(lo,values[i]+1);
+      }
+      if(lo<=hi&&isFinite(lo)&&isFinite(hi))return [lo,hi];
+      return;
+    }
     case 'reasoning.induction.mode': {
       const keys = v[term + '#examples'],
         outcomes = v[term + '#outcomes'];
@@ -604,6 +627,18 @@ export function directAccount({ limit }) {
     if(effect==='reversible:set'&&roles.length===2&&roles[0]==='links:edges'&&roles[1]==='origin:n'){
       const output='world.network.component';
       return {output,inputs:[output+'#links',output+'#origin']};
+    }
+    if(effect==='posteriorMean:r'&&roles.join()==='confirmations:n,refutations:n,strength:r'){
+      const output='reasoning.evidence.binary';
+      return {output,inputs:['confirmations','refutations','strength'].map(k=>output+'#'+k)};
+    }
+    if(effect==='effectiveChannels:r'&&roles.join()==='shares:line'){
+      const output='mobilization.attention.concentration';
+      return {output,inputs:[output+'#shares']};
+    }
+    if(effect==='admissibleThreshold:i'&&roles.join()==='values:seq,labels:bits'){
+      const output='reasoning.induction.threshold';
+      return {output,inputs:[output+'#values',output+'#labels']};
     }
     if(effect==='majorityTable:rows'&&roles.length===2&&roles[0]==='examples:seq'&&roles[1]==='outcomes:seq'){
       const output='reasoning.induction.mode';

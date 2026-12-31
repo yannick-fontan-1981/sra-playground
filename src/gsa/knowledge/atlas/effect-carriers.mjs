@@ -23,19 +23,59 @@ function placement(scene,frame,hole,surface) {
   return {site:midpoint(box),frame:frame.signature,options};
 }
 
-function commands(scene,menu,blocked,surface) {
+// Equal-looking marks at distinct places remain distinct experiments.
+// Estimate the concentration of one trial per mark in appearance space.
+// No outcome is copied between marks, even when they look identical.
+function allocate(actions,marks,q,budget,settings,diagnosis) {
+  const size=actions.length+marks.reduce((n,g)=>n+g.length,0);
+  if(!settings.allocateControls){
+    if(size>8&&settings.observedActions)diagnosis.reason='control-capacity';
+    return marks;
+  }
+  if(size>8)diagnosis.reason='control-capacity';
+  if(!marks.length||settings.cutControls||marks.length===1)return marks;
+  if(marks.length>8||marks.length>budget.tests)return;
+  const method=!settings.byExtent&&q.lookup('effectiveChannels:r',['shares:line'],true);
+  if(!settings.byExtent&&!method)return;
+  const ranked=[];
+  for(const group of marks){
+    budget.tests--;
+    const shares=[...by(group,t=>t.kind).values()].map(a=>a.length);
+    const score=settings.byExtent?group[0].area:q.ask(method.output,{
+      [method.inputs[0]]:shares
+    },'distinguishable-controls').value;
+    if(score==null)return;
+    ranked.push({group,shares,score});
+  }
+  ranked.sort((a,b)=>b.score-a.score);
+  diagnosis.priority=ranked.map(({shares,score})=>({shares,score}));
+  return ranked.map(t=>t.group);
+}
+function commands(scene,menu,blocked,surface,q,budget,settings,diagnosis) {
   const actions=menu.filter(d=>move(d)||d===5).map(d=>({command:{d}}));
   if(!menu.includes(6))return actions;
   // Similar marks form alternative controls. An activation is an
   // experiment. Their placement does not determine the motion vector.
   const free=scene.objects.filter(o=>o.color!==surface&&!blocked.has(o.signature)&&
     !(o.container?.bounded && blocked.has(o.container.signature)));
-  const marks=[...by(free,t=>t.shape).values()].filter(g=>g.length>=2&&g.length<=8);
-  for(const group of marks)for(const t of group)actions.push({command:{d:6,p:t.point},mark:t.signature});
-  return actions;
+  const marks=[...by(free,t=>t.shape).values()].filter(g=>g.length>=2&&(g.length<=8||settings.allocateControls));
+  const chosen=allocate(actions,marks,q,budget,settings,diagnosis);
+  if(!chosen)return [];
+  diagnosis.candidates=actions.length+chosen.reduce((n,g)=>n+g.length,0);
+  const add=(t,family)=>actions.push({command:{d:6,p:t.point},mark:t.signature,family});
+  if(settings.sharePlaces){
+    // Distribute the same eight places, preserving each group's internal
+    // order. The rank only breaks ties in subsequent investigations.
+    for(let i=0;actions.length<Math.min(8,diagnosis.candidates);i++)
+      for(const [j,g] of chosen.entries())if(i<g.length&&actions.length<8)add(g[i],j);
+    actions.sort((a,b)=>(a.family??-1)-(b.family??-1));
+  }else{
+    for(const [j,g] of chosen.entries())for(const t of g)add(t,j);
+  }
+  return settings.allocateControls?actions.slice(0,8):actions;
 }
 
-export function correspondences(scene,menu,q,budget){
+export function correspondences(scene,menu,q,budget,settings={},diagnosis={}){
   if(!menu.some(d=>d===6||move(d)||d===5)||scene.objects.length>128)return;
   const ground=scene.all.filter(t=>!t.bounded).sort((a,b)=>b.area-a.area);
   if(!ground[0]||ground[0].area===ground[1]?.area)return;
@@ -65,9 +105,11 @@ export function correspondences(scene,menu,q,budget){
     blocked.add(t.signature);blocked.add(frame);
     actors.push(t);sites.push(site);framesUsed.push(scene.objects.find(f=>f.signature===frame));
   }
-  const keys=commands(scene,menu,blocked,surface);
+  const keys=commands(scene,menu,blocked,surface,q,budget,settings,diagnosis);
   if(!keys.length||keys.length>8)return;
   return {actors,sites,frames:framesUsed,keys,extent:[scene.w,scene.h],
+    ...(settings.allocateControls&&{allocation:{candidates:diagnosis.candidates??keys.length,
+      priority:diagnosis.priority,admitted:keys.length}}),
     support:{...raster,sites:{status:'observed',because:'separate negative spaces'},
       participants:{status:'assumed',because:'unique congruent foreground bodies'},
       destination:{status:'assumed',because:'matching contours in the exterior material'}}};
