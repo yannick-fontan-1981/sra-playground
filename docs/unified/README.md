@@ -20248,3 +20248,23 @@ Au premier lancement, l’absence de lecteur dans le bras aléatoire a été enc
 Le calcul distingue l’estimation de ce qui reste avant l’expérience, son prix, les suites en cas d’échec et les options déjà hors de portée. Il interroge `mobilization.protection.funding` et `mobilization.protection.veto`. Préférer un contact qui préserve les suites estimées réalisables. Une ligne sans estimation s’abstient. Les estimations sont relatives aux stratégies proposées. Le prix de deux gestes en l’absence d’une unité payante demeure fourni. Une association visible peut être une condition encore manquante. Cette interprétation inverse de la dépendance est ajoutée par le développeur. Le calcul des obligations exposées, leur durée, le choix et la révision sont construits à chaque situation. La commande libre reste un recours hors du classement entre contacts.
 
 Contrôles séparés par observation sans intervention, retrait de chaque forme, retrait de l’hypothèse de refus, calcul direct, liens permutés, départ froid, gel des révisions, variante symétrique envisageant le refus de chaque classe et règle simple préférant les contacts indépendants si le temps permet de procéder sans réactivation. La priorité initiale du pilote natif et les versions déjà gelées ne changent pas.
+
+### U690e · Le coût d’un refus et la limite d’information
+
+[Gel des scénarios et des politiques](https://github.com/yannick-fontan-1981/sra-playground/commit/b70302eb825f3848f22582fad2f1f2743249b5f8) · [Journaux](evidence/U690e-protection.json.gz) · [Contrôles](../../tests/unified/reserve-risk.test.mjs). Rejeu des 12 984 gestes de 12 traitements, confirmé par une deuxième exécution. Les 144 présentations de U690c restent exposées, avec 48 contre-épreuves supplémentaires. Dans celles-ci un essai qui paraît indépendant peut être refusé. Les commandes visibles restent identiques à l’ouverture.
+
+| Politique | Anciennes /144 | Inversion /48 | Total /192 | Gestes |
+|---|---:|---:|---:|---:|
+| U690c ou calcul sans droit de décision | 96 | 20 | 116 | 1 064 |
+| Réserver le prix du refus lié | 112 | 16 | **128** | 1 100 |
+| Direct ou départ froid avec cette protection | 112 | 16 | 128 | 1 100 |
+| Envisager les deux classes de refus | 100 | 28 | 128 | 1 072 |
+| Préférence simple selon le temps disponible | 112 | 16 | 128 | 1 124 |
+
+**Décision et retrait.** Au premier geste de la condition 7, il reste cinq unités de temps. Sous l’hypothèse qu’une correspondance indique une condition à établir, la commande en (32,10) peut coûter une unité et en laisser cinq à payer. Le contact indépendant en (11,10) conserve cette issue. Le calcul rétablit 16 succès et n’en enlève aucun sur les 144 présentations initiales. Retirer le scénario de refus, le calcul du financement ou le contrôle de maintien, ou observer sans pouvoir agir, ramène chaque fois au score de départ. Le témoin plus simple rejoint ce score de 128 avec les mêmes succès et 24 commandes de plus. Le départ froid le rejoint sans le surcoût. Aucun avantage de la mémoire sur cette politique.
+
+**Coût de la priorité.** Sur la nouvelle condition 37, l’image est strictement identique à 7 et la même précaution échoue. Quatre pertes sur les quatre vues. La version envisageant les deux classes récupère ces quatre cas, mais perd d’autres cas. 24 résultats individuels s’inversent entre les deux protections à total identique.
+
+**Plafond vérifié après l’essai.** Les lois connues séparément permettent 140 succès. Sur trois des douze groupes de quatre lois, il existe une stratégie commune à trois membres mais aucune aux quatre. L’examinateur énumère les sous-ensembles, autorise une décision différente après chaque retour discernable et cherche le plus grand ensemble conjointement soluble. Les autres commandes sont sans effet. Il obtient 32/48 conditions de base, soit 128/192 avec les vues, plafond atteint dans chaque groupe par les deux protections et le témoin simple. Les 12 pertes par rapport à une connaissance parfaite ne sont pas attribuables à la taille de l’atlas. Ce plafond est conditionné à cet ensemble fini, à ses fréquences et à son menu.
+
+Médiane, p95 et maximum 2,78, 6,44 et 11,21 ms pour la protection, hors lecture et projection 0,36, 0,68 et 1,60 ms. Direct à p95 total 6,20 ms et mêmes commandes. 50,36 s CPU sur l’ensemble initial sous charge. Aucun nouveau résultat natif. La portée de cette protection reste à éprouver sur des familles indépendantes et des mesures sans tarif fourni.

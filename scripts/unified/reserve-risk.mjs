@@ -108,3 +108,17 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   assert.equal(digest(read(path).records),digest(results.records));
   for(const [k,v]of Object.entries(table))console.log(k,v[0].join(' '),v[1].join(' '));
 }
+
+// Post-evaluation examiner. On a fixed equivalence class, maximizing
+// successes is equivalent to finding a largest subset admitting one
+// contingent plan. The solver knows the action semantics, not the selected law.
+export function maximumJoint(spec){
+  const all=distinguishable(spec,twin),valid=all.laws;
+  if(all.guarantee)return {individual:valid.length,public:valid.length};
+  let best=0;
+  for(let mask=1;mask<2**valid.length;mask++){
+    const choices=valid.filter((_,i)=>(mask>>i)&1);
+    if(choices.length>best&&distinguishable(spec,choices).guarantee)best=choices.length;
+  }
+  return {individual:valid.length,public:best};
+}
