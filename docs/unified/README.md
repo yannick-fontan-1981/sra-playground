@@ -20900,3 +20900,9 @@ Le dernier niveau offre douze symboles à produire avec huit objets dont deux re
 **Attribution.** Le lecteur en boucle ouverte reproduit les 124 commandes et le même résultat sans vérifier ses hypothèses en cours de route. Le retrait de la réfutation, seul, bloque un droit d'agir. La comparaison ne démontre aucune nécessité d'apprentissage des échanges pour gagner ici. Trois formes sont appelées dans la lecture active, `world.shapes.hollow`, `reasoning.factor.join` et `reasoning.revision.disprove`. Aucune supériorité établie de l'atlas sur le calcul local à hypothèses égales.
 
 **Coûts.** 10 branches au plus par commande pour le lecteur, 24 gestes qualifiés de sondes, 2 130 unités de recherche sur les trente départs, vérifications comprises. Sur 153 décisions et abstentions, médiane / p95 / maximum en ms 1,452 / 3,700 / 69,096 et hors perception et recherche 0,155 / 0,257 / 37,103. Pour le direct 1,379 / 5,084 / 11,261 et 0,108 / 0,175 / 0,544. Les CPU du banc sont respectivement de 5,078 et 4,937 s. Chronométrage en concurrence. Vérifier avec les deux commandes U719a et les preuves ci-dessus.
+
+### U720a · Stabilité sous dix transformations de l'entrée publique
+
+[Protocole](../../scripts/unified/placement-views.mjs). Conserver tous les départs B où le lecteur U719 a franchi un niveau, soit SB26 uniquement. À politique gelée, éprouver les dix projections historiques, y compris transposition, changements de couleurs et rotations. Comparer le lecteur, le calcul direct, la première solution, l'absence de marque de groupe, le retrait des cycles et la boucle ouverte. Chaque parcours commence à la première image. Prévisions figées et rejeu natif de chaque trajectoire. Les mesures sont groupées sur un seul monde.
+
+`node scripts/unified/placement-views.mjs <dossier> worker 0 1`, puis remplacer `worker 0 1` par `collect <preuve.json.gz>`. Pour la vérification hors jeu passer `<preuve.json.gz> check`.
