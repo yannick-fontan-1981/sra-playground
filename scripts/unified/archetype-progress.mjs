@@ -2,7 +2,7 @@
 // Only completed aggregate trials are read. No rows from the masked
 // population enter a training index or a progress report.
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {read} from './harness.mjs';
 import {verify} from './meaning-transfer.mjs';
@@ -247,6 +247,61 @@ export function contactUse(t,inheritance){
     number(t.complete)+' crédits correspondent à la fin prévue d’un plan choisi par ce lecteur.'+memory;
 }
 
+export function development(){
+  const publications=[
+    ['U654','warranted','induced','Enquête ciblée'],
+    ['U655','actors','warranted','Appuis simultanés'],
+    ['U656','extent','actors','Portée déduite'],
+    ['U657','retained','extent','Obstacles liés'],
+    ['U658','banking','retained','Appuis consommés']
+  ];
+  const lines=[];
+  for(const [id,arm,ref,label]of publications){
+    if(!existsSync(root+'evidence/'+id+'b-projects.json.gz'))break;
+    const take=key=>{
+      const x=record(id+key+'-projects.json.gz');
+      const row=x.arms[arm];
+      const comparison=x.pairs.find(p=>p.a===ref&&p.b===arm);
+      const m=row.metrics;
+      assert.equal(m.actions,row.records.reduce((n,t)=>n+t.proof.count,0));
+      assert.equal(m.won,row.records.reduce((n,t)=>n+t.won,0));
+      assert.equal(x.arms[ref].metrics.won+comparison.gained-comparison.lost,m.won);
+      assert.equal(m.levels,key==='b'?80:800);
+      const changes=comparison.differences.filter(t=>t.delta);
+      return {source:x.sources[arm],actions:m.actions,won:m.won,levels:m.levels,finished:m.finished,
+        max:m.maxBranches,developed:m.expanded,transitions:m.transitions,cpu:m.cpuUs/1e6,
+        gained:comparison.gained,lost:comparison.lost,changes:changes.map(t=>[t.code,t.delta])};
+    };
+    const native=take('b'),views=existsSync(root+'evidence/'+id+'d-projects.json.gz')?take('d'):undefined;
+    if(views)assert.equal(views.source,native.source);
+    lines.push({id,label,native,views});
+  }
+  const pilots=['k','l'].map(key=>{
+    const run=record('U644'+key+'-model.json.gz').runs[0];
+    assert(run.policy.startsWith('counted-factoredmodelgrounds'));
+    assert.equal(run.levels,80);
+    return {won:run.won,commands:run.gestures};
+  });
+  return {lines,pilots};
+}
+
+export function developmentStatus({lines,pilots}){
+  const last=lines.at(-1),first=lines[0];
+  const deltas=new Map();
+  for(const r of lines.slice(1))for(const [name,v]of r.native.changes)
+    deltas.set(name,(deltas.get(name)??0)+v);
+  const raised=[...deltas].filter(([,v])=>v>0).map(([name,n])=>name+' +'+n);
+  const intro='Le lecteur isolé passe de '+first.native.won+' à '+last.native.won+
+    ' niveaux sur 80 entre '+first.id+' et '+last.id+'. '+last.native.finished+
+    ' jeux terminés sur les dix départs ouverts.'+(raised.length?' Gains nets sur les départs connus, '+raised.join(' et ')+'.':'');
+  const controls='Sur ces dix jeux, les contrôles U644 du pilote partagé donnent '+pilots[1].won+
+    '/80 en privation et '+pilots[0].won+'/80 avec le pilote intact. Ces contrôles précèdent les modifications du lecteur. Une présentation transformée reste une variante du même jeu.';
+  const rows=lines.map(({id,label,native:n,views:v})=>'| ['+id+'](evidence/'+id+'b-projects.json.gz) · '+label+
+    ' | '+n.won+'/80 | '+n.gained+' / '+n.lost+' | '+number(n.actions)+' | '+number(n.developed)+
+    ' | '+(v?'['+v.won+'/800](evidence/'+id+'d-projects.json.gz)':'À vérifier')+' |');
+  return {intro,controls,rows};
+}
+
 export function render(tags){
   assert(tags.length>0&&new Set(tags).size===tags.length);
   for(const t of tags)assert(/^U\d+[a-z]+$/.test(t));
@@ -275,6 +330,7 @@ export function render(tags){
   const paired=challenge.results.totals.filter(t=>t.key==='retained');
   const measured=k=>[...new Set(challenge.results.totals.filter(t=>t.key===k).map(t=>t.won))].join(' puis ');
   const {f,denial,conditions:c,acquisition:g,saved:reduction,total,changes,changed,unchanged}=milestones();
+  const recent=v.modelAdvice?developmentStatus(development()):null;
   const out=[
     b,
     '<a id="avancement"></a>',
@@ -285,6 +341,13 @@ export function render(tags){
       (last.levels[1]||last.games[1]?'Édition écartée en raison des régressions. ':'')+
       'Nouvelles réussites éligibles sur cette édition, **'+last.eligible+'/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).',
     '',
+    ...recent?['**Génération autonome des possibilités.** '+recent.intro,'',
+      '| Lecteur isolé | Niveaux natifs | Gains / pertes | Gestes | Développements | Transformations |',
+      '|---|---:|---:|---:|---:|---:|',...recent.rows,'',recent.controls,'',
+      'Sur les '+number(v.modelAdvice.observations)+' occasions du dernier essai masqué, '+
+      number(v.modelAdvice.absent)+' sans lecture du modèle, '+number(v.modelAdvice.limited)+
+      ' limitées par les ressources, '+number(v.modelAdvice.offers)+' propositions et '+
+      number(v.modelAdvice.displaced)+' remplacements de décision. Les gains du panel sont mesurés séparément.','']:[],
     '| Lot | Preuve acquise | Question encore ouverte |',
     '|---|---|---|',
     '| [1. Modèles et principes](#filiation-u576) | '+tests.cards+' modèles et '+tests.cards+' principes recensés, '+Object.keys(tests.angles).length+' questions. Sur les '+base.M.links+' couples historiques, les fonctions de '+base.M.observedElsewhere+' modèles et '+base.P.observedElsewhere+' principes sont aussi appelées ailleurs dans le groupe étudié. | Pour '+base.dedicatedAtSourceAndElsewhere+' des '+base.dedicated+' couples à fonctions distinctes et propres, les deux sont appelées sur le jeu source et ensemble dans un autre. Quelle décision dépend des deux ? |',

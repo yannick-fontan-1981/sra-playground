@@ -26,3 +26,15 @@ test('The reduced intensity is separate and controls exist for every declared pr
   assert(a.trials.filter(t=>t.salt==='narrow').every(t=>t.openings.every(o=>o.labels<=2)));
   assert.equal(a.results.checked,3490);assert.equal(a.results.images,25982);
 });
+
+test('The isolated reader uses the archived comparisons, separate from the pilot and blind jury',async()=>{
+  const {development}=await import('../../scripts/unified/archetype-progress.mjs');
+  const {lines,pilots}=development();
+  assert.deepEqual(pilots.map(t=>t.won),[80,39]);
+  const r=lines.find(t=>t.id==='U658');
+  assert.deepEqual([r.native.won,r.views.won,r.native.actions,r.views.actions],[46,435,2191,20310]);
+  assert.equal(r.native.source,r.views.source);
+  assert.deepEqual(r.views.changes,[['SS10',1],['SS10',1],['SS10',1]]);
+  const html=briefing();
+  assert(html.includes(r.id)&&html.includes(r.label));
+});

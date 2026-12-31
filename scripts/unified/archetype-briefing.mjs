@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {aggregate,render,milestones,contactEvidence,contactUse,surfaceEvidence,surfaceUse} from './archetype-progress.mjs';
+import {aggregate,render,milestones,contactEvidence,contactUse,surfaceEvidence,surfaceUse,development,developmentStatus} from './archetype-progress.mjs';
 import {read} from './harness.mjs';
 import {verify} from './meaning-transfer.mjs';
 import {review} from './admission-comparison.mjs';
@@ -18,7 +18,7 @@ const fmt=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:1});
 const fraction=(n,d)=>d?fmt(n)+' / '+fmt(d)+' · '+fmt(n*100/d)+' %':'—';
 const tr=(cells,active=false)=>'<tr'+(active?' class="strong"':'')+'>'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
 const meter=(name,n,d,legend)=>'<div class="measure"><div class="label">'+html(name)+'</div><b>'+fmt(n)+'<span> / '+fmt(d)+'</span></b><div class="track" aria-hidden="true"><i style="width:'+100*n/d+'%"></i></div><small>'+html(legend)+'</small></div>';
-const names={U587w:'Témoin',U587x:'Transport',U587y:'Reprise',U587z:'Transport et reprise',U591z:'Obligations',U592z:'Affectations',U593z:'Signes distincts',U594z:'Observation',U596z:'Effet recherché',U599z:'Révision locale',U607z:'Révision par opération',U610z:'Suivi des réflecteurs',U612z:'Suppléance à la demande',U614z:'Reprise et préconditions',U623z:'Arrangements proposés',U624z:'Précédence vérifiée',U626z:'Mémoire des mouvements',U630z:'Destination et faisabilité',U638z:'Destinations de surface',U640z:'Trajets réévalués'};
+const names={U587w:'Témoin',U587x:'Transport',U587y:'Reprise',U587z:'Transport et reprise',U591z:'Obligations',U592z:'Affectations',U593z:'Signes distincts',U594z:'Observation',U596z:'Effet recherché',U599z:'Révision locale',U607z:'Révision par opération',U610z:'Suivi des réflecteurs',U612z:'Suppléance à la demande',U614z:'Reprise et préconditions',U623z:'Arrangements proposés',U624z:'Précédence vérifiée',U626z:'Mémoire des mouvements',U630z:'Destination et faisabilité',U638z:'Destinations de surface',U640z:'Trajets réévalués',U641z:'Continuité du modèle',U644z:'Justification des choix'};
 const choices={base:'Témoin',local:'Rôles indépendants',joint:'Rôles exclusifs',wait:'Attente initiale',retainedLocal:'Mémoire et rôles indépendants',retainedWait:'Mémoire et attente',retained:'Mémoire, exclusivité et initiative'};
 
 export function currentTags(){
@@ -80,7 +80,18 @@ export function briefing(tags=currentTags()){
   const decisions='Sur '+fmt(f.models)+' prévisions, '+f.deferred+' sont différées, '+f.veto+' sont écartées, '+f.aligned+' confirment le geste envisagé et '+f.changed+' changent la commande. Sur les '+f.measured+' retours mesurables, '+f.correct+' prévisions sont justes contre '+f.last+' en reprenant le dernier effet. Le droit de choisir autrement coûte '+f.steps+' gestes et apporte '+f.gained+' niveau supplémentaire.';
   const suffix='Après une prévision démentie sur les 20 jeux de vérification, l’omission du geste conserve la victoire dans '+changed.omitWin+' suites sur '+changed.omit+' quand la scène change et '+unchanged.omitWin+' sur '+unchanged.omit+' quand elle reste identique. Les commandes suivantes sont fixées. Une scène identique peut masquer une préparation.';
   const source=readFileSync(new URL('./archetype-briefing.html',import.meta.url),'utf8');
+  const model=development(),recent=developmentStatus(model);
+  const rowsOfModels=model.lines.map(({id,label,native:n,views:v},i)=>tr([
+    proof(id+'b-projects.json.gz',id+' · '+label),n.won+'/80',n.gained+' / '+n.lost,
+    fmt(n.actions),fmt(n.developed),v?proof(id+'d-projects.json.gz',v.won+'/800'):'À vérifier'
+  ],i===model.lines.length-1)).join('');
   const values={
+    progression:html(recent.intro),controls:html(recent.controls),models:rowsOfModels,
+    analysis:html(a.r.modelAdvice?
+      'Dans le pilote partagé '+a.tag+', '+fmt(a.r.modelAdvice.absent)+' occasions sans lecture du modèle sur '+
+      fmt(a.r.modelAdvice.observations)+', '+fmt(a.r.modelAdvice.limited)+' limitées par les ressources, '+
+      fmt(a.r.modelAdvice.offers)+' propositions et '+fmt(a.r.modelAdvice.displaced)+' décisions remplacées.':
+      'Mesures de mobilisation du modèle indisponibles sur cette édition.'),
     revision:a.tag+' · '+a.r.source.slice(0,9),
     date:new Date(a.r.recordedAt).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'UTC'})+' UTC',
     lead:'Les résultats natifs mesurent la résolution sans aide. Les essais de développement isolent les contributions des différentes méthodes.',

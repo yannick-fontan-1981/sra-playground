@@ -6,7 +6,21 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
 
-**Dernière évaluation vérifiée U640z** · 62/138 jeux, 453/931 niveaux, 16 364 commandes dont 30 annulations et 7 réinitialisations. Édition écartée en raison des régressions. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+**Dernière évaluation vérifiée U644z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+
+**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 46 niveaux sur 80 entre U654 et U658. 3 jeux terminés sur les dix départs ouverts. Gains nets sur les départs connus, SS10 +2 et SS09 +2.
+
+| Lecteur isolé | Niveaux natifs | Gains / pertes | Gestes | Développements | Transformations |
+|---|---:|---:|---:|---:|---:|
+| [U654](evidence/U654b-projects.json.gz) · Enquête ciblée | 42/80 | 1 / 0 | 1 944 | 486 059 | [413/800](evidence/U654d-projects.json.gz) |
+| [U655](evidence/U655b-projects.json.gz) · Appuis simultanés | 43/80 | 1 / 0 | 2 011 | 511 335 | [416/800](evidence/U655d-projects.json.gz) |
+| [U656](evidence/U656b-projects.json.gz) · Portée déduite | 44/80 | 1 / 0 | 2 031 | 523 447 | [424/800](evidence/U656d-projects.json.gz) |
+| [U657](evidence/U657b-projects.json.gz) · Obstacles liés | 45/80 | 1 / 0 | 2 111 | 452 310 | [432/800](evidence/U657d-projects.json.gz) |
+| [U658](evidence/U658b-projects.json.gz) · Appuis consommés | 46/80 | 1 / 0 | 2 191 | 433 451 | [435/800](evidence/U658d-projects.json.gz) |
+
+Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Ces contrôles précèdent les modifications du lecteur. Une présentation transformée reste une variante du même jeu.
+
+Sur les 16 477 occasions du dernier essai masqué, 8 163 sans lecture du modèle, 5 900 limitées par les ressources, 1 604 propositions et 2 remplacements de décision. Les gains du panel sont mesurés séparément.
 
 | Lot | Preuve acquise | Question encore ouverte |
 |---|---|---|
@@ -25,11 +39,9 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **[Interprétation des destinations](#centre-u637).** Sur les 40 jeux de développement, le lecteur de surfaces isolé franchit 14 niveaux sur 270. Les deux buts concurrents en donnent 12 avec ou sans révision. Sur CAVA, le changement de repère et de déplacement donne 1 niveau, la liaison aux préalables porte le total à 2. La correction du centre et des rôles reproduit ce résultat sur 10 transformations sur 10 contre 7 auparavant. Ces trois jeux avaient déjà été résolus par le pilote complet.
 
-**Destinations de surface sur U640z.** Le lecteur de surfaces a formulé 264 propositions. Sur 264 comparaisons, 196 accords, 58 choix protégés, 0 sans autorisation et 10 remplacements acceptés. 10 gestes exécutés sur cette base. Sur 21 fins de niveau prévues, 16 constatées dont 0 sur un geste choisi par ce lecteur. Ces observations ne suffisent pas à lui attribuer une victoire.
+**Arbitrage du lecteur de contact sur U644z.** Sur 13 979 lectures, 1 454 sans proposition et 12 525 propositions, dont 18 hors arbitrage. Parmi les propositions examinées, 4 200 accords, 7 213 hors autorisation, 1 058 écartées pour protéger le choix en cours et 36 admises. 36 ont été retenues, dont 3 retours. Sur 33 déplacements exécutés, 26 effets prévus et constatés et 7 prévisions démenties. 0 crédits correspondent à la fin prévue d’un plan choisi par ce lecteur. La mémoire a enregistré 9 relations. Sur 8 tentatives, 5 correspondances, dont 3 à une autre échelle. Le premier geste proposé a été retenu par cet arbitrage 0 fois et joué 5 fois tous lecteurs confondus. Les suites reconnues ont abouti à 5 crédits prévus.
 
-**Arbitrage du lecteur de contact sur U640z.** Sur 13 919 lectures, 1 407 sans proposition et 12 512 propositions, dont 18 hors arbitrage. Parmi les propositions examinées, 4 184 accords, 7 216 hors autorisation, 1 058 écartées pour protéger le choix en cours et 36 admises. 36 ont été retenues, dont 3 retours. Sur 33 déplacements exécutés, 26 effets prévus et constatés et 7 prévisions démenties. 0 crédits correspondent à la fin prévue d’un plan choisi par ce lecteur. La mémoire a enregistré 9 relations. Sur 8 tentatives, 5 correspondances, dont 3 à une autre échelle. Le premier geste proposé a été retenu par cet arbitrage 0 fois et joué 5 fois tous lecteurs confondus. Les suites reconnues ont abouti à 5 crédits prévus.
-
-**Appels à la modélisation des rôles sur U640z.** 9 609 occasions étaient déjà couvertes. Sur 6 729 demandes, 5 996 sans modèle applicable, 706 avec modèle mais sans proposition, 0 propositions écartées et 27 gestes retenus. 26 de ces gestes ont reçu le retour non terminal attendu. 115 observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.
+**Appels à la modélisation des rôles sur U644z.** 9 609 occasions étaient déjà couvertes. Sur 6 842 demandes, 6 109 sans modèle applicable, 706 avec modèle mais sans proposition, 0 propositions écartées et 27 gestes retenus. 26 de ces gestes ont reçu le retour non terminal attendu. 115 observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.
 
 **Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour 16 473 commandes ordinaires. Il n’ouvre pas d’enquête dans 11 098 cas. Il interroge un effet dans 5 375 cas et formule 833 prévisions. Avec 684 effets corrects sur 791, il dépasse la dernière réponse (661) et la majorité (595). 700 propositions sont différées, 2 sont écartées et 112 coïncident avec le geste prévu. La permission d’intervenir coûte 5 gestes sur l’ensemble.
 
@@ -57,6 +69,8 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U630z](evidence/U630z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 3 330,219 | 0 |
 | [U638z](evidence/U638z-verdict.json) | 62 | 453 | 0 / 0 | 0 / 2 | 16 364 | 4 221,86 | 0 |
 | [U640z](evidence/U640z-verdict.json) | 62 | 453 | 0 / 0 | 0 / 2 | 16 364 | 2 884,962 | 0 |
+| [U641z](evidence/U641z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 5 429,091 | 0 |
+| [U644z](evidence/U644z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 5 813,572 | 0 |
 
 Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
 
@@ -19325,3 +19339,27 @@ Aucune perte entre U654 et U655 retenu. Gains sur la palette, le miroir et la tr
 Aucune perte par rapport à U655. Maximum de 29 branches sur 32. Sur les transformations, 71 épisodes rencontrent une limite contre 79. P95 hors capteurs et recherche 4,55 ms contre 3,78 ms en direct. Les passages concurrents ne permettent pas de conclure sur la vitesse. Aucun nouveau jeu terminé, qualification indépendante inchangée.
 
 **Reproduction.** Procédure U655 avec `waves.extend`, ensembles `native`, `extent`, `extended`, réutilisation du témoin U655 `actors`. Pour les trois séries, `node scripts/unified/reconstruction-series.mjs extend <U656> <ensemble> <sortie-neuve.json.gz> <U655>`. Vérifier avec `node --test tests/unified/activation-series.test.mjs tests/knowledge/atlas/reach-witness.test.mjs`. [Natif](evidence/U656b-projects.json.gz) · [Retraits et prévisions](evidence/U656c-projects.json.gz) · [Transformations](evidence/U656d-projects.json.gz).
+
+### U657 et U658 · Quand le moyen doit être reconstruit après chaque geste
+
+Le lecteur isolé part de la première image de chacun des dix départs ouverts. Il ignore les noms, les rangs et les futurs des parties. Chaque étape ci-dessous est un nouveau calcul dans le même budget. Les campagnes rejouent les commandes et confrontent les états publics. Le dossier d'observation des retraits est séparé des entrées du lecteur. Le tableau de suivi lit désormais les archives de développement à part des résultats du pilote et du jury.
+
+| Révision du lecteur | Niveaux natifs | Gestes | Développements | Niveaux transformés | Gestes | Développements | Pertes natives et transformées |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| U656 | 44/80 | 2 031 | 523 447 | 424/800 | 19 376 | 4 489 503 | — |
+| U657 `691427ad7` | 45/80 | 2 111 | 452 310 | 432/800 | 20 070 | 3 858 255 | 0 |
+| U658 `f39d38932` | 46/80 | 2 191 | 433 451 | 435/800 | 20 310 | 3 801 678 | 0 |
+
+**U657.** Dans SS09, troisième ouverture, l'accès reste coupé même après avoir supposé les barrières ouvertes. Autoriser une traversée hypothétique du matériau intermédiaire révèle une dépendance de trois lieux envers un passage. Une intervention sur un seul lieu ne suffit pas. Les déplacements envisagés pour les trois lieux impliquent des portées de 2, 2 et 6. Le modèle propose d'abord de vérifier le porteur. Au geste 86, l'ancienne politique s'était arrêtée, la nouvelle clique en (21,24). Trois projets successifs de 3, 4 et 14 gestes précèdent le trajet final. Le niveau passe au geste 143. Le même raisonnement permet huit réussites de plus sous transformation.
+
+Sur les 33 départs et présentations de SS09, SS10 et SS18, on passe de 55 à 64 niveaux sur 264. Une fois l'indice visuel de portée masqué, choisir la portée la plus fréquente retrouve les gestes de la série visible. L'absence de conjecture revient à 55. Prendre la première portée perd deux niveaux lorsque l'ordre se renverse. Prendre la plus petite retrouve aussi les 3 652 gestes. Aucun avantage démontré de la fréquence sur le minimum ici. Retirer l'assouplissement du matériau ou attendre l'épuisement du budget ramènent séparément à 55. Oublier la méthode d'une étape à l'autre conserve 64 en 3 386 gestes, mais demande 1 764 612 développements au lieu de 1 406 074.
+
+**U658.** Sur SS10, troisième ouverture, un premier calcul compare le stock disponible à la consommation minimale d'une liaison. Le stock vaut trois, le coût minimal aussi. Au geste 125, cinq emplacements de la première séparation restent compatibles. Le lecteur propose de monter. Il envisage un dépôt au site 148. Deux démentis aux gestes 127 et 132 font réviser les hypothèses. Les projets recalculés aux gestes 133, 147 et 153 placent les ressources aux sites 108, 209 et 229. Le stock résiduel descend à 2, 1 et 0. La suite de 16 gestes termine au geste 191. Les indices sont locaux au repère reconstruit. Le gain est aussi présent après permutation des couleurs, miroir et décalage.
+
+Sur les 33 départs et présentations de SS06, SS07 et SS10, viser seulement le résultat final ou autoriser n'importe quel dépôt ramène à 47 niveaux sur 264 au lieu de 51. Le prix minimal seul, sans comparaison numérique supplémentaire de l'atlas, retrouve les 2 756 gestes. Pour séparer anticipation et conservation de la méthode, le résultat est de 47 sans les deux, 51 avec chaque moyen seul et 51 ensemble. L'interaction vaut **−4 niveaux**, les deux gains se recouvrent. L'anticipation épargne 12 000 développements natifs face à une reprise tardive qui conserve la méthode. La conserver n'est donc pas indispensable si l'anticipation suffit.
+
+**Limites.** Les deux calculs directs dotés des mêmes inférences reproduisent les choix. U658 consomme 71,377 s CPU sur le natif et 438,434 s sur les transformations, contre 69,674 et 405,205 s en direct. Les mesures proviennent de passages concurrents. Maximum de 29 branches sur 32. Sous transformation, 79 puis 82 épisodes rencontrent une limite de calcul. Les scores portent sur trois parcours natifs terminés sur dix et 30 présentations terminées sur cent. Aucun jeu supplémentaire achevé, aucun transfert indépendant établi. Le témoin, le pilote par défaut et la dernière qualification masquée restent inchangés.
+
+**Reproduction.** Procédure U655, avec les politiques de `waves.span` pour les ensembles `native`, `span`, `extended`, puis `waves.consume` pour `native`, `banks`, `extended`. Compiler les comparaisons avec `node scripts/unified/reconstruction-series.mjs span <U657> <ensemble> <sortie-neuve.json.gz> <U656>` puis `node scripts/unified/reconstruction-series.mjs consume <U658> <ensemble> <sortie-neuve.json.gz> <U657>`. Contrôle hors jeu par `node --test tests/unified/activation-series.test.mjs tests/unified/archetype-briefing.test.mjs`.
+
+[U657 natif](evidence/U657b-projects.json.gz) · [Retraits U657](evidence/U657c-projects.json.gz) · [Transformations U657](evidence/U657d-projects.json.gz) · [U658 natif](evidence/U658b-projects.json.gz) · [Retraits U658](evidence/U658c-projects.json.gz) · [Transformations U658](evidence/U658d-projects.json.gz).

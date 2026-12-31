@@ -4,6 +4,8 @@ import {read,digest} from '../../scripts/unified/harness.mjs';
 import {verifyComparison} from '../../scripts/unified/project-comparison.mjs';
 
 const revisions={
+  U657:'691427ad768f233056ea1bf81bf1cc9cb88ae5e1',
+  U658:'f39d3893258db07b6e453653bf535297a6efe196',
   U654:'993d2474bbf4930791a09d8aa4a709f50bd3963f',
   U655:'e58c12fc17f19610189acb81b82c2587eea1927f',
   U656:'179bce9b6d30f6e4e7c6454a54b53f4e4b8d3dda'
@@ -107,5 +109,46 @@ test('U656 separates exposed perception and an invented law from control selecti
     assert.equal(test.after.receipt.extent.measured,2);
     const next=x.details.find(t=>t.code==='SS09'&&t.view==='native').samples.find(t=>t.i===61);
     assert.deepEqual([next.prior.proposed.d,next.result.prior,next.result.left],[4,6,1]);
+  }
+});
+
+test('U657 rebuilds each remaining obligation and tests rival scopes',()=>{
+  for(const [tag,won,actions,gain] of [['b',45,2111,1],['c',64,3652,9],['d',432,20070,8]]){
+    const {x,pair}=checked('U657'+tag,'extent','retained','directRetained');
+    const m=x.arms.retained.metrics;
+    assert.deepEqual([m.won,m.actions,pair('extent','retained').gained],[won,actions,gain]);
+    assert(pair('extent','retained').differences.filter(d=>d.delta).every(d=>d.code==='SS09'&&d.delta===1));
+    if(tag!=='c')continue;
+    for(const key of ['hiddenRange','directHiddenRange','smallestExtent'])
+      assert(pair('retained',key).differences.every(d=>d.equal));
+    for(const key of ['dryOnly','afterLimit','noMode'])
+      assert.equal(pair('retained',key).lost,9);
+    assert.equal(pair('retained','firstExtent').lost,2);
+    assert.equal(x.arms.noCarry.metrics.won,64);
+    assert(x.arms.noCarry.metrics.expanded>m.expanded);
+    const events=x.observations[row(x,'retained','SS09').trace],find=i=>events.find(t=>t.i===i).prior;
+    const p=find(86).project.phases.supply;
+    assert.deepEqual(p.question.witnesses.map(t=>t.radius),[2,2,6]);
+    assert.deepEqual(p.question.unmet,[103,189,263]);
+    assert.deepEqual([87,90,94].map(i=>find(i).project.length),[3,4,14]);
+  }
+});
+
+test('U658 prices finite support separately from the value of earlier planning',()=>{
+  for(const [tag,won,actions,gain] of [['b',46,2191,1],['c',51,2756,4],['d',435,20310,3]]){
+    const {x,pair}=checked('U658'+tag,'retained','banking','directBanking');
+    const m=x.arms.banking.metrics;
+    assert.deepEqual([m.won,m.actions,pair('retained','banking').gained],[won,actions,gain]);
+    assert(pair('retained','banking').differences.filter(d=>d.delta).every(d=>d.code==='SS10'&&d.delta===1));
+    assert(pair('banking','consume').differences.every(d=>d.equal));
+    if(tag!=='c')continue;
+    for(const key of ['anyBank','remainingRoute','lostMethod'])assert.equal(pair('banking',key).lost,4);
+    assert.equal(x.arms.saturateOnce.metrics.won,51);
+    assert(pair('banking','onlyPrices').differences.every(d=>d.equal));
+    const events=x.observations[row(x,'banking','SS10').trace];
+    const plan=i=>events.find(t=>t.i===i).prior.project.phases.supply;
+    assert.equal(plan(125).bank.required,plan(125).bank.available);
+    assert.deepEqual([125,133,147,153].map(i=>plan(i).changes.at(-1).placed),[[148],[108],[209],[229]]);
+    assert.deepEqual([133,147,153].map(i=>plan(i).changes.at(-1).stock),[2,1,0]);
   }
 });

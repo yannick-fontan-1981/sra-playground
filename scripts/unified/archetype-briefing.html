@@ -69,7 +69,17 @@ th,td{padding:9px 10px}.caption,small{letter-spacing:0}header div{font-size:11px
 <section class="metrics" aria-label="Résultats du panel natif">{{metrics}}</section>
 <p class="status">{{status}}</p>
 <section>
-<h2>Les six lots du chantier</h2>
+<h2>Génération autonome des possibilités</h2>
+<p>{{progression}}</p>
+<div class="scroller"><table aria-label="Lecteur isolé sur les départs connus">
+<thead><tr><th>Lecteur isolé</th><th>Niveaux</th><th>Gains / pertes</th><th>Gestes</th><th>Développements</th><th>Vues transformées</th></tr></thead>
+<tbody>{{models}}</tbody></table></div>
+<p class="caption">Chaque ligne compare le lecteur avec la version précédente sur les mêmes départs. Les gains et les pertes comptent des niveaux natifs. Les coûts sont ceux des parcours natifs.</p>
+<p>{{controls}}</p>
+<p>{{analysis}}</p>
+</section>
+<section>
+<h2>Les six lots historiques</h2>
 {{chapters}}
 </section>
 <section class="highlight"><h2>Détecter une connaissance manquante</h2><p>{{question}}</p><p>{{decisions}}</p></section>
