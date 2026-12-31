@@ -32,3 +32,19 @@ test('A passive packet preserves each decision and both readers, through the las
   const items=relay.flatMap(r=>r.disputes.flatMap(q=>q.items??[]));
   assert.equal(items.length,3);assert(items.every(x=>x.state==='defer'));
 });
+
+test('Reviewing a masked mark keeps all the available traversals and no longer labels a lost opening',()=>{
+  const before=read('docs/unified/evidence/C3b-access.json.gz');
+  const corrected=read('docs/unified/evidence/C4c-access.json.gz');
+  const shared=read('docs/unified/evidence/C4d-access.json.gz');
+  assert.equal(before.base,corrected.base);
+  for(const [i,r] of corrected.rows.entries()){
+    assert.equal(r.before,before.rows[i].before);
+    assert.equal(r.replay,before.rows[i].replay);
+    assert.deepEqual(r.crossings,before.rows[i].crossings);
+    assert.equal(r.responses.lost??0,0);
+    assert.equal(r.responses.revised??0,(before.rows[i].responses.revised??0)+(before.rows[i].responses.lost??0));
+  }
+  assert.equal(shared.totals.probes,3);assert.equal(shared.totals.entered,3);
+  assert.equal(shared.totals.changes,0);
+});

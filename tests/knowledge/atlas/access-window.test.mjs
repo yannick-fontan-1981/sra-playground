@@ -119,3 +119,13 @@ test('Access exports do not require either of the examiner outputs or any new in
   l.commit({command:right});l.receive({credit:true});l.boundary();
   assert.equal(l.access(),undefined);
 });
+
+test('Suppression of the sign, with stable supports and the same law, is a dispute, not a verified loss',()=>{
+  const m=example(),w=new AccessWindows();
+  propose(w,m,0,[pose(0),pose(1),pose(2)]);
+  w.commit(right,event(4,pose(0)),true);
+  const reply=returnTo(w,m,pose(0),false).items[0];
+  assert.equal(reply.status,'revised');
+  assert.equal(reply.contradiction,'mark');
+  assert(reply.refuted);
+});

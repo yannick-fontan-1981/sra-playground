@@ -169,7 +169,17 @@ export class AccessWindows{
       // before a negative access reading, never on credit or a timeout.
       if(progress==='beyond'&&x.visited&&origin===need.via&&x.before!==beyond)
         return {...observed,status:'crossed'};
-      if(open===false&&x.item.state==='maintain'&&progress!=='via')return {...observed,status:'lost'};
+      if(open===false&&x.item.state==='maintain'&&progress!=='via'){
+        // A new footprint may obscure the marker. Preserve a disagreement
+        // when the same controls still predict an open passage.
+        const stable=update.supports.length===x.item.supports.length&&update.supports.every((u,j)=>{
+          const p=x.item.supports[j];
+          return u.present!=null&&u.present===p.present&&u.kind===p.kind&&
+            u.at[0]===p.at[0]&&u.at[1]===p.at[1];
+        });
+        return update.modeled&&stable?{...observed,status:'revised',contradiction:'mark'}:
+          {...observed,status:'lost'};
+      }
       if(refuted||progress==='beyond'||x.visited&&progress!=='via')
         return {...observed,status:'revised'};
       if(until<=at)return {...observed,status:'expired'};
