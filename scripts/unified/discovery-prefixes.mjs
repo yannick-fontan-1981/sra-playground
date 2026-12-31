@@ -19,12 +19,15 @@ const stable={...settings,composeAccess:true,exportAccess:true,functional:true,
 const adaptive={...stable,observedActions:true,invertOcclusion:true,scopeEffect:true,
   allocateControls:true,sharePlaces:true,reviseControls:true};
 const conditions={stable,adaptive,direct:{...adaptive,direct:true}};
+const fields={...adaptive,interpretFields:true};
+const shared={stable:adaptive,adaptive:fields,direct:{...fields,direct:true}};
 const at=[0,1,2,4,8];
 const ordinary=b=>({frame:b.frame,level:b.level,levelsCompleted:b.levelsCompleted,
   state:b.state,availableActionIds:b.availableActionIds});
 const control=s=>typeof s.action==='number'?{d:s.action,...s.point&&{p:[s.point.x,s.point.y]}}:{host:s.action};
 function principal(p){
   if(!p)return;
+  if(p.field)return {field:p.field};
   const {goals,gap,project,laws,preview,displacement}=p;
   return {goals,gap,claims:laws,project:project&&{
     intent:project.intent,length:project.length,assumptions:project.assumptions},
@@ -33,6 +36,7 @@ function principal(p){
 }
 function answer(r){
   if(!r)return;
+  if(r.field){const {terms,...field}=r.field;return {field}}
   const {status,left,prior,explained,changed,compatible,learned,aligned,predicted,revised,forecast}=r;
   return {status,left,prior,explained,changed,compatible,learned,aligned,predicted,revised,forecast};
 }
@@ -70,8 +74,8 @@ function timers(){
   };
 }
 
-function capture(name,observer){
-  const model=createLearner({...conditions[name],reportEffort:true,...observer&&{conserveEffort:true}});
+function capture(name,observer,controls){
+  const model=createLearner({...controls[name],reportEffort:true,...observer&&{conserveEffort:true}});
   const all=[],pending={};
   return {learner:{
     consider(input){
@@ -195,14 +199,15 @@ function result(tracker){
   const signature=digest(rows.map(t=>[t.prior.image,t.prior.candidate,t.prior.reason,t.prior.terminal,t.reply]));
   return {chronology,signature,count:rows.length,...tracker.statistics()};
 }
-export async function diagnose(code,mode){
+export async function diagnose(code,mode,withFields=false){
+  const controls=withFields?shared:conditions;
   const origin=openCode(code);
   assert(['prefix','solo'].includes(mode));
   const started=performance.now(),cpu=process.cpuUsage(),peak=process.resourceUsage().maxRSS;
   let arms={};
   if(mode==='prefix'){
-    const clients=Object.keys(conditions).map(name=>{
-      const tracker=capture(name,true);
+    const clients=Object.keys(controls).map(name=>{
+      const tracker=capture(name,true,controls);
       return {name,tracker,player:new PublicLearner(tracker.learner)};
     });
     const row=openFixed(code);
@@ -214,8 +219,8 @@ export async function diagnose(code,mode){
       arms[name]={hash:row.hash,...details};
     }
   }else{
-    for(const name of Object.keys(conditions)){
-      const tracker=capture(name,false);
+    for(const name of Object.keys(controls)){
+      const tracker=capture(name,false,controls);
       const row=await play(code,{mode:'solo',retain:false,factory:()=>tracker.learner});
       const details=result(tracker);
       const {won,finished,hash,stopped,cost,cpuUs,steps,proof}=row;
@@ -240,9 +245,9 @@ export function schedule(){
   return ['prefix','solo'].flatMap(mode=>['B','A'].flatMap(population=>
     registry.filter(t=>t.population===population).map(t=>({code:t.code,mode}))));
 }
-export async function run(root,part=0,workers=1){
+export async function run(root,part=0,workers=1,withFields=false){
   const source=sourceRevision();
-  const options=digest(conditions);
+  const options=digest(withFields?shared:conditions);
   for(const [i,{code,mode}] of schedule().entries()){
     if(i%workers!==part)continue;
     const path=join(root,mode+'-'+code+'.json.gz');
@@ -252,7 +257,7 @@ export async function run(root,part=0,workers=1){
       assert.equal(done.options,options);
       continue;
     }
-    const item=await diagnose(code,mode);
+    const item=await diagnose(code,mode,withFields);
     assert.equal(sourceRevision(),source);
     save(path,{source,options,...item});
     console.log(mode,code,...Object.values(item.arms).map(a=>a.won??a.chronology.filter(t=>t.offers).length),Math.round(item.elapsedMs));
@@ -260,5 +265,5 @@ export async function run(root,part=0,workers=1){
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [, ,root,i,n]=process.argv;
-  await run(root,+i,+n);
+  await run(root,+i,+n,process.argv[5]==='fields');
 }

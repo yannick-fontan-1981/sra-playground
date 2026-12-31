@@ -2,6 +2,7 @@
 // game identifier, previous solution or knowledge of the next observation.
 import {correspondences} from './effect-carriers.mjs';
 import {proposeEffects,prepareEffects,receiveEffects} from './observed-actions.mjs';
+import {createFieldReader} from './field-reader.mjs';
 import { inferSurface, raster, reconsiderSupport, revisePopulation } from './surfaces.mjs';
 import { reconsiderProject } from './project-revision.mjs';
 import { proposeFrame, competingImages, previewReadings, compareReadings } from './projected-signs.mjs';
@@ -74,6 +75,7 @@ function plain(value) {
   return copy;
 }
 const booleanOptions = [
+  'interpretFields',
   'noStage',
   'noInvestigation',
   'noProbe',
@@ -462,6 +464,14 @@ export function createLearner(options = {}) {
   let carriers, memo, layer, roleCells, testedRoles, undecided, acquired, deferred;
   let reviewGroup,tracking,choiceReport,contrast,readings,heldLaws,acquisition;
   const windows = settings.exportAccess && new AccessWindows({direct:settings.direct,limit});
+  // An interpretation of a previously unreadable public image. Its account,
+  // scene, remaining investigations, checks and edges belong to this reader.
+  let fieldActive=false,fieldTried=false;
+  const fieldReader=settings.interpretFields&&createFieldReader({
+    direct:!!settings.direct,charge(kind,ms){
+      clock[kind==='analysis'?'search':kind==='revision'?'consultation':kind]+=ms;
+    }
+  });
   const diagnostics = []; // Output only. No decision reads the measurements.
   function renew() {
     roleCells = undecided = acquired = deferred = undefined;
@@ -479,6 +489,8 @@ export function createLearner(options = {}) {
     trail = [];
   }
   function boundary(change) {
+    if(fieldReader)fieldReader.boundary(change);
+    fieldActive=fieldTried=false;
     if (windows) windows.boundary();
     renew();
     turn = 0;
@@ -550,6 +562,7 @@ export function createLearner(options = {}) {
     if(settings.relateFrames||settings.relateReadings)
       attachComparison(ledger,settings,budget,()=>limit-(clock.accessBranches??0),
         requests?(event)=>requests.push({order:diagnostics.length,stage:stageName,...event}):undefined);
+    if(fieldActive)return;
     if (settings.silhouettes && !m && !layer && !carriers)
       layer = combineLayers(image, menu, ledger, (body) => measured('sensors', body), settings);
     if (layer) {
@@ -1075,7 +1088,18 @@ export function createLearner(options = {}) {
     clock = { total: 0, projection:0, arbitration:0, sensors: 0, search: 0, consultation: 0, before: 0, actual: 0, after: 0 };
     diagnostics.push(clock);
     const proposed = stage(() => measured('before', () => {
-      const proposal = propose(input);
+      let proposal = propose(input);
+      if(fieldReader&&!proposal&&(fieldActive||!fieldTried&&reason==='unrecognized-scene'&&!m&&!layer&&!carriers)){
+        fieldTried=true;
+        const capacity=limit-ledger.cost.branches;
+        const offer=fieldReader.consider(input,{scene:image,ledger,budget,capacity});
+        if(offer){
+          fieldActive=true;
+          reason=undefined;
+          proposal={command:offer.command,proof:{field:offer.proof,at:turn,
+            effort:{...budget},cost:{...ledger.cost}}};
+        }else if(fieldActive)reason='field-without-continuation';
+      }
       if (proposal && choiceReport) proposal.proof.response=choiceReport;
       if (proposal && settings.recordPremises && !layer && m && goal) {
         clock.description = 0;
@@ -1108,6 +1132,10 @@ export function createLearner(options = {}) {
       measured('actual', () => {
         const { command } = input;
         pending = { command: plain(command) };
+        if(fieldActive){
+          pending.field=fieldReader.commit({command});
+          return plain({at:turn,field:pending.field,reason});
+        }
         if (layer) {
           Object.assign(pending, actualLayer(layer, command, suggestion, ledger, settings));
           return plain({
@@ -1200,6 +1228,11 @@ export function createLearner(options = {}) {
     return projection;
   }
   function learn({ frame, credit }) {
+    if(fieldActive){
+      if(!credit)frameSeen=frame;
+      const field=fieldReader.receive({frame,credit});
+      return {field,status:field.status};
+    }
     if (carriers) {
       const current=credit?undefined:read(frame);
       const result=receiveEffects(carriers,image,current,suggestion,pending,ledger,settings,budget,turn);

@@ -4,7 +4,7 @@ import {account} from './consult.mjs';
 import {initialEffort} from './projects.mjs';
 import {inspectFields,populations} from './coherent-field.mjs';
 
-const atlas=compileAtlas();
+let atlas;
 const indices=n=>Array.from({length:n},(_,i)=>i);
 const possible=['contact','same-reading','global','unchanged'];
 
@@ -67,9 +67,10 @@ export function createFieldReader(options={}){
     try{return fn()}finally{options.charge(kind,performance.now()-start)}
   };
   const trace=item=>options.trace?.(structuredClone(item));
-  function consider({frame,menu,remaining}){
+  function consider({frame,menu,remaining},shared){
     if(pending)throw Error('Missing public feedback');
-    const q=options.direct?undefined:account(atlas,{limit:32,withdraw:options.withdraw??[]});
+    if(shared)budget=shared.budget;
+    const q=options.direct?undefined:shared?.ledger??account(atlas??=compileAtlas(),{limit:32,withdraw:options.withdraw??[]});
     const report=record={at:++tick,remaining,menu:menu.slice(),q};
     function stop(reason){
       const {q:query,...current}=report;
@@ -78,9 +79,15 @@ export function createFieldReader(options={}){
     }
     if(!menu.includes(6))return stop('no-point-address');
     if(done)return stop(done);
+    if(shared&&shared.capacity<5)return stop('branch-limit');
     if(!state){
-      const image=meter('sensors',()=>scan(frame));
-      const r=meter('analysis',()=>options.rare?rarity(image):inspectFields(image,budget,q,options));
+      const image=shared?.scene??meter('sensors',()=>scan(frame));
+      const request=shared?{...options,capacity:shared.capacity}:options;
+      const r=meter('analysis',()=>options.rare?rarity(image):inspectFields(image,budget,q,request));
+      if(shared){
+        // Queries on the common ledger already debit each induction.
+        shared.ledger.cost.branches+=(r.considered??0)+(q?0:r.guesses??0);
+      }
       report.frames=r.otherFrames===undefined?0:r.otherFrames+1;
       report.considered=r.considered??0;
       report.guesses=r.guesses??0;
@@ -110,7 +117,8 @@ export function createFieldReader(options={}){
     const at=agreed[0];
     const forecast=meter('projection',()=>predict(field,at,rule,live));
     const branches=(report.considered??0)+(report.guesses??0)+live.length+1;
-    if(branches>32)return stop('branch-limit');
+    if(branches>(shared?.capacity??32))return stop('branch-limit');
+    if(shared)shared.ledger.cost.branches+=live.length+(q?0:1);
     const command={d:6,p:field.sites[at].slice()};
     const project={intent:'restore-correspondences',operation:rule.operation,residual:conflicts,
       other:alternatives.length-1,source:state.known?'local-measurement':'proposed',
@@ -126,7 +134,7 @@ export function createFieldReader(options={}){
   function commit({command}){
     const at=record.at;
     pending={at};
-    if(!state||done||command.d!==6)return;
+    if(!state||done||!record.project||command.d!==6)return;
     const {field,rule,live}=state;
     const i=field.boxes.findIndex(box=>contains(box,command.p));
     if(i<0)return;

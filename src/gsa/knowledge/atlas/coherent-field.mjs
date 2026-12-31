@@ -99,11 +99,15 @@ export function reconstruct(field,options,q,budget){
   const forms=interpretations(field,budget,options);
   if(!forms)return {lack:'alignment-limit'};
   if(!forms.length)return {lack:'no-correspondence'};
+  const available=options.capacity??32;
+  // Reserve four alternative effects, one comparison on return, and
+  // at least one induction. Never rank more alternatives than can fit.
+  if(forms.length+6>available)return {lack:'branch-limit'};
   const fits=regularities(field.values,forms,{noMask:options.noOcclusion});
   const alternatives=[];
   let guesses=0;
   for(const f of fits){
-    if(f.bits<=0||alternatives.length>=3||guesses>=5)break;
+    if(f.bits<=0||alternatives.length>=3||guesses>=Math.min(5,available-forms.length-5))break;
     if(f.missing)continue;
     if(alternatives.length&&f.bits<alternatives[0].cost-1)break;
     const form=forms.find(v=>v.operation===f.operation);

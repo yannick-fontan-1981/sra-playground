@@ -57,3 +57,29 @@ test('The development capture refuses anything outside B',()=>{
   assert.throws(()=>authorized('out-of-scope'));
   assert.throws(()=>authorized(registry.find(t=>t.population==='A').code));
 });
+
+test('The common reader only spends the remaining account after failing to identify the scene',async()=>{
+  const {createLearner}=await import('../../src/gsa/knowledge/atlas/learner.mjs');
+  const s=display(),input={frame:s.frame,menu:[6],remaining:9};
+  const make=opts=>createLearner({reportEffort:true,interpretFields:true,...opts});
+  assert.equal(make({interpretFields:false}).consider(input),undefined);
+  const small=make({limit:5});
+  assert.equal(small.consider(input),undefined);
+  assert(small.effort().branches<=5);
+  const r=make({conserveEffort:true}),offer=r.consider(input);
+  assert.deepEqual(offer.command,createFieldReader().consider(input).command);
+  assert(offer.proof.field&&offer.proof.effort.investigations===3);
+  const tests=r.effort().effort.tests;
+  assert(tests<12288);
+  r.commit({command:offer.command});
+  r.receive({frame:input.frame,menu:input.menu,credit:false});
+  assert(r.effort().branches<=32);
+  r.boundary({host:'undo'});
+  assert.equal(r.effort().effort.tests,tests);
+  const retry=r.consider(input);
+  assert.deepEqual(retry.command,offer.command);
+  assert(r.effort().effort.tests<tests);
+  r.boundary();
+  assert.deepEqual(r.consider(input).command,offer.command);
+  assert.equal(make({withdraw:['reasoning.induction.mode']}).consider(input),undefined);
+});
