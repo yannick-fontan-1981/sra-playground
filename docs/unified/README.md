@@ -21294,3 +21294,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U754a · Préenregistrement de la composition en C
 
 [Protocole et hypothèses avant le tirage](U754-protocole.md). Deux interprétations concurrentes de l'ouverture peuvent être distinguées par l'accès au moyen présumé. Douze conditions, 40 géométries, quatre lois chacune et deux apparences corrélées. Aucun souvenir transmis, vérification indépendante de la faisabilité dans le budget. Inclure les leurres, l'inertie et une alternance due au mouvement. Aucune extension des droits.
+
+### U753b · Le nouveau relais perd trois niveaux face au meilleur témoin
+
+[80 parcours joués et rejoués](U753-relais.md). Les deux conditions aboutissent à 39/40 et 267/270. K gagne 35 niveaux, le secours 232. Premier écart à la transmission précoce sur CAVA au geste 21. La transmission intervient après le 42ᵉ geste, avec 13 gestes encore disponibles et sans motif de destination transmissible. Conserver les références à 270, aucune candidature.
