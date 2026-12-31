@@ -1,5 +1,7 @@
 // Continuous model. No named task, requested predicate, incumbent plan,
 // game identifier, previous solution or knowledge of the next observation.
+import {correspondences} from './effect-carriers.mjs';
+import {proposeEffects,prepareEffects,receiveEffects} from './observed-actions.mjs';
 import { inferSurface, raster, reconsiderSupport, revisePopulation } from './surfaces.mjs';
 import { reconsiderProject } from './project-revision.mjs';
 import { proposeFrame, competingImages, previewReadings, compareReadings } from './projected-signs.mjs';
@@ -119,6 +121,7 @@ const booleanOptions = [
   'exploreRoles',
   'priceMembership',
   'reviewOcclusion','continuousRead','forecastOnly',
+  'observedActions','uniformControl','oneStepOnly','requireContours','invertOcclusion',
   'realign','singlePartner','spendReserved','allowUnbound','basicOrder','omitAssignment','skipSupport','nearOnly','auditRoles',
   'priceStock','seekEarlier','auditEarlier','untimed','durationFirst','sameLawFirst',
   'priceAnyShift',
@@ -286,6 +289,8 @@ function sighting(m,focus,gap,open,menu,remaining,avoid,budget){
 export function createLearner(options = {}) {
   record(options, [], ['withdraw', 'without', 'limit', 'contactSearch', 'detach', 'repertoire', 'recordRequests', ...booleanOptions]);
   const settings = structuredClone(options);
+  if((settings.uniformControl||settings.oneStepOnly||settings.requireContours||settings.invertOcclusion)&&!settings.observedActions)
+    throw Error('Missing action induction');
   if((settings.continuousRead||settings.forecastOnly)&&!settings.reviewOcclusion)
     throw Error('Missing receiver review');
   if((settings.singlePartner||settings.spendReserved||settings.allowUnbound||settings.basicOrder||settings.omitAssignment||settings.skipSupport||settings.nearOnly||settings.auditRoles)&&!settings.realign)
@@ -444,14 +449,14 @@ export function createLearner(options = {}) {
   let receivers, memory, seen, refuted, learned, resume, budget, turn, inspected, sealed, extension;
   const effects = [];
   const projections=settings.traceProjections?[]:undefined;
-  let memo, layer, roleCells, testedRoles, undecided, acquired, deferred;
+  let carriers, memo, layer, roleCells, testedRoles, undecided, acquired, deferred;
   let reviewGroup,tracking,choiceReport,contrast,readings,heldLaws,acquisition;
   const windows = settings.exportAccess && new AccessWindows({direct:settings.direct,limit});
   const diagnostics = []; // Output only. No decision reads the measurements.
   function renew() {
     roleCells = undecided = acquired = deferred = undefined;
     reviewGroup = tracking = choiceReport = contrast = heldLaws = acquisition = undefined;
-    readings = imageMenu = m = layer = frameSeen = image = plan = goal = undefined;
+    carriers = readings = imageMenu = m = layer = frameSeen = image = plan = goal = undefined;
     memo = settings.carryProof ? {} : undefined;
     memory = new Set();
     if(settings.reviewOcclusion)receivers=new WeakMap();
@@ -532,7 +537,7 @@ export function createLearner(options = {}) {
     if(settings.relateFrames||settings.relateReadings)
       attachComparison(ledger,settings,budget,()=>limit-(clock.accessBranches??0),
         requests?(event)=>requests.push({order:diagnostics.length,stage:stageName,...event}):undefined);
-    if (settings.silhouettes && !m && !layer)
+    if (settings.silhouettes && !m && !layer && !carriers)
       layer = combineLayers(image, menu, ledger, (body) => measured('sensors', body), settings);
     if (layer) {
       profile = profiles(atlas, layer, menu, without);
@@ -554,7 +559,7 @@ export function createLearner(options = {}) {
       return result.proposal;
     }
     const entering=!m;
-    if (!m)
+    if (!m && !carriers)
       m = settings.noRebinding
         ? measured('sensors', () => parseWorld(image, menu))
         : inferSurface(image, menu, ledger, (body) => measured('sensors', body),
@@ -566,6 +571,18 @@ export function createLearner(options = {}) {
           preferTransfer(study,menu,ledger,budget,limit,settings));
         m=choice?.primary??study.primary;
         readings=choice?.alternatives??study.alternatives;
+      }
+    }
+    if (!m && settings.observedActions) {
+      if(!carriers){
+        const before=clock.consultation;
+        carriers=measured('sensors',()=>correspondences(image,menu,ledger,budget));
+        clock.sensors-=clock.consultation-before;
+      }
+      if(carriers){
+        profile={assess:id=>atlas.parents.assess(id,carriers.support,without)};
+        suggestion=proposeEffects(carriers,menu,ledger,budget,settings,remaining,turn,measured);
+        return suggestion.proposal??abstain(suggestion.reason);
       }
     }
     profile = profiles(atlas, m, menu, without);
@@ -1084,6 +1101,11 @@ export function createLearner(options = {}) {
               })
           });
         }
+        if (carriers) {
+          Object.assign(pending,measured('projection',()=>
+            prepareEffects(carriers,image,suggestion,command,turn,budget)));
+          return plain({...pending,reason});
+        }
         if (!m) return { at: turn, reason };
         const role = suggestion?.role;
         if (role && command.d === role.command.d && command.p?.length === 2 &&
@@ -1157,6 +1179,12 @@ export function createLearner(options = {}) {
     return projection;
   }
   function learn({ frame, credit }) {
+    if (carriers) {
+      const current=credit?undefined:read(frame);
+      const result=receiveEffects(carriers,image,current,suggestion,pending,ledger,settings,budget,turn);
+      if(!credit){image=current;frameSeen=current.rows;}
+      return result;
+    }
     if (layer) {
       const plan = layer.plan, prior = layer.state;
       const result = absorbLayers(layer, pending, { credit, frame }, ledger, settings, turn, measured);
