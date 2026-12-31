@@ -20563,3 +20563,7 @@ Après l’échec, interdire le premier choix remplace (44,52) par (30,52) sur C
 ### U705a · Apprendre si la variation d’un attribut est favorable
 
 [Contrat, limites et essai de développement](U705-sens.md). Avant le geste, comparer des suites dont la première mesure porte sur une propriété commune au sujet et au récepteur. Conserver un retour finançable. Le sens du changement est induit sur des crédits et des refus d’une population source puis contrôlé sur une deuxième. Trois compositions ouvertes, 12/12 à tour de rôle contre 6 sans mémoire et 0 avec le signe inversé. Le calcul direct et le chemin le plus court avec la même interprétation font aussi 12. 36 tests avec les contrôles des adresses et des conditions. Ce premier résultat dépend de la convention commune. Prochaine vérification sur des structures gelées incluant l’inversion et le silence. Aucun changement du pilote ou des droits.
+
+### U706a · Geler les rotations et les seuils de discernabilité
+
+[Protocole avant tirage](U706-protocole.md). Le lecteur U705a reste inchangé. Trois géométries de développement et une combinaison tenue à part, rotation des sources, deux causes, deux conventions et cinq allocations. Graphe indépendant des suites réalisables avec et sans signal précoce. Contrôle exhaustif sur de petites scènes, 39 tests avec les régressions d’adressage. L’évaluateur inclut les contrôles sans transmission, avec transfert abusif, sans autorité et avec raisonnement direct. Zéro accès aux réserves natives.

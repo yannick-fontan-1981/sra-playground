@@ -17,6 +17,10 @@ function reaches(m,x,y){
   if(x===y)return false;
   if(m.places)return true;
   const p=site(m,x),q=site(m,y);
+  if(m.jump){
+    const steps=p.map((x,i)=>Math.abs(x-q[i])).sort((a,b)=>a-b);
+    return equal(steps,m.jump);
+  }
   if(m.arrows){
     const [u,v]=m.arrows[x]??[0,0];
     const d=manhattan(p,q);
@@ -49,7 +53,8 @@ export function draw(m,s){
     const [x,y]=point(m,i);
     const live=!m.places&&i===s.at;
     const which=group(m,i),hue=[first,second][which];
-    if(!m.places)square(x,y,t-1,live?pawn:base);
+    const lighted=m.jump&&reaches(m,s.at,i);
+    if(!m.places)square(x,y,t-1,live?pawn:lighted?light:base);
     if(i===m.goal){
       if(m.places)square(x,y,4,base);
       square(x,y,4,rim,true);
@@ -102,6 +107,8 @@ export function forward(m,s,i){
   }
   return {state:next,credit:false};
 }
+export function centers(m){return times(m.count).map(i=>point(m,i))}
+
 export function machine(m){
   let state=initialModel(m),left=m.budget,win=false;
   const old=[];
