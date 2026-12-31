@@ -20324,3 +20324,17 @@ Coût cumulé des passages libres du lecteur 1,564 s CPU contre 1,389 s au direc
 [Point de jonction](../../src/gsa/knowledge/atlas/learner.mjs) · [Tests de budget et d’annulation](../../tests/unified/field-reader.test.mjs). Activer uniquement par `interpretFields:true` lorsque les lectures initiales n’ont reconnu aucune structure. La première analyse porte sur la scène déjà calculée. Les alternatives, appels à l’atlas et mesures sont comptabilisés au même endroit. La reconstruction débite les vérifications, l’observation les branches et le projet ses transitions. Une annulation retire les prémisses locales sans effacer les dépenses en mode de conservation. Cette intégration est un relais sur absence de lecture. Elle n’arbitre pas encore entre deux projets simultanés.
 
 **Gel des essais sur les 40 cas ouverts de A et B.** Reprendre à l’identique la procédure U687 avec le sélecteur final `fields` dans `node scripts/unified/discovery-prefixes.mjs ../u-lab/U693cases 0 1 fields`. Contrôles dans l’ordre du rapport, U687 adaptatif, même lecteur enrichi, calcul direct. 7 144 gestes observés dans chaque condition puis trois séries de départs autonomes, avec contrôle du maintien des trajectoires antérieures et des retraits de U692. Les noms de bras internes stable, adaptive, direct restent ceux de la structure du rapport U687. Le sélecteur absent conserve U687. Aucun changement de politique par défaut, des admissions ou des droits de lecture.
+
+### U693b · Ce que le lecteur peut conserver et acquérir sur les 40 départs ouverts
+
+[Gel U693a](https://github.com/yannick-fontan-1981/sra-playground/commit/cece497e4c5bc7c6024448c7a9e700175013dda6) · [Tableau par jeu](U693-ruptures.md) · [Preuves](evidence/U693b-breaks.json.gz) · [Tests](../../tests/unified/discovery-outcomes.test.mjs). Après les départs U693a, produire le tableau avec `node scripts/unified/discovery-outcomes.mjs ../u-lab/U693cases docs/unified/evidence/U693b-breaks.json.gz docs/unified/U693-ruptures.md fields`.
+
+| Lecteur autonome depuis le premier niveau | Jeux /40 | Niveaux A /80 | Niveaux B /190 | Gestes A + B |
+|---|---:|---:|---:|---:|
+| U687c reproduit | 4 | 59 | 2 | 2 848 + 68 |
+| U693a | 6 | 59 | 14 | 2 848 + 205 |
+| Direct à hypothèses égales | 6 | 59 | 14 | 2 848 + 205 |
+
+Sur 9 022 gestes libres vérifiés, les seuls nouveaux parcours sont ceux de DNOI et SYME. Chacun retrouve exactement les gestes de U692c. Les deux niveaux de SS02 sont conservés. Le calcul direct produit toutes les mêmes signatures. Sur le groupe B, les comparaisons passent de 6 207 à 51 239, les enquêtes de 1 à 33 et les transitions de 254 419 à 255 403. Le temps processeur cumulé passe de 1,502 à 2,767 s pour B, et de 32,406 à 29,941 s pour A. Les longueurs diffèrent et ces passages isolés ne permettent aucune conclusion de vitesse.
+
+À trajet public imposé, 7 144 gestes par condition. Sur B, les ouvertures avec offre passent de 8 à 21, les propositions de 161 à 311 et les accords avec le pilote de 110 à 205. Maximum de 30 branches sur 32 dans toute la comparaison. L'offre supplémentaire sur une ouverture au-delà des douze niveaux résolus reste sans valeur démontrée. Ces deux univers ont servi au développement, le pilote complet les terminait déjà. Le gain mesuré est celui du lecteur isolé, +12 niveaux et +2 jeux sur ces départs. Zéro nouvelle victoire indépendante établie. Le pilote courant, U447z, les exclusions et les droits restent inchangés.

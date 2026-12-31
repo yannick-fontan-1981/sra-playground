@@ -10,6 +10,7 @@ import {schedule} from './discovery-prefixes.mjs';
 import {distribution} from './project-occasions.mjs';
 
 const source='04df38cbcf574e440669d2051123aa429faf3316';
+const fieldsSource='cece497e4c5bc7c6024448c7a9e700175013dda6';
 const conditions=['stable','adaptive','direct'];
 const groups=(arr,key)=>Object.entries(Object.groupBy(arr,key));
 const frequencies=(arr,key)=>Object.fromEntries(groups(arr,key).map(([k,items])=>[k,items.length]));
@@ -17,10 +18,10 @@ function pointSummary(points){
   return {frames:points.length,proposals:sum(points,p=>Number(!!p.prior.candidate)),
     reasons:frequencies(points,p=>p.prior.reason??'proposed')};
 }
-function validate(item){
+function validate(item,revision){
   const {origin,arms,mode}=item;
   assert.deepEqual(origin,registry.find(t=>t.code===origin.code));
-  assert.equal(item.source,source);
+  assert.equal(item.source,revision);
   const fixed=openFixed(origin.code);
   assert.deepEqual(Object.keys(arms),conditions);
   for(const r of Object.values(arms)){
@@ -75,12 +76,13 @@ function summarize(items){
     stableAgreement:compared('stable','adaptive'),directAgreement:compared('adaptive','direct'),
     sharedCpuUs:sum(items,t=>t.cpuUs),peakKiB:Math.max(...items.map(t=>t.peakKiB))};
 }
-export function combine(path){
+export function combine(path,fields=false){
+  const revision=fields?fieldsSource:source;
   const rows=schedule().map(({code,mode})=>{
     const r=read(join(path,mode+'-'+code+'.json.gz'));
     assert.equal(r.origin.code,code);
     assert.equal(r.mode,mode);
-    validate(r);
+    validate(r,revision);
     return r;
   });
   assert.equal(new Set(rows.map(t=>t.options)).size,1);
@@ -92,13 +94,14 @@ export function combine(path){
         ([id,list])=>[id,summarize(list)]))};
     }
   }
-  return {source,panels,rows};
+  return {source:revision,panels,rows};
 }
 const symbol={reading:'L',budget:'C',project:'P',goal:'B',action:'A',other:'?',unreported:'?'};
 export function table(data){
-  const text=['# U687 · Première rupture par ouverture de développement','',
+  const enriched=data.source===fieldsSource;
+  const text=[enriched?'# U693 · Lecture partagée sur 40 jeux de développement':'# U687 · Première rupture par ouverture de développement','',
     'Le lecteur enrichi observe le pilote U630g sans pouvoir choisir. Chaque position dans une suite correspond à un niveau dans son ordre natif. Les nombres indiquent les gestes déjà faits dans ce niveau. Un tiret indique qu’aucune occurrence n’a été observée. À l’ouverture, + est une proposition, L une lecture manquante, B un but sans appui, P un projet non trouvé, C une limite de calcul, A une commande indisponible ou répétée. Le premier désaccord ne donne aucune information sur le crédit alternatif. Les deux dernières colonnes viennent des départs libres depuis le premier niveau.',
-    '', 'Développement uniquement. [Protocole](U687-protocole.md) · [Mesures](evidence/U687c-breaks.json.gz).',''];
+    '', enriched?'Développement uniquement. Le témoin de cette série est le lecteur adaptatif de U687c. [Mesures](evidence/U693b-breaks.json.gz).':'Développement uniquement. [Protocole](U687-protocole.md) · [Mesures](evidence/U687c-breaks.json.gz).',''];
   for(const key of ['A','B']){
     const {prefix,solo}=data.panels;
     const t=prefix[key].arms.adaptive,z=solo[key].arms.adaptive;
@@ -124,7 +127,7 @@ export function table(data){
   return text.join('\n');
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
-  const r=combine(process.argv[2]);
+  const r=combine(process.argv[2],process.argv[5]==='fields');
   save(process.argv[3],r);
   writeFileSync(process.argv[4],table(r));
   for(const mode of ['prefix','solo'])for(const group of ['A','B']){
