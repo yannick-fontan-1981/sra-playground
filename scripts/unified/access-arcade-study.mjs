@@ -82,10 +82,10 @@ export async function run(spec,worker){
   const hash=sha({first,events,steps,result,stopped,initial:cold.stamp});
   return {first,events,steps,result,stopped,hash,initial:cold.stamp,load:cold.ms,times,end};
 }
-async function repeat(name,series,old){
+async function repeat(name,series,old,policies){
   const worker=await launch();
   try{
-    assert.equal(await worker.next('bind',arms[name]),sha(arms[name]));
+    assert.equal(await worker.next('bind',policies[name]),sha(policies[name]));
     const rows=[];
     for(const [j,{spec,index,family,law,view}]of series.entries()){
       const row=await run(spec,worker);
@@ -97,7 +97,7 @@ async function repeat(name,series,old){
     return {start:worker.open,rows};
   }finally{await worker.stop()}
 }
-export async function study(bases,names=armNames,workers=3){
+export async function study(bases,names=armNames,workers=3,policies=arms){
   const series=tasks(bases);
   const runs={},start=performance.now();
   const queue=names.slice();
@@ -105,8 +105,8 @@ export async function study(bases,names=armNames,workers=3){
     for(;;){
       const name=queue.shift();
       if(!name)return;
-      const first=await repeat(name,series);
-      const replay=await repeat(name,series,first);
+      const first=await repeat(name,series,null,policies);
+      const replay=await repeat(name,series,first,policies);
       assert.deepEqual(first.start.receipt,replay.start.receipt);
       runs[name]={...first,replay};
       const rows=first.rows;

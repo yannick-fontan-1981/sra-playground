@@ -40,7 +40,7 @@ const ops={
       newAccess:proof.project?.access?.status??null,attempts:proof.attempts.length,
       barrier:reading?.needs==='duration-of-missing-access',
       deploy:proof.project?.access?.changes.length??0,revisions:reading?.confirmed??0,
-      viable:entry?.status??null,considered:entry?.considered.length??0,
+      ...entry?.reuse&&{reuse:entry.reuse},viable:entry?.status??null,considered:entry?.considered.length??0,
       withheld:entry?.considered.filter(t=>!t.available.length).length??0,
       named:proof.eligible,possible:proof.candidates.length,choice:proof.decision.chosen??null,
       multi:new Set(proof.candidates.map(t=>sha(t.first))).size>1,

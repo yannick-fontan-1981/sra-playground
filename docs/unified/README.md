@@ -21302,3 +21302,9 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U754b · Un moyen possible peut être inaccessible pour le moment
 
 [7 680 départs et 43 282 gestes en C](U754-disponibilite.md). Sur 160 couples dont 110 résolubles dans le budget, deux apparences réussies dans 56 cas avec K, 22 sans simulation du changement, 52 avec le premier choix et 74 en anticipant dès l'ouverture. Direct identique. Interaction +22, vingt couples exclusifs sur onze géométries. L'anticipation perd aussi deux couples face à K. Le filtrage des causes coûte quatre pertes individuelles par épuisement de recherches. Aucun gain natif attribué.
+
+### U755a · Conservation d'une preuve de connexité
+
+À partir de [U754](U754-disponibilite.md), un nouvel ancrage ne peut réutiliser la région atteignable qu'après vérification payée des sorties utiles et preuve de retour à un ancrage déjà justifié. Les moyens disponibles sont réévalués depuis la position courante. Les calculs tronqués ne fournissent aucune preuve. Accord avec la recherche exhaustive sur 3 456 changements dirigés. Les traitements restent expérimentaux.
+
+Attente en C exposé, annuler les pertes par épuisement sans changer une décision de recherche encore finançable. Mesurer tout nouvel échec et tout coût d'arête. Factoriel anticipation et réutilisation sur les mêmes 320 présentations, puis vérification [native K](../../scripts/unified/readiness-trials.mjs) sur A+B, 14 conditions avec retrait de l'influence, de la faisabilité et des parties. Premier diagnostic CAVA à 3 niveaux, 40 gestes avec anticipation ou 42 sans, même perte de suivi visuel. Aucun changement du défaut ni du jury.

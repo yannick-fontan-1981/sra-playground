@@ -25,7 +25,11 @@ function contact(x){
     const a=x.access;
     record(a,['bans','closed','opened','controls','observed','confirmations','status'],['origin']);
     if(a.origin){
-      record(a.origin,['status','considered']);
+      record(a.origin,['status','considered'],['reuse']);
+      if(a.origin.reuse){
+        record(a.origin.reuse,['hits','fresh','invalidated']);
+        valid(Object.values(a.origin.reuse).every(nat));
+      }
       valid(['limited','one','several','deferred'].includes(a.origin.status));
       for(const v of a.origin.considered){
         record(v,['rule','count','available']);

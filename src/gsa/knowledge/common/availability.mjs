@@ -85,31 +85,73 @@ export function reviewShift(expected,seen){
 // A cause that lies behind the very obstacle it is meant to release
 // needs another cause first. Preserve it as a rival rather than declaring
 // it false. All bindings of the same closed set share one connectivity test.
-export function reachableCauses(x,possibilities,cost){
+// A search proves the full set of reachable vertices in this *assumed*
+// graph. It proves neither a physical law nor a command. A second origin
+// can share this result iff it can also get back to a certified origin.
+// Refuse to use the result after a change of any effective outgoing edge.
+const usable=(x,i,list,blocked)=>list.filter(e=>!e.barrier&&!blocked.has(e.to)&&
+  !x.forbidden.get(i)?.has(e.to)).map(e=>e.to);
+function checkRegion(x,blocked,proof,cost){
+  if(!proof||!proof.reached.has(x.where))return false;
+  for(const [i,row]of proof.rows){
+    const list=x.field.edges[i];
+    if(!list)return false;
+    if(!cost.assess(0,list.length+row.length+1))return null;
+    const now=usable(x,i,list,blocked);
+    if(now.length!==row.length||row.some((k,j)=>k!==now[j]))return false;
+  }
+  const here=proof.rows.get(x.where);
+  if(!cost.assess(0,here.length))return null;
+  return x.where===proof.at||here.includes(proof.at);
+}
+export function reachableCauses(x,possibilities,cost,certificates){
   const {field,where}=x;
   const considered=[];
   const live=[];
-  for(const same of Map.groupBy(possibilities,a=>canonical(a.closed)).values()){
+  const stats=certificates?{reuse:{hits:0,fresh:0,invalidated:0}}:{};
+  const limit=()=>({status:'limited',considered,...stats});
+  for(const [key,same]of Map.groupBy(possibilities,a=>canonical(a.closed))){
     const blocked=new Set(same[0].closed);
-    const reached=new Set([where]);
-    if(cost.available<3||!cost.budget.walks||!cost.open())return {status:'limited',considered};
-    cost.budget.walks--;
-    for(const i of reached){
-      const list=field.edges[i];
-      if(!cost.budget.search||!cost.assess(0,list.length))return {status:'limited',considered};
-      cost.budget.search--;
-      for(const e of list)if(!e.barrier&&!blocked.has(e.to)&&!x.forbidden.get(i)?.has(e.to))
-        reached.add(e.to);
+    const saved=certificates?.get(key);
+    const reusable=checkRegion(x,blocked,saved,cost);
+    if(reusable===null)return limit();
+    let reached;
+    if(reusable){
+      reached=saved.reached;
+      saved.at=where;
+      stats.reuse.hits++;
+    }else{
+      if(saved){
+        certificates.delete(key);
+        stats.reuse.invalidated++;
+      }
+      if(cost.available<3||!cost.budget.walks||!cost.open())return limit();
+      cost.budget.walks--;
+      reached=new Set([where]);
+      const rows=certificates&&new Map();
+      for(const i of reached){
+        const list=field.edges[i];
+        if(!cost.budget.search||!cost.assess(0,list.length))return limit();
+        cost.budget.search--;
+        const adj=usable(x,i,list,blocked);
+        for(const j of adj)reached.add(j);
+        rows?.set(i,adj);
+      }
+      // A truncated exploration must never turn into negative evidence.
+      if(certificates){
+        certificates.set(key,{at:where,reached,rows});
+        stats.reuse.fresh++;
+      }
     }
     for(const rule of same){
-      if(!cost.assess(0,rule.controls.length))return {status:'limited',considered};
+      if(!cost.assess(0,rule.controls.length))return limit();
       const available=rule.controls.filter(j=>j!==where&&reached.has(j));
       considered.push({rule,available,count:reached.size});
       if(available.length)live.push(rule);
     }
   }
   return {status:live.length===1?'one':live.length?'several':'deferred',
-    considered,...live.length===1&&{active:live[0]}};
+    considered,...stats,...live.length===1&&{active:live[0]}};
 }
 
 function refresh(x,scene,cost){
@@ -129,7 +171,7 @@ function refresh(x,scene,cost){
     const eligible=m.bindings.filter(a=>intersects(a.closed,missing)||m.anticipate);
     if(eligible.length===1)m.active=eligible[0];
     else if(eligible.length>1&&m.feasible){
-      const results=reachableCauses(x,eligible,cost);
+      const results=reachableCauses(x,eligible,cost,m.certificates);
       const {active,...diagnostic}=results;
       m.origin=diagnostic;
       if(active)m.active=active;
@@ -167,7 +209,7 @@ export function install(x,scene,cost,options){
   if(field.condition.tone==null)return;
   const groups=families(field,cost);
   x.availability={groups,bindings:options.infer?bind(groups,cost):[],absent:new Map(),
-    confirmations:0,...options};
+    confirmations:0,...options,...options.regions&&{certificates:new Map()}};
   refresh(x,scene,cost);
 }
 
