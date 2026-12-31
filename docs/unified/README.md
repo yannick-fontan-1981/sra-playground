@@ -20567,3 +20567,7 @@ Après l’échec, interdire le premier choix remplace (44,52) par (30,52) sur C
 ### U706a · Geler les rotations et les seuils de discernabilité
 
 [Protocole avant tirage](U706-protocole.md). Le lecteur U705a reste inchangé. Trois géométries de développement et une combinaison tenue à part, rotation des sources, deux causes, deux conventions et cinq allocations. Graphe indépendant des suites réalisables avec et sans signal précoce. Contrôle exhaustif sur de petites scènes, 39 tests avec les régressions d’adressage. L’évaluateur inclut les contrôles sans transmission, avec transfert abusif, sans autorité et avec raisonnement direct. Zéro accès aux réserves natives.
+
+### U706b · Vérifier ce qui se transmet et ce qui se retourne contre le modèle
+
+[Résultats, contre-exemples et reproduction](U706-transfert.md). 64 structures C, 63 signatures, 106 550 commandes de lecteur rejouées. Avec une convention commune apprise, 214/256 contre 110 au budget principal, 104 gains et aucune perte. Sauts 52 contre 26 sur 64. Inversion 6/256. Avec marge, 220 contre 220 en 450 commandes de moins. Calcul direct identique. Interaction du trajet prudent et de la mémoire +52, aucun cas exclusivement gagné face aux deux retraits. Les résultats synthétiques ne modifient aucun score natif. 41 tests vérifiés. Examiner quand la convention est applicable et tenter la mobilisation sur développement natif, sans modifier le témoin.
