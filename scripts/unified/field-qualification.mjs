@@ -40,7 +40,11 @@ function record(dir,row,history){
 }
 
 export function inspect(root,set,arm,history){
-  const names=cohort(set),policy=edition(arm,history);
+  return inspectPolicy(root,set,arm,history,edition(arm,history));
+}
+export function inspectPolicy(root,set,arm,history,policy){
+  const names=cohort(set);
+  assert(/^counted-factoredmodel[a-z]+$/.test(policy));
   const dir=join(root,set,'native',policy);
   const panel=read(join(dir,'panel.json.gz'));
   assert.deepEqual(panel.rows.map(t=>t.code).sort(),names);
@@ -57,7 +61,7 @@ export function inspect(root,set,arm,history){
   return {set,arm,history,manifest,proof,code,records:rows.map(t=>record(dir,t,history))};
 }
 
-function verifyEvent(r,ev){
+export function verifyEvent(r,ev,address){
   const {before,after,seal}=ev,{at,command,trial:u}=before;
   assert.equal(digest(before),seal);
   assert.equal(before.prior,at===1?r.opening:r.steps[at-2].after);
@@ -66,6 +70,10 @@ function verifyEvent(r,ev){
   assert.equal(after.visible,r.steps[at-1].after);
   assert.equal(after.changed,r.steps[at-1].changed);
   const field=u?.derivation?.field?.project;
+  if(field?.kind==='address'||after.reply?.field?.kind==='address'){
+    assert(address,'Missing address verifier');
+    return address(ev);
+  }
   if(field){
     assert(field.residual.length<=u.derivation.field.remaining);
     assert(field.branches<=32);
@@ -183,6 +191,9 @@ export async function reproduce(input,replay=false){
   const {set,runs,comparison}=read(input);
   assert.deepEqual(results(set,runs),comparison);
   if(!replay)return;
+  return replayRuns(runs);
+}
+export async function replayRuns(runs){
   const check=await validate(runs.flatMap(t=>t.records));
   let n=0;
   for(const run of runs){
