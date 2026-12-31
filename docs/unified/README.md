@@ -21226,3 +21226,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U745d · F4 et F5, effet rétroactif et contre-exemple masqué par le crédit
 
 [Rapport](U745d-retention.md) · [Preuves](evidence/U745d-revise.json.gz). Après Z, 72 à 106 sur les mêmes 120 situations, 34 gains dont 24 sur X et Y, zéro perte face à M2. V4 dans ce cadre. La règle de restriction des porteurs est encore trop forte sur les 12 cas perméables. Le crédit terminal y supprime la mesure qui pourrait la réfuter. 25 922 commandes rejouées. Identité avec l'ordre inverse et le direct. Les deux régressions initiales aux lois opposées demeurent. Aucune candidature au jury.
+
+### U745e · Confirmation longitudinale C
+
+[Deux vues des mêmes situations](U745e-confirmation.md). M0 28/120, M3 81/120, 56 gains et trois pertes. 169/240 présentations contre 88. Quatrième type de dessin 38/48 avec le seul parent. 17 arrêts à isoler sur la portée temporelle dans une composition. 48 880 gestes rejoués, direct identique, aucun gain natif attribué. Série désormais exposée.
