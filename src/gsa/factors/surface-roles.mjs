@@ -74,9 +74,9 @@ export function links(s,g,cues,base,menu){
     return links;
   });
 }
-export function inferSurfaces(frame,menu,options={}){
+export function inferSurfaces(frame,menu,options={},scene){
   if(!menu.some(d=>d>=1&&d<=4||d===6))return [];
-  const s=scan(frame);
+  const s=scene??scan(frame);
   const hypotheses=[];
   for(const g of meshes(s).slice(0,surfaceBounds.frames)){
     const r=roleChoices(s,g);

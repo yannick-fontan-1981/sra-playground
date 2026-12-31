@@ -18750,4 +18750,23 @@ AMZE finit en 34 gestes, ZIPP en 101. Les douze derniers gestes étaient prévus
 
 U635d reproduit les deux réussites sur les dix vues de chaque jeu, soit 20 départs terminés sur 70, 120 niveaux sur 420 en 1 350 gestes. U635c sur les 33 autres admissions de développement ne franchit aucun des 228 niveaux. Seul CAVA reçoit deux gestes, tous deux sans déplacement attendu. La prochaine comparaison doit examiner comment une autre relation spatiale peut départager les échelles concurrentes. Aucun changement au pilote, aucun résultat de transfert indépendant.
 
-Reproduction avec Node 24 et `node scripts/unified/surface-trials.mjs <partie.json.gz> primary|extension|views <codes...>`, puis `node scripts/unified/surface-trials.mjs <sortie.json.gz> merge <parties...>`. Les ensembles sont contrôlés contre U606b et la partition de développement. [U635b](evidence/U635b-surfaces.json.gz), [U635c](evidence/U635c-surfaces.json.gz) et [U635d](evidence/U635d-surfaces.json.gz) totalisent 1 879 gestes vérifiés. Onze tests dédiés et 1 078 tests de la sélection élargie passent. Les 371 modules suivis conservent la même empreinte de couverture.
+Reproduction avec Node 24 et `node scripts/unified/surface-trials.mjs <partie.json.gz> primary|extension|views <codes...>`, puis `node scripts/unified/surface-trials.mjs <sortie.json.gz> merge <parties...>`. Les ensembles sont contrôlés contre U606b et la partition de développement. [U635b](evidence/U635b-surfaces.json.gz), [U635c](evidence/U635c-surfaces.json.gz) et [U635d](evidence/U635d-surfaces.json.gz) totalisent 1 879 gestes vérifiés. Onze tests dédiés et 1 078 tests de la sélection élargie passent. Le registre conserve les mêmes 371 fonctions réparties dans 103 fichiers.
+
+<a id="indications-u636"></a>
+### U636a–e · Les possibilités offertes renseignent sur les objets et leurs relations
+
+**Pourquoi le découpage de U635 échoue.** Sur l'ouverture de CAVA, les mailles de sept pixels étaient détectées par `frames`. Le classement de rectangles complets sélectionnait notamment un regroupement de 21 pixels. Le bon repère ne parvenait pas à l'inférence de trajet. Même avec la bonne maille, le voisinage axial immédiat restait une hypothèse trop étroite.
+
+Le lecteur isolé confronte maintenant la grille incomplète de `places` aux offres distinguées par leur couleur de fond. Pour chaque source possible il forme un déplacement, puis en déduit les déplacements symétriques par réflexion et permutation des axes. Une offre inexpliquée ou une case ordinaire qui devrait être offerte et ne l'est pas récuse le candidat. Une absence dans la grille ne suffit pas à créer une case vide. Le moteur compose le résultat avec une destination supposée et les marques qui en partagent la couleur intérieure. `obligation-tours` autorise de repasser sur un lieu avec des obligations différentes. La présence d'un objet peut donc changer le détour. Aucun vecteur, quantité de ressources, identité de personnage ou valeur de couleur n'est fourni.
+
+| U636b, CAVA depuis la première observation | Niveaux | Gestes | Derniers gestes prévus |
+|---|---:|---:|---:|
+| Découpage et relations de U635 | 0 | 2 | 0 |
+| Indications sans lien aux préalables | 1 | 10 | 1 |
+| Indications et association de couleur | 2 | 40 | 2 |
+
+Au geste 8, après sept gestes communs, la liaison inverse le choix entre (30, 52) et (51, 31). La seconde adresse amorce le trajet qui aboutit au crédit du geste 19. L'ablation retire à la fois l'inférence de préalables et leur emploi. La réussite ne démontre ni l'identification de la légende ni la cause de l'ouverture de la sortie.
+
+Sur les 40 admissions de développement, 14 niveaux sur 270 en 175 gestes, toujours deux jeux terminés en lecteur isolé. Les 37 autres départs restent sans action. Sur dix transformations de chacun des trois jeux abordés, 134 niveaux sur 180 en 1 636 gestes. Les deux réussites historiques sont préservées. CAVA reproduit les deux premiers niveaux dans sept vues sur dix. Les vues verticale, horaire et combinée perdent la source. Un des pixels centraux d'un motif tourné ressemble à une cavité. Au niveau suivant, plusieurs sources expliquent les mêmes offres et le trajet reboucle en ignorant les absences répétées de certaines offres. Le statut `refused` ne vaut que pour le déplacement du marqueur supposé. Une autre hypothèse peut avoir prévu un déplacement qui a bien eu lieu.
+
+Reproduction par `surface-trials.mjs` comme U635 avec les modes `identification`, `indications` et `orbits`. Les trois ensembles sont vérifiés à la réunion des parties. [U636b](evidence/U636b-surfaces.json.gz), [U636c](evidence/U636c-surfaces.json.gz), [U636d](evidence/U636d-surfaces.json.gz), 1 863 gestes rejoués. Huit nouveaux tests de symétrie, d'absence, de transfert des commandes d'un tiers et de contrôle des trajectoires. Aucun changement du pilote ni gain sur une admission inédite. Les 1 086 tests de la sélection élargie passent.

@@ -2,6 +2,8 @@
 // Seek a joint plan while both are possible. The response tells us
 // which marks follow the address and which record a prior interaction.
 import {tour} from './itinerary.mjs';
+import {scan} from './scene.mjs';
+import {indicatedSurfaces,indicatedCourses,nextIndications} from './surface-indications.mjs';
 import {inferSurfaces,inspectMove,pigments,siteAt,surfaceBounds} from './surface-roles.mjs';
 import {agrees} from './public-learner.mjs';
 
@@ -14,6 +16,7 @@ export function initialise(surface){
 function scenarios(world,menu,remaining,meter,options){
   const {current:start,roles,visited,edges,g,denied}=world;
   const valid=edges.map((list,i)=>list.filter(t=>menu.includes(t.command.d)&&!denied.get(i)?.has(t.to)));
+  if(world.indication)return indicatedCourses(world,valid,remaining,meter,options);
   const candidates=[];
   for(const goal of roles.goals){
     if(goal===start)continue;
@@ -46,6 +49,7 @@ export function nextCourse(world,menu,remaining,meter,options={}){
   if(!world.active)return;
   const suffix=world.suffix;
   if(suffix?.path.length&&suffix.path.length<=remaining&&menu.includes(suffix.path[0].command.d)&&
+    (!world.indication||world.indication.offered.includes(suffix.path[0].to))&&
     suffix.path[0].to!==world.current&&suffix.memory===world.memory)
     return {...suffix,resumed:true};
   const plans=scenarios(world,menu,remaining,meter,options);
@@ -85,7 +89,8 @@ export function followMove(world,before,after,c,plan,options={}){
   world.current=to;
   world.visited.add(to);
   world.marks=moved;
-  if(!options.fixed&&!options.arrivalOnly&&!options.completeOnly){
+  const signal=world.indication&&nextIndications(world,after);
+  if(!world.indication&&!options.fixed&&!options.arrivalOnly&&!options.completeOnly){
     world.trail=[...new Set([...common,...retained])];
     world.memory=world.trail.length?'persistent':'released';
     if(world.roles.goals.includes(to)&&world.visited.size<world.g.cells.length)
@@ -93,10 +98,11 @@ export function followMove(world,before,after,c,plan,options={}){
   }
   if(expected&&plan.path.length>1&&world.memory===previous){
     const {path,scope,goal,touched,complete}=plan;
-    world.suffix={path:path.slice(1),scope,goal,touched,complete,memory:world.memory};
+    world.suffix={path:path.slice(1),scope,goal,touched,complete,memory:world.memory,
+      ...plan.required&&{required:plan.required.filter(i=>!world.visited.has(i))}};
   }
   return {status:'moved',from,to,expected,carried:moved.length,retained:world.trail.length,
-    previous,now:world.memory,revised:world.memory!==previous};
+    previous,now:world.memory,revised:world.memory!==previous,...signal&&{signal}};
 }
 export function createSurfaceReader(options={}){
   let worlds,input,choice,command;
@@ -106,7 +112,11 @@ export function createSurfaceReader(options={}){
     boundary(){worlds=input=choice=command=undefined;credit=budget()},
     consider({frame,menu,remaining}){
       input=frame;choice=command=undefined;
-      worlds??=inferSurfaces(frame,menu,options).map(initialise);
+      if(!worlds){
+        const s=options.indicated&&menu.includes(6)?scan(frame):undefined;
+        const contrast=s?indicatedSurfaces(s,menu,options):[];
+        worlds=[...contrast,...inferSurfaces(frame,menu,options,s)].map(initialise);
+      }
       const meter=empty(),used=surfaceBounds.expansions-credit.remaining;
       meter.expanded=used;
       for(const w of worlds){
@@ -117,7 +127,8 @@ export function createSurfaceReader(options={}){
         const terminal=p.path.length===1;
         choice={w,p};
         return {command:step.command,terminal,proof:{
-          need:terminal?'check completion':p.memory==='unsettled'?'mark or carrier':'reach an inferred outcome',
+          ...w.indication&&{contrast:{offsets:w.indication.offsets,offered:w.indication.offered,required:p.required}},
+          need:terminal?'check completion':w.indication?'test a signalled displacement':p.memory==='unsettled'?'mark or carrier':'reach an inferred outcome',
           sites:w.g.cells.length,step:w.g.step,position:w.current,visited:w.visited.size,
           assumptions:w.roles.goals.length,scope:p.scope,goal:p.goal,length:p.path.length,
           memory:p.memory,complete:p.complete,to:step.to,resumed:!!p.resumed,
