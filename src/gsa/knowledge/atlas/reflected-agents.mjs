@@ -5,6 +5,7 @@ import {skeleton} from '../../factors/grounds.mjs';
 import {terrain} from '../../factors/terrain.mjs';
 import {images,indexWorld,identify} from '../../factors/processes.mjs';
 import {RoleDynamics} from '../../factors/role-dynamics.mjs';
+import {admissibleOrigins} from './role-reception.mjs';
 import {rivals} from './role-experiment.mjs';
 import {measureMark,novelMark} from './projected-signs.mjs';
 
@@ -22,18 +23,7 @@ function footing(g,t,uncovered) {
 // Reject a *joint* interpretation, conditional on the premises. A
 // floating participant or a hidden support would reopen the question.
 export function inferSources(rows,q,settings={}){
-  const supported=i=>need.length+2*i,role=i=>supported(i)+1;
-  const premises=need.map((_,i)=>i);
-  const rejected=q.ask('inference.rejected',{
-    'inference.premises':premises,
-    'inference.implications':rows.map((_,i)=>[supported(i),...premises,role(i)]),
-    'inference.excluded':settings.dropFooting?[]:rows.flatMap((r,i)=>r.floor==='gap'?[supported(i)]:[])
-  },'projected-participant');
-  if(!rejected.value)return;
-  const choices=rows.map((r,i)=>({...r,excluded:rejected.value.includes(role(i))}));
-  const live=choices.filter((r,i)=>!r.excluded&&(i===0||settings.dropGeometry||r.reciprocal));
-  const selected=live.length===1&&live[0].floor==='ground'?choices.indexOf(live[0]):-1;
-  return {premises:need.slice(),choices,selected};
+  return admissibleOrigins(rows,q,need,'projected-participant',settings);
 }
 
 function reassign(g,site,k,menu,settings){

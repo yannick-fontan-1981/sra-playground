@@ -3,6 +3,7 @@
 import { inferSurface, raster, reconsiderSupport, revisePopulation } from './surfaces.mjs';
 import { reconsiderProject } from './project-revision.mjs';
 import { proposeFrame, competingImages, previewReadings, compareReadings } from './projected-signs.mjs';
+import {preferTransfer} from './role-reception.mjs';
 import {distinguishSource,anticipateSign,verifySign} from './reflected-agents.mjs';
 import { residuals,rebindSurface } from './surface-revision.mjs';
 import { coalesce } from './predictions.mjs';
@@ -158,7 +159,7 @@ const booleanOptions = [
   'reviewGates',
   'repairSurface',
   'testProjection',
-  'distinguishSource',
+  'distinguishSource','studyReception','observeOrigins','traceConversion','noMaterialPremise',
   'mobileSupport',
   'priceAllMobility',
   'alwaysReprice',
@@ -297,6 +298,8 @@ export function createLearner(options = {}) {
   if(settings.mobileSupport&&!settings.reviseScope||
     (settings.switchOnly||settings.noScopeSearch||settings.noRelocation||settings.withoutJoints||settings.priceAllMobility)&&!settings.mobileSupport)
     throw Error('Missing support mobility hypothesis');
+  if(settings.studyReception&&(!settings.testProjection||settings.preferSupport)||
+     (settings.observeOrigins||settings.noMaterialPremise)&&!settings.studyReception)throw Error('Missing or conflicting reception models');
   if((settings.dropGeometry||settings.dropFooting||settings.observeCasting||settings.holdContext||
       settings.noSignTest)&&!settings.distinguishSource)throw Error('Expected an active role comparison');
   if((settings.requireExact||settings.unattended)&&!settings.positionStudy||
@@ -321,7 +324,7 @@ export function createLearner(options = {}) {
     settings.reviewReach&&!settings.bridgeNeed)throw Error('Missing competing access means');
   if((settings.freeAccess||settings.staleSupport||settings.repeatTarget||settings.unweighted)&&
     !settings.priceRealized)throw Error('Missing price control');
-  if((settings.ignoreEvidence||settings.anyAssignment||settings.preferSupport||settings.relaxMark)&&!settings.testProjection||
+  if((settings.ignoreEvidence||settings.anyAssignment||settings.preferSupport||settings.relaxMark||settings.traceConversion)&&!settings.testProjection||
     settings.preferSupport&&(settings.ignoreEvidence||settings.anyAssignment))
     throw Error('Incompatible projection controls');
   if ([settings.reverseContact,settings.swapAfterFailure,settings.extendFailure].filter(Boolean).length>1)
@@ -545,8 +548,10 @@ export function createLearner(options = {}) {
     if(entering&&m&&settings.testProjection&&!settings.fixedDynamics){
       const study=measured('sensors',()=>competingImages(m,ledger,budget,settings,limit));
       if(study){
-        m=study.primary;
-        readings=study.alternatives;
+        const choice=settings.studyReception&&measured('projection',()=>
+          preferTransfer(study,menu,ledger,budget,limit,settings));
+        m=choice?.primary??study.primary;
+        readings=choice?.alternatives??study.alternatives;
       }
     }
     profile = profiles(atlas, m, menu, without);
@@ -964,7 +969,7 @@ export function createLearner(options = {}) {
     const depends=dependencyTest(m,f);
     if(depends)proof.project.dependencyTest=depends;
     const rivals=readings?.length&&measured('projection',()=>previewReadings(
-      m,readings,commandOf(m.g,m.state,op),budget,ledger,limit,image.rows));
+      m,readings,commandOf(m.g,m.state,op),budget,ledger,limit,image.rows,settings));
     if(rivals){
       proof.rivals=rivals.map(t=>t.proof);
       proof.effort={...budget};
@@ -1049,7 +1054,7 @@ export function createLearner(options = {}) {
         pending.aligned = op === suggestion?.op;
         if(readings?.length)
           pending.rivals=pending.aligned?suggestion.rivals:
-            previewReadings(m,readings,command,budget,ledger,limit-(clock.accessBranches??0),image.rows);
+            previewReadings(m,readings,command,budget,ledger,limit-(clock.accessBranches??0),image.rows,settings);
         if(pending.aligned&&settings.retainLaws&&plan?.intent==='complete'&&
           plan.path.length>1&&plan.assumptions&&goal?.sites)
           pending.priorLaws={model:m,role:goal.role,places:goal.sites.slice(),

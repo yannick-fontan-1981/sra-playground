@@ -57,7 +57,15 @@ const possibleStudy={...positionStudy,retainLaws:true};
 const projectedRole={...possibleStudy,distinguishSource:true};
 const relocate={...projectedRole,mobileSupport:true};
 const stock={...relocate,priceStock:true};
+const receiver={...stock,studyReception:true};
+const transferable={...receiver,traceConversion:true};
 export const policies={
+  transferable,plainTransfer:{...transferable,direct:true},
+  receiver,materialShift:{...stock,traceConversion:true},
+  readReceipt:{...transferable,observeOrigins:true},
+  withholdOrigin:{...transferable,noMaterialPremise:true},
+  visibleTone:{...stock,preferSupport:true},
+  weakMark:{...stock,relaxMark:true},quietTransfer:{...transferable,traceProjections:false},
   stock,stockDirect:{...stock,direct:true},
   noThreat:{...stock,withdraw:['reasoning.planning.threats']},
   stockSimple:{...stock,uncostedReuse:true},

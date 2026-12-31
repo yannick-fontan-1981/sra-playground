@@ -10,6 +10,13 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  reception:{
+    prior:'U677',reference:'stock',primary:'transferable',direct:'plainTransfer',
+    general:['stock','receiver','materialShift','readReceipt','withholdOrigin','visibleTone','transferable','plainTransfer'],
+    series:['stock','receiver','materialShift','readReceipt','withholdOrigin','visibleTone','weakMark',
+      'transferable','plainTransfer','quietTransfer'],
+    checkAllNative:true,paired:['receiver','materialShift','readReceipt','withholdOrigin','visibleTone']
+  },
   stock:{
     prior:'U674',reference:'relocate',primary:'stock',direct:'stockDirect',
     general:['relocate','removePressure','pricedShift','holdStudy','stock','stockDirect','noThreat','stockSimple'],

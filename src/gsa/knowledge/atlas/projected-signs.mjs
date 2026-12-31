@@ -1,6 +1,7 @@
 // A drawing can be a participant or a consequence of a different
 // participant's position. Keep their forecasts disjoint: the two
 // appearances alone need not establish the direction of the relation.
+import {transferEffect} from './role-reception.mjs';
 import { terrain } from '../../factors/terrain.mjs';
 import { publicOperation, RoleDynamics } from '../../factors/role-dynamics.mjs';
 import { indexWorld, images } from '../../factors/processes.mjs';
@@ -114,7 +115,38 @@ export function measureMark(test,rows) {
   if(!test?.before||test.before.uniform!==false)return;
   return markAt(test,rows);
 }
-export function previewReadings(primary,models,command,budget,q,limit,rows){
+// A previously marked target can provide independent evidence when
+// the *other* material replaces that mark and vacates its old position.
+// Predict both samples before issuing the command. Never conclude from
+// a disappearing source alone.
+export function anticipateConversion(primary,model,states,budget,rows){
+  const {state:s,g}=model,hue=g.ink,other=primary.g.ink;
+  if(!states.length||other===hue||budget.tests<states.length+4)return;
+  budget.tests-=states.length+4;
+  const incoming=states[0].bridges.filter(k=>!s.bridges.includes(k));
+  const departed=s.crates.filter(k=>!states[0].crates.includes(k));
+  if(incoming.length!==1||departed.length!==1)return;
+  const site=incoming[0],origin=departed[0];
+  if(!primary.state.crates.includes(site)||transferEffect(s,states,origin,site)!=='installed')return;
+  const test=(site,hue)=>{
+    const {x,y,lines}=g.cells[site];
+    return {site,hue,x,y,d:lines.length};
+  };
+  const departure=test(origin,hue),arrival=test(site,hue);
+  const before=markAt(departure,rows),image=markAt(test(site,other),rows);
+  if(!before?.matches||!image?.matches)return;
+  return {departure,arrival,before,image};
+}
+
+export function checkConversion(trial,rows){
+  if(!trial?.before?.matches||!trial.image?.matches)return;
+  const after=markAt(trial.departure,rows),installed=markAt(trial.arrival,rows);
+  if(!after||!installed)return;
+  const clear=after.values.every(x=>x!==after.expected);
+  return {after,installed,matches:clear&&installed.matches};
+}
+
+export function previewReadings(primary,models,command,budget,q,limit,rows,settings={}){
   if(!models?.length||q.cost.branches+models.length>limit)return;
   const previews=[];
   for(const model of models){
@@ -128,7 +160,8 @@ export function previewReadings(primary,models,command,budget,q,limit,rows){
     const forecast=model.forecast(s,op);
     const live=forecast.indices.map(i=>forecast.projections[i].state);
     const mark=predictMark(primary,model,live,budget,rows);
-    previews.push({model,forecast,proof:{material:g.ink,op,live,...(mark&&{mark})}});
+    const conversion=settings.traceConversion&&anticipateConversion(primary,model,live,budget,rows);
+    previews.push({model,forecast,proof:{material:g.ink,op,live,...(mark&&{mark}),...(conversion&&{conversion})}});
   }
   return previews;
 }
@@ -143,10 +176,11 @@ export function compareReadings(previews,current,previous,primary,actual,result,
     const receipt=measured?model.receive(forecast,other):undefined;
     const check=measureMark(proof.mark,current.rows);
     const agrees=!!receipt?.explained;
-    if(check?.matches)witnessed.add(model);
+    const conversion=checkConversion(proof.conversion,current.rows);
+    if(check?.matches||conversion?.matches)witnessed.add(model);
     if(!measured)incomplete=true;
     if(agrees)options.push(model);
-    outcomes.push({material:proof.material,measured:!!measured,agrees,check,...(measured&&{reading:other.state})});
+    outcomes.push({material:proof.material,measured:!!measured,agrees,check,...(conversion&&{conversion}),...(measured&&{reading:other.state})});
   }
   const review={outcomes,primary:primary.g.ink,agrees:result.explained,reading:actual.state};
   if(result.scope||result.revealed||incomplete)return {review:{...review,status:'out-of-scope'}};
