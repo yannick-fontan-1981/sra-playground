@@ -78,7 +78,8 @@ export function compareCommitment(plan,choice,options,previous,busy,exhausted){
   const p=choice.proof;
   const facts={relation:plan?.relation,busy:!!busy,exhausted:!!exhausted,
     scored:!!plan?.sequence,supported:sequenceSupport(plan),
-    continued:sameTrajectory(p,previous),recovered:!!p.resumed?.match};
+    continued:sameTrajectory(p,previous),recovered:!!p.resumed?.match,
+    ...options.corroborateContact&&{earlier:!!previous?.earlier}};
   const verdict=(accepted,cause)=>({...facts,accepted,cause});
   if(busy)return verdict(false,'prior investigation');
   if(transferGuard(plan,exhausted))return verdict(true,'available');
@@ -91,11 +92,12 @@ export function compareCommitment(plan,choice,options,previous,busy,exhausted){
   // The previous public command must have advanced this exact plan.
   // Another proposal may have supplied that command. A verified return
   // can also re-establish the starting point of a paid plan.
-  if(options.pursueContact&&(facts.continued||facts.recovered)&&
+  const predictive=options.corroborateContact&&facts.earlier&&facts.continued;
+  if((predictive||options.pursueContact&&(facts.continued||facts.recovered))&&
      !plan?.inference&&!plan?.practice&&!plan?.transactionProof&&!plan?.delivery&&
      !plan?.classification&&!plan?.instrumental&&!plan?.receipt&&!plan?.ending&&
      (!plan?.route?.length||plan.relation==='contact'))
-    return verdict(true,'verified transition');
+    return verdict(true,predictive?'credited relation and verified transition':'verified transition');
   return verdict(false,facts.scored?'score present':'other purpose');
 }
 export class ContactAdvisor{
@@ -154,6 +156,13 @@ export class ContactAdvisor{
   }
   commit(decision){
     const t=this.stats;
+    const proof=this.choice?.proof;
+    // A borrowed relation is a reason to compare futures, never a
+    // licence to resume without observing that the intervening command
+    // yielded the predicted state of this very arrangement.
+    this.linked=!!(this.options.corroborateContact&&proof?.subject&&(
+      proof.recall?.accepted&&proof.recall.subject===proof.subject||
+      this.progress?.earlier&&sameTrajectory(proof,this.progress)));
     this.progress=undefined;
     if(this.review&&decision){
       const log=decision.modeling?.question??decision.restoration;
@@ -203,7 +212,8 @@ export class ContactAdvisor{
     const reply=this.channel.receive({credit,frame:rows,menu:menu(o)});
     this.inheritance?.receive(reply,credit);
     if(this.options.recordContact&&reply?.outcome?.realized&&this.choice?.proof.subject)
-      this.progress=this.choice.proof;
+      this.progress=this.linked&&!reply?.analogy?.revoked?
+        {...this.choice.proof,earlier:true}:this.choice.proof;
     if(credit){
       t.credits++;
       if(this.selected)t.ownCredit++;

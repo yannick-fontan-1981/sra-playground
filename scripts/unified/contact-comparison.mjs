@@ -17,6 +17,9 @@ const admitted=()=>read('docs/unified/evidence/U606a-owners.json.gz').tasks
 export const contactPanels={
   common:{U614g:'stagedroles',...build('bcd',exposed)},
   weigh:{U614g:'stagedroles',U624g:'contactweigh'},
+  transmitted:{U614g:'stagedroles',U626g:'contactlessons'},
+  corroborated:Object.fromEntries(['contactweigh','contactjoint','contactlessons','contactpersistence','contactcorroborated']
+    .map((k,i)=>['U628'+'bcdef'[i],k+suffix])),
   inheritance:Object.fromEntries(['contactweigh','contactmaps','contactfixedscale','contactlessons']
     .map((k,i)=>['U626'+'bcde'[i],k+suffix])),
   hidden:build('efgh',[...exposed,'contactexclusive'].map(k=>k+suffix)),
@@ -70,7 +73,7 @@ function review(t,dir){
 }
 export function compareContacts(root,which,arms=contactPanels[which]){
   assert(Object.hasOwn(contactPanels,which));
-  const hidden=!['common','weigh'].includes(which);
+  const hidden=!['common','weigh','transmitted'].includes(which);
   const roster=(hidden?admitted():subset('development')).slice().sort();
   assert(roster.length>1&&roster.every(c=>subset('development').includes(c)));
   const samples=[],runs=[];

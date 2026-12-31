@@ -47,3 +47,36 @@ test('A skipped episode cannot pass a stale analogy to a later frame',()=>{
   assert.equal(reader.channel.reader.lesson,undefined);
   assert.equal(reader.stats.considered,0);
 });
+
+test('Earlier success only supports an uninterrupted, currently verified plan',()=>{
+  const settings={actContact:true,recordContact:true,borrowContacts:true,
+    weighSequence:true,corroborateContact:true};
+  const state={o:{levels_completed:0,available_action_refs:[1,2,3,4].map(k=>'ACTION'+k)},left:12,rows:[[0]]};
+  const recall={accepted:true,subject:2,scale:[4,4]};
+  let proposed,realized;
+  const reader=new ContactAdvisor(settings,undefined,()=>({
+    consider:()=>proposed,commit(){},receive:()=>({outcome:{realized}}),boundary(){}
+  }));
+  function transition(proof,success=true,plan={}){
+    realized=success;
+    proposed={command:{d:1},proof};
+    reader.before(state);
+    reader.arbitrate({command:{d:2},relation:'contact',sequence:{gain:0},...plan},c=>c,{b:state});
+    const record={action:{action_ref:'ACTION1'},modeling:{question:{}}};
+    reader.commit(record);reader.receive(state);
+    return record.modeling.question.contactReview;
+  }
+  const claim={subject:2,target:[1,3],steps:5,continued:false};
+  const follow=n=>({...claim,steps:n,continued:true});
+  assert.equal(transition(claim).admitted,false);
+  assert.equal(transition(follow(4)).admitted,false);
+  assert.equal(transition({...claim,recall}).admitted,false);
+  assert.equal(transition(follow(4)).admitted,true);
+  assert.equal(transition(follow(3),true,{sequence:{verified:true}}).admitted,false);
+  assert.equal(transition(follow(2),false).admitted,true);
+  assert.equal(transition(follow(1)).admitted,false);
+  transition({...claim,recall});
+  assert.equal(transition({...follow(4),target:[2,3]}).admitted,false);
+  transition({...claim,recall});
+  assert.equal(transition(follow(4),true,{trialInference:{}}).admitted,false);
+});
