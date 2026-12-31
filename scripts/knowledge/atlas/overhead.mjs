@@ -21,7 +21,7 @@ const sessions = [],
   pooled = { model: [], direct: [] };
 const seals = {};
 for (const [index, code] of cases.entries()) {
-  const order = index ? ['direct', 'model', 'model', 'direct'] : ['model', 'direct', 'direct', 'model'];
+  const order = index % 2 ? ['direct', 'model', 'model', 'direct'] : ['model', 'direct', 'direct', 'model'];
   for (const name of order) {
     const start = size(),
       t = performance.now();

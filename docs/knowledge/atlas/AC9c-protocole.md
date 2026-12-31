@@ -30,7 +30,8 @@ Les autres comparaisons isolent les lois figées, l’abandon systématique ou l
 node --test --test-concurrency=1 tests/knowledge/atlas/*.test.mjs
 node scripts/knowledge/atlas/evolution.mjs diagnostics AC9c-diagnostics.json.gz
 node scripts/knowledge/atlas/evolution.mjs transfer AC9c-transfer.json.gz
-node --expose-gc scripts/knowledge/atlas/overhead.mjs AC9c-temps.json AC9c
+node --expose-gc scripts/knowledge/atlas/overhead.mjs AC9c-alternance.json AC9c
+node scripts/knowledge/atlas/verify-evolution.mjs
 ```
 
-Les fichiers doivent être neufs. Le dernier essai alterne deux exécutions par méthode pour chacun des dix diagnostics. Il est distinct du décompte du tableau des retraits. Les temps à froid, coûts de recherche, dépassements et tailles de processus sont conservés, même si la cible de 2 ms est dépassée.
+Les fichiers doivent être neufs. La mesure alterne deux exécutions par méthode pour chacun des dix diagnostics et équilibre la position de départ entre les deux méthodes. Le [premier relevé](AC9c-temps.json) à la révision 91f400a25 inversait une seule fois l’ordre de départ. Il est conservé avec sa correction. Le vérificateur relit les rapports publiés dans ce répertoire, y compris le premier chronométrage. Les temps à froid, coûts de recherche, dépassements et tailles de processus sont conservés, même si la cible de 2 ms est dépassée.

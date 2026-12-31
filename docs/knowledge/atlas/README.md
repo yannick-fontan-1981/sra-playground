@@ -6,7 +6,7 @@ Le [premier compte rendu](../README.md) suit une compétence du capteur à la d�
 
 **Complément AC8** · [Interactions et enquête sur une conclusion](interactions.md). Les 771 formes à plusieurs rôles ont un témoin à deux facteurs. La même procédure d’enquête peut prendre 899 formes pour objet en simulation assistée. La dernière lit les droits imposés.
 
-**Suite AC9** · [Planification du modèle qui engendre les besoins et les décisions](AC9-plan.md), [hiérarchie des types de mondes et des méthodes](hierarchie.md) et [bilan des premières décisions autonomes](AC9b.md). Sur dix départs de développement, douze formes distinctes donnent des réponses associées aux gestes exécutés. Les effets des retraits sont mesurés séparément.
+**Suite AC9** · [Planification du modèle qui engendre les besoins et les décisions](AC9-plan.md), [hiérarchie des types de mondes et des méthodes](hierarchie.md), [premières décisions autonomes](AC9b.md) et [combinaisons de rôles et révision du trajet](AC9c.md). Sur les dix mêmes départs de développement, le nombre de formes dont une réponse figure dans les preuves des gestes ou de leurs révisions passe de 12 à 16. Le lecteur passe de 26 à 30 niveaux sur 80. Le calcul direct doté des mêmes procédures retrouve tous ses choix.
 
 ## 1 · Une même scène, trois objets de connaissance
 
