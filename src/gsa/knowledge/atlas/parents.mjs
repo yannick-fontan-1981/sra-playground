@@ -238,18 +238,28 @@ export function hierarchy(forms) {
       throw Error('Cross-family inheritance ' + f.id);
   }
   for (const ids of groups.values()) Object.freeze(ids);
+  // Only contract structure is shared. A support, opposition or withdrawal
+  // belongs to the observation, never to the reusable class description.
+  const descriptions = new Map();
   function describe(id) {
+    if (descriptions.has(id)) return descriptions.get(id);
     const lineage = ancestors(id);
     const obligations = unique(lineage.flatMap((k) => nodes.get(k).requires));
-    return {
+    const description = Object.freeze({
       ...nodes.get(id),
       lineage,
-      requires: obligations.map((key) => ({
-        key,
-        meaning: marks[key],
-        inheritedFrom: lineage.filter((k) => nodes.get(k).requires.includes(key))
-      }))
-    };
+      requires: Object.freeze(
+        obligations.map((key) =>
+          Object.freeze({
+            key,
+            meaning: marks[key],
+            inheritedFrom: Object.freeze(lineage.filter((k) => nodes.get(k).requires.includes(key)))
+          })
+        )
+      )
+    });
+    descriptions.set(id, description);
+    return description;
   }
   function assess(id, evidence, withdraw = []) {
     const d = describe(id),

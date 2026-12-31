@@ -9,6 +9,15 @@ const parse=s=>s.split(' ').map(token=>{
   return [names[family],...rest].join('.');
 });
 const channels=[
+  ['coupling.trials','rows','familles de lois envisagées conjointement pour les participants dans leur ordre local','R.factor.rectangular.observations'],
+  ['coupling.part','set','participants dont on sépare les projections','R.factor.rectangular.left'],
+  ['coupling.missing','n','combinaisons non représentées par les essais alignés','R.factor.rectangular.$'],
+  ['coupling.domains','sets','possibilités de mécanisme par participant contrôlable','R.constraints.inject.domains'],
+  ['coupling.distinct','seq','affectation concurrente de mécanismes différents','R.constraints.inject.$'],
+  ['revision.depends','sets','lectures indispensables à chaque voie de preuve','R.revision.scope.used'],
+  ['revision.then','seq','empreintes des prémisses maintenues avant expérience','R.revision.scope.before'],
+  ['revision.now','seq','empreintes des mêmes prémisses après révision','R.revision.scope.after'],
+  ['revision.proofs','sets','preuves candidates pour chaque engagement','M.oversight.survive.supportGroups'],
   ['inference.implications','rows','conséquence suivie de ses conditions conjointes','R.deduction.contrapose.implications'],
   ['inference.excluded','set','conséquences contredites dans ce modèle','R.deduction.contrapose.denied'],
   ['inference.premises','set','prémisses maintenues pour cet examen conditionnel','R.deduction.contrapose.established'],

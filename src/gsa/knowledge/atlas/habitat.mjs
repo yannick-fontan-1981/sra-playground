@@ -9,21 +9,23 @@ const enough = (r) => r.status === 'supported' || r.status === 'hypothesis';
 export function ground(g, state, menu) {
   const v = {};
   if (!g?.cells?.length || !state) return v;
-  const n = g.cells.length,
-    seen = new Set(g.cells.map((t) => t.p.join()));
+  const n = g.cells.length;
+  let regular = g.w * g.h === n;
+  for (let i = 0, x = 0, y = 0; regular && i < n; i++) {
+    const p = g.cells[i].p;
+    regular = p[0] === x && p[1] === y;
+    if (++x === g.w) {
+      x = 0;
+      y++;
+    }
+  }
   const pitch = g.m?.stride;
-  if (seen.size === n) {
+  if (regular || new Set(g.cells.map((t) => t.p.join())).size === n) {
     v.sites = premise('distinct centres');
     v.reference = premise('same coordinate frame');
     v.coordinates = premise('two coordinates per centre');
   }
-  if (
-    seen.size === n &&
-    pitch > 1 &&
-    g.w * g.h === n &&
-    g.cells.every(({ p }, i) => p[0] === i % g.w && p[1] === Math.floor(i / g.w))
-  )
-    v.lattice = premise('aligned repeated extent ' + pitch, 'assumed');
+  if (regular && pitch > 1) v.lattice = premise('aligned repeated extent ' + pitch, 'assumed');
   if (g.step?.length === 5 && g.step.slice(1).every((a) => a.length === n)) {
     v.adjacency = premise('four candidate neighbours per site', 'assumed');
     if ([1, 2, 3, 4].every((d) => menu.includes(d)))
@@ -112,21 +114,63 @@ export function purposes(m, ledger, opportunity, refuted) {
   return { hypotheses, focus };
 }
 
-export function discrepancy(m, focus, ledger, profile) {
+// A proof of connectivity can move across a reversible axial edge on
+// the common support. Inspect each tile again. A newly learned gate,
+// flooded position, changed end point or remote control breaks the proof.
+export function discrepancy(m, focus, ledger, profile, memo) {
   const { g, state: s } = m;
   const start = s.agents[s.turn],
     finish = focus.missing[0];
-  const field = Array.from({ length: g.h }, (_, y) =>
-    Array.from({ length: g.w }, (_, x) => {
-      const i = y * g.w + x;
-      if (g.wall[i]) return 0;
-      if (g.barrier[i] && closed(s, g.barrier[i])) return 2;
-      if (g.water[i] && !s.bridges.includes(i)) return 3;
-      return 1;
-    })
-  );
-  const connects = (materials) =>
-    ledger.ask(
+  const cache = memo?.access;
+  let reuse = cache && cache.g === g && cache.dynamic === profile.dynamicAccess && cache.finish === finish;
+  const data = new Uint8Array(g.w * g.h);
+  for (let i = 0; i < data.length; i++) {
+    const kind = g.wall[i]
+      ? 0
+      : g.barrier[i] && closed(s, g.barrier[i])
+        ? 2
+        : g.water[i] && !s.bridges.includes(i)
+          ? 3
+          : 1;
+    data[i] = kind;
+    if (reuse && cache.materials[i] !== kind) reuse = false;
+  }
+  if (reuse) {
+    const [x, y] = g.cells[start].p,
+      [a, b] = g.cells[cache.start].p;
+    if (
+      start === cache.start ||
+      (data[start] === 1 && data[cache.start] === 1 && Math.abs(x - a) + Math.abs(y - b) === 1)
+    ) {
+      const from = cache.start;
+      cache.start = start;
+      return { kind: cache.kind, start, finish, carried: { from, since: cache.at } };
+    }
+  }
+  if (memo) memo.access = undefined;
+  function result(kind) {
+    if (memo && kind !== 'unresolved')
+      memo.access = {
+        g,
+        dynamic: profile.dynamicAccess,
+        finish,
+        start,
+        materials: data,
+        at: m.version,
+        kind
+      };
+    return { kind, start, finish };
+  }
+  const field = Array.from({ length: g.h }, (_, y) => Array.from(data.subarray(y * g.w, (y + 1) * g.w)));
+  const variants = [
+    ['connected', [1]],
+    ['conditional', [1, 2]],
+    ['support', [1, 3]],
+    ['combined', [1, 2, 3]]
+  ];
+  for (const [kind, materials] of variants) {
+    if (!profile.dynamicAccess && materials.includes(2)) continue;
+    const check = ledger.ask(
       'access.connected',
       {
         'access.field': field,
@@ -135,14 +179,9 @@ export function discrepancy(m, focus, ledger, profile) {
         'access.materials': materials
       },
       'physical-contrast'
-    ).value;
-  const now = connects([1]);
-  if (now === undefined) return { kind: 'unresolved', start, finish };
-  if (now) return { kind: 'connected', start, finish };
-  const ifOpened = profile.dynamicAccess ? connects([1, 2]) : undefined;
-  if (ifOpened) return { kind: 'conditional', start, finish };
-  const ifSupported = connects([1, 3]);
-  if (ifSupported) return { kind: 'support', start, finish };
-  const mixed = profile.dynamicAccess ? connects([1, 2, 3]) : undefined;
-  return { kind: mixed ? 'combined' : 'disconnected', start, finish };
+    );
+    if (check.status !== 'found') return result('unresolved');
+    if (check.value) return result(kind);
+  }
+  return result('disconnected');
 }

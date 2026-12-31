@@ -4,7 +4,12 @@
 import { writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { performance } from 'node:perf_hooks';
-import { pilot, execute, metrics } from './openings.mjs';
+import { pilot, transfer, execute, metrics } from './openings.mjs';
+import { policy } from './evolution.mjs';
+const protocol = process.argv[3] ?? 'AC9b';
+assert(['AC9b', 'AC9c'].includes(protocol));
+const options = protocol === 'AC9c' ? policy : {};
+const cases = protocol === 'AC9c' ? [...pilot, ...transfer] : pilot;
 
 if (typeof global.gc !== 'function') throw Error('Use --expose-gc for the retained-size comparison');
 const size = () => {
@@ -15,12 +20,12 @@ const size = () => {
 const sessions = [],
   pooled = { model: [], direct: [] };
 const seals = {};
-for (const [index, code] of pilot.entries()) {
+for (const [index, code] of cases.entries()) {
   const order = index ? ['direct', 'model', 'model', 'direct'] : ['model', 'direct', 'direct', 'model'];
   for (const name of order) {
     const start = size(),
       t = performance.now();
-    let run = await execute(code, { direct: name === 'direct' });
+    let run = await execute(code, { ...options, direct: name === 'direct' });
     const whole = performance.now() - t;
     const { diagnostics } = run;
     const { hash, won, cpuUs, elapsedMs } = run.row;
@@ -48,7 +53,7 @@ for (const [index, code] of pilot.entries()) {
   }
 }
 const total = Object.fromEntries(Object.entries(pooled).map(([k, v]) => [k, metrics(v)]));
-const report = { protocol: 'AC9b', node: process.version, sessions, total };
+const report = { protocol, options, node: process.version, sessions, total };
 if (process.argv[2]) writeFileSync(process.argv[2], JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
 for (const [name, { series }] of Object.entries(total)) {
   const { total, other, consultation, excludingSensors } = series;

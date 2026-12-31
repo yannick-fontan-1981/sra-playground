@@ -49,6 +49,47 @@ function* candidates(m, gap) {
     yield choices.map((r) => r[i % r.length]);
 }
 
+// Are the scheduled joint trials actually covering the alternatives
+// represented for each participant? Missing tuples do not imply different
+// laws. When admissible, differing laws get a single competing route.
+export function diversify(m, gap, menu, ledger) {
+  if (!menu.includes(6) || m.live.length < 2 || !m.live.some((r) => r.length > 1)) return;
+  const rows = Array.from(candidates(m, gap));
+  const names = new Map();
+  function code(law) {
+    const k = codeOf(law);
+    if (!names.has(k)) names.set(k, names.size);
+    return names.get(k);
+  }
+  const trials = rows.map((r) => r.map(code));
+  const active = m.state.turn;
+  const other = m.live.map((_, i) => i).filter((i) => i !== active);
+  const ambiguous = [active, ...other].find((i) => m.live[i].length > 1);
+  const missing = ledger.ask(
+    'coupling.missing',
+    {
+      'coupling.trials': trials,
+      'coupling.part': [ambiguous]
+    },
+    'product-coverage'
+  ).value;
+  if (!missing) return;
+  // Allocate the currently selected role last so a conflict with its
+  // cheapest hypothesis can reopen an earlier, still hypothetical role.
+  const order = other.concat(active);
+  const answer = ledger.ask(
+    'coupling.distinct',
+    {
+      'coupling.domains': order.map((i) => [...new Set(m.live[i].map(code))])
+    },
+    'different-mechanisms'
+  ).value;
+  if (!answer) return;
+  const tuple = m.live.map((_, i) => answer[order.indexOf(i)]);
+  if (trials.some((r) => r.every((x, i) => x === tuple[i]))) return;
+  const laws = tuple.map((n, i) => m.live[i].find((c) => code(c) === n));
+  return { laws, missing, aligned: rows.length };
+}
 export function unresolved(m, memory, profile) {
   if (!profile.conditional) return [];
   const result = [];
@@ -127,10 +168,44 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
   const width =
     menu.filter((x) => move(x) || x === 5).length + Number(menu.includes(6)) * state.agents.length;
   if (!width) return;
-  let examined = false;
-  for (const rules of candidates(m, gap)) {
-    const limit = Math.min(12000, budget.search, Math.floor(budget.edges / width));
-    if (!limit || !budget.walks) break;
+  let examined = false,
+    considered = false,
+    allocation;
+  function split() {
+    if (!considered) {
+      considered = true;
+      allocation = beliefs.alternative?.();
+    }
+    return allocation;
+  }
+  function* trials() {
+    let first = true;
+    for (const rules of candidates(m, gap)) {
+      yield { laws: rules };
+      if (first && budget.walks && budget.search && budget.edges >= width) {
+        const extra = split();
+        if (extra) yield extra;
+      }
+      first = false;
+    }
+  }
+  for (const { laws: rules, missing, aligned } of trials()) {
+    // Cover one observation and keep a walk to use what it teaches.
+    // The reservation is released once the experiment has been attempted.
+    const reserve =
+      settings.reserve &&
+      considered &&
+      allocation &&
+      !examined &&
+      pending.length &&
+      budget.investigations &&
+      !beliefs.learned;
+    const limit = Math.min(
+      12000,
+      budget.search - (reserve ? 1800 : 0),
+      Math.floor((budget.edges - (reserve ? 24000 : 0)) / width)
+    );
+    if (limit <= 0 || budget.walks <= (reserve ? 2 : 0)) break;
     const stage = beliefs.learned && beliefs.conditional && !settings.noStage;
     const r = route({ ...g }, state, rules, remaining, {
       menu,
@@ -149,8 +224,25 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
     if (!r.path?.length) {
       if (!examined && beliefs.frontier && pending.length) {
         examined = true;
-        const plan = experiment(m, [beliefs.frontier.subject], remaining, menu, avoid, budget);
+        const goals = [beliefs.frontier.subject];
+        const plan = experiment(m, goals, remaining, menu, avoid, budget);
         if (plan) return { ...plan, priority: beliefs.frontier.missing };
+        const proposal = settings.bindInquiry && split();
+        if (proposal) {
+          // An investigation can need the same division of work as a
+          // complete solution. Restrict the simulated path only, retain
+          // every live alternative for pre-action observation and learning.
+          const live = proposal.laws.map((r) => [r]);
+          const approach = experiment({ ...m, live }, goals, remaining, menu, avoid, budget);
+          if (approach)
+            return {
+              ...approach,
+              priority: beliefs.frontier.missing,
+              uncertain: true,
+              assigned: proposal.laws.map((r, i) => m.candidates[i].indexOf(r)),
+              coverage: { missing: proposal.missing, aligned: proposal.aligned }
+            };
+        }
       }
       continue;
     }
@@ -158,6 +250,9 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
     const intent = wins(g, last) ? 'complete' : 'stage';
     return {
       path: r.path.map((x) => x.command),
+      ...(missing && { coverage: { missing, aligned } }),
+      ...(settings.revalidate &&
+        intent === 'complete' && { footprint: r.path.map((x) => identify(x.edge.state)) }),
       intent,
       uncertain: m.live.some((x) => x.length > 1),
       gap: gap.kind,

@@ -1,6 +1,8 @@
 // Continuous model. No named task, requested predicate, incumbent plan,
 // game identifier, previous solution or knowledge of the next observation.
 import { inferSurface, raster, reconsiderSupport } from './surfaces.mjs';
+import { coalesce } from './predictions.mjs';
+import { revalidate } from './commitments.mjs';
 import { scan } from '../../factors/scene.mjs';
 import { commandOf, publicOperation } from '../../factors/role-dynamics.mjs';
 import { identify } from '../../factors/processes.mjs';
@@ -8,22 +10,56 @@ import { compileAtlas, record } from './catalogue.mjs';
 import { account } from './consult.mjs';
 import { directAccount } from './direct.mjs';
 import { parseWorld, profiles, purposes, discrepancy } from './habitat.mjs';
-import { initialEffort, stateKey, compose, unresolved } from './projects.mjs';
+import { initialEffort, stateKey, compose, unresolved, diversify } from './projects.mjs';
 import { anticipate, absorb } from './learning.mjs';
 import { finance, inquiry, frontier } from './opportunities.mjs';
 
 const atlas = compileAtlas();
-const sameImage = (a, b) =>
-  a?.length === b.length &&
-  a.every((row, i) => row.length === b[i].length && row.every((v, j) => v === b[i][j]));
+function sameImage(a, b) {
+  if (a?.length !== b.length) return false;
+  for (let i = 0; i < b.length; i++) {
+    const row = a[i],
+      next = b[i];
+    if (row.length !== next.length) return false;
+    for (let j = 0; j < row.length; j++) if (row[j] !== next[j]) return false;
+  }
+  return true;
+}
 const permitted = (menu, d) => menu.includes(d < 0 ? 6 : d);
-const plain = (object) => structuredClone(object);
-const booleanOptions = ['noStage', 'noInvestigation', 'noProbe', 'noRebinding', 'direct', 'fixedDynamics'];
+// The returned evidence is a tree of plain records and arrays. Copy it
+// once here so a reader outside the public host cannot mutate episode data.
+// The host then seals its own audit copy, accounted for separately.
+function plain(value) {
+  if (value == null || typeof value !== 'object') return value;
+  if (Array.isArray(value)) return value.map(plain);
+  if (Object.getPrototypeOf(value) !== Object.prototype || Object.hasOwn(value, '__proto__'))
+    return structuredClone(value);
+  const copy = {};
+  for (const k of Object.keys(value)) copy[k] = plain(value[k]);
+  return copy;
+}
+const booleanOptions = [
+  'noStage',
+  'noInvestigation',
+  'noProbe',
+  'noRebinding',
+  'direct',
+  'fixedDynamics',
+  'revalidate',
+  'essentialOnly',
+  'diverse',
+  'bindInquiry',
+  'reserve',
+  'carryProof',
+  'actionable',
+  'coalesce',
+  'keepUntilConflict'
+];
 const knownParents = new Set(atlas.parents.classes.map((c) => c.id));
 
 export function createLearner(options = {}) {
   record(options, [], ['withdraw', 'without', 'limit', ...booleanOptions]);
-  const settings = plain(options);
+  const settings = structuredClone(options);
   const { withdraw = [], without = [], limit = 32 } = settings;
   if (
     !Array.isArray(without) ||
@@ -32,14 +68,22 @@ export function createLearner(options = {}) {
   )
     throw Error('Invalid model control');
   const config = { withdraw, limit };
+  if (settings.keepUntilConflict && settings.revalidate) throw Error('Incompatible continuity controls');
+  if (settings.essentialOnly && !settings.revalidate) throw Error('Missing revalidation');
+  if (settings.revalidate && without.length)
+    config.withdraw = [
+      ...new Set([...withdraw, ...without.flatMap((k) => atlas.find('parent', k).map((f) => f.id))])
+    ];
   if (settings.direct && (withdraw.length || without.length))
     throw Error('The direct control has no atlas withdrawals');
   account(atlas, config); // validate the removals before the first observation
   let imageMenu, m, frameSeen, image, trail, goal, plan, ledger, pending, suggestion, clock, reason;
   let memory, seen, refuted, learned, resume, budget, turn;
+  let memo;
   const diagnostics = []; // Output only. No decision reads the measurements.
   function renew() {
     imageMenu = m = frameSeen = image = plan = goal = undefined;
+    memo = settings.carryProof ? {} : undefined;
     memory = new Set();
     seen = new Map();
     refuted = new Map();
@@ -72,6 +116,9 @@ export function createLearner(options = {}) {
   function read(input) {
     return measured('sensors', () => scan(input.map((row) => Array.from(row))));
   }
+  function forecast(op) {
+    return settings.coalesce ? coalesce(m, op) : m.forecast(m.state, op);
+  }
   function abstain(cause) {
     reason = cause;
     plan = undefined;
@@ -103,7 +150,7 @@ export function createLearner(options = {}) {
     if (!focus) return abstain('no-supported-goal');
     if (focus.role !== goal?.role) plan = undefined;
     goal = focus;
-    let gap = discrepancy(m, focus, ledger, profile);
+    let gap = discrepancy(m, focus, ledger, profile, memo);
     if (!settings.noRebinding) {
       const alternative = reconsiderSupport(
         m,
@@ -125,9 +172,15 @@ export function createLearner(options = {}) {
     const continuing = !!legal(plan);
     if (!continuing) {
       if (!settings.noInvestigation) beliefs.frontier = frontier(open, gap, ledger);
+      if (settings.diverse) beliefs.alternative = () => diversify(m, gap, menu, ledger);
+      const before = clock.consultation;
       plan = measured('search', () => compose(m, beliefs, remaining, menu, avoid, budget, settings));
+      clock.search -= clock.consultation - before;
       resume = false;
-      if (!plan && !settings.noProbe) plan = inquiry(m, menu, avoid, remaining, ledger, budget);
+      const width = menu.filter((d) => d <= 5).length + (menu.includes(6) ? m.live.length : 0);
+      const usable = budget.search && budget.walks && budget.edges >= width;
+      if (!plan && !settings.noProbe && (!settings.actionable || usable))
+        plan = inquiry(m, menu, avoid, remaining, ledger, budget);
     }
     if (!plan)
       return abstain(
@@ -136,7 +189,7 @@ export function createLearner(options = {}) {
     if (!legal(plan)) return abstain('unavailable-or-repeated');
     if (!finance(ledger, plan, remaining)) return abstain('unfunded');
     const op = plan.path[0],
-      f = m.forecast(m.state, op);
+      f = forecast(op);
     const expected = anticipate(m, f, open);
     const { preview, terminal } = expected;
     const inquiryKind = plan.intent === 'contrast' ? 'dedicated' : preview.shared ? 'none' : 'on-path';
@@ -169,10 +222,13 @@ export function createLearner(options = {}) {
         intent: plan.intent,
         length: plan.path.length,
         assumptions: plan.assumptions,
+        ...(plan.coverage && { coverage: plan.coverage }),
+        ...(plan.assigned && { assigned: plan.assigned }),
         tests: plan.tests,
         intermediate: plan.intermediate,
         priority: plan.priority,
-        conditions: plan.conditions
+        conditions: plan.conditions,
+        ...(plan.checkedAt != null && { checkedAt: plan.checkedAt })
       },
       inquiry: inquiryKind,
       preview,
@@ -211,7 +267,7 @@ export function createLearner(options = {}) {
         const open = suggestion?.open ?? unresolved(m, memory, profiles(atlas, m, imageMenu, without));
         const expected = (pending.expected = pending.aligned
           ? suggestion.expected
-          : anticipate(m, m.forecast(m.state, op), open));
+          : anticipate(m, forecast(op), open));
         const f = expected.forecast;
         return plain({
           at: turn,
@@ -249,7 +305,7 @@ export function createLearner(options = {}) {
     const chosen =
       plan?.intent === 'complete' || plan?.intent === 'stage'
         ? plan.assumptions?.[m.state.turn]
-        : undefined;
+        : plan?.assigned?.[m.state.turn];
     const result = absorb(m, expected, observation, ledger, memory, settings.fixedDynamics);
     const retained =
       chosen != null &&
@@ -273,17 +329,30 @@ export function createLearner(options = {}) {
         scope: result.scope
       });
     }
-    const accepted =
+    const relevant =
       aligned &&
       result.explained &&
       !expected.terminal &&
-      !result.revealed &&
-      !result.revised &&
       result.status !== 'reopened' &&
       plan.path.length > 1;
+    const changed = result.revealed || result.revised;
+    if (
+      settings.revalidate &&
+      relevant &&
+      changed &&
+      !result.scope &&
+      (retained || expected.preview.shared)
+    ) {
+      result.recheck = revalidate(m, plan, budget, ledger, measured, settings.essentialOnly);
+      if (result.recheck.keep) plan.checkedAt = turn;
+    }
+    // Separate control. Delay reconsideration until a forecast actually fails.
+    const unchecked = settings.keepUntilConflict && !result.scope && plan?.intent === 'complete';
+    const accepted = relevant && (!changed || result.recheck?.keep === true || unchecked);
     const progress = !!accepted && (expected.preview.shared || retained);
     if (progress) {
       plan.path.shift();
+      plan.footprint?.shift();
       if (plan.intent === 'expose')
         plan.assumptions = plan.assumptions
           .filter((a) => a.step > 0)
@@ -308,6 +377,7 @@ export function createLearner(options = {}) {
       )
     );
     clock.branches = ledger.cost.branches;
+    clock.effort = { ...budget };
     clock = pending = suggestion = ledger = undefined;
     turn++;
     return answer;

@@ -1,5 +1,5 @@
 import {chapter} from '../contracts.mjs';
-import {same,get,rectangle,distances} from '../lattice.mjs';
+import {same,get,rectangle,distances,connected} from '../lattice.mjs';
 
 export default chapter('world','goal',"Conditions d’achèvement et rôles fonctionnels",[
   ["occupy","actualTargets:path goals:cells","occupiedGoalIndices:set","Quels sites cibles en ordre canonique sont atteints par au moins un participant, indépendamment des attributions individuelles ?",
@@ -30,7 +30,7 @@ export default chapter('world','goal',"Conditions d’achèvement et rôles fonc
     (r,a)=>{if(r.length*a.flat().length>200000)return;return r.map(q=>{const s=new Set(q),v=a.flatMap((x,i)=>x.every(k=>s.has(k))?[i]:[]);return v.length===1?v[0]:v.length?-2:-1})},
     "Activer deux options partageant une précondition","alternatives Vérifier si plusieurs conditions complètes sont permises."],
   ["links","field:grid first:p second:p connective:set","connected:b","Deux sites sont-ils reliés par un chemin axial entièrement soutenu par des matériaux conducteurs admis ?",
-    (g,p,q,s)=>{if(get(g,p)==null||get(g,q)==null)return;const ok=new Set(s);return get(distances(g,[p],v=>ok.has(v)),q)>=0},
+    (g,p,q,s)=>connected(g,p,q,s),
     "Relier les sites sans déplacer la cible sur l'origine","connective Vérifier que le but concerne la liaison et non une superposition."],
   ["perimeter","border:cells interior:cells","enclosed:b","Toutes les cases intérieures proposées sont-elles séparées de l'extérieur par la bordure sans appartenir elles-mêmes à la bordure ?",
     (c,p)=>{if(!p.length)return;const [x,y,u,v]=rectangle([...c,...p]),w=u-x+3,h=v-y+3;if(w*h>30000)return;const g=Array.from({length:h},()=>Array(w).fill(0));for(const [a,b] of c)g[b-y+1][a-x+1]=1;const d=distances(g,[[0,0]],t=>!t);return p.every(([a,b])=>!g[b-y+1][a-x+1]&&d[b-y+1][a-x+1]<0)},

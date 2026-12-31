@@ -56,7 +56,7 @@ function semantics(d) {
   };
 }
 
-function equalDynamics(a, b) {
+export function equalDynamics(a, b) {
   assert.equal(a.row.hash, b.row.hash);
   assert.equal(a.row.stopped, b.row.stopped);
   assert.equal(a.reports.at(-1)?.reason, b.reports.at(-1)?.reason);

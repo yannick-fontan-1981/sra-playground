@@ -134,6 +134,50 @@ function calculate(term, v) {
         Math.max(0, ...s.map((x) => s.filter((y) => r[x] === r[y]).length))
       );
     }
+    case 'coupling.missing': {
+      const seen = v['coupling.trials'],
+        left = v['coupling.part'];
+      const keys = (rows) => new Set(rows.map((row) => row.join(',')));
+      const project = (t) => keys(seen.map((r) => r.filter((_, j) => left.includes(j) === t)));
+      return project(true).size * project(false).size - keys(seen).size;
+    }
+    case 'coupling.distinct': {
+      const domain = v['coupling.domains'].map(sorted),
+        chosen = [];
+      // Follow alternating paths using an explicit stack, so the priority
+      // order agrees with the control even when two assignments qualify.
+      for (let start = 0; start < domain.length; start++) {
+        const visited = new Set(),
+          stack = [{ row: start, index: 0 }];
+        let assigned = false;
+        while (stack.length) {
+          const top = stack.at(-1),
+            option = domain[top.row][top.index++];
+          if (option == null) {
+            stack.pop();
+            continue;
+          }
+          if (visited.has(option)) continue;
+          visited.add(option);
+          top.option = option;
+          const previous = chosen.indexOf(option);
+          if (previous < 0) {
+            for (const step of stack) chosen[step.row] = step.option;
+            assigned = true;
+            break;
+          }
+          stack.push({ row: previous, index: 0 });
+        }
+        if (!assigned) return;
+      }
+      return chosen;
+    }
+    case 'revision.rebuild': {
+      const same = v['revision.depends'].map((ids) =>
+        ids.every((k) => v['revision.then'][k] === v['revision.now'][k])
+      );
+      return v['revision.proofs'].flatMap((ids, i) => (ids.length && !ids.some((j) => same[j]) ? [i] : []));
+    }
     case 'attention.preferred': {
       const options = v['attention.reveals'],
         used = v['attention.installed'].flatMap((i) => options[i]);
@@ -159,7 +203,8 @@ export function directAccount({ limit }) {
     records = [];
   function ask(term, values, source) {
     cost.questions++;
-    const branches = Number(cost.branches < limit);
+    const width = term === 'revision.rebuild' ? 2 : 1;
+    const branches = cost.branches + width <= limit ? width : 0;
     cost.branches += branches;
     cost.applications += branches;
     const value = branches ? calculate(term, values) : undefined;

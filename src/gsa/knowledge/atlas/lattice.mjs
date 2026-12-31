@@ -31,6 +31,34 @@ export function distances(grid,starts,allowed,dirs=axes){
   for(const p of queue)for(const d of dirs)add(plus(p,d),get(depth,p)+1);
   return depth;
 }
+// For one pair, a breadth-first search can stop on the first certified
+// path. The typed grid is already rectangular with two integer addresses.
+export function connected(grid,first,last,types){
+  if(get(grid,first)==null||get(grid,last)==null)return;
+  const w=grid[0].length,h=grid.length,n=w*h;
+  const ok=new Set(types);
+  if(!ok.has(get(grid,first))||!ok.has(get(grid,last)))return false;
+  const target=last[0]+w*last[1],start=first[0]+w*first[1];
+  const seen=new Uint8Array(n),queue=new Uint32Array(n);
+  let tail=1;
+  queue[0]=start;
+  seen[start]=1;
+  function add(i){
+    if(!seen[i]){
+      seen[i]=1;
+      if(ok.has(grid[Math.floor(i/w)][i%w]))queue[tail++]=i;
+    }
+  }
+  for(let j=0;j<tail;j++){
+    const i=queue[j];
+    if(i===target)return true;
+    if(i>=w)add(i-w);
+    if(i+w<n)add(i+w);
+    if(i%w)add(i-1);
+    if(i%w<w-1)add(i+1);
+  }
+  return false;
+}
 export function rectangle(cells){
   if(!cells.length)return;
   const xs=cells.map(p=>p[0]),ys=cells.map(p=>p[1]);

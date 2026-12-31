@@ -34,6 +34,16 @@ test('every leaf inherits exactly one family, contract inheritance never inflate
   assert.throws(() => parents.describe('fictitious'));
   assert.throws(() => parents.members('fictitious'));
 });
+test('shared contracts stay immutable while evidence is reassessed on every call', () => {
+  const d = parents.describe('gatedGrid');
+  assert(Object.isFrozen(d) && Object.isFrozen(d.lineage) && Object.isFrozen(d.requires));
+  assert(d.requires.every((r) => Object.isFrozen(r) && Object.isFrozen(r.inheritedFrom)));
+  assert.throws(() => (d.requires[0].key = 'other'));
+  const facts = evidence('gatedGrid');
+  assert.equal(parents.assess('gatedGrid', facts).status, 'supported');
+  delete facts.receivers;
+  assert.deepEqual(parents.assess('gatedGrid', facts).missing, ['receivers']);
+});
 test('one grid can implement a state machine without imposing either contract on free geometry', () => {
   const mixed = evidence('gatedGrid');
   const spatial = evidence('orthogonal');
