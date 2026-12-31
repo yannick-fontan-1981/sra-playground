@@ -21250,3 +21250,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U748a · Passage natif F6, observation passive
 
 [Contrôleur de l'expérience](../../scripts/unified/role-shadow.mjs) et [mémoire de partie](../../src/gsa/knowledge/common/role-history.mjs). H seul commande. Un lecteur indépendant consulte deux relations avant le calcul du trajet si les rôles visibles se contredisent. Le déplacement vient d'une prévision confirmée, la fonction de destination d'une arrivée prévue suivie d'un crédit. L'une ne prouve pas l'autre. Seuil fixé à deux épisodes distincts. Aucun transfert depuis C ni entre univers. Reproduire les 40 départs A+B, les commandes, les questions, les décisions et la mémoire de H, puis l'historique passif à partir des événements publics. Plafond indépendant de 32 branches pour cet observateur. 116 tests locaux.
+
+### U748b · Une réponse pour quatre ambiguïtés
+
+[Contrôle passif F6](U748-observation.md). Les 40 départs A+B, 270 niveaux et 7 078 commandes conservent les empreintes du pilote intact. 445 propositions internes, 374 concordantes, aucune autorité. À la commande 20 du parcours de H sur CAVA, le modèle peut retrouver deux rôles à partir de retours indépendants. Il s'abstient en l'absence de droit de lecture. Aucun gain attribué. Le rappel doit maintenant être testé dans K seul.
