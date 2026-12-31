@@ -3,6 +3,7 @@
 import { inferSurface, raster, reconsiderSupport, revisePopulation } from './surfaces.mjs';
 import { reconsiderProject } from './project-revision.mjs';
 import { proposeFrame, competingImages, previewReadings, compareReadings } from './projected-signs.mjs';
+import {distinguishSource,anticipateSign,verifySign} from './reflected-agents.mjs';
 import { residuals,rebindSurface } from './surface-revision.mjs';
 import { coalesce } from './predictions.mjs';
 import { revalidate } from './commitments.mjs';
@@ -144,6 +145,12 @@ const booleanOptions = [
   'reviewGates',
   'repairSurface',
   'testProjection',
+  'distinguishSource',
+  'dropGeometry',
+  'dropFooting',
+  'observeCasting',
+  'holdContext',
+  'noSignTest',
   'preferSupport',
   'relaxMark',
   'ignoreEvidence',
@@ -262,6 +269,8 @@ export function createLearner(options = {}) {
   // labels are passed into the representation, search or arbitration.
   delete settings.repertoire;
   delete settings.recordRequests;
+  if((settings.dropGeometry||settings.dropFooting||settings.observeCasting||settings.holdContext||
+      settings.noSignTest)&&!settings.distinguishSource)throw Error('Expected an active role comparison');
   if((settings.requireExact||settings.unattended)&&!settings.positionStudy||
     settings.positionStudy&&!settings.deferDefect)throw Error('Missing question to prepare');
   if(settings.longProjection&&(settings.afterExhaustion||settings.observePassage))
@@ -510,6 +519,16 @@ export function createLearner(options = {}) {
     profile = profiles(atlas, m, menu, without);
     if (!m) return abstain('unrecognized-scene');
     if (!profile.positioned) return abstain('missing-frame-of-reference');
+    let casting;
+    if(entering&&settings.distinguishSource&&!settings.fixedDynamics&&!settings.noRebinding&&!readings?.length){
+      const trial=measured('sensors',()=>distinguishSource(
+        m,menu,unresolved(m,memory,profile),ledger,budget,settings,limit));
+      casting=trial?.proof;
+      if(trial?.selected){
+        m=trial.selected;
+        profile=profiles(atlas,m,menu,without);
+      }
+    }
     if(inspected)inspected.add(m.state.turn);
     const { focus, hypotheses } = purposes(m, ledger, turn, refuted);
     if (!focus) return abstain('no-supported-goal');
@@ -791,6 +810,8 @@ export function createLearner(options = {}) {
       f = measured('projection',()=>forecast(op));
     const expected = measured('projection',()=>anticipate(m, f, open));
     const { preview, terminal } = expected;
+    const sign=settings.distinguishSource&&!settings.noSignTest&&m.surface?.casting&&
+      measured('projection',()=>anticipateSign(m,f,budget,image.rows));
     if (settings.groundInquiry && plan.intent === 'expose')
       plan.obstruction = reasonToTest(plan, focus, open,settings.bindShortfall);
     const selection=settings.reviseControl&&op<0&&remaining>1&&
@@ -820,6 +841,8 @@ export function createLearner(options = {}) {
       role: m.state.turn,
       ...(means&&{means}),
       ...(population&&{population}),
+      ...(casting&&{casting}),
+      ...(sign&&{sign}),
       ...(beliefs.price&&{price:beliefs.price}),
       ...(beliefs.retained&&{retention:beliefs.retained.proof}),
       laws: m.live.map((row, i) => row.map((r) => m.candidates[i].indexOf(r))),
@@ -871,7 +894,7 @@ export function createLearner(options = {}) {
       proof.effort={...budget};
       proof.cost={...ledger.cost};
     }
-    suggestion = { op, expected, open, selection, depends, rivals };
+    suggestion = { op, expected, open, selection, depends, rivals, sign };
     return { command: commandOf(m.g, m.state, op), terminal, proof };
   }
   function consider(input) {
@@ -968,7 +991,11 @@ export function createLearner(options = {}) {
           ? suggestion.expected
           : anticipate(m, forecast(op), open));
         const f = expected.forecast;
+        if(settings.distinguishSource&&!settings.noSignTest&&m.surface?.casting)
+          pending.sign=pending.aligned?suggestion.sign:
+            measured('projection',()=>anticipateSign(m,f,budget,image.rows));
         return plain({
+          ...(pending.sign&&{sign:pending.sign}),
           at: turn,
           aligned: pending.aligned,
           reason,
@@ -1059,13 +1086,14 @@ export function createLearner(options = {}) {
       frameSeen = image.rows;
       return result.receipt;
     }
+    const sign=pending.sign&&measured('sensors',()=>verifySign(m,pending.sign,current.rows));
     const observation = m && measured('sensors', () => m.read(current, command.p ? image.rows : undefined));
     if (!observation || !expected) {
       const status = observation ? 'unmodeled-command' : 'unreadable';
       renew();
       image = current;
       frameSeen = image.rows;
-      return { status };
+      return { status, ...(sign&&{sign}) };
     }
     if (settings.exploreRoles) roleCells = observation.map?.cells;
     const key = stateKey(m),
@@ -1206,7 +1234,7 @@ export function createLearner(options = {}) {
     }
     image = current;
     frameSeen = image.rows;
-    return { ...result, continued: progress, resume, aligned };
+    return { ...result, ...(sign&&{sign}), continued: progress, resume, aligned };
   }
   function receive(input) {
     if(requests)stageName='receive';

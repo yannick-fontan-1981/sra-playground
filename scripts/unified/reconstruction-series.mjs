@@ -10,6 +10,13 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  casting:{
+    prior:'U672',reference:'possibleStudy',primary:'projectedRole',direct:'directRoleFrame',
+    general:['possibleStudy','groundOnly','geometryOnly','projectedRole','directRoleFrame'],
+    series:['possibleStudy','groundOnly','geometryOnly','projectedRole','directRoleFrame',
+      'originalLinks','passiveRole','quietRole','untestedRole'],
+    checkAllNative:true,paired:['groundOnly','geometryOnly']
+  },
   laboratory:{
     prior:'U670',reference:'regionPlan',primary:'possibleStudy',direct:'directStudy',
     general:['regionPlan','positionStudy','retainedLaws','possibleStudy','directStudy'],

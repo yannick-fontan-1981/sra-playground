@@ -54,7 +54,15 @@ const upfrontRegion={...deferredSpan,extendArrival:true};
 const regionPlan={...upfrontRegion,afterExhaustion:true};
 const positionStudy={...regionPlan,positionStudy:true};
 const possibleStudy={...positionStudy,retainLaws:true};
+const projectedRole={...possibleStudy,distinguishSource:true};
 export const policies={
+  projectedRole,directRoleFrame:{...projectedRole,direct:true},
+  groundOnly:{...projectedRole,dropGeometry:true},
+  geometryOnly:{...projectedRole,dropFooting:true},
+  originalLinks:{...projectedRole,holdContext:true},
+  passiveRole:{...projectedRole,observeCasting:true},
+  quietRole:{...projectedRole,traceProjections:false},
+  untestedRole:{...projectedRole,noSignTest:true},
   positionStudy,possibleStudy,directStudy:{...possibleStudy,direct:true},
   retainedLaws:{...regionPlan,retainLaws:true},
   exactStudy:{...possibleStudy,requireExact:true},
@@ -203,7 +211,7 @@ function countResources(measurements,decisions,reason){
 }
 function diagnostic(p){
   const s=p?.project;
-  return s?.phases?.ordering||s?.phases?.enableMeasurement||p?.retention||p?.price||p?.population||p?.means||s?.phases?.valuation||p?.rivals||p?.at===0&&(p.world?.surface?.registration||p.world?.surface?.distinction)||
+  return p?.casting||p?.sign||s?.phases?.ordering||s?.phases?.enableMeasurement||p?.retention||p?.price||p?.population||p?.means||s?.phases?.valuation||p?.rivals||p?.at===0&&(p.world?.surface?.registration||p.world?.surface?.distinction)||
     s?.role||s?.control||s?.dependencyTest||p?.response||p?.prepared?.windows?.length||s?.pressure||
     s?.phases?.reconsideration||s?.phases?.effect||s?.phases?.supply||p?.generated||p?.world?.orientation||!p?.continuing&&s?.enlisted;
 }
@@ -214,6 +222,8 @@ function beforeRecord(p,b){
     ...(p.population&&{population:p.population}),
     ...(p.price&&{price:p.price}),
     ...(p.retention&&{retention:p.retention}),
+    ...(p.casting&&{casting:p.casting}),
+    ...(p.sign&&{sign:p.sign}),
     ...(p.rivals&&{rivals:p.rivals}),
     ...((p.world?.surface?.registration||p.world?.surface?.distinction)&&{surface:p.world.surface}),
     project:p.project,prepared:p.prepared,response:p.response,generated:p.generated,

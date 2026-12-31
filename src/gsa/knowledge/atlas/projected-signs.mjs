@@ -78,6 +78,10 @@ export function competingImages(m,q,budget,settings,limit) {
 function predictMark(primary,model,states,budget,rows) {
   const g=model.g,hue=primary.g.ink;
   const fixed=new Set(primary.state.crates.concat(g.base.crates,primary.g.base.crates));
+  return novelMark(g,hue,fixed,states,budget,rows);
+}
+
+export function novelMark(g,hue,fixed,states,budget,rows) {
   const cost=states.length*g.reflectors.length*2*Math.max(g.w,g.h);
   if(!states.length||!cost||cost>budget.tests)return;
   budget.tests-=cost;
