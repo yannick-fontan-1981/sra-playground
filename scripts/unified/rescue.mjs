@@ -37,7 +37,7 @@ function follower(factory,learner){
     if(!current)return;
     const t=k.trace(),c=t.review?.cost??t.proof.cost;
     assert(c.branches<=32);
-    if(learner&&initiative&&t.review?.credit){
+    if(learner?.after&&initiative&&t.review?.credit){
       const stamp=performance.now();
       current.association=learner.after(frame,t);
       wall+=performance.now()-stamp;
@@ -50,9 +50,18 @@ function follower(factory,learner){
   }
   const watcher={
     consider(x){
-      if(learner)frame=x.frame;
+      if(learner?.after)frame=x.frame;
       const r=call('consider',x),p=k.trace().proof;
-      if(!r)initiative=false;
+      if(!r&&initiative){
+        // Record only what is available at the actual transfer, before
+        // the first command of the next controller or any later frame.
+        if(learner?.onDecline){
+          const start=performance.now();
+          learner.onDecline(k);
+          wall+=performance.now()-start;
+        }
+        initiative=false;
+      }
       current={before:digest(p),...r?{command:r.command}:{lack:p.lack}};
       return r;
     },
@@ -121,7 +130,7 @@ async function continueWithHistory(code,seed,budgets,at,advance){
 export async function rescue(code,transfer){
   const {levels}=openCode(code),{budgets}=game.get(code);
   const {seed}=baseline.find(t=>t.code===code);
-  const {createCommon,receipt}=await detached();
+  const {createCommon,receipt}=await (transfer?.module??detached)();
   const knowledge=transfer?.acquire();
   const first=follower(createCommon,knowledge),stream=new PublicLearner(first.watcher),device=dispatcher(seed);
   const steps=[],cost=[0],decisions=[];
@@ -219,9 +228,15 @@ export async function rescue(code,transfer){
       assert.equal(history.decisions,seal.decisions);
     }
   }
-  const k=read('docs/unified/evidence/U729b-reconstructed.json.gz').items
+  const k=transfer?.reference?transfer.reference(code):read('docs/unified/evidence/U729b-reconstructed.json.gz').items
     .find(t=>t.arm==='model'&&t.origin.code===code).result;
   assert.equal(k.steps.length,n);
+  assert.equal(k.won,hand?.won??row.won);
+  if(transfer?.reference){
+    assert.equal(digest(receipt),k.linkage);
+    // This host also seals animations between the end-of-step images.
+    assert.deepEqual(row.steps.slice(0,n).map(({film,images,...step})=>step),k.steps);
+  }
   for(const [j,t]of k.events.entries())assert.equal(seen.events[j].before,digest(t.proof));
   return {...row,proof,elapsedMs,hand,history,firstOffer,decisions,linkage:digest(receipt),counts:stream.counts,
     ...knowledge&&{retention:{held,claims:knowledge.claims()}},

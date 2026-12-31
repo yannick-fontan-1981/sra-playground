@@ -21262,3 +21262,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U749b · Deux rôles retrouvés, une suite perdue
 
 [F6 isolé, 560 parcours à partir de l'ouverture](U749-rappel.md). K seul atteint 5/40 et 34/270 en 435 gestes. Sur CAVA, les deux relations ensemble permettent d'agir au geste 20. Chaque retrait arrête K. La résolution reste à deux niveaux, avec un surcoût de 19 gestes. Sur SB26, retirer la sonde conserve les huit niveaux pour un geste de moins. Le direct reproduit les décisions. 122 tests réussis. Aucun gain externe.
+
+### U750a · Vérifier l'interférence avec le secours historique
+
+[Relais expérimental](../../scripts/unified/role-relay.mjs) depuis la première image. Quatre bras sur A+B. Croiser l'usage des deux connaissances par K avec le droit de lire la marque au moment d'une abstention. Le budget restant est transmis sans remboursement. Une marque ne sort de K que si une ambiguïté actuelle la justifie. Les théories et commandes passées restent inaccessibles au secours. Contrôle de mise au point sur CAVA, abstention au geste 20 puis lecture 6/6 en 84, poursuite puis relais 2/6 en 41. Le préfixe doit égaler U749b et le parcours complet est à rejouer. Aucun changement du pilote. Mesurer les pertes et les crédits propres séparément.
