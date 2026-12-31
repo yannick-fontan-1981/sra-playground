@@ -19,8 +19,7 @@ const choice=t=>t&&{command:t.command,terminal:t.terminal,proof:t.proof,utility:
 
 // Reference adapter. This component can observe and learn from an
 // externally issued action. Only a matching projection may be resumed.
-export function referenceReader(options=studies.staging.ordinary){
-  const base=new CoupledOperations(undefined,{...options});
+export function referenceReader(options=studies.staging.ordinary,base=new CoupledOperations(undefined,{...options})){
   let serial=0,s,t,c;
   return {
     consider({frame,menu,remaining}){
@@ -79,7 +78,7 @@ function prepare(factory){
     restart:()=>{session.replace(factory())}};
 }
 export async function play(code,{factory,incumbent=referenceReader,mode='solo',fresh=false,
-  resetBoth=false,retain=true,view='native'}={}){
+  resetBoth=false,retain=true,view='native',consult}={}){
   // The sealed 20 and all unsolved games stay outside this executable.
   assert(subset('development').includes(code));
   assert(choices.includes(mode));
@@ -104,7 +103,12 @@ export async function play(code,{factory,incumbent=referenceReader,mode='solo',f
       const input={frame:b.frame,menu:b.availableActionIds,remaining};
       const candidate=challenger?.invoke('consider',input);
       const ordinary=witness?.invoke('consider',input);
-      const {plan,selected}=arbitrate(mode,ordinary,candidate);
+      // A comparison may choose between the two actual offers. It
+      // cannot inject a command, request a reply or read host state.
+      const comparison=consult?.({ordinary,candidate,menu:input.menu.slice(),remaining});
+      if(consult)assert(mode==='vacant'&&typeof comparison?.prefer==='boolean'&&
+        (!comparison.prefer||candidate)&&(!candidate||ordinary||comparison.prefer));
+      const {plan,selected}=arbitrate(comparison?.prefer?'prefer':mode,ordinary,candidate);
       if(!plan){
         challenger?.session.stop();
         witness?.session.stop();
@@ -134,7 +138,7 @@ export async function play(code,{factory,incumbent=referenceReader,mode='solo',f
       const q=challenger?.invoke('commit',c,{selected,incumbent:ordinary?.command});
       const w=witness?.invoke('commit',c,{selected:!selected,incumbent:candidate?.command});
       const point=c.p&&{x:c.p[0],y:c.p[1]};
-      const before={selected,ordinary,candidate,q,w};
+      const before={selected,ordinary,candidate,q,w,...comparison&&{comparison}};
       const commitment=digest(before);
       raw=await host.send({type:'action',actionId:c.d,...point&&{data:point}});
       const result=expose(raw);

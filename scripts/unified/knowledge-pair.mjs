@@ -13,7 +13,7 @@ export const knowledgeRelease='05b392677b66f299c371bc894c73d7855db88f35';
 export const knowledgeSource='91f400a250f00204866f843f81dcdc8cbda2605d';
 export const settings={revalidate:true,diverse:true,bindInquiry:true,reserve:true,
   carryProof:true,actionable:true,coalesce:true};
-const verify=root=>{
+export const verify=root=>{
   const git=(...args)=>execFileSync('git',['-C',root,...args],{encoding:'utf8',windowsHide:true}).trim();
   assert.equal(git('rev-parse','HEAD'),knowledgeRelease);
   assert.equal(git('diff','--name-only',knowledgeSource,knowledgeRelease,'--','src/gsa/knowledge'),'');
