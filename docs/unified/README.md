@@ -18580,3 +18580,12 @@ Le pilote conserve les engagements et vérifie les droits de retour. Une proposi
 - Temps CPU cumulés des pilotes U623b/c/d sur ces passages concurrents, 1 844, 1 853 et 1 862 secondes. Le relevé historique U614g à 1 193 secondes a été obtenu dans des conditions de charge différentes. Ne pas en déduire un surcoût causal.
 
 La référence U447z reste inchangée. Pour reproduire la comparaison, les quatre dossiers listés par `contactPanels.common` sont lus par `node scripts/unified/contact-comparison.mjs <racine> common <sortie.json.gz>`. Dix-huit tests ciblés passés. Le lecteur restreint est qualifié séparément sur le banc fermé afin de mesurer si son absence d’autorité effective se retrouve hors du développement.
+
+<a id="heritage-u626"></a>
+### U626a · Un autre raisonnement peut-il rendre la mémoire utilisable ?
+
+Le lecteur isolé U625 pouvait prévoir le dernier effet du niveau. Dans le pilote partagé, la décision peut venir d’ailleurs et le crédit arriver sans prévision du lecteur. Vérifier si une occasion d’apprentissage existe encore. Le lecteur doit avoir proposé la même commande et l’achèvement du trajet avant le retour. Un crédit imprévu n’autorise pas la mémorisation de cet arrangement. Une interruption ou un épisode intermédiaire sans prise en charge ferme l’occasion.
+
+**Plan.** Tester sur la paire U624 et le même retrait `contactweigh` sans transmission, `contactmaps` avec transmission du repère et des marques, `contactfixedscale` avec relation à maille constante et `contactlessons` avec relation à maille variable. Compter séparément les occasions de mémoriser, les reconnaissances, les prévisions d’arrangement dès l’ouverture, les propositions suivies par autrui, les commandes réellement substituées et les réfutations. Aucun ancien pilote n’active cette transmission. La possession d’une connaissance ne garantit ni l’occasion de l’acquérir ni celle de l’utiliser.
+
+1 002 tests passés. Les résumés distinguent une connaissance stockée, une reconnaissance à l’ouverture, sa reprise, un changement de commande et le dernier effet prévu. L’attribution par épisode s’interrompt à chaque retour hôte.

@@ -7,6 +7,47 @@ import {move} from './scene.mjs';
 
 const keys='considered absent proposed probe inquiry placement undo reset consulted competing same withheld protected offered selected issued substituted failed restored matched thirdParty credits ownCredit complete learned discoveries narrowed contradictions unobserved';
 export const advisoryCounts=()=>Object.fromEntries(keys.split(' ').map(k=>[k,0]));
+export const inheritanceKeys='stored requested recognized changedScale mobileOnly arrangement experiments published selected effective displaced contradicted revoked repeatCredit forecastCredit';
+export const inheritanceCounts=()=>Object.fromEntries(inheritanceKeys.split(' ').map(k=>[k,0]));
+export class InheritedEvidence{
+  constructor(){this.totals=inheritanceCounts()}
+  open(proposal){
+    const t=this.totals,r=proposal?.proof?.recall;
+    this.fresh=!!r?.accepted;
+    if(!r)return;
+    t.requested++;
+    if(!r.accepted)return;
+    this.inUse=true;t.recognized++;
+    if(r.scale[0]!==r.scale[1])t.changedScale++;
+    if(!r.subject)t.mobileOnly++;
+    if(proposal.proof.subject)t.arrangement++;
+    else t.experiments++;
+  }
+  issued(admitted,selected,aligned){
+    if(!this.fresh)return;
+    if(admitted)this.totals.published++;
+    if(selected)this.totals.selected++;
+    if(aligned)this.totals.effective++;
+  }
+  receive(reply,credit){
+    const t=this.totals;
+    if(reply?.stored)t.stored++;
+    if(reply?.analogy){
+      const {check,revoked}=reply.analogy;
+      if(check==='consistent displacement')t.displaced++;
+      if(check==='counterexample'||check==='miss'||check==='insufficient')t.contradicted++;
+      if(revoked){t.revoked++;this.inUse=false}
+    }
+    if(credit){
+      if(this.inUse){
+        t.repeatCredit++;
+        if(reply?.outcome?.confirmed)t.forecastCredit++;
+      }
+      this.inUse=false;
+    }
+  }
+  interrupt(){this.inUse=false;this.fresh=false}
+}
 function menu(o){return o.available_action_refs.map(v=>Number(v.slice(6)))}
 function actual(decision){
   const a=decision?.action;
@@ -60,10 +101,14 @@ export function compareCommitment(plan,choice,options,previous,busy,exhausted){
 export class ContactAdvisor{
   constructor(options,stats=advisoryCounts(),factory=createContactReader){
     this.options=options;this.stats=stats;
-    this.channel=new PublicLearner(factory({restore:true,coexist:!options.soleGround}));
+    if(options.borrowContacts)this.inheritance=new InheritedEvidence();
+    this.channel=new PublicLearner(factory({restore:true,coexist:!options.soleGround,
+      ...options.borrowContacts&&{inherit:options.passMarksOnly?'perception':'mechanism',
+        fixedScale:!!options.fixedContact}}));
   }
   before({o,rows,left}){
     this.opportunity=this.admitted=this.baseline=this.choice=this.selected=this.review=undefined;
+    if(this.inheritance)this.intervalStart=o.levels_completed;
     if(o.state==='GAME_OVER'||!Number.isSafeInteger(left)||left<1)return;
     const commands=menu(o);
     if(!commands.length||!commands.some(move)&&!this.started)return;
@@ -72,6 +117,7 @@ export class ContactAdvisor{
     this.opportunity={completed:o.levels_completed};
     const t=this.stats;t.considered++;
     const choice=this.choice=this.channel.consider({frame:rows,menu:commands,remaining:left});
+    this.inheritance?.open(choice);
     if(!choice){t.absent++;return}
     t.proposed++;
     t[choice.host??(choice.proof.subject?'placement':choice.proof.site?'inquiry':'probe')]++;
@@ -114,7 +160,7 @@ export class ContactAdvisor{
       if(log)log.contactReview={...this.review,admitted:!!this.admitted};
     }
     if(!this.opportunity){
-      if(decision?.host){this.channel.boundary();this.started=false}
+      if(decision?.host){this.inheritance?.interrupt();this.channel.boundary();this.started=false}
       return;
     }
     const selected=!!this.admitted;
@@ -128,6 +174,7 @@ export class ContactAdvisor{
     if(!c){this.channel.stop();this.opportunity=undefined;return}
     const issued=selected&&agrees(c,this.choice.command);
     this.selected=issued;
+    this.inheritance?.issued(selected,issued,agrees(c,this.choice?.command));
     this.channel.commit(c,{selected:issued,incumbent:this.baseline});
     if(issued){
       t.selected++;t.issued++;
@@ -135,10 +182,18 @@ export class ContactAdvisor{
     }else t.thirdParty++;
   }
   receive({o,rows}){
-    if(!this.opportunity)return;
+    if(!this.opportunity){
+      // An intervening episode with no movement still ends the
+      // opportunity to apply the immediately preceding credit.
+      if(this.inheritance&&o.levels_completed>this.intervalStart){
+        this.inheritance.interrupt();this.channel.boundary();this.started=false;
+      }
+      return;
+    }
     const t=this.stats;
     if(this.restoration){
       const {host,selected}=this.restoration;
+      this.inheritance?.interrupt();
       this.channel.restore(host,{selected});
       this.restoration=this.opportunity=undefined;
       if(selected)t.restored++;
@@ -146,6 +201,7 @@ export class ContactAdvisor{
     }
     const credit=o.levels_completed>this.opportunity.completed;
     const reply=this.channel.receive({credit,frame:rows,menu:menu(o)});
+    this.inheritance?.receive(reply,credit);
     if(this.options.recordContact&&reply?.outcome?.realized&&this.choice?.proof.subject)
       this.progress=this.choice.proof;
     if(credit){

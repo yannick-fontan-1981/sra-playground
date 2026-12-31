@@ -16,6 +16,9 @@ const admitted=()=>read('docs/unified/evidence/U606a-owners.json.gz').tasks
   .filter(x=>x.part==='development'&&x.owner==='dependent').map(x=>x.code);
 export const contactPanels={
   common:{U614g:'stagedroles',...build('bcd',exposed)},
+  weigh:{U614g:'stagedroles',U624g:'contactweigh'},
+  inheritance:Object.fromEntries(['contactweigh','contactmaps','contactfixedscale','contactlessons']
+    .map((k,i)=>['U626'+'bcde'[i],k+suffix])),
   hidden:build('efgh',[...exposed,'contactexclusive'].map(k=>k+suffix)),
   commitment:Object.fromEntries(['contactrecord','contactweigh','contactcarry','contactjoint']
     .map((k,i)=>['U624'+'bcde'[i],k+suffix]))
@@ -63,18 +66,19 @@ function review(t,dir){
     assert(reviews.length<=counts.consulted);
     assert.equal(reviews.filter(x=>x.admitted).length,counts.offered);
   }
-  return {...summary,counts,active,reviews};
+  return {...summary,counts,active,reviews,...t.learning.contactInheritance&&{inheritance:t.learning.contactInheritance}};
 }
 export function compareContacts(root,which,arms=contactPanels[which]){
-  assert(['common','hidden','commitment'].includes(which));
-  const roster=(which!=='common'?admitted():subset('development')).slice().sort();
+  assert(Object.hasOwn(contactPanels,which));
+  const hidden=!['common','weigh'].includes(which);
+  const roster=(hidden?admitted():subset('development')).slice().sort();
   assert(roster.length>1&&roster.every(c=>subset('development').includes(c)));
   const samples=[],runs=[];
   let source,fingerprint;
   for(const [tag,name]of Object.entries(arms)){
     assert.match(tag,/^U\d+[a-z]+$/);
     assert.match(name,/^[a-z]+$/);
-    assert.equal(name.endsWith(suffix),which!=='common');
+    assert.equal(name.endsWith(suffix),hidden);
     const policy='counted-factored'+name;
     const dir=join(root,tag+'-development','native',policy);
     const panel=read(join(dir,'panel.json.gz'));
@@ -89,17 +93,25 @@ export function compareContacts(root,which,arms=contactPanels[which]){
       assert.equal(sample.manifest.fingerprint,fingerprint);
     }
     const records=sample.rows.map(t=>review(t,dir));
-    const counts=same?aggregateOnly(sample.rows,records.length).contactAdvice:undefined;
+    const aggregate=same?aggregateOnly(sample.rows,records.length):{};
+    const {contactAdvice:counts,contactInheritance:inheritance}=aggregate;
+    if(inheritance){
+      assert.equal(inheritance.recognized,inheritance.arrangement+inheritance.experiments);
+      assert(inheritance.requested<=inheritance.stored);
+      assert(inheritance.recognized<=inheritance.requested);
+      assert(inheritance.selected<=inheritance.effective&&inheritance.selected<=inheritance.published);
+      assert(inheritance.forecastCredit<=inheritance.repeatCredit&&inheritance.repeatCredit<=inheritance.recognized);
+    }
     if(same){
       assert(records.every(r=>r.counts));
       verifyContactCounts(counts,sample.summary.gestures,sample.summary.won);
       if(name.startsWith('contactobserver'))assert.equal(counts.selected,0);
     }
-    if(which!=='common')for(const t of sample.rows)
+    if(hidden)for(const t of sample.rows)
       assert(!t.intents.some(x=>x.relation?.toLowerCase()==='dependent'));
     const {finished,won,levels,gestures,cpuUs,undo,reset}=sample.summary;
     runs.push({tag,name,source:sample.manifest.source,proof:sample.proof,
-      finished,won,levels,gestures,cpuUs,undo,reset,counts,records});
+      finished,won,levels,gestures,cpuUs,undo,reset,counts,...inheritance&&{inheritance},records});
     samples.push(sample);
   }
   const pairs=[];

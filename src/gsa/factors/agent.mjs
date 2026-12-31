@@ -421,6 +421,9 @@ export function configuration(policy){
     actEffect:!!checkpoint.actEffect&&!cut.includes('acteffect'),
     exploreEffect:!!checkpoint.exploreEffect&&!cut.includes('exploreeffect'),
     singleEffect:!!checkpoint.singleEffect&&!cut.includes('singleeffect'),
+    borrowContacts:!!checkpoint.borrowContacts&&!cut.includes('borrowcontacts'),
+    passMarksOnly:!!checkpoint.passMarksOnly&&!cut.includes('passmarksonly'),
+    fixedContact:!!checkpoint.fixedContact&&!cut.includes('fixedcontact'),
     recordContact:!!checkpoint.recordContact&&!cut.includes('recordcontact'),
     weighSequence:!!checkpoint.weighSequence&&!cut.includes('weighsequence'),
     pursueContact:!!checkpoint.pursueContact&&!cut.includes('pursuecontact'),
@@ -882,6 +885,7 @@ export class Reasoner{
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
     if(options.readContact)this.contactAdvisor=new ContactAdvisor(options,this.stats.contactAdvice=advisoryCounts());
+    if(this.contactAdvisor?.inheritance)this.stats.contactInheritance=this.contactAdvisor.inheritance.totals;
     if(options.monitorEffect&&this.predictor.experiments)
       this.effectQuestions=new EffectQuestions(this.stats.effectQuestions=effectQuestionCounts(),
         {generate:options.seekEffect,expand:options.expandEffect,single:options.singleEffect,
