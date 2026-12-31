@@ -300,7 +300,10 @@ export function development(){
     ['U667w','modelmeanswithoutnominationrelative','privation'],
     ['U667x','modelmeans','intact'],
     ['U671s','modelregionboundwithoutnominationrelative','privation'],
-    ['U671t','modelregionbound','intact']
+    ['U671t','modelregionbound','intact'],
+    ['U676k','modelaligned','intact, préfixe confirmé'],
+    ['U676k','modelalignedfresh','intact, entrée vérifiée'],
+    ['U676k','modelalignedmatchedfresh','retrait du contrôle de trajet']
   ]){
     const path=id+'-model.json.gz';
     if(!existsSync(root+'evidence/'+path))continue;

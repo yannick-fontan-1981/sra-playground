@@ -225,3 +225,36 @@ test('U671 resolves more questions but does not change the masked trajectory',()
   assert(m.expansions>earlier.modelAdvice.expansions&&m.checks>earlier.modelAdvice.checks);
   verifyAdvice(m,v.totals.gestures,v.totals.won);
 });
+
+import {reviewPanel} from '../../scripts/unified/project-choice-review.mjs';
+
+test('U676 separates successful substitutions, mere comparison and the independently verified trajectory',()=>{
+  const panel=archive('U676k');
+  assert.equal(panel.source,'dd867842dccfcfdd841435d5741201cabcf22656');
+  assert.equal(panel.runs.reduce((n,t)=>n+t.gestures,0),37789);
+  assert.deepEqual(panel.runs.map(t=>[t.won,t.gestures]),[
+    [80,4231],[80,4193],[80,4231],[80,4193],[80,4165],[80,4193],[79,4197],[80,4193],[80,4193]]);
+  function pair(a,b){
+    return panel.pairs.find(p=>p.left==='U676'+a&&p.right==='U676'+b);
+  }
+  for(const [a,b]of ['bd','ce','cg','ci','ij'])assert.deepEqual(pair(a,b).changes,[]);
+  const events=reviewPanel(panel);
+  const group=c=>events.find(t=>t.tag==='U676'+c);
+  assert.deepEqual(group('c').counts,{'untried prefix':26,concordant:9,'different anchor':1});
+  assert.deepEqual(group('f').counts,{concordant:14,blocked:8,'different motion':2,'different anchor':9});
+  assert.equal(group('d').issued,0);
+  for(const [k,cost,n,saved]of [['c',270,9,38],['f',529,14,66]]){
+    const r=group(k);
+    assert.deepEqual([r.checked,r.issued,r.forecast,r.retained,r.savings],[cost,n,n,n,saved]);
+    assert.deepEqual(r.episodes.filter(t=>t.saved<0).map(t=>[t.code,t.level,t.saved]),[['SS06',7,-1]]);
+  }
+  const first=group('c').comparisons.find(e=>e.code==='DIM6'&&e.chosen);
+  assert.deepEqual([first.at,first.initial.d,first.action.d,first.price,first.duration,first.claims.length],[2,4,2,52,45,6]);
+  const rejected=k=>group(k).comparisons.find(e=>e.code==='SS03'&&e.at===332);
+  const protect=rejected('f'),fallback=rejected('h');
+  assert.deepEqual(protect.claims,fallback.claims);
+  assert.deepEqual([protect.price,protect.duration,protect.cost,protect.status,protect.chosen],[144,16,2,'blocked',false]);
+  assert.deepEqual([fallback.status,fallback.action.d,fallback.result],['matched',2,'premise']);
+  const change=pair('f','h').changes.find(t=>t.code==='SS03');
+  assert.deepEqual([change.first,change.delta],[332,-1]);
+});

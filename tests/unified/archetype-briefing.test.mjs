@@ -45,6 +45,8 @@ test('The isolated reader uses the archived comparisons, separate from the pilot
   assert(status.intro.includes('SS06 +5'));
   assert(!status.intro.includes('SS05'));
   assert(status.controls.includes('U667w (privation) donne 38/80'));
+  assert.deepEqual(checks.filter(t=>t.id==='U676k').map(r=>[r.won,r.commands]),[
+    [80,4193],[80,4165],[79,4197]]);
   assert.deepEqual(until.slice(-3).map(r=>r.native.won),[51,43,53]);
   assert.deepEqual(pilots.map(t=>t.won),[80,39]);
   const r=lines.find(t=>t.id==='U658');

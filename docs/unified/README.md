@@ -30,7 +30,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U674](evidence/U674b-projects.json.gz) · Déplacement d’un appui déjà installé | 56/80 | 1 / 0 | 2 733 | 608 365 | [497/800](evidence/U674d-projects.json.gz) |
 | [U677](evidence/U677b-projects.json.gz) · Préserver le choix d’utilisation des moyens | 56/80 | 0 / 0 | 2 733 | 608 365 | [509/800](evidence/U677d-projects.json.gz) |
 
-Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Mesures ultérieures du pilote sur les mêmes départs. U667w (privation) donne 38/80 en 2 568 gestes. U667x (intact) donne 80/80 en 4 231 gestes. U671s (privation) donne 40/80 en 2 632 gestes. U671t (intact) donne 80/80 en 4 231 gestes. Chaque essai est comparé à sa propre référence. U669 et U670 repartent tous deux de U668. Une présentation transformée reste une variante du même jeu.
+Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Mesures ultérieures du pilote sur les mêmes départs. U667w (privation) donne 38/80 en 2 568 gestes. U667x (intact) donne 80/80 en 4 231 gestes. U671s (privation) donne 40/80 en 2 632 gestes. U671t (intact) donne 80/80 en 4 231 gestes. U676k (intact, préfixe confirmé) donne 80/80 en 4 193 gestes. U676k (intact, entrée vérifiée) donne 80/80 en 4 165 gestes. U676k (retrait du contrôle de trajet) donne 79/80 en 4 197 gestes. Chaque essai est comparé à sa propre référence. U669 et U670 repartent tous deux de U668. Une présentation transformée reste une variante du même jeu.
 
 Sur les 16 477 occasions du dernier essai masqué, 8 114 sans lecture du modèle, 5 779 limitées par les ressources, 1 762 propositions et 2 remplacements de décision. Les gains du panel sont mesurés séparément.
 
@@ -19897,3 +19897,24 @@ Le pilote impose les 39 premières commandes. Au geste 40, le lecteur U678 propo
 **Confirmation trop tardive.** Sans la préférence initiale, au geste 50 le modèle concurrent prévoit que quatre échantillons du matériau 13 en 105 disparaîtront et remplaceront la couleur 1 en 86. Les échantillons observés deviennent 3 et 13 respectivement. Le lecteur révisé accepte le diagnostic que le précédent laissait ouvert. Au geste 51 il a encore 19 gestes disponibles et deux recherches de trajectoire. Il ne retrouve pas de suite et s’abstient une fois ces recherches consommées, avec un solde de 46 139 développements. Le prochain contrôle distinguera l’économie des recherches et l’ordre de vérification des hypothèses.
 
 Reproduction depuis le dépôt avec `node scripts/unified/reception-comparison.mjs 4 40 SORTIE.json.gz`, puis contrôle de l’archive publiée avec `node --test tests/unified/reception-comparison.test.mjs`. L’index et la date de reprise appartiennent exclusivement à l’examinateur de développement. Aucune modification sur le panel masqué.
+
+### U676k · Comparer deux projets établis indépendamment avant de confier le geste
+
+[Trajectoires et prévisions](evidence/U676k-model.json.gz) · [Sources gelées](https://github.com/yannick-fontan-1981/sra-playground/commit/dd867842dccfcfdd841435d5741201cabcf22656) · [Examinateur des changements de projet](../../scripts/unified/project-choice-review.mjs). Le lecteur reçoit les pixels, le menu et le budget. Il ignore le projet courant du pilote. L’arbitre peut seulement comparer les obligations, les acteurs et deux réalisations déjà construites, puis simuler la suite proposée sous la représentation du titulaire. Chaque comparaison reprend après le retour public.
+
+| Condition sur dix jeux de développement | Niveaux | Gestes | Projets plus courts acceptés par ce contrôle | Transitions de contrôle |
+|---|---:|---:|---:|---:|
+| U676b, U671 enregistré | 80 | 4 231 | 0 | 0 |
+| U676c, préfixe confirmé et simulation complète | 80 | 4 193 | 9 | 270 |
+| U676d, simulation sans pouvoir remplacer | 80 | 4 231 | 0 | 313 |
+| U676e, préfixe et but commun | 80 | 4 193 | 9 | 0 |
+| U676f, dès la première proposition vérifiée | 80 | 4 165 | 14 | 529 |
+| U676g, préfixe et unanimité du premier effet | 80 | 4 193 | 9 | 270 |
+| U676h, dès la première proposition sur le seul but commun | 79 | 4 197 | 17 | 0 |
+| U676i et U676j, comme c sans enregistrement et en calcul direct | 80 chacun | 4 193 chacun | détail désactivé | détail désactivé |
+
+**37 789 gestes rejoués.** Au deuxième geste de DIM6, 6 obligations visibles concordent sous les deux représentations. Les durées annoncées sont 52 et 45. Le lecteur propose 2 au lieu de 4. La projection de 45 étapes arrive aux mêmes obligations dans l’autre modèle. La partie est réévaluée à chaque geste et le premier niveau demande 48 commandes au lieu de 53. L’accord d’un modèle avec un autre ne constitue donc pas une garantie de durée. U676c économise 11 gestes sur DIM6, 10 sur SS03, 9 sur SS06, 2 sur SS08, 4 sur SS09 et 2 sur SS10. Sur SS06 le sixième niveau gagne un geste, le septième en perd un. Aucun remplacement direct à ces deux niveaux. Ne pas attribuer chaque écart au geste qui le précède.
+
+**Contrôle décisif.** Les obligations seules reproduisent c dans le cas du préfixe confirmé. Avec accès immédiat, elles laissent néanmoins passer une erreur. Après 331 commandes identiques de SS03, le lecteur propose 2 pour atteindre le même but en 16 gestes au lieu de 144. La comparaison du chemin s’arrête sur la deuxième transition simulée. U676f conserve 4 et termine le dernier niveau en 144 gestes. Sans cette vérification, U676h commence par 2, l’effet réel contredit les prémisses au premier geste et le niveau reste inachevé après 171 commandes. U676f détecte au total huit blocages, deux désaccords sur le mouvement et neuf défauts de correspondance. Il retient 14 nouvelles propositions, toutes suivies de l’effet prévu au premier geste. Les 210 commandes confiées au lecteur incluent aussi les continuations.
+
+Les 38 puis 66 gestes économisés concernent le développement. Le contrôle direct et le retrait de la journalisation conservent les choix de c. U676i effectue 1 687 087 développements et 11 542 116 transitions du lecteur contre 1 742 113 et 11 867 773 pour b. Temps CPU du pilote, respectivement 954 et 961 secondes, concurrence non stabilisée. Aucun gain de niveau face au témoin complet. Reproduire avec `node scripts/unified/project-choice-review.mjs` et `node --test tests/unified/model-comparison.test.mjs`. La qualification masquée de U676i et les contrôles de U680 restent distincts.
