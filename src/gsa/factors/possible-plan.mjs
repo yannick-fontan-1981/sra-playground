@@ -10,7 +10,7 @@ function check(n,max){
 }
 export function possiblePlan(start,domains,{identify,goal,actions,depends,project,
     estimate=()=>0,allow=()=>true},
-    {remaining,limit,transitions,risk=1,dominance=true}={}){
+    {remaining,limit,transitions,risk=1,dominance=true,retainStates=false}={}){
   check(remaining,Number.MAX_SAFE_INTEGER);
   check(limit,compositionBounds.expanded);
   check(transitions,compositionBounds.transitions);
@@ -80,5 +80,6 @@ export function possiblePlan(start,domains,{identify,goal,actions,depends,projec
   const supported=domains.map((choices,i)=>choices.filter((_,j)=>terminal.valid[i]&(1<<j)));
   const path=best.map(x=>x.command);
   const assumptions=best.flatMap(({edge},j)=>edge.assumption?[{step:j,...edge.assumption}]:[]);
-  return {status:assumptions.length?'conditional':'common',meter,path,assumptions,supported};
+  return {status:assumptions.length?'conditional':'common',meter,path,assumptions,supported,
+    ...(retainStates&&{projections:best.map(t=>t.edge.state.s)})};
 }

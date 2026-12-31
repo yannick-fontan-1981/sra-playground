@@ -83,6 +83,7 @@ const booleanOptions = [
   'noReservation',
   'reportEffort',
   'conserveEffort',
+  'publishInquiry',
   'functional',
   'recoverFunctions',
   'projectFunctions',
@@ -283,7 +284,7 @@ export function createLearner(options = {}) {
         if (settings.composeAccess && profile.dynamicAccess) {
           const proposal = terms(m, focus, open, ledger, settings);
           if (proposal?.inspect?.length && !settings.noInvestigation && !settings.noPreparatoryTest) {
-            const test = experiment(m, proposal.inspect, remaining, menu, avoid, budget);
+            const test = experiment(m, proposal.inspect, remaining, menu, avoid, budget,false,settings.publishInquiry);
             if (test) return { ...test, phases: { gate: proposal.gate, traps: proposal.traps,
               inspect: proposal.inspect.map((t) => t.i) } };
           }
@@ -544,6 +545,7 @@ export function createLearner(options = {}) {
       plan.path.shift();
       plan.footprint?.shift();
       plan.foreseen?.shift();
+      plan.probeStates?.shift();
       if (plan.intent === 'expose')
         plan.assumptions = plan.assumptions
           .filter((a) => a.step > 0)

@@ -3,14 +3,18 @@
 // justify cancelling a live experiment or a supported predecessor.
 import {PublicLearner,agrees} from './public-learner.mjs';
 import {createSurfaceReader} from './surface-intentions.mjs';
-import {transferGuard,sequenceSupport,publicMenu,issuedCommand} from './contact-advisor.mjs';
+import {sequenceSupport,publicMenu,issuedCommand} from './contact-advisor.mjs';
 
 const keys='considered absent proposed consultation agree withheld protected accepted issued substituted bypassed observations outside moved expected refused lost credits forecast credited own resumed signalled association revised corrected developments limited';
 export const surfaceCounts=()=>Object.fromEntries(keys.split(' ').map(k=>[k,0]));
-export function canTestRoute(plan,busy,exhausted){
+export function uncommitted(plan,busy){
   if(busy||sequenceSupport(plan)||plan?.instrumental||plan?.inference||
     plan?.transactionProof||plan?.delivery||plan?.ending||plan?.receipt)return false;
-  return transferGuard(plan?.sequence?{...plan,sequence:undefined}:plan,exhausted);
+  return !(plan?.trialInference||plan?.study||plan?.continued||plan?.movement||
+    plan?.course||plan?.access||plan?.calculation||plan?.experiment);
+}
+export function canTestRoute(plan,busy,exhausted){
+  return uncommitted(plan,busy)&&(!plan||exhausted||plan.relation==='response'||plan.relation==='responseTo');
 }
 // Recording a forecast can be useful even when it contributes no
 // positive preference. Unknown evidence stays protected. Evidence for

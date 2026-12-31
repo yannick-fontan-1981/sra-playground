@@ -1,7 +1,8 @@
 // The agent supplies a prospective consequence, never a request to run
 // a particular method. Compare endpoints only on roles in that claim.
 // Tied and rejected assumptions do not warrant a veto of another plan.
-import {canTestRoute,forecastSupport} from './surface-advisor.mjs';
+import {destinationSupport} from './contact-advisor.mjs';
+import {canTestRoute,forecastSupport,uncommitted} from './surface-advisor.mjs';
 
 function obligations(goal){
   if(goal?.sites?.length&&['agents','mirrors','crates'].includes(goal.role))
@@ -69,7 +70,7 @@ export function renewal(plan,context,options){
   return result;
 }
 export function openingFor(plan,context,ready,assessment){
-  if(!ready||assessment.status!=='supported'||!plan||context.busy||
+  if(!ready||!['supported','testable'].includes(assessment?.status)||!plan||context.busy||
     !['responseTo','response'].includes(plan.relation))return false;
   if(!canTestRoute(plan,false,false)||plan?.classification||plan.possibleEnd||plan.agreement||
     plan.route?.length>1)return false;
@@ -85,12 +86,10 @@ export function continuationOf(previous,r){
   if(!previous||!p.continuing||!ops?.length||!scope||!scope.goal)return false;
   if(previous.ops.length!==ops.length+1||!ops.every((v,i)=>v===previous.ops[i+1]))return false;
   if(!coincide(previous.projected,p.evidence.prior))return false;
-  const now=obligations(scope.goal),then=obligations(previous.goal);
-  return now.length>0&&now.length===then.length&&now.every((x,i)=>
-    x.site===then[i].site&&x.i===then[i].i&&x.role===then[i].role);
+  return samePurpose(scope.goal,previous.goal);
 }
 export function canResume(plan,context,assessment){
-  if(context.busy||!context.confirmed||assessment?.status!=='supported')return false;
+  if(context.busy||!context.confirmed||!['supported','testable'].includes(assessment?.status))return false;
   if(plan?.continued||plan?.receipt||plan?.access||plan?.trialInference?.terminal||
     plan?.inference?.terminal||plan?.ending||plan?.possibleEnd||plan?.agreement)return false;
   return true;
@@ -99,4 +98,52 @@ export function pledge(r){
   const a=r?.proof?.evidence?.scope;
   if(!a?.states?.length||!a.goal)return;
   return {goal:a.goal,projected:a.states[0],ops:r.proof.trajectory.ops};
+}
+
+// A sensor can deserve a project of its own. A change of state is
+// testable only if it concerns a currently unanswered relation and is
+// predicted before the first move. It does not count as a victory.
+export function inquiryWarrant(r,left){
+  const {project:p,evidence:e,trajectory:path,open}=r?.proof??{};
+  const a=e?.scope;
+  if(p?.intent!=='expose'||a?.intent!==p.intent||!a.readout?.length||
+    !a.goal?.missing?.length||!a.states?.length||p.length>=left||
+    a.states.length!==p.length||a.horizon!==p.length||!path?.ops?.length||
+    p.length!==path.ops.length||e.op!==path.ops[0])return;
+  const live=e.alternatives.filter(x=>x.live);
+  if(!live.some(x=>coincide(x.positions,a.states[0]))||coincide(e.prior,a.states[0]))return;
+  const checks=a.readout.filter(x=>typeof x.to==='boolean'&&typeof x.from==='boolean'&&
+    x.from!==x.to&&x.sites?.length&&p.conditions?.includes(x.index)&&
+    open?.some(y=>y.i===x.index&&y.from===x.from&&x.sites.length===y.sites.length&&
+      y.sites.every(v=>x.sites.includes(v))));
+  if(!checks.length)return;
+  return {status:'testable',checks,missing:a.goal.missing,
+    support:p.support,requirements:p.assumptions?.length??0};
+}
+export function samePurpose(a,b){
+  if(!a||!b)return false;
+  const now=obligations(a),then=obligations(b);
+  return now.length>0&&now.length===then.length&&now.every((x,i)=>
+    x.site===then[i].site&&x.i===then[i].i&&x.role===then[i].role);
+}
+
+export function tentative(plan,context){
+  if(!plan||context.busy||plan.route?.length!==1||
+    !destinationSupport(plan).tentative||plan.receipt||plan.possibleEnd||plan.agreement)return false;
+  return uncommitted(plan,context.busy);
+}
+
+// The next project may continue the same question after an informative
+// surprise. The evidence expires at the next decision. A new purpose
+// cannot inherit authority from an unrelated measurement.
+export function carryFinding(proposal,receipt){
+  if(!receipt?.aligned||receipt.scope||receipt.status==='credit')return;
+  const scope=proposal?.proof?.evidence?.scope;
+  if(!scope?.goal)return;
+  const measured=scope.readout?.filter(q=>receipt.changed?.includes(q.index));
+  let basis;
+  if(measured?.length)basis='anticipated change';
+  else if(receipt.revision)basis='premise replaced';
+  else if(receipt.explained&&receipt.left>0&&receipt.left<receipt.prior)basis='fewer alternatives';
+  if(basis)return {goal:scope.goal,basis};
 }

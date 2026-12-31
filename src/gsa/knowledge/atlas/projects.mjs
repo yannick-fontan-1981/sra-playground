@@ -101,7 +101,7 @@ export function unresolved(m, memory, profile) {
   return result;
 }
 
-export function experiment(m, goals, remaining, menu, avoid, budget, conditioned = false) {
+export function experiment(m, goals, remaining, menu, avoid, budget, conditioned = false, retain = false) {
   if (
     !budget.investigations ||
     !budget.search ||
@@ -139,6 +139,7 @@ export function experiment(m, goals, remaining, menu, avoid, budget, conditioned
     },
     {
       remaining: remaining - 1,
+      retainStates: retain,
       limit: Math.min(1800, budget.search),
       transitions: Math.min(24000, budget.edges)
     }
@@ -150,6 +151,13 @@ export function experiment(m, goals, remaining, menu, avoid, budget, conditioned
     path: r.path,
     intent: 'expose',
     conditions: goals.map((x) => x.i),
+    ...(r.projections && {
+      probeStates:r.projections,
+      readout:goals.flatMap(x=>{
+        const to=truth(r.projections.at(-1),g.conditions[x.i]);
+        return to===x.from?[]:[{index:x.i,sites:x.sites.slice(),from:x.from,to}];
+      })
+    }),
     ...(conditioned && {
       assigned: r.supported.map((row, i) => m.candidates[i].indexOf(row[0])),
       investigation: {
@@ -186,14 +194,14 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
         menu,
         avoid,
         budget,
-        true
+        true, settings.publishInquiry
       );
       if (step)
         return { ...step, priority: beliefs.frontier.missing, uncertain: true, enlisted: proposal.proof };
     }
   }
   if (beliefs.resume) {
-    const step = experiment(m, pending, remaining, menu, avoid, budget);
+    const step = experiment(m, pending, remaining, menu, avoid, budget,false,settings.publishInquiry);
     if (step) return step;
   }
   const width =
@@ -256,7 +264,7 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
       if (!examined && beliefs.frontier && pending.length) {
         examined = true;
         const goals = [beliefs.frontier.subject];
-        const plan = experiment(m, goals, remaining, menu, avoid, budget);
+        const plan = experiment(m, goals, remaining, menu, avoid, budget,false,settings.publishInquiry);
         if (plan) return { ...plan, priority: beliefs.frontier.missing };
         const proposal = settings.bindInquiry && split();
         if (proposal) {
@@ -264,7 +272,7 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
           // complete solution. Restrict the simulated path only, retain
           // every live alternative for pre-action observation and learning.
           const live = proposal.laws.map((r) => [r]);
-          const approach = experiment({ ...m, live }, goals, remaining, menu, avoid, budget);
+          const approach = experiment({ ...m, live }, goals, remaining, menu, avoid, budget,false,settings.publishInquiry);
           if (approach)
             return {
               ...approach,
@@ -292,5 +300,5 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
       intermediate: !!r.intermediate
     };
   }
-  return experiment(m, pending, remaining, menu, avoid, budget);
+  return experiment(m, pending, remaining, menu, avoid, budget,false,settings.publishInquiry);
 }

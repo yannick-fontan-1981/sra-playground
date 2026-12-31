@@ -27,7 +27,8 @@ export function currentEvidence(m, at, expected, plan, goal, open) {
         assumptions: plan.assumptions,
         assigned: plan.assigned,
         checkedAt: plan.checkedAt,
-        ...(plan.foreseen && { states: plan.foreseen })
+        ...(plan.foreseen && { states: plan.foreseen }),
+        ...(plan.probeStates && {states:plan.probeStates,readout:plan.readout})
       }
     : null;
   return {
