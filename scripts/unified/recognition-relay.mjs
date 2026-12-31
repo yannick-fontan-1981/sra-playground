@@ -9,8 +9,8 @@ import {policies} from './recognition-trials.mjs';
 import {asset as live} from './recognition-verdict.mjs';
 
 export const pairs=Object.freeze({
-  visibleDenied:{actor:'visible',allow:false},visibleGranted:{actor:'visible',allow:true},
-  priorDenied:{actor:'model',allow:false},priorGranted:{actor:'model',allow:true}
+  visibledenied:{actor:'visible',allow:false},visiblegranted:{actor:'visible',allow:true},
+  priordenied:{actor:'model',allow:false},priorgranted:{actor:'model',allow:true}
 });
 export const arms=Object.keys(pairs);
 export const settings={pairs,clock:'restart',authority:'latch-on-first-decline',

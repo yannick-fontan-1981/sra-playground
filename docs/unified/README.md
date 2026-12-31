@@ -21320,3 +21320,7 @@ Après une abstention du [contrôleur isolé](../../scripts/unified/recognition-
 ### U756b · Séparation de la mesure et de l'autorité
 
 Sur `eff9ef79694c6a848d71536f8319bf68cebff4ca`, [240 départs de K](evidence/U756b-native.json.gz) reproduisent les gestes de U755 dans les six conditions. 5/40, 35/270 et 437 commandes dans chaque condition. Seule l'abstention devant le geste 41 de CAVA offre une reconnaissance supplémentaire, dans les cinq conditions cherchant cette information. Le [relais](../../scripts/unified/recognition-relay.mjs) ne reçoit que la signature sans coordonnées, dans les deux conditions qui l'autorisent. Les bras privés de lecture conservent le coût du calcul. Aucun avantage de résolution attendu sur la seule reconnaissance tardive.
+
+### U756r · Compatibilité des noms du banc
+
+La vérification du format de sélection refuse les majuscules avant tout départ. Les quatre identifiants de conditions passent en minuscules, sans modifier les politiques, les entrées ni les préfixes gelés.
