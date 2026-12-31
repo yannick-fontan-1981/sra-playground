@@ -21,7 +21,7 @@ const atlasDependencies=new Set([
   'gsa/knowledge/premises.mjs','gsa/knowledge/scope.mjs',
   ...`
 coherent-field field-reader
-address-reader address-effort address-space address-intent address-conditions address-recovery address-restoration address-cooperation address-discharge address-analogy role-history history-selection episode-conditions effect-locations
+address-reader address-effort address-space address-intent address-conditions address-recovery address-restoration address-cooperation address-discharge address-analogy role-history history-selection conditional-argument episode-conditions effect-locations
 access-premises access-relations access-window assembly catalogue causal-order commitments
 conditional-claims conditional-motion conditional-projects consult contact-observation contracts
 direct episode function-duration function-holders function-projects function-relations graph
