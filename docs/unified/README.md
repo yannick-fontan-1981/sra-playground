@@ -18811,3 +18811,32 @@ Sur U638h, la commande initiale commune est suivie d'un retour en arrière. Malg
 Dans les deux bras, journaliser le premier motif de refus ou d'autorisation, l'offre initiale et la projection du lecteur avant l’observation du résultat. L'édition témoin `surfacerecord` conserve l'autorité de U638. L'édition `surfacecarry` compare un projet dont le geste précédent a produit le déplacement prévu à une réponse attendue limitée à un geste. Elle demande au moins le même but, le même type de trajet, la même surface, un pas de moins et la présence du signal ou un régime de traces interprété. Elle protège les engagements concurrents plus longs, les accords, les essais et les engagements déjà appuyés par une fin probable.
 
 Prévoir les cas où le premier mouvement modifie les hypothèses et oblige à recalculer. Dans cette édition, un tel calcul cesse d'être une reprise, y compris si la suite proposée est identique. Ce mécanisme peut donc être trop restrictif. Comparer les commandes à partir du premier désaccord. Les essais de continuité synthétiques ne préjugent pas du verdict sur les admissions. [U638h](evidence/U638h-comparisons.json.gz), 24 gestes rejoués. Sur la nouvelle version, 1 099 tests passent.
+
+<a id="arbitrage-u640"></a>
+### U638i–U640a · Pourquoi la reprise restait sans effet
+
+**Pilote intact.** Sur les [40 admissions de développement](evidence/U638j-comparisons.json.gz), les deux nouvelles conditions et U630g conservent les 7 144 commandes, les 40 jeux et les 270 niveaux. 218 propositions, 190 accords et 28 décisions protégées. Seuls trois jeux reçoivent des propositions. Le lecteur prévoit 16 crédits effectivement reçus, dont quatre sur CAVA. Il ne choisit aucun de ces gestes. Les exécutions U638c et U638b coûtent respectivement 1 718,578 et 1 712,246 secondes CPU sur cette paire.
+
+**Suppléance.** Sur les [sept admissions](evidence/U638i-comparisons.json.gz) où seule la nomination des itinéraires est retirée, 8 niveaux en 703 gestes en observation, 9 en 707 avec autorité. Cinq gestes remplacés, un niveau d'AMZE rétabli, aucun gain de jeu. Sur [CAVA](evidence/U638h-comparisons.json.gz) avec retrait de la nomination dominante, zéro niveau malgré trois gestes remplacés. Les deux éditions de U639 ne se distinguent ensuite sur aucune des [deux premières admissions concernées](evidence/U639f-comparisons.json.gz) ni sur le [troisième départ](evidence/U639g-comparisons.json.gz).
+
+**Premier refus commun.** Au deuxième geste, une évaluation de transfert de matière est présente dans les trois décisions examinées. La probabilité de transfert de l’action conservée est de 0,030 sur CAVA et 0,651 sur ZIPP après correction du repère. Les deux ont un vote nul et aucun témoin local. Sur AMZE une sélection plus tardive change encore le clic. Le 0,018 de la commande finale ne permet donc pas d'inférer la probabilité au premier arbitrage. U640 enregistre désormais cette valeur avant de choisir. La simple présence de l'évaluation empêchait de comparer les projets. La poursuite est en outre perdue sur AMZE et ZIPP dès que l'observation tranche entre laisser une trace et libérer la place. Le suffixe proposé reste compatible mais le recalcul efface sa filiation. Sur CAVA le déplacement précédent confirme déjà la suite.
+
+**Essai croisé.** A vérifie que le transfert allégué bénéficie d'une prévision favorable, d'un vote positif ou d'un bilan local positif. Les données insuffisantes restent protégées. B vérifie après révision si le trajet restant satisfait encore les obligations, sans repasser sur un lieu dans le cas d'une trace persistante. Comparer le témoin, A seul, B seul et A+B. Une cinquième condition autorise aussi la reprise d’un trajet vérifié lorsque seule une prévision favorable non éprouvée et sans vote s’y oppose. Tous les tests utilisent les mêmes observations, commandes disponibles, restaurations et budgets que le témoin.
+
+Reproduction avec `node scripts/unified/surface-comparison.mjs <racine> <condition> <sortie.json.gz>`. Les noms `complete`, `directions`, `contacts`, `persistence` et `response` couvrent U638–639. Les noms `surfaceFactor` et `contactFactor` fixent les bras U640 avant comparaison. Chaque dossier doit contenir son panel et son rejeu vérifié.
+
+### U640b–o · Une suppléance qui profite à trois parcours déjà connus
+
+Les [deux essais avec retrait de la nomination des itinéraires](evidence/U640l-comparisons.json.gz) et [celui avec retrait du contact](evidence/U640m-comparisons.json.gz) utilisent le code gelé à `e456806f1`, conservé par fusion à `b752d6575`. Chaque ligne a été rejouée depuis les départs publics. Une commande passée au second plan peut toujours fournir une lecture.
+
+| Régime | AMZE | ZIPP | CAVA | Niveaux | Gestes | Choix remplacés |
+|---|---:|---:|---:|---:|---:|---:|
+| Référence | 1 | 0 | 0 | 1/18 | 176 | 8 |
+| A · exiger un appui à l'objection | 5 | 0 | 2 | 7/18 | 227 | 60 |
+| B · reprendre après révision | 1 | 0 | 0 | 1/18 | 176 | 8 |
+| A et B | 5 | 0 | 2 | 7/18 | 227 | 60 |
+| A et B, puis confronter aussi l'objection sans vote ni expérience | 5 | 6 | 2 | 13/18 | 248 | 156 |
+
+L'interaction entre A et B vaut zéro niveau. Le dernier assouplissement apporte six niveaux de ZIPP dans cette combinaison. Sa contribution isolée reste à établir. La valeur de la première comparaison sur AMZE est 0,410. Le choix effectué à la fin reçoit une autre estimation. ZIPP se termine en 101 commandes, AMZE obtient cinq niveaux en 106 et CAVA deux en 41. Ce sont des reprises de parcours de développement sous intervention.
+
+**[Retour au pilote intact](evidence/U640o-comparisons.json.gz)** · `intactRenewal` conserve exactement les 7 144 commandes, dont trois annulations, et 270/270 niveaux sur 40 jeux. 218 propositions, zéro décision remplacée. La CPU brute passe de 1 853,065 à 1 493,799 secondes entre les deux exécutions non alternées. La charge machine interdit une conclusion de vitesse. La qualification indépendante et toute nouvelle admission sont comptées à part.

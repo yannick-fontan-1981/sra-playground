@@ -11,6 +11,7 @@ import {pairing} from './coupling-comparison.mjs';
 import {surfaceCounts} from '../../src/gsa/factors/surface-advisor.mjs';
 
 export const surfacePanels={
+  intactRenewal:{arms:{U630g:'contactstakes',U640n:'surfacechance'}},
   surfaceFactor:{owner:"itinerary",started:true,arms:{"U640b":"surfacecarry","U640c":"surfaceproof","U640d":"surfacesuffix","U640e":"surfacerenewed","U640f":"surfacechance"}},
   contactFactor:{owner:"contact",started:true,arms:{"U640g":"surfacecarry","U640h":"surfaceproof","U640i":"surfacesuffix","U640j":"surfacerenewed","U640k":"surfacechance"}},
   persistence:{owner:'itinerary',started:true,arms:{U639b:'surfacerecord',U639c:'surfacecarry'}},
