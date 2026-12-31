@@ -20029,3 +20029,28 @@ L’examinateur énumère les suites accessibles à chaque préfixe avec les loi
 [Protocole et périmètre de la réserve](U649-protocole.md) · [Conditions et nouvelle enquête](../../src/gsa/knowledge/atlas/effect-domain.mjs) · [Contrôles](../../tests/knowledge/atlas/effect-domain.test.mjs). Trois relations vers des calculs déjà présents dans le répertoire. La forme d’induction donne des intervalles de seuils compatibles avec les retours. Une différence de mouvement sans changement de direction apparent peut correspondre à un effet conditionnel. Les coordonnées qui séparent les observations sont concurrentes. Une observation nouvelle peut aussi les réfuter toutes. La concentration des essais par apparence mesure une préférence initiale et les retours mesurables révisent ensuite cette préférence par groupe. Ces critères restent des hypothèses programmées.
 
 Sur le diagnostic 47 de U684, le refus au cinquième geste ne conduit plus à exclure l’opérateur partout. Au sixième, clic (48,25) au lieu de (44,48), puis réemploi de la commande précédemment refusée. Crédit au septième geste. Les trois intervalles compatibles sont [29,33], [35,39] et [48,52]. Une simple exception à la position du refus suffit aussi. Sur quatre autres situations construites et seize présentations, diversifier les places donne 8/16 et réviser les priorités 12/16, à égalité avec une priorité initiale plus simple. Les deux contrastes sont à requalifier. Aucun changement dans le pilote.
+
+### U685d · La priorité révisée résiste mieux à l’inversion des indices, avec deux pertes
+
+[Gel U685a](https://github.com/yannick-fontan-1981/sra-playground/commit/c1f648128c82cd3086f5c8254a182a01bd45df03) · [U685b, 144 cas exposés](evidence/U685b-effects.json.gz) · [U685c, 48 nouveaux cas × quatre apparences](evidence/U685c-effects.json.gz) · [Contrôles](../../tests/unified/command-domains.test.mjs). 10 191 puis 10 876 commandes rejouées dans l’examinateur synthétique. Les situations synthétiques n’entrent dans aucun bilan natif.
+
+**Restriction d’une règle.** U685b donne 80/144 au témoin, 81 avec restriction des effets, 114 avec allocation des contrôles et 115 avec les deux. Interaction nulle, aucune perte face au témoin. Réserver des places par groupe puis réviser les préférences maintient 115 en 817 gestes. Sur le cas 47, la preuve de U685a est confirmée mais une exception limitée à la position exacte reproduit toutes les commandes de la série. Les variations construites distinguent cette mémoire d’un véritable domaine d’application, sans bénéfice net démontré ici. Trier par taille donne les mêmes trajectoires que trier par diversité sur ces présentations.
+
+**Transfert construit U685c.** Graine 3254142994. Les quadruplets ne changent ni dynamique, ni distance optimale. Chaque colonne compte des crédits sur les mêmes 48 situations. « Distinctes » désigne des commandes plus diverses en couleur que les distracteurs, « identiques » des commandes de même ton avec distracteurs variés.
+
+| Choix de l’expérience | Grandes distinctes | Grandes identiques | Petites distinctes | Petites identiques | Vues /192 | Quatre vues /48 | Gestes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| U684 | 6 | 6 | 6 | 6 | 24 | 6 | 644 |
+| Huit premiers candidats | 14 | 14 | 9 | 9 | 46 | 9 | 1 310 |
+| Taille | 35 | 35 | 0 | 0 | 70 | 0 | 1 286 |
+| Diversité | 35 | 0 | 35 | 0 | 70 | 0 | 1 286 |
+| Diversité et partage des places | 35 | 2 | 35 | 2 | 74 | 2 | 1 290 |
+| Avec révision selon les effets | 35 | 26 | 35 | 26 | **122** | 26 | 1 256 |
+| Avec révision, ordre visuel initial | 29 | 29 | 28 | 28 | 114 | **28** | 1 258 |
+| Direct, mêmes hypothèses | 35 | 26 | 35 | 26 | 122 | 26 | 1 256 |
+
+**Premier changement vérifié.** Sixième présentation de la réserve. Avant de connaître les commandes, six points de couleurs différentes paraissent prometteurs. Le clic (3,55) reste sans effet. Le calcul sur les confirmations et réfutations fait passer l’estimation d’un effet pour cette famille de 1/2 à 1/3. Il laisse l’autre à 1/2. Au deuxième choix, (6,46) remplace (12,55), puis les deux mouvements mesurés donnent un plan complet. Sept gestes au total. Sans cette révision le lecteur teste encore cinq marques inertes. Sur la série, le retrait de la forme d’estimation redonne les 74 crédits et toutes les commandes du contrôle, soit 48 gains sans perte pour cette liaison. L’effet n’est jamais copié d’un membre du groupe à un autre.
+
+**Contre-exemples.** La priorité à la diversité augmente de huit le total face à l’ordre plus simple avec révision, mais ajoute 13 gains et cinq pertes. Elle réussit deux situations de moins sous les quatre apparences. Face à U684, le traitement gagne 100 vues et en perd deux. Les deux pertes concernent la même situation sous deux apparences. Huit gestes minimaux pour huit disponibles. Une première expérience inutile rend déjà la solution hors de portée. L’absence d’un droit de reprise et le coût de la première mesure sont à séparer de la qualité de la représentation.
+
+**Coût.** 1 326 occasions avec révision, 7 680 développements, 13 202 transitions, 3 684 contrôles, maximum 12 branches. Médiane, P95 et maximum 4,40 / 12,15 / 40,87 ms par occasion. P95 capteurs 10,50, consultation 1,00, projection 0,041 et recherche 0,15 ms. Pas d’arbitrage d’autres lecteurs. 7,017 s CPU pour cette condition contre 6,933 s en direct, pic de processus partagé 382 948 Kio. Le direct reproduit les trajectoires et coûts de recherche. Le gain vient de l’usage des observations, aucun avantage d’exécution propre au catalogue établi. Aucune de ces politiques n’est activée dans le pilote.
