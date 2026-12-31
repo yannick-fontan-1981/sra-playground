@@ -8,6 +8,8 @@ Le [premier compte rendu](../README.md) suit une compétence du capteur à la d�
 
 **Suite AC9** · [Planification du modèle qui engendre les besoins et les décisions](AC9-plan.md), [hiérarchie des types de mondes et des méthodes](hierarchie.md), [premières décisions autonomes](AC9b.md) et [combinaisons de rôles et révision du trajet](AC9c.md). Sur les dix mêmes départs de développement, le nombre de formes dont une réponse figure dans les preuves des gestes ou de leurs révisions passe de 12 à 16. Le lecteur passe de 26 à 30 niveaux sur 80. Le calcul direct doté des mêmes procédures retrouve tous ses choix.
 
+**Suite AC10a** · [Du déficit d’appuis à la construction d’une expérience](AC10a.md). Sur SS07, une recherche globale s’épuise après deux gestes. Le modèle qui affecte deux fonctions complémentaires et les révise passe le premier niveau, puis le second. Sur les dix départs, 32 niveaux sur 80 et 20 formes présentes dans les preuves et révisions. Le témoin local doté des mêmes déductions retrouve les 1 535 gestes. [Projet courant facultatif pour l’examinateur](trajectoire.md).
+
 **Filiation AC6** · [Bilan des 226 modèles et des 226 principes](heritage.md) et [table des correspondances](correspondances.md). Les rapprochements avec 210 formes de l’atlas sont contrôlés par 226 comparaisons. Les assemblages proposés et les lacunes restent signalés.
 
 ## 1 · Une même scène, trois objets de connaissance

@@ -6,10 +6,11 @@ import assert from 'node:assert/strict';
 import { performance } from 'node:perf_hooks';
 import { pilot, transfer, execute, metrics } from './openings.mjs';
 import { policy } from './evolution.mjs';
+import { policy as composition } from './composition.mjs';
 const protocol = process.argv[3] ?? 'AC9b';
-assert(['AC9b', 'AC9c'].includes(protocol));
-const options = protocol === 'AC9c' ? policy : {};
-const cases = protocol === 'AC9c' ? [...pilot, ...transfer] : pilot;
+assert(['AC9b', 'AC9c', 'AC10a'].includes(protocol));
+const options = protocol === 'AC10a' ? composition : protocol === 'AC9c' ? policy : {};
+const cases = protocol === 'AC9b' ? pilot : [...pilot, ...transfer];
 
 if (typeof global.gc !== 'function') throw Error('Use --expose-gc for the retained-size comparison');
 const size = () => {
