@@ -10,6 +10,33 @@ import {cohort,pairing} from './coupling-comparison.mjs';
 import {modelCounts} from '../../src/gsa/factors/model-advisor.mjs';
 
 export const trials={
+  provisionWatch:{
+    U680b:'contactstakes',
+    U680c:'modelprovisionwatch'
+  },
+  provisionReduced:{
+    U680d:'modelregionboundwithoutnominationrelative',
+    U680e:'modelalignedopeningwithoutnominationrelative',
+    U680f:'modelprovisionwatchwithoutnominationrelative',
+    U680g:'modelprovisionrelaywithoutnominationrelative',
+    U680h:'modelprovisionwithoutnominationrelative',
+    U680i:'modelprovisionrecordedwithoutnominationrelative',
+    U680j:'modelprovisioncomputedwithoutnominationrelative',
+    U680k:'modelprovisionsimplewithoutnominationrelative',
+    U680l:'modelprovisionunpricedwithoutnominationrelative',
+    U680m:'modelprovisionforgetwithoutnominationrelative'
+  },
+  provisionIntact:{
+    U680c:'modelprovisionwatch',
+    U680n:'modelalignedopening',
+    U680o:'modelprovisionrelay',
+    U680p:'modelprovision',
+    U680q:'modelprovisionrecorded',
+    U680r:'modelprovisioncomputed',
+    U680s:'modelprovisionsimple',
+    U680t:'modelprovisioncautious',
+    U680u:'modelprovisionunpriced'
+  },
   alternatives:{
     U676b:'modelregionrecorded',U676c:'modelalignedrecorded',U676d:'modelalignedcost',
     U676e:'modelalignedmatched',U676f:'modelalignedfresh',U676g:'modelalignedfirst',

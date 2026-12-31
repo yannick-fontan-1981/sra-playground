@@ -42,6 +42,10 @@ export function publicPolicy(options){
     ...(options.bindShortfall&&{bindShortfall:true}),
     ...(options.reviseArrival&&{reconsiderPopulation:true,repriceAccess:true,
       deferDefect:true,extendArrival:true,afterExhaustion:true}),
+    ...(options.interpretEffects&&options.reviseArrival&&{
+      positionStudy:true,retainLaws:true,distinguishSource:true,mobileSupport:true}),
+    ...(options.reserveChoice&&options.constructMeans&&{
+      priceStock:true,...(options.skipReuseTest&&{uncostedReuse:true})}),
     ...(options.relinkMeans&&{relateFrames:true,relateReadings:true}),
     ...(options.rigidModel&&{fixedDynamics:true})};
 }

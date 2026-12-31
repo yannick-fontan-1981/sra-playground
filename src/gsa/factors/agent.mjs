@@ -425,6 +425,9 @@ export function configuration(policy){
     constructMeans:!!checkpoint.constructMeans&&!cut.includes('constructmeans'),
     ...(checkpoint.bindShortfall&&!cut.includes('bindshortfall')&&{bindShortfall:true}),
     ...(checkpoint.reviseArrival&&!cut.includes('revisearrival')&&{reviseArrival:true}),
+    ...(checkpoint.interpretEffects&&!cut.includes('interpreteffects')&&{interpretEffects:true}),
+    ...(checkpoint.reserveChoice&&!cut.includes('reservechoice')&&
+      {reserveChoice:true,...(checkpoint.skipReuseTest&&{skipReuseTest:true})}),
     ...(checkpoint.compareProjectsByGoal&&!cut.includes('compareprojectsbygoal')&&{compareProjectsByGoal:true,
       allowFresh:!!checkpoint.allowFresh,retainIncumbent:!!checkpoint.retainIncumbent,
       matchOnly:!!checkpoint.matchOnly,consensusOnly:!!checkpoint.consensusOnly}),
