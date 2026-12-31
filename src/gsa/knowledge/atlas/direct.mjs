@@ -74,6 +74,19 @@ function centers(p) {
 }
 function calculate(term, v) {
   switch (term) {
+    case 'mobilization.relevance.ambiguity': {
+      const labels=v[term+'#cases'],options=v[term+'#interpretations'];
+      if(labels.length!==options.length||labels.length>90)return;
+      const groups=new Map(),pairs=[];
+      for(const [i,row]of labels.entries()){
+        const key=[...row].sort((a,b)=>a-b).join();
+        if(!groups.has(key))groups.set(key,[]);
+        const earlier=groups.get(key);
+        for(const j of earlier)if(!options[j].some(t=>options[i].includes(t)))pairs.push([j,i]);
+        earlier.push(i);
+      }
+      return points(pairs);
+    }
     case 'team.arrivals': {
       const goals = v['team.targets'],
         now = v['team.projected'];
@@ -523,6 +536,10 @@ export function directAccount({ limit }) {
     if(effect==='majorityTable:rows'&&roles.length===2&&roles[0]==='examples:seq'&&roles[1]==='outcomes:seq'){
       const output='reasoning.induction.mode';
       return {output,inputs:[output+'#examples',output+'#outcomes']};
+    }
+    if(effect==='blindSpots:edges'&&roles.length===2&&roles[0]==='cases:sets'&&roles[1]==='interpretations:sets'){
+      const output='mobilization.relevance.ambiguity';
+      return {output,inputs:[output+'#cases',output+'#interpretations']};
     }
     if(effect==='minimumCost:r'&&roles.length===1&&roles[0]==='costs:matrix'){
       const output='reasoning.constraints.matchingCosts';

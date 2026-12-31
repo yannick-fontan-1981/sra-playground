@@ -144,6 +144,18 @@ const booleanOptions = [
   'ignoreEvidence',
   'anyAssignment',
   'reviseFrame',
+  'reviewOrdering',
+  'commonEffect',
+  'fixedFeatures',
+  'noOutlets',
+  'noInstallation',
+  'mixStocks',
+  'sameDistance',
+  'singleFacts',
+  'keepScore',
+  'noDirection',
+  'keepLaw',
+  'justMonitor',
   'reviewReach',
   'priceRealized',
   'freeAccess',
@@ -194,6 +206,10 @@ const knownParents = new Set(atlas.parents.classes.map((c) => c.id));
 export function createLearner(options = {}) {
   record(options, [], ['withdraw', 'without', 'limit', 'contactSearch', 'detach', ...booleanOptions]);
   const settings = structuredClone(options);
+  if(settings.reviewOrdering&&!settings.supplyAccess||
+    (settings.commonEffect||settings.fixedFeatures||settings.noOutlets||settings.noInstallation||settings.mixStocks||settings.sameDistance||
+      settings.singleFacts||settings.keepScore||settings.noDirection||settings.keepLaw||
+      settings.justMonitor)&&!settings.reviewOrdering)throw Error('Missing ordering review');
   if((settings.observeReach||settings.alwaysSubstitute)&&!settings.reviewReach||
     settings.reviewReach&&!settings.bridgeNeed)throw Error('Missing competing access means');
   if((settings.freeAccess||settings.staleSupport||settings.repeatTarget||settings.unweighted)&&

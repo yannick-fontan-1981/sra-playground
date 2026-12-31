@@ -10,6 +10,13 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  ranking:{
+    prior:'U663',reference:'otherMeans',primary:'jointRanking',direct:'directRanking',
+    paired:['thirdDistance','onlyFacts','onlyTime','givenFeatures'],
+    special:'means',series:['otherMeans','jointRanking','directRanking','thirdDistance','onlyFacts','onlyTime',
+      'oneFact','noDelivery','noInstalled','partitionStocks','firstLaw','firstCost','flatGoal','seenOnly',
+      'givenFeatures','blockedAlias','quickRanking']
+  },
   means:{
     prior:'U662',reference:'projectedSigns',primary:'otherMeans',direct:'directMeans',
     paired:['alternativeOnly','pricesOnly','measureOnly','earlySupply'],
@@ -80,7 +87,7 @@ async function actualObservations(w,a,sequence){
   let tracking=false;
   for(const [i,d] of row.decisions.entries()){
     const p=d.before.candidate.proof,t=d.replyA;
-    if(!p.continuing)tracking=!!(p.project.phases?.reconsideration||p.project.phases?.valuation||
+    if(!p.continuing)tracking=!!(p.project.phases?.ordering||p.project.phases?.reconsideration||p.project.phases?.valuation||
       p.project.phases?.supply?.impasse?.route);
     if(!p.means&&!p.rivals&&!p.world?.surface?.registration&&!tracking&&!t.reinterpretation&&t.prior===t.left&&!t.revision&&!t.revised&&!t.revealed&&!t.scope&&!d.credit&&!t.extent&&!t.blindExtent&&!t.dependencies&&!t.control)continue;
     const prior={state:i?sequence[i-1].after:row.opening,forecast:p.evidence?.alternatives,

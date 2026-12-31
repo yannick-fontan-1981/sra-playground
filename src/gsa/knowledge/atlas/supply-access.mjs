@@ -9,6 +9,7 @@ import {reasoning} from './function-relations.mjs';
 import {traceSupply,delegate} from './motion-supply.mjs';
 import {scopeQuestion} from './reach-witness.mjs';
 import {bankNeed} from './bank-need.mjs';
+import {contrastScore,reviseOrdering,sampleLimit,sharedEffect} from './score-aliases.mjs';
 
 const dirs=[1,2,3,4];
 const distinct=xs=>[...new Set(xs)];
@@ -136,11 +137,16 @@ export function obligations(m,requirements,trace,options={}){
   return {pending:s=>pending(s,requirements,options),approach};
 }
 
-function attempt(m,live,needed,remaining,menu,avoid,budget,options){
+function attempt(m,live,needed,remaining,menu,avoid,budget,options,retry=false){
   const {g,state}=m;
   const limit=Math.min(12000,Math.floor(budget.search/2));
-  const transitions=Math.min(90000,Math.floor(budget.edges/2));
+  // The first search reserves half for a correction. A correction may
+  // use this reserve within the very same per-search and episode caps.
+  const transitions=Math.min(90000,retry?budget.edges:Math.floor(budget.edges/2));
   if(!limit||!transitions||!budget.walks)return;
+  const joint=needed.shared;
+  const reserve=joint?Math.min(limit,Math.floor(transitions/2)):0;
+  if(joint&&(!reserve||menu.filter(x=>x===joint.meter.control).length!==1))return;
   const moves=menu.filter(x=>x>=1&&x<=5);
   const actions=s=>menu.includes(6)?moves.concat(s.agents.flatMap((_,i)=>i===s.turn?[]:[-1-i])):moves;
   const shopping=needed.pending(state);
@@ -154,9 +160,16 @@ function attempt(m,live,needed,remaining,menu,avoid,budget,options){
     identify,goal:advance,actions,
     allow:(_,op,first)=>!first||!avoid?.has(op),
     depends:(s,op)=>dirs.includes(op)?s.turn:undefined,
-    project:(s,d,law)=>projection(g,s,d,law??{}),
+    project:(s,d,law)=>{
+      const base=projection(g,s,d,law??{});
+      return joint?joint.test(s,d,law??{},base):base;
+    },
     estimate:needed.approach
-  },{limit,transitions,remaining,retainStates:true});
+  },{limit:joint?reserve:limit,transitions:transitions-reserve,remaining,retainStates:true});
+  if(joint){
+    if(joint.meter.checks>reserve)throw Error('Unfunded alternate transition');
+    r.meter.steps+=joint.meter.checks;
+  }
   budget.walks--;
   budget.search-=r.meter.expanded;
   budget.edges-=r.meter.steps;
@@ -166,6 +179,47 @@ function attempt(m,live,needed,remaining,menu,avoid,budget,options){
 export function supplyAccess(m,goal,remaining,menu,avoid,budget,q,options,record,inspected){
   if(goal.role!=='agents'||!budget.probes||!budget.walks||!budget.tests||!remaining)return;
   const {g,state:s}=m;
+  function seek(live,needed,tasks,settings){
+    const sample=[];
+    let first=needed;
+    const review=settings.reviewOrdering&&record.impasse?.expanded&&g.count<=1024;
+    if(review&&!settings.fixedFeatures)first={...needed,approach:t=>{
+      const score=needed.approach(t);
+      if(sample.length<sampleLimit&&Number.isFinite(score))sample.push({state:t,score});
+      return score;
+    }};
+    const tried=attempt(m,live,first,remaining,menu,avoid,budget,settings);
+    const plan=submitted(m,needed,tried,tasks,record);
+    if(plan||!review||!tried?.meter.cut||!budget.walks||!budget.search||!budget.edges||
+      !budget.probes||remaining<2)return plan;
+    const report=record.alias={};
+    const contrast=settings.fixedFeatures?{affected:['installed','transfer','closed'],partition:false}:
+      contrastScore(g,sample,menu,q,budget,report);
+    if(settings.fixedFeatures)report.status='given';
+    if(!contrast||settings.justMonitor)return;
+    budget.probes--;
+    const trace=report.trial={};
+    const estimate=settings.keepScore?needed.approach:
+      reviseOrdering(g,s,menu,remaining,contrast,settings,trace);
+    const domain=settings.keepLaw?m.live.map((laws,i)=>{
+      const chosen=m.candidates[i][record.impasse.laws?.[i]];
+      return [laws.includes(chosen)?chosen:laws[0]];
+    }):m.live;
+    // Start at the actual state. A candidate from the lost distinction
+    // is neither a sub-goal nor an instruction to execute that move.
+    const shared=settings.commonEffect&&sharedEffect(g,contrast.affected,menu,trace);
+    const target={pending:()=>[],approach:estimate,shared};
+    const trial=attempt(m,domain,target,remaining,menu,avoid,budget,{...settings,supplyStage:false},true);
+    if(!trial)return;
+    trace.cost=trial.meter;
+    trace.status=trial.status;
+    if(!trial.path?.length)return;
+    trace.conditions=trial.assumptions;
+    trace.retained=trial.supported.map((row,i)=>row.map(law=>m.candidates[i].indexOf(law)));
+    return {intent:'complete',path:trial.path,assumptions:trace.retained.map(laws=>laws[0]),
+      foreseen:trial.projections,footprint:trial.projections.map(identify),
+      uncertain:trial.status==='conditional',phases:{ordering:record}};
+  }
   const inspect=record.impasse?.lookFor==='disconnected';
   if(inspect&&(!menu.includes(6)||m.live.some(row=>row.some(l=>l.area))||
     !s.agents.some((_,i)=>!inspected.has(i))))return;
@@ -177,9 +231,7 @@ export function supplyAccess(m,goal,remaining,menu,avoid,budget,q,options,record
     if(!bank||precost&&(bank.need.profile!=='saturated'||bank.need.required<2))return;
     budget.probes--;
     record.bank=bank.need;
-    const r=attempt(m,m.live,bank,remaining,menu,avoid,budget,
-      {...options,finishSupply:false,supplyStage:!options.fullBank});
-    return submitted(m,bank,r,tasks,record);
+    return seek(m.live,bank,tasks,{...options,finishSupply:false,supplyStage:!options.fullBank});
   }
   const sites=distinct(tasks.flatMap(t=>t.plates));
   if(options.coupledSupply&&sites.length<2)return;
@@ -216,11 +268,9 @@ export function supplyAccess(m,goal,remaining,menu,avoid,budget,q,options,record
   if(!team&&!options.allocationFree){record.status='open';return}
   const live=options.allocationFree?m.live:team.live;
   const prospects=obligations(m,tasks,trace,options);
-  const r=attempt(m,live,prospects,remaining,menu,avoid,budget,
-    tasks.some(t=>t.abstract)?{...options,finishSupply:false}:options);
   Object.assign(record,{assignment:team?.actors,abilities:team?.coverage,
     roles:live.map((row,i)=>row.map(u=>m.candidates[i].indexOf(u)))});
-  return submitted(m,prospects,r,tasks,record);
+  return seek(live,prospects,tasks,tasks.some(t=>t.abstract)?{...options,finishSupply:false}:options);
 }
 
 function submitted(m,prospects,r,tasks,record){

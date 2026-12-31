@@ -45,7 +45,18 @@ const restored={...rebound,repairSurface:true};
 const revisedOrder={...restored,reorderProject:true};
 const projectedSigns={...revisedOrder,testProjection:true,reviseFrame:true};
 const otherMeans={...projectedSigns,reviewReach:true,priceRealized:true};
+const jointRanking={...otherMeans,reviewOrdering:true,mixStocks:true,commonEffect:true};
 export const policies={
+  jointRanking,directRanking:{...jointRanking,direct:true},
+  thirdDistance:{...jointRanking,commonEffect:false,sameDistance:true},
+  onlyFacts:{...jointRanking,commonEffect:false},onlyTime:{...jointRanking,sameDistance:true},
+  oneFact:{...jointRanking,singleFacts:true},noDelivery:{...jointRanking,noOutlets:true},
+  noInstalled:{...jointRanking,noInstallation:true},partitionStocks:{...jointRanking,mixStocks:false},
+  firstLaw:{...jointRanking,keepLaw:true},firstCost:{...jointRanking,keepScore:true},
+  flatGoal:{...jointRanking,noDirection:true},seenOnly:{...jointRanking,justMonitor:true},
+  givenFeatures:{...jointRanking,fixedFeatures:true},
+  blockedAlias:{...jointRanking,withdraw:['mobilization.relevance.ambiguity']},
+  quickRanking:{...jointRanking,preferSupport:true},
   otherMeans,directMeans:{...otherMeans,direct:true},
   alternativeOnly:{...otherMeans,priceRealized:false},pricesOnly:{...otherMeans,reviewReach:false},
   measureOnly:{...otherMeans,observeReach:true},earlySupply:{...otherMeans,alwaysSubstitute:true},
@@ -158,7 +169,7 @@ function countResources(measurements,decisions,reason){
 }
 function diagnostic(p){
   const s=p?.project;
-  return p?.means||s?.phases?.valuation||p?.rivals||p?.at===0&&(p.world?.surface?.registration||p.world?.surface?.distinction)||
+  return s?.phases?.ordering||p?.means||s?.phases?.valuation||p?.rivals||p?.at===0&&(p.world?.surface?.registration||p.world?.surface?.distinction)||
     s?.role||s?.control||s?.dependencyTest||p?.response||p?.prepared?.windows?.length||s?.pressure||
     s?.phases?.reconsideration||s?.phases?.effect||s?.phases?.supply||p?.generated||p?.world?.orientation||!p?.continuing&&s?.enlisted;
 }
@@ -204,8 +215,8 @@ function compact(row,r){
     ...(r.orientation&&{lastOrientation:r.orientation}),
     ...(r.effects?.some(x=>x.bank)&&{banks:r.effects.filter(x=>x.bank)}),
     ...(r.effects?.some(x=>x.cuts)&&{cuts:r.effects.filter(x=>x.cuts).map(x=>{
-      const {at,observation,status,cuts,cost,changes,roles,supply,impasse}=x;
-      return {at,observation,status,cuts,cost,changes,roles,impasse,price:supply?.cover?.price};
+      const {at,observation,status,cuts,cost,changes,roles,supply,impasse,alias}=x;
+      return {at,observation,status,cuts,cost,changes,roles,impasse,...(alias&&{alias}),price:supply?.cover?.price};
     })}),
     remaining:r.budget,counts:effort,stop:r.reason,terms:[...roles].sort(),
     choices:digest(tokens),review:digest(review),traces,steps};
