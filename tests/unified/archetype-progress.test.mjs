@@ -103,3 +103,17 @@ test('A public proposal is different from a missing model, a refusal and a match
   assert.throws(()=>roleEngagement({coupled:{...r.coupled,approved:8}}));
   assert.equal(roleEngagement({}),undefined);
 });
+
+test('Equal gesture and level totals can still hide a change of trajectory and additional selected actions',async()=>{
+  const {roleEngagement}=await import('../../scripts/unified/archetype-progress.mjs');
+  const a=get('U612z-verdict.json'),b=get('U614z-verdict.json');
+  assert.equal(a.source,b.source);
+  assert.equal(a.footprint,b.footprint);
+  assert.notEqual(a.trajectory,b.trajectory);
+  assert.equal(b.baseline.unchanged,138);
+  assert.equal(a.totals.gestures+b.totals.gestures,32952);
+  assert.deepEqual(roleEngagement(b),{covered:9562,asked:6890,absent:6109,silent:754,
+    declined:0,used:27,confirmed:26,taught:110,ended:0});
+  assert.deepEqual([b.coupled.seeking,b.coupled.approachedCondition,b.coupled.approached,
+    b.coupled.relaunched,b.coupled.openedGoal],[23,5,15,0,0]);
+});

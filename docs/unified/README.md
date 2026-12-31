@@ -6,7 +6,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
 
-**Dernière évaluation vérifiée U612z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 28 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+**Dernière évaluation vérifiée U614z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 28 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
 | Lot | Preuve acquise | Question encore ouverte |
 |---|---|---|
@@ -17,7 +17,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit 3 niveaux sur la première palette. | Sur les 60 [jeux déjà réussis](#developpement-u599), une révision locale modifie 2 trajectoires et économise 17 gestes. [U607z](#evaluation-u607) économise 17 gestes en changeant 5 parcours sur 138, avec 0 niveau gagné et 0 perdu. La variation de temps CPU observée sur une paire ne suffit pas à conclure sur la vitesse. |
 | [6. Extension et coopération](#retrait-u606) | Si le proposant dominant ne peut plus choisir, 6 jeux sur 40 restent terminés, avec 53/270 niveaux. | Sur 10 de ces jeux, la [suppléance à la demande](#sollicitation-u612) donne 23 niveaux sur 80 contre 1 sans elle. Avec tous les raisonnements, les 7 144 commandes des 40 jeux sont inchangées malgré 46 réductions des hypothèses en observant les autres. Le [banc de lecture continue](#continu-u617) reproduit les 1 352 gestes du lecteur isolé. |
 
-**Appels à la modélisation des rôles sur U612z.** 9 562 occasions étaient déjà couvertes. Sur 6 890 demandes, 6 109 sans modèle applicable, 774 avec modèle mais sans proposition, 0 propositions écartées et 7 gestes retenus. 6 de ces gestes ont reçu le retour non terminal attendu. 111 observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.
+**Appels à la modélisation des rôles sur U614z.** 9 562 occasions étaient déjà couvertes. Sur 6 890 demandes, 6 109 sans modèle applicable, 754 avec modèle mais sans proposition, 0 propositions écartées et 27 gestes retenus. 26 de ces gestes ont reçu le retour non terminal attendu. 110 observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.
 
 **Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour 16 473 commandes ordinaires. Il n’ouvre pas d’enquête dans 11 098 cas. Il interroge un effet dans 5 375 cas et formule 833 prévisions. Avec 684 effets corrects sur 791, il dépasse la dernière réponse (661) et la majorité (595). 700 propositions sont différées, 2 sont écartées et 112 coïncident avec le geste prévu. La permission d’intervenir coûte 5 gestes sur l’ensemble.
 
@@ -38,6 +38,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U607z](evidence/U607z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 2 638,386 | 0 |
 | [U610z](evidence/U610z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 4 162,465 | 0 |
 | [U612z](evidence/U612z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 2 701,449 | 0 |
+| [U614z](evidence/U614z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 2 932,931 | 0 |
 
 Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
 
@@ -18415,3 +18416,21 @@ Face au meilleur mécanisme courant, 49 corrections, 20 détériorations et neuf
 **Coût et portée.** 11 branches au plus sur les deux parcours AC seuls. Le p95 observé hors capteurs et recherche est de 1,51 et 1,17 ms, différent du premier relevé AC. Le temps varie avec les conditions d’exécution. Aucun nouveau jeu, aucune intégration active. La comparaison de référence conserve la mémoire et gagne déjà 16 niveaux sur 16.
 
 `node scripts/unified/knowledge-control.mjs <checkout-AC9a-propre> <sortie.json.gz>` vérifie le SHA externe, appelle le lecteur dans le banc U617a et vérifie les commandes par rejeu indépendant. Le pilote partagé ne dépend pas du code expérimental AC. Huit tests d’interface et de preuve passent.
+
+<a id="evaluation-u614"></a>
+### U614z · Chercher une condition modifiable et reprendre le plan sur le panel
+
+[U612z](evidence/U612z-verdict.json) et [U614z](evidence/U614z-verdict.json) utilisent la même révision `685ec2d1f`, la même référence U447z et les mêmes budgets. 32 952 gestes vérifiés en deux rejeux. Les empreintes d’action diffèrent, les scores de chacun des 138 jeux restent identiques. 62 jeux sur 138, 455 niveaux sur 931, zéro perte et zéro nouvelle réussite.
+
+| Mesure | Demande de suppléance | Avec recherche de condition et reprise |
+|---|---:|---:|
+| Modèle disponible sur les 6 890 appels | 781 | 781 |
+| Propositions retenues | 7 | 27 |
+| Retour non terminal prévu et validé | 6 | 26 |
+| Plan prolongé après retour | 6 | 20 |
+| Hypothèses resserrées sur commande tierce | 111 | 110 |
+| Fin de niveau sur le plan de ce proposant | 0 | 0 |
+| Commandes natives | 16 476 | 16 476 |
+| CPU pilote en secondes | 2 701 | 2 933 |
+
+La deuxième politique lance 23 recherches de condition et forme cinq approches, qui mobilisent 15 gestes. 258 des 264 questions préparées connaissent le changement attendu de la condition, y compris sur les gestes tiers. Sur ces observations, 37 retours présentent des effets non expliqués. Aucun geste retenu pour la reprise du plan final après découverte. Le bénéfice obtenu par retrait sur les admissions ne se reproduit donc pas sur les scores masqués. Les 20 sélections supplémentaires ne mesurent pas le nombre de commandes différentes à préfixe égal. L’écart CPU de +8,6 % sur cette paire ne suffit pas à conclure à une différence stable. Maintien du pilote par défaut. La priorité revient aux situations où la représentation manque avant la première proposition.
