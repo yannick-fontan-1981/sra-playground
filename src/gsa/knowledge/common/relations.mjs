@@ -1,0 +1,75 @@
+// The decision side receives a finite set of relations. A contact graph
+// contains no selected path. A destination describes a *state*, without
+// a source identity or an order in which to perform the substitutions.
+import {record} from '../atlas/catalogue.mjs';
+import {canonical,immutable,plain} from './knowledge.mjs';
+
+const nat=v=>Number.isSafeInteger(v)&&v>=0;
+const array=(v,test)=>Array.isArray(v)&&v.every(test);
+const pair=v=>array(v,nat)&&v.length===2;
+const ids=(v,n)=>array(v,x=>nat(x)&&x<n)&&new Set(v).size===v.length;
+const table=(v,n,test)=>array(v,test)&&v.length===n;
+const sites=t=>array(t,pair)&&t.length>0&&new Set(t.map(canonical)).size===t.length;
+const yesNo=v=>typeof v==='boolean';
+const valid=x=>{if(!x)throw Error('Invalid public relation')};
+const sign=v=>v===1||v===-1;
+
+function contact(x){
+  record(x,['relation','places','at','links','open','outlets','visited','residue','association','effects','accepted']);
+  const n=x.places.length;
+  valid(sites(x.places)&&ids([x.at],n)&&ids(x.visited,n)&&x.visited.includes(x.at));
+  valid(table(x.links,n,a=>ids(a,n))&&ids(x.open,n)&&x.open.every(i=>x.links[x.at].includes(i)));
+  valid(ids(x.outlets,n)&&['possible','trail','restored'].includes(x.residue));
+  valid(nat(x.effects)&&nat(x.accepted));
+  if(x.association===null)return;
+  const a=x.association;
+  record(a,['receiver','members','touched','released','bounds','constant']);
+  valid(x.outlets.includes(a.receiver)&&ids(a.members,n)&&ids(a.touched,n)&&
+    a.touched.every(i=>a.members.includes(i))&&pair(a.bounds)&&yesNo(a.released)&&yesNo(a.constant));
+}
+function exchange(x){
+  record(x,['relation','loose','empty','types','targets','bindings','held','changes','axis','response']);
+  const n=x.loose.length;
+  valid(sites(x.loose)&&sites(x.empty)&&x.empty.length===n&&sites([...x.loose,...x.empty]));
+  valid(table(x.types,n,nat)&&[0,1].includes(x.axis));
+  valid(array(x.targets,t=>{
+    record(t,['sense','contents']);
+    return sign(t.sense)&&table(t.contents,n,nat)&&sameBag(t.contents,x.types);
+  }));
+  valid(array(x.bindings,pair)&&[0,1].every(d=>ids(x.bindings.map(p=>p[d]),n)));
+  valid(x.held===null||(pair(x.held)&&x.held[0]<2&&x.held[1]<n));
+  valid(array(x.changes,g=>{record(g,['direction','length','changes']);return sign(g.direction)&&nat(g.length)&&nat(g.changes)}));
+  valid([null,'retain','exchange','variable'].includes(x.response));
+}
+function match(x){
+  record(x,['relation','places','values','alternatives','scopes']);
+  const n=x.places.length;
+  valid(sites(x.places)&&table(x.values,n,nat)&&array(x.alternatives,t=>table(t,n,nat)));
+  valid(array(x.scopes,s=>['contact','same-reading','global','unchanged'].includes(s)));
+}
+function sameBag(a,b){
+  const sorted=x=>x.toSorted((a,b)=>a-b);
+  return canonical(sorted(a))===canonical(sorted(b));
+}
+const checks=Object.freeze({contact,exchange,match});
+const cmp=(a,b)=>a<b?-1:a>b?1:0;
+export function distinct(rows){
+  const pairs=rows.map(t=>[canonical(t),t]);
+  return [...new Map(pairs)].sort((a,b)=>cmp(a[0],b[0])).map(t=>t[1]);
+}
+export function packet(input){
+  plain(input);
+  valid(Array.isArray(input));
+  const rows=structuredClone(input);
+  for(const x of rows){
+    valid(Object.hasOwn(checks,x.relation));
+    checks[x.relation](x);
+    // The order of the neighbours, the satisfying substitutions and
+    // corroborating readings is never a priority. Spatial axes are data.
+    for(const k of ['open','outlets','visited','bindings','targets','changes','alternatives','scopes'])
+      if(x[k])x[k]=distinct(x[k]);
+    if(x.links)x.links=x.links.map(distinct);
+    if(x.association)for(const k of ['members','touched'])x.association[k]=distinct(x.association[k]);
+  }
+  return immutable(distinct(rows));
+}

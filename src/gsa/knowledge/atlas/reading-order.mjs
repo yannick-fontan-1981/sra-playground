@@ -1,38 +1,14 @@
 // The order of presentation can be arbitrary. Two readings need an
 // investigation only if they entail incompatible physical predictions.
-import {readStrip} from '../../factors/allowance.mjs';
 import {taxicab} from '../../factors/scene.mjs';
-
-export function opposite(e,d){
-  const lines=Map.groupBy(e.sample,t=>t.p[1-d]);
-  const expected=[...lines.values()].flatMap(a=>a.toReversed().map(t=>t.color));
-  const groups=e.problem.groups.map(g=>({...g,body:g.body.toReversed()}));
-  return {...e.problem,expected,groups,prefixDemand:false};
-}
+import {gauges} from './correspondence-facts.mjs';
+export {opposite,witness} from './correspondence-facts.mjs';
 
 const content=(e,t)=>{
   const out=Array(t.bindings.length);
   for(const [i,j]of t.bindings.entries())out[j]=e.members[i].kind;
   return JSON.stringify(out);
 };
-
-// Derive a second possible compass only from a visible separating field.
-// It is a convention and is never allowed to refute an interpretation.
-function gauges(scene,e,d){
-  const cross=1-d;
-  const side=(a,r)=>a.every(t=>t.bbox[cross+2]<r.bbox[cross])?-1:
-    a.every(t=>t.bbox[cross]>r.bbox[cross+2])?1:0;
-  const strips=scene.all.filter(t=>t.rectangular&&t.bbox[d+2]-t.bbox[d]>t.bbox[cross+2]-t.bbox[cross]&&
-    side(e.sample,t)*side(e.members,t)===-1&&e.holes.every(h=>
-      h.bbox[cross+2]<t.bbox[cross]||h.bbox[cross]>t.bbox[cross+2]));
-  return strips.flatMap(t=>[1,-1].map(dir=>{
-    const first=[t.x,t.y];
-    if(dir<0)first[d]=t.bbox[d+2];
-    const along=d?[0,1]:[1,0];
-    return {first,length:d?t.b:t.a,width:1,thickness:d?t.a:t.b,fill:t.color,
-      along,across:d?[1,0]:[0,1],d:along.map(v=>v*dir),gone:0,changes:0};
-  }));
-}
 
 export function reconcile(scene,e,d,forward,reverse,backward,cost){
   const a=forward.map(v=>({...v,sign:1})),b=reverse.map(v=>({...v,sign:-1}));
@@ -45,23 +21,6 @@ export function reconcile(scene,e,d,forward,reverse,backward,cost){
   const solutions=shared.length?shared:[...a,...b];
   const indicators=status==='pending'?gauges(scene,e,d):[];
   return {solutions,reading,indicators,backward};
-}
-
-export function witness(model,frame,cost){
-  if(model.reading?.status!=='pending')return;
-  let live=[];
-  for(const g of model.indicators){
-    if(!cost.assess(0,g.length*g.thickness))return {status:'unmeasured'};
-    const value=frame[g.first[1]]?.[g.first[0]];
-    if(!g.gone&&value===g.fill){live.push(g);continue}
-    const strip=g.gone?g:{...g,spent:value};
-    const gone=readStrip(strip,frame);
-    if(gone==null||gone<g.gone||!g.gone&&gone===g.length)continue;
-    live.push({...strip,gone,changes:g.changes+Number(gone>g.gone)});
-  }
-  model.indicators=live;
-  return {status:'measured',frontiers:live.filter(t=>t.gone).map(t=>({
-    first:t.first,delta:t.d,advanced:t.gone,changes:t.changes}))};
 }
 
 export function sharedChoice(m,holding,cost){
