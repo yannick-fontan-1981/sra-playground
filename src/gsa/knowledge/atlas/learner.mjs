@@ -2,6 +2,7 @@
 // game identifier, previous solution or knowledge of the next observation.
 import { inferSurface, raster, reconsiderSupport } from './surfaces.mjs';
 import { reconsiderProject } from './project-revision.mjs';
+import { proposeFrame, competingImages, previewReadings, compareReadings } from './projected-signs.mjs';
 import { residuals,rebindSurface } from './surface-revision.mjs';
 import { coalesce } from './predictions.mjs';
 import { revalidate } from './commitments.mjs';
@@ -136,6 +137,12 @@ const booleanOptions = [
   'unclaimedControl',
   'reviewGates',
   'repairSurface',
+  'testProjection',
+  'preferSupport',
+  'relaxMark',
+  'ignoreEvidence',
+  'anyAssignment',
+  'reviseFrame',
   'strictBinding',
   'enumerateBindings',
   'reorderProject',
@@ -178,6 +185,9 @@ const knownParents = new Set(atlas.parents.classes.map((c) => c.id));
 export function createLearner(options = {}) {
   record(options, [], ['withdraw', 'without', 'limit', 'contactSearch', 'detach', ...booleanOptions]);
   const settings = structuredClone(options);
+  if((settings.ignoreEvidence||settings.anyAssignment||settings.preferSupport||settings.relaxMark)&&!settings.testProjection||
+    settings.preferSupport&&(settings.ignoreEvidence||settings.anyAssignment))
+    throw Error('Incompatible projection controls');
   if ([settings.reverseContact,settings.swapAfterFailure,settings.extendFailure].filter(Boolean).length>1)
     throw Error('Choose one layer transformation');
   if ((settings.swapAfterFailure||settings.extendFailure)&&!settings.silhouettes)
@@ -277,13 +287,13 @@ export function createLearner(options = {}) {
   let memory, seen, refuted, learned, resume, budget, turn, inspected, sealed, extension;
   const effects = [];
   let memo, layer, roleCells, testedRoles, undecided, acquired, deferred;
-  let reviewGroup,tracking,choiceReport,contrast;
+  let reviewGroup,tracking,choiceReport,contrast,readings;
   const windows = settings.exportAccess && new AccessWindows({direct:settings.direct,limit});
   const diagnostics = []; // Output only. No decision reads the measurements.
   function renew() {
     roleCells = undecided = acquired = deferred = undefined;
     reviewGroup = tracking = choiceReport = contrast = undefined;
-    imageMenu = m = layer = frameSeen = image = plan = goal = undefined;
+    readings = imageMenu = m = layer = frameSeen = image = plan = goal = undefined;
     memo = settings.carryProof ? {} : undefined;
     memory = new Set();
     if(settings.reviseScope)inspected=new Set();
@@ -366,10 +376,19 @@ export function createLearner(options = {}) {
         result.proposal.proof.evidence = layeredEvidence(layer, turn, result.expected, true);
       return result.proposal;
     }
+    const entering=!m;
     if (!m)
       m = settings.noRebinding
         ? measured('sensors', () => parseWorld(image, menu))
-        : inferSurface(image, menu, ledger, (body) => measured('sensors', body));
+        : inferSurface(image, menu, ledger, (body) => measured('sensors', body),
+          settings.reviseFrame?()=>proposeFrame(image,ledger,budget,settings,limit):undefined);
+    if(entering&&m&&settings.testProjection&&!settings.fixedDynamics){
+      const study=measured('sensors',()=>competingImages(m,ledger,budget,settings,limit));
+      if(study){
+        m=study.primary;
+        readings=study.alternatives;
+      }
+    }
     profile = profiles(atlas, m, menu, without);
     if (!m) return abstain('unrecognized-scene');
     if (!profile.positioned) return abstain('missing-frame-of-reference');
@@ -390,7 +409,10 @@ export function createLearner(options = {}) {
         menu,
         without
       );
-      if (alternative) ({ m, gap, profile } = alternative);
+      if (alternative) {
+        readings=undefined;
+        ({ m, gap, profile } = alternative);
+      }
     }
     const open = unresolved(m, memory, profile);
     const beliefs = { open, gap, learned, resume, conditional: profile.dynamicAccess };
@@ -651,7 +673,14 @@ export function createLearner(options = {}) {
     if (settings.exportEvidence) proof.evidence = currentEvidence(m, turn, expected, plan, focus, open);
     const depends=dependencyTest(m,f);
     if(depends)proof.project.dependencyTest=depends;
-    suggestion = { op, expected, open, selection, depends };
+    const rivals=readings?.length&&measured('projection',()=>previewReadings(
+      m,readings,commandOf(m.g,m.state,op),budget,ledger,limit,image.rows));
+    if(rivals){
+      proof.rivals=rivals.map(t=>t.proof);
+      proof.effort={...budget};
+      proof.cost={...ledger.cost};
+    }
+    suggestion = { op, expected, open, selection, depends, rivals };
     return { command: commandOf(m.g, m.state, op), terminal, proof };
   }
   function consider(input) {
@@ -726,6 +755,9 @@ export function createLearner(options = {}) {
           pending.probe=bindReading(group,m.state,op,contrast);
         }
         pending.aligned = op === suggestion?.op;
+        if(readings?.length)
+          pending.rivals=pending.aligned?suggestion.rivals:
+            previewReadings(m,readings,command,budget,ledger,limit-(clock.accessBranches??0),image.rows);
         if(pending.aligned&&suggestion.selection)pending.control=suggestion.selection;
         if(pending.aligned&&suggestion.depends)pending.depends=suggestion.depends;
         if(settings.carrySupply){
@@ -744,6 +776,7 @@ export function createLearner(options = {}) {
           aligned: pending.aligned,
           reason,
           forecast: expected.preview,
+          ...(pending.rivals&&{rivals:pending.rivals.map(t=>t.proof)}),
           ...(settings.exportEvidence && {
             evidence: currentEvidence(m, turn, expected, pending.aligned ? plan : undefined, goal, open)
           }),
@@ -790,6 +823,7 @@ export function createLearner(options = {}) {
     if (credit) return { status: 'credit', predicted: expected?.terminal, goal: goal?.role };
     const current = read(frame);
     if (pending.selection) {
+      readings=undefined;
       const result = measured('sensors', () =>
         reviseSelection(m, pending.selection, current, image.rows, ledger, settings.reviewGates?imageMenu:undefined));
       if (!result) {
@@ -857,7 +891,23 @@ export function createLearner(options = {}) {
     const transfer=pending.control&&reviewTransfer(m,pending.control,received,ledger);
     const start=m.state;
     const result = absorb(m, expected, received, ledger, memory, settings.fixedDynamics);
-    if(settings.repairSurface&&!settings.fixedDynamics&&!result.explained&&!result.scope&&image&&imageMenu){
+    if(readings?.length){
+      const checked=pending.rivals&&measured('sensors',()=>compareReadings(
+        pending.rivals,current,command.p?image.rows:undefined,m,received,result,settings));
+      readings=checked?.options;
+      if(checked){
+        result.distinction=checked.review;
+        if(checked.selected){
+          m=checked.selected;
+          result.revised=true;
+          memory.clear();
+          tracking=deferred=reviewGroup=undecided=extension=undefined;
+          if(settings.carryProof)memo={};
+        }
+      }
+    }
+    if(settings.repairSurface&&!settings.fixedDynamics&&!result.explained&&!result.scope&&
+      result.distinction?.selected==null&&image&&imageMenu){
       const missing=residuals(m,start,expected.forecast,received);
       if(missing.length){
         const revision=measured('sensors',()=>rebindSurface(m,image,{start,op,point:command.p,after:current},

@@ -10,6 +10,12 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  signs:{
+    prior:'U661',reference:'revisedOrder',primary:'projectedSigns',direct:'directSigns',
+    paired:['oldFrame','frameOnly','ignoreImage','visibleCore'],
+    special:'signs',series:['revisedOrder','projectedSigns','directSigns','oldFrame','frameOnly',
+      'ignoreImage','visibleCore','allAssignments','withoutPrediction']
+  },
   revision:{
     prior:'U659',reference:'rebound',primary:'revisedOrder',direct:'directOrder',
     paired:['restored','methodOnly','repeatOrder','orderedOnly','formation'],
@@ -69,8 +75,10 @@ async function actualObservations(w,a,sequence){
   for(const [i,d] of row.decisions.entries()){
     const p=d.before.candidate.proof,t=d.replyA;
     if(!p.continuing)tracking=!!p.project.phases?.reconsideration;
-    if(!tracking&&!t.reinterpretation&&t.prior===t.left&&!t.revision&&!t.revised&&!t.revealed&&!t.scope&&!d.credit&&!t.extent&&!t.blindExtent&&!t.dependencies&&!t.control)continue;
+    if(!p.rivals&&!p.world?.surface?.registration&&!tracking&&!t.reinterpretation&&t.prior===t.left&&!t.revision&&!t.revised&&!t.revealed&&!t.scope&&!d.credit&&!t.extent&&!t.blindExtent&&!t.dependencies&&!t.control)continue;
     const prior={state:i?sequence[i-1].after:row.opening,forecast:p.evidence?.alternatives,
+      ...(p.rivals&&{rivals:p.rivals}),
+      ...(p.world?.surface?.registration&&{registration:p.world.surface.registration}),
       ...(tracking&&{priorPosition:p.evidence?.prior,tracking}),
       ...(p.project.control&&{control:p.project.control}),
       ...(p.project.dependencyTest&&{dependencyTest:p.project.dependencyTest}),

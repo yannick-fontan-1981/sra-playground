@@ -156,9 +156,11 @@ function covered(cells, floor, body, dock, ledger) {
   if (selected) return { signal: selected.rim, cargo: selected.ends[0] };
 }
 
-export function inferSurface(scene, menu, ledger, acquire) {
+export function inferSurface(scene, menu, ledger, acquire, reconsider) {
   if (![1, 2, 3, 4].every((d) => menu.includes(d))) return;
   const { views, method } = discover(scene, ledger, acquire);
+  const rival=!views.length&&reconsider?acquire(reconsider):undefined;
+  if(rival)views.push(rival.view);
   if (!views.length) return;
   const alternatives = views.slice(0, 4);
   const central =
@@ -166,6 +168,7 @@ export function inferSurface(scene, menu, ledger, acquire) {
   let view = central ?? views[0];
   const evidence = { method, candidates: views.length, centered: !!central };
   let spec = acquire(() => skeleton(view, undefined, menu));
+  if(rival){evidence.registration=rival.revision;evidence.method='contours'}
   const known = {};
   if (!spec) {
     const { cells } = acquire(() => layers(view));
