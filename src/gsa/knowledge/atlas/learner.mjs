@@ -11,6 +11,7 @@ import { commandOf, publicOperation } from '../../factors/role-dynamics.mjs';
 import { identify } from '../../factors/processes.mjs';
 import { compileAtlas, record, restrictAtlas } from './catalogue.mjs';
 import { account } from './consult.mjs';
+import {attachComparison} from './pair-composition.mjs';
 import { directAccount } from './direct.mjs';
 import { parseWorld, profiles, purposes, discrepancy } from './habitat.mjs';
 import {readComposite} from './joint-effects.mjs';
@@ -144,6 +145,9 @@ const booleanOptions = [
   'ignoreEvidence',
   'anyAssignment',
   'reviseFrame',
+  'relateFrames',
+  'relateReadings',
+  'flatRelations',
   'reviewOrdering',
   'commonEffect',
   'fixedFeatures',
@@ -217,6 +221,8 @@ export function createLearner(options = {}) {
   // labels are passed into the representation, search or arbitration.
   delete settings.repertoire;
   delete settings.recordRequests;
+  if((settings.relateFrames&&!settings.reviewOrdering)||
+    (settings.flatRelations&&!settings.relateFrames&&!settings.relateReadings))throw Error('No comparison demand');
   if(settings.reviewOrdering&&!settings.supplyAccess||
     (settings.commonEffect||settings.fixedFeatures||settings.noOutlets||settings.noInstallation||settings.mixStocks||settings.sameDistance||
       settings.singleFacts||settings.keepScore||settings.noDirection||settings.keepLaw||
@@ -397,8 +403,8 @@ export function createLearner(options = {}) {
     ledger.ask = (...args) => measured('consultation', () => consult(...args));
     if(requests){
       const find=ledger.lookup,ask=ledger.ask;
-      ledger.lookup=(output,inputs)=>{
-        const answer=find(output,inputs);
+      ledger.lookup=(output,inputs,available)=>{
+        const answer=find(output,inputs,available);
         requests.push({order:diagnostics.length,kind:'lookup',stage:stageName,output,inputs:inputs.slice(),term:answer?.output});
         return answer;
       };
@@ -410,6 +416,9 @@ export function createLearner(options = {}) {
         return answer;
       };
     }
+    if(settings.relateFrames||settings.relateReadings)
+      attachComparison(ledger,settings,budget,()=>limit-(clock.accessBranches??0),
+        requests?(event)=>requests.push({order:diagnostics.length,stage:stageName,...event}):undefined);
     if (settings.silhouettes && !m && !layer)
       layer = combineLayers(image, menu, ledger, (body) => measured('sensors', body), settings);
     if (layer) {

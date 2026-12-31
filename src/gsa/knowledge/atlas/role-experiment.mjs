@@ -2,6 +2,7 @@
 // Derive the rival from inactive bodies in this view. A similarity of
 // pixels only warrants a test, never a new body by itself.
 import { RoleDynamics, codeOf, registration } from '../../factors/role-dynamics.mjs';
+import {contradictions} from './pair-composition.mjs';
 import { reasoning } from './function-relations.mjs';
 import { compositeReading } from './joint-effects.mjs';
 import { closed, copy, held, identify, indexWorld, visibleCondition } from '../../factors/processes.mjs';
@@ -112,10 +113,7 @@ export function prepareSelection(m, cells, role) {
 
 export function chooseInterpretation(role, observed, ledger) {
   if (observed==null) return;
-  const disproved=ledger.ask('evidence.counterexample',{
-    'evidence.forecasts':role.readings.map(site=>[site]),
-    'evidence.return':[observed], 'evidence.measured':[0]
-  },'review-control').value;
+  const disproved=contradictions(ledger,role.readings.map(site=>[site]),[observed],[0],'review-control').value;
   if (!disproved) return;
   const live=role.readings.filter((_,i)=>disproved[i]===-1);
   if (!live.length || !live.every(x=>x===live[0])) return;

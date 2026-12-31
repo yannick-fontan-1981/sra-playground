@@ -2,6 +2,7 @@
 // meanings. Neighbouring materials can supply a rival interpretation.
 // Construct both readings before looking at the result of the command.
 import { form, step, accomplished } from './pledges.mjs';
+import {contradictions} from './pair-composition.mjs';
 import { observationVector, measuredIndices } from './contact-observation.mjs';
 
 function rivalGround(model, after, q) {
@@ -66,15 +67,7 @@ export function forecastLayers(m, op, q, settings) {
 export function compareLayers(expected, reading, q) {
   const actual = observationVector(reading.state),
     seen = measuredIndices(reading);
-  const failures = q.ask(
-    'evidence.counterexample',
-    {
-      'evidence.forecasts': expected.forecasts,
-      'evidence.return': actual,
-      'evidence.measured': seen
-    },
-    'predicted-participants'
-  ).value;
+  const failures=contradictions(q,expected.forecasts,actual,seen,'predicted-participants').value;
   const survivors = failures?.flatMap((j, i) => (j < 0 ? [i] : []));
   // Even in a withdrawal we can check the literal state of a cached
   // route. Identifying and adopting a rival requires its own evidence.

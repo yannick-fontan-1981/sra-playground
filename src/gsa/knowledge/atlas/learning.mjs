@@ -1,6 +1,7 @@
 // The measuring columns are fixed by predictions, never selected after
 // seeing which outcome occurred. Roles are indexed within one episode.
 import { move } from '../../factors/scene.mjs';
+import {contradictions} from './pair-composition.mjs';
 import { identify, wins } from '../../factors/processes.mjs';
 import { placement } from '../../factors/role-dynamics.mjs';
 import { truth, mark } from './projects.mjs';
@@ -60,15 +61,8 @@ export function revise(m, f, observed, ledger) {
   const measuredColumns = q.different.flatMap((k, i) => (known(measured[k]) ? [i] : []));
   if (!measuredColumns.length) return out;
   const columns = q.different.map((k) => labels([...q.rows.map((r) => r[k]), measured[k]]));
-  const result = ledger.ask(
-    'evidence.counterexample',
-    {
-      'evidence.forecasts': q.rows.map((_, i) => columns.map((c) => c[i])),
-      'evidence.return': columns.map((c) => c.at(-1)),
-      'evidence.measured': measuredColumns
-    },
-    'revision'
-  );
+  const result = contradictions(ledger,q.rows.map((_, i) => columns.map((c) => c[i])),
+    columns.map((c) => c.at(-1)),measuredColumns,'revision');
   if (result.status !== 'found') return { ...out, status: result.status };
   out.refutations = result.value.map((i) => (i < 0 ? null : q.different[i]));
   out.compatible = out.refutations.flatMap((k, i) => (k === null ? [i] : []));

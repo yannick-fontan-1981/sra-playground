@@ -36,12 +36,21 @@ export function contrastScore(g,samples,menu,q,budget,record){
   budget.tests-=tests;
   const cases=rows.map(t=>[index([t.at,t.turn,t.score])]);
   const readings=rows.map(t=>[effect([t.installed,t.transfer,t.closed])]);
-  const form=q.lookup('blindSpots:edges',['cases:sets','interpretations:sets']);
-  Object.assign(record,{sample:n,tests,form:form?.output,scope:'projected-equal-rank'});
-  if(!form){record.status='absent';return}
-  const answer=q.ask(form.output,{[form.inputs[0]]:cases,[form.inputs[1]]:readings},'lost-distinction');
-  if(answer.status!=='found'){record.status=answer.status;return}
-  const contrasts=answer.value;
+  let contrasts;
+  if(q.distinguish){
+    const actors=rows.map(t=>index([t.at,t.turn])),ranks=rows.map(t=>index(t.score));
+    const proof=q.distinguish([actors,ranks],[readings.map(([id])=>id)]);
+    Object.assign(record,{sample:n,tests,scope:'projected-equal-rank',comparison:proof.report});
+    if(proof.status!=='found'){record.status=proof.status;return}
+    contrasts=proof.pairs;
+  }else{
+    const form=q.lookup('blindSpots:edges',['cases:sets','interpretations:sets']);
+    Object.assign(record,{sample:n,tests,form:form?.output,scope:'projected-equal-rank'});
+    if(!form){record.status='absent';return}
+    const answer=q.ask(form.output,{[form.inputs[0]]:cases,[form.inputs[1]]:readings},'lost-distinction');
+    if(answer.status!=='found'){record.status=answer.status;return}
+    contrasts=answer.value;
+  }
   if(!contrasts.length){record.status='no-contrast';return}
   const affected=['installed','transfer','closed'].filter(k=>
     contrasts.some(([i,j])=>key(rows[i][k])!==key(rows[j][k])));
