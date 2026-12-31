@@ -1,0 +1,414 @@
+// Strong control. Same perception, question triggers, inherited types,
+// route budgets and candidate laws. Compute each requested value locally,
+// with no search of the atlas and no call to its kernels. Invocation is
+// confined to an explicit experimental control, never a fallback.
+const sorted = (xs) => Array.from(new Set(xs)).sort((a, b) => a - b);
+const points = (xs) => Array.from(xs).sort(([x, y], [u, v]) => x - u || y - v);
+const adjacent = [
+  [0, -1],
+  [0, 1],
+  [-1, 0],
+  [1, 0]
+];
+function interior(points) {
+  if (!points.length) return [];
+  const x = points.map((t) => t[0]),
+    y = points.map((t) => t[1]);
+  const a = Math.min(...x) - 1,
+    b = Math.min(...y) - 1;
+  const w = Math.max(...x) - a + 2,
+    h = Math.max(...y) - b + 2;
+  if (w * h > 16000) return;
+  const codes = new Uint8Array(w * h);
+  for (const [x, y] of points) codes[(y - b) * w + x - a] = 1;
+  const groups = [];
+  for (let i = 0; i < codes.length; i++) {
+    if (codes[i]) continue;
+    let touches = false;
+    const q = [i];
+    codes[i] = 1;
+    for (const j of q) {
+      const x = j % w,
+        y = Math.floor(j / w);
+      if (!x || !y || x === w - 1 || y === h - 1) touches = true;
+      for (const [dx, dy] of adjacent) {
+        const k = j + dx + dy * w;
+        if (x + dx >= 0 && x + dx < w && codes[k] === 0) {
+          codes[k] = 1;
+          q.push(k);
+        }
+      }
+    }
+    if (!touches) groups.push(sorted(q));
+  }
+  if (groups.length <= 512 && groups.every((g) => g.length <= 512)) return groups;
+}
+function connect(field, [a, b], [u, v], types) {
+  if (field[b]?.[a] == null || field[v]?.[u] == null) return;
+  const w = field[0].length,
+    seen = new Uint8Array(field.length * w);
+  const q = [[a, b]];
+  while (q.length) {
+    const [x, y] = q.pop();
+    if (!types.includes(field[y]?.[x]) || seen[y * w + x]) continue;
+    if (u === x && v === y) return true;
+    seen[y * w + x] = 1;
+    for (const [dx, dy] of adjacent) q.push([x + dx, y + dy]);
+  }
+  return false;
+}
+function centers(p) {
+  if (p.length > 180) return;
+  const scores = new Map();
+  let best = 0;
+  for (let i = 0; i < p.length; i++)
+    for (let j = 0; j <= i; j++) {
+      const key = [p[i][0] + p[j][0], p[i][1] + p[j][1]].join();
+      const n = (scores.get(key) ?? 0) + (i === j ? 1 : 2);
+      scores.set(key, n);
+      best = Math.max(best, n);
+    }
+  const winners = Array.from(scores).filter((t) => t[1] === best);
+  if (winners.length <= 4096) return points(winners.map(([k]) => k.split(',').map(Number)));
+}
+function calculate(term, v) {
+  switch (term) {
+    case 'team.arrivals': {
+      const goals = v['team.targets'],
+        now = v['team.projected'];
+      if (goals.length !== now.length) return;
+      return goals.map(([x, y], j) => Number(x === now[j][0] && y === now[j][1]));
+    }
+    case 'kinematics.axis': {
+      const [x, y] = v['world.geometry.ray#source'],
+        [u, w] = v['world.geometry.ray#target'];
+      const dx = u - x,
+        dy = w - y;
+      if (!dx && !dy) return;
+      function gcd(m, n) {
+        return n === 0 ? m : gcd(n, m % n);
+      }
+      const stride = gcd(Math.abs(dy), Math.abs(dx));
+      return [dx / stride, dy / stride];
+    }
+    case 'world.symmetry.colorRenaming': {
+      const from = v[term + '#source'],
+        to = v[term + '#target'];
+      if (from.length !== to.length) return;
+      const pairs = new Map();
+      for (let i = 0; i < from.length; i++) {
+        if (from.indexOf(from[i]) !== to.indexOf(to[i])) return;
+        pairs.set(from[i], to[i]);
+      }
+      if (pairs.size <= 512) return Array.from(pairs);
+      return;
+    }
+    case 'world.terrain.bridge': {
+      const board = v[term + '#surface'].map((row) => row.slice()),
+        from = v[term + '#source'],
+        to = v[term + '#target'];
+      const mark = board[from[1]]?.[from[0]];
+      if (mark == null || board.length * board[0].length > 400 || !connect(board, from, to, [mark])) return;
+      const out = [];
+      for (let i = 0; i < board.length; i++)
+        for (let j = 0; j < board[0].length; j++) {
+          if (board[i][j] !== mark || (from[0] === j && from[1] === i) || (to[0] === j && to[1] === i))
+            continue;
+          board[i][j] = null;
+          if (!connect(board, from, to, [mark])) out.push([j, i]);
+          board[i][j] = mark;
+        }
+      return points(out);
+    }
+    case 'reasoning.constraints.hall': {
+      // Maximum matching, instead of considering every subset of jobs.
+      const rows = v[term + '#domains'],
+        matched = new Map();
+      if (rows.length > 12 || rows.flat().length > 512) return;
+      function add(i, seen) {
+        for (const k of rows[i])
+          if (!seen.has(k)) {
+            seen.add(k);
+            if (!matched.has(k) || add(matched.get(k), seen)) {
+              matched.set(k, i);
+              return true;
+            }
+          }
+        return false;
+      }
+      rows.forEach((_, i) => add(i, new Set()));
+      return rows.length - matched.size;
+    }
+    case 'reasoning.planning.linearize': {
+      // Remove a possible last task and count prefixes recursively.
+      const tasks = v[term + '#tasks'],
+        edges = v[term + '#precedence'];
+      if (tasks.length > 15 || edges.flat().some((x) => !tasks.includes(x))) return;
+      const memo = new Map();
+      function ways(left) {
+        if (!left.length) return 1;
+        const key = left.join();
+        if (memo.has(key)) return memo.get(key);
+        let sum = 0;
+        for (const x of left)
+          if (!edges.some(([a, b]) => a === x && left.includes(b)))
+            sum += ways(left.filter((y) => x !== y));
+        memo.set(key, sum);
+        return sum;
+      }
+      return ways(tasks);
+    }
+    case 'reasoning.induction.mode': {
+      const keys = v[term + '#examples'],
+        outcomes = v[term + '#outcomes'];
+      if (keys.length !== outcomes.length) return;
+      const rows = [];
+      for (const x of new Set(keys)) {
+        const ys = outcomes.filter((_, i) => keys[i] === x);
+        const winners = Array.from(new Set(ys), (y) => [y, ys.filter((z) => z === y).length]).sort(
+          (a, b) => b[1] - a[1]
+        );
+        const advantage = winners[0][1] - (winners[1]?.[1] ?? 0);
+        if (advantage) rows.push([x, winners[0][0], advantage]);
+      }
+      if (rows.length <= 512) return rows;
+      return;
+    }
+    case 'world.network.quotient': {
+      const groups = v['world.network.quotient#classes'];
+      const edges = v['world.network.quotient#links'].map(([i, j]) => [groups[i], groups[j]]);
+      if (edges.some(([x, y]) => !(x >= 0 && y >= 0))) return;
+      const bySource = Map.groupBy(edges, (e) => e[0]);
+      return sorted([...bySource.keys()]).flatMap((x) =>
+        sorted(bySource.get(x).map((e) => e[1])).flatMap((y) => (y === x ? [] : [[x, y]]))
+      );
+    }
+    case 'reasoning.navigation.weighted': {
+      const edges = v['reasoning.navigation.weighted#links'];
+      if (edges.length > 420 || edges.some(([, , w]) => w < 0)) return;
+      const distances = new Map([[v['reasoning.navigation.weighted#source'], 0]]);
+      // Repeated relaxation is independent of the atlas priority order.
+      for (let k = 0; k < edges.length; k++) {
+        let improved = false;
+        for (const [a, b, w] of edges) {
+          const alt = distances.get(a) + w;
+          if (alt < (distances.get(b) ?? Infinity)) {
+            distances.set(b, alt);
+            improved = true;
+          }
+        }
+        if (!improved) break;
+      }
+      return distances.get(v['reasoning.navigation.weighted#destination']);
+    }
+    case 'world.flow.demand': {
+      const stock = v['world.flow.demand#stock'],
+        recipes = v['world.flow.demand#recipes'];
+      if (stock.some((n) => n < 0)) return;
+      const result = [];
+      for (const need of recipes) {
+        if (need.length !== stock.length || need.some((t) => t < 0) || !need.some(Boolean)) return;
+        let capacity = Infinity;
+        for (let i = 0; i < need.length; i++)
+          if (need[i]) capacity = Math.min(capacity, Math.trunc(stock[i] / need[i]));
+        result.push(capacity);
+      }
+      return result;
+    }
+    case 'reasoning.factor.join': {
+      const [left, right] = v['reasoning.factor.join#keys'];
+      const rows = v['reasoning.factor.join#first'],
+        facts = v['reasoning.factor.join#second'];
+      if (rows.some((row) => row[left] == null) || facts.some((row) => row[right] == null)) return;
+      const grouped = Map.groupBy(facts, (t) => t[right]);
+      const joined = [];
+      for (const row of rows)
+        for (const fact of grouped.get(row[left]) ?? []) {
+          if (joined.length === 512 || row.length + fact.length > 513) return;
+          joined.push(row.concat(fact.filter((_, i) => i !== right)));
+        }
+      return joined;
+    }
+    case 'appearance.holes':
+      return interior(v['appearance.stroke']);
+    case 'appearance.centres':
+      return centers(v['appearance.ring']);
+    case 'binding.unexplained': {
+      const a = v['binding.intact'],
+        b = v['binding.visible'],
+        m = v['binding.coverage'];
+      const includes = (row, t) => row.some(([x, y]) => x === t[0] && y === t[1]);
+      return points([...a, ...b].filter((t) => !includes(m, t) && includes(a, t) !== includes(b, t)));
+    }
+    case 'binding.compatible': {
+      const actual = v['binding.signs'],
+        missing = v['binding.unknown'];
+      return v['binding.roles'].flatMap((row, i) =>
+        row.some((x, j) => x !== missing && actual[j] !== missing && x !== actual[j]) ? [] : [i]
+      );
+    }
+    case 'destination.reached': {
+      const a = v['team.projected'];
+      return points(v['destination.sites']).flatMap(([x, y], i) =>
+        a.some(([u, w]) => x === u && y === w) ? [i] : []
+      );
+    }
+    case 'access.connected':
+      return connect(v['access.field'], v['access.origin'], v['access.destination'], v['access.materials']);
+    case 'inference.rejected': {
+      const seen = v['inference.premises'],
+        failed = v['inference.excluded'],
+        rejected = [];
+      for (const [x, ...others] of v['inference.implications']) {
+        const missing = sorted(others.filter((y) => !seen.includes(y)));
+        if (failed.includes(x) && missing.length === 1) rejected.push(missing[0]);
+      }
+      return sorted(rejected);
+    }
+    case 'access.defects': {
+      const obligations = v['access.conditions'];
+      const present = v['access.retained'].flatMap((i) => v['access.receivers'][i]);
+      return [
+        sorted(obligations.filter((i) => !present.includes(i))),
+        sorted(present.filter((i) => !obligations.includes(i)))
+      ];
+    }
+    case 'opportunity.permitted': {
+      const budget = v['opportunity.available'] - v['opportunity.reserve'];
+      return v['opportunity.costs'].flatMap((n, i) =>
+        budget - n >= v['opportunity.fallback'][i] ? [i] : []
+      );
+    }
+    case 'evidence.counterexample': {
+      const actual = v['evidence.return'],
+        used = v['evidence.measured'];
+      return v['evidence.forecasts'].map((r) => r.findIndex((x, i) => used.includes(i) && x !== actual[i]));
+    }
+    case 'inquiry.worst': {
+      const s = v['inquiry.remaining'];
+      return v['inquiry.probes'].map((r) =>
+        Math.max(0, ...s.map((x) => s.filter((y) => r[x] === r[y]).length))
+      );
+    }
+    case 'coupling.missing': {
+      const seen = v['coupling.trials'],
+        left = v['coupling.part'];
+      const keys = (rows) => new Set(rows.map((row) => row.join(',')));
+      const project = (t) => keys(seen.map((r) => r.filter((_, j) => left.includes(j) === t)));
+      return project(true).size * project(false).size - keys(seen).size;
+    }
+    case 'coupling.distinct': {
+      const domain = v['coupling.domains'].map(sorted),
+        chosen = [];
+      // Follow alternating paths using an explicit stack, so the priority
+      // order agrees with the control even when two assignments qualify.
+      for (let start = 0; start < domain.length; start++) {
+        const visited = new Set(),
+          stack = [{ row: start, index: 0 }];
+        let assigned = false;
+        while (stack.length) {
+          const top = stack.at(-1),
+            option = domain[top.row][top.index++];
+          if (option == null) {
+            stack.pop();
+            continue;
+          }
+          if (visited.has(option)) continue;
+          visited.add(option);
+          top.option = option;
+          const previous = chosen.indexOf(option);
+          if (previous < 0) {
+            for (const step of stack) chosen[step.row] = step.option;
+            assigned = true;
+            break;
+          }
+          stack.push({ row: previous, index: 0 });
+        }
+        if (!assigned) return;
+      }
+      return chosen;
+    }
+    case 'revision.rebuild': {
+      const same = v['revision.depends'].map((ids) =>
+        ids.every((k) => v['revision.then'][k] === v['revision.now'][k])
+      );
+      return v['revision.proofs'].flatMap((ids, i) => (ids.length && !ids.some((j) => same[j]) ? [i] : []));
+    }
+    case 'attention.preferred': {
+      const options = v['attention.reveals'],
+        used = v['attention.installed'].flatMap((i) => options[i]);
+      const needs = v['attention.needed'].filter((x) => !used.includes(x));
+      let best = -1,
+        gain = 0;
+      options.forEach((r, i) => {
+        const n = needs.filter((k) => r.includes(k)).length;
+        if (n > gain) {
+          best = i;
+          gain = n;
+        }
+      });
+      return best;
+    }
+    default:
+      throw Error('Direct comparator lacks a calculation for ' + term);
+  }
+}
+
+function walk(v) {
+  const edges = calculate('world.network.quotient', {
+    'world.network.quotient#links': v['cell.links'],
+    'world.network.quotient#classes': v['cell.bank']
+  });
+  if (!edges || edges.some(([, j]) => !(v['bank.toll'][j] >= 0))) return {};
+  const carry = calculate('reasoning.navigation.weighted', {
+    'reasoning.navigation.weighted#links': edges.map(([i, j]) => [i, j, v['bank.toll'][j]]),
+    'reasoning.navigation.weighted#source': v['bank.origin'],
+    'reasoning.navigation.weighted#destination': v['bank.destination']
+  });
+  if (!Number.isSafeInteger(carry) || carry <= 0) return { carry };
+  return {
+    carry,
+    value: calculate('world.flow.demand', {
+      'world.flow.demand#stock': v['supply.stock'],
+      'world.flow.demand#recipes': [[carry]]
+    })
+  };
+}
+function allocation(v) {
+  const carry = calculate('reasoning.factor.join', {
+    'reasoning.factor.join#first': v['skill.projections'],
+    'reasoning.factor.join#second': v['skill.holders'],
+    'reasoning.factor.join#keys': v['skill.key']
+  });
+  if (!carry) return {};
+  const indices = Array.from(v['team.priority'].keys());
+  const domain = v['team.jobs'].map((job) => {
+    const people = new Set(carry.filter((t) => t[1] === job).map((t) => t[2]));
+    return indices.filter((i) => people.has(v['team.priority'][i]));
+  });
+  return { carry, value: calculate('coupling.distinct', { 'coupling.domains': domain }) };
+}
+export function directAccount({ limit }) {
+  const cost = { branches: 0, applications: 0, considered: 0, questions: 0, actions: 0 },
+    records = [];
+  function ask(term, values, source) {
+    cost.questions++;
+    const width =
+      term === 'revision.rebuild' ? 2 : term === 'walk.batches' ? 5 : term === 'team.allocation' ? 3 : 1;
+    const branches = cost.branches + width <= limit ? width : 0;
+    cost.branches += branches;
+    cost.applications += branches;
+    const { value, carry } = !branches
+      ? {}
+      : term === 'walk.batches'
+        ? walk(values)
+        : term === 'team.allocation'
+          ? allocation(values)
+          : { value: calculate(term, values) };
+    const status = !branches ? 'budget' : value === undefined ? 'inapplicable' : 'found';
+    const result = { term, value, status, ...(carry !== undefined && { carry }) };
+    records.push({ source, ...result, used: [], branches, premises: Object.keys(values) });
+    return result;
+  }
+  return { ask, records, cost };
+}

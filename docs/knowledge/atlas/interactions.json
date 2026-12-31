@@ -1,0 +1,98 @@
+{
+  "all": {
+    "forms": 900,
+    "calls": 1225201,
+    "successful": 532681,
+    "rectangles": 19736610,
+    "bothEffective": 10505116,
+    "multiple": 771,
+    "withInteractionTest": 771,
+    "rolePairs": 1762,
+    "withRectangle": 1762,
+    "withBoth": 1761,
+    "combined": 764,
+    "formsWithWitness": {
+      "corner": 673,
+      "parity": 380,
+      "gate": 707,
+      "cancel": 571,
+      "distinct": 637,
+      "reversal": 164,
+      "exchange": 338,
+      "order": 616,
+      "duplicate": 345
+    }
+  },
+  "world": {
+    "forms": 400,
+    "calls": 402934,
+    "successful": 207830,
+    "rectangles": 8052124,
+    "bothEffective": 4492061,
+    "multiple": 326,
+    "withInteractionTest": 326,
+    "rolePairs": 660,
+    "withRectangle": 660,
+    "withBoth": 660,
+    "combined": 323,
+    "formsWithWitness": {
+      "corner": 278,
+      "parity": 145,
+      "gate": 296,
+      "cancel": 235,
+      "distinct": 279,
+      "reversal": 64,
+      "exchange": 133,
+      "order": 248,
+      "duplicate": 175
+    }
+  },
+  "reasoning": {
+    "forms": 300,
+    "calls": 434652,
+    "successful": 174777,
+    "rectangles": 6499758,
+    "bothEffective": 3501833,
+    "multiple": 252,
+    "withInteractionTest": 252,
+    "rolePairs": 559,
+    "withRectangle": 559,
+    "withBoth": 559,
+    "combined": 248,
+    "formsWithWitness": {
+      "corner": 214,
+      "parity": 137,
+      "gate": 229,
+      "cancel": 191,
+      "distinct": 201,
+      "reversal": 45,
+      "exchange": 97,
+      "order": 194,
+      "duplicate": 102
+    }
+  },
+  "mobilization": {
+    "forms": 200,
+    "calls": 387615,
+    "successful": 150074,
+    "rectangles": 5184728,
+    "bothEffective": 2511222,
+    "multiple": 193,
+    "withInteractionTest": 193,
+    "rolePairs": 543,
+    "withRectangle": 543,
+    "withBoth": 542,
+    "combined": 193,
+    "formsWithWitness": {
+      "corner": 181,
+      "parity": 98,
+      "gate": 182,
+      "cancel": 145,
+      "distinct": 157,
+      "reversal": 55,
+      "exchange": 108,
+      "order": 174,
+      "duplicate": 68
+    }
+  }
+}

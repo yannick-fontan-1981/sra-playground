@@ -1,0 +1,133 @@
+{
+  "byFamily": {
+    "world": {
+      "total": 400,
+      "forms": 400,
+      "roles": 885,
+      "protected": 0,
+      "other": 0,
+      "peak": 17
+    },
+    "reasoning": {
+      "total": 300,
+      "forms": 300,
+      "roles": 694,
+      "protected": 0,
+      "other": 0,
+      "peak": 9
+    },
+    "mobilization": {
+      "total": 200,
+      "forms": 196,
+      "roles": 538,
+      "protected": 4,
+      "other": 0,
+      "peak": 7
+    }
+  },
+  "exceptions": [
+    {
+      "id": "mobilization.inquiry.contact",
+      "problems": [
+        {
+          "status": "protected"
+        },
+        {
+          "status": "protected"
+        },
+        {
+          "status": "protected"
+        }
+      ]
+    },
+    {
+      "id": "mobilization.inquiry.offer",
+      "problems": [
+        {
+          "status": "protected"
+        },
+        {
+          "status": "protected"
+        },
+        {
+          "status": "protected"
+        },
+        {
+          "status": "protected"
+        }
+      ]
+    },
+    {
+      "id": "mobilization.protection.readOnly",
+      "problems": [
+        {
+          "status": "protected"
+        },
+        {
+          "status": "protected"
+        }
+      ]
+    },
+    {
+      "id": "mobilization.relevance.rights",
+      "problems": [
+        {
+          "status": "protected"
+        },
+        {
+          "status": "protected"
+        },
+        {
+          "status": "protected"
+        },
+        {
+          "status": "protected"
+        }
+      ]
+    }
+  ],
+  "fixed": {
+    "tested": [
+      {
+        "id": "mobilization.inquiry.contact",
+        "role": "holdEvidence",
+        "branches": 7,
+        "values": [
+          [],
+          [
+            0
+          ]
+        ]
+      },
+      {
+        "id": "mobilization.inquiry.offer",
+        "role": "contrastable",
+        "branches": 9,
+        "values": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "mobilization.protection.readOnly",
+        "role": "requested",
+        "branches": 7,
+        "values": [
+          [],
+          [
+            2
+          ]
+        ]
+      }
+    ],
+    "authorityOnly": {
+      "id": "mobilization.relevance.rights",
+      "permissions": [
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  }
+}

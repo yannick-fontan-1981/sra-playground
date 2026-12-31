@@ -1,0 +1,61 @@
+{
+  "refuted": 58,
+  "counts": {
+    "silent": {
+      "n": 21,
+      "omit": {
+        "credit": 20,
+        "open": 1,
+        "stopped": 0,
+        "absent": 0
+      },
+      "substitution": {
+        "credit": 14,
+        "open": 3,
+        "stopped": 0,
+        "absent": 4
+      }
+    },
+    "visible": {
+      "n": 37,
+      "omit": {
+        "credit": 8,
+        "open": 25,
+        "stopped": 4,
+        "absent": 0
+      },
+      "substitution": {
+        "credit": 4,
+        "open": 23,
+        "stopped": 2,
+        "absent": 8
+      }
+    }
+  },
+  "repeat": [
+    {
+      "code": "SC25",
+      "index": 1,
+      "priorSilent": 1,
+      "predicted": 0,
+      "changed": 1,
+      "withContext": "unseen"
+    }
+  ],
+  "work": [
+    {
+      "code": "SC25",
+      "index": 0,
+      "tail": 16,
+      "counts": {
+        "omit": 1,
+        "substitute": 7,
+        "undo": 7,
+        "reset": 7
+      },
+      "sameFirstView": true,
+      "restoredMatchesOmission": true,
+      "distinctSuccessfulPrefixes": 7
+    }
+  ]
+}
