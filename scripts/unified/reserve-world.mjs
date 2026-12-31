@@ -56,7 +56,7 @@ function transition(spec,s,id){
   }
   if(id<0||s.results[id]||!s.units)return s;
   const matched=s.hidden.includes(id);
-  if(spec.law==='refusal'&&matched)return s;
+  if(spec.law==='refusal'&&matched||spec.law==='opposite'&&!matched)return s;
   const granted=spec.law==='conditional'&&matched;
   return {results:s.results.with(id,1),units:s.units-1+Number(granted),
     hidden:granted?s.hidden.filter(i=>i!==id):s.hidden,primed:s.primed===id?-1:s.primed};
@@ -77,8 +77,8 @@ export function minimum(spec){
 // Is there a contingent plan for all *solvable* members of an
 // observational equivalence class? Exclude impossible instances explicitly.
 // All components of s are visible in the raster, including partial samples.
-export function distinguishable(spec){
-  const laws=['conditional','finite','refusal'].filter(law=>minimum({...spec,law})<=spec.remaining);
+export function distinguishable(spec,pool=['conditional','finite','refusal']){
+  const laws=pool.filter(law=>minimum({...spec,law})<=spec.remaining);
   const memo=new Map();
   function prove(s,left,possible){
     if(complete(s))return true;

@@ -1,3 +1,4 @@
+import {protectSchedule} from './protect-schedule.mjs';
 // An experimental consumer of an exchange hypothesis. No manifest,
 // action list, truth, screen coordinates or source episode is provided.
 import {compileAtlas} from './catalogue.mjs';
@@ -17,12 +18,13 @@ const matching=(a,b)=>a.d===b.d&&(a.d!==6||equal(a.p,b.p));
 const due=(missing,free)=>missing+Math.max(0,missing-free);
 
 export function createInventoryReader(memory,options={}){
-  let live,preferred,source,blocked,sign,prepared,staged,cached,at,used,steps;
+  let confirmed,live,preferred,source,blocked,sign,prepared,staged,cached,at,used,steps;
   function boundary(){
     live=laws.slice();
     preferred=memory?.kind??'spent';
     source=memory?'external':'expense-prior';
     blocked=new Set();
+    confirmed=new Set();
     sign=prepared=staged=cached=undefined;
     at=used=steps=0;
   }
@@ -94,6 +96,15 @@ export function createInventoryReader(memory,options={}){
           expected:expected.next,rival:r.vector,opportunity:range});
       }
     }
+    let surcharge=0;
+    if(options.protect&&menu.filter(t=>t!==6).length===1){
+      prior.risk=protectSchedule(r,candidates,remaining,live,confirmed,options,options.direct?undefined:q);
+      if(prior.risk)surcharge=2;
+      else delete prior.risk;
+      used+=surcharge;
+    }
+    if(options.placeFirst&&remaining>=due(pending.length,stock))
+      for(const t of candidates)t.rank.unshift(Number(t.category==='coincident'));
     const search=performance.now()-start;
     options.charge?.('projection',search);
     // No command is smuggled in by the caller. An unassigned menu
@@ -107,7 +118,7 @@ export function createInventoryReader(memory,options={}){
         rank:[partial?-2:2,price],alternatives:['unchanged','new-part','completed-part']});
     }
     const choices=candidates.sort((a,b)=>compare(a.rank,b.rank));
-    const cover=options.direct?[...table.values()].reduce((n,x)=>n+x.length,0):q.cost.branches;
+    const cover=options.direct?surcharge+[...table.values()].reduce((n,x)=>n+x.length,0):q.cost.branches;
     if(cover>32||used>256)return abstain('projection-budget');
     if(!choices.length)return abstain(q.records.some(t=>t.status==='missing')?'unavailable':'no-projection');
     const first=choices[0];
@@ -152,6 +163,7 @@ export function createInventoryReader(memory,options={}){
             blocked.add(projection.category);
             if(linked){preferred=live.includes('spent')?'spent':live[0];source='withdrawn'}
           }else{
+            confirmed.add(projection.category);
             live=effect.map(e=>e.kind);
             if(!live.includes(preferred)){
               preferred=live[0];

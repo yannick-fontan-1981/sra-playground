@@ -23,7 +23,7 @@ const key=x=>JSON.stringify(x);
 const isEqual=(a,b)=>key(a)===key(b);
 
 export function trial(spec,view,arm,track=true){
-  const options=arms[arm];
+  const options=typeof arm==='string'?arms[arm]:arm;
   const world=reserveWorld(spec,view);
   const journal=[],bills=[];
   let counter,question;
