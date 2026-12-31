@@ -130,3 +130,20 @@ export function compileAtlas(declarations=inventory){
   return Object.freeze({find,scan,keyFor,properties,explain,parents,axes:Object.freeze(keys),
     size:rules.length,termCount:terms.size,sizes,rules:Object.freeze(rules)});
 }
+
+// Port types remain known after a method has been removed. This exposes
+// neither an implementation nor a fact about its applicability.
+export function signature(id){
+  const form=authorized.get(id);
+  if(!form)throw Error('Unknown signature');
+  return {inputs:form.roles.map(t=>t.type),output:form.effect.type};
+}
+
+export function restrictAtlas(ids){
+  if(!Array.isArray(ids)||ids.length>inventory.length||new Set(ids).size!==ids.length)
+    throw Error('Invalid repertoire');
+  const kept=new Set(ids);
+  const selected=inventory.filter(t=>kept.has(t.id));
+  if(selected.length!==ids.length)throw Error('Unknown rule in repertoire');
+  return compileAtlas(selected);
+}

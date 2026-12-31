@@ -20,6 +20,7 @@ export function account(atlas, options = {}, profile) {
         answer,
         used,
         trace,
+        absent,
         premises,
         cost: paid
       } = assemble(atlas, profile, term, values, {
@@ -36,6 +37,7 @@ export function account(atlas, options = {}, profile) {
         reason: answer.reason,
         used,
         trace,
+        ...(absent.length&&{absent}),
         premises,
         branches: paid.branches,
         value: answer.value,

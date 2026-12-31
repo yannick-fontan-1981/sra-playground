@@ -222,12 +222,25 @@ function compact(row,r){
     choices:digest(tokens),review:digest(review),traces,steps};
 }
 
+// Pure examiner-side remapping. Preserve the occasions including abstentions.
+// The learner never reads the dictionary or the file containing it.
+export function packRequests(requests){
+  const ids=new Map(),definitions=[],calls=[];
+  for(const {order,...item}of requests){
+    const entry=JSON.stringify(item);
+    if(!ids.has(entry)){ids.set(entry,ids.size);definitions.push(JSON.parse(entry))}
+    calls.push([order,ids.get(entry)]);
+  }
+  return {definitions,calls};
+}
+
 export async function examine(code,key,view='native'){
   assert(commonPlaces.includes(code)&&Object.hasOwn(policies,key)&&views.includes(view));
   let reader;
   const options={...base,...policies[key]};
   const row=await play(code,{mode:'solo',view,factory:()=>reader=createLearner(options)});
-  const data=compact(row,reader.report());
+  const report=reader.report(),data=compact(row,report);
+  if(report.requests)data.audit=packRequests(report.requests);
   const config={key,optionsHash:digest(options),allowed:game.get(code).budgets,
     seed:baseline.find(x=>x.code===code).seed};
   assert.equal(data.seed,config.seed);
@@ -235,9 +248,9 @@ export async function examine(code,key,view='native'){
   return {...data,config};
 }
 
-function runCase(code,key,view,output){
+function runCase(code,key,view,output,runner){
   assert(!existsSync(output));
-  execFileSync(process.execPath,['--max-old-space-size=2048',fileURLToPath(import.meta.url),
+  execFileSync(process.execPath,['--max-old-space-size=2048',runner,
     'once',code,key,view,output],{timeout:600000,stdio:['ignore','pipe','inherit']});
 }
 export function catalog(set) {
@@ -260,7 +273,7 @@ export function catalog(set) {
 }
 export const sourceRevision=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 
-export function sweep(root,set,arms,part=0,total=1){
+export function sweep(root,set,arms,part=0,total=1,runner=fileURLToPath(import.meta.url)){
   const cases=catalog(set);
   assert(Number.isInteger(total)&&total>0&&Number.isInteger(part)&&part>=0&&part<total);
   const source=sourceRevision();
@@ -270,7 +283,7 @@ export function sweep(root,set,arms,part=0,total=1){
     for(const i of indices){
       const {code,view}=cases[i];
       const target=join(root,key,code+'-'+view+'.json.gz');
-      if(!existsSync(target))runCase(code,key,view,target);
+      if(!existsSync(target))runCase(code,key,view,target,runner);
       const t=read(target);
       assert.equal(t.source,source);
       assert.equal(t.code,code);

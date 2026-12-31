@@ -2,6 +2,7 @@
 // A wire changes the representation of a value in a stated frame. Charge
 // it as a branch and identify it separately from the methods in the proof.
 import { query } from './resolve.mjs';
+import { signature } from './catalogue.mjs';
 import { normalize } from './contracts.mjs';
 
 const cache = new WeakMap();
@@ -37,7 +38,7 @@ function views(atlas) {
   if (cache.has(atlas)) return cache.get(atlas);
   const byEffect = new Map(),
     types = new Map(),
-    methods = new Map();
+    methods = new Map(),omitted = new Map();
   function port(k, type) {
     if (!type || (types.has(k) && types.get(k) !== type)) throw Error('Local term mismatch ' + k);
     types.set(k, type);
@@ -53,7 +54,13 @@ function views(atlas) {
   }
   function bind(name, inputs, output) {
     const f = atlas.find('id', name)[0];
-    if (!f) throw Error('Unknown rule ' + name);
+    if (!f) {
+      const spec=signature(name);
+      omitted.set(output,name);
+      port(output,spec.output);
+      inputs.split(' ').forEach((s,i)=>port(s,spec.inputs[i]));
+      return;
+    }
     add({ ...f, inputs: inputs.split(' '), output });
   }
   bind('world.network.quotient', 'cell.links cell.bank', 'bank.links');
@@ -98,13 +105,13 @@ function views(atlas) {
       return Array.from(methods.values()).filter((x) => (k === 'id' ? x.id === v : x.output === v));
     }
   };
-  const result = { catalogue, methods };
+  const result = { catalogue, methods, omitted };
   cache.set(atlas, result);
   return result;
 }
 
 export function assemble(atlas, profile, term, values, options) {
-  const { catalogue, methods } = views(atlas),
+  const { catalogue, methods, omitted } = views(atlas),
     scope = scopes[term];
   const observations = new Map();
   let ticket = 0;
@@ -138,6 +145,7 @@ export function assemble(atlas, profile, term, values, options) {
   const used = trace.flatMap((t) => (t.status === 'found' && !t.via.startsWith('wire.') ? [t.via] : []));
   return {
     answer: { ...a, carry },
+    absent:q.proof.flatMap(t=>t.status==='missing'&&omitted.has(t.term)?[omitted.get(t.term)]:[]),
     used,
     trace,
     premises: q.dependencies.filter((k) => observations.has(k)),

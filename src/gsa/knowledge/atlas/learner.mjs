@@ -9,7 +9,7 @@ import { revalidate } from './commitments.mjs';
 import { scan } from '../../factors/scene.mjs';
 import { commandOf, publicOperation } from '../../factors/role-dynamics.mjs';
 import { identify } from '../../factors/processes.mjs';
-import { compileAtlas, record } from './catalogue.mjs';
+import { compileAtlas, record, restrictAtlas } from './catalogue.mjs';
 import { account } from './consult.mjs';
 import { directAccount } from './direct.mjs';
 import { parseWorld, profiles, purposes, discrepancy } from './habitat.mjs';
@@ -33,7 +33,7 @@ import { AccessWindows } from './access-window.mjs';
 import { updateVisits } from './function-duration.mjs';
 import { currentEvidence, layeredEvidence, reasonToTest } from './project-evidence.mjs';
 
-const atlas = compileAtlas();
+const fullAtlas = compileAtlas();
 function sameImage(a, b) {
   if (a?.length !== b.length) return false;
   for (let i = 0; i < b.length; i++) {
@@ -201,11 +201,22 @@ const booleanOptions = [
   'projectFunctions',
   'givenRequirements'
 ];
-const knownParents = new Set(atlas.parents.classes.map((c) => c.id));
+const knownParents = new Set(fullAtlas.parents.classes.map((c) => c.id));
 
 export function createLearner(options = {}) {
-  record(options, [], ['withdraw', 'without', 'limit', 'contactSearch', 'detach', ...booleanOptions]);
+  record(options, [], ['withdraw', 'without', 'limit', 'contactSearch', 'detach', 'repertoire', 'recordRequests', ...booleanOptions]);
   const settings = structuredClone(options);
+  if(settings.direct&&settings.repertoire!==undefined)
+    throw Error('A direct control cannot use an atlas subset');
+  const atlas=settings.repertoire===undefined?fullAtlas:restrictAtlas(settings.repertoire);
+  if(settings.recordRequests!==undefined&&typeof settings.recordRequests!=='boolean')
+    throw Error('Invalid request audit');
+  const requests=settings.recordRequests?[]:undefined;
+  let stageName;
+  // Only the catalogue contains the selected rules. No subsets or audit
+  // labels are passed into the representation, search or arbitration.
+  delete settings.repertoire;
+  delete settings.recordRequests;
   if(settings.reviewOrdering&&!settings.supplyAccess||
     (settings.commonEffect||settings.fixedFeatures||settings.noOutlets||settings.noInstallation||settings.mixStocks||settings.sameDistance||
       settings.singleFacts||settings.keepScore||settings.noDirection||settings.keepLaw||
@@ -384,6 +395,21 @@ export function createLearner(options = {}) {
         );
     const consult = ledger.ask;
     ledger.ask = (...args) => measured('consultation', () => consult(...args));
+    if(requests){
+      const find=ledger.lookup,ask=ledger.ask;
+      ledger.lookup=(output,inputs)=>{
+        const answer=find(output,inputs);
+        requests.push({order:diagnostics.length,kind:'lookup',stage:stageName,output,inputs:inputs.slice(),term:answer?.output});
+        return answer;
+      };
+      ledger.ask=(...args)=>{
+        const answer=ask(...args);
+        const {source,term,status,reason,used,branches,absent}=ledger.records.at(-1);
+        requests.push({order:diagnostics.length,kind:'question',stage:stageName,source,term,status,
+          reason,used,branches,absent});
+        return answer;
+      };
+    }
     if (settings.silhouettes && !m && !layer)
       layer = combineLayers(image, menu, ledger, (body) => measured('sensors', body), settings);
     if (layer) {
@@ -728,6 +754,7 @@ export function createLearner(options = {}) {
     return { command: commandOf(m.g, m.state, op), terminal, proof };
   }
   function consider(input) {
+    if(requests)stageName='consider';
     record(input, ['frame', 'menu', 'remaining']);
     if (clock || !Number.isSafeInteger(input.remaining) || input.remaining < 1)
       throw Error('Out of order consideration or invalid remaining budget');
@@ -762,6 +789,7 @@ export function createLearner(options = {}) {
     return proposed;
   }
   function commit(input) {
+    if(requests)stageName='commit';
     record(input, ['command']);
     if (!clock || pending) throw Error('Unpaired command');
     const projection = stage(() =>
@@ -1054,6 +1082,7 @@ export function createLearner(options = {}) {
     return { ...result, continued: progress, resume, aligned };
   }
   function receive(input) {
+    if(requests)stageName='receive';
     record(input, ['credit'], ['frame', 'menu']);
     if (!pending || typeof input.credit !== 'boolean' || (!input.credit && !input.frame))
       throw Error('Unpaired observation');
@@ -1084,6 +1113,7 @@ export function createLearner(options = {}) {
       turn,
       budget,
       diagnostics,
+      ...(requests&&{requests}),
       latest: ledger?.records,
       ...(settings.effectAccess && {effects}),
       ...(layer
