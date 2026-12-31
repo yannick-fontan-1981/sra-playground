@@ -20525,3 +20525,7 @@ Geler quinze bras avec le même public B et les mêmes limites. Comparer à U700
 ### U702b · Six interventions où les seuils prédisent des résultats différents
 
 [Préfixes B](evidence/U702b-receiver.json.gz). 181 accords sur 183 propositions, 165 mouvements vérifiés sur 167. 38 pronostics de condition, tous sur CAVA. Six expériences réellement distinctives et deux premiers changements du signe, aux commandes 14 et 59. La commande 59 appartient à un niveau exposé par le témoin, inaccessible au lecteur seul.
+
+### U702c · Le détour anticipé gagne un niveau déjà connu, la marque n’en est pas la seule explication
+
+[Bilan](U702-conditions.md) · [Départs libres](evidence/U702c-receiver.json.gz). 2 206 gestes rejoués, 15 conditions. Sur B le lecteur passe de 13 à 14 niveaux, toujours deux jeux. Aucun recul dans le traitement complet. Il franchit le deuxième niveau de CAVA en 12 commandes. Le premier geste devient (51,31). Le calcul direct et la visite de toutes les marques distinctives reproduisent les mêmes choix. La sélection par marque commune évite du travail face à cette dernière mais un ordre simple sur les mêmes membres suffit. Les bordures admises comme marques font perdre quatre niveaux sur ZIPP. Attendre le refus de CAVA laisse 13 commandes pour une continuation de 15 au minimum. Éprouver la reprise après restauration facturée sans nouvelle réserve de calcul.
