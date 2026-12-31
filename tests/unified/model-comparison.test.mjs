@@ -102,3 +102,12 @@ test('Masked evaluation records two real displacements and zero change in score'
   assert(v.replay.length);
   verifyAdvice(v.modelAdvice,v.totals.gestures,v.totals.won);
 });
+
+test('The new observer and the no-retention control leave every intact act, decision and question unchanged',()=>{
+  const x=archive('U667v');
+  assert.deepEqual(x.runs.map(t=>[t.won,t.gestures]),Array(4).fill([80,4231]));
+  assert(x.pairs.every(p=>!(p.changes.length+p.decisions.length+p.questions.length+p.physical.length)));
+  const summaries=x.runs.slice(1).map(({counts:c})=>[c.observations,c.absent,c.limited,c.offers,c.complete,c.issued]);
+  assert.deepEqual(summaries,[[4231,54,2358,1289,1169,0],[4231,5,2368,1380,1213,0],
+    [4231,491,3388,260,174,0]]);
+});

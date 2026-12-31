@@ -19617,3 +19617,17 @@ Le relevé couvre aussi les demandes sans proposition. En présence des 35 forme
 **Contribution.** Interaction +1 niveau sur SS06. Chaque chemin de remplacement retrouve les dix empreintes. Deux combinaisons sans opérateur commun retrouvent les 100 empreintes transformées, 461/800 au lieu de 298 après privation, 38/100 jeux au lieu de 10. Les calculs de contrôle indépendants réénumèrent les paires et démentis mesurables, avec un test qui falsifie volontairement une réponse archivée. Les 2 712 démentis natifs sont des lignes incompatibles avec une mesure, répétitions comprises.
 
 **Coût et limites.** 1 038 compositions en trois opérations, 3 114 branches et 41 512 contrôles supplémentaires imputés à la recherche de relations. Sept demandes sans budget sur SS18, zéro changement de geste par rapport au témoin complet. Sommet de 31 branches contre 29. CPU 57,05 s avec reconstruction et relevé, 53,77 s avec les producteurs usuels et relevé, 52,24 s en direct sans relevé, sous charge non équilibrée. Même simulation, 500 040 développements et 3 218 430 transitions. La réparation restaure les résultats initiaux. Aucune supériorité sur le direct ni gain indépendant. [U667](https://github.com/yannick-fontan-1981/sra-playground/commit/b6f062ff670892bf56437295fe1063c23c123573) teste maintenant les droits du lecteur dans le pilote séparément.
+
+### U667v · De l'observation à la mobilisation
+
+[Gel des politiques et des droits](https://github.com/yannick-fontan-1981/sra-playground/commit/b6f062ff670892bf56437295fe1063c23c123573) · [Contrôle passif](evidence/U667v-model.json.gz) · [Protocole](U649-protocole.md). Le pilote intact réalise les dix jeux et 80 niveaux en 4 231 gestes dans les quatre conditions. 16 924 commandes rejouées. Les six comparaisons conservent toutes les décisions, questions, gestes et empreintes physiques, y compris par rapport au pilote sans lecteur. Les coûts du lecteur s'ajoutent à ceux du pilote.
+
+| Observation | Scènes non reconnues | Limites de calcul | But sans plan | Autres abstentions | Offres | Projections complètes | Développements | Transitions |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Ancien lecteur | 54 | 2 358 | 357 | 173 | 1 289 | 1 169 | 1 766 569 | 12 233 456 |
+| Nouveau lecteur | 5 | 2 368 | 305 | 173 | 1 380 | 1 213 | 1 713 673 | 11 608 261 |
+| Nouveau, sans conservation | 491 | 3 388 | 92 | 0 | 260 | 174 | 1 898 869 | 12 686 955 |
+
+L'oubli porte sur les relations révisées et les projets du lecteur, ainsi que sur les appuis de son arbitre. Les dépenses restent décomptées. La différence de 1 120 propositions ne mesure ni 1 120 apprentissages ni un gain de résolution. Même dénominateur de 4 231 observations pour les trois versions. La réduction de 54 à 5 ne porte pas sur les 8 163 scènes non reconnues du panel masqué. Les CPU totaux du pilote sont respectivement de 893,25 s sans lecteur, 612,03 s avec l'ancien, 617,53 s avec le nouveau et 758,58 s avec oubli. Charge concurrente variable, aucune conclusion de vitesse.
+
+**Suite.** Comparer les droits d'intervention à privation égale, puis vérifier l'arbitrage sur le pilote intact avant qualification. L'observation passive seule ne donne aucun droit d'agir.
