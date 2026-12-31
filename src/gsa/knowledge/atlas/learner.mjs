@@ -10,6 +10,7 @@ import { compileAtlas, record } from './catalogue.mjs';
 import { account } from './consult.mjs';
 import { directAccount } from './direct.mjs';
 import { parseWorld, profiles, purposes, discrepancy } from './habitat.mjs';
+import { selectionQuestion, prepareSelection, reviseSelection } from './role-experiment.mjs';
 import { initialEffort, stateKey, compose, unresolved, diversify, experiment } from './projects.mjs';
 import { terms, phased } from './turnstile.mjs';
 import { anticipate, absorb } from './learning.mjs';
@@ -85,6 +86,8 @@ const booleanOptions = [
   'conserveEffort',
   'publishInquiry',
   'groundInquiry',
+  'exploreRoles',
+  'weighDoubt',
   'functional',
   'recoverFunctions',
   'projectFunctions',
@@ -154,10 +157,11 @@ export function createLearner(options = {}) {
   account(atlas, config); // validate the removals before the first observation
   let imageMenu, m, frameSeen, image, trail, goal, plan, ledger, pending, suggestion, clock, reason;
   let memory, seen, refuted, learned, resume, budget, turn;
-  let memo, layer;
+  let memo, layer, roleCells, testedRoles;
   const windows = settings.exportAccess && new AccessWindows({direct:settings.direct,limit});
   const diagnostics = []; // Output only. No decision reads the measurements.
   function renew() {
+    roleCells = undefined;
     imageMenu = m = layer = frameSeen = image = plan = goal = undefined;
     memo = settings.carryProof ? {} : undefined;
     memory = new Set();
@@ -170,6 +174,7 @@ export function createLearner(options = {}) {
     if (windows) windows.boundary();
     renew();
     turn = 0;
+    testedRoles = new Set();
     if (!settings.conserveEffort || !change?.host || !budget) budget = initialEffort();
     pending = suggestion = reason = ledger = clock = undefined;
   }
@@ -292,6 +297,17 @@ export function createLearner(options = {}) {
           const arranged = phased(m, menu, remaining, budget, proposal, settings, avoid);
           if (arranged) return arranged;
         }
+        // If the live joint dynamics no longer fit the remaining searches,
+        // a safe separating command can be cheaper than planning once per
+        // assignment. Do not replace an already affordable complete plan.
+        if (settings.weighDoubt && !open.length && !settings.noProbe && budget.walks &&
+            budget.search && budget.edges && ledger.cost.branches+5<=limit) {
+          const assignments = m.live.reduce((v,row)=>v*row.length,1);
+          if (assignments>budget.walks) {
+            const probe = inquiry(m, menu, avoid, remaining, ledger, budget);
+            if (probe) return {...probe, pressure:{assignments,walks:budget.walks}};
+          }
+        }
         return compose(m, beliefs, remaining, menu, avoid, budget, settings);
       });
       clock.search -= clock.consultation - before;
@@ -308,6 +324,20 @@ export function createLearner(options = {}) {
       );
     if (!legal(plan)) return abstain('unavailable-or-repeated');
     if (!finance(ledger, plan, remaining)) return abstain('unfunded');
+    if (settings.exploreRoles && !continuing) {
+      const cells = roleCells ?? m.g.cells;
+      const role = selectionQuestion(m, cells, open, goal, plan, menu, remaining,
+        ledger, testedRoles, budget, limit);
+      if (role) {
+        suggestion = { role, cells, open };
+        plan = undefined;
+        return {command:role.command, terminal:false, proof:{
+          at:turn, gap, goals:hypotheses, open, continuing:false,
+          project:{intent:'identify', length:1, role},
+          calculations:ledger.records.slice(),cost:{...ledger.cost},remaining,effort:{...budget}
+        }};
+      }
+    }
     const op = plan.path[0],
       f = forecast(op);
     const expected = anticipate(m, f, open);
@@ -349,6 +379,7 @@ export function createLearner(options = {}) {
         ...(plan.phases && !continuing && { phases: plan.phases }),
         ...(plan.enlisted && { enlisted: plan.enlisted, investigation: plan.investigation }),
         ...(plan.assigned && { assigned: plan.assigned }),
+        ...(plan.pressure && {pressure:plan.pressure}),
         tests: plan.tests,
         intermediate: plan.intermediate,
         priority: plan.priority,
@@ -425,6 +456,14 @@ export function createLearner(options = {}) {
           });
         }
         if (!m) return { at: turn, reason };
+        const role = suggestion?.role;
+        if (role && command.d === role.command.d && command.p?.length === 2 &&
+            command.p.every((v,i)=>v===role.command.p[i])) {
+          pending.aligned = true;
+          pending.selection = prepareSelection(m, suggestion.cells, role);
+          testedRoles.add(role.site);
+          return plain({at:turn, aligned:true, role});
+        }
         const op = publicOperation(m.g, m.state, command);
         if (op == null) return { at: turn, reason: 'unmodeled-command' };
         pending.aligned = op === suggestion?.op;
@@ -483,6 +522,26 @@ export function createLearner(options = {}) {
     const { command, expected, aligned } = pending;
     if (credit) return { status: 'credit', predicted: expected?.terminal, goal: goal?.role };
     const current = read(frame);
+    if (pending.selection) {
+      const result = measured('sensors', () =>
+        reviseSelection(m, pending.selection, current, image.rows, ledger));
+      if (!result) {
+        renew();
+        image = current;
+        frameSeen = image.rows;
+        return {status:'unresolved-role',aligned:true};
+      }
+      if (result.model !== m) {
+        // Local identifiers of conditions and participants may have changed.
+        // Retain budgets, tested marks and the inherited laws kept by the rival.
+        renew();
+        m = result.model;
+      }
+      roleCells = result.cells;
+      image = current;
+      frameSeen = image.rows;
+      return result.receipt;
+    }
     const observation = m && measured('sensors', () => m.read(current, command.p ? image.rows : undefined));
     if (!observation || !expected) {
       const status = observation ? 'unmodeled-command' : 'unreadable';
@@ -491,6 +550,7 @@ export function createLearner(options = {}) {
       frameSeen = image.rows;
       return { status };
     }
+    if (settings.exploreRoles) roleCells = observation.map?.cells;
     const key = stateKey(m),
       op = expected.preview.op;
     if (!seen.has(key)) seen.set(key, new Set());

@@ -91,6 +91,15 @@ function calculate(term, v) {
       const stride = gcd(Math.abs(dy), Math.abs(dx));
       return [dx / stride, dy / stride];
     }
+    case 'reasoning.analogy.agreement': {
+      const rows = v[term+'#matrices'];
+      if (rows.length>80 || rows.some(r=>r.length!==rows[0].length)) return;
+      const pairs=[];
+      for (let i=0;i<rows.length;i++) for (let j=i+1;j<rows.length;j++) {
+        if (rows[i].every((a,k)=>rows[i].indexOf(a)===rows[j].indexOf(rows[j][k]))) pairs.push([i,j]);
+      }
+      return pairs;
+    }
     case 'world.symmetry.colorRenaming': {
       const from = v[term + '#source'],
         to = v[term + '#target'];
