@@ -37,6 +37,8 @@ function describe(row){
   const t=score([row]);
   return {proof:row.proof,count:row.steps.length,won:row.won,cost:row.cost,opening:row.opening,
     searched:t.pursued,restorations:t.returns??0,recognized:t.identified,finishedByPlan:t.settled,
+    recalled:row.decisions.filter(d=>d.before.candidate.proof?.recall?.accepted).length,
+    rescinded:row.decisions.filter(d=>d.replyA?.analogy?.revoked).length,
     cpuUs:t.cpuUs,stopped:row.stopped};
 }
 export async function review(views,control,active,roster=motionCohort()){
@@ -58,15 +60,17 @@ export async function review(views,control,active,roster=motionCohort()){
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [target,key,...settings]=process.argv.slice(2);
-  const {exclusive,open}=studies.coexistence;
-  if(key==='join'){
+  const inherited=key==='precedent'||key==='merge';
+  const {exclusive,open}=inherited?
+    {exclusive:studies.precedent.fresh,open:studies.precedent.mechanism}:studies.coexistence;
+  if(key==='join'||key==='merge'){
     const records=settings.flatMap(k=>read(k));
     const result=compareVision(records);
     save(target,{scope:'Transformed development members with known outcomes, new episodes. Not unseen games.',
       records,control:exclusive,active:open,result});
     console.log(result.all);
   }else{
-    assert.equal(key,'test');
+    assert(key==='test'||key==='precedent');
     const records=await review(settings,exclusive,open);
     save(target,records);
   }

@@ -9,6 +9,7 @@ import {tiles} from './tiling.mjs';
 import {ContactHistory} from './contact-history.mjs';
 import {requestRestoration,keepTicket,reinstate} from './recover-arrangement.mjs';
 import {MotionAccounts} from './motion-accounts.mjs';
+import {rememberArrangement,rebindArrangement,inspectAnalogy} from './contact-analogy.mjs';
 import {ContactIntentions} from './inferred-arrangements.mjs';
 import {chooseExperiment,chooseProbe,discoveryBounds,trialKey} from './contact-opportunity.mjs';
 
@@ -35,6 +36,9 @@ export class ContactWorld{
   }
   boundary({host}={}){
     this.resume=host&&keepTicket(this,host);
+    this.lesson=host?undefined:this.nextLesson;
+    this.nextLesson=undefined;
+    if(!this.resume)this.loan=undefined;
     this.returns=0;this.restored=new Set();this.opening=this.ticket=undefined;
     this.detector=new MotionView();this.history=new ContactHistory();
     this.accounts=new MotionAccounts();this.aims=new ContactIntentions(this.options);
@@ -44,12 +48,25 @@ export class ContactWorld{
     this.frame=this.pending=this.marks=this.previous=this.inquiry=undefined;
     this.taken=new Map();this.last=undefined;
   }
-  consider({frame,menu,remaining}){
+  consider(input){
+    if(!this.options.inherit)return this.propose(input);
+    this.recall=undefined;
+    const proposal=this.propose(input);
+    if(proposal&&this.recall)proposal.proof.recall=this.recall;
+    return proposal;
+  }
+  propose({frame,menu,remaining}){
     if(!this.detector.menu)this.detector.eligible(menu);
     this.frame={frame,menu};this.inquiry=undefined;
     if(!this.detector.menu||!menu.some(move))return;
     const scene=scan(frame);this.frame.scene=scene;
     const resumed=reinstate(this,scene);
+    if(resumed&&!resumed.match)this.loan=undefined;
+    if(this.lesson){
+      this.recall=rebindArrangement(this,scene,this.lesson);
+      if(this.recall.accepted)this.loan=this.recall;
+      this.lesson=undefined;
+    }
     this.opening??=scene;
     this.ticket=undefined;
     const marks=this.marks;
@@ -119,7 +136,42 @@ export class ContactWorld{
     }
     return {status:read.step?'moved':read.still?'stationary':'reassigned',report};
   }
-  receive({credit,frame}){
+  receive(packet){
+    if(!this.options.inherit)return this.observe(packet);
+    const prior=this.pending;
+    if(packet.credit)this.nextLesson=rememberArrangement(this.marks,prior.intent,this.grounds);
+    const reply=this.observe(packet);
+    if(packet.credit){
+      if(this.nextLesson)reply.stored=true;
+      return reply;
+    }
+    const check=inspectAnalogy(this.loan,prior,reply);
+    if(!check)return reply;
+    const answered=check==='verified bearer'||check==='consistent displacement';
+    const revoked=!answered&&!this.options.keepMismatch;
+    if(revoked)this.dropLoan(prior,packet);
+    if(revoked||answered)this.loan=undefined;
+    return {...reply,analogy:{check,revoked}};
+  }
+  // Drop provisional bindings only. Keep the paid budget, opening,
+  // prior returns and search consumed by the proposal. The last sample
+  // can be read again by the ordinary discovery process.
+  dropLoan(prior,packet){
+    const remaining=this.aims.remaining;
+    this.aims=new ContactIntentions(this.options);this.aims.remaining=remaining;
+    this.history=new ContactHistory();this.grounds=this.history.known;
+    this.accounts=new MotionAccounts();this.marks=this.ticket=undefined;
+    this.knownAt.clear();this.tested.clear();this.unavailable.clear();this.denied.clear();
+    this.taken.clear();
+    const d=prior.command.d;
+    if(move(d)&&prior.scene){
+      this.tests++;this.trials.set(d,(this.trials.get(d)??0)+1);
+      const n=scan(packet.frame);
+      this.last=d;this.samples=[{s:prior.scene,n,d}];
+      this.marks=locate(prior.scene,n,prior.command,this.detector);
+    }
+  }
+  observe({credit,frame}){
     const {scene,command:c,map,trial,questions,intent}=this.pending;
     this.pending=this.frame=this.inquiry=undefined;
     if(credit)return {status:'credit',...intent&&{outcome:this.aims.close(undefined,undefined,intent,true)}};

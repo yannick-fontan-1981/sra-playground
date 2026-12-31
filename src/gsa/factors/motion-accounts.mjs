@@ -73,7 +73,7 @@ export function projectAccount(m,subject,places,trial){
     const moved=places.map(x=>at(x,u));
     return moved.every(t=>m.at(t))?footprint(moved):now;
   };
-  return {stationary:now,drift:travel(subject.delta),parallel:travel(offset(subject.relative,v)),
+  return {stationary:now,...subject.delta&&{drift:travel(subject.delta)},parallel:travel(offset(subject.relative,v)),
     contingent:impact(false),chain:impact(true)};
 }
 function records(subject){
@@ -88,7 +88,7 @@ export function envision(m,subject,trial){
   const places=locations(m,subject);
   if(!places||holds(places,trial.p))return;
   const predictions=projectAccount(m,subject,places,trial);
-  const active=records(subject);
+  const active=records(subject).filter(k=>Object.hasOwn(predictions,k));
   const votes=one(predictions,active);
   return {id:subject.id,active,predictions,votes};
 }

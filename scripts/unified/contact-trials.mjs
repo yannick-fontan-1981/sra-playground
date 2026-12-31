@@ -21,6 +21,11 @@ export const studies={
   knowledge:{erase:{restore:true,erase:true},unique:{restore:true,unique:true},recover:{restore:true}},
   coexistence:{exclusive:{restore:true},marked:{restore:true,coexist:'marked'},open:{restore:true,coexist:true}},
   factor:{coexist:{coexist:true},unique:{restore:true,coexist:true,unique:true},open:{restore:true,coexist:true}},
+  precedent:{fresh:{restore:true,coexist:true},perception:{restore:true,coexist:true,inherit:'perception'},
+    mechanism:{restore:true,coexist:true,inherit:'mechanism'},preference:{restore:true,coexist:true,inherit:'preference'}},
+  retention:{same:{restore:true,coexist:true,inherit:'preference',fixedScale:true},
+    hold:{restore:true,coexist:true,inherit:'preference',keepMismatch:true},
+    revise:{restore:true,coexist:true,inherit:'preference'}},
   alternatives:{unique:{unique:true},assume:{uncritical:true},forget:{retain:false},
     immediate:{noContrast:true,noInference:true}}
 };
