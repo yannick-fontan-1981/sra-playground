@@ -255,7 +255,8 @@ export function development(){
     ['U657','retained','extent','Obstacles liés'],
     ['U658','banking','retained','Appuis consommés'],
     ['U659','rebound','banking','Rôles et accès révisés'],
-    ['U661','revisedOrder','rebound','Superpositions et transmission']
+    ['U661','revisedOrder','rebound','Superpositions et transmission'],
+    ['U662','projectedSigns','revisedOrder','Objets et projections']
   ];
   const lines=[];
   for(const [id,arm,ref,label]of publications){

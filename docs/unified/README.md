@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Dernière évaluation vérifiée U644z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
-**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 48 niveaux sur 80 entre U654 et U661. 4 jeux terminés sur les dix départs ouverts. Gains nets sur les départs connus, SS10 +3 et SS09 +2 et SS03 +1.
+**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 49 niveaux sur 80 entre U654 et U662. 4 jeux terminés sur les dix départs ouverts. Gains nets sur les départs connus, SS10 +3 et SS09 +2 et SS03 +1 et SS06 +1.
 
 | Lecteur isolé | Niveaux natifs | Gains / pertes | Gestes | Développements | Transformations |
 |---|---:|---:|---:|---:|---:|
@@ -19,6 +19,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U658](evidence/U658b-projects.json.gz) · Appuis consommés | 46/80 | 1 / 0 | 2 191 | 433 451 | [435/800](evidence/U658d-projects.json.gz) |
 | [U659](evidence/U659b-projects.json.gz) · Rôles et accès révisés | 47/80 | 1 / 0 | 2 237 | 434 829 | [438/800](evidence/U659d-projects.json.gz) |
 | [U661](evidence/U661b-projects.json.gz) · Superpositions et transmission | 48/80 | 1 / 0 | 2 381 | 468 751 | [446/800](evidence/U661d-projects.json.gz) |
+| [U662](evidence/U662b-projects.json.gz) · Objets et projections | 49/80 | 1 / 0 | 2 402 | 470 326 | [449/800](evidence/U662d-projects.json.gz) |
 
 Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Ces contrôles précèdent les modifications du lecteur. Une présentation transformée reste une variante du même jeu.
 
@@ -19466,3 +19467,32 @@ Aucune perte par niveau sur les 110 départs. Le calcul direct à mêmes hypoth�
 **Prochaine réfutation.** Un signe supplémentaire pourrait être une projection d'un occupant existant. La règle qui ajoute les charges deviendrait dangereuse si elle confond une image avec un moyen matériel supplémentaire. Voir le [protocole de révision](U649-protocole.md) et l'[inventaire](U649-inventaire.md).
 
 **Reproduction.** Procédure U655, politique `waves.revision`, ensembles `native`, `revision`, `extended`. Comparer avec `node scripts/unified/reconstruction-series.mjs revision <U661> <ensemble> <sortie-neuve.json.gz> <U659>`. Vérifier par `node --test tests/knowledge/atlas/surface-revision.test.mjs tests/unified/activation-series.test.mjs`. [Départs natifs](evidence/U661b-projects.json.gz) · [Interventions et prévisions](evidence/U661c-projects.json.gz) · [Transformations](evidence/U661d-projects.json.gz).
+
+### U662 · Distinguer un objet d'une manifestation de sa position
+
+[Gel du lecteur](https://github.com/yannick-fontan-1981/sra-playground/commit/825c0920c561a270bf536f91fe67107458bcc453) sur les mêmes dix ouvertures, sans mémoire entre niveaux. Les deux problèmes étudiés sont la direction d'une relation d'image et l'échec du découpage de la scène.
+
+**Origine de la question.** Sur SS06 au deuxième départ, deux motifs peuvent occuper le rôle d'une charge. Ils coïncident avec les images réciproques de deux positions par rapport à une diagonale. L'ancien lecteur attribuait le rôle à la première interprétation retenue par le capteur. U662 conserve un concurrent en partant de la même image, avec les mêmes acteurs, destinations et relations de contrôle. Le concurrent simule uniquement le geste retenu, avec débit de ses projections. Les deux interprétations rendent compte des quinze premiers gestes du niveau. L'épreuve utilise un déplacement du projet en cours, sans action réservée à la question.
+
+**Prévision avant le geste 49 depuis l'ouverture.** Le second modèle prévoit que le déplacement du participant vers 274 fera apparaître un signe au site 255 via 275. Les quatre extrémités de l'image publique, initialement de valeur 9, doivent prendre la valeur 1 avec un contraste intérieur ou périphérique. Les quatre mesures concordent. Le premier modèle voit une charge et un pont supplémentaires au même endroit, absents des effets prévus. Le concurrent prédit la position des deux acteurs et le maintien d'une seule charge à 105. Il est conservé. Les identifiants, les positions et les couleurs de ce constat proviennent du rejeu, hors des règles. Les quatre présentations gagnantes gardent chacune seize comparaisons antérieures au retour, dont quinze sans choix entre les lectures.
+
+**Première divergence.** Le geste 50 devient 3 au lieu de 2. Le lecteur reçoit le crédit au geste 71, après 38 commandes du deuxième niveau. Il retrouve aussi une grille à l'ouverture suivante en réexaminant l'origine sur les deux axes quand aucune lecture n'aboutit. La phase passe de (2, 0) à (2, 2) pour un pas de 3. Les centres, contours et autres indices de périodicité de `phaseSignals` existaient. Cette relecture permet trois actions puis la recherche s'épuise. Aucun crédit imputable à la seule correction du repère.
+
+**Attribution.** Sur SS06, SS08 et SS10 en onze présentations, 77/264 avec U661, 81 avec la concurrence seule, 77 avec le repère seul, 81 en les associant. Interaction nulle. Retirer le droit d'adopter la lecture mieux vérifiée ramène à 77. Exiger la prévision supplémentaire sur les pixels ou accepter la seule concordance du modèle concurrent donne ici les mêmes décisions. Essayer toutes les affectations au lieu de filtrer par réciprocité donne aussi 81. La réciprocité, le contrôle des pixels et l'accès par l'atlas ne portent donc aucun gain propre démontré. Un témoin très simple qui privilégie dès l'ouverture le motif dont le centre ne se confond pas avec les surfaces voisines gagne en 40 gestes au lieu de 38 sur ce niveau natif et fait **mieux sur les variantes** avec 82/264, dont une réussite de plus sous réflexion antidiagonale. La sélection avant observation et la conservation de plusieurs interprétations méritent un essai conjoint.
+
+| Mesure | U661 | U662 | Direct à hypothèses égales |
+|---|---:|---:|---:|
+| Niveaux natifs | 48/80 | 49/80 | 49/80 |
+| Gestes natifs | 2 381 | 2 402 | 2 402 |
+| Développements et transitions | 468 751 et 2 973 362 | 470 326 et 2 978 551 | 470 326 et 2 978 551 |
+| CPU natif en secondes | 47,138 | 45,610 | 44,466 |
+| Niveaux transformés | 446/800 | 449/800 | 449/800 |
+| Gestes transformés | 21 516 | 21 588 | 21 588 |
+| Développements et transitions | 4 145 283 et 26 033 122 | 4 274 787 et 26 881 302 | 4 274 787 et 26 881 302 |
+| CPU transformé en secondes | 477,357 | 510,301 | 431,609 |
+
+Aucune perte par niveau, mêmes quatre jeux terminés et 38/100 présentations transformées terminées. Sur les dix ouvertures, 55 épisodes, 2 408 occasions, huit épisodes à au moins une limite, maximum 29 branches. Temps total médian 4,61 ms, 95e centile 13,09 ms, maximum 814,64 ms. Hors perception et recherche, 95e centile 2,70 ms. Maximum mémoire 486 808 Kio. Les temps CPU varient avec les passages concurrents. Le calcul direct reproduit toutes les décisions. Les transformations, la géométrie de l'image et les circonstances où rouvrir l'origine sont fournies. La direction de la relation, les valeurs, les lois retenues et les prévisions sont construites en situation. Aucun départ indépendant ouvert, aucun changement de pilote.
+
+**Prochaine épreuve.** Une première route possible dans un modèle relâché suffit-elle à rendre le moyen envisagé obligatoire ? Le cas suivant met en concurrence des accès qui se ferment mutuellement et un support consommable.
+
+**Reproduction.** Procédure U655, `waves.signs` et ensembles `native`, `signs`, `extended`. Comparer avec `node scripts/unified/reconstruction-series.mjs signs <U662> <ensemble> <sortie-neuve.json.gz> <U661>`. Vérifier avec `node --test tests/knowledge/atlas/projected-signs.test.mjs tests/unified/activation-series.test.mjs`. [Natif](evidence/U662b-projects.json.gz) · [Retraits et prévisions](evidence/U662c-projects.json.gz) · [Transformations](evidence/U662d-projects.json.gz).

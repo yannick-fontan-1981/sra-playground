@@ -4,6 +4,7 @@ import {read,digest} from '../../scripts/unified/harness.mjs';
 import {verifyComparison} from '../../scripts/unified/project-comparison.mjs';
 
 const revisions={
+  U662:'825c0920c561a270bf536f91fe67107458bcc453',
   U661:'8cf8357377e3d1fba9404255bd93c1b9c122fe30',
   U659:'fe4acf18b7bfabbd83cc6db53f48cf08ece25ddd',
   U657:'691427ad768f233056ea1bf81bf1cc9cb88ae5e1',
@@ -257,5 +258,52 @@ test('U661 separates the new reading of persistent marks from a new ordering aft
         assert.deepEqual(predictions[0].positions,run[j+1].prior.priorPosition);
       }
     }
+  }
+});
+
+test('U662 tests a fresh projected mark on the common prefix and separates alignment from gain',()=>{
+  for(const [tag,won,actions,gain]of [['b',49,2402,1],['c',81,3651,4],['d',449,21588,3]]){
+    const {x,pair}=checked('U662'+tag,'revisedOrder','projectedSigns','directSigns');
+    const m=x.arms.projectedSigns.metrics;
+    assert.deepEqual([m.won,m.actions,pair('revisedOrder','projectedSigns').gained],[won,actions,gain]);
+    const changed=pair('revisedOrder','projectedSigns').differences.filter(t=>!t.equal);
+    assert(changed.every(t=>t.code==='SS06'));
+    assert(changed.filter(t=>t.delta).every(t=>t.first.at===50));
+    if(tag!=='c')continue;
+    const score=k=>x.arms[k].metrics.won;
+    for(const k of ['oldFrame','withoutPrediction','allAssignments'])assert.equal(score(k),81);
+    for(const k of ['frameOnly','ignoreImage'])assert.equal(score(k),77);
+    assert.equal(score('visibleCore'),82);
+    assert.equal(score('projectedSigns')-score('oldFrame')-score('frameOnly')+score('revisedOrder'),0);
+    assert(pair('projectedSigns','withoutPrediction').differences.every(t=>t.equal));
+    const wins=pair('projectedSigns','ignoreImage').differences.filter(t=>t.delta);
+    assert.equal(wins.length,4);
+    for(const event of wins){
+      const {samples}=x.details.find(t=>t.code===event.code&&t.view===event.view);
+      const pre=samples.filter(t=>t.prior.rivals);
+      assert.equal(pre.length,16);
+      assert(pre.slice(0,-1).every(t=>t.result.distinction.status==='retain'));
+      const contrast=pre.at(-1),diagnosis=contrast.result.distinction;
+      const {mark,live,material}=contrast.prior.rivals[0],after=diagnosis.outcomes[0];
+      assert.equal(diagnosis.status,'revised');
+      assert.equal(contrast.i+1,event.first.at);
+      assert.equal(diagnosis.selected,material);
+      assert.equal(mark.before.uniform,false);
+      assert.equal(mark.hue,diagnosis.primary);
+      assert.equal(after.check.site,mark.site);
+      assert(after.check.values.length===4&&after.check.values.every(v=>v===mark.hue));
+      assert(after.check.matches&&after.agrees&&!diagnosis.agrees);
+      assert.equal(live.length,1);
+      assert.deepEqual(live[0],after.reading);
+      assert(diagnosis.reading.crates.includes(mark.site));
+      assert(!after.reading.crates.includes(mark.site));
+      assert.deepEqual(diagnosis.reading.agents,after.reading.agents);
+      assert.equal(row(x,'projectedSigns',event.code,event.view).won,2);
+    }
+    const v=x.details.find(t=>t.code==='SS06'&&t.view==='native');
+    assert.deepEqual(row(x,'projectedSigns','SS06').cost,[33,38,3]);
+    const origin=v.samples.find(t=>t.i===72).prior.registration;
+    assert.deepEqual([origin.prior,origin.phase,origin.d],[[2,0],[2,2],3]);
+    assert.equal(v.samples.find(t=>t.i===71).result.status,'credit');
   }
 });
