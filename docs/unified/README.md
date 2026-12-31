@@ -19650,3 +19650,25 @@ Aucun crédit gagné ou perdu dans ces deux comparaisons. Six parcours transform
 **Exposition séparée.** Sur les 4 231 gestes imposés de U667b, la prédiction de l’action effective, fixée avant le retour, devient compatible avec 25 observations de plus, de 3 804 à 3 829. SS06 +4, SS07 +15, SS09 +6, aucune perte. Une des hypothèses peut suffire à ce décompte. Les propositions passent de 1 380 à 1 387, les accords avec la commande effective de 1 221 à 1 228. Ces nombres répondent à trois questions différentes. Le lecteur n’a choisi aucune commande de cet essai. Contrôles par `node --test tests/unified/terrain-exposure.test.mjs`.
 
 La question suivante porte sur la représentation de la dépense. Une lecture du sol plus compatible peut encourager un projet impossible si le raisonnement accorde à chaque participant la totalité du stock commun. Comparer les prix individuels à une borne sur l’union des installations et mesurer ce qui change en retirant cette relation. Aucun changement du pilote, du panel indépendant ou du témoin.
+
+### U669e · Une pénurie peut justifier une question sans justifier sa priorité
+
+[Source](https://github.com/yannick-fontan-1981/sra-playground/commit/14f5f30acc2b1eb3a9f731df0c0f3c1a6ee3107e) · [Protocole](U649-protocole.md) · [Dix départs](evidence/U669b-projects.json.gz) · [Cent transformations](evidence/U669d-projects.json.gz).
+
+La recherche de coût par graphe sort de son domaine sur deux grands découpages. Une interrogation par effet retrouve dans les 900 formes une opération déjà disponible sur grille. À celle-ci le code joint un raisonnement sur la distance entre les origines et celle entre les destinations. La différence des deux diamètres est une borne du stock requis sous hypothèse de déplacements continus avec installation permanente. Vérification indépendante par énumération sur les 61 056 configurations de deux paires de cases libres d’une grille 3 × 3 binaire. Les assises communes ne doivent être comptées qu’une fois. Les sauts et échanges peuvent invalider l’hypothèse de continuité.
+
+**Initiative observée.** Dans SS06 les deux prix individuels permettent un trajet au stock de trois. Le lecteur calcule des diamètres de quatre et zéro. Au geste 144 il essaie à gauche au lieu de descendre. Il cherche à changer une condition d’effet inconnu. Au 147ᵉ geste un obstacle se révèle. Au 149ᵉ un second lien apparaît, un réflecteur s’est déplacé et quatre lois sur cinq sont écartées pour un participant. L’effet exact n’était pas prédit. Le lecteur épuise ensuite sa recherche. Le calcul collectif modifie le moment de l’enquête, il ne suffit pas à gagner.
+
+| Politique de développement | Jeux | Niveaux | Gestes | Développements | Transitions débitées |
+|---|---:|---:|---:|---:|---:|
+| U668 | 4/10 | 51/80 | 2 482 | 536 153 | 3 471 157 |
+| Mesurer sans intervenir | 4/10 | 51/80 | 2 482 | 536 153 | 3 471 157 |
+| Enquête prioritaire, coût individuel | 3/10 | 43/80 | 2 128 | 527 213 | 3 429 021 |
+| Enquête prioritaire, borne collective | 3/10 | 43/80 | 2 107 | 532 960 | 3 469 322 |
+| Question transmise au calendrier antérieur | 3/10 | 50/80 | 2 411 | 531 266 | 3 477 118 |
+| U668 transformé | 38/100 | 461/800 | 22 076 | 4 741 860 | 30 341 817 |
+| Enquête prioritaire collective, transformé | 33/100 | 421/800 | 20 212 | 4 646 902 | 30 005 768 |
+
+Les deux priorités font perdre les huit niveaux de SS05 et les quarante niveaux de cinq transformations du même jeu, aucun gain ailleurs. Au premier geste le modèle commence une expérience. Un projet complet de 24 gestes était déjà accessible en 72 développements. Le calendrier antérieur le conserve, mais perd la fin de SS04 en laissant une seule recherche disponible après le test. La politique active est écartée. La réduction des gestes vient en partie des arrêts prématurés. Le direct retrouve les choix et révisions. Retirer la forme de grille restaure les trajectoires de U668. Maximum 30 branches sur 32. P95 natif hors capteurs et recherche 6,84 ms, direct 5,66 ms, sous charge parallèle. Tests par `node --test tests/knowledge/atlas/shared-span.test.mjs tests/unified/arrival-comparison.test.mjs`.
+
+L’enquête ne doit pas interrompre un projet qui peut déjà atteindre sa destination. U670 essaie une première projection puis une expérience si nécessaire, avec réserve de reprise. En cas d’épuisement, l’inversion du but porte aussi sur les lieux dont on pourrait repartir vers ce but. Essai croisé avec retrait des deux changements. Ces résultats portent sur le lecteur de développement isolé. Ni activation du pilote ni gain indépendant.
