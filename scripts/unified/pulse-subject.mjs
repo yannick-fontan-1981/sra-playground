@@ -12,6 +12,18 @@ export const arms=Object.freeze({
   observe:{simple:true,observe:true},relay:{simple:true,relay:true}
 });
 
+export const revisions=Object.freeze({
+  paired:{perLaw:true},
+  partial:{perLaw:true,split:true},
+  localException:{perLaw:true,split:true,remember:true},
+  probe:{reopen:true},
+  contextual:{perLaw:true,split:true,remember:true,reopen:true},
+  contextualDirect:{perLaw:true,split:true,remember:true,reopen:true,direct:true},
+  partialProbe:{perLaw:true,split:true,reopen:true},
+  coldProbe:{cold:true,reopen:true},
+  narrow:{tight:true,perLaw:true,split:true,remember:true,reopen:true}
+});
+
 function shuffled(memory){
   if(!memory)return;
   const map={compact:'elongated',elongated:'compact',own:'elsewhere',nearest:'own',elsewhere:'nearest'};
@@ -51,7 +63,7 @@ function simpleActor(condition){
 }
 
 export function subject(name,memory){
-  const config=name==='induce'?{study:true}:arms[name];
+  const config=name==='induce'?{study:true}:arms[name]??revisions[name];
   if(!config)throw Error('Unknown control');
   const prior=config.cold?undefined:config.shuffle?shuffled(memory):memory;
   const observer=config.observe||config.relay||!config.simple&&!config.sample;

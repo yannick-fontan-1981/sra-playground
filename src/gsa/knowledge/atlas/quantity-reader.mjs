@@ -4,8 +4,10 @@ import {account} from './consult.mjs';
 import {initialEffort} from './projects.mjs';
 import {readQuantities,featuresAt,distanceTo} from './quantity-links.mjs';
 import {quantitativeHypotheses,key,view} from './quantity-effects.mjs';
-import {projectQuantities,quantityWindow} from './quantity-projection.mjs';
+import {projectQuantities,quantityWindow,reopenQuantities} from './quantity-projection.mjs';
 import {adoptCondition,discriminate,inferCondition,permits,reclassify} from './condition-induction.mjs';
+
+import {scopeCondition} from './condition-scope.mjs';
 
 let atlas;
 const meter=()=>({total:0,perception:0,search:0});
@@ -80,8 +82,11 @@ export function createQuantityReader(memory,options={}){
       q=options.direct?undefined:account(atlas,{limit:32-current.width,withdraw:options.withdraw??[]});
       const relation=link(),avoid=seen.get(stateAt(scene))??[];
       const partial={scene,goals,models,acts,remaining,relation,limits:limits(),options,avoid,study};
-      proposal=measure('search',()=>projectQuantities(partial,q));
-      if(relation&&proposal.act!=null)
+      proposal=measure('search',()=>{
+        const plan=projectQuantities(partial,q);
+        return options.reopen?reopenQuantities(partial,plan,q):plan;
+      });
+      if(relation&&proposal.act!=null&&!proposal.relaxation?.tests)
         proposal.window=measure('search',()=>quantityWindow(partial,proposal));
       used.search+=proposal.used.search;
       used.edges+=proposal.used.edges;
@@ -152,7 +157,11 @@ export function createQuantityReader(memory,options={}){
     const revised=records.filter((r,j)=>earlier[j]&&r.label!==earlier[j].label).map(r=>r.at);
     const refuted=carried&&records.find(r=>r.label!=null&&
       permits(carried,r.inputs)!==Boolean(r.label));
-    if(refuted&&!options.frozen)carried=undefined;
+    const partial=options.perLaw&&carried&&scopeCondition(history,after,carried,q,options);
+    if(partial?.versions){
+      models=models.map((m,i)=>({...m,scope:partial.versions[i]}));
+      used.tests+=partial.comparisons;
+    }else if(refuted&&!options.frozen)carried=undefined;
     const fit=options.noLocal||study?undefined:inferCondition(records,q);
     local=fit?.relation;
     confirmed=records.flatMap(t=>t.label==null?[]:[{at:t.at,enabled:t.label}]);
@@ -170,6 +179,7 @@ export function createQuantityReader(memory,options={}){
       outcomes,retired:before.filter(h=>!after.includes(h)),unchanged:still,
       records:confirmed,revised,disagreesAt:refuted?.at,
       condition:link(),source:from(link()),fit,
+      ...(partial&&{byLaw:partial}),
       goalLoss:priorGoals.length-goals.length};
     scene=next;
     return review;

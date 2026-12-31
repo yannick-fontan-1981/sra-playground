@@ -2,13 +2,13 @@ import {firstRoutes} from './first-routes.mjs';
 import {preservePossibilities} from './preserve-possibilities.mjs';
 import {featuresAt,distanceTo} from './quantity-links.mjs';
 import {projectCount,settle,view,key} from './quantity-effects.mjs';
-import {permits} from './condition-induction.mjs';
+import {conditional} from './condition-scope.mjs';
 
-export function quantityContact(scene,state,act,h,relation,options){
+export function quantityContact(scene,state,act,h,relation,options,scope){
   const idle=settle(scene,h,state);
   if(act<0)return {idle,pass:idle,expected:idle};
   const pass=projectCount(scene,h,idle,act);
-  const allowed=relation&&permits(relation,featuresAt(scene,state,act,options.ignoreFree));
+  const allowed=relation&&conditional(relation,featuresAt(scene,state,act,options.ignoreFree),scope);
   return {pass,idle,allowed,expected:allowed===false?idle:pass};
 }
 
@@ -42,8 +42,8 @@ function opportunities(cases,choices,remaining,q){
   return essential;
 }
 
-function nextState(scene,law,relation,options){
-  return (s,a)=>quantityContact(scene,s,a,law,relation,options).expected;
+function nextState(scene,model,relation,options){
+  return (s,a)=>quantityContact(scene,s,a,model.law,relation,options,model.scope).expected;
 }
 
 // The relaxed path for each hypothesis is an existence certificate, not
@@ -59,7 +59,7 @@ export function projectQuantities(context,q){
     const s=current(scene,h);
     if(used.edges+acts.length>limits.edges)return {lack:'forecast-budget',used};
     for(const choice of choices){
-      const p=quantityContact(scene,s,choice.act,h.law,relation,options);
+      const p=quantityContact(scene,s,choice.act,h.law,relation,options,h.scope);
       choice.branches.push({model:h.id,expected:view(p.expected),allowed:p.allowed,
         pass:view(p.pass),idle:view(p.idle),queue:p.pass.queue});
       used.edges++;
@@ -67,7 +67,7 @@ export function projectQuantities(context,q){
     if(study)continue;
     const n=models.length-j;
     const share={search:room('search',n),edges:Math.max(0,room('edges',n)-acts.length)};
-    const result=firstRoutes(s,acts,remaining,key,nextState(scene,h.law,relation,options),
+    const result=firstRoutes(s,acts,remaining,key,nextState(scene,h,relation,options),
       goals.map(g=>z=>!distanceTo(g,z.values)),share);
     used.search+=result.paid.search;
     used.edges+=result.paid.edges;
@@ -158,7 +158,7 @@ export function quantityWindow(context,projection){
     let state=current(scene,model);
     const needs=[],threats=[],relocations=[];
     for(const [j,a]of steps.entries()){
-      const effect=quantityContact(scene,state,a,model.law,relation,options);
+      const effect=quantityContact(scene,state,a,model.law,relation,options,model.scope);
       used.edges++;
       if(a>=0&&effect.allowed&&effect.pass!==effect.idle){
         const holder=carriers(scene,a,relation.feature);
@@ -170,13 +170,13 @@ export function quantityWindow(context,projection){
           const after={values:v.slice(0,n),loose:v.slice(n)};
           const was=featuresAt(scene,scene.reading,a,options.ignoreFree);
           const now=featuresAt(scene,after,a,options.ignoreFree);
-          if(!permits(relation,was))continue;
+          if(!conditional(relation,was,model.scope))continue;
           const positions={act:rival.act,neededBy:a,until:j,holder};
-          if(!permits(relation,now)){
+          if(conditional(relation,now,model.scope)===false){
             violations.push(rival.act);
             threats.push({...positions,remaining:now[relation.feature]});
           }else if(holder.some(u=>after.loose[u]>scene.reading.loose[u])&&
-            !permits(relation,featuresAt(scene,after,a,true))){
+            conditional(relation,featuresAt(scene,after,a,true),model.scope)===false){
             relocations.push(positions);
           }
         }
@@ -193,4 +193,51 @@ export function quantityWindow(context,projection){
     if(informative)return result;
   }
   return proof;
+}
+
+// If a borrowed precondition leaves no supported nonrepeating course,
+// ask what would become feasible if that premise were withdrawn. The
+// counterfactual only ranks an experiment. Its alternative forecast is
+// kept separate and never used to score the actual observation.
+export function reopenQuantities(context,proposal,q){
+  const {models,relation,study,options,limits,remaining}=context;
+  if(study||!relation||!options.reopen||
+    !['recurrent-objection','no-supported-continuation'].includes(proposal.lack)||
+    proposal.spending||!proposal.choices?.length)return proposal;
+  const cap={search:limits.search-proposal.used.search,edges:limits.edges-proposal.used.edges};
+  if(cap.search<1||cap.edges<1)return proposal;
+  // Retain a branch for the measured return and one for counterexamples.
+  const width=Math.floor(128/(context.acts.length+1));
+  const debit=2*Math.ceil(models.length*context.goals.length/width);
+  if(models.length+2*debit+1+1+10>32)return proposal;
+  const alternative=projectQuantities({...context,models:models.map(({scope,...h})=>h),
+    relation:undefined,limits:cap},q);
+  proposal.used.search+=alternative.used.search;
+  proposal.used.edges+=alternative.used.edges;
+  proposal.relaxation={origin:proposal.lack,reason:alternative.lack,act:alternative.act,
+    explored:alternative.used,possible:alternative.possible};
+  if(alternative.act==null)return proposal;
+  const i=context.acts.indexOf(alternative.act);
+  const tests=[];
+  for(const spec of alternative.cases){
+    const plan=spec.routes[i].steps;
+    if(!plan||proposal.used.edges+plan.length>limits.edges)continue;
+    const model=models.find(m=>m.id===spec.model);
+    let state=current(context.scene,model);
+    for(const [j,step]of plan.entries()){
+      const p=quantityContact(context.scene,state,step,model.law,relation,options,model.scope);
+      proposal.used.edges++;
+      if(p.allowed===false&&key(p.pass)!==key(p.idle)){
+        tests.push({id:model.id,at:j,contact:step,prefix:plan.slice(0,j),
+          alternative:view(p.pass),expected:view(p.idle),pathLength:plan.length});
+        break;
+      }
+      state=p.pass;
+    }
+  }
+  if(!tests.length||remaining<1)return proposal;
+  const {lack,...result}=proposal;
+  result.relaxation.tests=tests;
+  result.act=alternative.act;
+  return result;
 }
