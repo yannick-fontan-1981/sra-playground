@@ -10,8 +10,9 @@ import { compileAtlas, record } from './catalogue.mjs';
 import { account } from './consult.mjs';
 import { directAccount } from './direct.mjs';
 import { parseWorld, profiles, purposes, discrepancy } from './habitat.mjs';
+import {chooseQuestion,bindReading,updateBinding} from './project-relevance.mjs';
 import { sharedPremises } from './project-premises.mjs';
-import { selectionQuestion, prepareSelection, reviseSelection, bindings, actionableBinding } from './role-experiment.mjs';
+import { selectionQuestion, prepareSelection, reviseSelection, bindings, actionableBinding, motionSensor } from './role-experiment.mjs';
 import { realizeTransfer } from './effect-access.mjs';
 import { initialEffort, stateKey, candidates, compose, unresolved, diversify, experiment } from './projects.mjs';
 import { terms, phased } from './turnstile.mjs';
@@ -99,6 +100,9 @@ const booleanOptions = [
   'reopenQuestion',
   'confirmedDynamics',
   'recordPremises',
+  'reviewProject',
+  'combineQuestions',
+  'forgetSchedule',
   'functional',
   'recoverFunctions',
   'projectFunctions',
@@ -109,6 +113,10 @@ const knownParents = new Set(atlas.parents.classes.map((c) => c.id));
 export function createLearner(options = {}) {
   record(options, [], ['withdraw', 'without', 'limit', 'contactSearch', 'detach', ...booleanOptions]);
   const settings = structuredClone(options);
+  if (settings.reviewProject && !(settings.exploreRoles&&settings.examineBindings&&settings.publishInquiry))
+    throw Error('A membership review requires rival readings and published projections');
+  if ((settings.combineQuestions||settings.forgetSchedule)&&!settings.reviewProject)
+    throw Error('Missing project review');
   if (settings.functional && (!settings.silhouettes || settings.globalOnly))
     throw Error('Functional interpretation requires an enabled layer model');
   if ((settings.givenRequirements || settings.recoverFunctions || settings.projectFunctions || settings.detach) && !settings.functional)
@@ -172,10 +180,12 @@ export function createLearner(options = {}) {
   let memory, seen, refuted, learned, resume, budget, turn;
   const effects = [];
   let memo, layer, roleCells, testedRoles, undecided, acquired, deferred;
+  let reviewGroup,tracking,choiceReport,contrast;
   const windows = settings.exportAccess && new AccessWindows({direct:settings.direct,limit});
   const diagnostics = []; // Output only. No decision reads the measurements.
   function renew() {
     roleCells = undecided = acquired = deferred = undefined;
+    reviewGroup = tracking = choiceReport = contrast = undefined;
     imageMenu = m = layer = frameSeen = image = plan = goal = undefined;
     memo = settings.carryProof ? {} : undefined;
     memory = new Set();
@@ -286,7 +296,18 @@ export function createLearner(options = {}) {
     const avoid = seen.get(stateKey(m));
     const legal = (p) =>
       p?.path.length && permitted(menu, p.path[0]) && !avoid?.has(p.path[0]) && p.path.length <= remaining;
-    const continuing = !!legal(plan);
+    let continuing = !!legal(plan);
+    function relevant(group,cells) {
+      const record=sharedPremises(m,focus,plan,group,remaining);
+      if (settings.combineQuestions && plan?.path[0] && group.readings &&
+          record.windows.some(x=>x.variable&&x.first===1&&!x.embedded)) {
+        contrast=measured('projection',()=>motionSensor(
+          m,cells,group,plan.path[0],budget,ledger,limit));
+      }
+      choiceReport=measured('arbitration',()=>chooseQuestion(
+        ledger,record,group,contrast,{ignoreInstalled:settings.forgetSchedule}));
+      return choiceReport.preserve;
+    }
     function askRole(role, cells) {
       suggestion = { role, cells, open, prepared:plan };
       plan = undefined;
@@ -295,6 +316,19 @@ export function createLearner(options = {}) {
         project:{intent:'identify', length:1, role},
         calculations:ledger.records.slice(),cost:{...ledger.cost},remaining,effort:{...budget}
       }};
+    }
+    if (reviewGroup) {
+      const group=reviewGroup;
+      reviewGroup=undefined;
+      if (continuing && group.missing.some(site=>goal.missing.includes(site)) &&
+          relevant(group,roleCells??m.g.cells)) {
+        tracking=group;
+        if(settings.reopenQuestion)deferred=group;
+      } else {
+        undecided=group;
+        continuing=false;
+        plan=undefined;
+      }
     }
     if (!continuing && deferred && remaining>2 && !settings.noInvestigation &&
         !settings.noProbe && ledger.cost.branches+3<=limit) {
@@ -315,7 +349,11 @@ export function createLearner(options = {}) {
           group.missing.some(site=>goal.missing.includes(site))) {
         const cells = roleCells ?? m.g.cells;
         const next = bindings(m,cells,group,ledger,testedRoles,budget,limit);
-        if (next) return askRole(next,cells);
+        if (next) {
+          if(settings.reviewProject&&!choiceReport)choiceReport={choice:{status:'repair'},
+            reason:'prior assignment changed',options:next.options};
+          return askRole(next,cells);
+        }
       }
     }
     if (!continuing) {
@@ -383,7 +421,11 @@ export function createLearner(options = {}) {
       const cells = roleCells ?? m.g.cells;
       const role = measured('arbitration',()=>selectionQuestion(m, cells, open, goal, plan, menu, remaining,
         ledger, testedRoles, budget, limit, settings.examineBindings));
-      if (role) return askRole(role,cells);
+      if (role) {
+        if(!settings.reviewProject||!relevant(role,cells))return askRole(role,cells);
+        const {members,options,missing,alternative}=role;
+        tracking={members,options,missing,alternative};
+      }
     }
     const op = plan.path[0],
       f = measured('projection',()=>forecast(op));
@@ -460,11 +502,13 @@ export function createLearner(options = {}) {
     record(input, ['frame', 'menu', 'remaining']);
     if (clock || !Number.isSafeInteger(input.remaining) || input.remaining < 1)
       throw Error('Out of order consideration or invalid remaining budget');
+    choiceReport = contrast = undefined;
     reason = suggestion = pending = undefined;
     clock = { total: 0, projection:0, arbitration:0, sensors: 0, search: 0, consultation: 0, before: 0, actual: 0, after: 0 };
     diagnostics.push(clock);
     const proposed = stage(() => measured('before', () => {
       const proposal = propose(input);
+      if (proposal && choiceReport) proposal.proof.response=choiceReport;
       if (proposal && settings.recordPremises && !layer && m && goal) {
         clock.description = 0;
         const q = suggestion?.role;
@@ -514,13 +558,17 @@ export function createLearner(options = {}) {
             command.p.every((v,i)=>v===role.command.p[i])) {
           pending.aligned = true;
           pending.selection = prepareSelection(m, suggestion.cells, role);
-          if (settings.resumeQuestion) pending.prepared = suggestion.prepared;
-          deferred=undefined;
+          if (settings.resumeQuestion||settings.reviewProject) pending.prepared = suggestion.prepared;
+          tracking=deferred=undefined;
           testedRoles.add(role.site);
           return plain({at:turn, aligned:true, role});
         }
         const op = publicOperation(m.g, m.state, command);
         if (op == null) return { at: turn, reason: 'unmodeled-command' };
+        if(settings.reviewProject){
+          const group=tracking??suggestion?.role;
+          pending.probe=bindReading(group,m.state,op,contrast);
+        }
         pending.aligned = op === suggestion?.op;
         const open = suggestion?.open ?? unresolved(m, memory, profiles(atlas, m, imageMenu, without));
         const expected = (pending.expected = pending.aligned
@@ -600,9 +648,14 @@ export function createLearner(options = {}) {
         // resume at the unconsumed first step. Legality, budget and the
         // goal are rechecked on the next public observation.
         plan = pending.prepared;
-        if (settings.reopenQuestion && result.next) deferred=result.next;
-        result.receipt.deferred = result.next?.members.length;
-        result.receipt.resumed = true;
+        if(settings.reviewProject&&result.next){
+          reviewGroup=result.next;
+          result.receipt.pendingReview=result.next.options;
+        }else{
+          if (settings.reopenQuestion && result.next) deferred=result.next;
+          result.receipt.deferred = result.next?.members.length;
+          result.receipt.resumed = true;
+        }
       } else undecided = result.next;
       acquired = result.bound ?? (result.receipt.revision?.kind==='participant'?[result.receipt.revision.role]:[]);
       if (settings.confirmedDynamics && result.receipt.status==='selected' && !acquired.includes(m.state.turn))
@@ -629,12 +682,26 @@ export function createLearner(options = {}) {
         ? plan.assumptions?.[m.state.turn]
         : plan?.assigned?.[m.state.turn];
     if (windows) pending.accessMap = observation.map;
+    const measuredRole=pending.probe&&updateBinding(pending.probe,
+      observation.state?.agents?.[observation.state.turn]);
     const result = absorb(m, expected, observation, ledger, memory, settings.fixedDynamics);
+    if(measuredRole){
+      result.observation=measuredRole.event;
+      if(measuredRole.event.status!=='unmeasured'){
+        tracking=measuredRole.remaining;
+        if(settings.reopenQuestion)deferred=tracking;
+        if(pending.probe.id==='motion'&&measuredRole.event.status==='narrowed')
+          for(const [i,x]of pending.probe.group.members.entries())
+            if(!x.original&&measuredRole.event.options.every(k=>!(k&(1<<i))))testedRoles.add(x.site);
+      }
+    }
     const retained =
       chosen != null &&
       expected.forecast.indices.includes(chosen) &&
       identify(expected.forecast.projections[chosen].state) === identify(m.state);
     if (result.learned) learned = true;
+    if (tracking && (result.scope || result.revised || result.status==='reopened' ||
+        tracking.members.some(t=>t.original && !m.state.agents.includes(t.site)))) tracking=undefined;
     if (deferred && (result.scope || result.revised || result.status==='reopened' ||
         deferred.members.some(t=>t.original && !m.state.agents.includes(t.site)))) deferred=undefined;
     if (

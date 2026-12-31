@@ -17,8 +17,13 @@ export const views=['native','palette','mirror','vertical','halfturn','transpose
 const base={...settings,composeAccess:true,exportAccess:true,functional:true,
   recoverFunctions:true,publishInquiry:true,groundInquiry:true};
 const passive={...variants.selective,recordPremises:true};
+const protect={...passive,reviewProject:true};
+const deliberation={...protect,combineQuestions:true,reopenQuestion:true,confirmedDynamics:true};
+const act={...deliberation,effectAccess:true};
 export const policies={
-  T0:{},T1:variants.selective,T2:passive,
+  T0:{},T1:variants.selective,T2:passive,T3:protect,T4:act,T5:{...act,direct:true},
+  noTransfer:deliberation,noBundle:{...act,combineQuestions:false},
+  noSchedule:{...act,forgetSchedule:true},noRecovery:{...act,reopenQuestion:false},
   U647:variants.effects,U648:variants.deferred
 };
 const focus=['SS08','SS10'];

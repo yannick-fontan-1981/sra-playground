@@ -258,3 +258,49 @@ export function actionableBinding(m,cells,group,goal,menu,tried,budget) {
   if(!checks.length)return;
   return {product,walks:budget.walks,checks};
 }
+
+// Compare the next *already generated* public movement under every
+// remaining assignment. A previous law may remain unknown. Then every
+// live consequence must be compatible with the proposed measurement.
+// Only the position of the current actor is read back. This is a local
+// contrast, not proof of a universal rule for an untried action.
+export function motionSensor(m,cells,role,op,budget,ledger,limit){
+  if(!(op>=1&&op<=4)||!role?.members?.length||role.members.length>4||
+      role.options.length+ledger.cost.branches+5>limit||!budget.tests)return;
+  const candidates=role.members.filter(x=>!x.original);
+  if(candidates.length!==1)return;
+  const alternatives=[];
+  const source=m.state.agents[m.state.turn];
+  let steps=0;
+  for(const mask of role.options){
+    ledger.cost.branches++;
+    let world=m;
+    for(const [k,x] of role.members.entries()){
+      if(!x.original&&mask&(1<<k)){
+        if(!cells[x.site]||world.g.conditions[x.condition]?.plates?.length!==1||
+           world.g.conditions[x.condition].plates[0]!==x.site)return;
+        world=rivalWorld(world,x,cells);
+      }
+    }
+    for(const [k,x]of role.members.entries()){
+      if(x.original&&!(mask&(1<<k))){
+        world=demote(world,x.site);
+        if(!world)return;
+      }
+    }
+    const i=world.state.turn,n=world.candidates[i].length;
+    if(!n||world.state.agents[i]!==source||!budget.tests||budget.edges<n)return;
+    budget.tests--;
+    budget.edges-=n;
+    steps+=n;
+    const f=world.forecast(world.state,op);
+    const live=f.indices.map(j=>f.projections[j]);
+    const safe=live.every(t=>t&&!t.risk&&t.state.turn===i&&
+      t.state.crates.length===world.state.crates.length&&
+      t.state.bridges.length===world.state.bridges.length);
+    const positions=[...new Set(live.map(t=>t.state.agents[i]))];
+    if(!safe||!positions.length||!positions.every(Number.isSafeInteger))return;
+    alternatives.push(positions);
+  }
+  return {id:'motion',source,op,at:1,inPlan:true,readings:alternatives,steps};
+}
