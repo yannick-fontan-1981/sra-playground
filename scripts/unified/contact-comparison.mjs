@@ -16,7 +16,9 @@ const admitted=()=>read('docs/unified/evidence/U606a-owners.json.gz').tasks
   .filter(x=>x.part==='development'&&x.owner==='dependent').map(x=>x.code);
 export const contactPanels={
   common:{U614g:'stagedroles',...build('bcd',exposed)},
-  hidden:build('efgh',[...exposed,'contactexclusive'].map(k=>k+suffix))
+  hidden:build('efgh',[...exposed,'contactexclusive'].map(k=>k+suffix)),
+  commitment:Object.fromEntries(['contactrecord','contactweigh','contactcarry','contactjoint']
+    .map((k,i)=>['U624'+'bcde'[i],k+suffix]))
 };
 
 export function verifyContactCounts(t,n,won){
@@ -39,10 +41,15 @@ function review(t,dir){
     input:digest([t.opening,t.seed,t.memoryDigest,t.view]),cpuUs:t.cpuUs};
   if(!counts)return summary;
   verifyContactCounts(counts,t.steps.length,t.won);
-  const active=[];
-  if(counts.offered){
+  const active=[],reviews=[];
+  if(counts.offered||counts.consulted){
     const {decisions}=read(join(dir,t.code+'.json.gz')).receipt.unified;
     for(const [i,d]of decisions.entries()){
+      const log=d.modeling?.question?.contactReview??d.restoration?.contactReview;
+      if(log){
+        if(log.admitted)assert(log.comparison.accepted);
+        reviews.push({at:i+1,paid:t.steps[i].action,...log});
+      }
       const proposal=d.modeling?.question?.access?.continuous;
       const host=d.restoration?.question;
       if(!proposal&&host?.need!=='recover a viable configuration')continue;
@@ -52,18 +59,22 @@ function review(t,dir){
         receipt:d.outcome,credit:t.reached.includes(i+1),digest:digest(proof)});
     }
   }
-  return {...summary,counts,active};
+  if(reviews.length){
+    assert(reviews.length<=counts.consulted);
+    assert.equal(reviews.filter(x=>x.admitted).length,counts.offered);
+  }
+  return {...summary,counts,active,reviews};
 }
 export function compareContacts(root,which,arms=contactPanels[which]){
-  assert(['common','hidden'].includes(which));
-  const roster=(which==='hidden'?admitted():subset('development')).slice().sort();
+  assert(['common','hidden','commitment'].includes(which));
+  const roster=(which!=='common'?admitted():subset('development')).slice().sort();
   assert(roster.length>1&&roster.every(c=>subset('development').includes(c)));
   const samples=[],runs=[];
   let source,fingerprint;
   for(const [tag,name]of Object.entries(arms)){
     assert.match(tag,/^U\d+[a-z]+$/);
     assert.match(name,/^[a-z]+$/);
-    assert.equal(name.endsWith(suffix),which==='hidden');
+    assert.equal(name.endsWith(suffix),which!=='common');
     const policy='counted-factored'+name;
     const dir=join(root,tag+'-development','native',policy);
     const panel=read(join(dir,'panel.json.gz'));
@@ -84,7 +95,7 @@ export function compareContacts(root,which,arms=contactPanels[which]){
       verifyContactCounts(counts,sample.summary.gestures,sample.summary.won);
       if(name.startsWith('contactobserver'))assert.equal(counts.selected,0);
     }
-    if(which==='hidden')for(const t of sample.rows)
+    if(which!=='common')for(const t of sample.rows)
       assert(!t.intents.some(x=>x.relation?.toLowerCase()==='dependent'));
     const {finished,won,levels,gestures,cpuUs,undo,reset}=sample.summary;
     runs.push({tag,name,source:sample.manifest.source,proof:sample.proof,

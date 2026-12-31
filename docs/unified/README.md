@@ -18532,3 +18532,21 @@ Le pilote conserve les engagements et vérifie les droits de retour. Une proposi
 **Contre-exemple.** Sur les départs ouverts, U623d perd les trois derniers niveaux de SS09 face à U623c. Les 397 et 321 commandes ont été rejouées. Les cinq premiers crédits sont identiques aux gestes 27, 51, 96, 155 et 177. Au geste 178, une sonde de contrôle remplace la commande 4 par 1. La suite comporte cinq autres substitutions. On peut attribuer la régression au droit supplémentaire sur cette paire. L’effet du seul geste 178 n’est pas isolé.
 
 990 tests passés, dont trois nouveaux sur le soutien réel d’une précédence, la correspondance exacte de la suite et la réfutation après le geste d’un tiers.
+
+<a id="resultat-u624"></a>
+### U624f · La seule présence d’une évaluation bloquait une décision utile
+
+**Résultat local.** [Les quatre parcours appariés](evidence/U624f-advice.json.gz) du pilote `815d6048a` totalisent 1 413 gestes rejoués sur huit départs. Comme en U623i, SS02 et SKBN sont des admissions de développement et le proposant dominant n’a plus le droit de proposer. Les empreintes du témoin instrumenté reproduisent toutes deux U623f. SS02 reste à trois niveaux dans chaque condition. Les résultats ci-dessous portent sur SKBN.
+
+| Édition | Niveaux sur 6 | Commandes | Décisions propres du lecteur | Dernier geste de crédit choisi par le lecteur |
+|---|---:|---:|---:|---:|
+| U624b, témoin | 0 | 80 | 10 | 0 |
+| U624c, exiger une précédence étayée (A) | 4 | 248 | 68 | 3 |
+| U624d, admettre une suite vérifiée (B) | 3 | 169 | 46 | 3 |
+| U624e, A et B | 3 | 156 | 45 | 3 |
+
+**Décision.** Le veto du geste 13 est reproduit dans le témoin. Le premier écart entre parcours survient plus tôt. Au geste 7, il reste 21 gestes au plan proposé. Le dernier déplacement l’a fait progresser. Une évaluation de précédence sans soutien protège la commande 2 dans le témoin. A comme B autorisent 1. Au geste 9, B autorise aussi une déviation du choix de contact. La combinaison suit cette déviation. Une divergence localise le premier choix différent sans isoler à elle seule l’effet des gestes ultérieurs.
+
+**Attribution.** A seul produit les crédits 37, 55, 88 et 168. Le lecteur a proposé la dernière commande des trois premiers, tous trois prévus. Il n’a pas choisi la dernière commande du quatrième. L’interaction sur les niveaux vaut 3 − 4 − 3 + 0 = **−4**. Le chevauchement des effets explique une partie de ce chiffre. La perte observable de la composition face au meilleur mécanisme seul est **un niveau**. Le lecteur isolé U622 avait atteint six niveaux. Le pilote usuel pouvait déjà finir les deux jeux. Aucun gain indépendant, aucune promotion.
+
+**Suite et reproduction.** Comparer A seul avec les compétences disponibles, en commençant par les 40 admissions ouvertes. Pour reproduire le retrait, employer `contactPanels.commitment` puis `node scripts/unified/contact-comparison.mjs <racine> commitment <sortie.json.gz>`. Dix tests passés. Les preuves contiennent les motifs de refus formulés avant retour pour chaque proposition consultée.

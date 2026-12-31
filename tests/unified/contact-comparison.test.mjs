@@ -27,3 +27,34 @@ test('Nomination withdrawal distinguishes changed choices from solved problems',
   assert.throws(()=>verifyContactCounts({...arrangements.counts,ownCredit:4},270,3));
   assert.throws(()=>verifyContactCounts({...inquiry.counts,offered:0},270,3));
 });
+
+test('A zero score veto stops a productive continuation and an additional protection interferes',()=>{
+  const a=read('docs/unified/evidence/U624f-advice.json.gz');
+  const past=read('docs/unified/evidence/U623i-advice.json.gz').runs[1];
+  assert.deepEqual(a.runs[0].records.map(t=>t.hash),past.records.map(t=>t.hash));
+  const [b,c,d,e]=a.runs;
+  for(const r of a.runs){
+    assert.equal(r.source,a.source);
+    for(const t of r.records){
+      verifyContactCounts(t.counts,t.gestures,t.won);
+      assert.equal(t.reviews.length,t.counts.consulted);
+      assert.equal(t.active.length,t.counts.selected);
+    }
+  }
+  assert.equal(e.won-c.won-d.won+b.won,-4);
+  const first=a.pairs[0].changes[0];
+  assert.equal(first.first,7);
+  const record=run=>run.records.find(x=>x.code===first.code);
+  const step=(run,i)=>record(run).reviews.find(x=>x.at===i);
+  assert.deepEqual(a.runs.map(x=>record(x).won),[0,4,3,3]);
+  for(const i of [7,13]){
+    assert.equal(step(b,i).comparison.continued,true);
+    assert.equal(step(b,i).comparison.supported,false);
+    assert.equal(step(b,i).admitted,false);
+  }
+  assert.equal(step(c,7).comparison.cause,'unsupported predecessor');
+  assert.equal(step(d,7).comparison.cause,'verified transition');
+  assert.equal(step(c,9).admitted,false);
+  assert.equal(step(e,9).admitted,true);
+  assert.deepEqual(record(c).active.filter(t=>t.credit).map(t=>t.at),[37,55,88]);
+});
