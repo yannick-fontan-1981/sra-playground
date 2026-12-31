@@ -17,7 +17,7 @@ function semanticStep(s){
 
 export function verifyRevisions(file,dir='docs/unified/evidence'){
   const {rows,names,seed,source,dictionary,checked,summary}=JSON.parse(gunzipSync(readFileSync(file)));
-  const subject=names.includes('rival')?'rival':'contextual';
+  const subject=names.includes('common')?'common':names.includes('rival')?'rival':'contextual';
   const plan=restore(dir,'draw');
   assert.equal(seed,plan.seed);
   assert.equal(rows.length,576);

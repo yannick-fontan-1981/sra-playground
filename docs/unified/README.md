@@ -20406,3 +20406,21 @@ Sur le contre-exemple de U696b, le deuxième clic en (9,38) préserve les neuf s
 [Conjonction et projection](../../src/gsa/knowledge/atlas/opposed-condition.mjs) · [Tests](../../tests/unified/condition-scope.test.mjs). Une hypothèse financée est un couple de loi et de but. Interroger le cas contraire exige une suite encore réalisable à partir du geste prévu et un progrès anticipé si la condition est réfutée, sur le même couple. La suite après la réfutation elle-même devra être vérifiée au retour. Le registre distingue numéro de cas, identité de loi, indice de finalité, distance avant et après, longueur du plan initial. Réemploi des calculs antérieurs sans simulation supplémentaire. Les deux diagnostics réussissent, y compris avec des numéros de lois qui ne sont pas les indices de cas dans le test unitaire. 20 tests ciblés.
 
 Reprendre toutes les présentations par `node --max-old-space-size=3072 scripts/unified/pulse-revisions.mjs ../U696f-witness.json.gz witness`. Contrôles de U695 et U696b/d, calcul direct, retrait de la substitution de condition, réduction du calcul et lecture sans mémoire transférée. Mesurer les pertes appariées, même pour un score supérieur. Développement exposé exclusivement.
+
+### U696f · Le témoin commun préserve les gains de chaque variante
+
+[Source](https://github.com/yannick-fontan-1981/sra-playground/commit/02308b0509832a7cbb90a17705848929b7312b2b) · [Rejeu](evidence/U696f-witness.json.gz). Présentations de développement synthétiques déjà exposées. Le rapprochement des deux preuves garde la mesure utile au deuxième geste des marques. Dans la circulation, il refuse le faux motif au troisième geste et conserve l’opération 3, de 12011 à 11021. L’opération 0 obtient ensuite le crédit. Ces indices sont locaux à une lecture.
+
+| Comparaison appariée | Crédits / 576 | Gestes | Gagnés par la version complète | Perdus |
+|---|---:|---:|---:|---:|
+| Sans souvenir transmis | 350 | 1 814 | 68 | 6 |
+| U695 transféré | 394 | 1 834 | 18 | 0 |
+| U696b | 408 | 1 890 | 4 | 0 |
+| U696d avec témoins distincts | 408 | 1 896 | 4 | 0 |
+| Sans substitution de la condition | 408 | 1 886 | 4 | 0 |
+| Recherche limitée | 400 | 1 884 | 12 | 0 |
+| Témoin commun et direct, chacun | 412 | 1 910 | 0 | 0 |
+
+Sur 72 bases, 7 en hausse et 65 stables face à U695 transféré. Gains appariés par famille de 8, 2, 2 et 6. Aucun recul face à U695, **six reculs face à l’apprentissage sur place**, sur deux bases déjà exposées de signes et décalage. Écart en faveur du transfert sur cet échantillon d’entraînement à la méthode. Les conditions locales restent à apprendre lorsque la règle reçue est trompeuse.
+
+Le calcul direct reproduit les choix et les conclusions. Chacun effectue 871 110 développements et 5 358 066 transitions. Temps processeur 9,065 s contre 8,933 s en direct. Sur cette exécution, médiane, p95 et maximum de 2,665, 12,604 et 22,073 ms, hors capteurs et recherche 0,413, 0,958 et 1,875 ms. Pas de dépassement des 32 branches. Contrôle des 15 024 gestes par `node scripts/unified/pulse-review.mjs docs/unified/evidence/U696f-witness.json.gz`. Aucun résultat natif ni attribution au volume de l’atlas. Prochaine épreuve sur la capacité du pilote à employer une découverte lors d’une concurrence réelle.
