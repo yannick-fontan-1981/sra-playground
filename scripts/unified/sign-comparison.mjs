@@ -42,7 +42,7 @@ function reader(w,options,make){
   if(options.sample||options.basic)return;
   if(options.previous)return createLearner({observedActions:true,invertOcclusion:true,scopeEffect:true,
     allocateControls:true,sharePlaces:true,reviseControls:true});
-  if(options.aid)return make({assistance:injected(w,options.aid)});
+  if(options.aid)return make({...options,assistance:injected(w,options.aid)});
   return make(options);
 }
 function firstDifference(input){

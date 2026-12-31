@@ -33,3 +33,14 @@ Le choix compare les futurs encore réalisables dans chaque modèle séparément
 node --test tests/knowledge/atlas/attribute-learner.test.mjs
 node --max-old-space-size=2048 scripts/unified/sign-comparison.mjs <preuves.json.gz>
 ```
+
+### U689
+
+Deux interventions internes et leurs retraits. A, une cavité peut être reconstruite en prolongeant de courtes interruptions entre deux morceaux colinéaires d’un motif répété. B, la relation de contenance peut devenir un décalage commun, conservant l’arrangement et l’injectivité. Arrêt en cas de correspondances concurrentes. Le raster reste identique. Les interventions sont déclenchées respectivement par l’absence d’intérieur et par l’insuffisance de la liaison locale. La sérialisation d’une hypothèse concurrente ne donne aucun ordre à la recherche. Épreuves de développement, pas de réserve de famille.
+
+Comparer U688, A seul, B seul, les deux, le calcul direct, la méthode de proximité donnée, le retrait de l’injectivité, du but, de l’histoire et de la recherche de plusieurs pas, le classement par nombre d’observations distinctes, la règle visuelle simple et l’aide exacte. Les quatre présentations antérieures restent exposées. Contrôles supplémentaires fixés avant le premier relevé, interruption allongée, voisins trompeurs, combinaison, deux populations à décalage commun en concurrence avec un seul geste, même pouvoir séparateur mais recours impossible pour certains gestes. Le couple ambigu a deux solutions privées distinctes et une même première image. Aucun essai de confirmation historique. Les comptes par présentation restent groupés par monde de base. Rejouer chaque commande sous le même budget que U688.
+
+```sh
+node --test tests/knowledge/atlas/relational-binding.test.mjs tests/knowledge/atlas/attribute-learner.test.mjs
+node --max-old-space-size=2048 scripts/unified/sign-reconstruction.mjs <sortie.json.gz>
+```

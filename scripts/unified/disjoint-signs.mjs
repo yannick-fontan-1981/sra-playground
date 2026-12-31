@@ -39,7 +39,11 @@ export function instantiate(spec,variant=0){
   const centers=[[10,12],[37,10],[21,37],[50,41]].slice(0,spec.values.length)
     .map(p=>view(p,variant));
   const receivers=centers.map(([x,y])=>[x,y]);
-  const origins=spec.detached?[[18,12],[45,10],[29,37],[58,41]].map(p=>view(p,variant)):centers;
+  const bare=[[10,12],[37,10],[21,37],[50,41]].slice(0,spec.values.length);
+  const lateral=sign=>bare.map(([x,y])=>view([x+sign*(spec.distance??8),y],variant));
+  const origins=spec.detached?lateral(spec.side??1):centers;
+  const competitors=spec.twin?lateral(-spec.side):
+    spec.closer?bare.map(([x,y],i)=>view([x,y+(i%2?8:-8)],variant)):[];
   const examples=[[11,55],[37,56]].map(p=>view(p,variant));
   const cycle=ink.slice(0,spec.arity);
   const shift=(x,d)=>(x+spec.arity+d)%spec.arity;
@@ -59,7 +63,7 @@ export function instantiate(spec,variant=0){
     function square([x,y],r,c,outline=false){
       for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++){
         if(outline&&Math.max(Math.abs(i),Math.abs(j))!==r)continue;
-        if(outline&&r>3&&spec.broken&&!i&&j===-r)continue;
+        if(outline&&r>3&&spec.broken&&(!i||i===1&&spec.longer)&&j===-r)continue;
         rows[y+j][x+i]=c;
       }
     }
@@ -67,6 +71,7 @@ export function instantiate(spec,variant=0){
       square(p,5,cycle[spec.targets[j]],true);
       square(origins[j],1,cycle[v[j]]);
     }
+    for(const [j,p]of competitors.entries())square(p,1,cycle[spec.values[j]]);
     if(spec.marker==='first'||spec.marker==='after'&&count>0){
       for(const [k,p] of examples.entries()){
         square(p,3,cycle[k],true);

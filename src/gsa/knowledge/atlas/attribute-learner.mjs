@@ -36,7 +36,7 @@ export function attributeLearner(options={}){
     finally{tally();tick.total+=performance.now()-t}
   }
   function perceive(frame){
-    return measured('sensors',()=>readAttributes(frame,prior,left,assistance,options.forget?undefined:reading));
+    return measured('sensors',()=>readAttributes(frame,prior,left,assistance,options.forget?undefined:reading,options));
   }
   function admit(r,known){
     let live=known??interpretations(r,options);
@@ -65,6 +65,7 @@ export function attributeLearner(options={}){
       const proof={at:journal.length,origin:'state-of-bound-objects',positions:reading.pivots,
         state:reading.contents,targets:reading.targets,residual:reading.residual,
         relation:reading.illustration,examples:reading.examples,hypotheses:history,
+        repairs:reading.repairs,inferred:reading.inferred,
         question:'scope-and-remaining-possibility',proposal,remaining,left:{...left}};
       tick.proof=proof;
       if(proposal.lack)return stop(proposal.lack);

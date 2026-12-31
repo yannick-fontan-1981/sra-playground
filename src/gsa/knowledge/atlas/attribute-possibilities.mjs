@@ -108,7 +108,8 @@ export function projectAttribute(reading,live,q,left,remaining,options={}){
     if(row.robust&&row.loss)throw Error('Inconsistent horizon');
     // Group identical predictions. A separate informative operation is
     // unnecessary when a winning command works under every living rule.
-    row.rank=options.ignoreBudget?[-row.wins,row.remainingError,row.i]:
+    row.rank=options.bySplits?[-row.readings,row.i]:
+      options.ignoreBudget?[-row.wins,row.remainingError,row.i]:
       options.instantInformation?[-row.readings,-row.wins,row.remainingError,row.i]:
       [Number(!row.robust),row.loss,-row.wins,row.spent,-row.readings,row.remainingError,row.i];
     if(!best||lower(row.rank,best.rank))best=row;
