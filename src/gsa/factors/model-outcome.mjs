@@ -123,7 +123,10 @@ export function inquiryWarrant(r,left){
     open?.some(y=>y.i===x.index&&y.from===x.from&&x.sites.length===y.sites.length&&
       y.sites.every(v=>x.sites.includes(v))));
   if(!checks.length)return;
+  const obstruction=a.obstruction?.filter(t=>a.goal.missing.includes(t.target)&&
+    checks.some(c=>c.index===t.subject));
   return {status:'testable',checks,missing:a.goal.missing,
+    ...(obstruction?.length&&{obstruction}),
     support:p.support,requirements:p.assumptions?.length??0};
 }
 export function samePurpose(a,b){

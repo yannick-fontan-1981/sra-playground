@@ -10,6 +10,7 @@ import {futureFor} from './access-future.mjs';
 import {createLearner} from '../knowledge/atlas/learner.mjs';
 import {assessOutcome,openingFor,renewal,continuationOf,canResume,pledge,
   tentative,inquiryWarrant,carryFinding,samePurpose} from './model-outcome.mjs';
+import {answerToTest} from '../knowledge/atlas/project-evidence.mjs';
 import {initialEffort} from '../knowledge/atlas/projects.mjs';
 
 export const modelPolicy=Object.freeze({
@@ -57,7 +58,7 @@ export class ModelAdvisor{
     this.last=initialEffort();
     const mode=options.deriveModel?{recoverFunctions:false,projectFunctions:true,staticSchedule:true}:{};
     this.channel=new PublicLearner(make({...modelPolicy,...mode,direct:!!options.directModel,
-      publishInquiry:!!options.explainProbe}));
+      groundInquiry:!!options.groundInquiry,publishInquiry:!!options.explainProbe}));
     this.comparison=new AccessArbiter({bindEntry:true,nominate:!!options.preferModel,
       noFacts:!!options.privateModel,noObligation:!!options.undatedModel});
   }
@@ -122,7 +123,10 @@ export class ModelAdvisor{
     const review=this.compare(local,trial);
     if(!r)return;
     const verified=!!(this.verified&&r.proof.continuing);
-    const conditional=this.options.explainProbe&&inquiryWarrant(r,this.pending.remaining);
+    const inquiry=this.options.explainProbe&&inquiryWarrant(r,this.pending.remaining);
+    // A possible measurement can still be taken when nobody else acts.
+    // Require a connection to an unmet goal to displace a live alternative.
+    const conditional=(!this.options.groundInquiry||inquiry?.obstruction)&&inquiry;
     const supported=conditional||(this.options.openModel||this.options.recordModel?
       assessOutcome(r,this.ready):undefined);
     const viable=!!conditional||supported?.status==='supported'&&this.ready;
@@ -149,6 +153,7 @@ export class ModelAdvisor{
         busy:!!context.busy,exhausted:context.exhausted,route:plan?.route?.length??0,guards,
         sequence:sequenceSupport(plan),owner:plan?.relation,
         confirmed,authorized,renewed:!!retained,advice:renew.advice,
+        ...(this.options.groundInquiry&&inquiry&&{inquiry}),
         surface,continued:!!continued,finding:inherited?this.finding.basis:undefined,
         project:r.proof.project.intent,length:r.proof.project.length,assessment:supported};
     }
@@ -236,5 +241,11 @@ export class ModelAdvisor{
     if(this.options.honourModel&&this.sponsored&&this.verified)this.owned=pledge(this.suggestion);
     if(this.options.reconsiderModel&&this.sponsored&&!credit&&!this.verified)
       this.finding=carryFinding(this.suggestion,r);
+    if(this.options.recordModel&&this.options.groundInquiry&&this.suggestion){
+      const scope=this.suggestion.proof?.evidence?.scope;
+      return {status:r?.status,aligned:r?.aligned,explained:r?.explained,prior:r?.prior,left:r?.left,
+        changed:r?.changed,links:r?.newLinks,revision:r?.revision,credit,continued:r?.continued,
+        check:answerToTest(scope,r),finding:this.finding?.basis};
+    }
   }
 }

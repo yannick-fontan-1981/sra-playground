@@ -422,6 +422,7 @@ export function configuration(policy){
     actEffect:!!checkpoint.actEffect&&!cut.includes('acteffect'),
     exploreEffect:!!checkpoint.exploreEffect&&!cut.includes('exploreeffect'),
     singleEffect:!!checkpoint.singleEffect&&!cut.includes('singleeffect'),
+    groundInquiry:!!checkpoint.groundInquiry&&!cut.includes('groundinquiry'),
     compareClaims:!!checkpoint.compareClaims&&!cut.includes('compareclaims'),
     compareProjects:!!checkpoint.compareProjects&&!cut.includes('compareprojects'),
     explainProbe:!!checkpoint.explainProbe&&!cut.includes('explainprobe'),
@@ -1769,7 +1770,7 @@ export class Reasoner{
     if(this.frame)next=inFrame(next,this.frame);
     this.contactAdvisor?.receive(next);
     this.surfaceAdvisor?.receive(next);
-    this.modelAdvisor?.receive(next);
+    const modelAnswer=this.modelAdvisor?.receive(next);
     if(this.survey?.trial){
       this.intentObserver?.restore();
       const report=this.survey.observe(next);
@@ -2018,7 +2019,7 @@ export class Reasoner{
     const completed=report(e,p.plan.completion,n,credit,ref,p.c);
     if(this.stats.operationEvidence&&naming&&!p.meaning.key)
       controlEvidence(this.keyStudy,completed,this.stats.operationEvidence);
-    this.last={...intentResult&&{intentReading:intentResult.report},...denialReading&&{denialReading},...effectAnswer&&{effectAnswer},...signalTest&&{signalTest},...likeness&&{likeness},...pulse&&{pulse},...continuationTest&&{continuationTest},...accessChanges&&{accessChanges},...futureChoice&&{futureChoice},...opportunity&&{opportunity},...deferred&&{deferred},...criterion&&{criterion},...commandReading?.turns&&{turns:commandReading.turns},...naming&&{naming},...planRecord&&{planRecord},...branchResult&&{branchResult},...orderResult&&{orderResult},...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
+    this.last={...modelAnswer&&{modelAnswer},...intentResult&&{intentReading:intentResult.report},...denialReading&&{denialReading},...effectAnswer&&{effectAnswer},...signalTest&&{signalTest},...likeness&&{likeness},...pulse&&{pulse},...continuationTest&&{continuationTest},...accessChanges&&{accessChanges},...futureChoice&&{futureChoice},...opportunity&&{opportunity},...deferred&&{deferred},...criterion&&{criterion},...commandReading?.turns&&{turns:commandReading.turns},...naming&&{naming},...planRecord&&{planRecord},...branchResult&&{branchResult},...orderResult&&{orderResult},...peerResult&&{peerResult},...classResult&&{classResult},...inputChanged&&{inputChanged},...inference&&{inference},...itinerary&&{itinerary},...inventory&&{inventory},...completed&&{completed},...scopeReadings&&{scopeReadings},assignment,interpretation,observed,effects,accord,surface,registration,repair,transaction,rewrite,delivery,sequence,experiment,prospects:this.prospects.observe(p.c,ref,credit),...spatial&&{spatial}};
     return credit?'credit':observed.some(x=>x.matched===false)?'refuted':
       observed.some(x=>x.matched)?'confirmed':'unresolved';
   }

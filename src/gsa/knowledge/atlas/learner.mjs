@@ -18,7 +18,7 @@ import { supportProblem, recruit } from './supports.mjs';
 import { combineLayers, proposeLayers, actualLayer, absorbLayers } from './layered-plans.mjs';
 import { AccessWindows } from './access-window.mjs';
 import { updateVisits } from './function-duration.mjs';
-import { currentEvidence, layeredEvidence } from './project-evidence.mjs';
+import { currentEvidence, layeredEvidence, reasonToTest } from './project-evidence.mjs';
 
 const atlas = compileAtlas();
 function sameImage(a, b) {
@@ -84,6 +84,7 @@ const booleanOptions = [
   'reportEffort',
   'conserveEffort',
   'publishInquiry',
+  'groundInquiry',
   'functional',
   'recoverFunctions',
   'projectFunctions',
@@ -311,6 +312,8 @@ export function createLearner(options = {}) {
       f = forecast(op);
     const expected = anticipate(m, f, open);
     const { preview, terminal } = expected;
+    if (settings.groundInquiry && plan.intent === 'expose')
+      plan.obstruction = reasonToTest(plan, focus, open);
     const inquiryKind = plan.intent === 'contrast' ? 'dedicated' : preview.shared ? 'none' : 'on-path';
     const proof = {
       at: turn,
