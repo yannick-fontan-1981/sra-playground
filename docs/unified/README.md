@@ -20783,3 +20783,23 @@ Plafond 29 branches, zéro coupure de calcul. Génération, 10 133 sondes, acqui
 Comparer l’intérieur inchangé et le relâchement de cette prémisse. Témoins ponctuels, rectangles, copies, lecture du seul état courant avec position antérieure, oubli de la relation, terme de clôture retiré, calcul direct et projections de U698. On ne peut déduire d’une couleur correcte ni la présence d’un objet transporté ni un crédit de niveau. Les images et les premières prévisions ont servi au développement. La comparaison figée contrôle la reproductibilité sur les 2 910 commandes ordinaires de B. Aucun lecteur actif supplémentaire, aucune observation restreinte. 98 tests ciblés.
 
 Depuis une copie propre, `node scripts/unified/allowed-observations.mjs <entrées>` pour reconstruire les observations autorisées si nécessaire. Puis `node scripts/unified/conditional-argument.mjs run <entrées> <preuve.json.gz>`. Remplacer `run` par `check` pour reproduire les journaux hors chronométrage.
+
+### U716b · Le point de départ distingue la conservation de l’échange
+
+[Journaux B](evidence/U716b-binding.json.gz) · [Gel](https://github.com/yannick-fontan-1981/sra-playground/commit/49b9fb52026dc3c39571a07137bf27391ceceb42). Les treize conditions et l’ensemble des prévisions ont été reproduits sur les 2 910 gestes ouverts. 2 720 retours ont une image. On compare des prévisions conditionnelles sur les points effectivement choisis par un tiers. Les crédits ne renseignent pas la couleur de l’arrivée.
+
+| Prémisses de la prévision | Arrivées justes / mesurées | Départs justes / mesurés |
+|---|---:|---:|
+| Centre conservé puis nouveau contour distinct | 96 / 96 | 64 / 64 |
+| Centre conservé seul | 103 / 208 | 66 / 66 |
+| Contour distinct, centre libre | 200 / 202 | 149 / 149 |
+| Même politique, calcul direct | 200 / 202 | 149 / 149 |
+| Rectangle plutôt que cavité | 200 / 203 | 149 / 149 |
+| Dernier point dans l’image courante | 194 / 217 | 111 / 118 |
+| Centre libre sans contour | 491 / 772 | 191 / 213 |
+
+Lorsque le centre change, la référence est la couleur après la commande. Pour le lecteur à centre libre, CATR 6/6, DAME 27/28, HOLE 20/20, MEMO 0/1, SB26 58/58 et ZIPP 89/89. Démentis aux commandes 23 de DAME et 59 de MEMO. 38 des 202 couleurs observées coïncident avec la couleur majoritaire. La nomination U698b complète prévoyait un changement sur ce pixel dans 32 de ces 202 cas, trois corrects. Cette sélection de points avantage une méthode consacrée au point de contact et ne mesure pas l’image entière.
+
+**Réemploi en cours de niveau.** À la commande 4 de SB26, le lecteur a déjà observé un échange. Il prévoit 15 en (40,29) et le retour de 2 en (27,58), les deux sont constatés. À la commande 10 de HOLE il prévoit au contraire 14 en (43,7) et le maintien de 14 en (13,59). Dans les 149 cas avec un pronostic sur les deux points, conserver toujours en explique 99, échanger toujours 50. Avec intérieur inchangé, retirer l’apprentissage supprime les 64 prévisions sur le départ sans affecter les 96 arrivées. Sur ces 96, le test de rectangle rejoint la cavité. Dans la version élargie, cette dernière évite une erreur supplémentaire sur MEMO. Les présuppositions sur la valeur du contour et le transfert d’une couleur sont fournies. Le porteur, la relation observée et sa reconduction sont calculés en ligne.
+
+Aucune proposition d’action, aucun nouveau niveau. Le déplacement d’un objet reste indécidable à partir de deux couleurs. Cinq branches au plus pour la lecture élargie, aucune coupure. Temps médian / p95 / maximum en ms sur les 2 910 gestes, 0,029 / 1,748 / 38,592, hors capteurs 0,029 / 0,211 / 38,592. Contrôler avec `node scripts/unified/conditional-argument.mjs check <entrées> docs/unified/evidence/U716b-binding.json.gz` selon U716a.
