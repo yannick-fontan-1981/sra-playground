@@ -10,9 +10,16 @@ import {members,paired} from './indicator-report.mjs';
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',windowsHide:true}).trim();
 const clean=x=>JSON.parse(JSON.stringify(x));
 const omit=({stamps,...rest})=>clean(rest);
-export function arrangements(data,w,p){
+export function arrangements(data,w,p,method=data.method){
   const given=settings(data,w,p);
   const plus={...given.use,layers:true};
+  if(method==='conditional'){
+    const use={...plus,compatible:true,protectChoice:true};
+    return {original:plus,use,direct:{...use,...given.direct},
+      noProof:{...use,withdraw:['world.goal.exclude']},
+      switchFirst:{...use,protectChoice:false},ignoreUndo:{...use,ignoreRollback:true},
+      cold:{...use,memory:undefined},reverse:{...use,...given.reverse},simple:{...use,noProtection:true}};
+  }
   return {original:given.use,use:plus,direct:{...given.direct,layers:true},
     noEdge:{...plus,noEnclosedEdge:true},noInterior:{...plus,noSharedCue:true},
     noControl:{...plus,noSharedTarget:true},noProof:{...plus,withdraw:['world.shapes.hollow']},
@@ -27,10 +34,10 @@ function compare(t,old){
   assert.deepEqual(t.cold.commands[0],t.use.commands[0]);
   for(const arm of Object.values(t))assert(arm.peak<=32);
 }
-function examine(data,w,i){
+function examine(data,w,i,method){
   const out=[];
   for(const p of [1,-1]){
-    const runs=arrangements(data,w,p);
+    const runs=arrangements(data,w,p,method);
     for(const lane of lanes(w)){
       const few=[];
       for(const cause of [0,1]){
@@ -43,7 +50,8 @@ function examine(data,w,i){
         for(const arm of order){
           const r=play(m,runs[arm],true);
           arms[arm]=compact(r);
-          if(arm==='use')proofs=r.log[0].before.offer.binding?.dual;
+          if(arm==='use')proofs=method==='conditional'
+            ?r.log[0].before.offer.plan?.conditional:r.log[0].before.offer.binding?.dual;
         }
         compare(arms,old.arms);
         few.push({p,lane:lane.name,cause,arms,proofs});
@@ -71,11 +79,15 @@ export function verify(data,before){
   assert.equal(data.reference,before.sha);
   assert.equal(fingerprint(data.population),fingerprint(before.population));
   assert.equal(fingerprint(data.sources),fingerprint(before.sources));
+  assert.equal(data.results.length,data.population.length);
   for(const [i,group]of data.results.entries()){
     const rows=before.results[i];
     assert.equal(group.length,20);
+    assert.deepEqual(group.map(t=>[t.lane,t.p,t.cause].join()).sort(),
+      rows.map(t=>[t.lane,t.p,t.cause].join()).sort());
     for(const {arms,p,cause,lane}of group){
       const old=rows.find(t=>t.lane===lane&&p===t.p&&cause===t.cause);
+      assert.deepEqual(Object.keys(arms).sort(),Object.keys(arrangements(data,data.population[i],p)).sort());
       compare(arms,old.arms);
     }
   }
@@ -87,22 +99,24 @@ export function verify(data,before){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const [op,file,place,k,n]=process.argv.slice(2),base=read(file);
   const sha=git('rev-parse','HEAD'),path=i=>place+'/'+i+'.json.gz';
-  if(op==='worker'){
+  const method=op==='mix'||op==='unite'?'conditional':undefined;
+  if(op==='worker'||op==='mix'){
     assert.equal(git('status','--porcelain','--','src/gsa','scripts/unified'),'');
     assert(+n>0&&+k>=0&&+k<+n);
     for(let i=+k;i<base.population.length;i+=+n){
-      const w=base.population[i],results=examine(base,w,i);
-      save(path(i),{sha,id:w.id,results});
+      const w=base.population[i],results=examine(base,w,i,method);
+      save(path(i),{sha,id:w.id,results,method});
       console.log(w.id,results.length);
     }
-  }else if(op==='join'){
+  }else if(op==='join'||op==='unite'){
     const results=base.population.map((w,i)=>{
       const response=read(path(i));
       assert.equal(response.id,w.id);
       assert.equal(response.sha,sha);
+      assert.equal(response.method,method);
       return response.results;
     });
-    const data={...base,sha,reference:base.sha,results};
+    const data={...base,sha,reference:base.sha,results,method};
     verify(data,base);
     save(k,data);
   }else{

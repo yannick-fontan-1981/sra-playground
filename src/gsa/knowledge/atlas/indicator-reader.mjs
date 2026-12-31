@@ -20,6 +20,14 @@ function witness(s,scene,at,cost){
   const k=bySite.get(at),first=k!=null&&!used.size;
   if(!cost.assess(first?3:1,1))return;
   if(field.goals.includes(at)){
+    if(s.provisional){
+      const {requires:k,predicted}=s.provisional;
+      if(!cost.test(used.size+predicted.required.length))return;
+      if(!predicted.required.every(i=>used.has(i))||
+         used.size!==predicted.required.length+predicted.additional.length||
+         !predicted.additional.every(i=>used.has(i)))return;
+      return {target:at,complete:k,provisional:true,expect:['credit','forbidden-extra','other-refusal']};
+    }
     const complete=rivals.findIndex(t=>t.parts.length===used.size&&t.parts.every(i=>used.has(i)));
     return {target:at,complete,expect:['credit','delay','refusal']};
   }
@@ -91,15 +99,18 @@ export function createIndicatorReader(options={}){
       const result=run('sensors',()=>subjects(scene,cost,options));
       if(!result.state)return decline(result.lack);
       s=result.state;
-      const plan=run('search',()=>hedge(s,remaining,menu.includes(7),cost,options));
+      const plan=run('search',()=>hedge(s,remaining,menu.includes(7),cost,
+        direction==null&&options.compatible?{...options,compatible:false}:options));
       log.plan={stats:plan.stats,alternatives:plan.alternatives};
       if(!plan.best)return decline(plan.lack??plan.stats.lack??'no-useful-question');
       task=plan;
+      if(plan.best.fallback)log.plan.conditional=plan.best.fallback;
       origin={saved:structuredClone(s),expected:image(input.frame,menu)};
       route=task.best.path.concat(task.best.suffix);
     }
     log.binding=brief(s);
     log.obligations=route;
+    if(s.provisional)log.provisional=s.provisional;
     if(request){
       const {reason,host,alternate}=request;
       if(remaining<=alternate.length)return decline('insufficient-repair-time');
@@ -124,6 +135,7 @@ export function createIndicatorReader(options={}){
     const command={d:6,p:s.field.points[at].p};
     const readings=r.outcomes?.map(v=>({
       response:v,useful:!v||direction==null?null:v===direction,
+      ...v&&direction!=null&&v!==direction&&task.best.fallback&&{uncertain:task.best.fallback},
       recovery:!attempt&&task.best.back&&remaining>=2+task.best.back.route.length?
         task.best.back.host:undefined
     }));
@@ -154,6 +166,11 @@ export function createIndicatorReader(options={}){
     const observed={credit,target:r.target};
     const aligned=route[0]===r.target;
     if(r.complete!=null){
+      if(r.provisional){
+        // A credit is not enough to identify the causal attribute.
+        return {...observed,additional:credit?'tolerated-here':'unresolved',
+          ...!credit&&{lack:'mixed-project-refused'}};
+      }
       if(r.complete<0)return {...observed,lack:'non-isolated-attempt'};
       if(firstSignal)observed.sample={credit,response:firstSignal};
       if(!credit){
@@ -186,8 +203,16 @@ export function createIndicatorReader(options={}){
     const change={before:r.before,after,sign,link};
     if((link===false||options.alwaysReturn)&&attempt===0&&!options.passive){
       const back=task.best.back;
-      if(back&&returnTo(back.host,back.route,options.alwaysReturn?'unconditional':'adverse-observation'))change.repair=back.host;
-      else change.expired=true;
+      const fallback=task.best.fallback;
+      if(back&&!(options.ignoreRollback&&fallback)&&
+         returnTo(back.host,back.route,options.alwaysReturn?'unconditional':'adverse-observation'))
+        change.repair=back.host;
+      else if(link===false&&fallback?.contact===r.target&&fallback.requires===1-r.k&&
+              fallback.route.length<remaining&&cost.assess(1,fallback.route.length)){
+        s.provisional=fallback;
+        route=fallback.route;
+        change.conditional=fallback;
+      }else change.expired=true;
     }
     return {...observed,...effect,change};
   }

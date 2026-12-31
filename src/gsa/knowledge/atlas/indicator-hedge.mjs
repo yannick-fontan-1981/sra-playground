@@ -15,7 +15,7 @@ function start(cost,stats){
 // Reverse completion costs. A state records the missing contributors
 // *after* reaching a site. A predecessor of v either already visited v
 // or made its first visit on that edge. The receiver cannot be crossed.
-function inverse({bySite,rivals},pred,k,cost,stats){
+function inverse({bySite,rivals},pred,k,cost,stats,tolerant=false){
   if(!start(cost,stats))return;
   const {receiver,parts}=rivals[k];
   const bit=new Map(parts.map((j,i)=>[j,1<<i]));
@@ -26,7 +26,7 @@ function inverse({bySite,rivals},pred,k,cost,stats){
     if(!debit(cost,stats,'search'))return;
     for(const u of pred[at]){
       if(!debit(cost,stats,'edges'))return;
-      if(u===receiver||bySite.get(u)===1-k)continue;
+      if(u===receiver||!tolerant&&bySite.get(u)===1-k)continue;
       const renewed=bit.get(at);
       for(const before of renewed?[bits,bits|renewed]:[bits]){
         if(renewed&&before!==bits&&!debit(cost,stats,'edges'))return;
@@ -45,6 +45,58 @@ function inverse({bySite,rivals},pred,k,cost,stats){
 function order(a,b){
   for(let i=0;i<a.rank.length;i++)if(a.rank[i]!==b.rank[i])return a.rank[i]-b.rank[i];
   return 0;
+}
+
+// A possible completion can depend on an unknown absence of penalties.
+// Do not treat that unknown as established or count a mixed test as
+// a new training label for one cause.
+export function licensing(state,contact,steps,k,cost){
+  const term='world.goal.exclude';
+  const required=state.rivals[k].parts.toSorted((a,b)=>a-b);
+  const forbidden=state.rivals[1-k].parts.toSorted((a,b)=>a-b);
+  const seen=[...new Set([contact,...steps].filter(i=>state.bySite.has(i)))].sort((a,b)=>a-b);
+  if(!cost.assess(2,2*(required.length+seen.length)+forbidden.length))return;
+  function accepts(ban){
+    if(cost.q)return cost.q.ask(term,{
+      [term+'#states']:[seen],[term+'#targets']:required,[term+'#forbidden']:ban
+    },'would-an-extra-contact-matter').value?.includes(0);
+    return required.every(i=>seen.includes(i))&&!seen.some(i=>ban.includes(i));
+  }
+  const strict=accepts(forbidden),open=accepts([]);
+  if(strict===false&&open===true)return {required,additional:seen.filter(i=>!required.includes(i)),
+    strict,open};
+}
+
+// If restoration would spend the last useful opportunity, reconsider
+// the premise that contacting the rival *forbids* success. Strict plans
+// remain preferable whenever they can still handle both answers.
+function conditional(state,pred,rival,remaining,cost,stats,options){
+  if(!rival.length||rival[0].no<=remaining&&!options.ignoreRollback)return;
+  const alt={},attempts=options.protectChoice?[rival[0]]:rival;
+  if(!cost.test(attempts.length))return;
+  // A permissive plan still needs a contact with every other required
+  // site and a separate terminal test. Avoid constructing useless tables.
+  const viable=attempts.filter(t=>t.path.length+state.rivals[1-t.k].parts.length+1<=remaining);
+  if(!viable.length)return;
+  const needs=new Set(viable.map(t=>1-t.k));
+  const paths=state.rivals.map((_,i)=>alt.lack||!needs.has(i)?undefined:inverse(state,pred,i,cost,alt,true));
+  for(const k of ['search','edges','walks'])stats[k]=(stats[k]??0)+(alt[k]??0);
+  if(alt.lack){stats.alternativeLimit=alt.lack;return}
+  const candidates=[];
+  for(const first of viable){
+    if(!cost.test())return;
+    const target=1-first.k;
+    const suffix=paths[target](first.path.at(-1));
+    if(!suffix||first.path.length+suffix.length>remaining)continue;
+    const no=first.path.length+suffix.length,yes=first.yes;
+    const fallback={requires:target,contact:first.path.at(-1),route:suffix,
+      condition:'additional-contact-tolerated',cost:no};
+    candidates.push({...first,fallback,rank:[Math.max(yes,no),yes+no,yes,first.path.length]});
+  }
+  if(!candidates.length||!cost.test(candidates.length)||!cost.assess(1,1))return;
+  const best=candidates.sort(order)[0],plan=best.fallback;
+  const predicted=licensing(state,plan.contact,plan.route,plan.requires,cost);
+  if(predicted){plan.predicted=predicted;return best}
 }
 
 export function hedge(state,remaining,permitUndo,cost,options={}){
@@ -88,7 +140,7 @@ export function hedge(state,remaining,permitUndo,cost,options={}){
   }
   const rival=optionsAt.sort(order);
   if(!rival.length)return {stats,lack:origins.some(Boolean)?'insufficient-time':'incompatible-assignments'};
-  const best=rival[0];
+  const best=options.compatible&&conditional(state,pred,rival,remaining,cost,stats,options)||rival[0];
   // Each candidate first contact/return pair was a graph search
   // result. Charge the comparisons and the two distinct decision arms.
   if(!cost.test(rival.length)||!cost.assess(2,2))return {stats,lack:'evaluation-limit'};
