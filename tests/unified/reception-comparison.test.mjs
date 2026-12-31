@@ -112,3 +112,31 @@ test('U681 identical public prefix, material revision and a borrowed operation w
   assert.equal(arm('prevent').accepted,20);
   assert.equal(arm('both').accepted,21);
 });
+
+function anticipation(tag){
+  const x=read('docs/unified/evidence/'+tag+'-projects.json.gz');
+  assert.deepEqual([...new Set(Object.values(x.sources))],['e3c7a76f1292e8371c2be12d5d8c02e9ba7585fa']);
+  const pairs=verifyComparison(x);
+  assert(pairs('immediateAnalogy','plainAnalogy').differences.every(t=>t.equal&&t.review));
+  const same=(a,b)=>x.arms[a].records.every((r,i)=>x.arms[b].records[i].hash===r.hash);
+  return {x,pairs,same};
+}
+
+test('U681 from opening a copied role can spend the last opportunity for a distinct mechanism',()=>{
+  const {x,same}=anticipation('U681b'),{arms}=x;
+  assert.equal(Object.values(arms).reduce((n,t)=>n+t.metrics.actions,0),30009);
+  for(const [k,v]of Object.entries(arms)){
+    assert.equal(v.metrics.won,k==='priorLaw'?55:56);
+    if(!['priorLaw','combinedAnalogy'].includes(k))assert(same('stock',k));
+  }
+  const record=(k,n)=>arms[k].records.find(t=>t.code===n);
+  const offers=k=>record(k,'SS07').projections.find(t=>t.at===43).trials
+    .map(t=>[t.laws,t.expanded,t.planned]);
+  assert.deepEqual(offers('stock'),[[[2,0],506,undefined],[[2,1],1121,58]]);
+  assert.deepEqual(offers('priorLaw'),[[[2,2],2562,undefined],[[2,0],506,undefined]]);
+  assert.deepEqual([record('stock','SS07').won,record('priorLaw','SS07').won],[2,1]);
+  assert.equal(arms.immediateAnalogy.metrics.expanded-arms.stock.metrics.expanded,12000);
+  const alternative=record('immediateAnalogy','SS10').projections.find(t=>t.comparison);
+  assert.deepEqual([alternative.at,alternative.comparison.old.at,alternative.comparison.status],
+    [199,37,'unresolved']);
+});
