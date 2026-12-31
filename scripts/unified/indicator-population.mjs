@@ -101,7 +101,7 @@ function jumps(m,r){
   return [{...m,jump,start:path[0],goal:path[mid]},[path.slice(0,mid+1),[path[0],...path.slice(mid).reverse()]]];
 }
 
-function sample(seed,family,serial){
+export function sample(seed,family,serial){
   const r=random([seed,family,serial]);
   const w=4+r.pick(2),h=4+r.pick(2),step=w===4&&h===4?14:12;
   const origin=[w,h].map(n=>step/2+1+r.pick(63-n*step));

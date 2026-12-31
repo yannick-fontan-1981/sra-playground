@@ -28,7 +28,10 @@ export function distance(m){
   }
 }
 export function episode(m,sequence,budget){
-  assert(/^[12]*2[12]*$/.test(sequence)&&sequence.length<=8);
+  // The same input can stop having the same effect after a displacement.
+  const phases=Array.isArray(sequence)?sequence.slice():[sequence];
+  assert(phases.length&&phases.every(word=>typeof word==='string'&&/^[12]*2[12]*$/.test(word)&&word.length<=8));
+  let phase=0;
   assert(Number.isSafeInteger(budget)&&budget>0);
   const points=centers(m),neighbors=links(m);
   let at=m.start,view=draw(m,{at,signal:0,used:[]}),events=[],won=false;
@@ -39,6 +42,7 @@ export function episode(m,sequence,budget){
     assert(!won&&budget>0&&command.d===6&&Array.isArray(command.p));
     budget--;
     const id=points.findIndex(p=>p.every((v,i)=>Math.abs(v-command.p[i])<m.step/2));
+    const sequence=phases[phase];
     events=events.concat(id).slice(-sequence.length);
     const destinations=neighbors[at].filter(to=>events.length===sequence.length&&
       events.every((u,i)=>u===(sequence[i]==='1'?at:to)));
@@ -46,6 +50,7 @@ export function episode(m,sequence,budget){
     if(destinations.length){
       at=destinations[0];
       events=[];
+      phase=(phase+1)%phases.length;
       if(at===m.goal)won=true;
       else view=draw(m,{at,signal:0,used:[]});
     }
