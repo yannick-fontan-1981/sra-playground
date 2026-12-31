@@ -73,7 +73,15 @@ async function collect(row,seed,options){
         assert.equal(p.derivation.remaining,remaining);
         assert.equal(r.proof.project.intent,p.project);
         assert.equal(r.proof.project.length,p.length);
-        assert.equal(digest(r.proof.evidence?.alternatives),digest(p.derivation.forecasts));
+        // Identification can offer a control before a local position
+        // model exists. Absence must agree on both sides, never become
+        // a supported prediction or conceal a missing trajectory.
+        const alternatives=r.proof.evidence?.alternatives;
+        if(alternatives===undefined||p.derivation.forecasts===undefined){
+          assert.equal(p.project,'identify');
+          assert.equal(alternatives,undefined);
+          assert.equal(p.derivation.forecasts,undefined);
+        }else assert.equal(digest(alternatives),digest(p.derivation.forecasts));
         const disagree=!agrees(cmd,r.command);
         assert.equal(disagree,!p.same);
         if(disagree){

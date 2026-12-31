@@ -19771,3 +19771,20 @@ Au geste 207, première divergence, la commande 2 remplace la 5. Les prévisions
 Le fond seul donne les mêmes parcours que le traitement complet. La géométrie seule et l’observation passive restent à 54. L’ancienne lecture des autres conditions conserve le crédit en un geste de moins. Retirer le contrôle de marque ne change aucun geste. Ce contrôle vérifie une conséquence et ne peut expliquer le choix antérieur. Direct à hypothèses égales et retrait du relevé reproduisent les décisions. Aucun avantage attribuable au volume de l’atlas.
 
 610 743 développements contre 570 211, 4 048 898 transitions contre 3 759 159, 29 branches au maximum sur 32, sur des parcours désormais de longueurs différentes. 37 formes dans les traces. 95ᵉ centile hors capteurs et recherche de 12,63 ms sous charge concurrente, cible de 2 ms dépassée. L’examen des transformations reste séparé. Aucun nouveau succès indépendant ni changement du pilote par défaut.
+
+### U675d · Rejouer les projets écartés avant de donner un droit de décision
+
+[Branches natives](evidence/U675b-model-alternatives.json.gz) · [Durées déclarées](evidence/U675c-delays.json.gz) · [Protocole](U649-protocole.md). Étude rétrospective sur les dix ouvertures de développement de U667t, partie enregistrée de U667x. Outil `92bb592da` avec correction du contrôle d’absence pour les neuf gestes d’identification sans prévision de position, livrée ici. Aucun changement du lecteur ou de l’arbitrage. Reconstitution des 4 231 gestes du pilote, de toutes les propositions et des alternatives à un pas. Relecture exacte de chaque préfixe avant l’intervention. Hors parcours témoin, chaque série rejoue 15 095 gestes de préfixe et 3 365 gestes d’alternatives. Deux passages identiques sur chaque image. Les anticipations sur le reste du niveau sont fixées avant l’essai, sans réparation après démenti.
+
+| Occasions | Essais | Crédit plus tôt | Au même moment | Plus tard | Pas de crédit au terme du projet | Partie perdue |
+|---|---:|---:|---:|---:|---:|---:|
+| Tous les désaccords soutenus | 106 | 29 | 4 | 37 | 28 | 8 |
+| Premier désaccord soutenu de chaque niveau concerné | 34 | 13 | 1 | 6 | 10 | 4 |
+| Plan avec début revalidé | 27 | 11 | 3 | 7 | 3 | 3 |
+| Unanimité des prévisions sur le premier geste | 98 | 25 | 4 | 34 | 27 | 8 |
+
+La ligne des 106 écarte 55 offres partielles parmi les 161 désaccords. Les 29 raccourcis touchent 16 niveaux distincts déjà gagnés. Les durées ne s’additionnent pas car les préfixes se recouvrent. À chaque crédit observé, la dernière commande annoncée est celle qui l’obtient. Aucune garantie de crédit supplémentaire sur un épisode. L’unanimité sur la première transition laisse subsister les huit pertes.
+
+**Ce qui était connaissable.** L’examinateur sait après coup que 53 projets sont plus courts que la suite du témoin. 29 réussissent, 22 restent inachevés et deux perdent. Avant la décision, les deux lecteurs déclarent une durée dans 87 cas. L’offre écartée annonce une durée inférieure dans 39 cas. Elle gagne plus vite dans 21, reste inachevée dans 16 et perd dans deux. Parmi les 39, une première transition a déjà été réalisée, expliquée et intégrée au plan poursuivi dans onze cas. Dix réussissent plus vite et un échoue à terminer, SS18 geste 347. Les 28 autres donnent onze raccourcis, quinze projets inachevés et deux fins de partie. Les conditions de ces groupes diffèrent, notamment pour l’incertitude, et la sélection est rétrospective. Le rapport des fréquences ne démontre pas la causalité de la revalidation.
+
+Les durées peuvent être déclarées pour des finalités différentes. Avant tout changement de droit, comparer les obligations ancrées sur l’image et simuler le projet concurrent dans la représentation du titulaire, avec contrôles de retrait. Ne pas faire dépendre une décision de la durée future réellement observée. Les données de U675 restent côté examinateur. Pour reconstruire le second tableau de données depuis les journaux de développement U667t, utiliser `node scripts/unified/proposed-delays.mjs <dossier-des-dix-reçus-U667t> <rapport.json.gz>`. Les empreintes de toutes les questions sont vérifiées face à U667x.
