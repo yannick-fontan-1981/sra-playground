@@ -257,7 +257,8 @@ export function development(){
     ['U659','rebound','banking','Rôles et accès révisés'],
     ['U661','revisedOrder','rebound','Superpositions et transmission'],
     ['U662','projectedSigns','revisedOrder','Objets et projections'],
-    ['U663','otherMeans','projectedSigns','Moyens concurrents et distances']
+    ['U663','otherMeans','projectedSigns','Moyens concurrents et distances'],
+    ['U664','jointRanking','otherMeans','Classement et simultanéité']
   ];
   const lines=[];
   for(const [id,arm,ref,label]of publications){

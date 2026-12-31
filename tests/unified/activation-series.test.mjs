@@ -5,6 +5,7 @@ import {read,digest} from '../../scripts/unified/harness.mjs';
 import {verifyComparison} from '../../scripts/unified/project-comparison.mjs';
 
 const revisions={
+  U664:'d6c926bd99e26eb29f7ea2d45f44554567226e18',
   U663:'a03be96ebee88af58e55f66b3915d595b6c9b0ee',
   U662:'825c0920c561a270bf536f91fe67107458bcc453',
   U661:'8cf8357377e3d1fba9404255bd93c1b9c122fe30',
@@ -349,6 +350,56 @@ test('U663 revisits one relaxed witness, then prices the realized geometry on a 
       assert.deepEqual([v.holds,v.table,v.price,v.estimates],[[106],[[21,22],[17,18]],39,134]);
       assert.equal(v.excluded.length,7);
       assert.deepEqual([60000-b.effort.search,300000-b.effort.edges],[46,343]);
+    }
+  }
+});
+
+test('U664 ranks new pairs and excludes futures that require an unjustified timing assumption',()=>{
+  for(const [tag,won,actions,gain] of [['b',51,2475,1],['c',77,4102,7],['d',461,22026,6]]){
+    const {x,pair}=checked('U664'+tag,'otherMeans','jointRanking','directRanking');
+    const m=x.arms.jointRanking.metrics,main=pair('otherMeans','jointRanking');
+    assert.deepEqual([m.won,m.actions,main.gained],[won,actions,gain]);
+    const changed=main.differences.filter(t=>!t.equal);
+    assert.equal(changed.length,gain);
+    assert(changed.every(t=>t.code==='SS06'&&t.delta===1));
+    if(tag!=='c')continue;
+    const count=key=>x.arms[key].metrics.won;
+    assert.equal(count('jointRanking')-count('onlyFacts')-count('onlyTime')+count('thirdDistance'),7);
+    for(const key of ['thirdDistance','onlyTime','onlyFacts','oneFact','noDelivery','noInstalled',
+      'partitionStocks','firstCost','seenOnly','blockedAlias'])assert.equal(count(key),70);
+    for(const key of ['firstLaw','flatGoal','givenFeatures'])assert.equal(count(key),77);
+    assert.equal(count('quickRanking'),80);
+    const r=row(x,'jointRanking','SS06'), i=116;
+    const log=x.observations[r.trace].find(t=>t.i===i).prior;
+    const a=log.project.phases.ordering.alias;
+    assert.equal(a.form,'mobilization.relevance.ambiguity');
+    assert.deepEqual(a.contrast.map(t=>[t.at,t.score,t.stock,t.installed,t.transfer]),[
+      [[224,204],6,5,[],[[209,190]]],[[224,204],6,4,[190],[[208,170]]]
+    ]);
+    assert.deepEqual(a.affected,['installed','transfer']);
+    assert.equal(a.count,15);
+    const trial=a.trial;
+    assert.deepEqual([trial.cost.expanded,trial.cost.steps,trial.temporal.checks,
+      trial.temporal.diverged,trial.entries,trial.checks],[3930,42124,3920,769,8215,618690]);
+    assert.deepEqual(trial.conditions,[{step:3,index:1,count:1,of:5}]);
+    assert.deepEqual(trial.retained,[[0,1,2,3,4],[2]]);
+    assert.deepEqual(r.cost,[33,38,44,28,4]);
+    assert.deepEqual(row(x,'firstLaw','SS06').cost,[33,38,44,30,4]);
+    for(const event of changed){
+      const {samples}=x.details.find(t=>t.code===event.code&&t.view===event.view);
+      const d=samples.filter(t=>t.i>=event.first.at&&t.prior.tracking);
+      assert.deepEqual([d[0].i,d.length],[event.first.at,28]);
+      for(const [k,t]of d.slice(0,-1).entries()){
+        assert(t.result.explained);
+        assert(t.prior.forecast.some(w=>w.live&&isDeepStrictEqual(w.positions,d[k+1].prior.priorPosition)));
+      }
+      assert(d.at(-1).prior.forecast.some(w=>w.live&&w.credit));
+      assert.equal(d.at(-1).result.status,'credit');
+      if(event.view!=='native')continue;
+      assert.deepEqual([event.first.old.action,event.first.issued.action],[1,5]);
+      assert.deepEqual([d[3].result.prior,d[3].result.left],[5,1]);
+      assert(d[4].result.concurrent&&d[4].result.recheck.keep);
+      assert.equal(d[4].result.recheck.checked,23);
     }
   }
 });

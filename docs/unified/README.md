@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Dernière évaluation vérifiée U644z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
-**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 50 niveaux sur 80 entre U654 et U663. 4 jeux terminés sur les dix départs ouverts. Gains nets sur les départs connus, SS10 +3 et SS09 +2 et SS03 +1 et SS06 +2.
+**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 51 niveaux sur 80 entre U654 et U664. 4 jeux terminés sur les dix départs ouverts. Gains nets sur les départs connus, SS10 +3 et SS09 +2 et SS03 +1 et SS06 +3.
 
 | Lecteur isolé | Niveaux natifs | Gains / pertes | Gestes | Développements | Transformations |
 |---|---:|---:|---:|---:|---:|
@@ -21,6 +21,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U661](evidence/U661b-projects.json.gz) · Superpositions et transmission | 48/80 | 1 / 0 | 2 381 | 468 751 | [446/800](evidence/U661d-projects.json.gz) |
 | [U662](evidence/U662b-projects.json.gz) · Objets et projections | 49/80 | 1 / 0 | 2 402 | 470 326 | [449/800](evidence/U662d-projects.json.gz) |
 | [U663](evidence/U663b-projects.json.gz) · Moyens concurrents et distances | 50/80 | 1 / 0 | 2 444 | 471 237 | [455/800](evidence/U663d-projects.json.gz) |
+| [U664](evidence/U664b-projects.json.gz) · Classement et simultanéité | 51/80 | 1 / 0 | 2 475 | 500 040 | [461/800](evidence/U664d-projects.json.gz) |
 
 Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Ces contrôles précèdent les modifications du lecteur. Une présentation transformée reste une variante du même jeu.
 
@@ -19526,3 +19527,34 @@ Aucune perte. Toujours quatre des dix jeux et 38 des 100 présentations transfor
 **Prochaine question.** Une possibilité peut-elle rester introuvable alors que la transition nécessaire est déjà représentée et simulable ? Comparer le prolongement de la même recherche et l'examen des faits conjoints encore inexplorés sur la même géométrie.
 
 **Reproduction.** Procédure U655, `waves.means` et ensembles `native`, `means`, `extended`. Comparer avec `node scripts/unified/reconstruction-series.mjs means <U663> <ensemble> <sortie-neuve.json.gz> <U662>`. Vérifier avec `node --test tests/knowledge/atlas/route-alternatives.test.mjs tests/unified/activation-series.test.mjs`. [Natif](evidence/U663b-projects.json.gz) · [Retraits et prévisions](evidence/U663c-projects.json.gz) · [Transformations](evidence/U663d-projects.json.gz).
+
+### U664 · Réviser ce que la méthode de recherche juge différent
+
+[Gel du code](https://github.com/yannick-fontan-1981/sra-playground/commit/d6c926bd99e26eb29f7ea2d45f44554567226e18) · Lot 3 · Dix départs publics de développement du lecteur isolé. Même perception et même plafond par épisode que U663. Les activations et les comparaisons portent sur des trajectoires depuis le départ. Les lois évaluées viennent du modèle construit sur l'image publique.
+
+**Rupture.** Le lecteur représente déjà le déplacement d'un objet, sa transformation en appui et une relation géométrique susceptible de déplacer plusieurs objets. Sur la quatrième ouverture de SS06, sa recherche d'un trajet consomme 12 000 développements, puis celle d'un appui 12 000 et 90 000 transitions. La difficulté détectée est une distinction perdue par la méthode. La forme `mobilization.relevance.ambiguity` retrouve 15 paires de simulations sur les 16 premiers états évalués qui partagent les positions, l'acteur commandé et le score, mais diffèrent dans les effets disponibles. Les états 0 et 2 ont les acteurs en 224 et 204, le même contrôle et un coût de 6. Dans le second, une des cinq charges a déjà formé un appui en 190 et la possibilité 209 vers 190 a laissé place à 208 vers 170. Le résumé qui sert à ordonner les essais cachait ce changement. La détection ne consulte aucun retour futur.
+
+**Construction.** La nouvelle recherche repart de l'état réel avec le but inchangé. Elle donne priorité à des faits puis à des paires de faits encore absents de son index local, en y ajoutant les appuis et les extrémités de transferts distingués par le diagnostic. Elle vérifie si les effets proposés tiennent sous deux interprétations temporelles, priorité au plus proche ou exécution conjointe. Une divergence suspend cette arête dans cette recherche uniquement. Parmi 3 920 projections concurrentes, 769 divergent. Les projections sont débitées. La recherche supplémentaire utilise 3 930 développements et 42 124 transitions, seconds calculs inclus. L'index examine 618 690 clés et en conserve 8 215. Ces opérations ne sont pas des transitions physiques. Bornes de l'index, 32 faits par état, 262 144 entrées et 4 millions de vérifications. Saturé, il cesse de privilégier la nouveauté.
+
+**Décision.** Au geste 116 la commande 5 remplace la direction 1. Le modèle prévoit de créer un appui en 190. Sa trajectoire conserve les cinq lois du premier participant et demande une seule des cinq lois du second. Le quatrième geste réduit ce dernier domaine à une loi. Le cinquième donne un indice de simultanéité, le lecteur révise le modèle et revalide ses 23 gestes restants. Le crédit arrive au geste 143. Sur les sept présentations gagnantes, les 27 retours intermédiaires concordent avec au moins une projection vivante formulée avant le choix, puis le crédit prévu est constaté.
+
+**Réfutation et attribution.** Un premier prototype exploitant les paires sans protéger la suite contre un changement de loi temporelle prévoyait lui aussi 28 gestes. Il a dû abandonner son plan après huit. Dans la série figée, sur les 33 présentations ciblées, le troisième essai à distance seule, les paires seules et la compatibilité temporelle seule valent chacun 70/264. Ensemble ils atteignent 77, soit une interaction de +7 sur un seul jeu et ses variantes. Revenir aux faits isolés, enlever de l'index les transferts ou les appuis, répartir les essais par nombre de charges restantes ou retirer la détection ramène à 70. L'observation seule conserve les parcours du témoin. Fournir directement les catégories à comparer obtient 77 aussi. Une loi fixée par participant suffit également, avec 30 gestes au lieu de 28 sur le niveau natif. Supprimer le terme de distance conserve 77. La sélection visuelle plus simple de U662 porte la série à 80.
+
+La perte d'information et les deux relations concernées sont établies dans l'épisode. Le test après deux limites, le choix des champs comparables, la priorité aux faits nouveaux, les deux variantes temporelles et le calcul de leurs conséquences restent fournis. Le test de compatibilité est conditionnel aux modèles considérés. Les alternatives inconnues restent possibles.
+
+| Mesure | U663 | U664 | Direct à hypothèses égales |
+|---|---:|---:|---:|
+| Niveaux natifs | 50/80 | 51/80 | 51/80 |
+| Gestes natifs | 2 444 | 2 475 | 2 475 |
+| Développements et transitions | 471 237 et 3 002 280 | 500 040 et 3 218 430 | 500 040 et 3 218 430 |
+| CPU natif en secondes | 42,204 | 44,703 | 46,908 |
+| Niveaux transformés | 455/800 | 461/800 | 461/800 |
+| Gestes transformés | 21 840 | 22 026 | 22 026 |
+| Développements et transitions | 4 280 244 et 27 023 683 | 4 452 936 et 28 319 853 | 4 452 936 et 28 319 853 |
+| CPU transformé en secondes | 535,655 | 494,349 | 450,750 |
+
+Aucune perte, 4/10 jeux et 38/100 présentations transformées terminés. Sur les 57 épisodes et 2 481 occasions natives, 8 épisodes à au moins une limite et 29 branches au plus. Médiane totale 4,26 ms, 95e centile 12,63 ms, maximum 709,49 ms. Hors perception et recherche, 95e centile 2,56 ms. Maximum mémoire 448 244 Kio. Les temps dépendent des passages concurrents. Le calcul direct reproduit les mêmes choix. Aucun changement du pilote ni gain sur cas indépendant.
+
+**Suite.** Parmi les 35 formes figurant dans les preuves, lesquelles modifient les décisions ou la réussite ? Retirer chaque opérateur avec toutes les autres formes accessibles et comparer les répertoires compilés de différentes tailles.
+
+**Reproduction.** Procédure U655, `waves.ranking` et ensembles `native`, `means`, `extended`. Comparer avec `node scripts/unified/reconstruction-series.mjs ranking <U664> <ensemble> <sortie-neuve.json.gz> <U663>`. Vérifier avec `node --test tests/knowledge/atlas/score-aliases.test.mjs tests/unified/activation-series.test.mjs`. [Natif](evidence/U664b-projects.json.gz) · [Retraits et prévisions](evidence/U664c-projects.json.gz) · [Transformations](evidence/U664d-projects.json.gz).
