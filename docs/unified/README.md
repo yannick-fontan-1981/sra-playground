@@ -19558,3 +19558,30 @@ Aucune perte, 4/10 jeux et 38/100 présentations transformées terminés. Sur le
 **Suite.** Parmi les 35 formes figurant dans les preuves, lesquelles modifient les décisions ou la réussite ? Retirer chaque opérateur avec toutes les autres formes accessibles et comparer les répertoires compilés de différentes tailles.
 
 **Reproduction.** Procédure U655, `waves.ranking` et ensembles `native`, `means`, `extended`. Comparer avec `node scripts/unified/reconstruction-series.mjs ranking <U664> <ensemble> <sortie-neuve.json.gz> <U663>`. Vérifier avec `node --test tests/knowledge/atlas/score-aliases.test.mjs tests/unified/activation-series.test.mjs`. [Natif](evidence/U664b-projects.json.gz) · [Retraits et prévisions](evidence/U664c-projects.json.gz) · [Transformations](evidence/U664d-projects.json.gz).
+
+### U665 · Quelle part du répertoire intervient sur les dix ouvertures ?
+
+**U665b.** [Gel du lecteur et de l'examinateur](https://github.com/yannick-fontan-1981/sra-playground/commit/b8fef70949f9d96222c2be67fa16cd9e87c179a3) · [Protocole du lot 4](U649-protocole.md) · [23 conditions, dix trajectoires natives chacune](evidence/U665b-repertoires.json.gz). Deux références rétrospectives. Les 35 formes observées sur les décisions et les retours de U664b comprennent 11 formes de monde, 17 de raisonnement et 7 de mobilisation. Parmi elles, 23 interviennent dès la première réflexion d'au moins un des dix départs. L'examinateur reconstruit cette liste sans aucun retour ultérieur et vérifie son identité avant de publier le bilan.
+
+| Répertoire exécutable | Niveaux /80 | Jeux /10 | Gestes |
+|---|---:|---:|---:|
+| 900, avec ou sans relevé des requêtes | 51 | 4 | 2 475 |
+| 35 présentes dans les preuves | 51 | 4 | 2 475 |
+| 23 de l'ouverture | 25 | 0 | 1 149 |
+| 23 et 12 voisines des formes ultérieures | 25 | 0 | 1 149 |
+| 35 voisines, aucun des producteurs enregistrés | 0 | 0 | 0 |
+| 865 restantes seules, ou aucun opérateur | 0 | 0 | 0 |
+| 100 ou 300 dont les 35, deux sélections de chaque taille | 51 | 4 | 2 475 |
+| 100 dont les 23, deux sélections | 25 | 0 | 1 149 |
+| 300 dont les 23, sélection A | 41 | 3 | 2 057 |
+| 300 dont les 23, sélection B | 25 | 0 | 1 149 |
+| 100 ou 300, tirages libres ou excluant les 35 | 0 | 0 | 0 |
+| Calcul direct à hypothèses égales | 51 | 4 | 2 475 |
+
+Le relevé couvre aussi les demandes sans proposition. En présence des 35 formes, les deux tailles intermédiaires, la réduction à 35 et le répertoire complet rendent les mêmes décisions, gestes, retours et consommations logiques. 500 040 développements, 3 218 430 transitions, au plus 29 branches, huit épisodes à au moins une limite. CPU sur ces passages, 47,263 s avec le relevé complet, 53,906 s avec 35 et 39,594 s en calcul direct. Le 95e centile hors perception et recherche est respectivement de 2,76, 3,23 et 1,92 ms. Les temps dépendent des exécutions concurrentes. Aucune accélération attribuée à une réduction de la bibliothèque.
+
+**Limites de la comparaison.** Dans les tirages libres, le modèle se trouve arrêté avant un premier projet autorisé, à la lecture de la scène ou à la formulation d'un but. Les opérations non sollicitées ne sont donc pas caractérisées par ces zéros. Le code conserve les capteurs, les déclencheurs, les compilateurs locaux, les modèles de transition, les fonctions de recherche, les parents et les types. Les opérateurs retirés ne sont plus accessibles par les index. Les exécutables ne sont pas purgés du processus et les 35 n'ont pas été découvertes à l'aveugle. Aucune mesure de généralisation indépendante.
+
+**Épreuve suivante.** Les deux versions de 300 avec les prérequis d'ouverture diffèrent entre autres par quatre formes utilisées en jeu, la sélection du mode, la réfutation, les obligations de continuité et la survie d'une hypothèse. Remplacer chaque forme par une forme du même sujet dans l'autre tirage et comparer les 16 combinaisons sur les deux fonds. Le nombre de places et le profil par sujet sont fixés. Le seuil de conclusion est la différence de geste ou de crédit. La série de retraits individuels parmi les 900 se poursuit séparément.
+
+**Reproduction.** Commandes du [protocole](U649-protocole.md), série `size` puis `composition`, toutes deux sur `native`. Tests `node --test tests/unified/repertoire-conditions.test.mjs`. Aucun changement du pilote ni des autorisations.

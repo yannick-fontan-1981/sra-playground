@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {read} from '../../scripts/unified/harness.mjs';
-import {allForms,draw,profile,varieties} from '../../scripts/unified/repertoire-conditions.mjs';
+import {allForms,draw,profile,varieties,cross} from '../../scripts/unified/repertoire-conditions.mjs';
 import {packRequests} from '../../scripts/unified/project-occasions.mjs';
 import {account} from '../../src/gsa/knowledge/atlas/consult.mjs';
 import {createLearner} from '../../src/gsa/knowledge/atlas/learner.mjs';
@@ -76,4 +76,21 @@ test('Request data are shared only between identical definitions, preserving eac
   const {calls,definitions}=packRequests(items);
   assert.equal(definitions.length,2);
   assert.deepEqual(calls.map(([order,i])=>({order,...definitions[i]})),items);
+});
+
+test('The four position changes keep all other forms, topic counts and initial support fixed',()=>{
+  const {controls,exchanges}=cross(seen,arms);
+  assert.equal(exchanges.length,4);
+  assert.equal(Object.keys(controls).length,32);
+  assert.deepEqual(controls.mixA15,arms.initA300);
+  assert.deepEqual(controls.mixB0,arms.initB300);
+  for(const [name,keys]of Object.entries(controls)){
+    const original=arms['init'+name[3]+'300'],mask=Number(name.slice(4));
+    assert.deepEqual(profile(keys),profile(original));
+    assert(arms.openingOnly.every(k=>keys.includes(k)));
+    for(const [j,t]of exchanges.entries()){
+      assert.equal(keys.includes(t.id),!!(mask&(1<<j)));
+      assert.notEqual(keys.includes(t.id),keys.includes(t.place));
+    }
+  }
 });

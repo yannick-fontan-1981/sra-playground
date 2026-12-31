@@ -112,3 +112,31 @@ export function varieties(core){
   for(const [key,id]of Object.entries(removed))arms[key]=allForms.filter(k=>k!==id);
   return {arms,removed};
 }
+
+// Follow-up after the two 300-form series with identical opening
+// prerequisites diverged. Keep 300 slots, the same family and the same
+// topic at every exchange. Repeat all substitutions on both backgrounds.
+export function cross(core,arms=varieties(core).arms){
+  const a=arms.initA300,b=arms.initB300;
+  const delta=a.filter(k=>core.includes(k)&&!b.includes(k));
+  if(delta.length!==4||b.some(k=>core.includes(k)&&!a.includes(k)))throw Error('Unexpected backgrounds');
+  const exchanges=[];
+  for(const id of delta){
+    const f=rules.get(id);
+    const slots=b.filter(k=>!a.includes(k)&&!core.includes(k)&&
+      rules.get(k).family===f.family&&rules.get(k).topic===f.topic);
+    const place=slots.find(k=>rules.get(k).effect.type===f.effect.type)??slots[0];
+    if(!place||exchanges.some(t=>t.place===place))throw Error('No matched original slot');
+    exchanges.push({id,place});
+  }
+  const controls={};
+  for(const [group,ids]of [['A',a],['B',b]])for(let i=0;i<16;i++){
+    const kept=new Set(ids);
+    for(const [j,{id,place}]of exchanges.entries()){
+      kept.delete(id);kept.delete(place);
+      kept.add(i&(1<<j)?id:place);
+    }
+    controls['mix'+group+i]=allForms.filter(k=>kept.has(k));
+  }
+  return {exchanges,controls};
+}

@@ -6,21 +6,23 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {read,digest,save} from './harness.mjs';
 import {sweep,sourceRevision,examine,policies} from './project-occasions.mjs';
 import {summarize,verifyComparison} from './project-comparison.mjs';
-import {varieties,profile,initialForms} from './repertoire-conditions.mjs';
+import {varieties,profile,initialForms,cross} from './repertoire-conditions.mjs';
 
 const archive='docs/unified/evidence/U664b-projects.json.gz';
 const reference=read(archive).arms.jointRanking;
 export const core=reference.metrics.terms;
 const {arms,removed}=varieties(core);
 const base=policies.jointRanking;
+const {exchanges,controls}=cross(core,arms);
 
 export const studies={
   size:['jointRanking',...Object.keys(arms).filter(k=>!removed[k]),'directRanking'],
   each:['allRecorded',...Object.keys(removed)],
+  composition:Object.keys(controls),
   transformed:['jointRanking','onlyRecorded','coreA100','coreB300']
 };
 function install(){
-  for(const [name,repertoire]of Object.entries(arms)){
+  for(const [name,repertoire]of Object.entries({...arms,...controls})){
     const policy={...base,repertoire,recordRequests:true};
     if(policies[name])assert.deepEqual(policies[name],policy);
     else policies[name]=policy;
@@ -75,7 +77,7 @@ export function verifyStudy(study){
   assert(list.every(k=>k===list[0])&&/^[0-9a-f]{40}$/.test(list[0]));
   const measured={};
   for(const [key,t]of Object.entries(study.arms)){
-    const ids=arms[key];
+    const ids=arms[key]??controls[key];
     if(!ids)continue;
     assert.deepEqual(t.configuration,{...base,repertoire:ids,recordRequests:true});
     const counters=t.records.map(r=>inspect(r,ids));
@@ -105,6 +107,15 @@ export function verifyStudy(study){
       assert(pair('allRecorded',k));
     }
   }
+  if(study.pack==='composition'){
+    const prior=read('docs/unified/evidence/U665b-repertoires.json.gz');
+    assert.deepEqual(study.exchanges,exchanges);
+    for(const [k,name] of [['mixA15','initA300'],['mixB0','initB300']]){
+      const controls=study.arms[k].records,old=prior.arms[name].records;
+      assert.deepEqual(controls.map(t=>[t.hash,t.choices,t.review]),old.map(t=>[t.hash,t.choices,t.review]));
+    }
+    for(const k of cases)assert.deepEqual(measured[k].profile,profile(arms['init'+k[3]+'300']));
+  }
   return {measured,pair};
 }
 
@@ -113,7 +124,8 @@ export function combine(pack,root){
   install();
   const set=pack==='transformed'?'extended':'native';
   const report=summarize(pack,set,Object.fromEntries(studies[pack].map(k=>[k,{root}])),
-    pack==='each'?['allRecorded']:['jointRanking','allRecorded']);
+    pack==='each'?['allRecorded']:pack==='composition'?['mixA0','mixB0']:['jointRanking','allRecorded']);
+  if(pack==='composition')report.exchanges=exchanges;
   report.selection=core;
   if(pack==='each')report.interventions=removed;
   verifyStudy(report);
