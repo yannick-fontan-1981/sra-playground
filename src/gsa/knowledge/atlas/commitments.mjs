@@ -45,7 +45,8 @@ export function revalidate(m, plan, budget, ledger, measure, relaxed = false) {
     return { keep: false, reason: 'recheck-limit' };
   const old = plan.footprint.slice(1);
   const { g } = m;
-  const next = [],
+  const states = plan.foreseen && [],
+    next = [],
     required = new Set();
   let s = m.state,
     safe = true,
@@ -63,6 +64,7 @@ export function revalidate(m, plan, budget, ledger, measure, relaxed = false) {
       if (p.risk) safe = false;
       s = p.state;
       next.push(identify(s));
+      states?.push(s);
       if (next.length < n && wins(g, s)) premature = true;
     }
   });
@@ -70,6 +72,9 @@ export function revalidate(m, plan, budget, ledger, measure, relaxed = false) {
     m.live[i]?.includes(m.candidates[i]?.[plan.assumptions[i]])
   );
   const result = compareCommitments(old, next, [compatible, safe, !premature, wins(g, s)], ledger, relaxed);
-  if (result.keep) plan.footprint = [identify(m.state), ...next];
+  if (result.keep) {
+    plan.footprint = [identify(m.state), ...next];
+    if (states) plan.foreseen = [m.state, ...states];
+  }
   return { ...result, checked: n, compatible, safe, premature, goal: wins(g, s) };
 }

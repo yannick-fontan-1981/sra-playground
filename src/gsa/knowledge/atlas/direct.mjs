@@ -73,6 +73,107 @@ function centers(p) {
 }
 function calculate(term, v) {
   switch (term) {
+    case 'team.arrivals': {
+      const goals = v['team.targets'],
+        now = v['team.projected'];
+      if (goals.length !== now.length) return;
+      return goals.map(([x, y], j) => Number(x === now[j][0] && y === now[j][1]));
+    }
+    case 'kinematics.axis': {
+      const [x, y] = v['world.geometry.ray#source'],
+        [u, w] = v['world.geometry.ray#target'];
+      const dx = u - x,
+        dy = w - y;
+      if (!dx && !dy) return;
+      function gcd(m, n) {
+        return n === 0 ? m : gcd(n, m % n);
+      }
+      const stride = gcd(Math.abs(dy), Math.abs(dx));
+      return [dx / stride, dy / stride];
+    }
+    case 'world.symmetry.colorRenaming': {
+      const from = v[term + '#source'],
+        to = v[term + '#target'];
+      if (from.length !== to.length) return;
+      const pairs = new Map();
+      for (let i = 0; i < from.length; i++) {
+        if (from.indexOf(from[i]) !== to.indexOf(to[i])) return;
+        pairs.set(from[i], to[i]);
+      }
+      if (pairs.size <= 512) return Array.from(pairs);
+      return;
+    }
+    case 'world.terrain.bridge': {
+      const board = v[term + '#surface'].map((row) => row.slice()),
+        from = v[term + '#source'],
+        to = v[term + '#target'];
+      const mark = board[from[1]]?.[from[0]];
+      if (mark == null || board.length * board[0].length > 400 || !connect(board, from, to, [mark])) return;
+      const out = [];
+      for (let i = 0; i < board.length; i++)
+        for (let j = 0; j < board[0].length; j++) {
+          if (board[i][j] !== mark || (from[0] === j && from[1] === i) || (to[0] === j && to[1] === i))
+            continue;
+          board[i][j] = null;
+          if (!connect(board, from, to, [mark])) out.push([j, i]);
+          board[i][j] = mark;
+        }
+      return points(out);
+    }
+    case 'reasoning.constraints.hall': {
+      // Maximum matching, instead of considering every subset of jobs.
+      const rows = v[term + '#domains'],
+        matched = new Map();
+      if (rows.length > 12 || rows.flat().length > 512) return;
+      function add(i, seen) {
+        for (const k of rows[i])
+          if (!seen.has(k)) {
+            seen.add(k);
+            if (!matched.has(k) || add(matched.get(k), seen)) {
+              matched.set(k, i);
+              return true;
+            }
+          }
+        return false;
+      }
+      rows.forEach((_, i) => add(i, new Set()));
+      return rows.length - matched.size;
+    }
+    case 'reasoning.planning.linearize': {
+      // Remove a possible last task and count prefixes recursively.
+      const tasks = v[term + '#tasks'],
+        edges = v[term + '#precedence'];
+      if (tasks.length > 15 || edges.flat().some((x) => !tasks.includes(x))) return;
+      const memo = new Map();
+      function ways(left) {
+        if (!left.length) return 1;
+        const key = left.join();
+        if (memo.has(key)) return memo.get(key);
+        let sum = 0;
+        for (const x of left)
+          if (!edges.some(([a, b]) => a === x && left.includes(b)))
+            sum += ways(left.filter((y) => x !== y));
+        memo.set(key, sum);
+        return sum;
+      }
+      return ways(tasks);
+    }
+    case 'reasoning.induction.mode': {
+      const keys = v[term + '#examples'],
+        outcomes = v[term + '#outcomes'];
+      if (keys.length !== outcomes.length) return;
+      const rows = [];
+      for (const x of new Set(keys)) {
+        const ys = outcomes.filter((_, i) => keys[i] === x);
+        const winners = Array.from(new Set(ys), (y) => [y, ys.filter((z) => z === y).length]).sort(
+          (a, b) => b[1] - a[1]
+        );
+        const advantage = winners[0][1] - (winners[1]?.[1] ?? 0);
+        if (advantage) rows.push([x, winners[0][0], advantage]);
+      }
+      if (rows.length <= 512) return rows;
+      return;
+    }
     case 'world.network.quotient': {
       const groups = v['world.network.quotient#classes'];
       const edges = v['world.network.quotient#links'].map(([i, j]) => [groups[i], groups[j]]);

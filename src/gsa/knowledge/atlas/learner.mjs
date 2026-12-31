@@ -14,6 +14,8 @@ import { initialEffort, stateKey, compose, unresolved, diversify } from './proje
 import { anticipate, absorb } from './learning.mjs';
 import { finance, inquiry, frontier } from './opportunities.mjs';
 import { supportProblem, recruit } from './supports.mjs';
+import { combineLayers, proposeLayers, actualLayer, absorbLayers } from './layered-plans.mjs';
+import { currentEvidence, layeredEvidence } from './project-evidence.mjs';
 
 const atlas = compileAtlas();
 function sameImage(a, b) {
@@ -58,13 +60,45 @@ const booleanOptions = [
   'supports',
   'recruit',
   'exportPlan',
-  'keepUntilConflict'
+  'exportEvidence',
+  'keepUntilConflict',
+  'silhouettes',
+  'noConfirmContact',
+  'noBands',
+  'uniformPush',
+  'agentOnly',
+  'cargoOnly',
+  'globalOnly',
+  'sustained',
+  'staticSchedule',
+  'noSubstitute',
+  'noReservation'
 ];
 const knownParents = new Set(atlas.parents.classes.map((c) => c.id));
 
 export function createLearner(options = {}) {
   record(options, [], ['withdraw', 'without', 'limit', 'contactSearch', ...booleanOptions]);
   const settings = structuredClone(options);
+  if (settings.sustained && !settings.globalOnly)
+    throw Error('Continuous direct frontier requires joint search');
+  if ((settings.agentOnly && settings.cargoOnly) || (settings.globalOnly && settings.staticSchedule))
+    throw Error('Contrary layer controls');
+  if (
+    !settings.silhouettes &&
+    [
+      'noConfirmContact',
+      'noBands',
+      'uniformPush',
+      'agentOnly',
+      'cargoOnly',
+      'globalOnly',
+      'sustained',
+      'staticSchedule',
+      'noSubstitute',
+      'noReservation'
+    ].some((k) => settings[k])
+  )
+    throw Error('Layer control without a layer model');
   if (settings.recruit && !settings.supports) throw Error('A division of work requires a proposed support');
   if (
     settings.contactSearch !== undefined &&
@@ -90,10 +124,10 @@ export function createLearner(options = {}) {
   account(atlas, config); // validate the removals before the first observation
   let imageMenu, m, frameSeen, image, trail, goal, plan, ledger, pending, suggestion, clock, reason;
   let memory, seen, refuted, learned, resume, budget, turn;
-  let memo;
+  let memo, layer;
   const diagnostics = []; // Output only. No decision reads the measurements.
   function renew() {
-    imageMenu = m = frameSeen = image = plan = goal = undefined;
+    imageMenu = m = layer = frameSeen = image = plan = goal = undefined;
     memo = settings.carryProof ? {} : undefined;
     memory = new Set();
     seen = new Map();
@@ -150,6 +184,27 @@ export function createLearner(options = {}) {
         );
     const consult = ledger.ask;
     ledger.ask = (...args) => measured('consultation', () => consult(...args));
+    if (settings.silhouettes && !m && !layer)
+      layer = combineLayers(image, menu, ledger, (body) => measured('sensors', body), settings);
+    if (layer) {
+      profile = profiles(atlas, layer, menu, without);
+      const result = proposeLayers(
+        layer,
+        profile,
+        ledger,
+        budget,
+        settings,
+        menu,
+        remaining,
+        turn,
+        measured
+      );
+      if (!result.proposal) return abstain(result.reason);
+      suggestion = result;
+      if (settings.exportEvidence)
+        result.proposal.proof.evidence = layeredEvidence(layer, turn, result.expected, true);
+      return result.proposal;
+    }
     if (!m)
       m = settings.noRebinding
         ? measured('sensors', () => parseWorld(image, menu))
@@ -272,6 +327,7 @@ export function createLearner(options = {}) {
         pending: open,
         goal: focus
       };
+    if (settings.exportEvidence) proof.evidence = currentEvidence(m, turn, expected, plan, focus, open);
     suggestion = { op, expected, open };
     return { command: commandOf(m.g, m.state, op), terminal, proof };
   }
@@ -295,6 +351,19 @@ export function createLearner(options = {}) {
       measured('actual', () => {
         const { command } = input;
         pending = { command: plain(command) };
+        if (layer) {
+          Object.assign(pending, actualLayer(layer, command, suggestion, ledger, settings));
+          return plain({
+            at: turn,
+            aligned: pending.aligned,
+            reason,
+            forecast: pending.expected?.preview,
+            ...(settings.exportEvidence &&
+              pending.expected && {
+                evidence: layeredEvidence(layer, turn, pending.expected, pending.aligned)
+              })
+          });
+        }
         if (!m) return { at: turn, reason };
         const op = publicOperation(m.g, m.state, command);
         if (op == null) return { at: turn, reason: 'unmodeled-command' };
@@ -309,6 +378,9 @@ export function createLearner(options = {}) {
           aligned: pending.aligned,
           reason,
           forecast: expected.preview,
+          ...(settings.exportEvidence && {
+            evidence: currentEvidence(m, turn, expected, pending.aligned ? plan : undefined, goal, open)
+          }),
           // Freeze the non-survivors as well. Reopening one after a
           // contradiction never uses a prediction fitted to this return.
           all: f.question.different?.length
@@ -322,6 +394,11 @@ export function createLearner(options = {}) {
     );
   }
   function learn({ frame, credit }) {
+    if (layer) {
+      const result = absorbLayers(layer, pending, { credit, frame }, ledger, settings, turn, measured);
+      if (!credit) frameSeen = frame.map((row) => Array.from(row));
+      return result;
+    }
     const { command, expected, aligned } = pending;
     if (credit) return { status: 'credit', predicted: expected?.terminal, goal: goal?.role };
     const current = read(frame);
@@ -388,6 +465,7 @@ export function createLearner(options = {}) {
     if (progress) {
       plan.path.shift();
       plan.footprint?.shift();
+      plan.foreseen?.shift();
       if (plan.intent === 'expose')
         plan.assumptions = plan.assumptions
           .filter((a) => a.step > 0)
@@ -424,7 +502,9 @@ export function createLearner(options = {}) {
       budget,
       diagnostics,
       latest: ledger?.records,
-      laws: m?.live.map((row, i) => row.map((r) => m.candidates[i].indexOf(r))),
+      ...(layer
+        ? { layered: true, laws: layer.rules.laws, revisions: layer.changes }
+        : { laws: m?.live.map((row, i) => row.map((r) => m.candidates[i].indexOf(r))) }),
       refuted: [...refuted],
       goal,
       learned,

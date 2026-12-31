@@ -7,9 +7,17 @@ import { performance } from 'node:perf_hooks';
 import { pilot, transfer, execute, metrics } from './openings.mjs';
 import { policy } from './evolution.mjs';
 import { policy as composition } from './composition.mjs';
+import { policy as partnership } from './partnership.mjs';
 const protocol = process.argv[3] ?? 'AC9b';
-assert(['AC9b', 'AC9c', 'AC10a'].includes(protocol));
-const options = protocol === 'AC10a' ? composition : protocol === 'AC9c' ? policy : {};
+assert(['AC9b', 'AC9c', 'AC10a', 'AC11a'].includes(protocol));
+const options =
+  protocol === 'AC11a'
+    ? partnership
+    : protocol === 'AC10a'
+      ? composition
+      : protocol === 'AC9c'
+        ? policy
+        : {};
 const cases = protocol === 'AC9b' ? pilot : [...pilot, ...transfer];
 
 if (typeof global.gc !== 'function') throw Error('Use --expose-gc for the retained-size comparison');
