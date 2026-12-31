@@ -188,8 +188,11 @@ async function exercise(path,phase,system,rotation,revision){
     const training=await learn(sources,prior,before);
     result.training=training;
     const p=path+'-M'+(step+1)+'.json.gz';
-    result.bytes=keep(p,training.final);
+    // If the examiner stopped after a durable write, reproduce that
+    // exact write and require identity without replacing the snapshot.
+    result.bytes=existsSync(p)?read(p).length:keep(p,training.final);
     const packet=recover(p);
+    assert.deepEqual(packet,training.final.packet);
     previous.push(packet);
     samples.push(...training.rows);
     result.training.scores=auditSeries(sources,training.rows);
@@ -231,7 +234,12 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [root,phase,a,b]=process.argv.slice(2);
   assert(root&&stages.includes(phase));
   assert.equal(git('status','--porcelain','--untracked-files=no'),'','use frozen worktree');
-  const revision=git('rev-parse','HEAD');
+  // The draw and decision program remain those of U745a even while
+  // correcting an examiner. Refuse any mismatch instead of reseeding.
+  const revision='559c38edfb84d04a8ae9caeabe8dd92e0787c3eb';
+  git('diff','--exit-code',revision,'HEAD','--','src',
+    ...['continuing-consumer','continuing-isolate','continuing-draw','continuing-world','detached-model']
+      .map(name=>'scripts/unified/'+name+'.mjs'),'docs/unified/evidence/U745a-M0.json');
   for(const system of systems)for(const rotation of rotations){
     if(a!=null&&+a!==system||b!=null&&b!==rotation)continue;
     await exercise(root+'-'+system+'-'+rotation,phase,system,rotation,revision);

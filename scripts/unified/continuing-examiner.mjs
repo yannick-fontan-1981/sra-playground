@@ -62,10 +62,15 @@ function stateMachine(spec){
   }
   let staged=null,left=spec.horizon,indices=universe,free=spec.quantity;
   function can(){
-    if(staged!=null)return left>=1&&feasible(indices.filter(i=>i!==staged),free+restored[staged],left-1);
-    if(feasible(indices,free,left))return true;
+    // Settlement is compulsory before any undo. Its completion restores
+    // the normal menu, including every still affordable earlier checkpoint.
+    const balance=left-Number(staged!=null);
+    if(balance<0)return false;
+    const rest=staged==null?indices:indices.filter(i=>i!==staged);
+    const after=staged==null?free:free+restored[staged];
+    if(feasible(rest,after,balance))return true;
     if(!spec.rollback)return false;
-    return history.some(([ids,q],i)=>left>=history.length-i&&feasible(ids,q,left-history.length+i));
+    return history.some(([ids,q],i)=>balance>=history.length-i&&feasible(ids,q,balance-history.length+i));
   }
   function move(cmd){
     assert(left>0&&indices.length);
