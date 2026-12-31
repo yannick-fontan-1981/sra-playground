@@ -422,6 +422,7 @@ export function configuration(policy){
     actEffect:!!checkpoint.actEffect&&!cut.includes('acteffect'),
     exploreEffect:!!checkpoint.exploreEffect&&!cut.includes('exploreeffect'),
     singleEffect:!!checkpoint.singleEffect&&!cut.includes('singleeffect'),
+    honourModel:!!checkpoint.honourModel&&!cut.includes('honourmodel'),
     renewModel:!!checkpoint.renewModel&&!cut.includes('renewmodel'),
     testModel:!!checkpoint.testModel&&!cut.includes('testmodel'),
     recordModel:!!checkpoint.recordModel&&!cut.includes('recordmodel'),

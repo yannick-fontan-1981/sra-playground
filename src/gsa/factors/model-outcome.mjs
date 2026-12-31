@@ -75,3 +75,28 @@ export function openingFor(plan,context,ready,assessment){
     plan.route?.length>1)return false;
   return true;
 }
+
+// An accepted complete plan is a commitment only while its purpose,
+// remaining commands and physical prefix still agree. An unrelated
+// local forecast may remain correct without achieving that purpose.
+export function continuationOf(previous,r){
+  const p=r?.proof,ops=p?.trajectory?.ops;
+  const scope=p?.evidence?.scope;
+  if(!previous||!p.continuing||!ops?.length||!scope||!scope.goal)return false;
+  if(previous.ops.length!==ops.length+1||!ops.every((v,i)=>v===previous.ops[i+1]))return false;
+  if(!coincide(previous.projected,p.evidence.prior))return false;
+  const now=obligations(scope.goal),then=obligations(previous.goal);
+  return now.length>0&&now.length===then.length&&now.every((x,i)=>
+    x.site===then[i].site&&x.i===then[i].i&&x.role===then[i].role);
+}
+export function canResume(plan,context,assessment){
+  if(context.busy||!context.confirmed||assessment?.status!=='supported')return false;
+  if(plan?.continued||plan?.receipt||plan?.access||plan?.trialInference?.terminal||
+    plan?.inference?.terminal||plan?.ending||plan?.possibleEnd||plan?.agreement)return false;
+  return true;
+}
+export function pledge(r){
+  const a=r?.proof?.evidence?.scope;
+  if(!a?.states?.length||!a.goal)return;
+  return {goal:a.goal,projected:a.states[0],ops:r.proof.trajectory.ops};
+}

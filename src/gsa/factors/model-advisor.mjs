@@ -8,7 +8,7 @@ import {AccessArbiter} from './access-arbiter.mjs';
 import {sight} from './access-facts.mjs';
 import {futureFor} from './access-future.mjs';
 import {createLearner} from '../knowledge/atlas/learner.mjs';
-import {assessOutcome,openingFor,renewal} from './model-outcome.mjs';
+import {assessOutcome,openingFor,renewal,continuationOf,canResume,pledge} from './model-outcome.mjs';
 import {initialEffort} from '../knowledge/atlas/projects.mjs';
 
 export const modelPolicy=Object.freeze({
@@ -70,6 +70,7 @@ export class ModelAdvisor{
     return data;
   }
   before({o,rows,left}){
+    this.sponsored=false;
     this.pending=this.suggestion=this.incumbent=this.selected=this.review=this.issued=this.record=undefined;
     if(o.state==='GAME_OVER'||!Number.isSafeInteger(left)||left<1)return;
     const menu=publicMenu(o);
@@ -125,7 +126,11 @@ export class ModelAdvisor{
     const renew=renewal(plan,{verified:!!(retained&&verified)},this.options);
     const opening=!!this.options.openModel&&openingFor(renew.plan,context,this.ready,supported);
     const admitted=allowProposal(renew.plan,{...context,verified},this.ready,review,this.options);
-    const eligible=admitted||opening;
+    const continued=this.options.honourModel&&verified&&continuationOf(this.owned,r);
+    const confirmed=!!continued&&this.ready;
+    const authorized=canResume(plan,{...context,confirmed},supported);
+    const eligible=admitted||opening||authorized;
+    this.sponsored=authorized||eligible&&supported?.status==='supported'&&this.ready;
     const same=agrees(this.incumbent,r.command);
     if(this.options.recordModel){
       const guards=['continued','study','trialInference','movement','access','course','experiment',
@@ -134,7 +139,7 @@ export class ModelAdvisor{
       this.record={incumbent:this.incumbent,proposed:r.command,eligible,admitted,opening,verified,same,
         busy:!!context.busy,exhausted:context.exhausted,route:plan?.route?.length??0,guards,
         sequence:sequenceSupport(plan),owner:plan?.relation,
-        renewed:!!retained,advice:renew.advice,
+        confirmed,authorized,renewed:!!retained,advice:renew.advice,
         project:r.proof.project.intent,length:r.proof.project.length,assessment:supported};
     }
     if(same){t.agreements++;return}
@@ -148,6 +153,7 @@ export class ModelAdvisor{
       continuing:p.continuing,verified:!!verified,complete:this.ready,
       obligation:p.project.obligation,review:review.reason,gap:p.gap?.kind,
       ...(opening&&!admitted&&{origin:supported}),
+      ...(authorized&&{fulfilledPrefix:true}),
       ...(renew.advice&&!renew.advice.protect&&{renewal:renew.advice.reason})};
     return {...r.command,proof:{model:rationale,actions:[r.command.d],
       alternatives:this.incumbent?[this.incumbent]:[]}};
@@ -155,7 +161,7 @@ export class ModelAdvisor{
   commit(decision){
     if(this.record&&decision?.modeling?.question)
       decision.modeling.question.modelReview={...this.record,chosen:!!this.selected};
-    this.previous=undefined;
+    this.previous=this.owned=undefined;
     this.verified=false;
     if(decision?.host){
       if(!this.pending){
@@ -215,5 +221,6 @@ export class ModelAdvisor{
     if(this.issued&&(r?.revised||r?.revision))t.corrected++;
     this.verified=!!(r?.aligned&&r?.continued&&r?.explained&&!credit);
     if(this.options.renewModel&&this.verified&&this.ready)this.previous=this.suggestion?.proof.trajectory.ops;
+    if(this.options.honourModel&&this.sponsored&&this.verified)this.owned=pledge(this.suggestion);
   }
 }
