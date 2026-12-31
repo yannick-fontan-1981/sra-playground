@@ -21074,3 +21074,7 @@ Régression en mise au point. AMZE terminé sans secours, SERI terminé en secou
 ### U730i · Autorité des annulations du secours
 
 Le lot U730a est incomplet. Deux travailleurs ont rencontré le refus du contrôleur sur les annulations. L'étiquette de la série omettait l'édition historique qui seule possède ce droit. L'inscrire sur la pièce de parcours, requérir une délégation préalable et la permission publique de revenir, sans modifier le contrôleur, la politique de secours ou la décision. Les deux parcours témoins contenant les trois annulations reproduisent le refus et passent avec l'édition précisée. Trois tests réussis. Repartir à neuf sur les 40 avec `node scripts/unified/rescue.mjs ../u-lab/U730i-native rescue 4`. Aucune reprise de résultat partiel.
+
+### U730b · Un relais froid perd quatre niveaux
+
+[Protocole, coûts et résultats](U730-secours.md). Gel U730i `0eb7c9cba`, quarante départs et 7 035 gestes rejoués. F finit 39/40 et 266/270 contre 40 et 270 pour H. K produit 415 gestes et 34 niveaux, le secours 6 620 gestes et 232 niveaux. Trente-quatre reprises immédiates reproduisent H jusque dans ses questions et décisions. CAVA, seul relais différé, perd quatre niveaux. Les 43 gestes en moins viennent entièrement de l'arrêt. 14 tests réussis. Poursuite sur les causes du relais, sans candidature D.
