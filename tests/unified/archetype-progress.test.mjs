@@ -132,3 +132,12 @@ test('Separate pre-credit hypotheses, interventions and controlled repeat wins',
   assert.match(contactUse(c.publicCount),/588 écartées/);
   assert.throws(()=>contactUse({...c.publicCount,proposed:0}));
 });
+
+test('An intact trajectory and a recovery on a disclosed withdrawal are separate',()=>{
+  const c=contactEvidence();
+  assert.deepEqual(c.goals.map(t=>[t.won,t.gestures]),[[3,146],[4,260],[6,124],[6,118]]);
+  assert.deepEqual(c.intact,{games:40,steps:7144});
+  assert.equal(c.comparison.certified.conflicts,12);
+  assert.equal(c.comparison.certified.won,c.comparison.declared.won);
+  assert.match(contactUse(get('U624z-verdict.json').contactAdvice),/26 effets prévus et constatés et 7 prévisions démenties/);
+});

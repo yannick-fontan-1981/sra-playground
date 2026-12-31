@@ -18,7 +18,7 @@ const fmt=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:1});
 const fraction=(n,d)=>d?fmt(n)+' / '+fmt(d)+' · '+fmt(n*100/d)+' %':'—';
 const tr=(cells,active=false)=>'<tr'+(active?' class="strong"':'')+'>'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
 const meter=(name,n,d,legend)=>'<div class="measure"><div class="label">'+html(name)+'</div><b>'+fmt(n)+'<span> / '+fmt(d)+'</span></b><div class="track" aria-hidden="true"><i style="width:'+100*n/d+'%"></i></div><small>'+html(legend)+'</small></div>';
-const names={U587w:'Témoin',U587x:'Transport',U587y:'Reprise',U587z:'Transport et reprise',U591z:'Obligations',U592z:'Affectations',U593z:'Signes distincts',U594z:'Observation',U596z:'Effet recherché',U599z:'Révision locale',U607z:'Révision par opération',U610z:'Suivi des réflecteurs',U612z:'Suppléance à la demande',U614z:'Reprise et préconditions',U623z:'Arrangements proposés',U624z:'Précédence vérifiée',U626z:'Mémoire des mouvements'};
+const names={U587w:'Témoin',U587x:'Transport',U587y:'Reprise',U587z:'Transport et reprise',U591z:'Obligations',U592z:'Affectations',U593z:'Signes distincts',U594z:'Observation',U596z:'Effet recherché',U599z:'Révision locale',U607z:'Révision par opération',U610z:'Suivi des réflecteurs',U612z:'Suppléance à la demande',U614z:'Reprise et préconditions',U623z:'Arrangements proposés',U624z:'Précédence vérifiée',U626z:'Mémoire des mouvements',U630z:'Destination et faisabilité'};
 const choices={base:'Témoin',local:'Rôles indépendants',joint:'Rôles exclusifs',wait:'Attente initiale',retainedLocal:'Mémoire et rôles indépendants',retainedWait:'Mémoire et attente',retained:'Mémoire, exclusivité et initiative'};
 
 export function currentTags(){
@@ -58,8 +58,8 @@ export function briefing(tags=currentTags()){
   const pilot=paired.trials.filter(t=>t.key==='retained'&&t.salt==='first');
   const future=get('U574c-reserved.json.gz').summary.active;
   const contact=contactEvidence(),publicCount=contact.publicCount;
-  const phases=['Témoin du retrait','Veto corrigé','Suite vérifiée','Deux corrections'];
-  const substitutions=contact.repeated.map((x,i)=>tr([phases[i],x.won+'/'+contact.levels,fmt(x.gestures),x.selected],i===1)).join('');
+  const phases=['Témoin du retrait','Veto corrigé','Suite vérifiée','Deux corrections','Mémoire et continuité','Désaccord aussi sur le trajet','Preuve de la destination','Sans exiger de crédit passé'];
+  const substitutions=contact.repeated.concat(contact.goals).map((x,i)=>tr([phases[i],x.won+'/'+contact.levels,fmt(x.gestures),x.selected],x.won===contact.levels)).join('');
   const motions=['Repartir de zéro','Retrouver les marques','Transmettre aussi le mouvement','Privilégier la cible analogue'];
   const inheritance=contact.transfer.map((x,i)=>tr([motions[i],x.won+'/'+contact.levels,fmt(x.gestures),x.recognized],i===2)).join('');
   const captions=[
@@ -89,6 +89,11 @@ export function briefing(tags=currentTags()){
       meter('Nouvelles réussites',a.eligible,10,'Éligibles sur cette édition'),
     status,chapters,question,decisions,suffix,blind:benchmarks,views:treatments,axes:table,
     substitutions,inheritance,world:html(contact.code),
+    compared:'Sur les dix départs de développement, les deux lecteurs divergent '+contact.comparison.certified.conflicts+
+      ' fois. Rejouer leurs plans dans le monde du lecteur historique utilise '+fmt(contact.comparison.certified.projections)+
+      ' transitions simulées. Les trois arbitrages donnent '+contact.comparison.certified.won+
+      ' niveaux sur 80. Faire confiance à l’annonce d’achèvement économise '+
+      (contact.comparison.certified.steps-contact.comparison.declared.steps)+' gestes sans débloquer de niveau.',
     admission:'Sur les 40 jeux ouverts, le lecteur limité aux arrangements et aux reprises a formulé '+fmt(publicCount.proposed)+' propositions pour '+fmt(publicCount.selected)+' substitution. Avec la permission de sonder, '+contact.changed+' gestes changent et '+contact.loss+' niveaux sont perdus.',
     active:contactUse(a.r.contactAdvice)??'Le lecteur de contact n’a pas encore été mesuré sur cette édition.',
     transformed:'Sur les '+contact.views+' transformations de '+contact.code+', '+contact.adapted.won+' parcours terminés contre '+contact.prior.won+' auparavant, en '+fmt(contact.adapted.gestures)+' gestes contre '+fmt(contact.prior.gestures)+'. Les '+contact.remaining+' autres parcours transformés sont identiques.',

@@ -173,13 +173,21 @@ export function contactEvidence(){
     const r=t.records.find(t=>t.code===target.code);
     return {won:r.won,selected:r.counts.selected,gestures:r.gestures};
   });
+  const goals=record('U630f-advice.json.gz').runs.map(t=>{
+    const r=t.records.find(t=>t.code===target.code);
+    return {won:r.won,selected:r.counts.selected,gestures:r.gestures};
+  });
+  const complete=record('U630h-advice.json.gz');
+  assert.equal(complete.pairs[0].changes.length,0);
+  const matched=complete.runs.at(-1);
+  const comparison=record('U632a-courses.json.gz').total;
   const joint=record('U623j-advice.json.gz').runs;
   const [basis,observer,reader,experiment]=joint;
   assert.equal(observer.won,basis.won);
   assert.deepEqual(observer.records.map(x=>x.hash),reader.records.map(x=>x.hash));
   const publicCount=reader.counts;
   assert.equal(publicCount.consulted,publicCount.withheld+publicCount.same+publicCount.protected+publicCount.offered);
-  return {code:target.code,levels:target.levels,transfer,repeated,prior:stats('before'),
+  return {code:target.code,levels:target.levels,transfer,repeated,goals,comparison,intact:{games:matched.records.length,steps:matched.gestures},prior:stats('before'),
     adapted:stats('after'),views:group.length,remaining:a.records.length-group.length,
     publicCount,loss:basis.won-experiment.won,changed:experiment.counts.selected};
 }
@@ -195,6 +203,8 @@ export function contactUse(t){
     number(t.same)+' accords, '+number(t.withheld)+' hors autorisation, '+number(t.protected)+
     ' écartées pour protéger le choix en cours et '+number(t.offered)+' admises. '+
     number(t.selected)+' ont été retenues, dont '+number(t.restored)+' retours. '+
+    'Sur '+number(t.issued)+' déplacements exécutés, '+number(t.matched)+' effets prévus et constatés et '+
+    number(t.failed)+' prévisions démenties. '+
     number(t.complete)+' crédits correspondent à la fin prévue d’un plan choisi par ce lecteur.';
 }
 
@@ -246,7 +256,9 @@ export function render(tags){
     '',
     '**Transfert dans un même jeu.** Sur '+contacts.code+', le [lecteur isolé](#analogie-u625) finit les '+contacts.levels+' niveaux en '+contacts.transfer[2].gestures+' gestes au lieu de '+contacts.transfer[0].gestures+'. Sous transformation il termine '+contacts.adapted.won+'/'+contacts.views+' variantes au lieu de '+contacts.prior.won+'. Les '+contacts.remaining+' autres parcours restent identiques.',
     '',
-    '**Remplacer une proposition.** Dans le [diagnostic de substitution](#resultat-u624), le retrait du proposant dominant laisse '+contacts.repeated[0].won+'/'+contacts.levels+' niveaux sur '+contacts.code+'. Corriger le veto en rétablit '+contacts.repeated[1].won+'. Autoriser aussi la poursuite des effets vérifiés en conserve '+contacts.repeated[3].won+'. Ces résultats concernent une admission historique.',
+    '**Remplacer une proposition.** Dans le [diagnostic de substitution](#resultat-u624), le retrait du proposant dominant laisse '+contacts.repeated[0].won+'/'+contacts.levels+' niveaux sur '+contacts.code+'. Corriger le veto en rétablit '+contacts.repeated[1].won+'. Autoriser aussi la poursuite des effets vérifiés en conserve '+contacts.repeated[3].won+'. La [comparaison des destinations](#appui-u630) en rétablit '+contacts.goals[2].won+' en '+contacts.goals[2].gestures+' gestes, ou '+contacts.goals[3].gestures+' sans exiger de crédit antérieur. Le pilote complet conserve ses '+number(contacts.intact.steps)+' commandes sur les '+contacts.intact.games+' jeux ouverts.',
+    '',
+    '**Comparer deux projets.** Sur les [dix départs de développement](#suites-u632), '+contacts.comparison.certified.conflicts+' désaccords entre lecteurs. Les trois arbitrages donnent chacun '+contacts.comparison.certified.won+' niveaux sur 80. Suivre l’annonce d’achèvement plutôt que l’enquête à '+contacts.comparison.declared.offered+' reprises économise '+(contacts.comparison.certified.steps-contacts.comparison.declared.steps)+' gestes sans gain de niveau.',
     '',
     ...advice?['**Arbitrage du lecteur de contact sur '+last.tag+'.** '+advice,'']:[],
     ...use?['**Appels à la modélisation des rôles sur '+last.tag+'.** '+number(use.covered)+' occasions étaient déjà couvertes. Sur '+number(use.asked)+' demandes, '+number(use.absent)+' sans modèle applicable, '+number(use.silent)+' avec modèle mais sans proposition, '+number(use.declined)+' propositions écartées et '+number(use.used)+' gestes retenus. '+number(use.confirmed)+' de ces gestes ont reçu le retour non terminal attendu. '+number(use.taught)+' observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.','']:[],
