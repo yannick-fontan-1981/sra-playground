@@ -20658,3 +20658,17 @@ Après 73 tests, comparer `reference`, `borrowwatch`, `paid`, `borrow`, `borrowl
 À délai serré, aucune perte face à U706 avec la même convention, 36 gains sur neuf structures. Les trois retraits séparés, contour au bord, indication partagée et destinataire cliquable, ramènent chacun à 238. Retirer le calcul de cavité ramène exactement aux gestes de U706. Le croisement avec la mémoire du sens de la variation donne 250 − 214 − 128 + 110 = **+18**. Sur 18 cas, il faut effectivement les deux contributions pour gagner. Le calcul direct rend les mêmes gestes dans les cinq conditions. Les six échecs à délai serré concernent trois structures où la première intervention sur une autre condition n’a pas nécessairement à être annulée.
 
 Sur les 256 cas serrés, 1 494 commandes dont 88 undo et 34 resets tous contrôlés, 30 656 développements, maximum 22 branches et aucune coupure. Au total 7,24 s mesurées, contre 6,47 s avant révision en 1 342 commandes et 6,99 s en direct. Médiane, p95 et maximum en ms, 4,491 / 9,280 / 52,793 par décision, hors capteurs et recherche 0,459 / 1,305 / 19,095. Ces durées dépendent aussi de la charge. La convention importée peut être désastreuse si elle s’inverse. Aucun déploiement natif et aucun gain indépendant revendiqué.
+
+### U711b · La relance est utile, la nécessité du souvenir reste indémontrée
+
+[Comparaison et prévisions](evidence/U711b-address.json.gz), gel [U711a](https://github.com/yannick-fontan-1981/sra-playground/commit/06ce6e4bfba180074486e35fa726c9c0d1a774c2). Vérifier avec `node scripts/unified/address-qualification.mjs replay docs/unified/evidence/U711b-address.json.gz`. 72 parcours de développement, 5 025 gestes vérifiés, dont 11 séquences distinctes et 738 gestes rejoués.
+
+| Situation B | Témoin ou passif | U709 sans relation ou droit retiré | Analogie | Priorité au geste compatible d’autrui | Premier essai systématique |
+|---|---|---|---|---|---|
+| Privation de trajet | 6 en 244 | 8 en 255 | 18 en 219 | 13 en 268 | 18 en 219 |
+| Privation de contact | 12 en 147 | 14 en 176 | 14 en 176 | 14 en 176 | 14 en 176 |
+| Intact | 18 en 219 | 18 en 219 | 18 en 219 | 18 en 219 | 18 en 219 |
+
+Trajet retiré. Après un premier déplacement mesuré et une fin prévue créditée, l’analogie propose le clic (37,13) à la place de (25,13) au geste 4 d’AMZE et (14,34) à la place de (38,10) au geste 9 de ZIPP. Les deux mouvements prévus sont constatés. Les deux jeux passent chacun de 1 à 6 niveaux. Sur les trois parcours, 15 relations émises en fin de niveau, 12 analogies, cinq essais autorisés à ce titre, 120 commandes du lecteur dont onze donnant crédit. Rendre la main sur toute autre case compatible fait perdre les cinq niveaux récupérés sur AMZE.
+
+Tester systématiquement l’offre de même nature même sans souvenir et appliquer le calcul direct donnent exactement les mêmes 219 commandes que le modèle. Le retrait établit la dépendance de cette politique à son droit d’essai. Contrôlé par cette règle simple, le souvenir n’apporte aucun niveau de plus. Maximum 23 branches dans le traitement. CPU en privation de trajet, 27,11 s sans relation, 24,74 s avec relation, 25,39 s en direct et 35,52 s en essai systématique. Les charges concurrentes diffèrent. Pas de comparaison de vitesse ni de gain natif indépendant. La suite doit exposer un premier essai nuisible et distinguer la prédiction du déplacement du choix du trajet.
