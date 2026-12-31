@@ -72,3 +72,43 @@ test('U679 earlier inference and revision after receipt have different opportuni
   const charge=run('late').searches.at(-1);
   assert.deepEqual([charge.allowance.walks,charge.after.walks,charge.after.search],[2,0,46139]);
 });
+
+test('U681 identical public prefix, material revision and a borrowed operation with an earlier contrast',()=>{
+  const z=read('docs/unified/evidence/U681c-resumption.json.gz');
+  assert.equal(z.source,'e3c7a76f1292e8371c2be12d5d8c02e9ba7585fa');
+  const w=read('docs/unified/evidence/U678b-recovery.json.gz').sources.find(t=>t.code===z.code);
+  assert.deepEqual([z.anchor,z.at,z.repetitions,z.runs.length],[w.hash,40,2,14]);
+  assert.equal(z.runs.reduce((n,t)=>n+2*(39+t.accepted),0),1604);
+  const arm=k=>z.runs.find(t=>t.arm===k);
+  const at=(k,i)=>arm(k).trace.find(t=>t.n===i);
+  for(const r of z.runs){
+    assert.equal(r.freeze,false);
+    for(const point of r.trace){
+      if(point.n<z.at)assert.equal(point.result.after,w.path[point.n-1].after);
+      else if(point.command)assert.deepEqual(point.command,point.proposal);
+    }
+    assert.equal(r.credit,['both','direct','shorter','early','prevent'].includes(r.arm));
+  }
+  const outcomes=['withOneChange','revised','analogous','both'].map(k=>+arm(k).credit);
+  assert.deepEqual(outcomes,[0,0,0,1]);
+  assert.equal(at('both',50).result.review.status,'revised');
+  const active=at('both',51),measured=at('simulated',51);
+  assert.deepEqual(active.effort,measured.effort);
+  assert.deepEqual([active.command.d,measured.command.d],[3,2]);
+  const t=active.justification;
+  assert.deepEqual(t.existing,[2,1]);
+  assert.deepEqual(t.proposed,[2,2]);
+  assert.deepEqual([t.old.at,t.earlier.at,t.length,t.alternativeLength],[9,1,14,10]);
+  assert.equal(t.test.method,'proposed');
+  assert.deepEqual([t.work.walks,t.work.search,t.work.edges],[1,1472,10304]);
+  assert.deepEqual([active.result.prior,active.result.left,active.result.valid],[5,1,[2]]);
+  assert.deepEqual(at('both',52).actors.agents,[272,106]);
+  assert.deepEqual(at('both',52).actors.mirrors,[105,275]);
+  assert.deepEqual(at('simulated',59).result.valid,[0,2,3,4]);
+  assert.equal(at('simulated',60).reason,'search-limit');
+  const motion=k=>arm(k).trace.map(t=>[t.command,t.result?.after]);
+  for(const k of ['direct','shorter','early'])assert.deepEqual(motion('both'),motion(k));
+  assert.deepEqual([active.effort.walks,at('early',51).effort.walks],[0,2]);
+  assert.equal(arm('prevent').accepted,20);
+  assert.equal(arm('both').accepted,21);
+});

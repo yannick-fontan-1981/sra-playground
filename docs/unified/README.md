@@ -19926,3 +19926,20 @@ Les 38 puis 66 gestes économisés concernent le développement. Le contrôle di
 Les 2 221 limitations de ressources et 439 recherches restées ouvertes comptent des observations, plusieurs pouvant concerner la même tentative interrompue. Le lecteur consomme 1 729 929 développements et 11 782 597 transitions comme le contrôle U678 sur gestes fixés. Temps CPU sous charge, 1 145 s sans observateur et 1 166 s avec lui. Le comportement est préservé. L’apport dans les conditions de privation et d’arbitrage actif reste en évaluation.
 
 Le tableau de bord local masquait par erreur les mesures du pilote avec une seconde copie de la légende des palettes. Les mesures sont désormais dans un tableau propre, avec le retrait défavorable à 79/80 et un lien vers chaque preuve. Le contrôle du rapport vérifie que toutes les lignes sont présentes et que la légende historique apparaît une seule fois.
+
+### U681c · La représentation corrigée fait naître une question sur la loi d’un partenaire
+
+[Sources gelées](https://github.com/yannick-fontan-1981/sra-playground/commit/e3c7a76f1292e8371c2be12d5d8c02e9ba7585fa) · [Quatorze interventions rejouées deux fois](evidence/U681c-resumption.json.gz). 1 604 commandes. Un seul épisode de développement, **SS06 après 39 gestes imposés**, tous les choix suivants appartiennent au lecteur. Sans économie des recherches par preuve d’indépendance U678, le modèle antérieur comme le nouveau consomment leurs deux dernières recherches au geste 51 sans solution. Avec cette économie il en reste quatre au moment de la révision.
+
+| Révision du matériau sur double échantillon | Emprunt d’une loi pour avancer son test | Gestes choisis | Crédit |
+|---|---|---:|---:|
+| Non | Non | 18 | 0 |
+| Oui | Non | 20 | 0 |
+| Non | Oui | 12 | 0 |
+| Oui | Oui | 21 | 1 |
+
+Interaction locale **+1 crédit**. Le geste 50 établit la conversion. Le modèle révisé trouve un programme de 14 gestes qui présuppose une traction au neuvième. L’autre participant n’a plus qu’une loi de déplacement compatible après les observations. Le lecteur l’essaie provisoirement pour le second, où elle figure parmi les cinq lois vivantes. Une recherche de 1 472 développements, facturée au plus 10 304 transitions pour ce trajet, trouve un plan de 10 gestes qui dépend de la poussée dès le premier. Au geste 51 la commande 2 devient 3. La position du second acteur passe de 107 à 106 et le réflecteur de 106 à 105 comme prévu. Les cinq lois se réduisent à celle qui était empruntée. Le crédit arrive au geste 60.
+
+Le lecteur dispose du test d’une loi observée chez un autre acteur, du moteur de trajectoire et du principe qui privilégie une distinction précoce à durée prévue égale ou moindre. Il construit les deux projections, l’identité du donneur, le mouvement qui les départage et le plan. Si le test peut attendre le geste litigieux, ou si la nouvelle lecture est sans autorité, le mouvement au geste 59 laisse quatre lois sur cinq et réfute précisément la traction. Le lecteur n’a plus de recherche disponible. Retirer le calcul du mode ou celui de la mesure utile fait échouer cette reprise.
+
+**Limites.** Le calcul direct et le seul critère de la durée réussissent avec les mêmes gestes. Essayer d’abord la loi disponible chez l’autre acteur donne aussi exactement ce trajet en conservant deux recherches et 4 624 développements supplémentaires. L’avantage de l’anticipation sur ces stratégies simples n’est pas établi. Prévenir l’erreur de lecture au départ suffit à terminer en 20 gestes, comme le pilote historique. Ce diagnostic mesure une récupération possible après une erreur, sans nouveau gain sur un départ complet ni sur un jeu réservé.
