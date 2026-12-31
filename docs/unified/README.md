@@ -19151,3 +19151,7 @@ Sur onze présentations du même départ, six réussites sans les deux changemen
 Le déclencheur de réouverture reste écrit dans le lecteur. On ne sait pas encore si le premier clic était nécessaire, ni quand une attente détruirait l'occasion. C'est le point d'entrée du lot 1.
 
 `node scripts/unified/role-formation.mjs <sortie-neuve.json.gz> views deferred` puis `disclosed`. `node --test tests/unified/deferred-intervention.test.mjs tests/knowledge/atlas/reopen-membership.test.mjs`. [Onze vues](evidence/U648c-roles.json.gz) · [Dix départs](evidence/U648d-roles.json.gz).
+
+### U649 · Génération autonome des possibilités
+
+Le [mandat complet du 31 décembre](../GSA-generation-autonome-des-possibilites.md) et le [protocole des lots 1 et 2](U649-protocole.md) prolongent C7. HID reprend seul le pilote et le patrimoine de connaissances. Le point encore ouvert après U648 est de décider avant le premier geste si une incertitude va changer une prémisse et si elle peut attendre. L'accès de U647 reste un moyen dont la famille a été choisie par programmation. La suite doit tester sa reconstruction et ses limites.
