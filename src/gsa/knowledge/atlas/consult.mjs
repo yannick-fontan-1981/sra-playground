@@ -1,4 +1,5 @@
 import { episode } from './episode.mjs';
+import { localGoal, assemble } from './assembly.mjs';
 import { record } from './catalogue.mjs';
 import { applyForm } from './contracts.mjs';
 import { bounds } from './scenarios.mjs';
@@ -14,6 +15,34 @@ export function account(atlas, options = {}, profile) {
   const cost = { branches: 0, applications: 0, considered: 0, questions: 0, actions: 0 };
   function ask(term, values, source = 'projection') {
     record(values, [], Object.keys(values));
+    if (localGoal(term)) {
+      const {
+        answer,
+        used,
+        trace,
+        premises,
+        cost: paid
+      } = assemble(atlas, profile, term, values, {
+        limit: limit - cost.branches,
+        withdraw,
+        strategy: strategy === 'bound' ? 'index' : strategy
+      });
+      cost.questions++;
+      for (const k of ['branches', 'applications', 'considered']) cost[k] += paid[k];
+      records.push({
+        source,
+        term,
+        status: answer.status,
+        reason: answer.reason,
+        used,
+        trace,
+        premises,
+        branches: paid.branches,
+        value: answer.value,
+        carry: answer.carry
+      });
+      return answer;
+    }
     const candidates = atlas.find('effect', term);
     if (profile) {
       const blocked = candidates

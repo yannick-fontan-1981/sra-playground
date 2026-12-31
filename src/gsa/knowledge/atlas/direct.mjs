@@ -73,6 +73,61 @@ function centers(p) {
 }
 function calculate(term, v) {
   switch (term) {
+    case 'world.network.quotient': {
+      const groups = v['world.network.quotient#classes'];
+      const edges = v['world.network.quotient#links'].map(([i, j]) => [groups[i], groups[j]]);
+      if (edges.some(([x, y]) => !(x >= 0 && y >= 0))) return;
+      const bySource = Map.groupBy(edges, (e) => e[0]);
+      return sorted([...bySource.keys()]).flatMap((x) =>
+        sorted(bySource.get(x).map((e) => e[1])).flatMap((y) => (y === x ? [] : [[x, y]]))
+      );
+    }
+    case 'reasoning.navigation.weighted': {
+      const edges = v['reasoning.navigation.weighted#links'];
+      if (edges.length > 420 || edges.some(([, , w]) => w < 0)) return;
+      const distances = new Map([[v['reasoning.navigation.weighted#source'], 0]]);
+      // Repeated relaxation is independent of the atlas priority order.
+      for (let k = 0; k < edges.length; k++) {
+        let improved = false;
+        for (const [a, b, w] of edges) {
+          const alt = distances.get(a) + w;
+          if (alt < (distances.get(b) ?? Infinity)) {
+            distances.set(b, alt);
+            improved = true;
+          }
+        }
+        if (!improved) break;
+      }
+      return distances.get(v['reasoning.navigation.weighted#destination']);
+    }
+    case 'world.flow.demand': {
+      const stock = v['world.flow.demand#stock'],
+        recipes = v['world.flow.demand#recipes'];
+      if (stock.some((n) => n < 0)) return;
+      const result = [];
+      for (const need of recipes) {
+        if (need.length !== stock.length || need.some((t) => t < 0) || !need.some(Boolean)) return;
+        let capacity = Infinity;
+        for (let i = 0; i < need.length; i++)
+          if (need[i]) capacity = Math.min(capacity, Math.trunc(stock[i] / need[i]));
+        result.push(capacity);
+      }
+      return result;
+    }
+    case 'reasoning.factor.join': {
+      const [left, right] = v['reasoning.factor.join#keys'];
+      const rows = v['reasoning.factor.join#first'],
+        facts = v['reasoning.factor.join#second'];
+      if (rows.some((row) => row[left] == null) || facts.some((row) => row[right] == null)) return;
+      const grouped = Map.groupBy(facts, (t) => t[right]);
+      const joined = [];
+      for (const row of rows)
+        for (const fact of grouped.get(row[left]) ?? []) {
+          if (joined.length === 512 || row.length + fact.length > 513) return;
+          joined.push(row.concat(fact.filter((_, i) => i !== right)));
+        }
+      return joined;
+    }
     case 'appearance.holes':
       return interior(v['appearance.stroke']);
     case 'appearance.centres':
@@ -198,18 +253,59 @@ function calculate(term, v) {
   }
 }
 
+function walk(v) {
+  const edges = calculate('world.network.quotient', {
+    'world.network.quotient#links': v['cell.links'],
+    'world.network.quotient#classes': v['cell.bank']
+  });
+  if (!edges || edges.some(([, j]) => !(v['bank.toll'][j] >= 0))) return {};
+  const carry = calculate('reasoning.navigation.weighted', {
+    'reasoning.navigation.weighted#links': edges.map(([i, j]) => [i, j, v['bank.toll'][j]]),
+    'reasoning.navigation.weighted#source': v['bank.origin'],
+    'reasoning.navigation.weighted#destination': v['bank.destination']
+  });
+  if (!Number.isSafeInteger(carry) || carry <= 0) return { carry };
+  return {
+    carry,
+    value: calculate('world.flow.demand', {
+      'world.flow.demand#stock': v['supply.stock'],
+      'world.flow.demand#recipes': [[carry]]
+    })
+  };
+}
+function allocation(v) {
+  const carry = calculate('reasoning.factor.join', {
+    'reasoning.factor.join#first': v['skill.projections'],
+    'reasoning.factor.join#second': v['skill.holders'],
+    'reasoning.factor.join#keys': v['skill.key']
+  });
+  if (!carry) return {};
+  const indices = Array.from(v['team.priority'].keys());
+  const domain = v['team.jobs'].map((job) => {
+    const people = new Set(carry.filter((t) => t[1] === job).map((t) => t[2]));
+    return indices.filter((i) => people.has(v['team.priority'][i]));
+  });
+  return { carry, value: calculate('coupling.distinct', { 'coupling.domains': domain }) };
+}
 export function directAccount({ limit }) {
   const cost = { branches: 0, applications: 0, considered: 0, questions: 0, actions: 0 },
     records = [];
   function ask(term, values, source) {
     cost.questions++;
-    const width = term === 'revision.rebuild' ? 2 : 1;
+    const width =
+      term === 'revision.rebuild' ? 2 : term === 'walk.batches' ? 5 : term === 'team.allocation' ? 3 : 1;
     const branches = cost.branches + width <= limit ? width : 0;
     cost.branches += branches;
     cost.applications += branches;
-    const value = branches ? calculate(term, values) : undefined;
+    const { value, carry } = !branches
+      ? {}
+      : term === 'walk.batches'
+        ? walk(values)
+        : term === 'team.allocation'
+          ? allocation(values)
+          : { value: calculate(term, values) };
     const status = !branches ? 'budget' : value === undefined ? 'inapplicable' : 'found';
-    const result = { term, value, status };
+    const result = { term, value, status, ...(carry !== undefined && { carry }) };
     records.push({ source, ...result, used: [], branches, premises: Object.keys(values) });
     return result;
   }

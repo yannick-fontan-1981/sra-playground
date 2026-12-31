@@ -13,6 +13,7 @@ import { parseWorld, profiles, purposes, discrepancy } from './habitat.mjs';
 import { initialEffort, stateKey, compose, unresolved, diversify } from './projects.mjs';
 import { anticipate, absorb } from './learning.mjs';
 import { finance, inquiry, frontier } from './opportunities.mjs';
+import { supportProblem, recruit } from './supports.mjs';
 
 const atlas = compileAtlas();
 function sameImage(a, b) {
@@ -53,13 +54,22 @@ const booleanOptions = [
   'carryProof',
   'actionable',
   'coalesce',
+  'unlinked',
+  'supports',
+  'recruit',
   'keepUntilConflict'
 ];
 const knownParents = new Set(atlas.parents.classes.map((c) => c.id));
 
 export function createLearner(options = {}) {
-  record(options, [], ['withdraw', 'without', 'limit', ...booleanOptions]);
+  record(options, [], ['withdraw', 'without', 'limit', 'contactSearch', ...booleanOptions]);
   const settings = structuredClone(options);
+  if (settings.recruit && !settings.supports) throw Error('A division of work requires a proposed support');
+  if (
+    settings.contactSearch !== undefined &&
+    (!settings.recruit || !['joint', 'useful', 'opposite', 'single'].includes(settings.contactSearch))
+  )
+    throw Error('Invalid contact control');
   const { withdraw = [], without = [], limit = 32 } = settings;
   if (
     !Array.isArray(without) ||
@@ -171,11 +181,21 @@ export function createLearner(options = {}) {
       p?.path.length && permitted(menu, p.path[0]) && !avoid?.has(p.path[0]) && p.path.length <= remaining;
     const continuing = !!legal(plan);
     if (!continuing) {
-      if (!settings.noInvestigation) beliefs.frontier = frontier(open, gap, ledger);
+      if (!settings.noInvestigation) {
+        const question = settings.supports && supportProblem(m, gap, open, ledger);
+        beliefs.frontier = frontier(open, gap, ledger, settings.unlinked || !!question);
+        if (question && beliefs.frontier) {
+          beliefs.support = question.explanation;
+          if (settings.recruit)
+            beliefs.recruit = () =>
+              recruit(m, question, beliefs.frontier.subject, ledger, budget, settings.contactSearch);
+        }
+      }
       if (settings.diverse) beliefs.alternative = () => diversify(m, gap, menu, ledger);
       const before = clock.consultation;
       plan = measured('search', () => compose(m, beliefs, remaining, menu, avoid, budget, settings));
       clock.search -= clock.consultation - before;
+      if (plan && beliefs.support) plan.support = beliefs.support;
       resume = false;
       const width = menu.filter((d) => d <= 5).length + (menu.includes(6) ? m.live.length : 0);
       const usable = budget.search && budget.walks && budget.edges >= width;
@@ -223,6 +243,8 @@ export function createLearner(options = {}) {
         length: plan.path.length,
         assumptions: plan.assumptions,
         ...(plan.coverage && { coverage: plan.coverage }),
+        ...(plan.support && { support: plan.support }),
+        ...(plan.enlisted && { enlisted: plan.enlisted, investigation: plan.investigation }),
         ...(plan.assigned && { assigned: plan.assigned }),
         tests: plan.tests,
         intermediate: plan.intermediate,

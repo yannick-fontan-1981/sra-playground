@@ -101,7 +101,7 @@ export function unresolved(m, memory, profile) {
   return result;
 }
 
-export function experiment(m, goals, remaining, menu, avoid, budget) {
+export function experiment(m, goals, remaining, menu, avoid, budget, conditioned = false) {
   if (
     !budget.investigations ||
     !budget.search ||
@@ -150,6 +150,14 @@ export function experiment(m, goals, remaining, menu, avoid, budget) {
     path: r.path,
     intent: 'expose',
     conditions: goals.map((x) => x.i),
+    ...(conditioned && {
+      assigned: r.supported.map((row, i) => m.candidates[i].indexOf(row[0])),
+      investigation: {
+        expanded: r.meter.expanded,
+        edges: r.meter.steps,
+        witnesses: r.supported.map((row, i) => row.map((x) => m.candidates[i].indexOf(x)))
+      }
+    }),
     assumptions: r.assumptions,
     uncertain: r.status === 'conditional'
   };
@@ -161,6 +169,29 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
   const { g, state } = m,
     { open, gap } = beliefs;
   const pending = settings.noInvestigation ? [] : open;
+  if (
+    beliefs.recruit &&
+    budget.investigations &&
+    budget.search &&
+    budget.edges &&
+    budget.walks &&
+    remaining > 1
+  ) {
+    const proposal = beliefs.recruit();
+    if (proposal) {
+      const step = experiment(
+        { ...m, live: proposal.live },
+        [beliefs.frontier.subject],
+        remaining,
+        menu,
+        avoid,
+        budget,
+        true
+      );
+      if (step)
+        return { ...step, priority: beliefs.frontier.missing, uncertain: true, enlisted: proposal.proof };
+    }
+  }
   if (beliefs.resume) {
     const step = experiment(m, pending, remaining, menu, avoid, budget);
     if (step) return step;
