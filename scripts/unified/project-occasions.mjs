@@ -60,7 +60,21 @@ const stock={...relocate,priceStock:true};
 const receiver={...stock,studyReception:true};
 const transferable={...receiver,traceConversion:true};
 const immediateAnalogy={...stock,traceConversion:true,seekEarlier:true};
+const resituate={...stock,realign:true};
+const linkedContact={...resituate,reviewOcclusion:true};
 export const policies={
+  resituate,visibleAgain:{...stock,reviewOcclusion:true},
+  linkedContact,rawContact:{...linkedContact,direct:true},
+  watchContact:{...linkedContact,auditRoles:true},
+  unprotectedContact:{...linkedContact,spendReserved:true},
+  unboundContact:{...linkedContact,allowUnbound:true},
+  singleContact:{...linkedContact,singlePartner:true},
+  plainRoute:{...linkedContact,basicOrder:true},firstOnly:{...linkedContact,omitAssignment:true},
+  shortContact:{...linkedContact,nearOnly:true},noSupportContact:{...linkedContact,skipSupport:true},
+  entryOnly:{...linkedContact,pointsOnly:true},
+  provisionalOpen:{...linkedContact,forecastOnly:true},alwaysOpen:{...linkedContact,continuousRead:true},
+  joinedContact:{...transferable,realign:true,reviewOcclusion:true},
+  quietContact:{...linkedContact,traceProjections:false},
   immediateAnalogy,plainAnalogy:{...immediateAnalogy,direct:true},
   aloneAnalogy:{...stock,seekEarlier:true},watchAnalogy:{...immediateAnalogy,auditEarlier:true},
   lateAnalogy:{...immediateAnalogy,untimed:true},quickAnalogy:{...immediateAnalogy,durationFirst:true},
@@ -290,7 +304,7 @@ function compact(row,r){
     tokens.push(digest([{...b,candidate:{...b.candidate,proof:bare(p)}},t]));
     for(const q of [...p.calculations??[],...t.calculations??[]])
       for(const k of q.used??[])roles.add(k);
-    const diagnosticEvent=diagnostic(p)||p.commitment||t.reinterpretation||t.control||t.dependencies||t.observation||t.revision||t.revised||t.extent||t.blindExtent;
+    const diagnosticEvent=diagnostic(p)||p.commitment||t.receivers||t.reinterpretation||t.control||t.dependencies||t.observation||t.revision||t.revised||t.extent||t.blindExtent;
     if(diagnosticEvent){
       const prior=beforeRecord(p,b);
       const {calculations,cost:accounted,accessReview,...receipt}=t;

@@ -16,6 +16,8 @@ import { identify } from '../../factors/processes.mjs';
 import { compileAtlas, record, restrictAtlas } from './catalogue.mjs';
 import { account } from './consult.mjs';
 import {passage} from './landing-region.mjs';
+import {realign} from './instrument-roles.mjs';
+import {receiverReview} from './receiver-review.mjs';
 import {reconsiderMobility} from './mobile-support.mjs';
 import {reprice} from './shared-span.mjs';
 import {attachComparison} from './pair-composition.mjs';
@@ -116,6 +118,8 @@ const booleanOptions = [
   'bindShortfall',
   'exploreRoles',
   'priceMembership',
+  'reviewOcclusion','continuousRead','forecastOnly',
+  'realign','singlePartner','spendReserved','allowUnbound','basicOrder','omitAssignment','skipSupport','nearOnly','auditRoles',
   'priceStock','seekEarlier','auditEarlier','untimed','durationFirst','sameLawFirst',
   'priceAnyShift',
   'auditStock',
@@ -282,6 +286,10 @@ function sighting(m,focus,gap,open,menu,remaining,avoid,budget){
 export function createLearner(options = {}) {
   record(options, [], ['withdraw', 'without', 'limit', 'contactSearch', 'detach', 'repertoire', 'recordRequests', ...booleanOptions]);
   const settings = structuredClone(options);
+  if((settings.continuousRead||settings.forecastOnly)&&!settings.reviewOcclusion)
+    throw Error('Missing receiver review');
+  if((settings.singlePartner||settings.spendReserved||settings.allowUnbound||settings.basicOrder||settings.omitAssignment||settings.skipSupport||settings.nearOnly||settings.auditRoles)&&!settings.realign)
+    throw Error('Missing contact reconstruction');
   if(settings.direct&&settings.repertoire!==undefined)
     throw Error('A direct control cannot use an atlas subset');
   const atlas=settings.repertoire===undefined?fullAtlas:restrictAtlas(settings.repertoire);
@@ -433,7 +441,7 @@ export function createLearner(options = {}) {
     throw Error('The direct control has no atlas withdrawals');
   account(atlas, config); // validate the removals before the first observation
   let imageMenu, m, frameSeen, image, trail, goal, plan, ledger, pending, suggestion, clock, reason;
-  let memory, seen, refuted, learned, resume, budget, turn, inspected, sealed, extension;
+  let receivers, memory, seen, refuted, learned, resume, budget, turn, inspected, sealed, extension;
   const effects = [];
   const projections=settings.traceProjections?[]:undefined;
   let memo, layer, roleCells, testedRoles, undecided, acquired, deferred;
@@ -446,6 +454,7 @@ export function createLearner(options = {}) {
     readings = imageMenu = m = layer = frameSeen = image = plan = goal = undefined;
     memo = settings.carryProof ? {} : undefined;
     memory = new Set();
+    if(settings.reviewOcclusion)receivers=new WeakMap();
     if(settings.reviseScope)inspected=new Set();
     if(settings.maskExtent)sealed=new Set();
     extension=undefined;
@@ -870,6 +879,19 @@ export function createLearner(options = {}) {
             }
           }
         }
+        // The debtor of a pending measurement still needs the same
+        // finite checks to evaluate its reply, even if this attempt fails.
+        if(settings.realign&&!beliefs.retained&&!beliefs.firstChoice&&!beliefs.current&&
+          (settings.spendReserved||!beliefs.unknown?.length)){
+          const revision=realign(m,focus,menu,ledger,budget,limit,settings);
+          if(revision){
+            if(beliefs.inspection)beliefs.inspection.instrument=revision.proof;
+            if(!settings.auditRoles){
+              if(!settings.omitAssignment)beliefs.firstChoice=revision.laws;
+              if(!settings.basicOrder)beliefs.trialPrice=revision;
+            }
+          }
+        }
         const primary=compose(m, beliefs, remaining, menu, avoid, budget, settings);
         if(settings.seekEarlier&&!settings.sameLawFirst&&primary){
           const next=seekEarlier(m,primary,ledger,budget,limit,settings,assume=>
@@ -1224,7 +1246,9 @@ export function createLearner(options = {}) {
     const dependent=readDependencies(m,pending.depends,received);
     const transfer=pending.control&&reviewTransfer(m,pending.control,received,ledger);
     const start=m.state;
-    const result = absorb(m, expected, received, ledger, memory, settings.fixedDynamics);
+    const revision=receivers&&!settings.fixedDynamics&&receiverReview(m,received,receivers,budget,settings);
+    const result = absorb(m, expected, revision?.observation??received, ledger, memory, settings.fixedDynamics);
+    revision?.reconcile(result);
     if(readings?.length){
       const checked=pending.rivals&&measured('sensors',()=>compareReadings(
         pending.rivals,current,command.p?image.rows:undefined,m,received,result,settings));

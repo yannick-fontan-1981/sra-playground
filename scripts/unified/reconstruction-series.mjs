@@ -10,6 +10,16 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  instruments:{
+    prior:'U677',reference:'stock',primary:'linkedContact',direct:'rawContact',
+    general:['stock','visibleAgain','resituate','watchContact','plainRoute','firstOnly','shortContact',
+      'noSupportContact','provisionalOpen','joinedContact','linkedContact','rawContact'],
+    series:['stock','visibleAgain','resituate','watchContact','unprotectedContact','unboundContact',
+      'singleContact','plainRoute','firstOnly','shortContact','noSupportContact','entryOnly',
+      'provisionalOpen','alwaysOpen','joinedContact','linkedContact','rawContact','quietContact'],
+    checkAllNative:true,paired:['visibleAgain','resituate','plainRoute','firstOnly','shortContact',
+      'noSupportContact','joinedContact']
+  },
   anticipation:{
     prior:'U679',reference:'stock',primary:'immediateAnalogy',direct:'plainAnalogy',
     general:['stock','materialShift','aloneAnalogy','watchAnalogy','lateAnalogy','quickAnalogy',

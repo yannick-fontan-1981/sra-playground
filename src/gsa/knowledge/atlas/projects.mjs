@@ -295,7 +295,7 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
     }
   }
   for (const { laws: rules, missing, aligned, initial, retry } of trials()) {
-    const value=retry??beliefs.current;
+    const value=retry??(initial?beliefs.trialPrice:undefined)??beliefs.current;
     // Cover one observation and keep a walk to use what it teaches.
     // The reservation is released once the experiment has been attempted.
     const reserve =
