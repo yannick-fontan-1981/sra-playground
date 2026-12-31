@@ -7,6 +7,7 @@ import {quantitativeHypotheses,key,view} from './quantity-effects.mjs';
 import {projectQuantities,quantityWindow,reopenQuantities} from './quantity-projection.mjs';
 import {adoptCondition,discriminate,inferCondition,permits,reclassify} from './condition-induction.mjs';
 
+import {reverseOpportunity} from './opposed-condition.mjs';
 import {scopeCondition} from './condition-scope.mjs';
 
 let atlas;
@@ -83,7 +84,8 @@ export function createQuantityReader(memory,options={}){
       const relation=link(),avoid=seen.get(stateAt(scene))??[];
       const partial={scene,goals,models,acts,remaining,relation,limits:limits(),options,avoid,study};
       proposal=measure('search',()=>{
-        const plan=projectQuantities(partial,q);
+        let plan=projectQuantities(partial,q);
+        if(options.opposite)plan=reverseOpportunity(partial,plan);
         return options.reopen?reopenQuantities(partial,plan,q):plan;
       });
       if(relation&&proposal.act!=null&&!proposal.relaxation?.tests)
@@ -164,6 +166,12 @@ export function createQuantityReader(memory,options={}){
     }else if(refuted&&!options.frozen)carried=undefined;
     const fit=options.noLocal||study?undefined:inferCondition(records,q);
     local=fit?.relation;
+    const replaced=!!(options.rebind&&partial?.versions?.length&&local&&
+      partial.versions.every(v=>!v.needs&&!v.enough));
+    if(replaced){
+      carried=undefined;
+      models=models.map(({scope,...m})=>m);
+    }
     confirmed=records.flatMap(t=>t.label==null?[]:[{at:t.at,enabled:t.label}]);
     used.tests+=actual.branches.length*2+(fit?.candidates?10*records.length:0);
     if(used.tests>initialEffort().tests)closed='comparison-budget';
@@ -179,7 +187,7 @@ export function createQuantityReader(memory,options={}){
       outcomes,retired:before.filter(h=>!after.includes(h)),unchanged:still,
       records:confirmed,revised,disagreesAt:refuted?.at,
       condition:link(),source:from(link()),fit,
-      ...(partial&&{byLaw:partial}),
+      ...(partial&&{byLaw:partial}),...(replaced&&{replaced:true}),
       goalLoss:priorGoals.length-goals.length};
     scene=next;
     return review;

@@ -78,3 +78,21 @@ test('A second prerequisite can leave a transferred necessity intact',()=>{
   assert(scopes.length>0&&scopes.every(t=>t.needs&&!t.enough));
   assert.deepEqual(r.events[2].pre.command.p,[31,38]);
 });
+
+test('Discovering a reversed condition needs both the contrast and use of the result',()=>{
+  const run=scene('record','held-15',0);
+  const scores=['context','opposite','rebind','rival'].map(k=>run(k).won);
+  assert.deepEqual(scores,[false,false,false,true]);
+  const r=run('rival'),s=r.events[1];
+  assert.equal(r.trajectory,run('rivalDirect').trajectory);
+  const projection=s.pre.prior.proof.projection;
+  assert.equal(projection.contrast.prior,3);
+  assert.equal(projection.act,4);
+  const chosen=projection.choices.find(t=>t.act===projection.act);
+  assert.equal(chosen.loss.length,0);
+  assert.equal(chosen.viable,projection.possible.length);
+  assert(!chosen.unknown.length);
+  assert.equal(r.events[2].post.review.replaced,true);
+  assert.deepEqual(r.events[3].pre.prior.proof.relation,{feature:'elongated',sign:-1,limit:0});
+  assert.equal(r.commands,6);
+});

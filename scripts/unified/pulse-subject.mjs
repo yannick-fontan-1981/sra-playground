@@ -24,6 +24,16 @@ export const revisions=Object.freeze({
   narrow:{tight:true,perLaw:true,split:true,remember:true,reopen:true}
 });
 
+const context=revisions.contextual;
+export const contrasts=Object.freeze({
+  context,
+  rebind:{...context,rebind:true},
+  opposite:{...context,opposite:true},
+  rival:{...context,opposite:true,rebind:true},
+  rivalDirect:{...context,opposite:true,rebind:true,direct:true},
+  rivalLow:{...context,opposite:true,rebind:true,tight:true}
+});
+
 function shuffled(memory){
   if(!memory)return;
   const map={compact:'elongated',elongated:'compact',own:'elsewhere',nearest:'own',elsewhere:'nearest'};
@@ -63,7 +73,7 @@ function simpleActor(condition){
 }
 
 export function subject(name,memory){
-  const config=name==='induce'?{study:true}:arms[name]??revisions[name];
+  const config=name==='induce'?{study:true}:arms[name]??revisions[name]??contrasts[name];
   if(!config)throw Error('Unknown control');
   const prior=config.cold?undefined:config.shuffle?shuffled(memory):memory;
   const observer=config.observe||config.relay||!config.simple&&!config.sample;
