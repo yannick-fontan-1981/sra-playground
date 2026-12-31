@@ -18730,3 +18730,24 @@ Sur SS04, une prévision concurrente permet le test au geste 35 au lieu du 37. A
 [Verdict masqué](evidence/U626z-verdict.json) sur `0abf04012`, édition `contactlessons`. Les 16 476 commandes rejouées ont la même empreinte de trajectoire que U624z. Les 62 jeux, 455 niveaux, 30 annulations et 7 réinitialisations sont inchangés. 3 526,898 secondes CPU sur ce passage. Aucune perte, aucune nouvelle admission.
 
 Le lecteur conserve neuf relations, en examine huit et retrouve cinq correspondances dont trois à une échelle différente. Les cinq déplacements initiaux et les cinq crédits attendus sont effectivement constatés. Aucun des cinq rappels ne remplace la décision initiale du pilote. Au total, les propositions de placement passent de 1 376 à 1 389, les propositions d'autres types se redistribuent et les 36 interventions restent les mêmes. La mémoire change les propositions, sans bénéfice établi sur les commandes, la vitesse ou le score. Étape suivante sur le panel, comparer les destinations lors d'une suite confirmée.
+
+<a id="surfaces-u635"></a>
+### U635a–e · Choisir entre rejoindre une place et parcourir une surface
+
+Sur les sept réussites ouvertes où `itinerary` dominait, U606b conservait un jeu et huit niveaux sur 42 après suppression de sa nomination. Ici le lecteur travaille **seul** sur l'image et le menu depuis le début. L’expérience teste la capacité de reconstruire le problème. Elle ne mesure pas encore le remplacement du proposant historique dans l’agent complet.
+
+Le contour qui isole un centre vide suggère une destination. Une marque singulière suggère un élément mobile. Une indication de direction peut imposer un départ ou une portée. Le lecteur construit alors des relations entre places, emploie le même calcul de chemin pour deux hypothèses de but et cherche une suite valable sous les deux. Après le geste, le pigment qui se déplace et celui qui reste n’ont pas le même rôle. Le second peut justifier de maintenir une obligation de visite. La priorité donnée à une visite commune, la reconnaissance de ces indices et les bornes de recherche sont programmées. Les adresses, les obligations, les trajets, les révisions et les actions sont calculés en jeu. Le lecteur réutilise la détection de mailles, les primitives de direction et de séparation et `tour`. Il ne reçoit ni but, ni nom de jeu, ni conseil de l'ancien proposant. Aucun héritage au crédit.
+
+| U635b, sept départs | Jeux | Niveaux | Gestes rejoués | Développements des décisions émises |
+|---|---:|---:|---:|---:|
+| Les deux buts | 2 | 12 | 135 | 621 |
+| Arrivée seule | 1 | 6 | 41 | 118 |
+| Visite complète seule | 1 | 6 | 101 | 128 |
+| Sans les directions locales | 1 | 7 | 115 | 532 |
+| Sans révision du but | 2 | 12 | 135 | 296 |
+
+AMZE finit en 34 gestes, ZIPP en 101. Les douze derniers gestes étaient prévus. Les contrôles montrent une complémentarité des deux buts. **Les douze révisions observées ne changent aucune commande face à la combinaison figée.** La nouvelle recherche coûte davantage. Les compteurs de développements excluent les consultations sans proposition. Les cas construits testent séparément le changement d'intention et la réception du geste d'un tiers.
+
+U635d reproduit les deux réussites sur les dix vues de chaque jeu, soit 20 départs terminés sur 70, 120 niveaux sur 420 en 1 350 gestes. U635c sur les 33 autres admissions de développement ne franchit aucun des 228 niveaux. Seul CAVA reçoit deux gestes, tous deux sans déplacement attendu. La prochaine comparaison doit examiner comment une autre relation spatiale peut départager les échelles concurrentes. Aucun changement au pilote, aucun résultat de transfert indépendant.
+
+Reproduction avec Node 24 et `node scripts/unified/surface-trials.mjs <partie.json.gz> primary|extension|views <codes...>`, puis `node scripts/unified/surface-trials.mjs <sortie.json.gz> merge <parties...>`. Les ensembles sont contrôlés contre U606b et la partition de développement. [U635b](evidence/U635b-surfaces.json.gz), [U635c](evidence/U635c-surfaces.json.gz) et [U635d](evidence/U635d-surfaces.json.gz) totalisent 1 879 gestes vérifiés. Onze tests dédiés et 1 078 tests de la sélection élargie passent. Les 371 modules suivis conservent la même empreinte de couverture.

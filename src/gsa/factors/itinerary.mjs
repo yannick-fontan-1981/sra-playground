@@ -3,18 +3,24 @@ import {obligations} from './continuations.mjs';
 // Path relations use local vertex indices. An edge may be a movement,
 // a click, or a change of one coordinate of a product. The only actions
 // returned are projections of edges, not their internal indices.
-export function tour({edges,start,goal,required=[],limit=edges.length,budget=80000,propagate=false,exclusive}){
+export function tour({edges,start,goal,required=[],limit=edges.length,budget=80000,propagate=false,exclusive,meter}){
   if(!edges[start]||goal!=null&&!edges[goal]||limit<0)return;
   const all=new Set(required);
   all.delete(start);
   const end=i=>goal==null||goal===i;
   let expanded=0;
+  const spend=()=>{
+    if(expanded>=budget){if(meter)meter.limited=true;return false}
+    expanded++;
+    if(meter)meter.expanded++;
+    return true;
+  };
   // An ordinary directed route does not pay for a coverage search.
   if(!all.size){
     if(end(start))return {path:[],expanded};
     const open=[{i:start,path:[]}],seen=new Set([start]);
     for(const {i,path} of open){
-      if(path.length>=limit||expanded++>=budget)break;
+      if(path.length>=limit||!spend())break;
       for(const e of edges[i])if(!seen.has(e.to)){
         const next=path.concat(e);
         if(end(e.to))return {path:next,expanded};
@@ -49,7 +55,7 @@ export function tour({edges,start,goal,required=[],limit=edges.length,budget=800
   }
   function solve(i){
     if(!all.size&&end(i))return true;
-    if(i===goal||path.length+all.size>limit||path.length>=limit||expanded++>=budget)return false;
+    if(i===goal||path.length+all.size>limit||path.length>=limit||!spend())return false;
     if(!remaining(i)){cuts++;return false}
     const need=[...all].filter(v=>inward[v].every(t=>seen.has(t)));
     if(need.length>1)return false;
@@ -97,7 +103,7 @@ export function tour({edges,start,goal,required=[],limit=edges.length,budget=800
       if(solve(e.to))return true;
       path.pop();seen.delete(e.to);
       if(wanted)all.add(e.to);
-      if(expanded>=budget)return false;
+      if(expanded>=budget){if(meter)meter.limited=true;return false}
     }
     return false;
   }
