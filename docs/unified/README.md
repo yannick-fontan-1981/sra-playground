@@ -19061,3 +19061,23 @@ node --test --test-concurrency=2 tests/knowledge/atlas/*.test.mjs tests/unified/
 ```
 
 139 contrôles réussis. [C7h](evidence/C7h-access.json.gz) · [C7i](evidence/C7i-access.json.gz). Aucun changement d'édition active, d'exclusion ni du témoin U447z.
+
+### U641 · Une proposition peut être correcte et ne rien apporter
+
+Sept passages sur les **dix ouvertures de développement** de C7, source `8842325ea`. Le lecteur de C7h entre dans une édition expérimentale de l'hôte. Il construit son but et ses essais depuis l'image, le menu et le solde. L'hôte lui communique ensuite le geste réellement effectué, même si le choix vient d'ailleurs. Pas de nom de jeu, d'objectif fourni, de programme d'ouverture ni de retour futur. L'édition commune habituelle reste inchangée.
+
+| Édition après `counted-factored` | Jeux | Niveaux | Gestes | Interventions du modèle | CPU pilote, s |
+|---|---:|---:|---:|---:|---:|
+| U641b contactstakes | 10 | 80 | 4 231 | — | 689 |
+| U641c modelobserver | 10 | 80 | 4 231 | 0 | 739 |
+| U641d modelrelay | 10 | 80 | 4 231 | 0 | 802 |
+| U641e modelcontinuity | 10 | 80 | 4 231 | 0 | 764 |
+| U641f modelobserver, proposant retiré | 2 | 29 | 2 230 | 0 | 560 |
+| U641g modelcontinuity, même retrait | 2 | 29 | 2 230 | 1 | 471 |
+| U641h modeldirect, même retrait | 2 | 29 | 2 230 | 1 | 444 |
+
+Les quatre conditions intactes ont les mêmes gestes, empreintes physiques, intentions et questions. Les 1 289 propositions du lecteur comprennent 1 169 trajectoires jusqu'au but supposé. 1 171 propositions coïncident avec le geste de l'hôte et 118 divergences rencontrent une protection. Sur 588 examens d'accès, 563 sont appariables, 503 confirmés et aucun ne justifie de remplacer le projet. Le budget arrête ou exclut 2 358 analyses. Le lecteur cumule 1 766 569 développements et 12 233 456 transitions simulées sur les dix départs. Temps calculés par processus, un seul passage par condition sous charges concurrentes. Le surcoût exact reste à mesurer.
+
+Pour les trois derniers passages, suffixe `withoutnominationrelative`. On retire la proposition d'un lecteur historique tout en conservant les mêmes images d'ouverture et les mêmes droits d'action. SS09, deuxième geste, une direction remplace le clic (18, 27) sur la foi d'un projet de 46 pas. Le retour enregistré est négatif, le déroulement et les restaurations changent, aucun niveau gagné. Calcul direct aux mêmes hypothèses et voie de l'atlas identiques. Ces ablations diagnostiquent une dépendance de l'agent. Elles ne mesurent aucun transfert indépendant.
+
+Reproduction avec Node 24 sur un espace de travail isolé à la source indiquée. Pour chaque ligne, `scripts/unified/panel.mjs` puis `scripts/unified/replay.mjs` sous `<racine>/U641b-development`, etc. Les étiquettes, politiques et dix ouvertures sont fixées par `trials` et `cohort`. Depuis la version de l'examinateur incluse ici, exécuter `node scripts/unified/model-comparison.mjs <racine> intact <sortie-neuve.json.gz>` puis `omitted` dans un deuxième fichier. Contrôles par `node --test tests/unified/model-*.test.mjs`. [U641i · Intact](evidence/U641i-model.json.gz) · [U641j · Retrait](evidence/U641j-model.json.gz).
