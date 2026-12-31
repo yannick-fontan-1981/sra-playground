@@ -266,7 +266,8 @@ export function development(){
     ['U673','projectedRole','possibleStudy','Participant et image projetée'],
     ['U674','relocate','projectedRole','Déplacement d’un appui déjà installé'],
     ['U677','stock','relocate','Préserver le choix d’utilisation des moyens'],
-    ['U679','transferable','stock','Origine d’un objet et conditions de réception']
+    ['U679','transferable','stock','Origine d’un objet et conditions de réception'],
+    ['U681','immediateAnalogy','stock','Emprunt d’une loi et anticipation de la mesure']
   ];
   const lines=[];
   for(const [id,arm,ref,label]of publications){

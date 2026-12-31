@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Dernière évaluation vérifiée U676z** · 62/138 jeux, 455/931 niveaux, 16 438 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
-**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 56 niveaux sur 80 entre U654 et U679. 4 jeux terminés sur les dix départs ouverts. Écarts entre ces deux mesures sur les mêmes départs ouverts, SS03 +1, SS06 +5, SS09 +5, SS10 +3.
+**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 56 niveaux sur 80 entre U654 et U681. 4 jeux terminés sur les dix départs ouverts. Écarts entre ces deux mesures sur les mêmes départs ouverts, SS03 +1, SS06 +5, SS09 +5, SS10 +3.
 
 | Lecteur isolé | Niveaux natifs | Gains / pertes | Gestes | Développements | Transformations |
 |---|---:|---:|---:|---:|---:|
@@ -30,6 +30,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U674](evidence/U674b-projects.json.gz) · Déplacement d’un appui déjà installé | 56/80 | 1 / 0 | 2 733 | 608 365 | [497/800](evidence/U674d-projects.json.gz) |
 | [U677](evidence/U677b-projects.json.gz) · Préserver le choix d’utilisation des moyens | 56/80 | 0 / 0 | 2 733 | 608 365 | [509/800](evidence/U677d-projects.json.gz) |
 | [U679](evidence/U679b-projects.json.gz) · Origine d’un objet et conditions de réception | 56/80 | 0 / 0 | 2 735 | 604 609 | [514/800](evidence/U679d-projects.json.gz) |
+| [U681](evidence/U681b-projects.json.gz) · Emprunt d’une loi et anticipation de la mesure | 56/80 | 0 / 0 | 2 733 | 620 365 | [509/800](evidence/U681d-projects.json.gz) |
 
 Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Mesures ultérieures du pilote sur les mêmes départs. U667w (privation) donne 38/80 en 2 568 gestes. U667x (intact) donne 80/80 en 4 231 gestes. U671s (privation) donne 40/80 en 2 632 gestes. U671t (intact) donne 80/80 en 4 231 gestes. U676k (intact, préfixe confirmé) donne 80/80 en 4 193 gestes. U676k (intact, entrée vérifiée) donne 80/80 en 4 165 gestes. U676k (retrait du contrôle de trajet) donne 79/80 en 4 197 gestes. U680w (privation) donne 40/80 en 2 632 gestes. U683n (privation) donne 41/80 en 2 548 gestes. Chaque essai est comparé à sa propre référence. U669 et U670 repartent tous deux de U668. Une présentation transformée reste une variante du même jeu.
 
@@ -20084,3 +20085,7 @@ Le lecteur U680h reçoit 2 633 observations, fournit 1 661 avis, intervient 
 ### U686a · Prévoir le réapprovisionnement et éprouver la portée du contact
 
 [Protocole](U649-protocole.md#u686). Sur un départ déjà étudié, un moyen consommé peut donner accès au suivant. Le lecteur calcule les régions, la demande, la disponibilité avant chaque dépense et des positions de contact. Une seule chaîne courte guide le classement. Chaque transition du projet reste vérifiée par la dynamique commune. La propagation à travers deux objets devient elle-même contestable au premier contraste mesurable. Les deux facultés sont optionnelles. Sept tests ciblés réussis, dont douze trajets construits et un financement trop tardif. Pas de campagne fermée ni de changement du pilote.
+
+### U681e · Une loi empruntée n’apporte aucun crédit supplémentaire sur les cent vues
+
+[Résultats](evidence/U681d-projects.json.gz) au [gel](https://github.com/yannick-fontan-1981/sra-playground/commit/e3c7a76f1292e8371c2be12d5d8c02e9ba7585fa). 244 726 gestes dans dix conditions. **509/800, 38/100 parcours terminés, 24 511 commandes**, mêmes trajectoires que le témoin et que le calcul direct. L’hypothèse conditionnelle coûte 36 000 développements et 252 048 transitions de plus. La copie prioritaire sans vérification préalable perd un niveau sur chacune des dix vues de SS07, 499/800. Le premier essai absorbe une possibilité de tester la différence entre deux rôles. L’association au diagnostic de U679 atteint 514/800 mais le mécanisme plus simple de U679 seul produit déjà les cent mêmes trajectoires. L’épisode à préfixe imposé de U681c ne démontre donc aucun gain supplémentaire au départ libre. Le tableau de progression reprend cette comparaison et conserve les mesures du pilote dans leur série.

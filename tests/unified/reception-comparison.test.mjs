@@ -158,3 +158,19 @@ test('U679 the five additional credits share one transformed opening and a simpl
   assert.deepEqual(before.surface.reception.choices.map(t=>[t.source,t.excluded]),[[275,true],[294,false]]);
   assert.equal(before.surface.reception.selected,1);
 });
+
+test('U681 no independent change on the hundred views, unconditional copying loses ten credits',()=>{
+  const {x,same}=anticipation('U681d'),{arms}=x;
+  assert.equal(Object.values(arms).reduce((n,t)=>n+t.metrics.actions,0),244726);
+  for(const [k,v]of Object.entries(arms)){
+    const prior=k==='priorLaw',together=k==='combinedAnalogy';
+    assert.equal(v.metrics.won,prior?499:together?514:509);
+    if(!prior&&!together)assert(same('stock',k));
+  }
+  assert.equal(arms.immediateAnalogy.metrics.expanded-arms.stock.metrics.expanded,36000);
+  const historical=read('docs/unified/evidence/U679d-projects.json.gz').arms.receiver;
+  assert.deepEqual(arms.combinedAnalogy.records.map(r=>r.hash),historical.records.map(r=>r.hash));
+  const lost=arms.priorLaw.records.filter((r,i)=>r.won!==arms.stock.records[i].won);
+  assert.equal(lost.length,10);
+  assert(lost.every(r=>r.code==='SS07'&&r.won===1));
+});
