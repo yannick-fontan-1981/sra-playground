@@ -21278,3 +21278,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U752a · Maintenir l'identité d'un mobile sous une superposition
 
 [Conservation de la signature prévue](../../src/gsa/knowledge/common/projected-parts.mjs) après des déplacements confirmés. Exiger l'apparition de matière manquante à la destination, la libération à l'origine et la persistance d'un contraste. L'arrêt, la copie, la couverture uniforme et le manque de budget ne confirment aucune arrivée. [Protocole de 16 bras](../../scripts/unified/route-continuation-trials.mjs) comprenant le croisement influence des conditions × lecture des parties. Premier diagnostic sur CAVA, trois niveaux dont le troisième en 19 gestes et 17 si l'hypothèse de contraste est anticipée. Une réponse après observation réussit aussi. Seize tests de contrat. Aucune modification de H.
+
+### U750b · Verdict du relais sur le gel U750a
+
+[160 départs et 28 187 gestes rejoués](U750-interference.md). La transmission sur besoin actuel sans influence préalable donne 40/40 et 270/270 en 7 079 gestes dont 34 niveaux de K. Les trois autres bras donnent 39/40 et 266/270. Interaction négative de quatre niveaux. Sur CAVA la poursuite laisse trois gestes et aucune marque transmissible au lieu de 22 gestes et une marque. U751 et U752 sont postérieurs au gel. Aucun changement du défaut.
