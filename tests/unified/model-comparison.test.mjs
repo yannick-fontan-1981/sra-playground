@@ -176,3 +176,20 @@ test('U671 links the missing supply to the proposed experiment before the first 
   assert.deepEqual(r.answered.find(t=>t.at===14).answer.links,[{condition:0,receiver:153,reversed:true}]);
   assert.deepEqual(record('g','SS06').reached,[33,71]);
 });
+
+test('U667 offers more choices at lower expansion counts but does not change the masked trajectory',()=>{
+  const v=read('docs/unified/evidence/U667z-verdict.json'),m=v.modelAdvice;
+  const earlier=read('docs/unified/evidence/U644z-verdict.json');
+  assert.equal(v.source,archive('U667x').source);
+  assert.equal(v.policy,'counted-factoredmodelmeans');
+  assert.equal(v.baseline.key,'U447z');
+  assert.deepEqual([v.examined,v.totals.finished,v.totals.won,v.totals.gestures],[138,62,455,16476]);
+  assert.deepEqual([v.baseline.unchanged,v.baseline.gains,v.baseline.losses],[138,0,0]);
+  assert(v.replay.length&&v.baseline.accepted);
+  assert.equal(v.trajectory,earlier.trajectory);
+  assert.equal(v.qualification.eligible.length,0);
+  assert.deepEqual([m.observations,m.absent,m.limited,m.offers,m.agreements,m.protected,m.displaced],
+    [16477,8114,5791,1749,1424,323,2]);
+  assert(m.expansions<earlier.modelAdvice.expansions&&m.checks>earlier.modelAdvice.checks);
+  verifyAdvice(m,v.totals.gestures,v.totals.won);
+});

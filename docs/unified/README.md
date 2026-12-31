@@ -6,7 +6,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
 
-**Dernière évaluation vérifiée U644z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+**Dernière évaluation vérifiée U667z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
 **Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 55 niveaux sur 80 entre U654 et U673. 4 jeux terminés sur les dix départs ouverts. Écarts entre ces deux mesures sur les mêmes départs ouverts, SS03 +1, SS06 +5, SS09 +4, SS10 +3.
 
@@ -30,7 +30,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Mesures ultérieures du pilote sur les mêmes départs. U667w (privation) donne 38/80 en 2 568 gestes. U667x (intact) donne 80/80 en 4 231 gestes. U671s (privation) donne 40/80 en 2 632 gestes. Chaque essai est comparé à sa propre référence. U669 et U670 repartent tous deux de U668. Une présentation transformée reste une variante du même jeu.
 
-Sur les 16 477 occasions du dernier essai masqué, 8 163 sans lecture du modèle, 5 900 limitées par les ressources, 1 604 propositions et 2 remplacements de décision. Les gains du panel sont mesurés séparément.
+Sur les 16 477 occasions du dernier essai masqué, 8 114 sans lecture du modèle, 5 791 limitées par les ressources, 1 749 propositions et 2 remplacements de décision. Les gains du panel sont mesurés séparément.
 
 | Lot | Preuve acquise | Question encore ouverte |
 |---|---|---|
@@ -49,9 +49,9 @@ Sur les 16 477 occasions du dernier essai masqué, 8 163 sans lecture du mod
 
 **[Interprétation des destinations](#centre-u637).** Sur les 40 jeux de développement, le lecteur de surfaces isolé franchit 14 niveaux sur 270. Les deux buts concurrents en donnent 12 avec ou sans révision. Sur CAVA, le changement de repère et de déplacement donne 1 niveau, la liaison aux préalables porte le total à 2. La correction du centre et des rôles reproduit ce résultat sur 10 transformations sur 10 contre 7 auparavant. Ces trois jeux avaient déjà été résolus par le pilote complet.
 
-**Arbitrage du lecteur de contact sur U644z.** Sur 13 979 lectures, 1 454 sans proposition et 12 525 propositions, dont 18 hors arbitrage. Parmi les propositions examinées, 4 200 accords, 7 213 hors autorisation, 1 058 écartées pour protéger le choix en cours et 36 admises. 36 ont été retenues, dont 3 retours. Sur 33 déplacements exécutés, 26 effets prévus et constatés et 7 prévisions démenties. 0 crédits correspondent à la fin prévue d’un plan choisi par ce lecteur. La mémoire a enregistré 9 relations. Sur 8 tentatives, 5 correspondances, dont 3 à une autre échelle. Le premier geste proposé a été retenu par cet arbitrage 0 fois et joué 5 fois tous lecteurs confondus. Les suites reconnues ont abouti à 5 crédits prévus.
+**Arbitrage du lecteur de contact sur U667z.** Sur 13 979 lectures, 1 454 sans proposition et 12 525 propositions, dont 18 hors arbitrage. Parmi les propositions examinées, 4 200 accords, 7 213 hors autorisation, 1 058 écartées pour protéger le choix en cours et 36 admises. 36 ont été retenues, dont 3 retours. Sur 33 déplacements exécutés, 26 effets prévus et constatés et 7 prévisions démenties. 0 crédits correspondent à la fin prévue d’un plan choisi par ce lecteur. La mémoire a enregistré 9 relations. Sur 8 tentatives, 5 correspondances, dont 3 à une autre échelle. Le premier geste proposé a été retenu par cet arbitrage 0 fois et joué 5 fois tous lecteurs confondus. Les suites reconnues ont abouti à 5 crédits prévus.
 
-**Appels à la modélisation des rôles sur U644z.** 9 609 occasions étaient déjà couvertes. Sur 6 842 demandes, 6 109 sans modèle applicable, 706 avec modèle mais sans proposition, 0 propositions écartées et 27 gestes retenus. 26 de ces gestes ont reçu le retour non terminal attendu. 115 observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.
+**Appels à la modélisation des rôles sur U667z.** 9 609 occasions étaient déjà couvertes. Sur 6 842 demandes, 6 109 sans modèle applicable, 706 avec modèle mais sans proposition, 0 propositions écartées et 27 gestes retenus. 26 de ces gestes ont reçu le retour non terminal attendu. 115 observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.
 
 **Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour 16 473 commandes ordinaires. Il n’ouvre pas d’enquête dans 11 098 cas. Il interroge un effet dans 5 375 cas et formule 833 prévisions. Avec 684 effets corrects sur 791, il dépasse la dernière réponse (661) et la majorité (595). 700 propositions sont différées, 2 sont écartées et 112 coïncident avec le geste prévu. La permission d’intervenir coûte 5 gestes sur l’ensemble.
 
@@ -81,6 +81,7 @@ Sur les 16 477 occasions du dernier essai masqué, 8 163 sans lecture du mod
 | [U640z](evidence/U640z-verdict.json) | 62 | 453 | 0 / 0 | 0 / 2 | 16 364 | 2 884,962 | 0 |
 | [U641z](evidence/U641z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 5 429,091 | 0 |
 | [U644z](evidence/U644z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 5 813,572 | 0 |
+| [U667z](evidence/U667z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 5 764,648 | 0 |
 
 Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
 
@@ -19814,3 +19815,11 @@ La priorité au calcul qui vient d’acquérir une opération évite 12 000 d�
 Sur SS09, changement de palette, miroir et translation conduisent au même écart au geste 207. Sur SS07, la réflexion verticale, le demi-tour, la rotation antihoraire et la réflexion suivant l’autre diagonale font réapparaître l’ambiguïté au geste 42. La révision fondée sur le support physique l’écarte. Par exemple, en réflexion verticale, le modèle écarte la forme en 154 au profit de celle en 192. Il monte au lieu de cliquer en (39,30). Une conséquence de projection est confirmée en 194 au geste 52. Le deuxième niveau est franchi en 59 gestes. Les quatre cas retrouvent un niveau déjà réussi dans la vue native. C’est une réutilisation entre deux diagnostics ouverts, non une qualification indépendante.
 
 Le calcul passe de 5 013 577 à 5 249 815 développements et de 32 734 802 à 34 401 745 transitions. 23 408 gestes contre 23 108 pour les deux conditions comparées. Il reste des pertes d’invariance, dont deux orientations de SS09 sans aucun crédit. Ni ces répétitions ni l’amélioration de la lecture du sol ne prouvent une capacité à transférer d’un univers nouveau au suivant. Le tableau de progression inclut U671s et U673. Les lignes ne changent pas le dernier verdict masqué.
+
+### U667z · Davantage d’offres sans changement de trajectoire dans l’évaluation masquée
+
+[Verdict agrégé et rejeu](evidence/U667z-verdict.json). Source `b6f062ff670892bf56437295fe1063c23c123573`, édition `counted-factoredmodelmeans`, enregistrée avant les interventions U668 et suivantes. Les 138 jeux donnent **62 parties terminées et 455 niveaux sur 931**, aucune hausse ni baisse face à U447z, aucune nouvelle réussite admissible. 16 476 gestes, 30 annulations, sept réinitialisations. Même empreinte de trajectoire que U644z. Aucune consultation individuelle des échecs.
+
+Sur les mêmes 16 477 occasions que U644z, le lecteur passe de 1 604 à 1 749 propositions, avec 1 424 accords, 323 propositions distinctes protégées et deux substitutions effectivement exécutées. Aucun crédit immédiat sur ces deux commandes. L’absence de lecture passe de 8 163 à 8 114 observations, la limitation de ressources de 5 900 à 5 791. Les demandes ouvertes passent de 518 à 531, les lectures non soutenues restent à 292. Les deux premiers taux restent à 49,25 % et 35,15 %, loin du jalon de division par deux.
+
+3 734 895 développements et 25 274 846 transitions du lecteur contre 3 800 318 et 25 957 436. Les contrôles internes passent de 5 416 à 1 706 346. Le temps processeur total sous charge concurrente est de 5 765 secondes. Le calcul n’est pas interchangeable entre ces postes. Le constat porte sur l’accès aux moyens et le coût. Aucun gain de résolution, aucun effet causal indépendant démontré. Les variantes ultérieures restent à qualifier après leurs contrôles de développement.
