@@ -8,7 +8,7 @@ import {bearing} from '../../factors/itinerary.mjs';
 import {blocked} from '../../factors/visits.mjs';
 
 const equal=(a,b)=>key(a)===key(b);
-function ring(t){
+export function ring(t){
   if(t.a<3||t.b<3||t.rectangular)return false;
   const exterior=t.mask.filter(([x,y])=>!x||!y||x===t.a-1||y===t.b-1);
   return exterior.length===2*(t.a+t.b)-4;

@@ -14,7 +14,7 @@ function identify(field,p){
   if(!p)return -1;
   return field.points.findIndex(t=>contains(t.bbox,p));
 }
-function project(state,scene,target,cost){
+export function project(state,scene,target,cost){
   if(!state||target<0||state.where===target)return;
   const {field,tracks}=state;
   const p=field.points[target].p;
@@ -30,7 +30,7 @@ function project(state,scene,target,cost){
     trace:state.signature?.length?{survives:state.signature,from:origin,to:p}:undefined};
 }
 
-function settle(state,claims,s,n,cost){
+export function settle(state,claims,s,n,cost){
   const values=claims.map(({id,h})=>{
     const v=checkEffect(h,s,n);
     const stationary=n.kinds.get(h.instance.kind)?.some(t=>t.signature===h.instance.signature)??false;
