@@ -71,10 +71,12 @@ function reject(causes,limits,fallback){
 
 export function decisionCycle(settings,project,capture,extensions){
   const options=parameters(settings);
+  const roles=extensions?.roles;
   let scope=0,clock=0,budget,state,previous,expected,cache,turn,last;
   function boundary(change){
     if(turn?.command)throw Error('Missing result');
     if(!change||!budget){budget=initialEffort();scope++}
+    roles?.reset(change);
     clock=0;
     state=previous=turn=expected=undefined;
     cache={};
@@ -87,11 +89,12 @@ export function decisionCycle(settings,project,capture,extensions){
     };
     const cost=measure(budget,options);
     const before={...budget};
+    roles?.prepare();
     if(expected&&(expected.remaining!==input.remaining||expected.hash!==screen([input.frame,input.menu]))){
       previous=state=undefined;cache={};
     }
     if(!state)state=timed('perception',()=>{
-      const measured=recognize(input.frame,input.menu,cost,options,capture&&((key,x)=>capture(cache,key,x)));
+      const measured=recognize(input.frame,input.menu,cost,options,capture&&((key,x)=>capture(cache,key,x)),roles?.consult);
       extensions?.extend(measured,input.menu,cost);
       return measured;
     });
@@ -127,6 +130,7 @@ export function decisionCycle(settings,project,capture,extensions){
       evidence(book,requests,offers,decision,command,lack,forecasts);
       return immutable(copy({
         scope,at:clock,remaining:input.remaining,inputs:facts.map(x=>x.relation),missing:state.missing,
+        ...roles?.query()&&{roles:roles.query()},
         unknown,requests:demands(book,requests),eligible,plans:offers.length,
         candidates:offers.map((p,i)=>({index:i,first:p.steps[0],under:p.scope,span:p.shared??p.earliest,
           length:p.steps.length,measure:p.info,continued:!!p.revalidated})),
@@ -161,7 +165,9 @@ export function decisionCycle(settings,project,capture,extensions){
         if(open){budget.investigations--;cache.invested=true}
       }
     }
-    turn.applied={actual:copy(command),aligned,forecasts:turn.receipts.map(t=>copy(t.view)),cost:cost.report()};
+    const forecasts=turn.receipts.map(t=>copy(t.view));
+    const prospect=roles&&timed('verification',()=>roles.before(state,command,forecasts,cost));
+    turn.applied={actual:copy(command),aligned,forecasts,...prospect&&{prospect},cost:cost.report()};
     return copy(turn.applied);
   }
   function receive(response){
@@ -189,6 +195,7 @@ export function decisionCycle(settings,project,capture,extensions){
       }
     }
     const review={credit,reads,continued:!!previous,actual:command};
+    if(applied.prospect)review.induction=timed('revision',()=>roles.after(applied.prospect,review));
     timed('record',()=>{
       const next=book.put('observation','after',{phase:'after',image:credit?null:response.frame,
         menu:credit?[]:response.menu,remaining:input.remaining-1,event:credit?'credit':'observation',

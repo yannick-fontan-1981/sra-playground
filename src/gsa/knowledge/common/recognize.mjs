@@ -53,8 +53,8 @@ function substitution(scene,cost,capture){
   if(capture)capture('bindings',result.plan.opaque);
   return {value:{e,axis,types,targets,indicators,reading,bindings:[],held:null,response:null}};
 }
-function incidence(scene,cost){
-  const r=exploreSpace(scene,cost);
+function incidence(scene,cost,capture,consult){
+  const r=exploreSpace(scene,cost,{},consult);
   if(!r.field)return {lack:r.lack};
   const state=begin(r.field);
   discover(state,scene,cost,{});
@@ -73,12 +73,12 @@ function repetitions(scene,cost,capture){
   return {value:{field:r.field,alternatives,scopes:['contact','same-reading','global','unchanged']}};
 }
 const sensors=Object.freeze({contact:incidence,exchange:substitution,match:repetitions});
-export function recognize(frame,menu,cost,{reverseSensors=false}={},capture){
+export function recognize(frame,menu,cost,{reverseSensors=false}={},capture,consult){
   const scene=scan(frame),missing={},available=new Map();
   if(!menu.includes(6))return {scene,available,missing:{address:'no-public-address'}};
   const fields=Object.entries(sensors);
   for(const [k,read] of reverseSensors?fields.toReversed():fields){
-    const {value,lack}=read(scene,cost,capture);
+    const {value,lack}=read(scene,cost,capture,consult);
     if(value)available.set(k,value);
     else missing[k]=lack;
   }

@@ -140,7 +140,7 @@ function meshReading(s,g){
     condition:{tone},evidence:[offered.length,arrows||g.fit,points.length]};
 }
 
-export function exploreSpace(scene,cost,options={}){
+export function exploreSpace(scene,cost,options={},consult){
   const views=[];
   function consider(h){
     if(!h||!h.goals.length||!h.edges[h.start].length)return;
@@ -172,6 +172,9 @@ export function exploreSpace(scene,cost,options={}){
     consider(r);
   }
   const cmp=(a,b)=>b.evidence[0]-a.evidence[0]||b.evidence[1]-a.evidence[1]||b.evidence[2]-a.evidence[2];
+  // Only optional factual role constraints, before any project exists.
+  const narrowed=consult?.(scene,views,cost);
+  if(narrowed?.length)views.splice(0,views.length,...narrowed);
   views.sort(cmp);
   if(views.length>1&&!cmp(views[0],views[1])&&!equal(views[0].points[views[0].start].p,views[1].points[views[1].start].p))
     return {lack:'conflicting-carriers',views:views.length};

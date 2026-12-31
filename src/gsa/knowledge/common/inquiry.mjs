@@ -12,12 +12,12 @@ import {capacity} from './funding.mjs';
 export function createInquiry(input={}){
   return assembleInquiry(input);
 }
-export function assembleInquiry({variation={},resources,...settings}={},consult,settlement){
+export function assembleInquiry({variation={},resources,...settings}={},consult,settlement,roles){
   const options={obligations:false,independent:true,question:true,visible:true,permitRisk:true,...variation};
   record(variation,[],['obligations','independent','question','visible','permitRisk']);
   if(Object.values(options).some(v=>typeof v!=='boolean'))throw Error('Unsupported intervention');
   const effects={fill:(r,c,ordinary)=>enterprises(r,c,ordinary,options)};
-  const extensions={extend:relations,measurements:{exchange:[expect,revise]}};
+  const extensions={roles,extend:relations,measurements:{exchange:[expect,revise]}};
   if(resources!=null){
     record(resources,[],['full','partial','memory','reuse','factor','singleRank']);
     const {full=false,partial=true,memory=null,reuse=false,factor=false,singleRank=false}=resources;
