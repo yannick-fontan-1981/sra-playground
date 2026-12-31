@@ -19672,3 +19672,23 @@ La recherche de coût par graphe sort de son domaine sur deux grands découpages
 Les deux priorités font perdre les huit niveaux de SS05 et les quarante niveaux de cinq transformations du même jeu, aucun gain ailleurs. Au premier geste le modèle commence une expérience. Un projet complet de 24 gestes était déjà accessible en 72 développements. Le calendrier antérieur le conserve, mais perd la fin de SS04 en laissant une seule recherche disponible après le test. La politique active est écartée. La réduction des gestes vient en partie des arrêts prématurés. Le direct retrouve les choix et révisions. Retirer la forme de grille restaure les trajectoires de U668. Maximum 30 branches sur 32. P95 natif hors capteurs et recherche 6,84 ms, direct 5,66 ms, sous charge parallèle. Tests par `node --test tests/knowledge/atlas/shared-span.test.mjs tests/unified/arrival-comparison.test.mjs`.
 
 L’enquête ne doit pas interrompre un projet qui peut déjà atteindre sa destination. U670 essaie une première projection puis une expérience si nécessaire, avec réserve de reprise. En cas d’épuisement, l’inversion du but porte aussi sur les lieux dont on pourrait repartir vers ce but. Essai croisé avec retrait des deux changements. Ces résultats portent sur le lecteur de développement isolé. Ni activation du pilote ni gain indépendant.
+
+### U667w · Privation, décisions gagnées et décisions empêchées
+
+[Source unique](https://github.com/yannick-fontan-1981/sra-playground/commit/b6f062ff670892bf56437295fe1063c23c123573) · [Dix conditions](evidence/U667w-model.json.gz) · [Vérificateur](../../tests/unified/model-comparison.test.mjs). Les dix départs de développement conservent la privation historique des nominations relatives. Les autres raisonnements agissent. Les 24 148 gestes ont été contrôlés en rejeu. Ces crédits dépendent du pilote privé et ne doivent pas être confondus avec les résultats du lecteur isolé.
+
+| Condition | Jeux | Niveaux | Gestes | Commandes confiées au lecteur | Développements | Transitions du lecteur |
+|---|---:|---:|---:|---:|---:|---:|
+| Observation | 2 | 29 | 2 230 | 0 | 481 398 | 3 056 031 |
+| Ancien lecteur actif | 3 | 39 | 2 493 | 234 | 482 702 | 3 208 422 |
+| Relais après abstention | 2 | 29 | 2 230 | 0 | 481 398 | 3 056 031 |
+| Lecture enrichie active | 3 | 38 | 2 568 | 225 | 456 835 | 2 879 266 |
+| Révisions figées | 2 | 36 | 2 463 | 196 | 466 015 | 3 014 471 |
+| Oubli, actif | 2 | 29 | 2 230 | 7 | 782 913 | 4 648 306 |
+| Oubli, passif | 2 | 29 | 2 230 | 0 | 798 755 | 4 749 837 |
+
+Lecture enrichie, direct à inférences égales, enregistrement détaillé et reconstruction par les relations de U666 produisent les mêmes commandes et décisions. En calcul direct la décision peut être aussi bonne. La coopération active gagne neuf niveaux contre l’observation, dont huit sur DIM6. L’oubli annule cet avantage et demande de répéter le travail. La dynamique figée coûte deux niveaux. Le relais pur ne rencontre aucune occasion de choisir. Les dépenses varient aussi avec la durée des parcours.
+
+**Comparaison à l’ancien actif.** Un gain sur SS06, deux pertes sur SS07, aucun changement de score sur SS10 malgré une commande différente dès le départ. Au geste 34 de SS06 le lecteur obtient une sélection à la place du déplacement proposé. Il projette 41 gestes pour deux destinations. La sélection a l’effet prévu et le pilote atteint le crédit au geste global 71, avec d’autres propositions en chemin. À l’ouverture de SS07, l’ancien lecteur intervient sur un essai de onze gestes. Le nouveau lecteur propose le même clic en (15, 18). L’arbitre garde le clic en (35, 42) qui ne produit aucun changement visible. La pénurie de trois pour deux est calculée. L’explication du moyen d’approcher le capteur inclut maintenant cette pénurie dans un autre champ. Le consommateur la cherche encore directement et ne retrouve aucune raison d’intervenir. Le problème se situe entre connaissance disponible et prise de décision.
+
+U671 teste la liaison entre les deux prémisses et son retrait sans changer le seuil de l’arbitre. Les deux premiers niveaux de SS07 doivent être vérifiés séparément d’un éventuel gain sur SS06. Aucun gain de transfert indépendant n’est établi ici. Le pilote de référence reste inchangé.

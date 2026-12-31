@@ -111,3 +111,29 @@ test('The new observer and the no-retention control leave every intact act, deci
   assert.deepEqual(summaries,[[4231,54,2358,1289,1169,0],[4231,5,2368,1380,1213,0],
     [4231,491,3388,260,174,0]]);
 });
+
+test('U667 privation separates changed actions, effects of retention and both directions of error',()=>{
+  const x=archive('U667w');
+  assert.equal(x.source,'b6f062ff670892bf56437295fe1063c23c123573');
+  const run=c=>x.runs.find(t=>t.tag==='U667'+c);
+  const pair=(a,b)=>x.pairs.find(t=>t.left==='U667'+a&&t.right==='U667'+b);
+  assert.deepEqual(x.runs.map(t=>t.won),[29,39,29,38,38,38,36,29,29,38]);
+  assert.equal(x.runs.reduce((n,t)=>n+t.gestures,0),24148);
+  assert.deepEqual([pair('g','i').gains,pair('g','i').losses],[1,2]);
+  assert.deepEqual(pair('g','i').changes.map(t=>[t.code,t.delta,t.first]),
+    [['SS06',1,34],['SS07',-2,1],['SS10',0,1]]);
+  for(const k of ['j','k','o']){
+    assert.deepEqual(pair('i',k).decisions,[]);
+    assert.deepEqual(pair('i',k).physical,[]);
+  }
+  const lost=run('k').records.find(r=>r.code==='SS07').answered.find(t=>t.at===1).prior;
+  assert.deepEqual(lost.proposed,{d:6,p:[15,18]});
+  assert.deepEqual(lost.incumbent,{d:6,p:[35,42]});
+  assert.equal(lost.eligible,false);
+  assert.equal(lost.inquiry.obstruction,undefined);
+  assert.equal(lost.inquiry.support.shortage.required-lost.inquiry.support.shortage.available,1);
+  const gain=run('k').records.find(r=>r.code==='SS06');
+  assert.equal(gain.selected[0].at,34);
+  assert.equal(gain.selected[0].model.horizon,41);
+  assert.deepEqual(gain.reached,[33,71]);
+});
