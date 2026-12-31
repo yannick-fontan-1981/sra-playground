@@ -5,10 +5,19 @@ import assert from 'node:assert/strict';
 import {restore} from './pulse-campaign.mjs';
 import {archive,replay} from './pulse-attempt.mjs';
 import {assessments} from './pulse-revisions.mjs';
-import {families} from './pulse-draw.mjs';
+import {families,digest} from './pulse-draw.mjs';
+
+function semanticStep(s){
+  const {pre,post}=s;
+  if(pre.prior){
+    delete pre.prior.total;delete pre.prior.branches;delete pre.prior.calls;
+  }
+  return digest([pre,post]);
+}
 
 export function verifyRevisions(file,dir='docs/unified/evidence'){
   const {rows,names,seed,source,dictionary,checked,summary}=JSON.parse(gunzipSync(readFileSync(file)));
+  const subject=names.includes('rival')?'rival':'contextual';
   const plan=restore(dir,'draw');
   assert.equal(seed,plan.seed);
   assert.equal(rows.length,576);
@@ -25,16 +34,17 @@ export function verifyRevisions(file,dir='docs/unified/evidence'){
       const condition=plan.pairs.find(t=>t.family===f&&t.label===r.label);
       const data=r.outputs;
       assert.equal(data.transfer.transcript,old.transcript);
-      assert.equal(data.contextual.semantic,data.contextualDirect.semantic);
+      assert.equal(data[subject].semantic,data[subject+'Direct'].semantic);
       for(const name of names){
         const result=data[name];
+        assert.equal(result.semantic,digest(result.steps.map(t=>semanticStep({pre:bank.read(t.pre),post:t.post}))));
         assert(result.times.every(t=>t.branches<=32));
         count+=replay({...condition.worlds[r.side],compact:r.compact},condition.artwork[r.image],result,bank);
       }
       const key=f+'/'+r.label;
       differences[key]??=0;
-      differences[key]+=Number(data.contextual.won)-Number(old.won);
-      if(!data.contextual.won&&old.won)lost.push(key);
+      differences[key]+=Number(data[subject].won)-Number(old.won);
+      if(!data[subject].won&&old.won)lost.push(key);
     }
   }
   assert.equal(count,checked);
