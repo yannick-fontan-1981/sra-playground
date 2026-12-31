@@ -8,6 +8,7 @@ import {AccessArbiter} from './access-arbiter.mjs';
 import {sight} from './access-facts.mjs';
 import {futureFor} from './access-future.mjs';
 import {createLearner} from '../knowledge/atlas/learner.mjs';
+import {assessOutcome,openingFor} from './model-outcome.mjs';
 import {initialEffort} from '../knowledge/atlas/projects.mjs';
 
 export const modelPolicy=Object.freeze({
@@ -53,7 +54,8 @@ export class ModelAdvisor{
     this.options=options;
     this.stats=modelCounts();
     this.last=initialEffort();
-    this.channel=new PublicLearner(make({...modelPolicy,direct:!!options.directModel}));
+    const mode=options.deriveModel?{recoverFunctions:false,projectFunctions:true,staticSchedule:true}:{};
+    this.channel=new PublicLearner(make({...modelPolicy,...mode,direct:!!options.directModel}));
     this.comparison=new AccessArbiter({bindEntry:true,nominate:!!options.preferModel,
       noFacts:!!options.privateModel,noObligation:!!options.undatedModel});
   }
@@ -68,7 +70,7 @@ export class ModelAdvisor{
     return data;
   }
   before({o,rows,left}){
-    this.pending=this.suggestion=this.incumbent=this.selected=this.review=this.issued=undefined;
+    this.pending=this.suggestion=this.incumbent=this.selected=this.review=this.issued=this.record=undefined;
     if(o.state==='GAME_OVER'||!Number.isSafeInteger(left)||left<1)return;
     const menu=publicMenu(o);
     if(!menu.length)return;
@@ -116,9 +118,22 @@ export class ModelAdvisor{
     const trial=local&&plan?.study===local?plan.trialInference:undefined;
     const review=this.compare(local,trial);
     if(!r)return;
-    if(agrees(this.incumbent,r.command)){t.agreements++;return}
-    const verified=this.verified&&r.proof.continuing;
-    const eligible=allowProposal(plan,{...context,verified},this.ready,review,this.options);
+    const verified=!!(this.verified&&r.proof.continuing);
+    const supported=this.options.openModel||this.options.recordModel?assessOutcome(r,this.ready):undefined;
+    const opening=!!this.options.openModel&&openingFor(plan,context,this.ready,supported);
+    const admitted=allowProposal(plan,{...context,verified},this.ready,review,this.options);
+    const eligible=admitted||opening;
+    const same=agrees(this.incumbent,r.command);
+    if(this.options.recordModel){
+      const guards=['continued','study','trialInference','movement','access','course','experiment',
+        'delivery','receipt','classification','possibleEnd','instrumental','inference','agreement',
+        'transactionProof','calculation'].filter(k=>plan?.[k]);
+      this.record={incumbent:this.incumbent,proposed:r.command,eligible,admitted,opening,verified,same,
+        busy:!!context.busy,exhausted:context.exhausted,route:plan?.route?.length??0,guards,
+        sequence:sequenceSupport(plan),owner:plan?.relation,
+        project:r.proof.project.intent,length:r.proof.project.length,assessment:supported};
+    }
+    if(same){t.agreements++;return}
     if(!eligible){t.protected++;return}
     t.eligible++;
     if(!this.options.actModel){t.withheld++;return}
@@ -127,11 +142,14 @@ export class ModelAdvisor{
     const p=r.proof;
     const rationale={intent:p.project.intent,horizon:p.project.length,
       continuing:p.continuing,verified:!!verified,complete:this.ready,
-      obligation:p.project.obligation,review:review.reason,gap:p.gap?.kind};
+      obligation:p.project.obligation,review:review.reason,gap:p.gap?.kind,
+      ...(opening&&!admitted&&{origin:supported})};
     return {...r.command,proof:{model:rationale,actions:[r.command.d],
       alternatives:this.incumbent?[this.incumbent]:[]}};
   }
   commit(decision){
+    if(this.record&&decision?.modeling?.question)
+      decision.modeling.question.modelReview={...this.record,chosen:!!this.selected};
     this.verified=false;
     if(decision?.host){
       if(!this.pending){

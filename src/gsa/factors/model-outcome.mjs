@@ -1,0 +1,66 @@
+// The agent supplies a prospective consequence, never a request to run
+// a particular method. Compare endpoints only on roles in that claim.
+// Tied and rejected assumptions do not warrant a veto of another plan.
+import {canTestRoute} from './surface-advisor.mjs';
+
+function obligations(goal){
+  if(goal?.sites?.length&&['agents','mirrors','crates'].includes(goal.role))
+    return goal.sites.map(site=>({role:goal.role,site}));
+  if(!Array.isArray(goal?.destinations)||!Array.isArray(goal.sockets))return [];
+  const assigned=goal.cargoOnly?[]:goal.destinations.flatMap((site,i)=>
+    site==null?[]:[{role:'agents',i,site}]);
+  const carried=goal.agentOnly?[]:goal.sockets.flatMap((sites,i)=>sites.map(site=>({role:'boxes',i,site})));
+  return assigned.concat(carried);
+}
+function trueAt(state,{role,i,site}){
+  const items=state?.[role];
+  if(!Array.isArray(items)||!Number.isSafeInteger(site)||site<0)return;
+  if(i==null)return items.includes(site);
+  const xs=items[i];
+  if(Array.isArray(xs))return xs.includes(site);
+  if(Number.isSafeInteger(xs))return xs===site;
+}
+function coincide(a,b){
+  if(!a||!b||a.turn!==b.turn)return false;
+  // These are plain public projections with the same representation.
+  for(const key of ['agents','boxes','crates','mirrors','bridges']){
+    const x=a[key],y=b[key];
+    if(!x&&!y)continue;
+    if(!Array.isArray(x)||!Array.isArray(y)||x.length!==y.length)return false;
+    if(!x.every((v,i)=>Array.isArray(v)?Array.isArray(y[i])&&v.length===y[i].length&&
+        v.every((site,k)=>site===y[i][k]):v===y[i]))return false;
+  }
+  return true;
+}
+// A beginning must be admissible under a still live projection. That
+// is weaker than a guaranteed effect. A non-terminal receipt will have
+// to validate or contradict this interpretation after every move.
+export function assessOutcome(r,complete){
+  if(!r||!complete)return {status:'incomplete'};
+  const {scope,prior,alternatives,op}=r.proof.evidence;
+  const {goal,states}=scope;
+  if(scope.intent!=='complete'||!states.length||op!==r.proof.trajectory.ops[0])
+    return {status:'unbound'};
+  const claims=obligations(goal);
+  if(!claims.length||claims.length>32||!alternatives?.length||alternatives.length>32)
+    return {status:'unbound'};
+  const missing=[];
+  for(const t of claims){
+    const value=trueAt(prior,t);
+    if(value==null||!trueAt(states.at(-1),t))return {status:'unproved'};
+    if(!value)missing.push(t);
+  }
+  if(!missing.length)return {status:'already present'};
+  const live=alternatives.filter(a=>a.live);
+  const unopposed=live.filter(x=>coincide(x.positions,states[0]));
+  if(!unopposed.length||coincide(prior,states[0]))return {status:'unconfirmed start'};
+  return {status:'supported',missing,claims:claims.length,
+    assumptions:live.length,consistent:unopposed.length};
+}
+export function openingFor(plan,context,ready,assessment){
+  if(!ready||assessment.status!=='supported'||!plan||context.busy||
+    !['responseTo','response'].includes(plan.relation))return false;
+  if(!canTestRoute(plan,false,false)||plan?.classification||plan.possibleEnd||plan.agreement||
+    plan.route?.length>1)return false;
+  return true;
+}
