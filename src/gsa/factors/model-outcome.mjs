@@ -1,7 +1,7 @@
 // The agent supplies a prospective consequence, never a request to run
 // a particular method. Compare endpoints only on roles in that claim.
 // Tied and rejected assumptions do not warrant a veto of another plan.
-import {canTestRoute} from './surface-advisor.mjs';
+import {canTestRoute,forecastSupport} from './surface-advisor.mjs';
 
 function obligations(goal){
   if(goal?.sites?.length&&['agents','mirrors','crates'].includes(goal.role))
@@ -56,6 +56,17 @@ export function assessOutcome(r,complete){
   if(!unopposed.length||coincide(prior,states[0]))return {status:'unconfirmed start'};
   return {status:'supported',missing,claims:claims.length,
     assumptions:live.length,consistent:unopposed.length};
+}
+// Evidence of a possible delivery is separate from an intent to
+// deliver. In particular an explicit nonpositive vote is not a reason
+// to abandon an observed prefix of a feasible project.
+export function renewal(plan,context,options){
+  const result={plan};
+  if(!plan?.delivery||!options.renewModel||!context.verified)return result;
+  const advice=forecastSupport(plan.delivery,true,options.testModel);
+  result.advice=advice;
+  if(!advice.protect)result.plan={...plan,delivery:undefined};
+  return result;
 }
 export function openingFor(plan,context,ready,assessment){
   if(!ready||assessment.status!=='supported'||!plan||context.busy||

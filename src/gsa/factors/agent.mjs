@@ -422,6 +422,8 @@ export function configuration(policy){
     actEffect:!!checkpoint.actEffect&&!cut.includes('acteffect'),
     exploreEffect:!!checkpoint.exploreEffect&&!cut.includes('exploreeffect'),
     singleEffect:!!checkpoint.singleEffect&&!cut.includes('singleeffect'),
+    renewModel:!!checkpoint.renewModel&&!cut.includes('renewmodel'),
+    testModel:!!checkpoint.testModel&&!cut.includes('testmodel'),
     recordModel:!!checkpoint.recordModel&&!cut.includes('recordmodel'),
     openModel:!!checkpoint.openModel&&!cut.includes('openmodel'),
     deriveModel:!!checkpoint.deriveModel&&!cut.includes('derivemodel'),

@@ -8,7 +8,7 @@ import {AccessArbiter} from './access-arbiter.mjs';
 import {sight} from './access-facts.mjs';
 import {futureFor} from './access-future.mjs';
 import {createLearner} from '../knowledge/atlas/learner.mjs';
-import {assessOutcome,openingFor} from './model-outcome.mjs';
+import {assessOutcome,openingFor,renewal} from './model-outcome.mjs';
 import {initialEffort} from '../knowledge/atlas/projects.mjs';
 
 export const modelPolicy=Object.freeze({
@@ -120,8 +120,11 @@ export class ModelAdvisor{
     if(!r)return;
     const verified=!!(this.verified&&r.proof.continuing);
     const supported=this.options.openModel||this.options.recordModel?assessOutcome(r,this.ready):undefined;
-    const opening=!!this.options.openModel&&openingFor(plan,context,this.ready,supported);
-    const admitted=allowProposal(plan,{...context,verified},this.ready,review,this.options);
+    const retained=this.previous&&this.previous.length===r.proof.project.length+1&&
+      r.proof.trajectory?.ops.every((v,i)=>v===this.previous[i+1]);
+    const renew=renewal(plan,{verified:!!(retained&&verified)},this.options);
+    const opening=!!this.options.openModel&&openingFor(renew.plan,context,this.ready,supported);
+    const admitted=allowProposal(renew.plan,{...context,verified},this.ready,review,this.options);
     const eligible=admitted||opening;
     const same=agrees(this.incumbent,r.command);
     if(this.options.recordModel){
@@ -131,6 +134,7 @@ export class ModelAdvisor{
       this.record={incumbent:this.incumbent,proposed:r.command,eligible,admitted,opening,verified,same,
         busy:!!context.busy,exhausted:context.exhausted,route:plan?.route?.length??0,guards,
         sequence:sequenceSupport(plan),owner:plan?.relation,
+        renewed:!!retained,advice:renew.advice,
         project:r.proof.project.intent,length:r.proof.project.length,assessment:supported};
     }
     if(same){t.agreements++;return}
@@ -143,13 +147,15 @@ export class ModelAdvisor{
     const rationale={intent:p.project.intent,horizon:p.project.length,
       continuing:p.continuing,verified:!!verified,complete:this.ready,
       obligation:p.project.obligation,review:review.reason,gap:p.gap?.kind,
-      ...(opening&&!admitted&&{origin:supported})};
+      ...(opening&&!admitted&&{origin:supported}),
+      ...(renew.advice&&!renew.advice.protect&&{renewal:renew.advice.reason})};
     return {...r.command,proof:{model:rationale,actions:[r.command.d],
       alternatives:this.incumbent?[this.incumbent]:[]}};
   }
   commit(decision){
     if(this.record&&decision?.modeling?.question)
       decision.modeling.question.modelReview={...this.record,chosen:!!this.selected};
+    this.previous=undefined;
     this.verified=false;
     if(decision?.host){
       if(!this.pending){
@@ -208,5 +214,6 @@ export class ModelAdvisor{
     }
     if(this.issued&&(r?.revised||r?.revision))t.corrected++;
     this.verified=!!(r?.aligned&&r?.continued&&r?.explained&&!credit);
+    if(this.options.renewModel&&this.verified&&this.ready)this.previous=this.suggestion?.proof.trajectory.ops;
   }
 }
