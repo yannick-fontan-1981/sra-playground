@@ -88,7 +88,7 @@ function score(rows){
   return {cases:groups.length,both:count(groups,v=>v===2),one:count(groups,v=>v===1),
     either:count(groups,v=>v>=1),views:rows.length,success:count(rows,t=>t.result.credit)};
 }
-function totals(r,measures){
+export function totals(r,measures){
   const {rows,replay}=r;
   const costs=measures.reduce((a,b)=>plus(a,b.amounts),empty());
   const events=rows.flatMap(t=>t.events);
@@ -110,7 +110,7 @@ function totals(r,measures){
     costs,live:paired(rows),replay:paired(replay.rows),initialMs:[r.start.startup,replay.start.startup]};
 }
 
-function diff(left,right){
+export function diff(left,right){
   assert.equal(left.length,right.length);
   const views=[],pairs=[],changed=[];
   for(const [i,a]of left.entries()){
@@ -138,14 +138,14 @@ function diff(left,right){
     losses:count(base,t=>t<0),byIndex:base},commands:changed.length,changed,toggles:views,flips:pairs};
 }
 
-const factor=(summary,names,results)=>{
+export const factor=(summary,names,results)=>{
   const [w,x,y,z]=names.map(n=>summary[n].all);
   const key=k=>z[k]-x[k]-y[k]+w[k];
   const pairs=Array.from({length:w.cases},(_,i)=>i);
   const exclusive=pairs.filter(i=>names.every((n,j)=>(results[n].slice(i*2,i*2+2)==='11')===(j===3)));
   return {names,views:key('success'),pairs:key('both'),exclusive,bases:new Set(exclusive.map(i=>i>>2)).size};
 };
-const agreement=rows=>{
+export const agreement=rows=>{
   for(let i=0;i<rows.length;i+=8)for(const v of [0,1]){
     const same=laws.map((_,l)=>rows[i+2*l+v]);
     assert.equal(new Set(same.map(t=>t.first)).size,1);

@@ -21308,3 +21308,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 À partir de [U754](U754-disponibilite.md), un nouvel ancrage ne peut réutiliser la région atteignable qu'après vérification payée des sorties utiles et preuve de retour à un ancrage déjà justifié. Les moyens disponibles sont réévalués depuis la position courante. Les calculs tronqués ne fournissent aucune preuve. Accord avec la recherche exhaustive sur 3 456 changements dirigés. Les traitements restent expérimentaux.
 
 Attente en C exposé, annuler les pertes par épuisement sans changer une décision de recherche encore finançable. Mesurer tout nouvel échec et tout coût d'arête. Factoriel anticipation et réutilisation sur les mêmes 320 présentations, puis vérification [native K](../../scripts/unified/readiness-trials.mjs) sur A+B, 14 conditions avec retrait de l'influence, de la faisabilité et des parties. Premier diagnostic CAVA à 3 niveaux, 40 gestes avec anticipation ou 42 sans, même perte de suivi visuel. Aucun changement du défaut ni du jury.
+
+### U755b · Résultats du réemploi d'une preuve d'accès
+
+[Contrôles C et natifs](U755-region.md). Les quatre pertes dues au recalcul sont récupérées, cinq avec anticipation, sans perte face au recalcul équivalent. L'anticipation et le réemploi atteignent 78/160 sur les deux apparences contre 74 sans réemploi, 76 au premier choix. L'économie de recherches coûte des vérifications supplémentaires. A+B, K seul 5/40, 35/270, 437 gestes au lieu de 439 par anticipation sur CAVA. Aucun crédit natif supplémentaire.
