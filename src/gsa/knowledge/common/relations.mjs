@@ -15,12 +15,22 @@ const valid=x=>{if(!x)throw Error('Invalid public relation')};
 const sign=v=>v===1||v===-1;
 
 function contact(x){
-  record(x,['relation','places','at','links','open','outlets','visited','residue','association','effects','accepted']);
+  record(x,['relation','places','at','links','open','outlets','visited','residue','association','effects','accepted'],['access']);
   const n=x.places.length;
   valid(sites(x.places)&&ids([x.at],n)&&ids(x.visited,n)&&x.visited.includes(x.at));
   valid(table(x.links,n,a=>ids(a,n))&&ids(x.open,n)&&x.open.every(i=>x.links[x.at].includes(i)));
   valid(ids(x.outlets,n)&&['possible','trail','restored'].includes(x.residue));
   valid(nat(x.effects)&&nat(x.accepted));
+  if(x.access){
+    const a=x.access;
+    record(a,['bans','closed','opened','controls','observed','confirmations','status']);
+    for(const p of [a.bans,a.observed])valid(array(p,t=>pair(t)&&ids(t,n)));
+    valid(ids([...a.closed,...a.opened,...a.controls],n)&&nat(a.confirmations));
+    valid(['supposed','corroborated','local','revised'].includes(a.status));
+    valid(a.bans.every(([i,j])=>a.observed.some(([f,t])=>i===f&&j===t)));
+    valid(!a.controls.length||a.closed.length&&a.opened.length);
+    valid(!x.open.some(j=>a.closed.includes(j)||a.bans.some(t=>t[0]===x.at&&t[1]===j)));
+  }
   if(x.association===null)return;
   const a=x.association;
   record(a,['receiver','members','touched','released','bounds','constant']);
@@ -124,6 +134,7 @@ export function packet(input){
     for(const k of ['open','outlets','visited','bindings','targets','changes','alternatives','scopes'])
       if(x[k])x[k]=distinct(x[k]);
     if(x.relation==='contact')x.links=x.links.map(distinct);
+    if(x.access)for(const k of ['bans','closed','opened','controls','observed'])x.access[k]=distinct(x.access[k]);
     if(x.association)for(const k of ['members','touched'])x.association[k]=distinct(x.association[k]);
   }
   return immutable(distinct(rows));

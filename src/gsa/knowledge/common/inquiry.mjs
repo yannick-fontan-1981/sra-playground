@@ -12,7 +12,7 @@ import {capacity} from './funding.mjs';
 export function createInquiry(input={}){
   return assembleInquiry(input);
 }
-export function assembleInquiry({variation={},resources,...settings}={},consult,settlement,roles){
+export function assembleInquiry({variation={},resources,...settings}={},consult,settlement,roles,layer){
   const options={obligations:false,independent:true,question:true,visible:true,permitRisk:true,...variation};
   record(variation,[],['obligations','independent','question','visible','permitRisk']);
   if(Object.values(options).some(v=>typeof v!=='boolean'))throw Error('Unsupported intervention');
@@ -37,6 +37,12 @@ export function assembleInquiry({variation={},resources,...settings}={},consult,
     effects['use-available']=settlement.project;
     effects['resolve-hold']=settlement.resolve;
     effects.reclaim=settlement.reclaim;
+  }
+  if(layer){
+    const prior=extensions.extend;
+    extensions.extend=(v,m,c)=>{prior(v,m,c);layer.activate(v,m,c)};
+    Object.assign(extensions.measurements,layer.measurements);
+    Object.assign(effects,layer.effects);
   }
   return decisionCycle(settings,(r,c)=>construct(r,c,effects),undefined,extensions);
 }

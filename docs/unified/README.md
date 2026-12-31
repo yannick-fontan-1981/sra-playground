@@ -21270,3 +21270,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U751a · La disparition d'un passage avant l'arbitrage
 
 [Diagnostic de durée](U751-duree.md) sur trois trajets publics de U749 en parallèle du relais U750. Sur 158 suites à contrôler, 150 identiques, une reconstruite, sept révisions faute d'indice d'accès. Six réintroduisent la même transition dans la simulation sans expliquer ce qui changerait. Un seul cas répété. La prochaine comparaison portera sur la conservation et la réouverture conditionnelle de cet accès.
+
+### U751b · Le passage devient une condition du monde simulé
+
+[Disponibilité](../../src/gsa/knowledge/common/availability.mjs) et [transitions sous condition](../../src/gsa/knowledge/common/paths.mjs) dans le nouveau mode isolé `conditioned`. Une absence locale interroge la permanence du passage. Le recoupement des marques peut suggérer une expérience de modification réciproque. Le résultat attendu est enregistré avant le geste. La nouvelle variable fait partie de l'état de recherche. Sept tests sur les droits, la persistance, le changement de condition, les contre-exemples et la représentation. Essai de mise au point sur CAVA, geste 25 avec inversion prévue et observée. Le geste 37 superpose deux marques et l'identité du mobile n'est plus reconnue. Toujours deux niveaux. Conserver cette version comme retrait de la continuité visuelle. Le relais U750 utilise encore les sources antérieures.

@@ -93,6 +93,7 @@ function relation(key,v,scene){
     return {relation:key,places:points.map(t=>t.p),at:v.where,links,outlets:goals,
       open:offers(scene,v.field,v.where).filter(j=>links[v.where].includes(j)),
       visited:[...v.visited],residue:v.scope,effects:v.tracks.length,accepted:v.links,
+      ...v.access&&{access:v.access},
       association:a&&!a.invalid?{receiver:a.receiver,members:a.parts,touched:[...a.observed],
         released:a.released,bounds:[a.low,a.high],constant:a.constant}:null};
   }

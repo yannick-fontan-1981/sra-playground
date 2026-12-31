@@ -34,7 +34,7 @@ const denied=['coexistence','learner','reading-order','field-reader',
 const digest=t=>createHash('sha256').update(t).digest('hex');
 const loaded=new Map();
 export async function detached(entry='model'){
-  assert(['model','inquiry','inherited','acquisition','episode'].includes(entry));
+  assert(['model','inquiry','inherited','acquisition','episode','conditioned'].includes(entry));
   if(loaded.has(entry))return loaded.get(entry);
   const privateGraph=entry==='model'?graphSuffix:'?'+entry+'-without-proposals';
   const records=new Map();
@@ -51,7 +51,7 @@ export async function detached(entry='model'){
       assert(url.startsWith(root.href));
       const path=url.slice(root.href.length,-privateGraph.length);
       assert(!denied.includes(path),path);
-      if(entry==='acquisition'||entry==='episode')assert(!['common-coverage','inherited','possibility-family','supplied']
+      if(entry==='acquisition'||entry==='episode'||entry==='conditioned')assert(!['common-coverage','inherited','possibility-family','supplied']
         .some(stem=>path===name(common,stem)),path);
       assert(!['supplied','inspect-schedules','legacy-schedules'].some(s=>path===name(common,s)),path);
       assert(/^(?:gsa|logos-engine)\//.test(path)&&/\.(?:mjs|ts)$/.test(path),path);

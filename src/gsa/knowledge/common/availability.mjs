@@ -1,0 +1,174 @@
+// Future use of a presently missing transition needs an explanation.
+// Observations, analogical extensions and projected changes have separate
+// witnesses. Nothing here chooses an action or consults a chosen plan.
+import {offers} from '../atlas/address-space.mjs';
+import {canonical} from './knowledge.mjs';
+
+const distinct=a=>[...new Set(a)].sort((a,b)=>a-b);
+const key=(a,b)=>a+'>'+b;
+const minus=(a,b)=>a.filter(t=>!b.includes(t));
+const intersects=(a,b)=>a.some(t=>b.includes(t));
+const sum=(a,f)=>a.reduce((n,t)=>n+f(t),0);
+const area=([a,b,u,v])=>(u-a+1)*(v-b+1);
+const ordinary=(field,k)=>k===field.base||k===field.condition.tone;
+
+// A compound mark is a candidate cause when it contains a distinctive
+// part of each of two competing appearances. The signature is invariant
+// to a bijection of pigments. It is not a proof of function.
+export function families(field,cost){
+  const {points,start,goals}=field;
+  if(field.base==null||field.condition.tone==null||field.base===field.condition.tone)return [];
+  if(!cost.assess(0,sum(points,p=>p.tones.length+1)))return [];
+  const groups=new Map();
+  for(const [i,t]of points.entries()){
+    if(i===start||goals.includes(i))continue;
+    const colors=distinct(t.tones.filter(k=>!ordinary(field,k)));
+    if(!colors.length)continue;
+    const surface=t.tones.some(k=>ordinary(field,k));
+    const id=canonical([surface,colors]);
+    if(!groups.has(id))groups.set(id,{surface,colors,sites:[]});
+    groups.get(id).sites.push(i);
+  }
+  return [...groups.values()];
+}
+
+export function bind(groups,cost){
+  if(!groups.some(g=>!g.surface&&g.sites.length>1))return [];
+  const possibilities=[];
+  for(const a of groups){
+    if(a.surface||a.sites.length<2)continue;
+    for(const b of groups){
+      if(!b.surface||b.sites.length<2)continue;
+      if(!cost.assess(0,2*a.colors.length*b.colors.length))return [];
+      const left=minus(a.colors,b.colors),right=minus(b.colors,a.colors);
+      if(!left.length||!right.length)continue;
+      const handles=[];
+      for(const c of groups){
+        if(c===a||c===b)continue;
+        if(!cost.assess(0,c.colors.length*(left.length+right.length)))return [];
+        if(intersects(c.colors,left)&&intersects(c.colors,right))handles.push(...c.sites);
+      }
+      if(handles.length){
+        if(cost.available<5||!cost.assess(1,handles.length))return [];
+        possibilities.push({closed:a.sites,opened:b.sites,controls:distinct(handles)});
+      }
+    }
+  }
+  return possibilities;
+}
+
+function witness(scene,x,sites,hidden,cost){
+  const {field}=x;
+  const seen=sites.filter(i=>!hidden.includes(i));
+  if(!seen.length||!cost.assess(0,sum(seen,i=>area(field.points[i].bbox))))return null;
+  const values=new Set();
+  for(const i of seen){
+    const [a,b,u,v]=field.points[i].bbox;
+    let visible=false;
+    for(let y=b;y<=v;y++)for(let z=a;z<=u;z++){
+      if(ordinary(field,scene.rows[y][z]))visible=true;
+    }
+    values.add(visible);
+  }
+  return values.size===1?[...values][0]:null;
+}
+
+// This is a falsifiable proposal. A terminal credit with no board
+// cannot corroborate it. Failure need not invalidate the movement.
+export function reviewShift(expected,seen){
+  if(seen.some((v,i)=>v!==null&&v!==expected[i]))return 'contradicted';
+  if(seen.includes(null))return 'unmeasured';
+  return 'confirmed';
+}
+
+function refresh(x,scene,cost){
+  const m=x.availability;
+  if(!m)return;
+  const now=offers(scene,x.field,x.where);
+  const neighbors=x.field.edges[x.where].filter(e=>!e.barrier).map(e=>e.to);
+  const waiting=minus(neighbors,now);
+  if(!cost.assess(0,neighbors.length*(now.length+1))){delete x.access;return}
+  if(m.temporary)m.absent.clear();
+  for(const j of now)m.absent.delete(key(x.where,j));
+  for(const j of waiting)m.absent.set(key(x.where,j),[x.where,j]);
+  const samples=[...m.absent.values()];
+  const missing=distinct(samples.map(t=>t[1]));
+  const observed=m.active;
+  if(!observed&&!m.refuted){
+    const eligible=m.bindings.filter(a=>intersects(a.closed,missing)||m.anticipate);
+    if(eligible.length===1)m.active=eligible[0];
+  }
+  let law=m.active;
+  if(law&&intersects(law.closed,now)){
+    // Positive reachability wins over a projected class prohibition.
+    m.active=law=null;
+    m.refuted='an-announced-member-is-open';
+  }
+  let closed=[],opened=[],controls=[];
+  if(law){
+    closed=law.closed;opened=law.opened;controls=law.controls;
+  }else if(m.group&&!m.refuted){
+    const candidates=m.groups.filter(g=>intersects(g.sites,missing)&&!intersects(g.sites,now));
+    closed=candidates.flatMap(t=>t.sites);
+  }
+  if(m.monitor||!samples.length&&!closed.length){delete x.access;return}
+  if(!m.reopen)controls=[];
+  // Suppress redundant single-edge exclusions within a reversible class.
+  // They cease to be applicable as soon as its observed state changes.
+  const bans=samples.filter(t=>!closed.includes(t[1]));
+  x.access={bans,closed,opened,controls,observed:samples,confirmations:m.confirmations,
+    status:law?m.confirmations?'corroborated':'supposed':m.refuted?'revised':'local'};
+}
+
+export function install(x,scene,cost,options){
+  const {field}=x;
+  if(field.condition.tone==null)return;
+  const groups=families(field,cost);
+  x.availability={groups,bindings:options.infer?bind(groups,cost):[],absent:new Map(),
+    confirmations:0,...options};
+  refresh(x,scene,cost);
+}
+
+// A single transparent contact. Record a forecast of remote changes
+// BEFORE seeing their values. Also run when another controller acts.
+function expect(x,scene,command,cost,ordinary){
+  const receipt=ordinary(x,scene,command,cost);
+  const law=x.availability?.active;
+  if(!receipt||!law)return receipt;
+  const changed=law.controls.includes(receipt.facts.target);
+  if(cost.available<2||!cost.assess(1,law.controls.length))return receipt;
+  const shift={affected:[law.closed,law.opened],expected:[changed,!changed],
+    alternate:[!changed,changed],intervention:changed};
+  return {...receipt,shift,view:{...receipt.view,shift}};
+}
+function revise(x,before,after,receipt,cost,ordinary){
+  const from=x.where,out=ordinary(x,before,after,receipt,cost),m=x.availability;
+  if(!m||out.stop)return out;
+  const f=receipt.shift;
+  if(f&&out.status==='confirmed'){
+    const seen=f.affected.map(t=>witness(after,x,t,[from,x.where],cost));
+    const status=reviewShift(f.expected,seen);
+    out.access={status,seen,intervention:f.intervention};
+    if(status==='confirmed'&&f.intervention){
+      const a=m.active;
+      m.active={closed:a.opened,opened:a.closed,controls:a.controls};
+      m.confirmations++;
+      for(const [id,[,to]]of m.absent)if(a.closed.includes(to))m.absent.delete(id);
+    }
+    if(status==='contradicted'||status==='unmeasured'&&f.intervention){
+      m.active=null;
+      m.refuted=status==='contradicted'?'unsupported-transition':'unmeasured-change';
+    }
+  }else if(!f&&m.active&&m.active.controls.includes(x.where)){
+    m.active=null;m.refuted='unpriced-forecast';
+  }
+  refresh(x,after,cost);
+  return out;
+}
+
+export function availability(options){
+  return {activate(state,menu,cost){
+    const x=state.available.get('contact');
+    if(x)install(x,state.scene,cost,options);
+  },measurements:{contact:[expect,revise]}};
+}

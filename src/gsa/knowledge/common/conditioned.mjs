@@ -1,0 +1,16 @@
+// Experimental K. The environment emits the public contract alone.
+import {record} from '../atlas/catalogue.mjs';
+import {roleHistory} from './role-history.mjs';
+import {assembleInquiry} from './inquiry.mjs';
+import {availability} from './availability.mjs';
+
+export function createInquiry({roles={},access={},...settings}={}){
+  record(roles,[],['mode','minimum','flat']);
+  if(settings.resources)throw Error('External evidence is not an input');
+  record(access,[],['anticipate','temporary','group','infer','reopen','monitor']);
+  const options={anticipate:false,temporary:false,group:true,infer:true,reopen:true,monitor:false,...access};
+  if(!Object.values(options).every(x=>typeof x==='boolean'))throw Error('Unknown availability control');
+  const store=roleHistory({...roles,direct:!!settings.direct});
+  const k=assembleInquiry(settings,undefined,undefined,store,availability(options));
+  return Object.freeze({...k,recalled:store.release,retention:store.facts});
+}

@@ -2,7 +2,7 @@
 // Outcomes are admissible configurations. Every existing state, issued
 // command and projected prefix is checked again under the *same* reading.
 import {canonical} from './knowledge.mjs';
-import {materialize,validPath} from './paths.mjs';
+import {materialize,validPath,accessWitness} from './paths.mjs';
 
 const touch=p=>({d:6,p});
 const difference=(a,b)=>a.filter(t=>!b.includes(t));
@@ -31,7 +31,9 @@ function occupy(rs,context){
       return r.law.once&&legs.length>1&&x.residue==='possible'?[{test:r.law.test,in:1}]:[];
     });
     const risk=x.visited.includes(legs[0]);
-    offers.push({scope,steps:legs.map(i=>touch(x.places[i])),legs,
+    const access=accessWitness(x,legs);
+    if(access?.changes.length)info.push({test:'altered-availability',in:access.changes[0].in});
+    offers.push({scope,...access&&{access},steps:legs.map(i=>touch(x.places[i])),legs,
       done:legs.map(number),earliest:1,info,exposure:Number(risk),
       revalidated:!!previous?.legs&&canonical(previous.legs)===canonical(legs),
       basis:proved.map(r=>({id:r.id,remaining:r.law.missing,closedBy:legs.at(-1)})),
