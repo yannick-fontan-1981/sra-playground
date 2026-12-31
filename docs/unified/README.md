@@ -21316,3 +21316,7 @@ Attente en C exposé, annuler les pertes par épuisement sans changer une décis
 ### U756a · Reconnaître encore la destination après la perte du mobile
 
 Après une abstention du [contrôleur isolé](../../scripts/unified/recognition-trials.mjs), l'association entre une apparence et au moins deux crédits n'est transmissible que si la signature est de nouveau localisée sans rival. Garder séparés les attributs actuels et ceux du succès. Aucune transmission d'action et aucune influence sur la décision de K. Contrôles sur 40 ouvertures, six conditions. Essai préalable CAVA, trois crédits en 40 gestes. Le souvenir des attributs change le 49ᵉ geste du parcours avec relais, sans crédit supplémentaire. Vérifier cette limite en comparant les deux contenus, chacun lu ou privé de lecture, à solde égal.
+
+### U756b · Séparation de la mesure et de l'autorité
+
+Sur `eff9ef79694c6a848d71536f8319bf68cebff4ca`, [240 départs de K](evidence/U756b-native.json.gz) reproduisent les gestes de U755 dans les six conditions. 5/40, 35/270 et 437 commandes dans chaque condition. Seule l'abstention devant le geste 41 de CAVA offre une reconnaissance supplémentaire, dans les cinq conditions cherchant cette information. Le [relais](../../scripts/unified/recognition-relay.mjs) ne reçoit que la signature sans coordonnées, dans les deux conditions qui l'autorisent. Les bras privés de lecture conservent le coût du calcul. Aucun avantage de résolution attendu sur la seule reconnaissance tardive.
