@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { compileAtlas } from '../../../src/gsa/knowledge/atlas/catalogue.mjs';
-import { analyse, inspect, notes, lineage, table } from '../../../scripts/knowledge/atlas/inheritance.mjs';
+import { analyse, inspect, notes, lineage, table, verifyTestSource } from '../../../scripts/knowledge/atlas/inheritance.mjs';
 const input = notes(),
   index = lineage(),
   book = compileAtlas();
@@ -59,4 +59,15 @@ test('missing references, ungrounded matches and duplicated or constant probes a
     damage(bad);
     assert.throws(() => analyse(bad, index, book));
   }
+});
+
+test('The change of dispatch prototype cannot admit a change to any test case',()=>{
+  const load=p=>readFileSync(new URL('../../../'+p,import.meta.url),'utf8').replaceAll('\r\n','\n');
+  const edit=JSON.parse(load('docs/unified/evidence/C1b-test-adapter.json'));
+  const current=load('tests/unified/'+edit.name);
+  const original=current.replace(edit.current,()=>edit.prior);
+  verifyTestSource(edit.name,current,edit.from);
+  verifyTestSource(edit.name,original,edit.from);
+  assert.throws(()=>verifyTestSource(edit.name,current.replace('W214 M','W215 M'),edit.from));
+  assert.throws(()=>verifyTestSource(edit.name,current,edit.to.slice(1)));
 });

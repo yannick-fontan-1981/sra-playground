@@ -1,0 +1,8 @@
+{
+  "revision": "4251bbc8050b01fe999cd58bedf0a37748c871fc",
+  "name": "expansion-participants.test.mjs",
+  "from": "91588945b25b95fc94e4372d88438b6a04bd559ee83bf84e91155a6ff96e21db",
+  "to": "bc6aa5f7e22ed58b8ddbada8a6994494f5657287b0c421eab91cbcfdc0bebd40",
+  "prior": "    const agent={pending:{c:{d:4},plan:{inputProjection}},meanings:{advise:intent=>({intent,key:3})},\n      choose:()=>({action:{action_ref:'ACTION4'},modeling:{question:{}}})};\n    const b={o:{available_action_refs:menu.map(d=>'ACTION'+d)}};\n    return Reasoner.prototype.translate.call(agent,b).action.action_ref;",
+  "current": "    const agent=Object.assign(Object.create(Reasoner.prototype),{pending:{c:{d:4},plan:{inputProjection}},meanings:{advise:intent=>({intent,key:3})},\n      choose:()=>({action:{action_ref:'ACTION4'},modeling:{question:{}}})});\n    const b={o:{available_action_refs:menu.map(d=>'ACTION'+d)}};\n    return agent.translate(b).action.action_ref;"
+}

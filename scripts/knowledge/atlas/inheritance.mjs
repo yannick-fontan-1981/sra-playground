@@ -21,6 +21,19 @@ export const states = Object.freeze({
 const parts = ['001', '061', '121', '181'];
 export const notes = () =>
   parts.flatMap((k) => JSON.parse(utf('tests/knowledge/atlas/inheritance-' + k + '.json')));
+// U448e covers the complete test source. A later test double needed
+// the actual dispatch prototype. Verify BOTH versions and the exact
+// reversible edit; all of the named M and P tests remain byte-identical.
+export function verifyTestSource(name,file,hash) {
+  if (digest(file)===hash) return;
+  const edit=JSON.parse(utf('docs/unified/evidence/C1b-test-adapter.json'));
+  assert.equal(edit.name,name);
+  assert.equal(edit.from,hash);
+  assert.equal(digest(file),edit.to,name);
+  assert.equal(file.split(edit.current).length,2);
+  assert(!/\bW\d{3} [MP] ·/.test(edit.current+edit.prior));
+  assert.equal(digest(file.replace(edit.current,()=>edit.prior)),hash,name);
+}
 export function lineage() {
   const a = evidence('U576a-lineage');
   const checks = JSON.parse(utf('docs/unified/evidence/U448e-expansion.json'));
@@ -32,7 +45,7 @@ export function lineage() {
   for (const [name, hash] of Object.entries(checks.suite)) {
     assert.match(name, /^expansion-[a-z-]+\.test\.mjs$/);
     const file = utf('tests/unified/' + name);
-    assert.equal(digest(file), hash, name);
+    verifyTestSource(name, file, hash);
     files.set(name, file);
   }
   const contracts = new Set();
