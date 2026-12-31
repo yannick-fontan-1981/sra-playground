@@ -21234,3 +21234,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U746a · Portée d'une durée avant nouvelle dépense
 
 [Programme de comparaison](../../scripts/unified/continuing-clock.mjs) sur les seules 240 vues désormais exposées de U745e, M3 figé. Vérifier si le coût d'une confirmation doit suivre la relation ou la situation entière. Modifier séparément la planification et la reprise après annulation. Comparer au délai minimal partout, au délai hérité seul, à la mesure locale seule, au calcul maintenu sans droit et au direct. Hypothèse de diminution des 17 arrêts, sans supposer d'avantage sur la borne simple. Douze conditions, zéro mémorisation ou ouverture réservée. 38 tests locaux.
+
+### U746b · Dix-sept reprises, contrôle par une borne simple
+
+[Les deux vues passent de 81 à 93 sur 120](U746-durees.md) sur C déjà exposé. 186/240 présentations, +17 sans perte face à U745e. Exactement les mêmes décisions en supposant un geste par paiement. La portée locale améliore la prévision des délais de 555 à 732 sur 745 sans avantage de score sur cette borne. Deux pertes face au froid sous les deux vues. 13 354 gestes rejoués.
