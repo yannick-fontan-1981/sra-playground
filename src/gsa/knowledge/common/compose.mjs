@@ -10,10 +10,10 @@ export function compose(requests,arguments_,context,options={}){
     command,credit:i===a.steps.length-1,seen:a.read?.[i]??null
   }))}));
   const result=weave({rows,size:requests.length,horizon:remaining,cost,
-    previous:previous?.steps[0],visible:options.visible!==false,risk:true});
+    previous:previous?.steps[0],visible:options.visible!==false,risk:true,externalRank:!!options.singleRank});
   const attempts=[{effects:rows.length,checked:result.costs,
     missing:result.missing,reason:result.reason??null}];
-  if(!result.plan)return {offers:[],attempts,lack:result.reason,
+  if(!result.plan&&!result.validated)return {offers:[],attempts,lack:result.reason,
     ...result.reason==='search-limit'&&{cut:result.reason}};
   const offers=[];
   for(const tree of result.roots){

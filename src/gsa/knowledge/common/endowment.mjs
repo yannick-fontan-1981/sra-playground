@@ -96,10 +96,16 @@ function local(kind,before,link){
 }
 // Pay for the model equation once per kind of causal contrast. Reuse
 // its delta only under the same fulfilled resource prerequisites.
-export function calculator(cost){
+export function calculator(cost,factor=false){
   const cache=new Map();
   function apply(kind,before,link){
-    const key=canonical([kind,link,before[1]>0,before[1]>link]);
+    if(!Array.isArray(before)||before.length!==3||!before.every(n=>Number.isSafeInteger(n)&&n>=0)||
+       !before[0]||(link!==0&&link!==1)||link>before[1])return;
+    // Derive the smallest condition used by this predicate. Its
+    // residual equation is constant on that part of the domain.
+    const category=kind==='spent'?true:kind==='dependent'?!!link:
+      kind==='any'?before[1]>0:before[1]>link;
+    const key=canonical(factor?[kind,category]:[kind,link,before[1]>0,before[1]>link]);
     if(!cost.assess(0,3))return;
     if(!cache.has(key)){
       if(!cost.assess(1,3))return;

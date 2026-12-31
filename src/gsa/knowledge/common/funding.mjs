@@ -23,14 +23,38 @@ function choices(q){
 }
 export function capacity(rs,context,options){
   const {cost,remaining}=context;
-  const q=rs[0].relation,apply=calculator(cost),rows=[],stored=new Map();
+  const q=rs[0].relation,apply=calculator(cost,options.factor),rows=[];
+  const {reuse}=options;
+  const stored=reuse?(context.memo.residual??=new Map()):new Map();
+  const origin=canonical([q.places,q.other,q.partial]);
+  const paidBefore=reuse?new Set(stored.keys()):new Set();
   const missing=naturals(q);
   const need={deficit:Math.max(0,missing.length-q.vector[0]),
     work:missing.length,horizon:remaining,
     exposed:missing.filter(t=>q.links[t]===1),available:q.vector[0],
     transferred:q.recall?.kind??null,developed:0,transitions:0,reused:0};
-  if(!cost.budget.walks||!cost.open())return {offers:[],cut:'capacity-budget'};
-  cost.budget.walks--;
+  let started=false;
+  if(reuse){need.carried=0;need.validations=0}
+  function start(){
+    if(started)return true;
+    if(!cost.budget.walks||!cost.open())return false;
+    started=true;cost.budget.walks--;
+    return true;
+  }
+  if(!reuse&&!start())return {offers:[],cut:'capacity-budget'};
+  function validate(v,kind,steps){
+    if(!steps)return true;
+    let state=v;
+    for(const step of steps){
+      const j=step.index;
+      const {w,observed,command}=project(state,j,kind);
+      need.validations++;
+      if(!sameReading(command,step.command)||!sameReading(observed,step.observed))return false;
+      state=w;
+    }
+    return naturals(state).length===0;
+  }
+  function sameReading(x,y){return canonical(x)===canonical(y)}
   function project(v,index,kind){
     if(!cost.assess(0,1+2*v.states.length))throw out;
     need.transitions++;
@@ -46,8 +70,17 @@ export function capacity(rs,context,options){
     const pending=naturals(v);
     if(!pending.length)return [];
     if(pending.length>left)return;
-    const key=canonical([reading(v),kind,left]);
-    if(stored.has(key)){need.reused++;return stored.get(key)}
+    const key=canonical([origin,reading(v),v.stalled,kind,left]);
+    if(stored.has(key)){
+      const plan=stored.get(key);
+      const carried=paidBefore.has(key);
+      if(!carried||validate(v,kind,plan)){
+        if(carried){need.carried++;paidBefore.delete(key)}
+        need.reused++;return plan;
+      }
+      stored.delete(key);
+    }
+    if(!start())throw out;
     if(cost.budget.search<1)throw out;
     cost.budget.search--;need.developed++;
     const feasible=[];

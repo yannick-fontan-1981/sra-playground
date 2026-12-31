@@ -21162,3 +21162,7 @@ Gel de onze comparaisons sur les 36 présentations de référence et les 12 oppo
 ### U739b · Portée et coût de la première analogie
 
 [Mesure complète](U739-reserve.md) sur les 48 cas déjà exposés, gel `3b6d2b84d`. 22 réussites en 196 gestes, 14 sans mémoire (+9 et −1), 19 après mélange, 10 en générant les six hypothèses, 22 en direct. Le lecteur antérieur et son repère simple atteignent chacun la borne publique de 32. Cinq épuisements des recherches, quatre de largeur et quatre paris sans continuation parmi les défaites physiquement évitables. 528 essais et 1 579 gestes rejoués. Hors pilote.
+
+### U740a · Clore le contrôle des dépenses de recherche de U739
+
+Gel sur les 48 conditions déjà exposées. Factoriel complet de trois opérations. Revalider les calculs de continuation à conditions inchangées, spécialiser le calcul de variation des quantités sur les seules prémisses requises, et confier le classement des commandes initiales au seul comparateur qui peut les émettre. Garder la mémoire réelle, le mélange, l'oubli et le calcul direct. Même plafond de 32 et huit recherches. Hypothèse, lever les arrêts dus à ces plafonds sans corriger automatiquement les paris. Préserver les spécialistes de U690e et le témoin strict pour la comparaison de filiation. Aucun changement du pilote.

@@ -16,16 +16,16 @@ export function createInquiry({variation={},resources, ...settings}={}){
   const effects={fill:(r,c,ordinary)=>enterprises(r,c,ordinary,options)};
   const extensions={extend:relations,measurements:{exchange:[expect,revise]}};
   if(resources!=null){
-    record(resources,[],['full','partial','memory']);
-    const {full=false,partial=true,memory=null}=resources;
-    if(typeof full!=='boolean'||typeof partial!=='boolean')throw Error('Invalid induction settings');
+    record(resources,[],['full','partial','memory','reuse','factor','singleRank']);
+    const {full=false,partial=true,memory=null,reuse=false,factor=false,singleRank=false}=resources;
+    if([full,partial,reuse,factor,singleRank].some(t=>typeof t!=='boolean'))throw Error('Invalid induction settings');
     const recall=transfer(memory);
     extensions.extend=(v,m,c)=>{
       relations(v,m,c);
       recognizeStock(v,m,c,{full,partial},recall);
     };
     extensions.measurements.reserve=[revenue,reconcile];
-    effects.settle=(r,c)=>capacity(r,c,options);
+    effects.settle=(r,c)=>capacity(r,c,{...options,reuse,factor,singleRank});
   }
   return decisionCycle(settings,(r,c)=>construct(r,c,effects),undefined,extensions);
 }

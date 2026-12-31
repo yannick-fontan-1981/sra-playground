@@ -56,7 +56,7 @@ export function follows(tree,row,visible=true){
 }
 
 const exhaust=Symbol('resource-limit');
-export function weave({rows,size,horizon,cost,visible=true,policy='preserve',risk=false,previous}){
+export function weave({rows,size,horizon,cost,visible=true,policy='preserve',risk=false,previous,externalRank=false}){
   check(rows,size,horizon);
   requireProof(choices.includes(policy),'unknown-policy');
   const scenarios=Array.from({length:size},(_,i)=>i);
@@ -111,6 +111,7 @@ export function weave({rows,size,horizon,cost,visible=true,policy='preserve',ris
         ...track&&{pending}});
     }
     if(depth===0)roots.push(...options);
+    if(depth===0&&externalRank)return; // The emitter compares all validated roots once.
     if(options.length===1)return options[0];
     if(policy==='first')return options[0];
     costs.comparisons++;
@@ -140,6 +141,8 @@ export function weave({rows,size,horizon,cost,visible=true,policy='preserve',ris
       }
       witnessed.set(root,certificates);
     }
+    if(externalRank)return {validated:true,roots,costs,
+      missing:scenarios.filter(k=>!distinct.includes(k))};
     const plan=policy==='disconnected'?roots[0]:best;
     const witnesses=witnessed.get(plan);
     const sacrificed=distinct.filter(k=>!plan.kept.includes(k));
