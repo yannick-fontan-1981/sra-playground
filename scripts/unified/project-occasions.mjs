@@ -59,7 +59,13 @@ const relocate={...projectedRole,mobileSupport:true};
 const stock={...relocate,priceStock:true};
 const receiver={...stock,studyReception:true};
 const transferable={...receiver,traceConversion:true};
+const immediateAnalogy={...stock,traceConversion:true,seekEarlier:true};
 export const policies={
+  immediateAnalogy,plainAnalogy:{...immediateAnalogy,direct:true},
+  aloneAnalogy:{...stock,seekEarlier:true},watchAnalogy:{...immediateAnalogy,auditEarlier:true},
+  lateAnalogy:{...immediateAnalogy,untimed:true},quickAnalogy:{...immediateAnalogy,durationFirst:true},
+  priorLaw:{...immediateAnalogy,sameLawFirst:true},combinedAnalogy:{...transferable,seekEarlier:true},
+  quietAnalogy:{...immediateAnalogy,traceProjections:false},
   transferable,plainTransfer:{...transferable,direct:true},
   receiver,materialShift:{...stock,traceConversion:true},
   readReceipt:{...transferable,observeOrigins:true},
@@ -235,7 +241,7 @@ function countResources(measurements,decisions,reason){
 }
 function diagnostic(p){
   const s=p?.project;
-  return p?.casting||p?.sign||s?.phases?.ordering||s?.phases?.enableMeasurement||p?.retention||p?.price||p?.population||p?.means||s?.phases?.valuation||p?.rivals||p?.at===0&&(p.world?.surface?.registration||p.world?.surface?.distinction)||
+  return p?.comparison||p?.casting||p?.sign||s?.phases?.ordering||s?.phases?.enableMeasurement||p?.retention||p?.price||p?.population||p?.means||s?.phases?.valuation||p?.rivals||p?.at===0&&(p.world?.surface?.registration||p.world?.surface?.distinction)||
     s?.role||s?.control||s?.dependencyTest||p?.response||p?.prepared?.windows?.length||s?.pressure||
     s?.phases?.reconsideration||s?.phases?.effect||s?.phases?.supply||p?.generated||p?.world?.orientation||!p?.continuing&&s?.enlisted;
 }
@@ -266,6 +272,7 @@ function beforeRecord(p,b){
     ...(p.casting&&{casting:p.casting}),
     ...(p.sign&&{sign:p.sign}),
     ...(p.rivals&&{rivals:p.rivals}),
+    ...(p.comparison&&{comparison:p.comparison}),
     ...((p.world?.surface?.registration||p.world?.surface?.distinction)&&{surface:p.world.surface}),
     project:p.project,prepared:p.prepared,response:p.response,generated:p.generated,
     ...(p.world?.orientation&&{orientation:p.world.orientation,signs:p.world.signs,preferred:p.preferred}),

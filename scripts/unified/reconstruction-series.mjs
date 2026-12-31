@@ -10,6 +10,15 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  anticipation:{
+    prior:'U679',reference:'stock',primary:'immediateAnalogy',direct:'plainAnalogy',
+    general:['stock','materialShift','aloneAnalogy','watchAnalogy','lateAnalogy','quickAnalogy',
+      'priorLaw','combinedAnalogy','immediateAnalogy','plainAnalogy'],
+    series:['stock','materialShift','aloneAnalogy','watchAnalogy','lateAnalogy','quickAnalogy',
+      'priorLaw','combinedAnalogy','immediateAnalogy','plainAnalogy','quietAnalogy'],
+    checkAllNative:true,paired:['materialShift','aloneAnalogy','watchAnalogy','lateAnalogy',
+      'quickAnalogy','priorLaw','combinedAnalogy']
+  },
   reception:{
     prior:'U677',reference:'stock',primary:'transferable',direct:'plainTransfer',
     general:['stock','receiver','materialShift','readReceipt','withholdOrigin','visibleTone','transferable','plainTransfer'],

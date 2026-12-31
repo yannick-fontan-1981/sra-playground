@@ -6,6 +6,7 @@ import {existsSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {dispatcher} from '../hid/native.mjs';
 import {game,joint,read,save,digest} from './harness.mjs';
+import {sourceRevision} from './project-occasions.mjs';
 import {records,profiles} from './model-stream.mjs';
 import {projectedCommands} from './model-alternatives.mjs';
 import {PublicLearner} from '../../src/gsa/factors/public-learner.mjs';
@@ -27,8 +28,8 @@ function occasion(index,at){
   assert(sample);
   return {w,sample};
 }
-async function trial(d,w,at,arm,freeze){
-  const opts={...profiles.local,...controls[arm],traceProjections:true};
+async function trial(d,w,at,arm,freeze,params){
+  const opts={...profiles.local,...(params??controls[arm]),traceProjections:true};
   const channel=new PublicLearner(createLearner(opts));
   let b=await d.send({type:'load',code:w.code,level:1}),used=0,future;
   assert.equal(before(b),w.opening);
@@ -49,6 +50,12 @@ async function trial(d,w,at,arm,freeze){
     const cmd=n<at?act(w.path[n-1]):freeze?future?.[n-at]:z?.command;
     const entry={n,level:b.level,remaining,command:cmd,
       proposal:z?.command,reason:initial.reason,plan:p?.project?.length};
+    if(params&&n>=at&&p){
+      entry.laws=p.laws;
+      entry.actors=p.evidence?.prior;
+      entry.models=p.evidence?.alternatives;
+      entry.justification=p.comparison;
+    }
     if(p?.world?.surface?.reception)entry.receiving=p.world.surface.reception;
     if(!cmd){trace.push(entry);break}
     assert(menu.includes(cmd.d));
@@ -61,6 +68,13 @@ async function trial(d,w,at,arm,freeze){
     assert(settled.branches<=32&&Object.values(settled.effort).every(x=>x>=0));
     const result={after:before(a),credit,review:receipt?.distinction,
       continued:receipt?.continued,explained:receipt?.explained};
+    if(params&&n>=at&&receipt){
+      result.status=receipt.status;
+      result.prior=receipt.prior;
+      result.left=receipt.left;
+      result.revised=receipt.revised;
+      result.valid=receipt.compatible;
+    }
     if(n<at)assert.equal(result.after,w.path[n-1].after);
     if(b.level===episode)trace.push({...entry,branches:settled.branches,effort:settled.effort,result});
     b=a;used=credit?0:used+1;
@@ -71,6 +85,34 @@ async function trial(d,w,at,arm,freeze){
   return defined({arm,freeze,configuration:digest(opts),future,trace,searches,
     accepted:suffix.length,credit:!!suffix.at(-1)?.result.credit});
 }
+const saved={separateOnly:true};
+const known={...saved,traceConversion:true};
+const ready={...known,seekEarlier:true};
+const resumption={
+  conventional:{traceConversion:true},
+  withOneChange:saved,revised:known,analogous:{...saved,seekEarlier:true},both:ready,
+  simulated:{...ready,auditEarlier:true},untimed:{...ready,untimed:true},early:{...ready,sameLawFirst:true},
+  shorter:{...ready,durationFirst:true},direct:{...ready,direct:true},
+  noInduction:{...ready,withdraw:['reasoning.induction.mode']},
+  noComparison:{...ready,withdraw:['mobilization.attention.coverage']},
+  noSaving:{...ready,separateOnly:false},prevent:{...known,studyReception:true}
+};
+
+export async function compareResumption(index,at){
+  const {w}=occasion(index,at);
+  const d=dispatcher(joint.witnesses.find(t=>t.code===w.code).joint.seed);
+  const source=sourceRevision(),runs=[];
+  try{
+    for(const [arm,params] of Object.entries(resumption)){
+      const a=await trial(d,w,at,arm,false,params);
+      assert.deepEqual(a,await trial(d,w,at,arm,false,params));
+      runs.push(a);
+    }
+  }finally{d.close()}
+  assert.equal(sourceRevision(),source);
+  return {source,code:w.code,anchor:w.hash,at,repetitions:2,runs};
+}
+
 export async function compareReception(index,at){
   const {w,sample}=occasion(index,at);
   const arms=Object.keys(controls);
@@ -91,9 +133,11 @@ export async function compareReception(index,at){
     anchor:w.hash,at,repetitions:2,runs};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
-  const [i,at,path]=process.argv.slice(2);
+  const [i,at,path,mode]=process.argv.slice(2);
+  assert(mode===undefined||mode==='resumption');
   assert(path&&!existsSync(path));
-  const data=await compareReception(Number(i),Number(at));
+  const examine=mode==='resumption'?compareResumption:compareReception;
+  const data=await examine(Number(i),Number(at));
   for(const r of data.runs)console.log(r.arm,r.freeze,r.future?.length,r.accepted,r.credit);
   save(path,data);
 }

@@ -227,7 +227,8 @@ export function retainedLaws(m,prior,goal,reading){
     assignment:prior.laws.map((law,i)=>m.candidates[i].indexOf(law))}};
 }
 function* reconsidered(m,beliefs){
-  const saved=beliefs.retained?.laws;
+  if(beliefs.assume){yield beliefs.assume;return}
+  const saved=beliefs.retained?.laws??beliefs.firstChoice;
   if(saved)yield saved;
   for(const laws of candidates(m,beliefs.gap))
     if(!saved||!saved.every((t,i)=>t===laws[i]))yield laws;
@@ -385,7 +386,7 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
     const intent = wins(g, last) ? 'complete' : 'stage';
     return {
       path: r.path.map((x) => x.command),
-      ...((settings.exportEvidence || settings.exportAccess || settings.recoverOrder) && { foreseen: r.path.map((x) => x.edge.state) }),
+      ...((settings.exportEvidence || settings.exportAccess || settings.recoverOrder || settings.seekEarlier) && { foreseen: r.path.map((x) => x.edge.state) }),
       ...(value&&{phases:{valuation:value.proof}}),
       ...(missing && { coverage: { missing, aligned } }),
       ...(settings.revalidate &&

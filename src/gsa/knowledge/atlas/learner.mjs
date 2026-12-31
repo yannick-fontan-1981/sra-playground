@@ -7,6 +7,7 @@ import {preferTransfer} from './role-reception.mjs';
 import {distinguishSource,anticipateSign,verifySign} from './reflected-agents.mjs';
 import { residuals,rebindSurface } from './surface-revision.mjs';
 import { coalesce } from './predictions.mjs';
+import {seekEarlier,analogy} from './earlier-test.mjs';
 import {recoverOrder} from './order-recovery.mjs';
 import { revalidate } from './commitments.mjs';
 import { scan } from '../../factors/scene.mjs';
@@ -115,7 +116,7 @@ const booleanOptions = [
   'bindShortfall',
   'exploreRoles',
   'priceMembership',
-  'priceStock',
+  'priceStock','seekEarlier','auditEarlier','untimed','durationFirst','sameLawFirst',
   'priceAnyShift',
   'auditStock',
   'uncostedReuse',
@@ -382,6 +383,10 @@ export function createLearner(options = {}) {
   if(settings.unclaimedControl&&!settings.reviseControl)throw Error('Missing transfer test');
   if(settings.reviseControl&&!settings.examineBindings)throw Error('Missing role membership');
   if(settings.priceMembership&&!settings.examineBindings)throw Error('Expected open memberships');
+  if([settings.auditEarlier,settings.untimed,settings.durationFirst,settings.sameLawFirst].filter(Boolean).length>1)
+    throw Error('One comparison policy at a time');
+  if((settings.auditEarlier||settings.untimed||settings.durationFirst||settings.sameLawFirst)&&!settings.seekEarlier)
+    throw Error('Missing speculative plan comparison');
   if((settings.priceAnyShift||settings.auditStock||settings.uncostedReuse)&&!settings.priceStock)throw Error('Expected experiment valuation');
   if (settings.priceRevision && !settings.exploreRoles) throw Error('A price requires a rival');
   if((settings.underReach||settings.overReach)&&(!settings.guessExtent||settings.underReach&&settings.overReach))
@@ -854,7 +859,29 @@ export function createLearner(options = {}) {
           else beliefs.current=revise();
         }
         if(beliefs.retryDelivery&&!beliefs.current)beliefs.reconsiderArrival=()=>beliefs.retryDelivery;
-        return compose(m, beliefs, remaining, menu, avoid, budget, settings);
+        if(settings.sameLawFirst&&!beliefs.retained&&budget.walks&&budget.edges&&budget.search){
+          const laws=candidates(m,gap).next().value;
+          if(laws){
+            const candidate=analogy(m,laws,ledger,budget,limit);
+            if(candidate){
+              beliefs.firstChoice=candidate.changed;
+              beliefs.comparison={...candidate.record,status:'try before projecting'};
+              if(beliefs.inspection)beliefs.inspection.comparison=beliefs.comparison;
+            }
+          }
+        }
+        const primary=compose(m, beliefs, remaining, menu, avoid, budget, settings);
+        if(settings.seekEarlier&&!settings.sameLawFirst&&primary){
+          const next=seekEarlier(m,primary,ledger,budget,limit,settings,assume=>
+            compose(m,{gap,open:[],assume,oneTrial:true,inspection:beliefs.inspection},
+              remaining,menu,avoid,budget,settings));
+          if(next){
+            beliefs.comparison=next.proof;
+            if(beliefs.inspection)beliefs.inspection.comparison=next.proof;
+            if(next.plan)return next.plan;
+          }
+        }
+        return primary;
       });
       clock.search -= clock.consultation - before;
       if(beliefs.inspection){
@@ -924,6 +951,7 @@ export function createLearner(options = {}) {
       ...(sign&&{sign}),
       ...(beliefs.price&&{price:beliefs.price}),
       ...(beliefs.commitment&&{commitment:beliefs.commitment}),
+      ...(beliefs.comparison&&{comparison:beliefs.comparison}),
       ...(plan.recovery&&{recovery:plan.recovery}),
       ...(beliefs.retained&&{retention:beliefs.retained.proof}),
       laws: m.live.map((row, i) => row.map((r) => m.candidates[i].indexOf(r))),
