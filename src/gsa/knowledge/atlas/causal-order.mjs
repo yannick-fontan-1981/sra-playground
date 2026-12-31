@@ -3,7 +3,7 @@
 // in the environment. The physical projection still has to establish it.
 import {form} from './pledges.mjs';
 
-export function composeObligations(q,initial,operators,goal){
+export function composeObligations(q,initial,operators,goal,{acceptUnreviewed=false}={}){
   const names=[];
   const facts=xs=>[...new Set(xs)].map(x=>{
     if(!names.includes(x))names.push(x);
@@ -29,10 +29,12 @@ export function composeObligations(q,initial,operators,goal){
     active:steps.map((v,i)=>i?inputs.additions[v]:[...new Set(inputs.initial.concat(inputs.additions[v]))]),
     requested,revoked:steps.map(v=>inputs.removals[v])
   },'suspended-requirements');
-  if(!lost)return;
+  // C2 callers require a reviewed proof. A planner that will verify
+  // the whole route physically may also try an unreviewed ordering.
+  if(!lost&&!acceptUnreviewed)return;
   // The atlas reports revocations of active facts. Keep the ones
   // specifically needed in the remainder of this candidate.
   const schedule=steps.map((v,i)=>({index:v,name:operators[v].name,
-    restore:lost[i].filter(t=>requested[i].includes(t)).map(t=>names[t])}));
-  return {initial,operators,goal,schedule}
+    restore:(lost?.[i]??[]).filter(t=>requested[i].includes(t)).map(t=>names[t])}));
+  return {initial,operators,goal,schedule,reviewed:!!lost};
 }

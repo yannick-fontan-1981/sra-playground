@@ -34,7 +34,7 @@ export const cases={
   monitor:{bindEntry:true}
 };
 const pct=a=>a.length?a.slice().sort((x,y)=>x-y)[Math.ceil(a.length*.95)-1]:0;
-function profile(row,data){
+export function profile(row,data){
   const ticks=data.diagnostics;
   const metrics=Object.fromEntries(['total','before','sensors','search','consultation','access','actual','after'].map(k=>{
     const ms=ticks.map(t=>t[k]??0);

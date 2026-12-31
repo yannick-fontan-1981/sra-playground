@@ -103,6 +103,55 @@ function calculate(term, v) {
       if (pairs.size <= 512) return Array.from(pairs);
       return;
     }
+    case 'world.terrain.flood': {
+      const board=v[term+'#surface'];
+      const [x,y]=v[term+'#source'],material=board[y]?.[x];
+      if(material==null)return;
+      const stack=[[x,y]],seen=new Set(),region=[];
+      while(stack.length){
+        const [u,w]=stack.pop(),id=u+','+w;
+        if(board[w]?.[u]!==material||seen.has(id))continue;
+        seen.add(id);
+        region.push([u,w]);
+        for(const [a,b]of adjacent)stack.push([u+a,w+b]);
+      }
+      return points(region);
+    }
+    case 'reasoning.planning.strips': {
+      // Local bit masks, no atlas state or call to its search kernel.
+      const read=key=>v[term+'#'+key];
+      const lists=[read('preconditions'),read('additions'),read('removals')];
+      const symbols=Array.from(new Set([...read('initial'),...lists.flat(2),...read('goal')]));
+      if(symbols.length>12||lists[0].length>18||lists.some(l=>l.length!==lists[0].length))return;
+      const mask=xs=>xs.reduce((n,x)=>n|(1<<symbols.indexOf(x)),0);
+      const [need,gain,loss]=lists.map(l=>l.map(mask));
+      const goal=mask(read('goal')),start=mask(read('initial'));
+      const queue=[start],path=new Map([[start,[]]]);
+      for(let k=0;k<queue.length;k++){
+        const state=queue[k];
+        if((goal&state)===goal)return path.get(state);
+        for(let j=0;j<need.length;j++)if((need[j]&state)===need[j]){
+          const next=(state&~loss[j])|gain[j];
+          if(!path.has(next)){
+            path.set(next,[...path.get(state),j]);
+            queue.push(next);
+          }
+        }
+      }
+      return;
+    }
+    case 'mobilization.continuity.obligations': {
+      const current=v[term+'#active'],needs=v[term+'#requested'],revoked=v[term+'#revoked'];
+      if(current.length!==needs.length||needs.length!==revoked.length)return;
+      return revoked.map((step,i)=>step.filter(x=>{
+        if(!needs.slice(0,i+1).some(a=>a.includes(x)))return false;
+        for(let j=i;j>=0;j--){
+          if(j<i&&revoked[j].includes(x))return false;
+          if(current[j].includes(x))return true;
+        }
+        return false;
+      }));
+    }
     case 'world.terrain.bridge': {
       const board = v[term + '#surface'].map((row) => row.slice()),
         from = v[term + '#source'],

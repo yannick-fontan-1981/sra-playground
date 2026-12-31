@@ -10,7 +10,8 @@ import { compileAtlas, record } from './catalogue.mjs';
 import { account } from './consult.mjs';
 import { directAccount } from './direct.mjs';
 import { parseWorld, profiles, purposes, discrepancy } from './habitat.mjs';
-import { initialEffort, stateKey, compose, unresolved, diversify } from './projects.mjs';
+import { initialEffort, stateKey, compose, unresolved, diversify, experiment } from './projects.mjs';
+import { terms, phased } from './turnstile.mjs';
 import { anticipate, absorb } from './learning.mjs';
 import { finance, inquiry, frontier } from './opportunities.mjs';
 import { supportProblem, recruit } from './supports.mjs';
@@ -63,6 +64,10 @@ const booleanOptions = [
   'exportPlan',
   'exportEvidence',
   'exportAccess',
+  'composeAccess',
+  'noRecovery',
+  'noExchange',
+  'noPreparatoryTest',
   'keepUntilConflict',
   'silhouettes',
   'noConfirmContact',
@@ -101,6 +106,8 @@ export function createLearner(options = {}) {
     ].some((k) => settings[k])
   )
     throw Error('Layer control without a layer model');
+  if (!settings.composeAccess && (settings.noExchange || settings.noRecovery || settings.noPreparatoryTest))
+    throw Error('Missing access composition');
   if (settings.recruit && !settings.supports) throw Error('A division of work requires a proposed support');
   if (
     settings.contactSearch !== undefined &&
@@ -253,7 +260,19 @@ export function createLearner(options = {}) {
       }
       if (settings.diverse) beliefs.alternative = () => diversify(m, gap, menu, ledger);
       const before = clock.consultation;
-      plan = measured('search', () => compose(m, beliefs, remaining, menu, avoid, budget, settings));
+      plan = measured('search', () => {
+        if (settings.composeAccess && profile.dynamicAccess) {
+          const proposal = terms(m, focus, open, ledger, settings);
+          if (proposal?.inspect?.length && !settings.noInvestigation && !settings.noPreparatoryTest) {
+            const test = experiment(m, proposal.inspect, remaining, menu, avoid, budget);
+            if (test) return { ...test, phases: { gate: proposal.gate, traps: proposal.traps,
+              inspect: proposal.inspect.map((t) => t.i) } };
+          }
+          const arranged = phased(m, menu, remaining, budget, proposal, settings, avoid);
+          if (arranged) return arranged;
+        }
+        return compose(m, beliefs, remaining, menu, avoid, budget, settings);
+      });
       clock.search -= clock.consultation - before;
       if (plan && beliefs.support) plan.support = beliefs.support;
       resume = false;
@@ -304,6 +323,7 @@ export function createLearner(options = {}) {
         assumptions: plan.assumptions,
         ...(plan.coverage && { coverage: plan.coverage }),
         ...(plan.support && { support: plan.support }),
+        ...(plan.phases && !continuing && { phases: plan.phases }),
         ...(plan.enlisted && { enlisted: plan.enlisted, investigation: plan.investigation }),
         ...(plan.assigned && { assigned: plan.assigned }),
         tests: plan.tests,
