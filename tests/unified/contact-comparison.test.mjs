@@ -58,3 +58,28 @@ test('A zero score veto stops a productive continuation and an additional protec
   assert.equal(step(e,9).admitted,true);
   assert.deepEqual(record(c).active.filter(t=>t.credit).map(t=>t.at),[37,55,88]);
 });
+
+test('The reader learns on third-party moves but its initial authority does not change these forty trajectories',()=>{
+  const a=read('docs/unified/evidence/U623j-advice.json.gz');
+  const [prior,observer,arrangement,open]=a.runs;
+  assert.equal(a.roster.length,40);
+  const hashes=r=>r.records.map(x=>x.code+' '+x.hash).sort();
+  assert.deepEqual(hashes(prior),hashes(observer));
+  assert.deepEqual(hashes(prior),hashes(arrangement));
+  assert.equal(arrangement.counts.selected,0);
+  assert.equal(arrangement.counts.narrowed,530);
+  assert.equal(arrangement.counts.contradictions,441);
+  assert.equal(arrangement.counts.protected,588);
+  assert.equal(open.counts.selected,23);
+  assert.equal(open.won,267);
+  assert.equal(open.counts.ownCredit,0);
+  assert.equal(a.pairs.at(-1).losses,3);
+  assert.equal(a.pairs.at(-1).gains,0);
+  const lost=a.pairs.at(-1).changes.find(x=>x.delta<0);
+  assert.equal(lost.first,178);
+  assert.equal(lost.before.action,4);assert.equal(lost.after.action,1);
+  for(const run of [observer,arrangement,open]){
+    verifyContactCounts(run.counts,run.gestures,run.won);
+    assert.equal(run.records.reduce((n,r)=>n+r.active.length,0),run.counts.selected);
+  }
+});

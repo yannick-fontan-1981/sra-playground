@@ -18567,3 +18567,16 @@ Le pilote conserve les engagements et vérifie les droits de retour. Une proposi
 **Reproduction.** `node scripts/unified/contact-trials.mjs precedent <sortie.json.gz>`, puis `retention <sortie.json.gz> SKBN`. Pour les transformations, reprendre les dix vues de U622c en utilisant `precedent` puis `merge` dans `scripts/unified/contact-views.mjs`. Ces mesures portent sur le lecteur isolé. La mémoire reste expérimentale.
 
 998 tests passés. Le témoin sans mémoire reproduit les 18 empreintes de U622b en natif. Les 371 fonctions mesurées conservent leur empreinte.
+
+<a id="qualifier-u623"></a>
+### U623j · Le pilote complet protège tous les désaccords sur un arrangement
+
+[Preuves des 40 départs ouverts](evidence/U623j-advice.json.gz). Les 21 371 commandes des trois nouvelles conditions sont rejouées. Les parcours de référence U614g ont été vérifiés à leur production. Le témoin U623b et le lecteur autorisé à proposer un arrangement ou un retour U623c conservent les 40 empreintes, les 270 niveaux et les 7 144 commandes. L’audit des modules chargés par U623c n’a pas identifié de code de jeu littéral. Ce contrôle ne suffit pas à démontrer la généralité de la méthode.
+
+- Sur 6 212 occasions de lecture, 266 abstentions et 5 946 propositions, dont 763 placements, 87 demandes de retour, 827 sondes de contrôle et 4 269 enquêtes.
+- 5 943 consultations, 2 222 accords, 3 133 désaccords privés d’autorité et 588 autres protégés. Zéro remplacement. Trois propositions restent hors consultation.
+- 6 209 commandes de tiers, 125 acquisitions de repère, 378 groupes découverts, 530 restrictions d’hypothèses, 441 contradictions et 560 observations insuffisantes. Un même geste peut concerner plusieurs groupes. Les restrictions ne sont pas des crédits.
+- U623d étend l’autorité aux premières sondes. 23 choix changent sur quatre parcours. SKBN coûte 13 gestes de plus, LS19 huit de plus et LS20 six de moins. SS09 perd trois niveaux et s’arrête 76 gestes plus tôt. Bilan 39/40, 267/270, 7 083 gestes. Aucun gain de niveau et exclusion de cette édition de la qualification masquée.
+- Temps CPU cumulés des pilotes U623b/c/d sur ces passages concurrents, 1 844, 1 853 et 1 862 secondes. Le relevé historique U614g à 1 193 secondes a été obtenu dans des conditions de charge différentes. Ne pas en déduire un surcoût causal.
+
+La référence U447z reste inchangée. Pour reproduire la comparaison, les quatre dossiers listés par `contactPanels.common` sont lus par `node scripts/unified/contact-comparison.mjs <racine> common <sortie.json.gz>`. Dix-huit tests ciblés passés. Le lecteur restreint est qualifié séparément sur le banc fermé afin de mesurer si son absence d’autorité effective se retrouve hors du développement.
