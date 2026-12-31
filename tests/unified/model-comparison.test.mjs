@@ -374,3 +374,24 @@ test('U683: evidence on another proposal can regress a later level in the intact
     assert.deepEqual(next.prior.incumbent,{d:6,p:active?[15,42]:[42,21]});
   }
 });
+
+test('U680 intact: new advances inside the reader leave all previous opening decisions intact',()=>{
+  const x=archive('U680x');
+  assert.equal(x.source,'7ec6258d201da6d21cf87d339535771c19572e1c');
+  const run=k=>x.runs.find(t=>t.tag==='U680'+k);
+  const pair=(a,b)=>x.pairs.find(t=>t.left==='U680'+a&&t.right==='U680'+b);
+  assert.equal(x.runs.reduce((n,t)=>n+t.gestures,0),37645);
+  assert(x.runs.every(t=>t.finished===10&&t.won===80&&t.undo===0&&t.reset===0));
+  assert.deepEqual(x.runs.map(t=>t.gestures),[4231,4165,4231,4165,4165,4165,4165,4193,4165]);
+  for(const [a,b]of ['co','np','pq','pr','ps','pu']){
+    const t=pair(a,b);
+    assert.deepEqual([t.physical,t.decisions],[[],[]]);
+    if(b!=='q')assert.deepEqual(t.questions,[]);
+  }
+  assert.deepEqual(pair('p','t').changes.map(t=>[t.code,t.first]),[['DIM6',1]]);
+  assert.deepEqual(pair('c','p').changes.map(t=>[t.code,t.first]),
+    [['DIM6',1],['SS03',286],['SS06',71],['SS08',64],['SS09',371],['SS10',242]]);
+  const old=archive('U676k').runs.find(t=>t.tag==='U676f');
+  const key=t=>[t.code,t.hash,t.physical];
+  assert.deepEqual(run('p').records.map(key),old.records.map(key));
+});

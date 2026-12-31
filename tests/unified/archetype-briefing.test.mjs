@@ -59,6 +59,7 @@ test('The isolated reader uses the archived comparisons, separate from the pilot
   assert.deepEqual(checks.filter(t=>t.id==='U680w').map(t=>[t.won,t.commands]),[[40,2632]]);
   assert.deepEqual(checks.filter(t=>t.id==='U683n').map(t=>[t.won,t.commands]),[[41,2548]]);
   assert.deepEqual(checks.filter(t=>t.id==='U683o').map(t=>[t.won,t.commands]),[[73,3868]]);
+  assert.deepEqual(checks.filter(t=>t.id==='U680x').map(t=>[t.won,t.commands]),[[80,4165]]);
   assert.deepEqual(pilots.map(t=>t.won),[80,39]);
   const r=lines.find(t=>t.id==='U658');
   assert.deepEqual([r.native.won,r.views.won,r.native.actions,r.views.actions],[46,435,2191,20310]);
