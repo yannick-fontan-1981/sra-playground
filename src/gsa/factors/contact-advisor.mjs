@@ -56,6 +56,7 @@ function actual(decision){
   const d=Number(a.action_ref.slice(6));
   return {d,...d===6&&{p:[a.data.x,a.data.y]}};
 }
+export {menu as publicMenu,actual as issuedCommand};
 export function transferGuard(plan,exhausted){
   if(!plan)return true;
   if(plan.trialInference||plan.study||plan.continued||plan.movement||plan.course||

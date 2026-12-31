@@ -126,6 +126,7 @@ import {Spatial} from './spatial.mjs';
 import {Forecaster} from './forecaster.mjs';
 import {EffectQuestions,questionCounts as effectQuestionCounts} from './effect-questions.mjs';
 import {ContactAdvisor,advisoryCounts} from './contact-advisor.mjs';
+import {SurfaceAdvisor,surfaceCounts} from './surface-advisor.mjs';
 import {transition} from './changes.mjs';
 import {bindRepair,reviewRepair,repairControl,afterReturn} from './restoration.mjs';
 import {family,vocabulary} from './interaction.mjs';
@@ -421,6 +422,8 @@ export function configuration(policy){
     actEffect:!!checkpoint.actEffect&&!cut.includes('acteffect'),
     exploreEffect:!!checkpoint.exploreEffect&&!cut.includes('exploreeffect'),
     singleEffect:!!checkpoint.singleEffect&&!cut.includes('singleeffect'),
+    readSurface:!!checkpoint.readSurface&&!cut.includes('readsurface'),
+    actSurface:!!checkpoint.actSurface&&!cut.includes('actsurface'),
     compareStakes:!!checkpoint.compareStakes&&!cut.includes('comparestakes'),
     requireSplit:!!checkpoint.requireSplit&&!cut.includes('requiresplit'),
     corroborateContact:!!checkpoint.corroborateContact&&!cut.includes('corroboratecontact'),
@@ -887,6 +890,7 @@ export class Reasoner{
     this.models=models;this.options=options;this.methods=methods;this.evidence=new Map();this.hostControls=true;
     this.memory=new Knowledge();this.prospects=new Prospects(this.memory);this.credits=new Map();
     this.stats={made:0,yes:0,no:0,unknown:0,restored:0,scenes:0,operations:{}};
+    if(options.readSurface)this.surfaceAdvisor=new SurfaceAdvisor(options,this.stats.surfaceAdvice=surfaceCounts());
     if(options.readContact)this.contactAdvisor=new ContactAdvisor(options,this.stats.contactAdvice=advisoryCounts());
     if(this.contactAdvisor?.inheritance)this.stats.contactInheritance=this.contactAdvisor.inheritance.totals;
     if(options.monitorEffect&&this.predictor.experiments)
@@ -1237,11 +1241,13 @@ export class Reasoner{
     return release(this.translate(inFrame(b,this.frame)),this.frame,b.rows);
   }
   translate(b){
-    const advisor=this.contactAdvisor;
-    if(!advisor)return this.decideInside(b);
-    advisor.before(b);
+    const advisor=this.contactAdvisor,other=this.surfaceAdvisor;
+    if(!advisor&&!other)return this.decideInside(b);
+    advisor?.before(b);
+    other?.before(b);
     const decision=this.decideInside(b);
-    advisor.commit(decision);
+    advisor?.commit(decision);
+    other?.commit(decision);
     return decision;
   }
   decideInside(b){
@@ -1375,9 +1381,11 @@ export class Reasoner{
       const d=p.inputProjection?.control??(this.keyStudy??this.meanings).advise(c.d).key??c.d;
       return {...c,d};
     };
-    const suggestion=this.contactAdvisor?.arbitrate(plan,actualInput,{b,
-      busy:!!(access||test||continuation),exhausted:!plan||!test&&plan.utility<-.8,
-      initial:this.initial,previous:this.history.at(-1)});
+    const arbitration={b,busy:!!(access||test||continuation),exhausted:!plan||!test&&plan.utility<-.8,
+      initial:this.initial,previous:this.history.at(-1)};
+    const placementOffer=this.contactAdvisor?.arbitrate(plan,actualInput,arbitration);
+    const surface=this.surfaceAdvisor?.arbitrate(plan,actualInput,placementOffer?{...arbitration,busy:true}:arbitration);
+    const suggestion=placementOffer??surface;
     if(suggestion?.host)return returnTo({...suggestion,ref,question:suggestion.proof,
       rationale:'an earlier arrangement admits a verifiable route'});
     if(suggestion){
@@ -1724,6 +1732,7 @@ export class Reasoner{
   feedback(next){
     if(this.frame)next=inFrame(next,this.frame);
     this.contactAdvisor?.receive(next);
+    this.surfaceAdvisor?.receive(next);
     if(this.survey?.trial){
       this.intentObserver?.restore();
       const report=this.survey.observe(next);
