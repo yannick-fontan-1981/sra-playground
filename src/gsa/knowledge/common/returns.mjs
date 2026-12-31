@@ -1,6 +1,7 @@
 // Predict an effective action, including one imposed by another agent.
 // Nothing here sees a proposed rationale or sends a command.
 import {contains,scan} from '../../factors/scene.mjs';
+import {predictElsewhere,resolveElsewhere} from './distributed-contact.mjs';
 import {project,settle} from '../atlas/address-reader.mjs';
 import {residual} from '../atlas/address-intent.mjs';
 import {forecast,adjust} from '../atlas/address-conditions.mjs';
@@ -22,12 +23,13 @@ function anticipateContact(x,s,command,cost,parts){
   if(!facts)return;
   const {origin,p,claims,condition}=facts;
   const test=!x.links;
-  return {facts,test,view:{change:'arrival',target,from:origin,to:p,materials:claims.length,
+  const rival=predictElsewhere(x,s,facts,cost);
+  return {facts,test,...rival&&{rival},view:{change:'arrival',...rival&&{parallel:rival.view},target,from:origin,to:p,materials:claims.length,
     alternatives:['stationary','reconfiguration'],...condition&&{receiver:condition.receiver,
       possibleResponses:condition.models.map(m=>[m.requires,m.change])}}};
 }
-function readContact(x,before,after,{facts},cost,parts){
-  const {target}=facts;
+function readContact(x,before,after,{facts,rival},cost,parts){
+  let {target}=facts;
   let claims=facts.claims;
   let {displaced,values,retained,lack}=facts.partial?{values:[]}:settle(x,claims,before,after,cost);
   const recovered=!displaced&&!lack&&parts?.retained?.length;
@@ -37,12 +39,20 @@ function readContact(x,before,after,{facts},cost,parts){
     displaced=retained.length>0;
   }
   if(lack)return {status:'unmeasured',stop:lack};
-  const condition=adjust(x,after,facts,displaced,cost,{});
+  const comparison=rival&&resolveElsewhere(x,before,after,facts,rival,{values,displaced},cost);
+  const detail=comparison?{parallel:comparison.record}:{};
+  if(comparison?.stop&&!x.distributed.observe)return {status:'unmeasured',stop:comparison.stop,...detail};
+  if(comparison?.relocate){
+    ({target,claims,retained}=comparison.relocate);
+    displaced=true;
+  }
+  // Arrival elsewhere gives no independent evidence of a pickup at the address.
+  const condition=comparison?.relocate?undefined:adjust(x,after,facts,displaced,cost,{});
   if(!displaced){
-    if(!values.some(t=>t.stationary))return {status:'unmeasured',stop:'lost-carrier'};
+    if(!values.some(t=>t.stationary))return {status:'unmeasured',stop:'lost-carrier',...detail};
     if(!x.forbidden.has(x.where))x.forbidden.set(x.where,new Set());
     x.forbidden.get(x.where).add(target);
-    return {status:'contradicted',revision:'local-refusal',from:x.where,to:target,condition};
+    return {status:'contradicted',revision:'local-refusal',from:x.where,to:target,condition,...detail};
   }
   x.links++;
   x.spent.add(x.where);
@@ -50,7 +60,8 @@ function readContact(x,before,after,{facts},cost,parts){
   x.where=target;
   x.tracks=retained.map(t=>({...t,anchor:claims.find(k=>k.id===t.id).h.destination}));
   const previous=x.scope,marks=residual(x,after,cost);
-  return {status:'confirmed',at:target,retained:x.tracks.length,
+  return {status:comparison?.record.status==='contradicted'&&!x.distributed.observe?'contradicted':'confirmed',
+    at:target,retained:x.tracks.length,...detail,
     ...recovered&&{continuity:'predicted-material'},
     residue:x.scope,markTest:marks.lack??'measured',condition,
     ...x.scope!==previous&&{revision:x.scope==='trail'?'distinguishing-mark':'no-lasting-mark'}};

@@ -15,12 +15,17 @@ const valid=x=>{if(!x)throw Error('Invalid public relation')};
 const sign=v=>v===1||v===-1;
 
 function contact(x){
-  record(x,['relation','places','at','links','open','outlets','visited','residue','association','effects','accepted'],['access']);
+  record(x,['relation','places','at','links','open','outlets','visited','residue','association','effects','accepted'],['access','redirects']);
   const n=x.places.length;
   valid(sites(x.places)&&ids([x.at],n)&&ids(x.visited,n)&&x.visited.includes(x.at));
   valid(table(x.links,n,a=>ids(a,n))&&ids(x.open,n)&&x.open.every(i=>x.links[x.at].includes(i)));
   valid(ids(x.outlets,n)&&['possible','trail','restored'].includes(x.residue));
   valid(nat(x.effects)&&nat(x.accepted));
+  if(x.redirects){
+    const rules=x.redirects;
+    valid(array(rules,t=>Array.isArray(t)&&t.length===3&&ids(t.slice(0,2),n)&&yesNo(t[2])));
+    valid(ids(rules.map(t=>t[0]),n));
+  }
   if(x.access){
     const a=x.access;
     record(a,['bans','closed','opened','controls','observed','confirmations','status'],['origin']);
@@ -145,7 +150,7 @@ export function packet(input){
     checks[x.relation](x);
     // The order of the neighbours, the satisfying substitutions and
     // corroborating readings is never a priority. Spatial axes are data.
-    for(const k of ['open','outlets','visited','bindings','targets','changes','alternatives','scopes'])
+    for(const k of ['open','outlets','visited','redirects','bindings','targets','changes','alternatives','scopes'])
       if(x[k])x[k]=distinct(x[k]);
     if(x.relation==='contact')x.links=x.links.map(distinct);
     if(x.access)for(const k of ['bans','closed','opened','controls','observed'])x.access[k]=distinct(x.access[k]);

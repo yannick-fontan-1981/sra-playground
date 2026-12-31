@@ -2,6 +2,7 @@
 // Observations, analogical extensions and projected changes have separate
 // witnesses. Nothing here chooses an action or consults a chosen plan.
 import {anchors,anticipateParts,verifyParts} from './projected-parts.mjs';
+import {renewRoutes} from './distributed-contact.mjs';
 import {offers} from '../atlas/address-space.mjs';
 import {canonical} from './knowledge.mjs';
 
@@ -202,6 +203,7 @@ function refresh(x,scene,cost){
 
 export function install(x,scene,cost,options){
   const {field}=x;
+  if(options.distributed)x.distributed={bind:options.bind,inverse:options.inverse,observe:options.observe};
   if(options.parts){
     x.parts=anchors(x,scene,cost);
     x.selective=options.selective;
@@ -234,6 +236,7 @@ function revise(x,before,after,receipt,cost,ordinary){
   if(test)out.material=test.checks;
   // After an actual merge the next departure also needs the part.
   if(x.selective)x.recovering=out.continuity==='predicted-material';
+  if(x.distributed&&!out.stop)renewRoutes(x,after,cost);
   if(!m||out.stop)return out;
   const f=receipt.shift;
   if(f&&out.status==='confirmed'){

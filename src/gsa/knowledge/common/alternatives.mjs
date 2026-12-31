@@ -2,7 +2,7 @@
 // Outcomes are admissible configurations. Every existing state, issued
 // command and projected prefix is checked again under the *same* reading.
 import {canonical} from './knowledge.mjs';
-import {materialize,validPath,accessWitness} from './paths.mjs';
+import {materialize,validPath,accessWitness,arrivals} from './paths.mjs';
 
 const touch=p=>({d:6,p});
 const difference=(a,b)=>a.filter(t=>!b.includes(t));
@@ -23,20 +23,22 @@ function occupy(rs,context){
     const proved=rs.filter(r=>validPath(x,legs,r.law,remaining));
     if(!proved.length)continue;
     const scope=proved.map(r=>r.id);
+    const positions=arrivals(x,legs);
     const info=proved.flatMap(r=>{
       if(r.law.contacts){
-        const at=legs.findIndex(i=>r.law.contacts.includes(i));
+        const at=positions.findIndex(i=>r.law.contacts.includes(i));
         return at>=0&&at+1<legs.length?[{test:r.law.test,in:at+1}]:[];
       }
       return r.law.once&&legs.length>1&&x.residue==='possible'?[{test:r.law.test,in:1}]:[];
     });
-    const risk=x.visited.includes(legs[0]);
+    const risk=x.visited.includes(positions[0]);
     const access=accessWitness(x,legs);
     if(access?.changes.length)info.push({test:'altered-availability',in:access.changes[0].in});
     offers.push({scope,...access&&{access},steps:legs.map(i=>touch(x.places[i])),legs,
-      done:legs.map(number),earliest:1,info,exposure:Number(risk),
+      ...x.redirects&&{positions,redirects:x.redirects},
+      done:positions.map(number),earliest:1,info,exposure:Number(risk),
       revalidated:!!previous?.legs&&canonical(previous.legs)===canonical(legs),
-      basis:proved.map(r=>({id:r.id,remaining:r.law.missing,closedBy:legs.at(-1)})),
+      basis:proved.map(r=>({id:r.id,remaining:r.law.missing,closedBy:positions.at(-1)})),
       sideEffects:risk?['revisit']:[],constraint:'same-incidence'});
   }
   return {offers,attempts};

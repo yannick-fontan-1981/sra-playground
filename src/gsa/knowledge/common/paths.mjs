@@ -9,6 +9,11 @@ const bySize=(x,a,b)=>x.links[a].length-x.links[b].length||a-b;
 const size=x=>x.links.reduce((s,a)=>s+a.length,0);
 const freeAt=x=>x.places.flatMap((_,i)=>x.visited.includes(i)?[]:[i]);
 
+// Commands and achieved locations have separate consequences. A predicted
+// redirection changes the next origin, including on a rechecked suffix.
+export const landing=(x,address)=>x.redirects?.find(t=>t[0]===address)?.[1]??address;
+export const arrivals=(x,legs)=>x.redirects?legs.map(i=>landing(x,i)):legs;
+
 // Access and visited positions are independent state variables. The
 // same position reached after changing a prerequisite is a new state.
 export function accessAfter(a,from,to,mode=0){
@@ -30,7 +35,7 @@ export function accessWitness(x,legs){
     if(a.closed.includes(to)||a.opened.includes(to)){
       uses.push({in:i+1,site:to,requires:mode,after:changes.at(-1)?.in??0});
     }
-    mode=next;from=to;
+    mode=next;from=landing(x,to);
   }
   return {status:a.status,changes,uses};
 }
@@ -38,17 +43,19 @@ export function accessWitness(x,legs){
 export function validPath(x,legs,law,remaining){
   if(!legs.length||legs.length>remaining||!x.open.includes(legs[0]))return false;
   const end=law.end??law.missing[0];
-  if(legs.at(-1)!==end||legs.slice(0,-1).includes(end))return false;
+  const positions=arrivals(x,legs);
+  if(positions.at(-1)!==end||positions.slice(0,-1).includes(end))return false;
   const seen=new Set(x.visited);
   let here=x.at,mode=0;
   for(const i of legs){
-    if(!x.links[here]?.includes(i)||law.once&&seen.has(i))return false;
+    const at=landing(x,i);
+    if(!x.links[here]?.includes(i)||law.once&&seen.has(at))return false;
     mode=accessAfter(x.access,here,i,mode);
     if(mode<0)return false;
-    seen.add(i);
-    here=i;
+    seen.add(at);
+    here=at;
   }
-  return law.missing.every(i=>legs.includes(i));
+  return law.missing.every(i=>positions.includes(i));
 }
 
 function open(cost,stats){
@@ -107,21 +114,23 @@ function spanning(x,end,remaining,cost,stats){
     const key=mode+'/'+from+'/'+[...free].sort((a,b)=>a-b).join(',');
     if(spent.has(key))return false;
     if(!expand(cost,x.links[from].length,stats))return false;
-    const result=obligations(edges,from,end,free);
-    stats.constraints++;
+    // The ordinary graph proof would bind obligations to the addresses.
+    const result=x.redirects?null:obligations(edges,from,end,free);
+    if(!x.redirects)stats.constraints++;
     if(result?.impossible){
       stats.refusals[result.impossible]=(stats.refusals[result.impossible]??0)+1;
       spent.add(key);return false;
     }
-    const choices=(result?.options??x.links[from]).filter(j=>free.has(j));
+    const choices=(result?.options??x.links[from]).filter(j=>free.has(landing(x,j)));
     choices.sort((a,b)=>bySize(x,a,b));
     for(const next of choices){
       const result=accessAfter(x.access,from,next,mode);
       if(result<0)continue;
-      free.delete(next);
+      const at=landing(x,next);
+      free.delete(at);
       path.push(next);
-      const valid=visit(next,result);
-      free.add(next);
+      const valid=visit(at,result);
+      free.add(at);
       if(valid)return true;
       path.pop();
       if(stats.cut)return false;
@@ -130,12 +139,13 @@ function spanning(x,end,remaining,cost,stats){
     return false;
   };
   for(const i of x.open.toSorted((a,b)=>bySize(x,a,b))){
-    if(!free.delete(i))continue;
+    const at=landing(x,i);
+    if(!free.delete(at))continue;
     path.length=0;
     path.push(i);
     const mode=accessAfter(x.access,x.at,i);
-    if(mode>=0&&visit(i,mode))out.push(path.slice());
-    free.add(i);
+    if(mode>=0&&visit(at,mode))out.push(path.slice());
+    free.add(at);
     if(stats.cut)break;
   }
   return out;
@@ -146,20 +156,21 @@ function spanning(x,end,remaining,cost,stats){
 function joint(x,end,members,remaining,cost,stats){
   if(members.length+1>remaining||!open(cost,stats))return [];
   const found=new Map(),visited=new Set(),frontier=[];
-  const extend=(from,to)=>{
+  const extend=(from,address)=>{
+    const to=landing(x,address);
     if(!expand(cost,1,stats,0))return;
-    const mode=accessAfter(x.access,from.to??x.at,to,from.mode);
+    const mode=accessAfter(x.access,from.to??x.at,address,from.mode);
     if(mode<0){
       stats.refusals.unavailable=(stats.refusals.unavailable??0)+1;
       return;
     }
     const missing=from.missing.filter(i=>i!==to);
     if(to===end&&missing.length)return;
-    const prefix=from.steps[0]??to;
+    const prefix=from.steps[0]??address;
     const key=[prefix,to,mode,...missing].join(',');
     if(visited.has(key))return;
     visited.add(key);
-    const steps=from.steps.concat(to);
+    const steps=from.steps.concat(address);
     if(to===end){found.set(prefix,steps);return}
     if(steps.length+missing.length+1<=remaining)frontier.push({to,steps,missing,mode});
   };
@@ -184,12 +195,12 @@ export function materialize(requests,remaining,cost,memo,previous){
     const stats={id,expanded:0,transitions:0,constraints:0,refusals:{},resumed:false};
     attempts.push(stats);
     let paths;
-    if((law.once||law.contacts||x.access)&&previous?.length&&
+    if((law.once||law.contacts||x.access||x.redirects)&&previous?.length&&
       cost.assess(0,previous.length)&&validPath(x,previous,law,remaining)){
       // A checked continuation competes with the approach and other possible ends.
       paths=[previous];stats.resumed=true;
     }else if(law.once)paths=spanning(x,end,remaining,cost,stats);
-    else if(law.contacts||x.access)paths=joint(x,end,law.contacts??[],remaining,cost,stats);
+    else if(law.contacts||x.access||x.redirects)paths=joint(x,end,law.contacts??[],remaining,cost,stats);
     else paths=approach(x,end,remaining,cost,memo,stats);
     stats.possible=paths.length;
     for(const legs of paths){

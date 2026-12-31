@@ -80,13 +80,14 @@ export function roleHistory({mode='passive',minimum=2,direct=false,flat=false,pr
     const origin=read(origins),target=read(destinations);
     const shapes=order(origins.flatMap(c=>at(forecast.to,c).filter(d=>d!==c)
       .map(d=>canonical(shapeOf(vector(c.p,d.p))))));
-    return {target:forecast.target,mark:target??null,
+    return {target:forecast.target,mark:target??null,...forecast.parallel&&{ambiguousArrival:true},
       motion:origin&&shapes.length===1?{pattern:origin.pattern,shape:JSON.parse(shapes[0])}:null};
   }
   function after(prospect,response){
     if(!prospect)return;
     const outcome=response.reads.find(t=>t.relation==='contact');
     if(response.credit){
+      if(prospect.ambiguousArrival)return {measured:'none',reason:'unseen-arrival'};
       if(!prospect.mark)return {measured:'none',reason:'absent-sign'};
       memory.learn({value:prospect.mark,status:'associated',
         condition:'arrival-anticipated-credit-observed'},episode);
