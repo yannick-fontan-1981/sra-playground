@@ -19177,3 +19177,28 @@ U644c intact et le calcul direct conservent 80/80 en 4 231 gestes avec les déci
 **Qualification U644z.** `counted-factoredmodelgrounds` sur `298d5b28a`, 62/138, 455/931, 16 476 commandes dont 30 undo et 7 reset. Aucune perte, aucun gain. Parmi les 1 604 propositions, 1 349 accords, 253 divergences écartées et 2 remplacements exécutés. L'empreinte des trajets change. Aucun crédit terminal signé par le modèle. Sur 16 477 occasions, 8 163 lectures impossibles et 5 900 limites de calcul, comme U641z. CPU agrégé 5 813,572 secondes contre 5 429,091 sur U641z sous charges concurrentes. Examen strictement agrégé. U447z, exclusions et pilote usuel inchangés.
 
 `node scripts/unified/model-comparison.mjs <racine-développement> <purpose|removed|gated|displaced> <sortie-neuve.json.gz>`. `node --test tests/unified/model-comparison.test.mjs`. [U642 intact](evidence/U642n-model.json.gz) · [U642 privé](evidence/U642o-model.json.gz) · [U644 intact](evidence/U644k-model.json.gz) · [U644 privé et réponses](evidence/U644l-model.json.gz) · [Verdict U644z](evidence/U644z-verdict.json).
+
+### U650 · Quand faut-il payer une expérience ?
+
+[Mandat](../GSA-generation-autonome-des-possibilites.md) et [protocole U649](U649-protocole.md). Lecteur en autonomie sur les dix départs de développement. T0 à T2 au gel U649b `4ea3a4d4d`, reprises et bras actifs au gel U650a `f31631def`. T1 et T2 ont les mêmes actions, anticipations, retours et débits de calcul logique. Les dix parcours de T0 et de T1 sont identiques aux références correspondantes U646d. Chaque commande est rejouée dans le jeu natif, y compris après inversion d'une transformation.
+
+| Condition | Natif sur 80 | Gestes | 100 présentations transformées sur 800 | Gestes |
+| --- | ---: | ---: | ---: | ---: |
+| T0 avant réattribution | 41 | 1 877 | 346 | 16 378 |
+| T1 réattribution immédiate | 40 | 1 822 | 343 | 16 272 |
+| T2 prémisses passives | 40 | 1 822 | 343 | 16 272 |
+| T3 protection du projet | 41 | 1 876 | 349 | 16 535 |
+| T4 protection, expérience et transfert d'effets | 42 | 1 944 | 362 | 17 300 |
+| T5 mêmes hypothèses en calcul direct | 42 | 1 944 | 362 | 17 300 |
+| T4 sans mesure prévue sur le trajet | 41 | 1 891 | 356 | 16 986 |
+| T4 sans transfert d'effets | 41 | 1 876 | 349 | 16 545 |
+
+**SS08.** La question utile est de savoir qui peut produire l'effet requis. Un premier essai ramène quatre hypothèses à deux. La sélection d'un autre porteur au second pas du trajet de dix gestes doit les départager. À partir du même état, T1 clique en (12,24) au geste 103. T3 exécute la direction 4. Le geste 104 active effectivement le participant au site 143 et il ne reste qu'une hypothèse. La prémisse en jeu au dixième pas a une échéance plus proche au septième. La lecture en chemin la précède. On récupère un niveau perdu par T1. Il était déjà gagné par T0.
+
+**SS10.** Au natif, la réparation par transfert d'effets change le geste 7 par rapport à T3 et retrouve le niveau U647. Sur les vingt vues supplémentaires de SS08 et SS10, T4 obtient 46/160, contre 41 sans la reprise après démenti et 46 sans regroupement des questions. Les mouvements de T4 restent ceux de U648 sur les dix natifs et ces vingt vues. Le mécanisme explicite une raison de conserver un plan. Aucun progrès de score par rapport à U648 n'est établi ici.
+
+**Répartition.** Face à T0, aucune perte, trois jeux terminés au natif et 23 présentations terminées sous transformation dans les deux conditions. Les seize niveaux supplémentaires transformés proviennent de SS10 (+10), SS06 (+3) et SS09 (+3). Sur SS06 transposé, le geste 34 devient un clic en (24,9) au lieu de la direction 3, le deuxième niveau est franchi au geste 73. Sur SS09 transposé, T1 suffisait dès le premier choix, clic en (27,18) au lieu de la direction 2, crédit en 54 gestes. Ces vues partagent leurs sources. Aucun nouveau jeu en aveugle n'est impliqué. Le calcul direct retrouve les trajectoires et les décisions d'examen de T4. Le routage par le répertoire n'a pas d'avantage établi.
+
+**Limites.** T4 natif, 1 951 occasions sur 49 épisodes, une mesure en chemin, quatre transferts sur trois jeux, cinq arrêts de recherche et deux sans projet soutenu. 488 494 développements et 3 249 026 transitions. Au plus 29 branches. CPU cumulé 41,516 s contre 35,894 pour T0 et 43,438 pour T5. Hors capteurs et recherche, médiane 1,24 ms, p95 3,09, maximum 30,45. Recherche maximale 657,83 ms. Pic mémoire du processus 391 480 Kio. Sous transformation, 17 377 occasions, 439 épisodes, 47 arrêts de recherche, 20 sans projet, sept conditions non satisfaites, trois scènes non reconnues. 4 372 007 développements, 28 724 497 transitions, 432,066 s CPU et 430 392 Kio au pic. p95 résiduel 3,11 ms. La cible de 2 ms est dépassée. Les temps incluent la contention entre processus. Les projections internes des explorations restent dans le temps de recherche. Les sous-mesures ne sont pas additives.
+
+**Reproduction.** Node 24. `node scripts/unified/project-occasions.mjs run <racine> <native|views|extended> <bras-séparés-par-virgules>` selon les listes dans `compareSets`. Pour les trois témoins transformés employer la racine U649b. `node scripts/unified/project-comparison.mjs <racine-U650a> <racine-U649b> <ensemble> <sortie-neuve.json.gz>`. `node --test tests/unified/project-comparison.test.mjs`. [U650b, 20 884 gestes](evidence/U650b-projects.json.gz) · [U650c, diagnostics appariés partiellement répétés](evidence/U650c-projects.json.gz) · [U650d, 133 588 gestes](evidence/U650d-projects.json.gz).
