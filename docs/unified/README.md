@@ -18505,3 +18505,19 @@ Interaction de deux niveaux et d’un jeu sur ces départs. Les effets se succè
 Le pilote conserve les engagements et vérifie les droits de retour. Une proposition identique au choix existant ne compte jamais comme changement. Les compteurs séparent la consultation, l’accord, la protection, l’admission, l’exécution finale, la réduction des hypothèses et le crédit. Chaque décision finale doit encore être comparée aux parcours témoins. Le premier essai porte sur les 40 départs ouverts de U606. Aucune modification de la référence, des 20 réserves ou des exclusions du panel. L’attribution d’un gain indépendant exige le rejeu masqué et la comparaison à U447z.
 
 986 tests passés dont cinq sur le contrat d’arbitrage. Les 371 fonctions liées à la mesure par famille conservent la même empreinte. Aucun score U623 à ce stade.
+
+<a id="retrait-u623"></a>
+### U623i · Le lecteur retrouve-t-il seul la place d’un autre raisonnement ?
+
+**Épreuve ouverte.** [U623e–h](evidence/U623i-advice.json.gz) rejoue 1 080 commandes depuis la première image de toutes les admissions de développement dont le proposant dominant U606 est `dependent`. Le suffixe `withoutnominationdependent` suspend son droit de proposer. Il laisse les observations inchangées. Cette épreuve mesure une capacité de substitution dans le moteur, distincte d’un transfert à un jeu inédit.
+
+| Droit du lecteur | Niveaux sur 14 | Gestes | Choix propres | Déplacements vérifiés de l’arrangement | Retours propres |
+|---|---:|---:|---:|---:|---:|
+| Observation | 3 | 270 | 0 | 0 | 0 |
+| Arrangement | 3 | 270 | 10 | 10 | 0 |
+| Enquête aussi | 3 | 270 | 11 | 6 | 1 |
+| Enquête, rôles exclusifs | 3 | 270 | 11 | 6 | 1 |
+
+**Diagnostic.** SS02 conserve trois niveaux, SKBN aucun. Sur ce dernier, l’arrangement change le geste 12 avec un trajet prévisionnel de 23 gestes. Les dix actions sélectionnées à des moments différents produisent leur effet immédiat, sans crédit. Au geste 13, la réponse concurrente porte notamment un champ `sequence` sans confirmation, sans acceptation et de gain nul. U623a protège toute présence de ce champ. Or `precedence.mjs` inscrit aussi ses évaluations négatives. La première correction à éprouver consiste à distinguer une évaluation et un engagement effectif. La seconde porte sur la prévision vérifiée du pas précédent. Les deux doivent être contrôlées séparément.
+
+**Reproduction.** Sur le pilote `f74024cb2`, lancer `panel.mjs` puis `replay.mjs` avec les éditions de `contactPanels.hidden`. Conserver les dossiers `<racine>/<tag>-development/native/<édition>`. Lancer `node scripts/unified/contact-comparison.mjs <racine> hidden <sortie.json.gz>`. Six tests passés sur le comptage, la proposition et la lecture des reçus.
