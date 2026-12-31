@@ -20621,3 +20621,17 @@ Résultat exploratoire à délai serré, 250/256 avec la convention apprise cont
 [Archive des 40 départs](evidence/U707c-address.json.gz), gel [U707a](https://github.com/yannick-fontan-1981/sra-playground/commit/c06af651bc83a8d4817d2a579265c7c3db2c546c). `node scripts/unified/address-qualification.mjs replay docs/unified/evidence/U707c-address.json.gz` vérifie les 120 parcours et leurs 21 234 commandes. Après groupement des doublons, les 40 séquences distinctes ont été rejouées nativement.
 
 Témoin, observateur et lecteur autorisé à proposer obtiennent chacun 40 jeux et 270 niveaux en 7 078 gestes, A et B réunis. Les 183 propositions d’adresse donnent 181 accords, un engagement déjà pris et un autre projet soutenu. Aucun remplacement, aucun gain ni perte. Les 165 arrivées constatées portent sur des gestes d’autrui. Parmi les 38 mesures de condition, six réduisent des hypothèses sans effet constaté sur la décision. Maximum 22 branches. CPU cumulés des trois passages 1 066,4 s, 1 226,3 s et 1 307,0 s, soit +22,6 % entre les extrêmes sur ces relevés non appariés en charge. Le coût de la lecture mérite un déclenchement sélectif. Les variantes postérieures n’héritent pas de cette vérification.
+
+### U709b · La dernière obligation relie deux projets de nature différente
+
+[Archive des 24 conditions](evidence/U709b-address.json.gz) du [gel U709a](https://github.com/yannick-fontan-1981/sra-playground/commit/7fea7679a3c551a032dfdf5fe02005e8448da5d1). `node scripts/unified/address-qualification.mjs replay docs/unified/evidence/U709b-address.json.gz`. 72 parcours, 5 089 gestes vérifiés, dont 12 séquences distinctes et 866 gestes rejoués après déduplication. Même budget, mouvements natifs dans le tableau. Comparaison entre `renew` sans la preuve et `paid` avec la preuve, au premier choix divergent.
+
+| Privation | Témoin | Sans preuve | Avec preuve | Premier écart |
+|---|---|---|---|---|
+| Trajet | 6/18 en 244 | 7 en 247 | 8 en 255 | ZIPP geste 8, (48,44) remplace (55,28), crédit immédiat |
+| Contact | 12/18 en 147 | 13 en 159 | 14 en 176 | CAVA geste 15, (23,24) remplace (44,45), crédit au 19 |
+| Aucune | 18/18 en 219 | idem | idem | Aucun sur les huit lectures |
+
+Au septième contact dans ZIPP, les attributs prévus apparaissent à la nouvelle position et subsistent aux anciennes. Au geste 14 dans CAVA, le récepteur change comme le prévoit l’une des conditions d’activation. L’ancienne obligation est soldée, aucune nouvelle n’apparaît. Le modèle reconstruit indépendamment le même dernier geste dans le premier cas et les mêmes cinq gestes dans le second. Retirer la révision du droit de priorité ou le bénéfice du geste d’autrui ramène à 7 et 12. Maintenir la protection de toute prévision favorable même sans mesure donne 7 et 14. Le direct à relations égales reproduit toutes les commandes.
+
+Maximum 27 branches sur 32. CPU en secondes, témoin / preuve / direct, trajet 37,83 / 41,33 / 40,52, contact 19,81 / 21,78 / 25,84 et intact 25,24 / 33,45 / 27,99. Passages exploratoires sous charge variable. Les résultats de privation sont des récupérations de développement distinctes. Aucun niveau supplémentaire du pilote intact. Au début suivant, le nouvel examen ne reconnaît plus le contrôle sans une nouvelle mesure.
