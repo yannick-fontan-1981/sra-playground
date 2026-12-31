@@ -288,3 +288,58 @@ test('U676 mask: verified substitutions change the gesture count without additio
   assert(m.expansions<earlier.modelAdvice.expansions&&m.transitions<earlier.modelAdvice.transitions);
   verifyAdvice(m,v.totals.gestures,v.totals.won);
 });
+
+test('U680 privation: allowance and observation are insufficient to create another decisive occasion',()=>{
+  const x=archive('U680w');
+  assert.equal(x.source,'7ec6258d201da6d21cf87d339535771c19572e1c');
+  const pair=(a,b)=>x.pairs.find(t=>t.left==='U680'+a&&t.right==='U680'+b);
+  const record=(j,id)=>x.runs.find(t=>t.tag==='U680'+j).records.find(t=>t.code===id);
+  assert.equal(x.runs.reduce((n,t)=>n+t.gestures,0),25114);
+  assert.deepEqual(x.runs.map(t=>t.won),[40,40,29,29,40,40,40,40,40,29]);
+  for(const [a,b]of ['de','dh','eh','fg','hi','hj','hk','hl']){
+    const p=pair(a,b);
+    assert.deepEqual([p.physical,p.decisions],[[],[]]);
+    if(b!=='i')assert.deepEqual(p.questions,[]);
+  }
+  assert.deepEqual(pair('g','h').changes.map(t=>[t.code,t.delta,t.first]),
+    [['DIM6',8,1],['SS06',1,34],['SS07',2,1],['SS09',0,2],['SS18',0,42]]);
+  assert.deepEqual(pair('h','m').changes.map(t=>[t.code,t.delta,t.first]),
+    [['DIM6',-8,2],['SS06',-1,35],['SS07',-2,3],['SS09',0,2]]);
+  const [a,b,c]=record('i','SS09').answered.filter(t=>t.at>=17&&t.at<=19);
+  assert.deepEqual([a.answer.status,b.answer.status,c.answer.status],['narrowed','consistent','consistent']);
+  assert.deepEqual([a.prior.same,b.prior.same,c.prior.chosen],[true,true,false]);
+  assert.deepEqual([c.prior.proposed,c.prior.incumbent],[{d:2},{d:3}]);
+  assert.equal(record('i','SS09').won,0);
+});
+
+test('U683: measured evidence survives a peer decision and changes one continuation in deprivation',()=>{
+  const x=archive('U683n');
+  assert.equal(x.source,'33c699e5fc2ad7497a209a8f06741dcddff9df85');
+  const run=k=>x.runs.find(t=>t.tag==='U683'+k);
+  const record=(j,id)=>run(j).records.find(t=>t.code===id);
+  const pair=(a,b)=>x.pairs.find(t=>t.left==='U683'+a&&t.right==='U683'+b);
+  assert.equal(x.runs.reduce((n,t)=>n+t.gestures,0),15456);
+  assert.deepEqual(x.runs.map(t=>t.won),[40,41,40,41,41,41]);
+  assert.deepEqual(pair('b','c').changes.map(t=>[t.code,t.delta,t.first]),[['SS09',1,19]]);
+  for(const [a,b]of ['bd','ce','cf','cg','fg']){
+    const p=pair(a,b);
+    assert.deepEqual([p.physical,p.decisions],[[],[]]);
+  }
+  assert.deepEqual(pair('f','g').questions,[]);
+  const receipts=k=>run(k).records.flatMap(t=>t.answered).filter(t=>t.prior?.peerForecast);
+  for(const [k,n,retained] of [['c',32,32],['d',32,0],['e',1215,1182]]){
+    const list=receipts(k);
+    assert.equal(list.length,n);
+    assert.equal(list.filter(t=>t.answer?.peerReceipt?.retained).length,retained);
+  }
+  for(const k of ['c','d']){
+    const r=record(k,'SS09'),active=k==='c';
+    const [a,b,c]=r.answered.filter(t=>t.at>=17&&t.at<=19);
+    assert.deepEqual(a.prior.peerForecast,{predicted:1,possible:6,any:false});
+    assert.deepEqual([a.answer.prior,a.answer.left,a.answer.peerReceipt],[6,1,{confirmed:true,retained:active}]);
+    assert.deepEqual([a.prior.same,a.prior.chosen,b.prior.same,b.prior.eligible],[true,false,true,active]);
+    assert.deepEqual([c.prior.proposed,c.prior.incumbent,c.prior.length,c.prior.chosen],
+      [{d:2},{d:3},41,active]);
+    assert.deepEqual(r.reached,active?[58]:[]);
+  }
+});
