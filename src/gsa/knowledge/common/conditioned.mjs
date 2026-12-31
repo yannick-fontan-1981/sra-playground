@@ -5,7 +5,7 @@ import {assembleInquiry} from './inquiry.mjs';
 import {availability} from './availability.mjs';
 
 export function createInquiry({roles={},access={},...settings}={}){
-  record(roles,[],['mode','minimum','flat']);
+  record(roles,[],['mode','minimum','flat','preserve']);
   if(settings.resources)throw Error('External evidence is not an input');
   record(access,[],['anticipate','temporary','group','infer','reopen','monitor','parts','selective','feasible','regions']);
   const options={anticipate:false,temporary:false,group:true,infer:true,reopen:true,monitor:false,parts:true,selective:false,feasible:false,regions:false,...access};

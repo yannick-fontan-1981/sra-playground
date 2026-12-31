@@ -1,5 +1,6 @@
 // Episode-local experience. A move and a credit are different public
 // outcomes. A credit without pixels cannot establish a displacement.
+import {recognizeAgain} from './recognize-again.mjs';
 import {layouts} from '../../factors/lattice.mjs';
 import {shapeOf} from '../../factors/site-roles.mjs';
 import {vector} from '../../factors/scene.mjs';
@@ -50,13 +51,13 @@ const link=(shape,pattern)=>canonical([shape,pattern]);
 
 // A projector is summoned by a missing role in the current scene.
 // Neither the observations nor this query contain the preferred control.
-export function roleHistory({mode='passive',minimum=2,direct=false,flat=false}={}){
-  if(!['passive','withheld','bearer','receiver','both','forget'].includes(mode)||
+export function roleHistory({mode='passive',minimum=2,direct=false,flat=false,preserve='request'}={}){
+  if(!['request','earlier','visible'].includes(preserve)||!['passive','withheld','bearer','receiver','both','forget'].includes(mode)||
     !Number.isSafeInteger(minimum)||minimum<1||minimum>32||typeof flat!=='boolean')throw Error('Invalid historical rights');
   const registry=direct?undefined:buildLineage(contracts);
   let memory=createAssociations();
   const moves=new Map();
-  let episode=0,latest;
+  let episode=0,latest,retained;
   const carried=()=>[...moves.values()].filter(t=>t.episodes.size>=minimum);
   function facts(){
     return {bearers:[...moves.values()].map(t=>({pattern:t.pattern,shape:t.shape,episodes:[...t.episodes]})),
@@ -67,7 +68,7 @@ export function roleHistory({mode='passive',minimum=2,direct=false,flat=false}={
       episode++;
       if(mode==='forget'){memory=createAssociations();moves.clear()}
     }
-    latest=undefined;
+    latest=retained=undefined;
   }
   function before(state,command,forecasts,cost){
     if(!command.p)return;
@@ -148,10 +149,22 @@ export function roleHistory({mode='passive',minimum=2,direct=false,flat=false}={
     latest.admitted=allowed;
     return chosen.map(t=>claim('receiver',allowed)?{...t.h,goals:t.goals}:t.h);
   }
+  // If a projected operation is lost, retain separate evidence of its
+  // endpoint only if that evidence can be located in the present world.
+  function reconsider(scene,cost){
+    if(preserve==='request'||latest?.offered.includes('receiver'))return;
+    const evidence=memory.exportFacts(minimum);
+    if(!evidence.length||mode!=='both'&&mode!=='receiver')return;
+    const r=recognizeAgain(evidence,layouts(scene),cost);
+    if(r.status!=='present')return r;
+    retained=r[preserve];
+    return {...r,preserve};
+  }
   function release(){
+    if(retained)return [structuredClone(retained)];
     if(!latest?.offered.includes('receiver'))return [];
     return memory.exportFacts(minimum).filter(t=>t.pattern===latest.receiver);
   }
-  return {before,after,reset,consult,facts,release,
-    query:()=>latest&&structuredClone(latest),prepare:()=>{latest=undefined}};
+  return {before,after,reset,consult,facts,release,reconsider,
+    query:()=>latest&&structuredClone(latest),prepare:()=>{latest=retained=undefined}};
 }

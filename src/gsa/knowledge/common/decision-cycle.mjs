@@ -126,11 +126,12 @@ export function decisionCycle(settings,project,capture,extensions){
       if(lack)command=undefined;
     }
     const forecasts=receipts.map(t=>t.view);
+    const recognition=!command&&roles?.reconsider&&timed('revision',()=>roles.reconsider(state.scene,cost));
     const proof=timed('record',()=>{
       evidence(book,requests,offers,decision,command,lack,forecasts);
       return immutable(copy({
         scope,at:clock,remaining:input.remaining,inputs:facts.map(x=>x.relation),missing:state.missing,
-        ...roles?.query()&&{roles:roles.query()},
+        ...roles?.query()&&{roles:roles.query()},...recognition&&{recognition},
         unknown,requests:demands(book,requests),eligible,plans:offers.length,
         candidates:offers.map((p,i)=>({index:i,first:p.steps[0],under:p.scope,span:p.shared??p.earliest,
           length:p.steps.length,measure:p.info,continued:!!p.revalidated})),

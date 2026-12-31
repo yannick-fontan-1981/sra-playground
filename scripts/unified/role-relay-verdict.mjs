@@ -61,13 +61,26 @@ export function verify(r,{actor,allow},k,h,seal){
   assert.equal(claims.prior.length,64);
   assert.deepEqual(claims.asked,last.roles?.question??null);
   assert.deepEqual(claims.offered,last.roles?.offered??[]);
-  assert.equal(held.length,Number(claims.offered.includes('receiver')));
+  assert.deepEqual(claims.recognition,last.recognition);
+  const present=last.recognition?.status==='present';
+  if(present){
+    const u=last.recognition;
+    assert(!claims.offered.includes('receiver'));
+    assert(['earlier','visible'].includes(u.preserve));
+    assert.deepEqual(held,[u[u.preserve]]);
+    assert.equal(u.earlier.pattern,u.visible.pattern);
+    for(const t of [u.earlier,u.visible])assert.deepEqual(t,acceptToken(t));
+    assert.deepEqual(u.contrast,{base:u.visible.base!==u.earlier.base,
+      channels:u.visible.inks.flatMap((k,i)=>k===u.earlier.inks[i]?[]:[i])});
+  }
+  assert.equal(held.length,Number(present||claims.offered.includes('receiver')));
   for(const v of held){
     assert.deepEqual(acceptToken(v),v);
-    assert.equal(v.pattern,last.roles.receiver);
+    assert.equal(v.pattern,present?last.recognition.earlier.pattern:last.roles.receiver);
     const earlier=k.events.filter(t=>t.review?.credit&&t.review.induction?.measured==='receiver'&&
       t.review.induction.identity===v.pattern);
     assert(new Set(earlier.map(t=>t.proof.scope)).size>=2);
+    if(present)for(const t of earlier)assert.deepEqual(t.applied.prospect.mark,last.recognition.earlier);
   }
   if(!n){
     assert.equal(y.decisions,seal.decisions);

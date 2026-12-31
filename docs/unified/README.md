@@ -21312,3 +21312,7 @@ Attente en C exposé, annuler les pertes par épuisement sans changer une décis
 ### U755b · Résultats du réemploi d'une preuve d'accès
 
 [Contrôles C et natifs](U755-region.md). Les quatre pertes dues au recalcul sont récupérées, cinq avec anticipation, sans perte face au recalcul équivalent. L'anticipation et le réemploi atteignent 78/160 sur les deux apparences contre 74 sans réemploi, 76 au premier choix. L'économie de recherches coûte des vérifications supplémentaires. A+B, K seul 5/40, 35/270, 437 gestes au lieu de 439 par anticipation sur CAVA. Aucun crédit natif supplémentaire.
+
+### U756a · Reconnaître encore la destination après la perte du mobile
+
+Après une abstention du [contrôleur isolé](../../scripts/unified/recognition-trials.mjs), l'association entre une apparence et au moins deux crédits n'est transmissible que si la signature est de nouveau localisée sans rival. Garder séparés les attributs actuels et ceux du succès. Aucune transmission d'action et aucune influence sur la décision de K. Contrôles sur 40 ouvertures, six conditions. Essai préalable CAVA, trois crédits en 40 gestes. Le souvenir des attributs change le 49ᵉ geste du parcours avec relais, sans crédit supplémentaire. Vérifier cette limite en comparant les deux contenus, chacun lu ou privé de lecture, à solde égal.

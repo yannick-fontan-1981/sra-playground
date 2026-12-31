@@ -27,12 +27,17 @@ export function snapshot(){
       const {proof}=k.trace();
       assert(proof.lack&&!proof.command);
       assert(held.length<=1);
-      if(held.length){
+      if(proof.recognition?.status==='present'){
+        const r=proof.recognition;
+        assert.deepEqual(held,[r[r.preserve]]);
+        assert.equal(r.earlier.pattern,r.visible.pattern);
+      }else if(held.length){
         assert(proof.roles?.offered.includes('receiver'));
         assert.equal(proof.roles.receiver,held[0].pattern);
         assert(proof.roles.question.missing.receiver&&proof.roles.question.support.receiver);
       }
-      claims={prior:digest(k.retention()),asked:proof.roles?.question??null,offered:proof.roles?.offered??[]};
+      claims={prior:digest(k.retention()),asked:proof.roles?.question??null,offered:proof.roles?.offered??[],
+        ...proof.recognition&&{recognition:proof.recognition}};
     },
     release:()=>held,claims:()=>claims
   };
