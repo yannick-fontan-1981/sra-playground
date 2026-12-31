@@ -66,6 +66,13 @@ Ce relevé nomme les lacunes et situe les interventions. Une question peut recou
 - **Distinguer une image d’un participant.** Deux formes semblables peuvent représenter un même rôle. Le matériau au-dessous de la forme peut démentir l’assimilation à un acteur. U673 étend la correction à des présentations de SS07 et SS09. Le seul argument de forme ne suffit pas.
 - **Remettre en cause une affectation permanente.** U674 généralise l’usage d’un passage déjà établi. Le calcul des points d’articulation indique où tester un report de l’appui. Le rayon puis le mouvement observés permettent d’envisager l’opération. Pour une attribution positive, la nouvelle réalisation doit être utilisée par un projet, et le retrait doit changer le résultat. Choisir le premier participant restant produit pourtant le même résultat dans le corpus. La valeur propre du choix de porteur y reste ouverte.
 
+### U675–U684 · Associer les effets et réviser leur domaine
+
+- **Durée et sélectivité.** Une estimation peut sauver une nouvelle enquête et en évincer une autre. U677 et U681 séparent le coût d’approche et les engagements restants. L’anticipation améliore un préfixe d’essai sur SS06 sans ajouter un niveau depuis les dix premières images. Les retraits qui font perdre un essai doivent rester visibles.
+- **Récepteurs et rôles.** U682 distingue l’état d’une porte de la lisibilité du témoin. La propriété est réévaluée après le départ du participant. La nécessité d’un moyen naît d’une arrivée inaccessible et les contacts envisagés en répartissent les rôles. Poussée et traction ensemble ouvrent une possibilité absente des essais faits séparément.
+- **Observation et droit d’agir.** U676, U680 et U683 comparent adhésion à une proposition, validation du début d’un trajet et lecture nouvelle après un accord. Une commande commune peut modifier les hypothèses sans donner le droit de reprendre le projet.
+- **Effet par participant.** U684 lie une forme à une cavité, sans grille ni accès à la signification d’une commande. L’effet commun devient une hypothèse réfutable. Une différence simultanée amène à composer des vecteurs distincts sous la même commande. L’exclusion d’une loi sur la base d’un refus unique reste trop forte. Des marques concurrentes peuvent en outre saturer les moyens d’observation avant tout choix. Réserve synthétique seule.
+
 ### Provenance
 
 [Atlas AC9c](../knowledge/atlas/AC9c.md), [AC10a](../knowledge/atlas/AC10a.md), [AC11a](../knowledge/atlas/AC11a.md). Pour les études U, les gels, les contrôles et les preuves sont inscrits dans le [registre des expériences](README.md). L'inventaire n'introduit aucun changement dans le pilote ou dans le nombre de formes.

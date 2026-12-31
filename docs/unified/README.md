@@ -19998,3 +19998,28 @@ Les dépenses du lecteur passent de 3 763 360 à 3 708 329 développemen
 Sur un exemple construit, la première mesure est (+6, −1) sur les deux abscisses. La seconde donne (+1, +6). La première commande seule ne permet pas de satisfaire les deux obligations. Après les deux observations, il manque (+19, +3), réalisable par trois occurrences de la première puis une de la seconde. Cette suite est construite dans le lecteur. Elle résiste au remplacement des deux premières commandes par des gestes d’un tiers en ordre inverse. Le calcul direct reproduit la suite. Le retrait de la distinction par participant, du calcul à plusieurs pas ou de la révision empêche la troisième commande. Un contour absent en raison d’une superposition demande une nouvelle mesure. Un mobile partiellement caché n’est reconstitué qu’avec un seul placement compatible, sa disparition complète produit une abstention.
 
 **Mise au point synthétique.** 18/24, 17 au minimum de gestes, contre 0 pour le lecteur antérieur. Dans les six autres situations l’examinateur localise une expérience qui a détruit l’accessibilité dans le budget restant. Les modèles de contour, de réponse aux commandes et de translation, la priorité donnée à la lecture conventionnelle, la première expérience entre options encore équivalentes et l’opérateur de recherche sont fournis. Les acteurs, le but présumé, les lois, le choix de poursuivre ou d’essayer et les trajectoires sont calculés pendant l’épisode. Aucun gain natif avancé.
+
+### U684b · Réserve synthétique, 80/144 avec les opérations apprises en jeu
+
+[Gel U684a](https://github.com/yannick-fontan-1981/sra-playground/commit/ebf85a43d013d58f33f1343f3884304ba6df1743) · [Générateur et examinateur](../../scripts/unified/latent-commands.mjs) · [Matrice et prévisions du témoin positif](evidence/U684b-effects.json.gz) · [Contrôles](../../tests/unified/latent-commands.test.mjs). Réserve déterminée après gel, graine 3958921795, protocole U649. 144 situations finies du générateur construit pour ce test, 10 conditions et 3 693 commandes rejouées. Elles partagent le principe de génération du développement. Aucune nouvelle admission native.
+
+| Lecture | Réussites | Gestes | Développements | Transitions | Arrêts avec solution par des commandes déjà mesurées |
+|---|---:|---:|---:|---:|---:|
+| Historique | 0 | 0 | 0 | 0 | 0 |
+| Effet commun obligatoire | 57 | 514 | 1 299 | 2 443 | 17 |
+| Dynamique fixe | 0 | 324 | 0 | 0 | 65 |
+| Projection à un pas | 7 | 329 | 734 | 474 | 58 |
+| Sans révision | 0 | 324 | 0 | 0 | 65 |
+| Sans perception des cavités | 0 | 0 | 0 | 0 | 0 |
+| Contours et mobiles intégralement visibles | 21 | 486 | 2 197 | 4 027 | 55 |
+| Mobiles intégralement visibles | 48 | 534 | 2 409 | 4 466 | 29 |
+| Interprétation complète | **80** | 591 | 2 456 | 4 615 | 0 |
+| Direct à hypothèses égales | 80 | 591 | 2 456 | 4 615 | 0 |
+
+L’examinateur énumère les suites accessibles à chaque préfixe avec les lois réelles, d’abord avec toutes les commandes, puis seulement avec celles ayant déjà provoqué un déplacement. **49 réussites au minimum de gestes.** Effet commun réel, 41/72 dans les deux conditions. Effets individuels permis dans le générateur, 16/72 avec hypothèse commune et 39/72 avec décomposition, soit 23 gains sans perte. Cette seconde strate comprend aussi des situations à un seul mobile. Le calcul direct retrouve toutes les commandes, les révisions enregistrées et les budgets. Cinq formes, aucune nouvelle fiche. La liaison des formes, la représentation de l’effet et l’inversion du recouvrement sont programmées. Rien n’établit que l’organisation du catalogue soit indispensable.
+
+**Situation 2, coordonnées publiques.** Trois formes de contours différents suggèrent trois occupations. Rien ne relie encore les commandes à ces participants. Les deux déplacements verticaux mesurés ou reconstitués partiellement sont (−5, +3, −1) et (−5, 0, +3). Au troisième choix, la loi unique n’a plus de commande compatible. Les effets par participant produisent la suite 1, 2, 2, 2 en dix développements et 18 transitions. Les quatre étapes réussissent. Cette trajectoire de six gestes est minimale.
+
+**Limites.** Les 36 abstentions à l’ouverture coïncident exactement avec les situations comportant plus de huit commandes visuelles candidates. Le motif enregistré est trop général. Les autres 28 pertes suivent une expérience qui supprime la dernière solution dans le budget restant, 18 au premier choix, neuf sur une marque sans effet. Aucun droit de retour fourni. Les trois prévisions de suite incorrectes sur 315 concernent le même épisode 47. Au cinquième geste, le déplacement commun est refusé. La loi est abandonnée partout. Une autre suite de deux commandes déjà éprouvées reste pourtant viable. Au sixième, le choix d’un autre contrôle rend le problème insoluble dans le temps restant. Tester une restriction locale de la loi et regrouper les commandes indistinguables avant de dépasser le plafond. Réserver une nouvelle série pour vérifier ces transformations.
+
+**Coût du lecteur.** Sur 655 consultations, médiane, P95 et maximum en ms. Total 4,62 / 17,34 / 80,25. Capteurs 3,72 / 15,73 / 79,36. Catalogue 0,32 / 1,15 / 17,45. Projection 0,017 / 0,036 / 3,95. Recherche 0,027 / 0,206 / 3,01. Aucun arbitrage entre lecteurs. CPU cumulé 3,763 s contre 3,721 pour le direct, sous charge. Processus entier 369 308 Kio au pic, maximum 10 branches sur 32. Tests de l’atlas 215/215 puis 3 contrôles de réserve. Reproduction au gel par `node scripts/unified/latent-commands.mjs reserved SORTIE.json.gz ebf85a43d013d58f33f1343f3884304ba6df1743`.
