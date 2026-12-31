@@ -88,19 +88,39 @@ export function layeredEvidence(m, at, expected, attached) {
   };
 }
 
+// The same investigation may carry two conclusions: a missing
+// capacity and a way to reach the experiment that could expose it.
+// Keep the individual conclusion local to its consumer. In particular,
+// do not extract arbitrary nested numbers or transfer a certificate
+// across subjects just because its target is still a goal.
+export function attachedShortfall(support,subject){
+  const deficit=support?.shortage;
+  if(!deficit||!subject||!Number.isSafeInteger(deficit.from)||deficit.from<0||
+    support.from!==deficit.from||!Number.isSafeInteger(deficit.to)||deficit.to<0||
+    !Number.isSafeInteger(deficit.available)||deficit.available<0||
+    !Number.isSafeInteger(deficit.required)||deficit.required<=deficit.available||
+    typeof deficit.premise!=='string'||!deficit.premise.trim()||
+    !Array.isArray(support.alternatives)||!support.alternatives.includes(subject.i)||
+    !Array.isArray(support.consumers)||!subject.sites?.length||
+    support.consumers.length!==subject.sites.length||
+    new Set(support.consumers).size!==support.consumers.length||
+    !subject.sites.every(i=>support.consumers.includes(i)))return;
+  return deficit;
+}
+
 // A forecast about a switch is not yet a reason to interrupt someone
 // else's project. Attach the obstruction using the learner's existing
 // calculations, scoped to this observation. Capacity is a lower bound
 // under the stated laws. It does not say what the experiment will reveal.
-export function reasonToTest(plan, goal, open) {
+export function reasonToTest(plan, goal, open, bindShortfall=false) {
   if (plan?.intent !== 'expose' || !goal?.missing?.length || !plan.readout?.length) return;
-  const shortage = plan.support;
   const doors = plan.phases;
   const bindings = [];
   for (const question of plan.readout) {
     const subject = open.find(t => t.i === question.index && t.from === question.from &&
       t.sites.length === question.sites.length && t.sites.every(s => question.sites.includes(s)));
     if (!subject || !plan.conditions?.includes(subject.i) || question.from === question.to) continue;
+    const shortage=(bindShortfall&&attachedShortfall(plan.support,subject))||plan.support;
     if (shortage && Number.isSafeInteger(shortage.available) && shortage.available >= 0 &&
         Number.isSafeInteger(shortage.required) && shortage.required > shortage.available &&
         goal.missing.includes(shortage.to) && subject.receivers?.length === 0 &&

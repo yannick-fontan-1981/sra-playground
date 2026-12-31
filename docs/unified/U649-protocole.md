@@ -121,3 +121,13 @@ Deux modifications croisées sur la référence U668, sous les mêmes plafonds. 
 Les règles de révision, les attributs de coût et les prédicats d’inversion restent fournis par le code. Le modèle détermine les lieux, la demande, les appuis, l’ordre effectif des actes, les vérifications et la révision des hypothèses. Les deux seuils expérimentaux restent désactivés par défaut. Les dix noms et les rangs de départ ne sont utilisés que par l’examinateur.
 
 Tests `node --test tests/knowledge/atlas/landing-region.test.mjs`, puis protocole U668 avec `waves.region.series` et `waves.region.general` et agrégation `reconstruction-series.mjs region`. Le pilote, le témoin masqué, le jury et ses exclusions restent intacts.
+
+### U671 · Conserver la justification d’une enquête dans une explication composée
+
+Dans la privation de U667 le lecteur récent propose le même premier essai que l’ancien sur une admission. L’arbitre le repousse. Le lecteur vient pourtant de calculer un coût minimal supérieur à son stock. Il a joint à son explication un plan pour atteindre le lieu d’expérience. Le consommateur ne reçoit plus le motif initial à l’emplacement qu’il interrogeait.
+
+Tester indépendamment la liaison de cette prémisse et l’élargissement U668–U670. Conserver le même arbitre, ses gardes de protection, les commandes possibles et les mêmes plafonds. Une preuve composée doit identifier le même point de départ et la même expérience ouverte. Vérifier les consommateurs, la direction du changement, le manque effectif de ressource, le rattachement à une destination encore ouverte et les prédictions antérieures à l’action. Interdire l’emprunt du prix d’une autre demande. Le modèle transmet toujours un besoin expérimental, sans certitude quant à l’effet final.
+
+Sur les seules dix admissions, rejouer dans le même gel les quatre combinaisons après la privation de U644. Comparer avec l’ancien lecteur, le témoin de calcul direct, le relevé sans influence sur les choix, la lecture sans intervention et le relais. Contrôler séparément le pilote intact dans les conditions de `trials.deploy`. Comparer l’empreinte des gestes, des décisions et des questions du pilote intact avec et sans observateur. Signaler séparément l’avantage sur l’ancien lecteur, l’avantage sur le témoin privé, les pertes, l’incidence de la méthode sur le lecteur seul et l’incidence de la transmission sur la sélection par le pilote. Aucune validation indépendante par ces rejeux.
+
+Reproduction par `scripts/unified/panel.mjs` et `scripts/unified/replay.mjs` avec les mêmes conditions U667, puis `scripts/unified/model-comparison.mjs` avec `linkage` ou `deploy`. Tests de dissociation dans `tests/unified/model-shortfall.test.mjs`. Les nouvelles politiques sont optatives.

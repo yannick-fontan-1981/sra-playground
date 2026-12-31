@@ -529,7 +529,14 @@ const overlays={
   factoredmodelmeansforgetful:['factoredmodelmeanswatch',{forgetModel:true}],
   factoredmodelmeansforget:['factoredmodelmeans',{forgetModel:true}],
   factoredmodelmeansfixed:['factoredmodelmeans',{rigidModel:true}],
-  factoredmodelmeansrelations:['factoredmodelmeans',{relinkMeans:true}]
+  factoredmodelmeansrelations:['factoredmodelmeans',{relinkMeans:true}],
+  factoredmodelbound:['factoredmodelmeans',{bindShortfall:true}],
+  factoredmodelregion:['factoredmodelmeans',{reviseArrival:true}],
+  factoredmodelregionbound:['factoredmodelregion',{bindShortfall:true}],
+  factoredmodelregionrecorded:['factoredmodelregionbound',{recordModel:true}],
+  factoredmodelregioncomputed:['factoredmodelregionbound',{directModel:true}],
+  factoredmodelregionwatch:['factoredmodelmeanswatch',{reviseArrival:true,bindShortfall:true}],
+  factoredmodelregionrelay:['factoredmodelregionwatch',{actModel:true,silentRelay:true}]
 };
 export const checkpointNames=Object.freeze([...checkpoints,'factoredselfaudit','factoredreadability',...Object.keys(overlays)]);
 export function edition(name){

@@ -38,6 +38,9 @@ export function publicPolicy(options){
   return {...modelPolicy,...mode,direct:!!options.directModel,
     groundInquiry:!!options.groundInquiry,publishInquiry:!!options.explainProbe,
     ...(options.constructMeans&&constructivePolicy),
+    ...(options.bindShortfall&&{bindShortfall:true}),
+    ...(options.reviseArrival&&{reconsiderPopulation:true,repriceAccess:true,
+      deferDefect:true,extendArrival:true,afterExhaustion:true}),
     ...(options.relinkMeans&&{relateFrames:true,relateReadings:true}),
     ...(options.rigidModel&&{fixedDynamics:true})};
 }

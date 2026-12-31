@@ -101,6 +101,7 @@ const booleanOptions = [
   'conserveEffort',
   'publishInquiry',
   'groundInquiry',
+  'bindShortfall',
   'exploreRoles',
   'weighDoubt',
   'examineBindings',
@@ -777,7 +778,7 @@ export function createLearner(options = {}) {
     const expected = measured('projection',()=>anticipate(m, f, open));
     const { preview, terminal } = expected;
     if (settings.groundInquiry && plan.intent === 'expose')
-      plan.obstruction = reasonToTest(plan, focus, open);
+      plan.obstruction = reasonToTest(plan, focus, open,settings.bindShortfall);
     const selection=settings.reviseControl&&op<0&&remaining>1&&
       transferTrial(m,roleCells??m.g.cells,op,goal,plan,ledger,testedRoles,budget,limit,settings.unclaimedControl);
     const inquiryKind = plan.intent === 'contrast' ? 'dedicated' : preview.shared ? 'none' : 'on-path';

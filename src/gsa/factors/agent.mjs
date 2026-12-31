@@ -423,6 +423,8 @@ export function configuration(policy){
     exploreEffect:!!checkpoint.exploreEffect&&!cut.includes('exploreeffect'),
     singleEffect:!!checkpoint.singleEffect&&!cut.includes('singleeffect'),
     constructMeans:!!checkpoint.constructMeans&&!cut.includes('constructmeans'),
+    ...(checkpoint.bindShortfall&&!cut.includes('bindshortfall')&&{bindShortfall:true}),
+    ...(checkpoint.reviseArrival&&!cut.includes('revisearrival')&&{reviseArrival:true}),
     silentRelay:!!checkpoint.silentRelay&&!cut.includes('silentrelay'),
     forgetModel:!!checkpoint.forgetModel&&!cut.includes('forgetmodel'),
     rigidModel:!!checkpoint.rigidModel&&!cut.includes('rigidmodel'),

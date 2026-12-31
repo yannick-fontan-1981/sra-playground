@@ -10,6 +10,27 @@ import {cohort,pairing} from './coupling-comparison.mjs';
 import {modelCounts} from '../../src/gsa/factors/model-advisor.mjs';
 
 export const trials={
+  linkage:{
+    U671b:'modelmeanswithoutnominationrelative',
+    U671c:'modelboundwithoutnominationrelative',
+    U671d:'modelregionwithoutnominationrelative',
+    U671e:'modelregionboundwithoutnominationrelative',
+    U671f:'modelregioncomputedwithoutnominationrelative',
+    U671g:'modelregionrecordedwithoutnominationrelative',
+    U671h:'modelgroundswithoutnominationrelative',
+    U671i:'modelregionwatchwithoutnominationrelative',
+    U671j:'modelregionrelaywithoutnominationrelative'
+  },
+  deploy:{
+    U671k:'contactstakes',
+    U671l:'modelregionwatch',
+    U671m:'modelmeans',
+    U671n:'modelregionrelay',
+    U671o:'modelregionbound',
+    U671p:'modelregioncomputed',
+    U671q:'modelregionrecorded',
+    U671r:'modelbound'
+  },
   observation:{
     U667b:'contactstakes',
     U667c:'modelobserver',
