@@ -230,7 +230,7 @@ export function layeredWorld(p, q) {
 // A small adjacent pair outside the inferred support can be a diagram
 // for a relation between the carrier and the object. Horizontal orientation
 // is an unverified reading convention. It never identifies a scene.
-export function illustrated(g, scene, ledger) {
+export function illustrated(g, scene, ledger, axial=false) {
   const patch = scene.objects.filter(
     (t) =>
       t.a === t.b &&
@@ -260,18 +260,20 @@ export function illustrated(g, scene, ledger) {
       { 'world.geometry.ray#source': source, 'world.geometry.ray#target': target },
       'illustrated-contact'
     ).value;
-    if (!axis || axis[1]) return;
+    if (!axis || (axis[1]&&!axial)) return;
     const u = patch.find((t) => t.p === source),
       v = patch.find((t) => t.p === target);
-    const x = Math.min(u.x, v.x),
-      z = Math.max(u.r, v.r);
+    const vertical=!!axis[1];
+    const a=vertical?Math.min(u.y,v.y):Math.min(u.x,v.x);
+    const b=vertical?Math.max(u.s,v.s):Math.max(u.r,v.r);
     const possible = [];
     for (const sign of [-1, 1]) {
-      const side = sign > 0 ? u.s : u.y;
+      const side = vertical?(sign>0?u.r:u.x):(sign>0?u.s:u.y);
       const band = [];
       for (let d = 1; d <= u.a; d++) {
-        const line = scene.rows[side + sign * d]?.slice(x, z + 1);
-        if (!line?.length || !line.every((c) => c === line[0])) break;
+        const offset=side+sign*d;
+        const line=vertical?scene.rows.slice(a,b+1).map(r=>r[offset]):scene.rows[offset]?.slice(a,b+1);
+        if (!line?.length || (vertical&&(line.length!==b-a+1||line[0]==null)) || !line.every((c) => c === line[0])) break;
         band.push(line[0]);
       }
       if (band.length !== u.a || !band.includes(g.grounds[i])) continue;
@@ -288,7 +290,7 @@ export function illustrated(g, scene, ledger) {
       source,
       target,
       axis,
-      contact: axis[0],
+      contact: axis[0]||axis[1],
       support: possible.length === 1 ? possible[0] : undefined
     };
   });

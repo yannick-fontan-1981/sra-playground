@@ -104,6 +104,12 @@ const booleanOptions = [
   'reviewProject',
   'combineQuestions',
   'forgetSchedule',
+  'axisBands',
+  'reverseContact',
+  'swapAfterFailure',
+  'extendFailure',
+  'localContact',
+  'freeSupport',
   'jointReads',
   'singleReading',
   'noPosition',
@@ -118,6 +124,11 @@ const knownParents = new Set(atlas.parents.classes.map((c) => c.id));
 export function createLearner(options = {}) {
   record(options, [], ['withdraw', 'without', 'limit', 'contactSearch', 'detach', ...booleanOptions]);
   const settings = structuredClone(options);
+  if ([settings.reverseContact,settings.swapAfterFailure,settings.extendFailure].filter(Boolean).length>1)
+    throw Error('Choose one layer transformation');
+  if ((settings.swapAfterFailure||settings.extendFailure)&&!settings.silhouettes)
+    throw Error('Missing layer model');
+  if ((settings.localContact||settings.freeSupport)&&!settings.reverseContact)throw Error('Missing effect reconstruction');
   if (settings.jointReads&&!settings.combineQuestions)throw Error('Missing optional measurements');
   if (settings.reviewProject && !(settings.exploreRoles&&settings.examineBindings&&settings.publishInquiry))
     throw Error('A membership review requires rival readings and published projections');
@@ -142,6 +153,8 @@ export function createLearner(options = {}) {
   if (
     !settings.silhouettes &&
     [
+      'axisBands',
+      'reverseContact',
       'noConfirmContact',
       'noBands',
       'uniformPush',
@@ -803,6 +816,7 @@ export function createLearner(options = {}) {
       ...(settings.effectAccess && {effects}),
       ...(layer
         ? { layered: true, laws: layer.rules.laws, revisions: layer.changes,
+          ...(layer.orientation&&{orientation:layer.orientation}),
           ...(settings.functional && { attempt: layer.attempt }) }
         : { laws: m?.live.map((row, i) => row.map((r) => m.candidates[i].indexOf(r))) }),
       refuted: [...refuted],

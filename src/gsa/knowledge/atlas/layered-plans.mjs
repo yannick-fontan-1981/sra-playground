@@ -4,6 +4,7 @@ import { pairedSurface, layeredWorld, illustrated } from './insignia.mjs';
 import { obligations, routeTasks, stamp } from './pledges.mjs';
 import { reconstruct } from './conditional-projects.mjs';
 import { discover } from './function-projects.mjs';
+import { contactFrame } from './backward-supply.mjs';
 import { bindVisits, forecastVisits } from './function-duration.mjs';
 import { jointPath, sustainedPath } from './leases.mjs';
 import { finance } from './opportunities.mjs';
@@ -16,7 +17,7 @@ export function combineLayers(scene, menu, q, acquire, settings) {
   if (!p) return;
   const g = layeredWorld(p, q);
   if (!g) return;
-  const signs = illustrated(g, scene, q);
+  const signs = illustrated(g, scene, q,settings.axisBands);
   const supports = signs.map((t) => (settings.noBands ? undefined : t?.support));
   const laws = signs.map((t) => (settings.uniformPush ? 1 : (t?.contact ?? 1)));
   const rules = { supports, laws, agentOnly: !!settings.agentOnly, cargoOnly: !!settings.cargoOnly };
@@ -116,6 +117,15 @@ export function proposeLayers(m, profile, q, budget, settings, menu, remaining, 
   const continuing = !!m.plan;
   let protocol;
   if (!continuing) {
+    if (settings.reverseContact && !m.examinedContact && !m.learned) {
+      m.examinedContact=true;
+      const result=measure('arbitration',()=>contactFrame(m,q,budget,settings));
+      m.orientation=result;
+      if(result?.proposed){
+        rules.laws=result.proposed.slice();
+        m.live=m.live.map((row,i)=>[rules.laws[i],...row.filter(v=>v!==rules.laws[i])]);
+      }
+    }
     if (!settings.projectFunctions && !settings.globalOnly && !m.changes.some((t) => t.kind === 'borrow') && !rules.cargoOnly) {
       if (settings.functional) {
         const prior = settings.givenRequirements ? obligations(g,s,q,{...settings,requestsOnly:true}) : undefined;
@@ -125,6 +135,23 @@ export function proposeLayers(m, profile, q, budget, settings, menu, remaining, 
     if ((settings.recoverFunctions || settings.projectFunctions) && !protocol)
       protocol={report:{events:[],trace:[]},requests:[],proof:[]};
     m.plan = measure('search', () => build(m, menu, remaining, budget, settings, protocol, q));
+    if (!m.plan && !m.learned && !m.examinedContact && (settings.swapAfterFailure||settings.extendFailure)) {
+      m.examinedContact=true;
+      m.orientation={firstFailed:true,original:{laws:rules.laws.slice()},effort:{...budget}};
+      if(settings.swapAfterFailure){
+        const other=rules.laws.map((v,i)=>m.signs[i]?-v:v);
+        if(other.some((v,i)=>v!==rules.laws[i])){
+          rules.laws=other;
+          m.live=m.live.map((row,i)=>[other[i],...row.filter(v=>v!==other[i])]);
+          m.orientation.proposed=other.slice();
+          // All costs of the first attempt are retained. A second reading
+          // is tried mechanically, without reasoning about what was missing.
+          return proposeLayers(m,profile,q,budget,settings,menu,remaining,turn,measure);
+        }
+      }else{
+        m.plan=measure('search',()=>sustainedPath(g,s,menu,remaining,budget,rules,m.tried));
+      }
+    }
     if (settings.functional) {
       m.residual = undefined;
       m.attempt = protocol?.report;
@@ -164,6 +191,7 @@ export function proposeLayers(m, profile, q, budget, settings, menu, remaining, 
         objects: s.boxes,
         ownership: g.owners,
         signs: m.signs,
+        ...(m.orientation&&{orientation:m.orientation}),
         ties: g.ties
       })
     },

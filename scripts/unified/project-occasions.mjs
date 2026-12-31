@@ -21,11 +21,18 @@ const protect={...passive,reviewProject:true};
 const deliberation={...protect,combineQuestions:true,reopenQuestion:true,confirmedDynamics:true};
 const act={...deliberation,effectAccess:true};
 const joint={...act,jointReads:true};
+const frame={...joint,axisBands:true,reverseContact:true};
 export const policies={
   T0:{},T1:variants.selective,T2:passive,T3:protect,T4:act,T5:{...act,direct:true},
   noTransfer:deliberation,noBundle:{...act,combineQuestions:false},
   noSchedule:{...act,forgetSchedule:true},noRecovery:{...act,reopenQuestion:false},
   U647:variants.effects,U648:variants.deferred,
+  retry:{...joint,axisBands:true,swapAfterFailure:true},
+  longer:{...joint,axisBands:true,extendFailure:true},
+  framedFlat:{...frame,globalOnly:true,functional:false,recoverFunctions:false,sustained:true},
+  frame,directFrame:{...frame,direct:true},axis:{...joint,axisBands:true},
+  reverse:{...joint,reverseContact:true},local:{...frame,localContact:true},
+  permissive:{...frame,freeSupport:true},noStripes:{...frame,noBands:true},
   joint,directJoint:{...joint,direct:true},alone:{...joint,singleReading:true},
   noPosition:{...joint,noPosition:true},noTrace:{...joint,noDisplaced:true},
   noProvision:{...joint,detach:['samePlacement']},
@@ -74,12 +81,13 @@ function countResources(measurements,decisions,reason){
 function diagnostic(p){
   const s=p?.project;
   return s?.role||p?.response||p?.prepared?.windows?.length||s?.pressure||
-    s?.phases?.effect||p?.generated;
+    s?.phases?.effect||p?.generated||p?.world?.orientation;
 }
 function beforeRecord(p,b){
   return {proposed:b.candidate.command,selected:b.selected,issued:b.q?.command,remaining:p.remaining,
     effort:p.effort,goal:p.goals,gap:p.gap,position:p.evidence?.prior,
     project:p.project,prepared:p.prepared,response:p.response,generated:p.generated,
+    ...(p.world?.orientation&&{orientation:p.world.orientation,signs:p.world.signs,preferred:p.preferred}),
     live:p.laws,source:p.source,recourse:p.trajectory?.ops,
     forecast:p.evidence?.alternatives,questions:p.calculations?.map(({source,term,status,used})=>
       ({source,term,status,used}))};
@@ -111,6 +119,7 @@ function compact(row,r){
   const effort=countResources(r.diagnostics,decisions,r.reason);
   return {code,view,seed,opening,hash,won,finished,cost,stopped,cpuUs,elapsedMs,proof,
     heap:process.memoryUsage().heapUsed,peakKiB:process.resourceUsage().maxRSS,
+    ...(r.orientation&&{lastOrientation:r.orientation}),
     remaining:r.budget,counts:effort,stop:r.reason,terms:[...roles].sort(),
     choices:digest(tokens),review:digest(review),traces,steps};
 }
@@ -134,6 +143,7 @@ function runCase(code,key,view,output){
     'once',code,key,view,output],{timeout:600000,stdio:['ignore','pipe','inherit']});
 }
 export function catalog(set) {
+  if(set==='diagrams')return views.map(view=>({code:'DIM6',view}));
   assert(['pair','native','views','rest','extended'].includes(set));
   const codes=['pair','views'].includes(set)?focus:
     set==='rest'?commonPlaces.filter(x=>!focus.includes(x)):commonPlaces;
