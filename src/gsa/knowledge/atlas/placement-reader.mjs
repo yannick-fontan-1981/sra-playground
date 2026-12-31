@@ -153,8 +153,9 @@ export function createPlacementReader(options={}){
     model=holding=rows=last=halt=undefined;
     atStep=0;
   }
-  function consider({frame,menu,remaining}){
-    cost=measure(budget,options);
+  function consider({frame,menu,remaining},shared){
+    if(shared)budget=shared.budget;
+    cost=measure(budget,options,shared);
     atStep++;
     rows=frame;
     const stop=(lack,stats)=>{

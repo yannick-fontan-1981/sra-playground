@@ -302,6 +302,20 @@ function sighting(m,focus,gap,open,menu,remaining,avoid,budget){
 }
 
 export function createLearner(options = {}) {
+  return instantiate(options);
+}
+
+// Opt-in coexistence experiment. The counter is born in this learner,
+// never supplied by the host. A normal learner has no extra interface.
+export function createPooledLearner(options) {
+  if (!options?.conserveEffort || !options.reportEffort)
+    throw Error('A common account must survive restoration');
+  let balance;
+  const reader = instantiate(options, costs => { balance = costs });
+  return Object.freeze({ reader, get balance() { return balance } });
+}
+
+function instantiate(options, attach) {
   record(options, [], ['withdraw', 'without', 'limit', 'contactSearch', 'detach', 'repertoire', 'recordRequests', ...booleanOptions]);
   const settings = structuredClone(options);
   if((settings.unpricedDeposit||settings.localDeposit||settings.fixedStock||settings.observeInvestment)&&!settings.replenish)
@@ -511,6 +525,7 @@ export function createLearner(options = {}) {
     turn = 0;
     testedRoles = new Set();
     if (!settings.conserveEffort || !(change?.host || change?.forget) || !budget) budget = initialEffort();
+    attach?.(budget);
     pending = suggestion = reason = ledger = clock = undefined;
   }
   boundary();
