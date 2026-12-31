@@ -19853,3 +19853,22 @@ Coût de la condition active sur les dix natifs, 608 365 développements, 4 
 [Verdict complet agrégé et rejeu](evidence/U671z-verdict.json). Source `8838857a0f115616bf839a9561d211428f1a134d`, édition `counted-factoredmodelregionbound` gelée avec U671t. **62 jeux terminés et 455 niveaux sur 931**. Chacun des 138 scores est identique à U447z, aucune admission nouvelle. 16 476 gestes dont 30 annulations et sept réinitialisations. La trajectoire entière reste celle de U667z. Aucun échec masqué ouvert.
 
 Sur 16 477 observations, 8 114 absences de lecture et 5 779 limitations de ressources, contre 8 114 et 5 791 précédemment. Les 13 propositions de plus se répartissent en huit accords et cinq divergences protégées supplémentaires. Sur 1 762 propositions, il reste donc 1 432 accords, 328 divergences protégées et deux commandes modifiées, sans crédit immédiat. Le lecteur dépense 3 763 360 développements, 25 534 365 transitions et 1 825 747 vérifications, en hausse sur les trois postes. 5 348 s CPU au total, mesure concurrente. Les contrôles de faisabilité ont un intérêt en développement. Leurs avantages de résolution avec le pilote intact restent à démontrer. L’arbitrage U676 est évalué séparément.
+
+### U678b · Quand conserver un projet après le geste d’un autre raisonnement
+
+[Huit lectures des mêmes 4 231 gestes, prévisions gelées et vérifications natives](evidence/U678b-recovery.json.gz) · [Méthode](U649-protocole.md) · [Examinateur](../../scripts/unified/stream-comparison.mjs). Dix parcours publics et 80 niveaux. Le lecteur retrouve des actions prévues plus tard et cherche à avancer cette action sans changer l’effet du projet. Le test impose aux variantes les commandes déjà arrêtées du pilote. Aucun point attribué au lecteur pour les victoires de ce dernier.
+
+| Condition | Offres | Projets complets étayés | Limites de recherche | Reprises utilisées |
+|---|---:|---:|---:|---:|
+| U671q reproduit | 1 384 | 1 210 | 2 363 | 0 |
+| U677 | 1 393 | 1 214 | 2 221 | 0 |
+| Même état rejoint | 1 393 | 1 214 | 2 221 | 0 |
+| Permutation simulée | 1 383 | 1 205 | 2 231 | 18 |
+| Démonstration locale seule | 1 430 | 1 251 | 2 184 | 11 |
+| Démonstration puis simulation si nécessaire | 1 407 | 1 229 | 2 207 | 28 |
+
+La combinaison utilise 15 démonstrations et 13 permutations, 1 714 040 développements et 11 701 833 transitions, contre 1 729 929 et 11 782 597 pour U677. Le direct équipé des mêmes relations fait les mêmes choix et révisions. Maximum observé de 30 branches. Les limitations peuvent se déplacer vers des moments plus importants.
+
+Sur les 34 décisions différentes de sept épisodes, les 39 suites disponibles ont été rejouées deux fois sans replanifier, préfixe compris, soit 14 328 gestes. Parmi les 27 suites de la combinaison, 13 aboutissent plus lentement que le pilote, 13 finissent sans crédit et une atteint un état terminal sans succès. Deux occasions plus courtes disparaissent. SS03 au geste 288 passe à côté d’une fin en 48 gestes au lieu de 54, SS04 au geste 8 d’une fin en 31 au lieu de 33.
+
+**Contrôle secondaire après ce constat.** Avec la seule indépendance locale, les deux occasions sont conservées. Les 37 nouveaux suffixes comptent 18 fins plus lentes et 19 inachevées. Un autre suffixe passe de 18 à 14 gestes pour une référence de 12. Les 39 vérifications doublées représentent 7 576 gestes. Coût de cette variante sur le flux imposé, 1 744 366 développements et 11 874 803 transitions. Les 37 offres supplémentaires se concentrent sur deux épisodes et ne donnent aucun avantage de durée. La validité du déplacement d’une opération dans une représentation ne suffit pas à établir la validité de ses rôles. Priorité à un test de ces rôles avant de céder le contrôle. Aucun changement du pilote ni du panel.
