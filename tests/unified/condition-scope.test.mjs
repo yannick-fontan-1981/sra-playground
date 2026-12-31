@@ -96,3 +96,29 @@ test('Discovering a reversed condition needs both the contrast and use of the re
   assert.deepEqual(r.events[3].pre.prior.proof.relation,{feature:'elongated',sign:-1,limit:0});
   assert.equal(r.commands,6);
 });
+
+import {witnessedProgress} from '../../src/gsa/knowledge/atlas/opposed-condition.mjs';
+
+test('A financed witness has to refer to the same goal, law and action',()=>{
+  const scenario={points:[{}],reading:{values:[1]}};
+  const goals=[{sample:[0]},{sample:[2]}];
+  const contrast=[{model:13,pass:[0]},{model:6,pass:[2]}];
+  const routes=[{steps:[1,0]},{}];
+  const cases=[{model:6,goal:0,routes},{model:13,goal:1,routes},{model:13,goal:0,routes}];
+  const solve=(possible,i)=>witnessedProgress(scenario,goals,contrast,{cases,possible},i);
+  assert.deepEqual(solve([0,1],0),[]);
+  assert.deepEqual(solve([0,1,2],1),[]);
+  assert.deepEqual(solve([0,1,2],0),[{case:2,model:13,goal:0,before:1,after:0,length:2}]);
+});
+
+test('A disagreement between witnesses redirects the action, a true conjunction survives',()=>{
+  const x=scene('flow','held-2',0),y=scene('record','held-15',0);
+  assert(!x('rival').won);
+  const a=x('common'),b=y('common');
+  assert(a.won&&b.won);
+  assert.equal(a.trajectory,x('context').trajectory);
+  assert.equal(b.trajectory,y('rival').trajectory);
+  assert.equal(b.trajectory,y('commonDirect').trajectory);
+  const candidates=b.events[1].pre.prior.proof.projection.contrast.alternatives;
+  assert.deepEqual(candidates[0].joint.map(t=>t.model),[1,2,3]);
+});

@@ -4,6 +4,25 @@
 import {permits} from './condition-induction.mjs';
 import {featuresAt,distanceTo} from './quantity-links.mjs';
 
+// A case number is not a law. Multiple ends can be attached to one law,
+// and a particular action can preserve only some of their routes.
+// Join on the very same physical law AND the very same end. What this
+// certifies is progress under the alternate outcome and a funded plan
+// under the original forecast. It does not prove the alternate suffix.
+export function witnessedProgress(scene,goals,contrast,proposal,index){
+  const gains=[];
+  const byModel=new Map(contrast.map(t=>[t.model,t]));
+  for(const k of proposal.possible){
+    const {model,goal,routes}=proposal.cases[k];
+    const b=byModel.get(model),steps=routes[index]?.steps;
+    if(!b||!steps?.length)continue;
+    const g=goals[goal],before=distanceTo(g,scene.reading.values);
+    const after=distanceTo(g,b.pass.slice(0,scene.points.length));
+    if(after<before)gains.push({case:k,model,goal,before,after,length:steps.length});
+  }
+  return gains;
+}
+
 export function reverseOpportunity(context,proposal){
   const {relation,scene,models,options,study,goals,remaining}=context;
   if(!relation||study||remaining<2||proposal.lack||proposal.spending||
@@ -29,9 +48,11 @@ export function reverseOpportunity(context,proposal){
     const advances=contrast.filter(t=>goals.some(g=>
       distanceTo(g,t.pass.slice(0,scene.points.length))<distanceTo(g,scene.reading.values)));
     if(!advances.length)continue;
+    const joint=options.joint&&witnessedProgress(scene,goals,contrast,proposal,choices.indexOf(c));
+    if(options.joint&&!joint.length)continue;
     const changes=new Set(contrast.map(t=>t.pass.join(',')));
     risks.push({act:c.act,models:contrast.map(t=>t.model),advances:advances.map(t=>t.model),
-      readings:changes.size,retained:c.viable});
+      ...(joint&&{joint}),readings:changes.size,retained:c.viable});
   }
   if(!risks.length)return proposal;
   risks.sort((a,b)=>b.advances.length-a.advances.length||b.readings-a.readings||

@@ -5,7 +5,7 @@ import {gzipSync} from 'node:zlib';
 import {pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {families,digest} from './pulse-draw.mjs';
-import {revisions,contrasts} from './pulse-subject.mjs';
+import {revisions,contrasts,witnesses} from './pulse-subject.mjs';
 import {attempt,archive,replay} from './pulse-attempt.mjs';
 import {informedPair} from './pulse-limits.mjs';
 import {restore} from './pulse-campaign.mjs';
@@ -77,7 +77,7 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
   if(git('status','--porcelain'))throw Error('Use a clean checkout');
   const source=git('rev-parse','HEAD');
-  const collection=process.argv[3]==='contrast'?contrasts:revisions;
+  const collection=process.argv[3]==='witness'?witnesses:process.argv[3]==='contrast'?contrasts:revisions;
   const data=runRevisions(['transfer',...Object.keys(collection)]);
   if(git('rev-parse','HEAD')!==source)throw Error('Changed revision');
   serialize(data,source,output);
