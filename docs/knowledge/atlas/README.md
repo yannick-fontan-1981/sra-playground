@@ -10,6 +10,8 @@ Le [premier compte rendu](../README.md) suit une compétence du capteur à la d�
 
 **Suite AC10a** · [Du déficit d’appuis à la construction d’une expérience](AC10a.md). Sur SS07, une recherche globale s’épuise après deux gestes. Le modèle qui affecte deux fonctions complémentaires et les révise passe le premier niveau, puis le second. Sur les dix départs, 32 niveaux sur 80 et 20 formes présentes dans les preuves et révisions. Le témoin local doté des mêmes déductions retrouve les 1 535 gestes. [Projet courant facultatif pour l’examinateur](trajectoire.md).
 
+**Suite AC11a** · [Des appuis simultanés et deux erreurs sur le sol sous un but](AC11a.md). Les dix mêmes départs donnent 40 niveaux sur 80, dont huit sur DIM6, et 27 formes présentes dans les preuves. Déduire une réservation et une substitution permet un trajet en 1 617 développements que deux recherches conjointes n’obtiennent pas en 60 000 chacune. Le calcul direct muni du même raisonnement reproduit toutes les décisions. [Prévisions et portée du projet avant le geste](preuves-de-projet.md).
+
 **Filiation AC6** · [Bilan des 226 modèles et des 226 principes](heritage.md) et [table des correspondances](correspondances.md). Les rapprochements avec 210 formes de l’atlas sont contrôlés par 226 comparaisons. Les assemblages proposés et les lacunes restent signalés.
 
 ## 1 · Une même scène, trois objets de connaissance
