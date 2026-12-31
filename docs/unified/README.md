@@ -6,7 +6,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
 
-**Dernière évaluation vérifiée U614z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 28 annulations et 5 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+**Dernière évaluation vérifiée U623z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 29 annulations et 6 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
 | Lot | Preuve acquise | Question encore ouverte |
 |---|---|---|
@@ -17,7 +17,13 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit 3 niveaux sur la première palette. | Sur les 60 [jeux déjà réussis](#developpement-u599), une révision locale modifie 2 trajectoires et économise 17 gestes. [U607z](#evaluation-u607) économise 17 gestes en changeant 5 parcours sur 138, avec 0 niveau gagné et 0 perdu. La variation de temps CPU observée sur une paire ne suffit pas à conclure sur la vitesse. |
 | [6. Extension et coopération](#retrait-u606) | Si le proposant dominant ne peut plus choisir, 6 jeux sur 40 restent terminés, avec 53/270 niveaux. | Sur 10 de ces jeux, la [suppléance à la demande](#sollicitation-u612) donne 23 niveaux sur 80 contre 1 sans elle. Avec tous les raisonnements, les 7 144 commandes des 40 jeux sont inchangées malgré 46 réductions des hypothèses en observant les autres. Le [banc de lecture continue](#continu-u617) reproduit les 1 352 gestes du lecteur isolé. |
 
-**Appels à la modélisation des rôles sur U614z.** 9 562 occasions étaient déjà couvertes. Sur 6 890 demandes, 6 109 sans modèle applicable, 754 avec modèle mais sans proposition, 0 propositions écartées et 27 gestes retenus. 26 de ces gestes ont reçu le retour non terminal attendu. 110 observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.
+**Transfert dans un même jeu.** Sur SKBN, le [lecteur isolé](#analogie-u625) finit les 6 niveaux en 113 gestes au lieu de 120. Sous transformation il termine 10/10 variantes au lieu de 8. Les 170 autres parcours restent identiques.
+
+**Remplacer une proposition.** Dans le [diagnostic de substitution](#resultat-u624), le retrait du proposant dominant laisse 0/6 niveaux sur SKBN. Corriger le veto en rétablit 4. Autoriser aussi la poursuite des effets vérifiés en conserve 3. Ces résultats concernent une admission historique.
+
+**Arbitrage du lecteur de contact sur U623z.** Sur 13 979 lectures, 1 453 sans proposition et 12 526 propositions, dont 18 hors arbitrage. Parmi les propositions examinées, 4 184 accords, 7 251 hors autorisation, 1 071 écartées pour protéger le choix en cours et 2 admises. 2 ont été retenues, dont 1 retours. 0 crédits correspondent à la fin prévue d’un plan choisi par ce lecteur.
+
+**Appels à la modélisation des rôles sur U623z.** 9 561 occasions étaient déjà couvertes. Sur 6 890 demandes, 6 109 sans modèle applicable, 754 avec modèle mais sans proposition, 0 propositions écartées et 27 gestes retenus. 26 de ces gestes ont reçu le retour non terminal attendu. 112 observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.
 
 **Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour 16 473 commandes ordinaires. Il n’ouvre pas d’enquête dans 11 098 cas. Il interroge un effet dans 5 375 cas et formule 833 prévisions. Avec 684 effets corrects sur 791, il dépasse la dernière réponse (661) et la majorité (595). 700 propositions sont différées, 2 sont écartées et 112 coïncident avec le geste prévu. La permission d’intervenir coûte 5 gestes sur l’ensemble.
 
@@ -39,6 +45,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U610z](evidence/U610z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 4 162,465 | 0 |
 | [U612z](evidence/U612z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 2 701,449 | 0 |
 | [U614z](evidence/U614z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 2 932,931 | 0 |
+| [U623z](evidence/U623z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 4 551,637 | 0 |
 
 Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
 
@@ -18625,3 +18632,12 @@ Le lecteur isolé U625 pouvait prévoir le dernier effet du niveau. Dans le pilo
 Sur SS09, le premier lecteur émet la commande initiale puis s’abstient. AC reprend au geste 2 et le niveau est franchi au geste 59. Il y parvient aussi seul. Le retour est donc un gain de couverture de l’offre, sans démonstration d’une coopération nécessaire. L’ordre inverse ajoute cinq commandes sur SS08 sans crédit. Les vingt contrôles avec les mêmes règles calculées directement reproduisent les vingt parcours associés. Les données justifient les règles disponibles dans les deux implémentations. Elles n’établissent pas une utilité supplémentaire de la représentation de l’atlas.
 
 **Reproduction.** Utiliser une copie propre séparée du dépôt de connaissances à `05b392677b66f299c371bc894c73d7855db88f35`, dont les sources de connaissance sont identiques à `91f400a25`. Appeler `node scripts/unified/knowledge-pair.mjs <lot.json.gz> <copie>` puis `node scripts/unified/knowledge-pair.mjs <preuve.json.gz> merge <lot.json.gz>`. La collecte peut être répartie sur des sous-ensembles disjoints des dix départs. 8 501 gestes rejoués, dix tests réussis. Aucun import du pilote vers AC, aucune victoire indépendante. L’expérience suivante doit examiner une condition d’arbitrage utile avant l’abstention.
+
+<a id="evaluation-u623"></a>
+### U623z · Que change la proposition de placement dans le pilote complet ?
+
+[Verdict de l'examinateur](evidence/U623z-verdict.json) sur `f74024cb2`, édition `contactauthority`. 138 départs et 16 476 commandes contrôlées par rejeu natif, dont 29 annulations et 6 réinitialisations. **62 jeux et 455 niveaux**, aucune différence de score par rapport à U447z ou U614z. La trajectoire agrégée diffère. Coût CPU 4 551,637 s contre 2 932,931 s pour U614z. Ces deux passages distincts ne permettent pas d'isoler le coût marginal du lecteur.
+
+Sur 13 979 occasions, le lecteur reste silencieux 1 453 fois. Il formule 12 526 propositions dont 1 322 placements. Sur les 12 508 consultations effectives, 4 184 commandes concordent, 7 251 idées sortent du mandat de cette édition, 1 071 choix concurrents sont protégés et deux interventions sont exécutées. Le déplacement attendu et la restauration aboutissent, sans crédit direct ni gain final. Sur les effets publics, 746 découvertes, 1 009 restrictions et 853 contradictions sont comptées, y compris après les commandes d'autrui. Ces événements peuvent porter sur la même relation.
+
+Le [suivi commun](#avancement) distingue la formation d'un modèle, son usage et l'attribution d'une réussite. Les deux éditions suivantes modifient séparément le traitement des notes sans appui et la transmission entre épisodes. Les essais sans proposant dominant restent des diagnostics ouverts. Aucun échec masqué n'est extrait. Pilote usuel inchangé.

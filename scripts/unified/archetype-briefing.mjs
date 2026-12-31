@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {aggregate,render,milestones} from './archetype-progress.mjs';
+import {aggregate,render,milestones,contactEvidence,contactUse} from './archetype-progress.mjs';
 import {read} from './harness.mjs';
 import {verify} from './meaning-transfer.mjs';
 import {review} from './admission-comparison.mjs';
@@ -18,7 +18,7 @@ const fmt=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:1});
 const fraction=(n,d)=>d?fmt(n)+' / '+fmt(d)+' · '+fmt(n*100/d)+' %':'—';
 const tr=(cells,active=false)=>'<tr'+(active?' class="strong"':'')+'>'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
 const meter=(name,n,d,legend)=>'<div class="measure"><div class="label">'+html(name)+'</div><b>'+fmt(n)+'<span> / '+fmt(d)+'</span></b><div class="track" aria-hidden="true"><i style="width:'+100*n/d+'%"></i></div><small>'+html(legend)+'</small></div>';
-const names={U587w:'Témoin',U587x:'Transport',U587y:'Reprise',U587z:'Transport et reprise',U591z:'Obligations',U592z:'Affectations',U593z:'Signes distincts',U594z:'Observation',U596z:'Effet recherché',U599z:'Révision locale',U607z:'Révision par opération',U610z:'Suivi des réflecteurs',U612z:'Suppléance à la demande',U614z:'Reprise et préconditions'};
+const names={U587w:'Témoin',U587x:'Transport',U587y:'Reprise',U587z:'Transport et reprise',U591z:'Obligations',U592z:'Affectations',U593z:'Signes distincts',U594z:'Observation',U596z:'Effet recherché',U599z:'Révision locale',U607z:'Révision par opération',U610z:'Suivi des réflecteurs',U612z:'Suppléance à la demande',U614z:'Reprise et préconditions',U623z:'Arrangements proposés',U624z:'Précédence vérifiée',U626z:'Mémoire des mouvements'};
 const choices={base:'Témoin',local:'Rôles indépendants',joint:'Rôles exclusifs',wait:'Attente initiale',retainedLocal:'Mémoire et rôles indépendants',retainedWait:'Mémoire et attente',retained:'Mémoire, exclusivité et initiative'};
 
 export function currentTags(){
@@ -57,6 +57,11 @@ export function briefing(tags=currentTags()){
   assert.equal(head.length,6);
   const pilot=paired.trials.filter(t=>t.key==='retained'&&t.salt==='first');
   const future=get('U574c-reserved.json.gz').summary.active;
+  const contact=contactEvidence(),publicCount=contact.publicCount;
+  const phases=['Témoin du retrait','Veto corrigé','Suite vérifiée','Deux corrections'];
+  const substitutions=contact.repeated.map((x,i)=>tr([phases[i],x.won+'/'+contact.levels,fmt(x.gestures),x.selected],i===1)).join('');
+  const motions=['Repartir de zéro','Retrouver les marques','Transmettre aussi le mouvement','Privilégier la cible analogue'];
+  const inheritance=contact.transfer.map((x,i)=>tr([motions[i],x.won+'/'+contact.levels,fmt(x.gestures),x.recognized],i===2)).join('');
   const captions=[
     observed+' modèles et '+activated+' principes appelés sur '+n,
     fmt(-get('U587z-comparison.json').effects.gestures.resumption)+' gestes économisés sur les 138 jeux avec la reprise',
@@ -83,8 +88,12 @@ export function briefing(tags=currentTags()){
       meter('Niveaux gagnés',a.won,931,fmt(100*a.won/931)+' % du panel')+
       meter('Nouvelles réussites',a.eligible,10,'Éligibles sur cette édition'),
     status,chapters,question,decisions,suffix,blind:benchmarks,views:treatments,axes:table,
+    substitutions,inheritance,world:html(contact.code),
+    admission:'Sur les 40 jeux ouverts, le lecteur limité aux arrangements et aux reprises a formulé '+fmt(publicCount.proposed)+' propositions pour '+fmt(publicCount.selected)+' substitution. Avec la permission de sonder, '+contact.changed+' gestes changent et '+contact.loss+' niveaux sont perdus.',
+    active:contactUse(a.r.contactAdvice)??'Le lecteur de contact n’a pas encore été mesuré sur cette édition.',
+    transformed:'Sur les '+contact.views+' transformations de '+contact.code+', '+contact.adapted.won+' parcours terminés contre '+contact.prior.won+' auparavant, en '+fmt(contact.adapted.gestures)+' gestes contre '+fmt(contact.prior.gestures)+'. Les '+contact.remaining+' autres parcours transformés sont identiques.',
     controls:'Sur les neuf jeux de contrôle, le témoin et la nouvelle lecture ont les mêmes parcours. Ils gagnent '+u.won+'/'+u.levels+' niveaux avec la transformation complète et '+v.won+'/'+v.levels+' avec la transformation réduite. Ces jeux sont exclus des nouvelles réussites.',
-    links:[link('README.md#avancement','Rapport du chantier'),proof('U587z-comparison.json','Intégration de HT'),proof('U593j-paired.json.gz','Rejeux des deux palettes'),proof('U593k-controls.json.gz','Neuf contrôles'),proof('U594u-native.json.gz','Trajectoires de développement'),link('README.md#evaluation-u596','Les effets demandés par le plan'),link('README.md#evaluation-u599','Le coût de la révision locale'),link('README.md#utilite-u601','Le contrôle par omission'),link('README.md#sollicitation-u612','La suppléance à la demande'),link('README.md#experience-u613','La reprise de l’enquête'),link('README.md#reprise-u614','Conserver un sous-objectif'),link('README.md#contribution-u614','Décisions avec et sans suppléance'),link('README.md#effets-u616','Prévisions hors du déplacement'),link('README.md#continu-u617','Lecture continue et décision')].join('')
+    links:[link('README.md#avancement','Rapport du chantier'),link('README.md#qualifier-u623','Arbitrage partagé'),link('README.md#resultat-u624','Comparaison par retrait'),link('README.md#analogie-u625','Mémoire entre niveaux'),proof('U587z-comparison.json','Intégration de HT'),proof('U593j-paired.json.gz','Rejeux des deux palettes'),proof('U593k-controls.json.gz','Neuf contrôles'),proof('U594u-native.json.gz','Trajectoires de développement'),link('README.md#evaluation-u596','Les effets demandés par le plan'),link('README.md#evaluation-u599','Le coût de la révision locale'),link('README.md#utilite-u601','Le contrôle par omission'),link('README.md#sollicitation-u612','La suppléance à la demande'),link('README.md#experience-u613','La reprise de l’enquête'),link('README.md#reprise-u614','Conserver un sous-objectif'),link('README.md#contribution-u614','Décisions avec et sans suppléance'),link('README.md#effets-u616','Prévisions hors du déplacement'),link('README.md#continu-u617','Lecture continue et décision')].join('')
   };
   return source.replace(/\{\{([a-z]+)\}\}/g,(_,k)=>{assert(Object.hasOwn(values,k));return values[k]});
 }

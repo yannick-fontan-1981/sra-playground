@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {render,aggregate,insert} from '../../scripts/unified/archetype-progress.mjs';
+import {render,aggregate,insert,contactUse,contactEvidence} from '../../scripts/unified/archetype-progress.mjs';
 import {read} from '../../scripts/unified/harness.mjs';
 import {review} from '../../scripts/unified/admission-comparison.mjs';
 
@@ -116,4 +116,19 @@ test('Equal gesture and level totals can still hide a change of trajectory and a
     declined:0,used:27,confirmed:26,taught:110,ended:0});
   assert.deepEqual([b.coupled.seeking,b.coupled.approachedCondition,b.coupled.approached,
     b.coupled.relaunched,b.coupled.openedGoal],[23,5,15,0,0]);
+});
+
+test('Separate pre-credit hypotheses, interventions and controlled repeat wins',()=>{
+  const c=contactEvidence();
+  assert.equal(c.views,10);
+  assert.equal(c.remaining,170);
+  assert.deepEqual(c.transfer.map(t=>t.gestures),[120,115,113,113]);
+  assert.deepEqual(c.repeated.map(t=>t.won),[0,4,3,3]);
+  assert.equal(c.adapted.won,10);
+  assert.equal(c.prior.won,8);
+  assert.equal(c.loss,3);
+  assert.equal(c.changed,23);
+  assert.equal(contactUse(),undefined);
+  assert.match(contactUse(c.publicCount),/588 écartées/);
+  assert.throws(()=>contactUse({...c.publicCount,proposed:0}));
 });

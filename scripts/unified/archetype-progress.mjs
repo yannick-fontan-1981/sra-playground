@@ -151,13 +151,61 @@ export function milestones(){
   return {f,conditions:conditionEvidence(),acquisition:localAcquisition(),denial:denialGain(record('U607z-verdict.json')),saved,total:p.finished,changes:changed.length,changed:d,unchanged:h};
 }
 
+// Keep substitution, transmission to another episode and wins on
+// the sealed panel separate, even when their numerator is identical.
+export function contactEvidence(){
+  const source=record('U625a-contacts.json.gz').arms;
+  const target=source[2].rows.find(r=>r.finished);
+  assert(target);
+  const transfer=source.map(t=>{
+    const row=t.rows.find(x=>x.code===target.code);
+    return {name:t.name,gestures:row.steps.length,won:row.won,
+      recognized:row.decisions.filter(q=>q.before.candidate.proof.recall?.accepted).length};
+  });
+  const a=record('U625c-projections.json.gz');
+  const changed=a.records.filter(x=>x.firstChange);
+  assert.equal(new Set(changed.map(t=>t.code)).size,1);
+  assert(changed.every(t=>t.code===target.code));
+  const group=a.records.filter(t=>t.code===target.code);
+  const stats=k=>({won:group.filter(q=>q[k].proof.state==='WIN').length,
+    gestures:group.reduce((s,t)=>s+t[k].count,0)});
+  const repeated=record('U624f-advice.json.gz').runs.map(t=>{
+    const r=t.records.find(t=>t.code===target.code);
+    return {won:r.won,selected:r.counts.selected,gestures:r.gestures};
+  });
+  const joint=record('U623j-advice.json.gz').runs;
+  const [basis,observer,reader,experiment]=joint;
+  assert.equal(observer.won,basis.won);
+  assert.deepEqual(observer.records.map(x=>x.hash),reader.records.map(x=>x.hash));
+  const publicCount=reader.counts;
+  assert.equal(publicCount.consulted,publicCount.withheld+publicCount.same+publicCount.protected+publicCount.offered);
+  return {code:target.code,levels:target.levels,transfer,repeated,prior:stats('before'),
+    adapted:stats('after'),views:group.length,remaining:a.records.length-group.length,
+    publicCount,loss:basis.won-experiment.won,changed:experiment.counts.selected};
+}
+export function contactUse(t){
+  if(!t)return;
+  assert.equal(t.absent+t.proposed,t.considered);
+  assert.equal(t.same+t.withheld+t.protected+t.offered,t.consulted);
+  assert.equal(t.issued+t.restored,t.selected);
+  assert(t.selected<=t.offered&&t.consulted<=t.proposed);
+  const skipped=t.proposed-t.consulted;
+  return 'Sur '+number(t.considered)+' lectures, '+number(t.absent)+' sans proposition et '+
+    number(t.proposed)+' propositions, dont '+number(skipped)+' hors arbitrage. Parmi les propositions examinées, '+
+    number(t.same)+' accords, '+number(t.withheld)+' hors autorisation, '+number(t.protected)+
+    ' écartées pour protéger le choix en cours et '+number(t.offered)+' admises. '+
+    number(t.selected)+' ont été retenues, dont '+number(t.restored)+' retours. '+
+    number(t.complete)+' crédits correspondent à la fin prévue d’un plan choisi par ce lecteur.';
+}
+
 export function render(tags){
   assert(tags.length>0&&new Set(tags).size===tags.length);
   for(const t of tags)assert(/^U\d+[a-z]+$/.test(t));
   const anchor=record('U447z-verdict.json');
   const rows=tags.map(tag=>({tag,...aggregate(record(tag+'-verdict.json'),anchor)}));
   const last=rows.at(-1);
-  const use=roleEngagement(record(last.tag+'-verdict.json'));
+  const v=record(last.tag+'-verdict.json');
+  const use=roleEngagement(v),advice=contactUse(v.contactAdvice),contacts=contactEvidence();
   const forecasts=record('U616b-forecasts.json.gz').results.beyond.mixed;
   const lineage=record('U576a-lineage.json.gz');
   const {base,extensions}=lineage;
@@ -196,6 +244,11 @@ export function render(tags){
     '| [5. Révision des méthodes](#signes-u593) | Sur les deux jeux transformés, garder les mesures vérifiées après retour exact rétablit '+(paired[0].won-challenge.results.totals.find(t=>t.key==='joint').won)+' niveaux sur la première palette. | Sur les '+total+' [jeux déjà réussis](#developpement-u599), une révision locale modifie '+changes+' trajectoires et économise '+reduction+' gestes. [U607z](#evaluation-u607) économise '+denial.saved+' gestes en changeant '+denial.diverged+' parcours sur '+denial.paired+', avec '+denial.gains+' niveau gagné et '+denial.losses+' perdu. La variation de temps CPU observée sur une paire ne suffit pas à conclure sur la vitesse. |',
     '| [6. Extension et coopération](#retrait-u606) | Si le proposant dominant ne peut plus choisir, '+g.finished+' jeux sur '+g.total+' restent terminés, avec '+g.won+'/'+g.levels+' niveaux. | Sur '+g.sample+' de ces jeux, la [suppléance à la demande](#sollicitation-u612) donne '+c.with+' niveaux sur '+c.levels+' contre '+c.without+' sans elle. Avec tous les raisonnements, les '+number(c.unchanged)+' commandes des '+g.total+' jeux sont inchangées malgré '+c.learned+' réductions des hypothèses en observant les autres. Le [banc de lecture continue](#continu-u617) reproduit les '+number(c.gestures)+' gestes du lecteur isolé. |',
     '',
+    '**Transfert dans un même jeu.** Sur '+contacts.code+', le [lecteur isolé](#analogie-u625) finit les '+contacts.levels+' niveaux en '+contacts.transfer[2].gestures+' gestes au lieu de '+contacts.transfer[0].gestures+'. Sous transformation il termine '+contacts.adapted.won+'/'+contacts.views+' variantes au lieu de '+contacts.prior.won+'. Les '+contacts.remaining+' autres parcours restent identiques.',
+    '',
+    '**Remplacer une proposition.** Dans le [diagnostic de substitution](#resultat-u624), le retrait du proposant dominant laisse '+contacts.repeated[0].won+'/'+contacts.levels+' niveaux sur '+contacts.code+'. Corriger le veto en rétablit '+contacts.repeated[1].won+'. Autoriser aussi la poursuite des effets vérifiés en conserve '+contacts.repeated[3].won+'. Ces résultats concernent une admission historique.',
+    '',
+    ...advice?['**Arbitrage du lecteur de contact sur '+last.tag+'.** '+advice,'']:[],
     ...use?['**Appels à la modélisation des rôles sur '+last.tag+'.** '+number(use.covered)+' occasions étaient déjà couvertes. Sur '+number(use.asked)+' demandes, '+number(use.absent)+' sans modèle applicable, '+number(use.silent)+' avec modèle mais sans proposition, '+number(use.declined)+' propositions écartées et '+number(use.used)+' gestes retenus. '+number(use.confirmed)+' de ces gestes ont reçu le retour non terminal attendu. '+number(use.taught)+' observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.','']:[],
     '**Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour '+number(f.trials)+' commandes ordinaires. Il n’ouvre pas d’enquête dans '+number(f.unasked)+' cas. Il interroge un effet dans '+number(f.asked)+' cas et formule '+number(f.models)+' prévisions. Avec '+f.correct+' effets corrects sur '+f.measured+', il dépasse la dernière réponse ('+f.last+') et la majorité ('+f.majority+'). '+f.deferred+' propositions sont différées, '+f.veto+' sont écartées et '+f.aligned+' coïncident avec le geste prévu. La permission d’intervenir coûte '+f.steps+' gestes sur l’ensemble.',
     '',
