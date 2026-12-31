@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {SurfaceAdvisor,canTestRoute} from '../../src/gsa/factors/surface-advisor.mjs';
+import {SurfaceAdvisor,canTestRoute,weighSurface} from '../../src/gsa/factors/surface-advisor.mjs';
 import {configuration} from '../../src/gsa/factors/agent.mjs';
 
 const b={left:8,rows:[[1,3,2]],o:{levels_completed:0,
@@ -80,4 +80,46 @@ test('No goal hypothesis can still receive an unowned transition',()=>{
   reader.commit(decision(0));reader.receive(b);
   assert.equal(received.length,3);
   assert.deepEqual([stats.absent,stats.proposed,stats.consultation,stats.outside],[1,0,0,1]);
+});
+
+test('Positive evidence of a response need not decide which destination is valuable',()=>{
+  const plan={...other,sequence:{accepted:true},route:[6]};
+  const past={to:4,sites:10,length:5,goal:3,scope:'arrival'};
+  const p={proof:{resumed:true,position:4,to:7,sites:10,length:4,goal:3,scope:'arrival',
+    contrast:{offered:[7,2]}}};
+  const test=(patch={},opts={continueSurface:true},context={})=>
+    weighSurface({...plan,...patch},p,past,context,opts);
+  assert(test().allowed);
+  assert(!test({},{}).allowed);
+  assert(!test({route:[6,6]}).allowed);
+  assert(!test({instrumental:true}).allowed);
+  assert(!test({agreement:{}}).allowed);
+  assert(!test({},undefined,{busy:true,reason:'placement'}).allowed);
+  for(const key of ['to','sites','length','goal','scope']){
+    const mismatch={...past,[key]:-1};
+    assert(!weighSurface(plan,p,mismatch,{},{continueSurface:true}).allowed);
+  }
+  p.proof.contrast.offered=[2];
+  assert(!test().allowed);
+  p.proof.memory='released';
+  assert(test().allowed);
+});
+test('An earned continuation can follow a gesture made by a different reader',()=>{
+  const proposal={...r,terminal:false,proof:{...r.proof,resumed:false,sites:7,position:0,
+    to:3,length:3,goal:6,scope:'arrival',contrast:{offered:[3]}}};
+  const learner=new SurfaceAdvisor({continueSurface:true,recordSurface:true,actSurface:true},
+    undefined,()=>({consider(){return proposal},commit(){},receive(){return {status:'moved',expected:true,to:3}},boundary(){}}));
+  learner.before(b);
+  assert(!learner.arbitrate({...other,command},projected,{}));
+  learner.commit(decision());learner.receive(b);
+  proposal.proof={...proposal.proof,resumed:true,position:3,to:5,length:2,contrast:{offered:[5]}};
+  learner.before(b);
+  const next=learner.arbitrate({...other,sequence:{accepted:true}},projected,{});
+  assert.equal(next.p[0],1);
+  const item={...decision(),modeling:{question:{}}};
+  learner.commit(item);
+  const review=item.modeling.question.surfaceReview;
+  assert(review.admitted&&review.decision.renewed);
+  assert.deepEqual(review.incumbent,other.command);
+  assert.equal(learner.stats.issued,1);
 });

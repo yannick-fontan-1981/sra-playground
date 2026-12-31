@@ -422,6 +422,8 @@ export function configuration(policy){
     actEffect:!!checkpoint.actEffect&&!cut.includes('acteffect'),
     exploreEffect:!!checkpoint.exploreEffect&&!cut.includes('exploreeffect'),
     singleEffect:!!checkpoint.singleEffect&&!cut.includes('singleeffect'),
+    recordSurface:!!checkpoint.recordSurface&&!cut.includes('recordsurface'),
+    continueSurface:!!checkpoint.continueSurface&&!cut.includes('continuesurface'),
     readSurface:!!checkpoint.readSurface&&!cut.includes('readsurface'),
     actSurface:!!checkpoint.actSurface&&!cut.includes('actsurface'),
     compareStakes:!!checkpoint.compareStakes&&!cut.includes('comparestakes'),
@@ -1384,7 +1386,9 @@ export class Reasoner{
     const arbitration={b,busy:!!(access||test||continuation),exhausted:!plan||!test&&plan.utility<-.8,
       initial:this.initial,previous:this.history.at(-1)};
     const placementOffer=this.contactAdvisor?.arbitrate(plan,actualInput,arbitration);
-    const surface=this.surfaceAdvisor?.arbitrate(plan,actualInput,placementOffer?{...arbitration,busy:true}:arbitration);
+    const surface=this.surfaceAdvisor?.arbitrate(plan,actualInput,{...arbitration,
+      busy:!!placementOffer||arbitration.busy,reason:placementOffer?'placement':access?'access':
+        test?'experiment':continuation?'continuation':undefined});
     const suggestion=placementOffer??surface;
     if(suggestion?.host)return returnTo({...suggestion,ref,question:suggestion.proof,
       rationale:'an earlier arrangement admits a verifiable route'});
