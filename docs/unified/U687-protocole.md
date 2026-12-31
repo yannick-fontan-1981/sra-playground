@@ -35,3 +35,14 @@ Conserver chaque départ de B pour éviter le choix après coup. Les 20 confirma
 H1–H3. Sur des couples synthétiques dont la vérité est connue, isoler les aides de découpage, d’identité, de loi et de finalité. H4–H6. Comparer également méthode fournie, supplément de calcul et relais extérieur. Mesurer la première occasion où l’aide est consommée, la première décision qui diffère, le pronostic antérieur et son démenti éventuel. Traiter comme assisté tout préfixe imposé, quelle que soit sa longueur. Ne jamais étiqueter la vérité native par lecture des mécanismes privés. Comparer les deux aides les plus utiles à leur association et au bras sans aide. H7 restera ouvert jusqu’à une famille réservée.
 
 Première paire, pixels initiaux identiques, transformation commune ou particulière à chaque participant. Deuxième paire, physique identique, finalité variable, témoin sans indice. Troisième, même information obtenue gratuitement ou au risque de détruire un moyen. Quatrième, plusieurs hypothèses compatibles avec une même suite. Ajouter une réserve de mesures renouvelable ou épuisable, même apparence. Attribuer le bénéfice d’une analogie seulement si la mémoire source gelée modifie le pronostic, la décision puis le résultat face au départ froid, à la mémoire mélangée et au calcul direct. Geler séparément les générateurs, interventions, coûts et partitions avant évaluations. Aucune ouverture de jeu supplémentaire.
+
+### Reproduction de U687b
+
+La référence publique contient uniquement les trajectoires et attributs nécessaires à leur rejeu. Sa régénération facultative depuis les archives locales emploie `node scripts/unified/discovery-roster.mjs <racine-U630g> <sortie.json.gz>`. La version commise suffit au banc. Les préfixes sont imposés par les commandes de U630g. Le choix et le pronostic des lecteurs sont scellés avant le retour. Le lecteur témoin est également joué librement sur A pour vérifier l'identité de son instrumentation face aux empreintes de U686b. Son résultat antérieur est conservé comme référence, sans doubler le dénominateur. La mémoire de l'épisode est fermée à chaque crédit. Une annulation coupe l'histoire et conserve la réserve de calcul. Le champ `direct` remplace l’interrogation par les mêmes calculs directs et laisse les autres inférences disponibles.
+
+```sh
+node --test tests/unified/discovery-roster.test.mjs
+node --max-old-space-size=2048 scripts/unified/discovery-prefixes.mjs <dossier-vide> 0 1
+```
+
+Pour partager la liste entre N processus, utiliser les indices 0 à N−1 suivis de N au lieu de 0 et 1. Toute ligne de reprise doit avoir le même SHA et les mêmes paramètres. Les lectures détaillées concernent les développements autorisés. Le total de calcul du processus inclut la préparation, les contrôles et les retours, les mesures instrumentées du lecteur sont rapportées séparément.
