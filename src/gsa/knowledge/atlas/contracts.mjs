@@ -88,7 +88,10 @@ export function chapter(family,topic,title,rows){
   const scope={world:'transition',reasoning:'query',mobilization:'decision'}[family];
   return Object.freeze(rows.map(row=>{
     if(!Array.isArray(row)||row.length!==7)throw Error('Invalid attributes in '+topic);
-    const [slug,inputs,output,question,compute,contrast,review]=row;
+    const [label,inputs,output,question,compute,contrast,review]=row;
+    // A qualified predicate still has to belong to its declaring chapter.
+    const prefix=family+'.'+topic+'.';
+    const slug=typeof label==='string'&&label.startsWith(prefix)?label.slice(prefix.length):label;
     const id=[family,topic,slug].join('.');
     if(!name.test(slug)||![inputs,output,question,contrast,review].every(x=>typeof x==='string'&&x.trim())||
       !question.endsWith('?')||typeof compute!=='function')throw Error('Invalid declaration '+id);

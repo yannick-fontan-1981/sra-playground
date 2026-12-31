@@ -422,6 +422,12 @@ export function configuration(policy){
     actEffect:!!checkpoint.actEffect&&!cut.includes('acteffect'),
     exploreEffect:!!checkpoint.exploreEffect&&!cut.includes('exploreeffect'),
     singleEffect:!!checkpoint.singleEffect&&!cut.includes('singleeffect'),
+    readModel:!!checkpoint.readModel&&!cut.includes('readmodel'),
+    actModel:!!checkpoint.actModel&&!cut.includes('actmodel'),
+    preferModel:!!checkpoint.preferModel&&!cut.includes('prefermodel'),
+    directModel:!!checkpoint.directModel&&!cut.includes('directmodel'),
+    privateModel:!!checkpoint.privateModel&&!cut.includes('privatemodel'),
+    undatedModel:!!checkpoint.undatedModel&&!cut.includes('undatedmodel'),
     checkDelivery:!!checkpoint.checkDelivery&&!cut.includes('checkdelivery'),
     checkSurface:!!checkpoint.checkSurface&&!cut.includes('checksurface'),
     surfaceAlternative:!!checkpoint.surfaceAlternative&&!cut.includes('surfacealternative'),
@@ -1236,6 +1242,14 @@ export class Reasoner{
     return readings(scene,this.models);
   }
   decide(b){
+    // Keep the historical configurations outside the optional atlas
+    // dependency graph. Only a registered edition requests this reader.
+    if(this.options.readModel&&!this.modelAdvisor)
+      return import('./model-advisor.mjs').then(({ModelAdvisor})=>{
+        this.modelAdvisor=new ModelAdvisor(this.options);
+        this.stats.modelAdvice=this.modelAdvisor.stats;
+        return this.decide(b);
+      });
     if(!this.options.compass)return this.translate(b);
     // Learn axes once per world so a moving counter, a temporary
     // occlusion or a new level cannot silently permute the memory.
@@ -1247,12 +1261,15 @@ export class Reasoner{
   }
   translate(b){
     const advisor=this.contactAdvisor,other=this.surfaceAdvisor;
-    if(!advisor&&!other)return this.decideInside(b);
+    const model=this.modelAdvisor;
+    if(!advisor&&!other&&!model)return this.decideInside(b);
+    model?.before(b);
     advisor?.before(b);
     other?.before(b);
     const decision=this.decideInside(b);
     advisor?.commit(decision);
     other?.commit(decision);
+    model?.commit(decision);
     return decision;
   }
   decideInside(b){
@@ -1392,7 +1409,9 @@ export class Reasoner{
     const surface=this.surfaceAdvisor?.arbitrate(plan,actualInput,{...arbitration,
       busy:!!placementOffer||arbitration.busy,reason:placementOffer?'placement':access?'access':
         test?'experiment':continuation?'continuation':undefined});
-    const suggestion=placementOffer??surface;
+    const contingent=this.modelAdvisor?.arbitrate(plan,actualInput,{...arbitration,
+      busy:!!(placementOffer||surface)||arbitration.busy},this.inferences?.coupled,s.raw??s);
+    const suggestion=placementOffer??surface??contingent;
     if(suggestion?.host)return returnTo({...suggestion,ref,question:suggestion.proof,
       rationale:'an earlier arrangement admits a verifiable route'});
     if(suggestion){
@@ -1740,6 +1759,7 @@ export class Reasoner{
     if(this.frame)next=inFrame(next,this.frame);
     this.contactAdvisor?.receive(next);
     this.surfaceAdvisor?.receive(next);
+    this.modelAdvisor?.receive(next);
     if(this.survey?.trial){
       this.intentObserver?.restore();
       const report=this.survey.observe(next);

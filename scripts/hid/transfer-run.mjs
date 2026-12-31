@@ -1,7 +1,7 @@
 // HID-07. Only the parent process knows the identity of the native environment.
 // One fresh autonomous process per game. No action trace enters the pilot.
 import assert from 'node:assert/strict';
-import {algebraSource} from '../unified/algebra-source.mjs';
+import {algebraSource,modelSource} from '../unified/algebra-source.mjs';
 import {surface} from './public-variant.mjs';
 import { createHash } from 'node:crypto';
 import { fork, execFileSync } from 'node:child_process';
@@ -95,7 +95,7 @@ async function decide() {
       throw Error('Unexpected dependency '+url);
     if (url.includes('/src/')) {
       const path=url.split('/src/').at(-1);
-      if(factored&&!algebraSource(path))
+      if(factored&&!algebraSource(path)&&!modelSource(path,process.env.GSA_UNIFIED))
         throw Error('Outside the common algebra: '+path);
       modules.add(path);
     }

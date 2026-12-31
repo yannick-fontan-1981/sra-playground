@@ -93,11 +93,11 @@ export class PublicLearner{
     this.current=undefined;
     this.reader.boundary({host});
   }
-  boundary(){
+  boundary(change){
     // Undo/reset is a discontinuity, never an ordinary negative label.
     if(this.current?.command)throw Error('Missing return before restoration');
     if(this.current)this.counts.stopped++;
-    this.current=undefined;this.reader.boundary();this.counts.restored++;
+    this.current=undefined;this.reader.boundary(change);this.counts.restored++;
   }
   stop(){
     if(!this.current||this.current.command)throw Error('Outstanding choice');

@@ -148,7 +148,7 @@ export class Inferences{
       defer:options.deferRoles,separate:options.reviseRoles,calibrate:options.reviseRoles,
       rebind:options.reviseRoles,carry:options.keepRoles,compose:options.composeRoles,
       seek:options.seekCondition?'change':undefined,retry:options.retryCondition,
-      reconsider:options.stageCondition?'joint':undefined}));
+      shareAccess:options.readModel,reconsider:options.stageCondition?'joint':undefined}));
     this.boundary();
   }
   boundary(restoring=false){

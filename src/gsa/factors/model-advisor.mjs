@@ -1,0 +1,194 @@
+// The current model infers its own questions, supplies and objectives.
+// The host knows the other reader and its commitments. The model sees
+// only pixels, the public menu, the remaining budget and actual feedback.
+import {PublicLearner,agrees} from './public-learner.mjs';
+import {publicMenu,issuedCommand,sequenceSupport} from './contact-advisor.mjs';
+import {canTestRoute} from './surface-advisor.mjs';
+import {AccessArbiter} from './access-arbiter.mjs';
+import {sight} from './access-facts.mjs';
+import {futureFor} from './access-future.mjs';
+import {createLearner} from '../knowledge/atlas/learner.mjs';
+import {initialEffort} from '../knowledge/atlas/projects.mjs';
+
+export const modelPolicy=Object.freeze({
+  revalidate:true,diverse:true,bindInquiry:true,reserve:true,carryProof:true,actionable:true,
+  coalesce:true,supports:true,recruit:true,silhouettes:true,exportPlan:true,exportEvidence:true,
+  exportAccess:true,composeAccess:true,functional:true,recoverFunctions:true,
+  reportEffort:true,conserveEffort:true
+});
+const fields='observations absent unbound open limited unsupported repeated offers complete partial reconstructed held asks paired confirmed disagreed nominations agreements eligible withheld protected chosen issued displaced missed restored received outside aligned revised continued credits own solved inferences checks expansions transitions walks queries inferenceLimited measured crossed released obscured corrected';
+export const modelCounts=()=>Object.fromEntries(fields.split(' ').map(k=>[k,0]));
+const scale={search:'expansions',edges:'transitions',walks:'walks',tests:'checks',investigations:'queries'};
+const kindOf=reason=>{
+  if(reason==='unrecognized-scene')return 'absent';
+  if(['missing-frame-of-reference','unbound-target','no-supported-goal'].includes(reason))return 'unbound';
+  if(reason==='search-limit'||reason==='unfunded')return 'limited';
+  if(reason==='unavailable-or-repeated')return 'repeated';
+  if(reason==='no-supported-project'||reason==='unmet-conditions')return 'open';
+  return 'unsupported';
+};
+
+// The model's simulated contact is not itself a certificate of
+// completion. Only a continuous sequence to its own stated objective
+// may compete with an existing project.
+export function completeProjection(r,left){
+  const {project:p,evidence:e}=r?.proof??{};
+  return !!(p?.intent==='complete'&&Number.isSafeInteger(p.length)&&p.length>0&&p.length<=left&&
+    e?.scope?.horizon===p.length&&e.scope.states?.length===p.length&&
+    r.proof.trajectory?.ops?.length===p.length);
+}
+
+export function allowProposal(plan,context,ready,shared,options){
+  if(context.busy||plan?.continued||plan?.study||plan?.trialInference||sequenceSupport(plan))return false;
+  if(!plan)return true;
+  if(!canTestRoute(plan,false,context.exhausted))return false;
+  if(context.exhausted)return true;
+  if(!options.preferModel||!ready)return false;
+  if(plan.agreement||plan.possibleEnd||plan.classification||plan.route?.length>1)return false;
+  return !!(shared?.nomination||context.verified);
+}
+
+export class ModelAdvisor{
+  constructor(options,make=createLearner){
+    this.options=options;
+    this.stats=modelCounts();
+    this.last=initialEffort();
+    this.channel=new PublicLearner(make({...modelPolicy,direct:!!options.directModel}));
+    this.comparison=new AccessArbiter({bindEntry:true,nominate:!!options.preferModel,
+      noFacts:!!options.privateModel,noObligation:!!options.undatedModel});
+  }
+  count(){
+    const data=this.channel.reader.effort();
+    for(const [key,field]of Object.entries(scale)){
+      const v=this.last[key]-data.effort[key];
+      if(!Number.isSafeInteger(v)||v<0||data.effort[key]<0)throw Error('Broken model accounting');
+      this.stats[field]+=v;
+    }
+    this.last=data.effort;
+    return data;
+  }
+  before({o,rows,left}){
+    this.pending=this.suggestion=this.incumbent=this.selected=this.review=this.issued=undefined;
+    if(o.state==='GAME_OVER'||!Number.isSafeInteger(left)||left<1)return;
+    const menu=publicMenu(o);
+    if(!menu.length)return;
+    const t=this.stats;
+    t.observations++;
+    this.pending={menu,remaining:left,completed:o.levels_completed};
+    const r=this.suggestion=this.channel.consider({frame:rows,menu,remaining:left});
+    const bill=this.count();
+    if(!r){t[kindOf(bill.reason)]++;return}
+    t.offers++;
+    const p=r.proof;
+    this.ready=completeProjection(r,left);
+    t[this.ready?'complete':'partial']++;
+    if(p.project?.protocol?.report?.conditional?.status==='verified')t.reconstructed++;
+    if(p.project?.obligation?.phase==='maintain')t.held++;
+    if(p.access?.items.length)t.asks+=p.access.items.length;
+  }
+  compare(peer,trial){
+    const t=this.stats,{menu,remaining}=this.pending;
+    // Only a local representation bound to the present public image
+    // is admissible. A passive comparison cannot spend its peer's budget.
+    const base=peer&&{model:peer.model,offered:trial,budget:{...peer.budget}};
+    const ordinary=this.incumbent&&{command:this.incumbent};
+    const input={ordinary,candidate:this.suggestion,menu,remaining};
+    const review=this.comparison.before(input,addresses=>sight(peer?.model,peer?.accessMap,addresses,trial),
+      base?((x,q,cost,n)=>futureFor(base,x,q,cost,Math.min(n,this.last.edges))):undefined);
+    for(const row of review.rows){
+      if(row.fact)t.paired++;
+      if(row.evidence==='confirmed')t.confirmed++;
+      if(row.disjoint)t.disagreed++;
+    }
+    if(review.nomination)t.nominations++;
+    if(review.cost.transitions){
+      this.channel.reader.debit(review.cost.transitions);
+      this.count();
+    }
+    this.review=review;
+    return review;
+  }
+  arbitrate(plan,realize,context,peer,scene){
+    if(!this.pending)return;
+    const t=this.stats,r=this.suggestion;
+    this.incumbent=plan?.command&&realize(plan.command,plan);
+    const local=scene&&peer?.accessScene===scene?peer:undefined;
+    const trial=local&&plan?.study===local?plan.trialInference:undefined;
+    const review=this.compare(local,trial);
+    if(!r)return;
+    if(agrees(this.incumbent,r.command)){t.agreements++;return}
+    const verified=this.verified&&r.proof.continuing;
+    const eligible=allowProposal(plan,{...context,verified},this.ready,review,this.options);
+    if(!eligible){t.protected++;return}
+    t.eligible++;
+    if(!this.options.actModel){t.withheld++;return}
+    t.chosen++;
+    this.selected=true;
+    const p=r.proof;
+    const rationale={intent:p.project.intent,horizon:p.project.length,
+      continuing:p.continuing,verified:!!verified,complete:this.ready,
+      obligation:p.project.obligation,review:review.reason,gap:p.gap?.kind};
+    return {...r.command,proof:{model:rationale,actions:[r.command.d],
+      alternatives:this.incumbent?[this.incumbent]:[]}};
+  }
+  commit(decision){
+    this.verified=false;
+    if(decision?.host){
+      if(!this.pending){
+        this.channel.boundary({host:decision.host});this.comparison.boundary();this.stats.restored++;
+      }else this.pending.host=decision.host;
+      return;
+    }
+    if(!this.pending)return;
+    const command=issuedCommand(decision),t=this.stats;
+    if(!command){
+      this.channel.stop();this.comparison.boundary();this.pending=undefined;
+      return;
+    }
+    if(!this.review)this.compare();
+    this.comparison.commit(command);
+    this.issued=!!this.selected&&agrees(command,this.suggestion.command);
+    if(this.issued){
+      t.issued++;
+      if(this.incumbent&&!agrees(command,this.incumbent))t.displaced++;
+    }else if(this.selected)t.missed++;
+    else t.outside++;
+    this.channel.commit(command,{selected:this.issued,incumbent:this.incumbent});
+  }
+  receive({o,rows}){
+    if(!this.pending)return;
+    const {host,completed}=this.pending,t=this.stats;
+    this.pending=undefined;
+    if(host){
+      this.channel.restore(host);this.comparison.boundary();t.restored++;
+      return;
+    }
+    const credit=o.levels_completed>completed;
+    const r=this.channel.receive({credit,frame:rows,menu:publicMenu(o)});
+    const readings=this.comparison.receive(r?.accessReview,credit);
+    const meter=this.count();
+    t.inferences+=meter.branches+this.review.cost.branches;
+    if(meter.branches+this.review.cost.branches>32)throw Error('Unfunded comparison');
+    if(meter.branches===32)t.inferenceLimited++;
+    t.received++;
+    if(credit){
+      this.last=initialEffort();
+      t.credits++;
+      if(this.issued)t.own++;
+      if(this.issued&&r?.predicted)t.solved++;
+    }
+    if(r?.aligned)t.aligned++;
+    if(r?.revised||r?.revision)t.revised++;
+    if(r?.continued)t.continued++;
+    for(const v of readings){
+      if(v.test&&v.test!=='unmeasured')t.measured++;
+    }
+    for(const v of r?.accessReview?.items??[])if(v.status==='crossed')t.crossed++;
+    for(const v of r?.functions??[]){
+      if(v.status==='released')t.released++;
+      if(v.status==='unknown')t.obscured++;
+    }
+    if(this.issued&&(r?.revised||r?.revision))t.corrected++;
+    this.verified=!!(r?.aligned&&r?.continued&&r?.explained&&!credit);
+  }
+}

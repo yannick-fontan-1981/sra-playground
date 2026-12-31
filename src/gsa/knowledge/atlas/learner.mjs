@@ -81,6 +81,8 @@ const booleanOptions = [
   'staticSchedule',
   'noSubstitute',
   'noReservation',
+  'reportEffort',
+  'conserveEffort',
   'functional',
   'recoverFunctions',
   'projectFunctions',
@@ -162,11 +164,11 @@ export function createLearner(options = {}) {
     learned = resume = false;
     trail = [];
   }
-  function boundary() {
+  function boundary(change) {
     if (windows) windows.boundary();
     renew();
     turn = 0;
-    budget = initialEffort();
+    if (!settings.conserveEffort || !change?.host || !budget) budget = initialEffort();
     pending = suggestion = reason = ledger = clock = undefined;
   }
   boundary();
@@ -597,6 +599,21 @@ export function createLearner(options = {}) {
       trail
     });
   }
+  // A read-only copy of the public cost counters. No objective or
+  // candidate inputs can enter. An external comparison may only debit
+  // additional transitions before the actual operation is committed.
+  function effort(){
+    const last=diagnostics.at(-1);
+    return {reason:last?.reason,branches:last?.branches??0,
+      effort:{...(clock?budget:last?.effort??budget)}};
+  }
+  function debit(count){
+    if(!clock||pending||!Number.isSafeInteger(count)||count<1||count>budget.edges)
+      throw Error('Invalid comparison cost');
+    budget.edges-=count;
+    clock.effort.edges=budget.edges;
+  }
   return Object.freeze({ consider, commit, receive, boundary, report,
+    ...(settings.reportEffort && {effort,debit}),
     ...(windows && { access: () => windows.read() }) });
 }

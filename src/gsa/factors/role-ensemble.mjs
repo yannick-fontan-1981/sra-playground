@@ -51,7 +51,7 @@ export class CoupledOperations{
     this.seen=new Map();this.budget={...effort};
     this.begun=false;this.model=this.pending=this.plan=undefined;
     this.image=this.menu=undefined;this.rivals=0;
-    this.accessMap=undefined;
+    this.accessMap=this.accessScene=undefined;
     this.asked=new Set();this.enquiries=0;this.received=false;this.witnessed=false;this.unfinished=false;
   }
   start(g,prior){
@@ -184,6 +184,7 @@ export class CoupledOperations{
       if(recalled)this.stats.restored++;
       this.start(g,prior);
     }
+    if(this.options.shareAccess)this.accessScene=s;
     if(this.options.rebind){this.image=s;this.menu=menu}
     const m=this.model,t=this.stats;
     if(!needed){this.plan=undefined;return}
