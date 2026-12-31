@@ -254,7 +254,7 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
       singlePass: true,
       investigate: stage,
       retainProgress: stage,
-      order: stage ? (w) => (w.remote.length ? w.orient : w.ranked) : undefined
+      order: beliefs.current?.order??(stage ? (w) => (w.remote.length ? w.orient : w.ranked) : undefined)
     });
     budget.search -= r.expanded;
     // The route solver reports nodes. Charge a conservative upper bound
@@ -299,6 +299,7 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
     return {
       path: r.path.map((x) => x.command),
       ...((settings.exportEvidence || settings.exportAccess) && { foreseen: r.path.map((x) => x.edge.state) }),
+      ...(beliefs.current&&{phases:{valuation:beliefs.current.proof}}),
       ...(missing && { coverage: { missing, aligned } }),
       ...(settings.revalidate &&
         intent === 'complete' && { footprint: r.path.map((x) => identify(x.edge.state)) }),

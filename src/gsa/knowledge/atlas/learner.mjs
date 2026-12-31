@@ -24,6 +24,7 @@ import { terms, phased } from './turnstile.mjs';
 import { anticipate, absorb } from './learning.mjs';
 import {evaluateRange} from './reach-witness.mjs';
 import { finance, inquiry, frontier } from './opportunities.mjs';
+import {reviewReach,priceRealized}from './route-alternatives.mjs';
 import { supplyAccess } from './supply-access.mjs';
 import { enableApproach, inaccessible } from './motion-supply.mjs';
 import { supportProblem, recruit, resourceDeficit } from './supports.mjs';
@@ -143,6 +144,14 @@ const booleanOptions = [
   'ignoreEvidence',
   'anyAssignment',
   'reviseFrame',
+  'reviewReach',
+  'priceRealized',
+  'freeAccess',
+  'staleSupport',
+  'repeatTarget',
+  'unweighted',
+  'alwaysSubstitute',
+  'observeReach',
   'strictBinding',
   'enumerateBindings',
   'reorderProject',
@@ -185,6 +194,10 @@ const knownParents = new Set(atlas.parents.classes.map((c) => c.id));
 export function createLearner(options = {}) {
   record(options, [], ['withdraw', 'without', 'limit', 'contactSearch', 'detach', ...booleanOptions]);
   const settings = structuredClone(options);
+  if((settings.observeReach||settings.alwaysSubstitute)&&!settings.reviewReach||
+    settings.reviewReach&&!settings.bridgeNeed)throw Error('Missing competing access means');
+  if((settings.freeAccess||settings.staleSupport||settings.repeatTarget||settings.unweighted)&&
+    !settings.priceRealized)throw Error('Missing price control');
   if((settings.ignoreEvidence||settings.anyAssignment||settings.preferSupport||settings.relaxMark)&&!settings.testProjection||
     settings.preferSupport&&(settings.ignoreEvidence||settings.anyAssignment))
     throw Error('Incompatible projection controls');
@@ -419,7 +432,7 @@ export function createLearner(options = {}) {
     const avoid = seen.get(stateKey(m));
     const legal = (p) =>
       p?.path.length && permitted(menu, p.path[0]) && !avoid?.has(p.path[0]) && p.path.length <= remaining;
-    let continuing = !!legal(plan);
+    let continuing = !!legal(plan), means;
     function relevant(group,cells) {
       const record=sharedPremises(m,focus,plan,group,remaining);
       if (settings.combineQuestions && plan?.path[0] && group.readings &&
@@ -508,6 +521,19 @@ export function createLearner(options = {}) {
       if (settings.diverse) beliefs.alternative = () => diversify(m, gap, menu, ledger);
       const before = clock.consultation;
       plan = measured('search', () => {
+        if(settings.reviewReach&&focus.role==='agents'&&budget.walks&&budget.probes&&
+          profile.dynamicAccess&&settings.supplyAccess){
+          const route=reviewReach(m,gap,ledger,budget,settings,limit);
+          if(route){
+            const record={at:turn,observation:diagnostics.length,impasse:{route}};
+            means=route;
+            if(!settings.observeReach&&route.status==='alternative'){
+              const attempt=supplyAccess(m,focus,remaining,menu,avoid,budget,ledger,settings,record,inspected);
+              if(!settings.reportEffort)effects.push(record);
+              if(attempt)return attempt;
+            }else if(!settings.reportEffort)effects.push(record);
+          }
+        }
         if (settings.composeAccess && profile.dynamicAccess) {
           const proposal = terms(m, focus, open, ledger, settings);
           if (proposal?.inspect?.length && !settings.noInvestigation && !settings.noPreparatoryTest) {
@@ -574,6 +600,7 @@ export function createLearner(options = {}) {
             return result??prior?.(cause);
           };
         }
+        if(settings.priceRealized)beliefs.current=priceRealized(m,focus,ledger,budget,settings,limit);
         return compose(m, beliefs, remaining, menu, avoid, budget, settings);
       });
       clock.search -= clock.consultation - before;
@@ -631,6 +658,7 @@ export function createLearner(options = {}) {
       open,
       learned,
       role: m.state.turn,
+      ...(means&&{means}),
       laws: m.live.map((row, i) => row.map((r) => m.candidates[i].indexOf(r))),
       priorChanges: trail.slice(-3),
       continuing,

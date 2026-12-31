@@ -170,7 +170,7 @@ export function supplyAccess(m,goal,remaining,menu,avoid,budget,q,options,record
   if(inspect&&(!menu.includes(6)||m.live.some(row=>row.some(l=>l.area))||
     !s.agents.some((_,i)=>!inspected.has(i))))return;
   const precost=record.impasse?.lookFor==='consumption';
-  const tasks=precost?[]:accessRequirements(m,budget,options);
+  const tasks=precost||record.impasse?.route?.substitute==='support'?[]:accessRequirements(m,budget,options);
   if(!tasks.length){
     if(inspect||!options.bridgeNeed)return;
     const bank=bankNeed(m,q,budget,options);

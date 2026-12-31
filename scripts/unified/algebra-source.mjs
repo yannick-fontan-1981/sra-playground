@@ -31,7 +31,7 @@ predictions project-evidence projects reasoning/abduction reasoning/analogy
 reasoning/constraints reasoning/deduction reasoning/evidence reasoning/experiment
 reasoning/factor reasoning/induction reasoning/learning reasoning/navigation reasoning/optimize
 reasoning/planning reasoning/projection reasoning/reflection reasoning/revision resolve
-rival-support role-experiment effect-access project-premises project-relevance joint-effects backward-supply motion-supply supply-access reach-witness bank-need surface-revision projected-signs project-revision scenarios supports surfaces turnstile vocabulary world/chance world/concurrency
+rival-support role-experiment effect-access project-premises project-relevance joint-effects backward-supply motion-supply supply-access reach-witness bank-need surface-revision projected-signs project-revision route-alternatives scenarios supports surfaces turnstile vocabulary world/chance world/concurrency
 world/contact world/containers world/control world/coupling world/flow world/geometry world/goal
 world/histories world/light world/motion world/network world/pattern world/rewrite world/shapes
 world/stock world/symmetry world/terrain world/time

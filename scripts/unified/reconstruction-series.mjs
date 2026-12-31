@@ -10,6 +10,12 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  means:{
+    prior:'U662',reference:'projectedSigns',primary:'otherMeans',direct:'directMeans',
+    paired:['alternativeOnly','pricesOnly','measureOnly','earlySupply'],
+    special:'means',series:['projectedSigns','otherMeans','directMeans','alternativeOnly','pricesOnly',
+      'measureOnly','earlySupply','oldSurface','allOpen','oneTarget','unitCost','quickMeans']
+  },
   signs:{
     prior:'U661',reference:'revisedOrder',primary:'projectedSigns',direct:'directSigns',
     paired:['oldFrame','frameOnly','ignoreImage','visibleCore'],
@@ -74,9 +80,11 @@ async function actualObservations(w,a,sequence){
   let tracking=false;
   for(const [i,d] of row.decisions.entries()){
     const p=d.before.candidate.proof,t=d.replyA;
-    if(!p.continuing)tracking=!!p.project.phases?.reconsideration;
-    if(!p.rivals&&!p.world?.surface?.registration&&!tracking&&!t.reinterpretation&&t.prior===t.left&&!t.revision&&!t.revised&&!t.revealed&&!t.scope&&!d.credit&&!t.extent&&!t.blindExtent&&!t.dependencies&&!t.control)continue;
+    if(!p.continuing)tracking=!!(p.project.phases?.reconsideration||p.project.phases?.valuation||
+      p.project.phases?.supply?.impasse?.route);
+    if(!p.means&&!p.rivals&&!p.world?.surface?.registration&&!tracking&&!t.reinterpretation&&t.prior===t.left&&!t.revision&&!t.revised&&!t.revealed&&!t.scope&&!d.credit&&!t.extent&&!t.blindExtent&&!t.dependencies&&!t.control)continue;
     const prior={state:i?sequence[i-1].after:row.opening,forecast:p.evidence?.alternatives,
+      ...(p.means&&{means:p.means}),
       ...(p.rivals&&{rivals:p.rivals}),
       ...(p.world?.surface?.registration&&{registration:p.world.surface.registration}),
       ...(tracking&&{priorPosition:p.evidence?.prior,tracking}),

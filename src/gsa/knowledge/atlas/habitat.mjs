@@ -114,6 +114,25 @@ export function purposes(m, ledger, opportunity, refuted) {
   return { hypotheses, focus };
 }
 
+export const travel=Object.freeze({present:1,condition:2,support:3});
+export function accessField(g,s,assumedClosed){
+  const data=new Uint8Array(g.w*g.h);
+  for(let i=0;i<data.length;i++){
+    const gate=g.barrier[i];
+    data[i]=g.wall[i]?0:
+      gate&&(assumedClosed?assumedClosed.has(i):closed(s,gate))?travel.condition:
+      g.water[i]&&!s.bridges.includes(i)?travel.support:travel.present;
+  }
+  return data;
+}
+export function connected(ledger,g,data,start,finish,materials,reason,field){
+  return ledger.ask('access.connected',{
+    'access.field':field??Array.from({length:g.h},(_,y)=>Array.from(data.subarray(y*g.w,(y+1)*g.w))),
+    'access.origin':g.cells[start].p,'access.destination':g.cells[finish].p,
+    'access.materials':materials
+  },reason);
+}
+
 // A proof of connectivity can move across a reversible axial edge on
 // the common support. Inspect each tile again. A newly learned gate,
 // flooded position, changed end point or remote control breaks the proof.
@@ -123,18 +142,8 @@ export function discrepancy(m, focus, ledger, profile, memo) {
     finish = focus.missing[0];
   const cache = memo?.access;
   let reuse = cache && cache.g === g && cache.dynamic === profile.dynamicAccess && cache.finish === finish;
-  const data = new Uint8Array(g.w * g.h);
-  for (let i = 0; i < data.length; i++) {
-    const kind = g.wall[i]
-      ? 0
-      : g.barrier[i] && closed(s, g.barrier[i])
-        ? 2
-        : g.water[i] && !s.bridges.includes(i)
-          ? 3
-          : 1;
-    data[i] = kind;
-    if (reuse && cache.materials[i] !== kind) reuse = false;
-  }
+  const data=accessField(g,s);
+  if(reuse&&data.some((kind,i)=>cache.materials[i]!==kind))reuse=false;
   if (reuse) {
     const [x, y] = g.cells[start].p,
       [a, b] = g.cells[cache.start].p;
@@ -170,16 +179,7 @@ export function discrepancy(m, focus, ledger, profile, memo) {
   ];
   for (const [kind, materials] of variants) {
     if (!profile.dynamicAccess && materials.includes(2)) continue;
-    const check = ledger.ask(
-      'access.connected',
-      {
-        'access.field': field,
-        'access.origin': g.cells[start].p,
-        'access.destination': g.cells[finish].p,
-        'access.materials': materials
-      },
-      'physical-contrast'
-    );
+    const check=connected(ledger,g,data,start,finish,materials,'physical-contrast',field);
     if (check.status !== 'found') return result('unresolved');
     if (check.value) return result(kind);
   }

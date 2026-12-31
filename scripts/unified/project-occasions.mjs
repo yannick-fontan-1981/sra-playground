@@ -44,7 +44,14 @@ const rebound={...reassign,reviewGates:true};
 const restored={...rebound,repairSurface:true};
 const revisedOrder={...restored,reorderProject:true};
 const projectedSigns={...revisedOrder,testProjection:true,reviseFrame:true};
+const otherMeans={...projectedSigns,reviewReach:true,priceRealized:true};
 export const policies={
+  otherMeans,directMeans:{...otherMeans,direct:true},
+  alternativeOnly:{...otherMeans,priceRealized:false},pricesOnly:{...otherMeans,reviewReach:false},
+  measureOnly:{...otherMeans,observeReach:true},earlySupply:{...otherMeans,alwaysSubstitute:true},
+  oldSurface:{...otherMeans,staleSupport:true},allOpen:{...otherMeans,freeAccess:true},
+  oneTarget:{...otherMeans,repeatTarget:true},unitCost:{...otherMeans,unweighted:true},
+  quickMeans:{...otherMeans,preferSupport:true},
   projectedSigns,directSigns:{...projectedSigns,direct:true},
   oldFrame:{...projectedSigns,reviseFrame:false},frameOnly:{...revisedOrder,reviseFrame:true},
   ignoreImage:{...projectedSigns,ignoreEvidence:true},visibleCore:{...projectedSigns,preferSupport:true},
@@ -151,13 +158,14 @@ function countResources(measurements,decisions,reason){
 }
 function diagnostic(p){
   const s=p?.project;
-  return p?.rivals||p?.at===0&&(p.world?.surface?.registration||p.world?.surface?.distinction)||
+  return p?.means||s?.phases?.valuation||p?.rivals||p?.at===0&&(p.world?.surface?.registration||p.world?.surface?.distinction)||
     s?.role||s?.control||s?.dependencyTest||p?.response||p?.prepared?.windows?.length||s?.pressure||
     s?.phases?.reconsideration||s?.phases?.effect||s?.phases?.supply||p?.generated||p?.world?.orientation||!p?.continuing&&s?.enlisted;
 }
 function beforeRecord(p,b){
   return {proposed:b.candidate.command,selected:b.selected,issued:b.q?.command,remaining:p.remaining,
     effort:p.effort,goal:p.goals,gap:p.gap,position:p.evidence?.prior,
+    ...(p.means&&{means:p.means}),
     ...(p.rivals&&{rivals:p.rivals}),
     ...((p.world?.surface?.registration||p.world?.surface?.distinction)&&{surface:p.world.surface}),
     project:p.project,prepared:p.prepared,response:p.response,generated:p.generated,
@@ -222,6 +230,7 @@ function runCase(code,key,view,output){
     'once',code,key,view,output],{timeout:600000,stdio:['ignore','pipe','inherit']});
 }
 export function catalog(set) {
+  if(set==='means')return ['SS06','SS10','SS18'].flatMap(code=>views.map(view=>({code,view})));
   if(set==='signs')return ['SS06','SS08','SS10'].flatMap(code=>views.map(view=>({code,view})));
   if(set==='revision')return ['SS03','SS06','SS08'].flatMap(code=>views.map(view=>({code,view})));
   if(set==='control')return ['SS08','SS09','SS10'].flatMap(code=>views.map(view=>({code,view})));
