@@ -264,7 +264,8 @@ export function development(){
     ['U670','regionPlan','population','Région d’arrivée après épuisement du premier essai'],
     ['U672','possibleStudy','regionPlan','Préparation d’une mesure et révision partielle'],
     ['U673','projectedRole','possibleStudy','Participant et image projetée'],
-    ['U674','relocate','projectedRole','Déplacement d’un appui déjà installé']
+    ['U674','relocate','projectedRole','Déplacement d’un appui déjà installé'],
+    ['U677','stock','relocate','Préserver le choix d’utilisation des moyens']
   ];
   const lines=[];
   for(const [id,arm,ref,label]of publications){

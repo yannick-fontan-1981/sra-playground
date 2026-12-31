@@ -39,6 +39,8 @@ test('The isolated reader uses the archived comparisons, separate from the pilot
   assert.deepEqual([casting.native.won,casting.views.won],[55,491]);
   const mobility=lines.find(t=>t.id==='U674');
   assert.deepEqual([mobility.native.won,mobility.views.won],[56,497]);
+  const stock=lines.find(t=>t.id==='U677');
+  assert.deepEqual([stock.native.won,stock.views.won,stock.views.gained,stock.views.lost],[56,509,12,0]);
   const status=developmentStatus({lines:until,pilots,checks});
   assert(status.intro.includes('SS06 +5'));
   assert(!status.intro.includes('SS05'));
