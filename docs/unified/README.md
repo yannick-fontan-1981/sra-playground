@@ -18981,3 +18981,22 @@ L'essai de passation à ordre programmé reste dans son archive. La nouvelle opt
 Le graphe d'effets instancié est traité par `reasoning.planning.strips`. Les besoins suspendus sont recherchés par `mobilization.continuity.obligations`. Un ordre sans cette seconde vérification peut encore passer l'épreuve physique complète. L'ancien contrat strict de C2 demeure disponible. Une projection invalide ou trop coûteuse ne donne pas de geste. L'ordonnancement est construit à la demande, les familles d'effets et la manière de projeter les tâches sont encore programmées.
 
 Les 24 configurations de deux couloirs de `tests/knowledge/atlas/access-order.test.mjs` varient le sens de l'effet, l'orientation et l'éloignement de la destination. Deux participants sans pouvoir d'échange y suffisent. Les contre-épreuves portent sur une sortie déconnectée, des accès de même polarité et une charge qui ne commande rien. Le calcul direct réécrit les trois déductions à hypothèses égales. Contrôle des tests d'atlas et d'accès, 118 réussis. Aucun élargissement du périmètre natif. Les 900 formes restent la base de travail. Prochaine question, une fonction manquante peut-elle engendrer sa propre recherche de porteur sans ordre fourni ?
+
+### C7b–d · Un deuxième niveau par composition sur une admission travaillée
+
+Gel [41c3a2c87](https://github.com/yannick-fontan-1981/sra-playground/commit/41c3a2c87f47ba31afb99294a48fda6c619e61f5). Les douze configurations ont reproduit les traces publiques, calculs enregistrés et coûts discrets de la première passe. **22 320 commandes** par passe, rejouées nativement. Ouvertures inchangées, aucun renseignement sur le panel réservé.
+
+| Départs depuis l'ouverture | Niveaux sur 80 | Gestes | Jeux terminés supplémentaires |
+|---|---:|---:|---:|
+| AC11a, accès passif | 40 | 1 821 | 0 |
+| AC avec projet construit et calcul direct à hypothèses égales, chacun | 41 | 1 886 | 0 |
+| Relais intact | 40 | 1 845 | 0 |
+| Relais et projet, avec ou sans transmission des faits, chacun | 41 | 1 910 | 0 |
+
+Le diagnostic ouvert SS18 passe de 1/8 à 2/8. Aucun écart sur les neuf autres. L'ancienne configuration n'a plus d'offre au geste global 43. La nouvelle choisit de descendre. L'agent a relié la présence d'un participant isolé, une issue unique, sa condition fermée et la possibilité d'en changer la valeur. La troisième commande locale ouvre l'issue. Au geste global 45, il compose un ordre de huit effets, le simule en 90 développements et 329 transitions et produit un projet de 55 gestes. Les 54 retours intermédiaires concordent, puis vient le crédit. Au geste 73 la sortie est constatée alors que l'accès se ferme. C'est précisément le cas qui interdit un veto sur toute fermeture. Au troisième départ, après huit gestes, le budget de transitions est épuisé.
+
+Le retrait de la lecture des régions ou de l'enquête initiale restitue le parcours antérieur. Sans ordonnancement ou sans recours à un échange pour délier l'opérateur, trois gestes de plus mais toujours un seul crédit. Retirer la vérification de restauration ou l'emploi de son résultat ajoute 4 développements et 10 transitions à score et gestes constants. Aucun gain propre au volume de l'atlas ou à sa voie d'appel. Aucun gain imputable à la transmission entre lecteurs. Les rôles et effets candidats sont encore en partie imposés par l'implémentation. Ni l'ordre ni les commandes de l'archive SS18 ne sont importés.
+
+Maximum observé 23 branches. Le lecteur seul avec composition a consommé 22,57 s CPU, dont les chronomètres de capteurs et recherche affichent 6,46 s et 6,08 s en temps écoulé, pointe de recherche à 552 ms. Les coûts sont fournis par départ dans [C7b](evidence/C7b-access.json.gz), [C7c](evidence/C7c-access.json.gz) et [C7d](evidence/C7d-access.json.gz). Passages concurrents, aucun verdict de vitesse. Reproduction avec `node scripts/unified/access-construction.mjs sortie.json.gz` suivi respectivement de `before build local`, `omit relay separate` ou `noTopology noOrder noReview noExchange noRecovery noTest`. Vérification par `node --test tests/unified/access-construction.test.mjs`.
+
+Le pilote intégral résout déjà ces dix admissions. Aucune promotion, nouvelle victoire indépendante ou consultation d'échec masqué. Le prochain essai de profondeur retire l'enchaînement des porteurs sur DIM6 et conserve les mêmes primitives. Il confronte deux fonctions sur deux sites à deux fonctions compatibles sur un même site.
