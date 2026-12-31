@@ -18393,3 +18393,25 @@ Les cinq catégories totalisent 16 452 appels. La compétence a anticipé 6 948 
 Face au meilleur mécanisme courant, 49 corrections, 20 détériorations et neuf désaccords où les deux méthodes échouent. Le témoin aurait aussi raison dans 230 des 761 abstentions. Sur 1 304 prévisions où seules les deux formes de contact restent envisageables, 293 annoncent un déplacement, dont 287 confirmés. La comparaison reste conditionnelle à l’observation du mouvement du porteur et à la conservation du marqueur. Deux modes peuvent être d’accord pour de mauvaises raisons. Un déplacement concomitant ne prouve ni la causalité du geste ni l’intention d’un objet.
 
 `node scripts/unified/motion-accounts.mjs <captures-U596s> <résultat.json.gz>` et `node --test tests/unified/motion-accounts.test.mjs`. Le témoin cumulatif est recalculé par `compareAccounts` à partir des seules prévisions antérieures. 19 tests avec les contrôles de lecture et de mouvement. Étape suivante, laisser la représentation construire une hypothèse de destination, en déduire l’expérience qui changerait le choix et rejeter l’hypothèse si l’effet anticipé ne survient pas.
+
+<a id="ac9-u620"></a>
+### U620a · Peut-on attribuer les décisions du modèle AC9a ?
+
+[Mesures et premiers écarts](evidence/U620a-knowledge.json.gz) sur [AC9a gelé](https://github.com/yannick-fontan-1981/sra-playground/tree/4ce277829199435c9f69f53508c42284b8fd52ff). Vérification indépendante depuis la première image native. Le modèle AC reçoit les pixels, les contrôles et le budget à chaque tour. Il choisit lui-même ses hypothèses, besoins et commandes. Les deux jeux sont des diagnostics connus.
+
+| Configuration | SS04, niveaux / gestes | SS05, niveaux / gestes |
+|---|---:|---:|
+| U614b avec héritage | 8 / 397 | 8 / 379 |
+| Même pilote, AC observateur | 8 / 397 | 8 / 379 |
+| U614b sans héritage | 5 / 221 | 1 / 29 |
+| AC9a seul, sans héritage | 5 / 221 | 3 / 134 |
+| AC sans réfutation des couplages | 2 / 98 | 3 / 134 |
+| AC sans organisation des accès | 5 / 221 | 3 / 134 |
+| AC sans les deux | 2 / 98 | 3 / 134 |
+| AC sans la représentation de grille | 0 / 0 | 0 / 0 |
+
+**Ce que le contrôle distingue.** Les huit trajectoires publiées par AC sont reproduites à l’identique. Huit retraits supplémentaires portent le total à 2 976 gestes rejoués. Sur SS04, la révision des hypothèses est nécessaire à trois des niveaux atteints dans cette comparaison. Premier écart au geste 97. Le témoin sans héritage parvient déjà au même résultat. Sur SS05, le modèle propose le geste 30 là où le témoin sans héritage s’abstient. Il atteint deux niveaux de plus. Aucun des deux retraits de raisonnement ne suffit à en établir la cause. Le retrait du parent spatial supprime toutes les propositions dès le début. Il ne localise pas le facteur différentiel. Interaction des deux retraits égale à zéro niveau.
+
+**Coût et portée.** 11 branches au plus sur les deux parcours AC seuls. Le p95 observé hors capteurs et recherche est de 1,51 et 1,17 ms, différent du premier relevé AC. Le temps varie avec les conditions d’exécution. Aucun nouveau jeu, aucune intégration active. La comparaison de référence conserve la mémoire et gagne déjà 16 niveaux sur 16.
+
+`node scripts/unified/knowledge-control.mjs <checkout-AC9a-propre> <sortie.json.gz>` vérifie le SHA externe, appelle le lecteur dans le banc U617a et vérifie les commandes par rejeu indépendant. Le pilote partagé ne dépend pas du code expérimental AC. Huit tests d’interface et de preuve passent.
