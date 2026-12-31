@@ -35,6 +35,8 @@ test('The isolated reader uses the archived comparisons, separate from the pilot
   const preparation=lines.find(t=>t.id==='U672');
   assert.equal(preparation.native.won,54);
   assert.equal(preparation.views.won,484);
+  const casting=lines.find(t=>t.id==='U673');
+  assert.deepEqual([casting.native.won,casting.views.won],[55,491]);
   const status=developmentStatus({lines:until,pilots,checks});
   assert(status.intro.includes('SS06 +5'));
   assert(!status.intro.includes('SS05'));

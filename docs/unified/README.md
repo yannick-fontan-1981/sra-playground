@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Dernière évaluation vérifiée U644z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
-**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 54 niveaux sur 80 entre U654 et U672. 4 jeux terminés sur les dix départs ouverts. Écarts entre ces deux mesures sur les mêmes départs ouverts, SS03 +1, SS06 +5, SS09 +3, SS10 +3.
+**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 55 niveaux sur 80 entre U654 et U673. 4 jeux terminés sur les dix départs ouverts. Écarts entre ces deux mesures sur les mêmes départs ouverts, SS03 +1, SS06 +5, SS09 +4, SS10 +3.
 
 | Lecteur isolé | Niveaux natifs | Gains / pertes | Gestes | Développements | Transformations |
 |---|---:|---:|---:|---:|---:|
@@ -26,8 +26,9 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U669](evidence/U669b-projects.json.gz) · Enquête immédiate écartée | 43/80 | 0 / 8 | 2 107 | 532 960 | [421/800](evidence/U669d-projects.json.gz) |
 | [U670](evidence/U670b-projects.json.gz) · Région d’arrivée après épuisement du premier essai | 53/80 | 2 / 0 | 2 562 | 561 995 | [473/800](evidence/U670d-projects.json.gz) |
 | [U672](evidence/U672b-projects.json.gz) · Préparation d’une mesure et révision partielle | 54/80 | 1 / 0 | 2 625 | 570 211 | [484/800](evidence/U672d-projects.json.gz) |
+| [U673](evidence/U673b-projects.json.gz) · Participant et image projetée | 55/80 | 1 / 0 | 2 649 | 610 743 | [491/800](evidence/U673d-projects.json.gz) |
 
-Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Mesures ultérieures du pilote sur les mêmes départs. U667w (privation) donne 38/80 en 2 568 gestes. U667x (intact) donne 80/80 en 4 231 gestes. Chaque essai est comparé à sa propre référence. U669 et U670 repartent tous deux de U668. Une présentation transformée reste une variante du même jeu.
+Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Mesures ultérieures du pilote sur les mêmes départs. U667w (privation) donne 38/80 en 2 568 gestes. U667x (intact) donne 80/80 en 4 231 gestes. U671s (privation) donne 40/80 en 2 632 gestes. Chaque essai est comparé à sa propre référence. U669 et U670 repartent tous deux de U668. Une présentation transformée reste une variante du même jeu.
 
 Sur les 16 477 occasions du dernier essai masqué, 8 163 sans lecture du modèle, 5 900 limitées par les ressources, 1 604 propositions et 2 remplacements de décision. Les gains du panel sont mesurés séparément.
 
@@ -19805,3 +19806,11 @@ Au geste 229, le modèle déduit que deux appuis sont requis aux sites 94 et 152
 Interaction de +1 niveau. Retirer l’opération après la mesure ramène à 55. Retirer la prise en compte des 17 points d’articulation fait émerger un autre projet de 113 gestes et ramène à 55. La recherche conjointe conserve les lois et le simulateur. Les affectations, la portée proposée et le trajet sont calculés en situation. Les types de variations et les coefficients de classement ont été programmés. La sélection du seul autre participant disponible obtient exactement les mêmes gestes ici. Une scène construite à trois participants sépare les deux méthodes. Le calcul direct doté des mêmes inférences reproduit les résultats, y compris les décisions. 38 formes mobilisées contre 37, dont `world.shapes.joint` interrogée par son effet. Aucun avantage spécifique de la taille de l’atlas.
 
 La priorité au calcul qui vient d’acquérir une opération évite 12 000 développements au geste 230, pour le même trajet de 84 commandes obtenu en 769 développements. L’application immédiate dans tous les cas ajoute huit gestes sur SS05. Le premier prototype sans filtre perd deux niveaux sur SS06 par consommation de tests, bilan 54 malgré le gain sur SS09. Le contrôle de la rive, de la disponibilité et du besoin en amont supprime cette perte. Totaux retenus de 608 365 développements et 4 054 283 transitions, contre 610 743 et 4 048 898. 29 branches au maximum. 95ᵉ centile hors capteurs et recherche de 14,84 ms, pointe de recherche de 2,63 s sous charge concurrente. La cible de coût reste ouverte. Transformations mesurées séparément. Aucun acquis transféré au pilote par défaut.
+
+### U673e · Une confusion corrigée dans deux univers de développement
+
+[Comparaison des cinq conditions sur 100 départs transformés](evidence/U673d-projects.json.gz), 116 440 gestes rejoués. Même gel `bc3221ce63109de7f20800b130b119334a75abd5` que [U673b](evidence/U673b-projects.json.gz). Les sept divergences physiques ajoutent chacune un niveau au lecteur isolé. 484 → **491/800**, 38 parcours complets sur 100 dans les deux cas et aucune perte. Le fond seul, les deux indices réunis et le direct atteignent 491. La seule géométrie reste à 484.
+
+Sur SS09, changement de palette, miroir et translation conduisent au même écart au geste 207. Sur SS07, la réflexion verticale, le demi-tour, la rotation antihoraire et la réflexion suivant l’autre diagonale font réapparaître l’ambiguïté au geste 42. La révision fondée sur le support physique l’écarte. Par exemple, en réflexion verticale, le modèle écarte la forme en 154 au profit de celle en 192. Il monte au lieu de cliquer en (39,30). Une conséquence de projection est confirmée en 194 au geste 52. Le deuxième niveau est franchi en 59 gestes. Les quatre cas retrouvent un niveau déjà réussi dans la vue native. C’est une réutilisation entre deux diagnostics ouverts, non une qualification indépendante.
+
+Le calcul passe de 5 013 577 à 5 249 815 développements et de 32 734 802 à 34 401 745 transitions. 23 408 gestes contre 23 108 pour les deux conditions comparées. Il reste des pertes d’invariance, dont deux orientations de SS09 sans aucun crédit. Ni ces répétitions ni l’amélioration de la lecture du sol ne prouvent une capacité à transférer d’un univers nouveau au suivant. Le tableau de progression inclut U671s et U673. Les lignes ne changent pas le dernier verdict masqué.

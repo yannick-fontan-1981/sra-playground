@@ -39,3 +39,26 @@ test('U673 distinguishes substrate, reflected geometry and a later forecast on a
   assert(compare('projectedRole','untestedRole').differences.every(t=>t.equal));
   assert(compare('groundOnly','projectedRole').differences.every(t=>t.equal));
 });
+
+test('U673 reassigns one participant in four views of a second disclosed start',()=>{
+  const {x,compare,metrics}=loadStudy('U673d');
+  assert.deepEqual(keys.map(k=>metrics(k).won),[484,491,484,491,491]);
+  const p=compare('possibleStudy','projectedRole');
+  assert.deepEqual([p.gained,p.lost],[7,0]);
+  const changed=p.differences.filter(t=>!t.equal);
+  assert.deepEqual(changed.map(t=>[t.code,t.view,t.first.at]),[
+    ...['vertical','halfturn','counterclockwise','anti'].map(v=>['SS07',v,42]),
+    ...['palette','mirror','shift'].map(v=>['SS09',v,207])
+  ]);
+  assert(compare('groundOnly','projectedRole').differences.every(t=>t.equal));
+  assert(compare('possibleStudy','geometryOnly').differences.every(t=>t.equal));
+  for(const t of changed){
+    const r=x.arms.projectedRole.records.find(q=>q.code===t.code&&q.view===t.view);
+    const moments=x.observations[r.trace];
+    const update=moments.find(s=>s.prior.casting?.selected===1);
+    assert.equal(update.i,t.code==='SS07'?42:203);
+    assert.equal(moments.find(s=>s.i===(t.code==='SS07'?52:207)).after.receipt.sign.status,'corroborated');
+  }
+  assert.deepEqual([metrics('projectedRole').finished,metrics('projectedRole').actions],[38,23408]);
+  assert.equal(Object.values(x.arms).reduce((n,t)=>n+t.metrics.actions,0),116440);
+});
