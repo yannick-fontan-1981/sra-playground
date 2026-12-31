@@ -20218,3 +20218,25 @@ Comparer départ froid, mémoire U690a, permutation circulaire du lien, calcul l
 ### U690ba · Correction de l’examinateur avant tout résultat
 
 Au premier lancement, l’absence de lecteur dans le bras aléatoire a été encodée par le booléen faux, entraînant une erreur d’appel à `consider`. Aucun score examiné, aucun tirage retiré. Employer une valeur absente dans ce seul bras et reprendre intégralement les mêmes 1 440 essais. Mémoire, capteurs, conditions, budgets et politiques identiques au [gel U690b](https://github.com/yannick-fontan-1981/sra-playground/commit/0004ea11124cd497788e668d6e6682e4caffd9d2).
+
+### U690c · Une analogie révisée en jeu, aucun gain face au départ froid
+
+[Programme gelé et correction de l’examinateur](https://github.com/yannick-fontan-1981/sra-playground/commit/cc65cf5fb8aacf2164412d66acccaa2e98be3b20) · [1 440 journaux](evidence/U690c-reserve.json.gz) · [Rejeu et contrôles](../../tests/unified/reserve-comparison.test.mjs). 8 085 gestes de développement C, reproduits deux fois avec les mêmes observations, prévisions et commandes. Seules les quatre apparences diffèrent dans chaque groupe. Avec la loi connue, **28 conditions sur 36** sont solubles, 112 présentations sur 144. Si l’examinateur connaît le répertoire des transitions et ignore la loi effective, une stratégie commune conditionnée aux effets publics existe dans les douze groupes pour les variantes solubles. Il ne fournit cette information à aucun lecteur.
+
+| Traitement | Réactivation /48 | Finie /48 | Refus /48 | Total /144 | Gestes |
+|---|---:|---:|---:|---:|---:|
+| Source apprise | 48 | 32 | 16 | **96** | 772 |
+| Froid, calcul direct équipé, préférence simple, observation sans décision (chacun) | 48 | 32 | 16 | 96 | 772 |
+| Liens permutés | 17 | 32 | 15 | 64 | 735 |
+| Révision désactivée | 48 | 32 | 0 | 80 | 808 |
+| Séparation des résultats immédiats | 47 | 32 | 16 | 95 | 774 |
+| Sans opération de dépense | 16 | 16 | 16 | 48 | 924 |
+| Hasard légal fixé | 0 | 0 | 0 | 0 | 984 |
+
+**Ce que l’analogie change.** La mémoire de la source modifie le premier geste dans 36 présentations, avec exactement les mêmes gains, pertes et coûts en gestes que le lecteur qui apprend localement. Le traitement résout 24 conditions sur 36 sous les quatre présentations. Permuter les liens coûte 33 succès et en apporte un. Ce contrôle établit le risque d’une mauvaise correspondance. Il ne prouve aucun bénéfice du transfert face au lecteur froid ni face à l’heuristique de correspondance.
+
+**Ce que la révision change.** Cas 8, vue initiale. Les rôles identifiés donnent une unité libre, deux unités bloquées, aucune engagée. Avant le contact en (32,10), le modèle projette (1,1,1). La réserve effective reste (1,2,0). Le lecteur révoque l’analogie, suspend les opérations de même signature et mesure en (11,10) puis par quatre commandes sans contact. Crédit en six gestes. Le témoin figé répète le contact huit fois sans crédit. À image identique dans la réserve épuisable, le premier contact donne (0,2,1), une dépense effective sans retour. Le modèle abandonne alors la prémisse de renouvellement. Au total, retrait dans les 96 situations où la loi est contredite et jamais dans les 48 compatibles. Le retrait global de la révision coûte quatre conditions de refus, résultat également obtenu avec révision locale sans mémoire de source.
+
+**Impasse.** Quatre conditions supplémentaires de refus, chacune sous quatre apparences, sont encore solubles. Elles sont toutes manquées. La première mesure risquée coûte une commande de trop. Le classement compare les suites après une dépense effective et consigne l’absence de changement parmi les rivales, mais n’impute pas le prix de cette dernière dans le choix. Un succès à la limite pourrait exiger de renoncer à une expérience discriminante. Ces conditions sont désormais exposées.
+
+**Coût.** 2 088 consultations contre 2 028 à froid, huit branches au maximum. Médiane 1,56 ms, p95 3,40 ms et maximum 17,90 ms pour le lecteur, p95 0,37 ms hors lecture et projection. Direct à gestes et révisions identiques, p95 total 3,33 ms. 16,86 s CPU pour l’ensemble initial. Aucun pilote modifié et aucune preuve native.
