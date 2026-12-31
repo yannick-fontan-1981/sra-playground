@@ -6,7 +6,7 @@ import {order} from './contrast-terms.mjs';
 
 const same=(p,q)=>canonical(p)===canonical(q);
 const add=(list,i)=>{if(!list.includes(i))list.push(i)};
-export function measuredSettlement(log){
+export function measuredSettlement(log,timed=false){
   function expect({report:v,pending,last},scene,command,cost){
     if(!cost.assess(0,v.jobs.length+6))return;
     if(command.d===7&&v.canUndo&&last){
@@ -76,7 +76,7 @@ export function measuredSettlement(log){
     v.canUndo=menu.includes(7)&&index===0;
     const signal=Boolean(index);
     add(v.durations,duration);
-    v.observed.push({index:i,signal});
+    v.observed.push({index:i,signal,...timed&&{duration}});
     if(!signal)add(v.spent,i);
     Object.assign(v,next);
     const refuted=forecast!==null&&forecast!==signal;

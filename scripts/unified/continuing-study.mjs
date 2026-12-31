@@ -81,7 +81,7 @@ function versionChain(sequence){
   return {cards:all,counts};
 }
 
-async function learn(specs,prior,initial){
+export async function learn(specs,prior,initial,settings={}){
   const started=performance.now();
   const memory=structuredClone(prior);
   const tape=new Map();
@@ -90,7 +90,7 @@ async function learn(specs,prior,initial){
     let packet=initial;
     let study;
     for(let j=0;j<specs.length;j+=slice){
-      const {load}=await configure(packet,{},true);
+      const {load}=await configure(packet,settings,true);
       const first=sha(packet);
       for(const spec of specs.slice(j,j+slice)){
         const r=await play(spec,tape);
@@ -108,7 +108,7 @@ async function learn(specs,prior,initial){
       initial:sha(initial),final:canonicalArchive(packet)};
   });
 }
-async function measure(specs,config,reference){
+export async function measure(specs,config,reference){
   const start=performance.now();
   const tape=new Map();
   return session(async ({open,play,configure})=>{

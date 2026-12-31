@@ -27,7 +27,7 @@ const packet=x=>{
   assert.equal(Buffer.byteLength(JSON.stringify(value)),x.bytes);
   return value;
 };
-function checkPublic(run,rows,training,tape){
+export function checkPublic(run,rows,training,tape){
   assert.deepEqual(run.summary,statistics(run.rows));
   const result=auditSeries(rows,run.rows);
   if(run.scores)assert.deepEqual(run.scores,result);
@@ -73,7 +73,7 @@ export function checkLaunch(ids,run){
   assert(!ids.has(ticket),'reused startup receipt');
   ids.add(ticket);
 }
-function verifyLearning(run,sources,earlier,previous,ids){
+export function verifyLearning(run,sources,earlier,previous,ids){
   assert.equal(run.initial,sha(previous));
   checkPublic(run,sources,true,new Map());
   checkLaunch(ids,run);

@@ -91,7 +91,8 @@ function commitment(x){
     valid(x.open.includes(x.staged.index)&&nat(x.staged.finish)&&x.staged.finish>0);
   }else valid(x.staged===null);
   for(const t of x.observed){
-    record(t,['index','signal']);
+    record(t,['index','signal'],['duration']);
+    if(Object.hasOwn(t,'duration'))valid((t.duration===1||t.duration===2)&&x.durations.includes(t.duration));
     valid(ids([t.index],n)&&yesNo(t.signal));
   }
 }

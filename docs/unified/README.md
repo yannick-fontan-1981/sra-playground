@@ -21230,3 +21230,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U745e · Confirmation longitudinale C
 
 [Deux vues des mêmes situations](U745e-confirmation.md). M0 28/120, M3 81/120, 56 gains et trois pertes. 169/240 présentations contre 88. Quatrième type de dessin 38/48 avec le seul parent. 17 arrêts à isoler sur la portée temporelle dans une composition. 48 880 gestes rejoués, direct identique, aucun gain natif attribué. Série désormais exposée.
+
+### U746a · Portée d'une durée avant nouvelle dépense
+
+[Programme de comparaison](../../scripts/unified/continuing-clock.mjs) sur les seules 240 vues désormais exposées de U745e, M3 figé. Vérifier si le coût d'une confirmation doit suivre la relation ou la situation entière. Modifier séparément la planification et la reprise après annulation. Comparer au délai minimal partout, au délai hérité seul, à la mesure locale seule, au calcul maintenu sans droit et au direct. Hypothèse de diminution des 17 arrêts, sans supposer d'avantage sur la borne simple. Douze conditions, zéro mémorisation ou ouverture réservée. 38 tests locaux.

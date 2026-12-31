@@ -92,6 +92,10 @@ function before(obs){
     summary.evidence={facts:p.inputs,claims:p.requests,project:p.project??null,tests:p.forecasts,
       admission:item??null,decisive:d,price:priced};
   }
+  if(item?.clocks){
+    summary.clock={schedules:item.clocks,remaining:item.remaining,
+      outcomes:item.attempts.map(a=>[a.first,a.active,a.at??null,a.reason])};
+  }
   if(p.project?.conditioned)seen=true;
   ticks++;
   if(!action){record(trace.usage,priced);return summary}
