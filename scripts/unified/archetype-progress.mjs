@@ -253,7 +253,8 @@ export function development(){
     ['U655','actors','warranted','Appuis simultanés'],
     ['U656','extent','actors','Portée déduite'],
     ['U657','retained','extent','Obstacles liés'],
-    ['U658','banking','retained','Appuis consommés']
+    ['U658','banking','retained','Appuis consommés'],
+    ['U659','rebound','banking','Rôles et accès révisés']
   ];
   const lines=[];
   for(const [id,arm,ref,label]of publications){

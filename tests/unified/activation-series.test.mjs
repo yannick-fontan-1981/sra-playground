@@ -4,6 +4,7 @@ import {read,digest} from '../../scripts/unified/harness.mjs';
 import {verifyComparison} from '../../scripts/unified/project-comparison.mjs';
 
 const revisions={
+  U659:'fe4acf18b7bfabbd83cc6db53f48cf08ece25ddd',
   U657:'691427ad768f233056ea1bf81bf1cc9cb88ae5e1',
   U658:'f39d3893258db07b6e453653bf535297a6efe196',
   U654:'993d2474bbf4930791a09d8aa4a709f50bd3963f',
@@ -150,5 +151,52 @@ test('U658 prices finite support separately from the value of earlier planning',
     assert.equal(plan(125).bank.required,plan(125).bank.available);
     assert.deepEqual([125,133,147,153].map(i=>plan(i).changes.at(-1).placed),[[148],[108],[209],[229]]);
     assert.deepEqual([133,147,153].map(i=>plan(i).changes.at(-1).stock),[2,1,0]);
+  }
+});
+
+test('U659 revises both the agent and the dependent access relation following a failed hand-off',()=>{
+  for(const [tag,won,actions,gain]of [['b',47,2237,1],['c',90,4216,4],['d',438,20448,3]]){
+    const {x,pair}=checked('U659'+tag,'banking','rebound','directRebound');
+    const m=x.arms.rebound.metrics;
+    assert.deepEqual([m.won,m.actions,pair('banking','rebound').gained],[won,actions,gain]);
+    const changes=pair('banking','rebound').differences.filter(d=>!d.equal);
+    assert.equal(changes.length,gain);
+    assert(changes.every(t=>t.code==='SS10'&&t.delta===1&&t.first.at===196));
+    if(tag!=='c')continue;
+    for(const k of ['reassign','leftAsIs','unlinkedMarks'])assert.equal(x.arms[k].metrics.won,86);
+    for(const name of ['reassign','unlinkedMarks']){
+      const changed=pair('rebound',name).differences.filter(t=>!t.equal);
+      assert.equal(changed.length,4);
+      assert(changed.every(d=>d.delta===-1&&d.first.at===(name==='reassign'?201:197)));
+    }
+    assert(pair('banking','leftAsIs').differences.every(t=>t.equal));
+    assert.equal(x.arms.noAnalogy.metrics.won,58);
+    const winning=x.arms.rebound.records.filter(t=>t.code==='SS10'&&t.won===4);
+    assert.equal(winning.length,4);
+    for (const r of winning){
+      const observed=x.observations[r.trace],find=i=>observed.find(t=>t.i===i);
+      const question=find(195).prior.project.control;
+      assert.equal(question.members.length,3);
+      assert.equal(find(195).after.receipt.control.contradicted,true);
+      assert.equal(find(196).after.receipt.status,'retained');
+      const reading=find(197).after.receipt;
+      assert.equal(reading.status,'reassigned');
+      assert.equal(reading.relation.status,'conjectured');
+      assert.equal(reading.relation.site,question.site);
+      assert.deepEqual(reading.revision.released,[question.site]);
+      assert(question.members.some(t=>t.site===reading.active&&t.condition===-1));
+      const tests=observed.filter(t=>t.after.receipt.dependencies);
+      assert.deepEqual(tests.map(t=>t.i),[222,229,237]);
+      for(const [i,event]of tests.entries()){
+        const before=event.prior.project.dependencyTest[0],after=event.after.receipt.dependencies[0];
+        assert.equal(before.site,question.site);
+        assert.equal(before.receiver,reading.relation.targets[0]);
+        assert.equal(after.receiver,before.receiver);
+        assert.equal(after.status,'consistent');
+        assert.equal(after.open,i!==1);
+        assert.equal(before.before,!after.open);
+        assert(before.options.length&&before.options.every(t=>t.open===after.open));
+      }
+    }
   }
 });

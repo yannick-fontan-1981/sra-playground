@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Dernière évaluation vérifiée U644z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
-**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 46 niveaux sur 80 entre U654 et U658. 3 jeux terminés sur les dix départs ouverts. Gains nets sur les départs connus, SS10 +2 et SS09 +2.
+**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 47 niveaux sur 80 entre U654 et U659. 3 jeux terminés sur les dix départs ouverts. Gains nets sur les départs connus, SS10 +3 et SS09 +2.
 
 | Lecteur isolé | Niveaux natifs | Gains / pertes | Gestes | Développements | Transformations |
 |---|---:|---:|---:|---:|---:|
@@ -17,6 +17,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U656](evidence/U656b-projects.json.gz) · Portée déduite | 44/80 | 1 / 0 | 2 031 | 523 447 | [424/800](evidence/U656d-projects.json.gz) |
 | [U657](evidence/U657b-projects.json.gz) · Obstacles liés | 45/80 | 1 / 0 | 2 111 | 452 310 | [432/800](evidence/U657d-projects.json.gz) |
 | [U658](evidence/U658b-projects.json.gz) · Appuis consommés | 46/80 | 1 / 0 | 2 191 | 433 451 | [435/800](evidence/U658d-projects.json.gz) |
+| [U659](evidence/U659b-projects.json.gz) · Rôles et accès révisés | 47/80 | 1 / 0 | 2 237 | 434 829 | [438/800](evidence/U659d-projects.json.gz) |
 
 Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Ces contrôles précèdent les modifications du lecteur. Une présentation transformée reste une variante du même jeu.
 
@@ -19363,3 +19364,35 @@ Sur les 33 départs et présentations de SS06, SS07 et SS10, viser seulement le 
 **Reproduction.** Procédure U655, avec les politiques de `waves.span` pour les ensembles `native`, `span`, `extended`, puis `waves.consume` pour `native`, `banks`, `extended`. Compiler les comparaisons avec `node scripts/unified/reconstruction-series.mjs span <U657> <ensemble> <sortie-neuve.json.gz> <U656>` puis `node scripts/unified/reconstruction-series.mjs consume <U658> <ensemble> <sortie-neuve.json.gz> <U657>`. Contrôle hors jeu par `node --test tests/unified/activation-series.test.mjs tests/unified/archetype-briefing.test.mjs`.
 
 [U657 natif](evidence/U657b-projects.json.gz) · [Retraits U657](evidence/U657c-projects.json.gz) · [Transformations U657](evidence/U657d-projects.json.gz) · [U658 natif](evidence/U658b-projects.json.gz) · [Retraits U658](evidence/U658c-projects.json.gz) · [Transformations U658](evidence/U658d-projects.json.gz).
+
+### U659 · Une révision de rôle peut modifier le sens d'un autre objet
+
+Code gelé [fe4acf18b](https://github.com/yannick-fontan-1981/sra-playground/commit/fe4acf18b7bfabbd83cc6db53f48cf08ece25ddd). Dix départs ouverts depuis la première image, budgets de U658. Les commandes sont choisies en jeu et rejouées dans le moteur natif. Le diagnostic utilise les images, les commandes et les retours de crédit. Aucune identité de cas dans les 160 modules parcourus par le contrôle des littéraux.
+
+**Difficulté et occasion.** Le projet suppose qu'une sélection transfère le contrôle. Le modèle initial de SS10 ne peut attribuer un rôle à l'une des marques. Sa deuxième confusion est de faire disparaître un lien avec un obstacle quand il range la source parmi les participants. Au geste 195, le lecteur construit trois candidats et anticipe les deux effets possibles de sa sélection. Le contrôle reste au site local 124. Les huit affectations deviennent quatre. La première décision distincte de U658 est le clic en (15,27) au geste 196. Il ne modifie pas l'image. Au geste 197, le clic en (18,30) sur la forme sans rôle transfère le contrôle. La révision est appuyée par cette observation positive et le démenti précédent.
+
+**Ce qui est fourni.** La comparaison des motifs à renommage près, l'énumération bornée des rôles et le déclenchement d'une seconde lecture à la suite de la réaffectation sont programmés. Le modèle lie les formes aux sites sur l'image actuelle, conserve les positions, les lois compatibles et les ancrages, puis refait l'analyse des accès avec le signe libéré comme signal hypothétique. La cible locale 193 est retrouvée à partir des pixels. Aucun site, aucune image, aucune suite et aucun nom de jeu ne sont fournis comme indices au lecteur.
+
+**Décision et prévisions.** Face au témoin qui corrige seulement les rôles, la première commande distincte au geste 201 est 1 au lieu de 5. Avant le geste 222, les quatre projections vivantes prévoient l'ouverture du passage. Au geste 229 elles prévoient sa fermeture. Au geste 237, l'unique projection restante prévoit sa réouverture. Les lectures publiques du récepteur, distinctes de la présence de l'appui, concordent trois fois. Le niveau est franchi au geste 243, soit 52 gestes. La cinquième ouverture atteint une limite de recherche. Ces observations appuient la relation. Elles n'excluent pas toutes les lois rivales.
+
+| Retrait sur SS08, SS09 et SS10, onze vues par départ | Niveaux sur 264 | Gestes |
+|---|---:|---:|
+| U658 sans les deux modifications | 86 | 4 032 |
+| Nouvelle enquête de rôle seule | 86 | 4 120 |
+| Nouvelle lecture de l'accès seule | 86 | 4 032 |
+| Les deux, signes déjà classés seulement | 86 | 4 036 |
+| Les deux, y compris les signes sans rôle | 90 | 4 216 |
+| Direct à hypothèses identiques | 90 | 4 216 |
+
+Interaction **+4 niveaux**. Les quatre gains sont les quatre présentations d'une difficulté unique, en version native, couleurs permutées, miroir et décalage. Retirer l'analogie dans tout le lecteur descend à 58 et affecte aussi des décisions antérieures. Ce contrôle ne localise pas l'apport de cette seule révision. Aucune attribution au volume de l'atlas ou à une supériorité sur le calcul direct.
+
+| Périmètre | Niveaux avant et après | Gestes | Développements | Transitions | CPU lecteur et direct |
+|---|---:|---:|---:|---:|---:|
+| 10 départs natifs | 46 → 47/80 | 2 237 | 434 829 | 2 837 669 | 39,908 et 37,970 s |
+| 100 transformations | 435 → 438/800 | 20 448 | 3 805 707 | 24 674 780 | 428,704 et 423,110 s |
+
+Sur les dix départs, 16 commandes déjà prévues offrent ce test dans 16 états et dix épisodes de cinq jeux. Un seul démenti. Sur les transformations, 110 commandes dans 110 états et 64 épisodes, trois démentis. Aucune perte de niveau et mêmes gestes que le direct. Toujours 3/10 et 30/100 terminés. Maximum de 29 branches. Le temps total par décision sur le natif atteint 4,18 ms en médiane, 12,07 ms au 95e centile, 447,66 ms au maximum. Hors capteurs et recherche, le 95e centile atteint 2,55 ms. Le maximum mémoire du processus est de 399 456 Kio. Les coûts CPU proviennent de passages concurrents.
+
+Le pilote partagé et la qualification indépendante restent à leurs mesures U644. Pour invalider une conclusion trop large, éprouver une possibilité construite à partir de lectures sans rôle spatial fourni, dont une expire après l'autre. Le premier essai réservé restera distinct des jeux ouverts.
+
+**Reproduction.** Procédure U655 avec `waves.control`, ensembles `native`, `control`, `extended`. Comparer par `node scripts/unified/reconstruction-series.mjs control <U659> <ensemble> <sortie-neuve.json.gz> <U658>`. Vérifier par `node --test tests/knowledge/atlas/role-experiment.test.mjs tests/unified/activation-series.test.mjs`. [Natif](evidence/U659b-projects.json.gz) · [Retraits et prévisions](evidence/U659c-projects.json.gz) · [Transformations](evidence/U659d-projects.json.gz) · [Inventaire](U649-inventaire.md).

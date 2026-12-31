@@ -22,6 +22,17 @@ Ce relevé nomme les lacunes et situe les interventions. Une question peut recou
 | Métacognition | Dépenser le budget ne réfute aucune hypothèse. Sur les cent transformations, U650 s'arrête 47 fois par limite de recherche et 20 fois faute de projet soutenu. | Séparer les motifs d'arrêt dans l'examinateur. Déclencher la transformation utile depuis le modèle reste à éprouver. Question ouverte. |
 | Stratégies | Une expérience sert aussi à poursuivre un plan. Le faire systématiquement pourrait supprimer le seul indice restant. | Estimer l'utilité d'une expérience et identifier la mesure sur le trajet. Enrichissement U650 et U651. U653 perd des enquêtes en liant la question au moyen de la tester. U654 sépare ces décisions et restaure les crédits. Faire varier la durée du témoin et la consommation. |
 
+## Mise à jour après U652–U659
+
+| Domaines | Relation mise à l'épreuve | Limite à conserver |
+|---|---|---|
+| Entités et parties, représentations | Le rôle supposé d'un signe peut empêcher de lire sa relation avec un autre. U659 recalcule l'interprétation dépendante en conservant la maille, les mobiles observés, leurs positions et les lois encore compatibles. | Un échec de sélection isolé ne suffit pas pour déplacer un rôle. Un signal recouvert ne mesure pas une ouverture. |
+| Fonctions, ressources, conservation | U652 reconstruit l'offre d'un support par inversion du contact. U655 cherche plusieurs fonctions simultanées. U658 distingue le support réutilisable d'un matériau déposé et consommé. | Un prix minimal ne prouve pas qu'une suite physique le réalise. Deux plans ne peuvent dépenser le même stock. |
+| Possibilités, nécessité et suffisance, équivalences | U657 relâche provisoirement l'hypothèse d'imperméabilité. U658 oppose anticipation et reprise tardive. | À résultat égal, comparer les gestes et la recherche. Un second moyen peut remplacer le premier. |
+| Causalité, temps et histoire | Recomposer les effets après chaque sous-projet et réutiliser les gestes prévus comme mesures. U659 confronte trois ouvertures ou fermetures anticipées aux prochaines images. | Une source seule ne distingue pas l'action du porteur d'une coïncidence. Les retraits mesurent l'effet de l'inférence sur le comportement du lecteur. |
+| Incertitude, invention conceptuelle | U653–U654 distinguent enquête et moyen d'y répondre. U656 fait varier une constante d'interaction. U657 propose la portée partagée qui rend plusieurs effets compatibles. | La plus petite portée et la plus fréquente sont encore indiscernables au score. L'opérateur général de variation est fourni. |
+| Métacognition, stratégies | Changer de représentation lorsque l'effet visé est absent ou qu'une commande utile dément une prémisse. Retirer une composante à la fois puis les deux ensemble. | Vérifier en terrain réservé la possibilité de retrouver une procédure adéquate à partir des observations sans ordre de tâches injecté. |
+
 ### Provenance
 
 [Atlas AC9c](../knowledge/atlas/AC9c.md), [AC10a](../knowledge/atlas/AC10a.md), [AC11a](../knowledge/atlas/AC11a.md). Pour les études U, les gels, les contrôles et les preuves sont inscrits dans le [registre des expériences](README.md). L'inventaire n'introduit aucun changement dans le pilote ou dans le nombre de formes.
