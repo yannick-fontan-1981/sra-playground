@@ -100,6 +100,26 @@ export function canResume(plan,context,assessment){
   return !!(context.compareClaims&&context.continued&&assessment.status==='supported'&&
     Array.isArray(plan.route)&&plan.route.length>1);
 }
+// A different proposer may have supplied the actual command. Credit its
+// evidence only for a prediction made before the command and a narrowing
+// that keeps exactly the projected outcome. No authority travels with it.
+// continuationOf still checks the observed state, purpose and exact suffix.
+export function peerForecast(assessment,complete,same,sponsored,any=false){
+  if(!complete||!same||sponsored||assessment?.status!=='supported')return;
+  const {consistent,assumptions}=assessment;
+  if(!Number.isSafeInteger(consistent)||!Number.isSafeInteger(assumptions)||
+     consistent<1||consistent>assumptions||assumptions>32)return;
+  if(!any&&consistent===assumptions)return;
+  return {predicted:consistent,possible:assumptions,any:!!any};
+}
+
+export function peerReceipt(forecast,reply,credit){
+  if(!forecast||credit||!reply?.aligned||!reply.continued||!reply.explained||reply.scope||
+    reply.status==='reopened'||reply.status==='missing')return false;
+  return forecast.any||reply.status==='narrowed'&&reply.prior===forecast.possible&&
+    reply.left===forecast.predicted&&reply.left>0&&reply.left<reply.prior;
+}
+
 export function pledge(r){
   const a=r?.proof?.evidence?.scope;
   if(!a?.states?.length||!a.goal)return;

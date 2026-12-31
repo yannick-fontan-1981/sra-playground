@@ -9,7 +9,7 @@ import {sight} from './access-facts.mjs';
 import {futureFor} from './access-future.mjs';
 import {createLearner} from '../knowledge/atlas/learner.mjs';
 import {assessOutcome,openingFor,renewal,continuationOf,canResume,pledge,
-  tentative,inquiryWarrant,carryFinding,samePurpose} from './model-outcome.mjs';
+  tentative,inquiryWarrant,carryFinding,samePurpose,peerForecast,peerReceipt} from './model-outcome.mjs';
 import {answerToTest} from '../knowledge/atlas/project-evidence.mjs';
 import {initialEffort} from '../knowledge/atlas/projects.mjs';
 import {compareObligations} from './compatible-projects.mjs';
@@ -116,6 +116,7 @@ export class ModelAdvisor{
   }
   before({o,rows,left}){
     this.sponsored=false;
+    this.common=undefined;
     this.pending=this.suggestion=this.incumbent=this.selected=this.review=this.issued=this.record=undefined;
     if(o.state==='GAME_OVER'||!Number.isSafeInteger(left)||left<1)return;
     const menu=publicMenu(o);
@@ -207,6 +208,8 @@ export class ModelAdvisor{
       admitted||opening||authorized||competing;
     this.sponsored=authorized||eligible&&!!viable;
     const same=agrees(this.incumbent,r.command);
+    if(this.options.peerEvidence&&this.options.actModel&&!this.options.silentRelay)
+      this.common=peerForecast(supported,this.ready,same,this.sponsored,this.options.anyPeer);
     if(this.options.recordModel){
       const guards=['continued','study','trialInference','movement','access','course','experiment',
         'delivery','receipt','classification','possibleEnd','instrumental','inference','agreement',
@@ -216,6 +219,7 @@ export class ModelAdvisor{
         sequence:sequenceSupport(plan),owner:plan?.relation,...(comparison&&{comparison}),
         confirmed,authorized,renewed:!!retained,advice:renew.advice,
         ...(this.options.groundInquiry&&inquiry&&{inquiry}),
+        ...(this.common&&{peerForecast:this.common}),
         surface,continued:!!continued,finding:inherited?this.finding.basis:undefined,
         project:r.proof.project.intent,length:r.proof.project.length,assessment:supported};
     }
@@ -304,7 +308,10 @@ export class ModelAdvisor{
     if(this.issued&&(r?.revised||r?.revision))t.corrected++;
     this.verified=!!(r?.aligned&&r?.continued&&r?.explained&&!credit);
     if(this.options.renewModel&&this.verified&&this.ready)this.previous=this.suggestion?.proof.trajectory.ops;
-    if(this.options.honourModel&&this.sponsored&&this.verified)this.owned=pledge(this.suggestion);
+    const supportedByPeer=this.common&&!this.issued&&peerReceipt(this.common,r,credit);
+    if(this.options.honourModel&&this.verified&&
+       (this.sponsored||supportedByPeer&&!this.options.observePeer))
+      this.owned=pledge(this.suggestion);
     if(this.options.reconsiderModel&&this.sponsored&&!credit&&!this.verified)
       this.finding=carryFinding(this.suggestion,r);
     // The no-retention control settles the same actual public return,
@@ -321,6 +328,7 @@ export class ModelAdvisor{
       return {status:r?.status,aligned:r?.aligned,explained:r?.explained,prior:r?.prior,left:r?.left,
         changed:r?.changed,links:r?.newLinks,revision:r?.revision,credit,continued:r?.continued,
         check:answerToTest(scope,r),finding:this.finding?.basis,
+        ...(this.common&&{peerReceipt:{confirmed:!!supportedByPeer,retained:!!(this.owned&&supportedByPeer)}}),
         ...(this.options.constructMeans&&{actual:r?.actual,scope:r?.scope,
           updates:r?.calculations?.map(({source,term,status,used})=>({source,term,status,used}))})};
     }

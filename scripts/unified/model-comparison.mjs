@@ -10,6 +10,22 @@ import {cohort,pairing} from './coupling-comparison.mjs';
 import {modelCounts} from '../../src/gsa/factors/model-advisor.mjs';
 
 export const trials={
+  peerReduced:{
+    U683b:'modelprovisionrecordedwithoutnominationrelative',
+    U683c:'modeljointcreditrecordedwithoutnominationrelative',
+    U683d:'modeljointcreditwatchwithoutnominationrelative',
+    U683e:'modeljointcreditanywithoutnominationrelative',
+    U683f:'modeljointcreditdirectwithoutnominationrelative',
+    U683g:'modeljointcreditwithoutnominationrelative'
+  },
+  peerIntact:{
+    U683h:'modelprovisionrecorded',
+    U683i:'modeljointcreditrecorded',
+    U683j:'modeljointcreditwatch',
+    U683k:'modeljointcreditany',
+    U683l:'modeljointcreditdirect',
+    U683m:'modeljointcredit'
+  },
   provisionWatch:{
     U680b:'contactstakes',
     U680c:'modelprovisionwatch'
