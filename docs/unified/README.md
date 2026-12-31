@@ -20878,3 +20878,25 @@ La marque autour d'une sélection, le transfert de la forme complète, la persis
 Avant essais actifs, 260 tests réussis par `node --test --test-concurrency=2 tests/knowledge/atlas/*.test.mjs tests/unified/history-*.test.mjs`. Sur le préfixe exposé de SB26, les 58 déplacements sont compatibles et la première solution reproduit les 124 commandes. Mesurer le rôle des marques, du calcul d'affectation, des appels, de la vérification après action et du test final. Un retrait bloquant un droit d'agir appelle un contrôle de remplacement. Conserver le choix sériel, l'alignement simple, le premier programme et l'exécution sans retour. Distinguer le lecteur isolé du pilote historique.
 
 Depuis ce gel, `node scripts/unified/placement-study.mjs <dossier> active 0 1`, puis remplacer `0 1` par `collect <preuve.json.gz>`. Pour le canal passif remplacer `active` par `passive` et fournir le dossier U692 des observations publiques en dernier argument aux ouvriers. Contrôle par `node scripts/unified/placement-study.mjs <preuve.json.gz> active check`, ou `passive check`.
+
+### U719b · Placement et références, une réussite reconstruite hors des dix départs
+
+[Canal fixé](evidence/U719b-passive.json.gz) · [Jeu en direct depuis le niveau 1](evidence/U719b-active.json.gz) · [Gel](https://github.com/yannick-fontan-1981/sra-playground/commit/be0432c137c2126096ef328b97ce7f9138b6d2bb). Les quinze politiques sont éprouvées sur les trente départs B. En lecture du parcours historique, 124 propositions dont 89 accords sur 2 910 gestes, toutes sur SB26. En solo, 450 parcours, dont les abstentions, et 1 028 commandes rejouées. Le lecteur résout **SB26 8/8 en 124 gestes**. Les 29 autres départs restent sans proposition. C'est 1/30 et 8/190 pour cet interprète isolé. Le pilote historique savait déjà résoudre SB26. Aucun gain en D.
+
+| Configuration sur SB26 | Niveaux | Gestes |
+|---|---:|---:|
+| Lecteur, direct, première solution, exécution en boucle ouverte | 8 | 124 |
+| Sans repérage du groupe accentué, sans emboîtement initial, sans condition de marque | 8 | 124 |
+| Sans interprétation cyclique | 7 | 107 |
+| Couleurs alignées dans l'ordre des emplacements | 1 | 24 |
+| Termes littéraux seulement | 1 | 9 |
+| Placement sériel, sans épreuve finale | 0 | 9 et 8 |
+| Destination en premier, retrait de jointure, retrait de réfutation | 0 | 1, 0 et 2 |
+
+**Journal.** Dès le premier geste le modèle prévoit une prise de contrôle en (19,58), puis teste l'échange avec (28,29). Il vérifie 58 sélections et 58 déplacements complets. Les 50 nouvelles prévisions d'échange après un premier échange par niveau sont vérifiées. Le troisième geste diffère de la première solution, (43,58) au lieu de (27,58). En jeu libre, 98 gestes diffèrent sur 124 entre ces deux politiques, chacune voyant les conséquences de ses propres choix.
+
+Le dernier niveau offre douze symboles à produire avec huit objets dont deux renvois. Les groupes sont inconnus à l'entrée du lecteur. Les quatre marques de coin réduisent de huit à quatre les réalisations compatibles. Au geste global 108 le lecteur prévoit deux séries de six symboles en appelant deux fois chaque groupe. Trois réalisations sur quatre appuient son premier placement. Le premier écart sans marques survient au geste 109, sans incidence sur le crédit. Le retrait des cycles arrête l'action à l'ouverture du dernier niveau. Les méthodes de substitution et d'expansion existent déjà. La configuration de l'expression et ses liaisons sont inférées de nouveau à chaque ouverture.
+
+**Attribution.** Le lecteur en boucle ouverte reproduit les 124 commandes et le même résultat sans vérifier ses hypothèses en cours de route. Le retrait de la réfutation, seul, bloque un droit d'agir. La comparaison ne démontre aucune nécessité d'apprentissage des échanges pour gagner ici. Trois formes sont appelées dans la lecture active, `world.shapes.hollow`, `reasoning.factor.join` et `reasoning.revision.disprove`. Aucune supériorité établie de l'atlas sur le calcul local à hypothèses égales.
+
+**Coûts.** 10 branches au plus par commande pour le lecteur, 24 gestes qualifiés de sondes, 2 130 unités de recherche sur les trente départs, vérifications comprises. Sur 153 décisions et abstentions, médiane / p95 / maximum en ms 1,452 / 3,700 / 69,096 et hors perception et recherche 0,155 / 0,257 / 37,103. Pour le direct 1,379 / 5,084 / 11,261 et 0,108 / 0,175 / 0,544. Les CPU du banc sont respectivement de 5,078 et 4,937 s. Chronométrage en concurrence. Vérifier avec les deux commandes U719a et les preuves ci-dessus.
