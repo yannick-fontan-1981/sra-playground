@@ -191,13 +191,21 @@ export function contactEvidence(){
     adapted:stats('after'),views:group.length,remaining:a.records.length-group.length,
     publicCount,loss:basis.won-experiment.won,changed:experiment.counts.selected};
 }
-export function contactUse(t){
+export function contactUse(t,inheritance){
   if(!t)return;
   assert.equal(t.absent+t.proposed,t.considered);
   assert.equal(t.same+t.withheld+t.protected+t.offered,t.consulted);
   assert.equal(t.issued+t.restored,t.selected);
   assert(t.selected<=t.offered&&t.consulted<=t.proposed);
   const skipped=t.proposed-t.consulted;
+  const r=inheritance;
+  if(r)assert(r.recognized<=r.requested&&r.changedScale<=r.recognized&&
+    r.selected<=r.published&&r.published<=r.recognized&&r.forecastCredit<=r.repeatCredit);
+  const memory=r?' La mémoire a enregistré '+number(r.stored)+' relations. Sur '+number(r.requested)+
+    ' tentatives, '+number(r.recognized)+' correspondances, dont '+number(r.changedScale)+
+    ' à une autre échelle. Le premier geste proposé a été retenu par cet arbitrage '+number(r.selected)+
+    ' fois et joué '+number(r.effective)+' fois tous lecteurs confondus. Les suites reconnues ont abouti à '+
+    number(r.forecastCredit)+' crédits prévus.':'';
   return 'Sur '+number(t.considered)+' lectures, '+number(t.absent)+' sans proposition et '+
     number(t.proposed)+' propositions, dont '+number(skipped)+' hors arbitrage. Parmi les propositions examinées, '+
     number(t.same)+' accords, '+number(t.withheld)+' hors autorisation, '+number(t.protected)+
@@ -205,7 +213,7 @@ export function contactUse(t){
     number(t.selected)+' ont été retenues, dont '+number(t.restored)+' retours. '+
     'Sur '+number(t.issued)+' déplacements exécutés, '+number(t.matched)+' effets prévus et constatés et '+
     number(t.failed)+' prévisions démenties. '+
-    number(t.complete)+' crédits correspondent à la fin prévue d’un plan choisi par ce lecteur.';
+    number(t.complete)+' crédits correspondent à la fin prévue d’un plan choisi par ce lecteur.'+memory;
 }
 
 export function render(tags){
@@ -215,7 +223,7 @@ export function render(tags){
   const rows=tags.map(tag=>({tag,...aggregate(record(tag+'-verdict.json'),anchor)}));
   const last=rows.at(-1);
   const v=record(last.tag+'-verdict.json');
-  const use=roleEngagement(v),advice=contactUse(v.contactAdvice),contacts=contactEvidence();
+  const use=roleEngagement(v),advice=contactUse(v.contactAdvice,v.contactInheritance),contacts=contactEvidence();
   const forecasts=record('U616b-forecasts.json.gz').results.beyond.mixed;
   const lineage=record('U576a-lineage.json.gz');
   const {base,extensions}=lineage;

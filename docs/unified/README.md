@@ -6,7 +6,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
 
-**Dernière évaluation vérifiée U624z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+**Dernière évaluation vérifiée U626z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
 | Lot | Preuve acquise | Question encore ouverte |
 |---|---|---|
@@ -23,9 +23,9 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Comparer deux projets.** Sur les [dix départs de développement](#suites-u632), 12 désaccords entre lecteurs. Les trois arbitrages donnent chacun 30 niveaux sur 80. Suivre l’annonce d’achèvement plutôt que l’enquête à 4 reprises économise 5 gestes sans gain de niveau.
 
-**Arbitrage du lecteur de contact sur U624z.** Sur 13 979 lectures, 1 455 sans proposition et 12 524 propositions, dont 18 hors arbitrage. Parmi les propositions examinées, 4 193 accords, 7 219 hors autorisation, 1 058 écartées pour protéger le choix en cours et 36 admises. 36 ont été retenues, dont 3 retours. Sur 33 déplacements exécutés, 26 effets prévus et constatés et 7 prévisions démenties. 0 crédits correspondent à la fin prévue d’un plan choisi par ce lecteur.
+**Arbitrage du lecteur de contact sur U626z.** Sur 13 979 lectures, 1 455 sans proposition et 12 524 propositions, dont 18 hors arbitrage. Parmi les propositions examinées, 4 197 accords, 7 215 hors autorisation, 1 058 écartées pour protéger le choix en cours et 36 admises. 36 ont été retenues, dont 3 retours. Sur 33 déplacements exécutés, 26 effets prévus et constatés et 7 prévisions démenties. 0 crédits correspondent à la fin prévue d’un plan choisi par ce lecteur. La mémoire a enregistré 9 relations. Sur 8 tentatives, 5 correspondances, dont 3 à une autre échelle. Le premier geste proposé a été retenu par cet arbitrage 0 fois et joué 5 fois tous lecteurs confondus. Les suites reconnues ont abouti à 5 crédits prévus.
 
-**Appels à la modélisation des rôles sur U624z.** 9 609 occasions étaient déjà couvertes. Sur 6 842 demandes, 6 109 sans modèle applicable, 706 avec modèle mais sans proposition, 0 propositions écartées et 27 gestes retenus. 26 de ces gestes ont reçu le retour non terminal attendu. 115 observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.
+**Appels à la modélisation des rôles sur U626z.** 9 609 occasions étaient déjà couvertes. Sur 6 842 demandes, 6 109 sans modèle applicable, 706 avec modèle mais sans proposition, 0 propositions écartées et 27 gestes retenus. 26 de ces gestes ont reçu le retour non terminal attendu. 115 observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.
 
 **Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour 16 473 commandes ordinaires. Il n’ouvre pas d’enquête dans 11 098 cas. Il interroge un effet dans 5 375 cas et formule 833 prévisions. Avec 684 effets corrects sur 791, il dépasse la dernière réponse (661) et la majorité (595). 700 propositions sont différées, 2 sont écartées et 112 coïncident avec le geste prévu. La permission d’intervenir coûte 5 gestes sur l’ensemble.
 
@@ -49,6 +49,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U614z](evidence/U614z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 2 932,931 | 0 |
 | [U623z](evidence/U623z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 4 551,637 | 0 |
 | [U624z](evidence/U624z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 4 319,025 | 0 |
+| [U626z](evidence/U626z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 3 526,898 | 0 |
 
 Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
 
@@ -18722,3 +18723,10 @@ Sur les douze conflits de départ, les trajectoires proposées par AC manquent o
 Sur SS04, une prévision concurrente permet le test au geste 35 au lieu du 37. AC révise ses lois immédiatement après le geste 35. Le crédit arrive au geste 90 au lieu du 88. **Deux gestes gagnés sur le diagnostic coûtent deux gestes sur la résolution.** L'avantage informatif a une valeur marginale faible si le plan courant fournit déjà la même mesure en chemin. Il reste à intégrer le coût de la reprise dans l'arbitrage. Aucune attribution au filtre d'historique sur ces dix départs. Les 5 732 gestes des quatre conditions ont été rejoués. Le coût maximal mesuré est de 425 transitions par comparaison pour une limite de 2 048. Les coûts des deux lecteurs s'ajoutent.
 
 **Reproduction.** Utiliser la même copie isolée de la branche AC à `008801697` que U632a. Pour chacun des scripts `knowledge-premises.mjs` et `knowledge-trials.mjs`, appeler `node scripts/unified/<script> lot.json.gz <copie-AC>`, puis `node scripts/unified/<script> rapport.json.gz merge lot.json.gz`. Les identités d'AC9c sont relues dans U632a. La deuxième campagne facture les transitions au budget de branches. La première compare après coup des hypothèses sur des trajectoires fixes.
+
+<a id="evaluation-u626"></a>
+### U626z · Prédire une réussite déjà prévue par un autre lecteur
+
+[Verdict masqué](evidence/U626z-verdict.json) sur `0abf04012`, édition `contactlessons`. Les 16 476 commandes rejouées ont la même empreinte de trajectoire que U624z. Les 62 jeux, 455 niveaux, 30 annulations et 7 réinitialisations sont inchangés. 3 526,898 secondes CPU sur ce passage. Aucune perte, aucune nouvelle admission.
+
+Le lecteur conserve neuf relations, en examine huit et retrouve cinq correspondances dont trois à une échelle différente. Les cinq déplacements initiaux et les cinq crédits attendus sont effectivement constatés. Aucun des cinq rappels ne remplace la décision initiale du pilote. Au total, les propositions de placement passent de 1 376 à 1 389, les propositions d'autres types se redistribuent et les 36 interventions restent les mêmes. La mémoire change les propositions, sans bénéfice établi sur les commandes, la vitesse ou le score. Étape suivante sur le panel, comparer les destinations lors d'une suite confirmée.

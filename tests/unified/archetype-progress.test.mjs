@@ -141,3 +141,13 @@ test('An intact trajectory and a recovery on a disclosed withdrawal are separate
   assert.equal(c.comparison.certified.won,c.comparison.declared.won);
   assert.match(contactUse(get('U624z-verdict.json').contactAdvice),/26 effets prévus et constatés et 7 prévisions démenties/);
 });
+
+test('A prediction transferred to a new episode can duplicate a decision already made',()=>{
+  const withMemory=get('U626z-verdict.json'),prior=get('U624z-verdict.json');
+  const r=withMemory.contactInheritance;
+  assert.equal(withMemory.trajectory,prior.trajectory);
+  assert.deepEqual([r.stored,r.requested,r.recognized,r.changedScale,r.effective,r.selected,r.forecastCredit],
+    [9,8,5,3,5,0,5]);
+  assert.match(contactUse(withMemory.contactAdvice,r),/5 correspondances/);
+  assert.throws(()=>contactUse(withMemory.contactAdvice,{...r,selected:3}));
+});
