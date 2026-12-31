@@ -261,6 +261,9 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
     // for every node regardless of forbidden operations at its root.
     budget.edges -= width * r.expanded;
     budget.walks--;
+    if(beliefs.inspection)beliefs.inspection.trials.push({
+      laws:rules.map((law,i)=>m.candidates[i].indexOf(law)),limit,width,
+      expanded:r.expanded,cut:!!r.cut,planned:r.path?.length,stage,remaining:{...budget}});
     if (!r.path?.length) {
       // Exhausting one full projection is evidence about the method,
       // never a proof that its rules or its objective are impossible.

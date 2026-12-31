@@ -46,7 +46,15 @@ const revisedOrder={...restored,reorderProject:true};
 const projectedSigns={...revisedOrder,testProjection:true,reviseFrame:true};
 const otherMeans={...projectedSigns,reviewReach:true,priceRealized:true};
 const jointRanking={...otherMeans,reviewOrdering:true,mixStocks:true,commonEffect:true};
+const population={...jointRanking,reconsiderPopulation:true,traceProjections:true};
 export const policies={
+  population,directPopulation:{...population,direct:true},
+  traceOnly:{...jointRanking,traceProjections:true},
+  separateSites:{...population,individualOnly:true},
+  dryPopulation:{...population,observePopulation:true},
+  dropComponent:{...population,withdraw:['world.network.component']},
+  dropShortage:{...population,withdraw:['reasoning.constraints.hall']},
+  quietPopulation:{...population,traceProjections:false},
   jointRanking,directRanking:{...jointRanking,direct:true},
   thirdDistance:{...jointRanking,commonEffect:false,sameDistance:true},
   onlyFacts:{...jointRanking,commonEffect:false},onlyTime:{...jointRanking,sameDistance:true},
@@ -169,7 +177,7 @@ function countResources(measurements,decisions,reason){
 }
 function diagnostic(p){
   const s=p?.project;
-  return s?.phases?.ordering||p?.means||s?.phases?.valuation||p?.rivals||p?.at===0&&(p.world?.surface?.registration||p.world?.surface?.distinction)||
+  return s?.phases?.ordering||p?.population||p?.means||s?.phases?.valuation||p?.rivals||p?.at===0&&(p.world?.surface?.registration||p.world?.surface?.distinction)||
     s?.role||s?.control||s?.dependencyTest||p?.response||p?.prepared?.windows?.length||s?.pressure||
     s?.phases?.reconsideration||s?.phases?.effect||s?.phases?.supply||p?.generated||p?.world?.orientation||!p?.continuing&&s?.enlisted;
 }
@@ -177,6 +185,7 @@ function beforeRecord(p,b){
   return {proposed:b.candidate.command,selected:b.selected,issued:b.q?.command,remaining:p.remaining,
     effort:p.effort,goal:p.goals,gap:p.gap,position:p.evidence?.prior,
     ...(p.means&&{means:p.means}),
+    ...(p.population&&{population:p.population}),
     ...(p.rivals&&{rivals:p.rivals}),
     ...((p.world?.surface?.registration||p.world?.surface?.distinction)&&{surface:p.world.surface}),
     project:p.project,prepared:p.prepared,response:p.response,generated:p.generated,
@@ -241,6 +250,7 @@ export async function examine(code,key,view='native'){
   const row=await play(code,{mode:'solo',view,factory:()=>reader=createLearner(options)});
   const report=reader.report(),data=compact(row,report);
   if(report.requests)data.audit=packRequests(report.requests);
+  if(report.projections)data.projections=report.projections;
   const config={key,optionsHash:digest(options),allowed:game.get(code).budgets,
     seed:baseline.find(x=>x.code===code).seed};
   assert.equal(data.seed,config.seed);

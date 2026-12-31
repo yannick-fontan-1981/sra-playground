@@ -296,6 +296,16 @@ function calculate(term, v) {
       if (rows.length <= 512) return rows;
       return;
     }
+    case 'world.network.component': {
+      const arcs=v[term+'#links'],at=v[term+'#origin'];
+      const close=(x,y)=>{
+        const seen=new Set([at]);
+        for(const i of seen)for(const edge of arcs)if(i===edge[x])seen.add(edge[y]);
+        return seen;
+      };
+      const reverse=close(1,0);
+      return sorted([...close(0,1)].filter(i=>reverse.has(i)));
+    }
     case 'world.network.quotient': {
       const groups = v['world.network.quotient#classes'];
       const edges = v['world.network.quotient#links'].map(([i, j]) => [groups[i], groups[j]]);
@@ -533,6 +543,14 @@ export function directAccount({ limit }) {
     return result;
   }
   function lookup(effect,roles) {
+    if(effect==='minimumShortage:n'&&roles.length===1&&roles[0]==='domains:sets'){
+      const output='reasoning.constraints.hall';
+      return {output,inputs:[output+'#domains']};
+    }
+    if(effect==='reversible:set'&&roles.length===2&&roles[0]==='links:edges'&&roles[1]==='origin:n'){
+      const output='world.network.component';
+      return {output,inputs:[output+'#links',output+'#origin']};
+    }
     if(effect==='majorityTable:rows'&&roles.length===2&&roles[0]==='examples:seq'&&roles[1]==='outcomes:seq'){
       const output='reasoning.induction.mode';
       return {output,inputs:[output+'#examples',output+'#outcomes']};

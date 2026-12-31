@@ -262,3 +262,97 @@ export function reconsiderSupport(m, focus, gap, ledger, acquire, book, menu, wi
   };
   return selected;
 }
+
+// A relaxed graph permits all movable supports and every gate. Within a
+// reading, reversible adjacency is a necessary envelope for any motion
+// assembled from axial transfers. A full cover is *not* a route.
+export function compatiblePopulation(links,origins,sites,q,budget,limit,{individualOnly=false}={}){
+  const n=origins.length,k=sites.length;
+  if(!k||k>8||!n||n>8||links.length>4096||
+    new Set(origins).size!==n||new Set(sites).size!==k)return {status:'outside'};
+  const component=q.lookup('reversible:set',['links:edges','origin:n'],true);
+  const shortage=q.lookup('minimumShortage:n',['domains:sets'],true);
+  if(!component||!shortage&&!individualOnly)return {status:'missing'};
+  // One projection per distinct component, plus one global check.
+  if(q.cost.branches+k+1>limit||budget.tests<k*n+2+links.length)return {status:'budget'};
+  budget.tests-=k*n+2+links.length;
+  const domains=[],parts=[];
+  for(const point of sites){
+    let region=parts.find(t=>t.has(point));
+    if(!region){
+      const answer=q.ask(component.output,{
+        [component.inputs[0]]:links,[component.inputs[1]]:point
+      },'conserved-reach');
+      if(answer.status!=='found')return {status:answer.status};
+      region=new Set(answer.value);
+      parts.push(region);
+    }
+    domains.push(origins.flatMap((p,i)=>region.has(p)?[i]:[]));
+  }
+  if(individualOnly)return {status:'found',domains,shortage:domains.filter(t=>!t.length).length};
+  const reply=q.ask(shortage.output,{[shortage.inputs[0]]:domains},'simultaneous-coverage');
+  return reply.status==='found'?{status:'found',domains,shortage:reply.value}:{status:reply.status};
+}
+
+function incidence(model,focus,q,budget,limit,options){
+  const {g,state}=model;
+  if(!g.wall||g.count>1024||budget.tests<g.count*4)return {status:'budget'};
+  const links=[];
+  budget.tests-=g.count*4;
+  for(let i=0;i<g.count;i++){
+    if(g.wall[i])continue;
+    for(let d=1;d<=4;d++){
+      const j=g.step[d][i];
+      if(j>=0&&!g.wall[j])links.push([i,j]);
+    }
+  }
+  return compatiblePopulation(links,state.agents,focus.sites,q,budget,limit,options);
+}
+
+// Do not equate an arbitrary disconnected pair with impossibility for
+// the whole group. All destinations, including occupied ones, count.
+// The conditional premise is revocable. A later observation can falsify
+// the continuity of travel, the objective or the material assumption.
+export function revisePopulation(m,focus,gap,q,acquire,book,menu,without,budget,limit,options){
+  const {state,g}=m;
+  if(m.version||gap.kind!=='disconnected'||focus.role!=='agents'||!g.frame||
+    state.agents.length<2||focus.sites.length>state.agents.length||
+    g.gates.length&&!profiles(book,m,menu,without).dynamicAccess)return;
+  const first=incidence(m,focus,q,budget,limit,options);
+  if(first.status!=='found'||!first.shortage)return;
+  const rest=[...new Set(g.cells.filter(t=>t.flat&&t.center!==g.floor&&t.center!==g.border).map(t=>t.center))];
+  if(!rest.length||rest.length>3)return;
+  const worlds=[{model:m,proof:first}];
+  for(const border of rest){
+    const world=acquire(()=>indexWorld(terrain({...g.frame,border})));
+    if(state.agents.join()!==world.base.agents.join()||world.sites.join()!==g.sites.join())return;
+    const model=new RoleDynamics(world,{separate:true,calibrate:true});
+    const profile=profiles(book,model,menu,without);
+    if(!profile.positioned||world.gates.length&&!profile.dynamicAccess)return;
+    const proof=incidence(model,focus,q,budget,limit,options);
+    if(proof.status!=='found')return;
+    worlds.push({model,profile,proof});
+  }
+  const conditions=['simultaneous occupancy','conserved population','axial transfer','opening feasible'];
+  const premises=conditions.map((_,i)=>i);
+  const assumption=i=>premises.length+2*i;
+  const obligation=i=>assumption(i)+1;
+  const rejected=q.ask('inference.rejected',{
+    'inference.implications':worlds.map((_,i)=>[obligation(i),...premises,assumption(i)]),
+    'inference.excluded':worlds.flatMap((t,i)=>t.proof.shortage?[obligation(i)]:[]),
+    'inference.premises':premises
+  },'revise-coverage');
+  if(rejected.status!=='found'||!rejected.value.includes(assumption(0)))return;
+  const candidate=singleton(worlds.filter((_,i)=>!rejected.value.includes(assumption(i))));
+  if(!candidate||candidate.proof.shortage||q.cost.branches+4>limit)return;
+  const {model,profile}=candidate;
+  const alternative=discrepancy(model,focus,q,profile);
+  if(alternative.kind==='unresolved')return;
+  const record={conditions,sites:focus.sites,origins:state.agents,
+    readings:worlds.map(t=>({wall:t.model.g.border,domains:t.proof.domains,shortage:t.proof.shortage})),
+    selected:worlds.indexOf(candidate)};
+  if(options.observePopulation)return {record};
+  model.g.outcomes=g.outcomes;
+  model.surface={...m.surface,population:record};
+  return {m:model,gap:alternative,profile,record};
+}

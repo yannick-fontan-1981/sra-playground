@@ -1,6 +1,6 @@
 // Continuous model. No named task, requested predicate, incumbent plan,
 // game identifier, previous solution or knowledge of the next observation.
-import { inferSurface, raster, reconsiderSupport } from './surfaces.mjs';
+import { inferSurface, raster, reconsiderSupport, revisePopulation } from './surfaces.mjs';
 import { reconsiderProject } from './project-revision.mjs';
 import { proposeFrame, competingImages, previewReadings, compareReadings } from './projected-signs.mjs';
 import { residuals,rebindSurface } from './surface-revision.mjs';
@@ -148,6 +148,10 @@ const booleanOptions = [
   'relateFrames',
   'relateReadings',
   'flatRelations',
+  'traceProjections',
+  'reconsiderPopulation',
+  'observePopulation',
+  'individualOnly',
   'reviewOrdering',
   'commonEffect',
   'fixedFeatures',
@@ -207,6 +211,24 @@ const booleanOptions = [
 ];
 const knownParents = new Set(fullAtlas.parents.classes.map((c) => c.id));
 
+// Optional output for the open examiner. Capture values from the
+// current interpretation, never the simulator behind the public screen.
+// No answer or future event is supplied by this inspection.
+function sighting(m,focus,gap,open,menu,remaining,avoid,budget){
+  const {g,state}=m;
+  const locations=field=>Array.from({length:g.count},(_,i)=>i).filter(i=>g[field]?.[i]);
+  return {width:g.w,height:g.h,menu:menu.slice(),remaining,avoid:[...avoid??[]],
+    state:{agents:state.agents.slice(),turn:state.turn,crates:state.crates.slice(),
+      mirrors:state.mirrors.slice(),threats:state.threats.slice(),bridges:state.bridges.slice(),
+      occupied:state.covered?.slice()},walls:locations('wall'),water:locations('water'),
+    sites:g.sites?.slice(),gates:g.gates.map(({i,open,reversed,submerged,condition})=>
+      ({i,open,reversed,submerged,condition:g.conditions.indexOf(condition)})),
+    conditions:g.conditions.map(c=>({plates:c.plates.slice(),op:c.op})),
+    focus,gap,open,laws:m.live.map((list,i)=>list.map(rule=>({id:m.candidates[i].indexOf(rule),
+      from:rule.from,to:rule.to,range:rule.range,area:rule.area,chain:rule.chain}))),
+    allowance:{...budget},trials:[]};
+}
+
 export function createLearner(options = {}) {
   record(options, [], ['withdraw', 'without', 'limit', 'contactSearch', 'detach', 'repertoire', 'recordRequests', ...booleanOptions]);
   const settings = structuredClone(options);
@@ -221,6 +243,8 @@ export function createLearner(options = {}) {
   // labels are passed into the representation, search or arbitration.
   delete settings.repertoire;
   delete settings.recordRequests;
+  if((settings.observePopulation||settings.individualOnly)&&!settings.reconsiderPopulation)
+    throw Error('Missing population review');
   if((settings.relateFrames&&!settings.reviewOrdering)||
     (settings.flatRelations&&!settings.relateFrames&&!settings.relateReadings))throw Error('No comparison demand');
   if(settings.reviewOrdering&&!settings.supplyAccess||
@@ -332,6 +356,7 @@ export function createLearner(options = {}) {
   let imageMenu, m, frameSeen, image, trail, goal, plan, ledger, pending, suggestion, clock, reason;
   let memory, seen, refuted, learned, resume, budget, turn, inspected, sealed, extension;
   const effects = [];
+  const projections=settings.traceProjections?[]:undefined;
   let memo, layer, roleCells, testedRoles, undecided, acquired, deferred;
   let reviewGroup,tracking,choiceReport,contrast,readings;
   const windows = settings.exportAccess && new AccessWindows({direct:settings.direct,limit});
@@ -478,6 +503,16 @@ export function createLearner(options = {}) {
         ({ m, gap, profile } = alternative);
       }
     }
+    let population;
+    if(settings.reconsiderPopulation&&!turn){
+      const change=revisePopulation(m,focus,gap,ledger,body=>measured('sensors',body),
+        atlas,menu,without,budget,limit,settings);
+      population=change?.record;
+      if(change?.m){
+        readings=undefined;
+        ({m,gap,profile}=change);
+      }
+    }
     const open = unresolved(m, memory, profile);
     const beliefs = { open, gap, learned, resume, conditional: profile.dynamicAccess };
     const avoid = seen.get(stateKey(m));
@@ -544,6 +579,14 @@ export function createLearner(options = {}) {
       }
     }
     if (!continuing) {
+      if(projections){
+        const inspection=sighting(m,focus,gap,open,menu,remaining,avoid,budget);
+        projections.push(inspection);
+        inspection.at=diagnostics.length;
+        inspection.turn=turn;
+        if(population)inspection.population=population;
+        beliefs.inspection=inspection;
+      }
       if (!settings.noInvestigation) {
         // A missing consequence is a reason to investigate. Being able to
         // build a path concerns the means of that inquiry. Neither implies
@@ -655,6 +698,11 @@ export function createLearner(options = {}) {
         return compose(m, beliefs, remaining, menu, avoid, budget, settings);
       });
       clock.search -= clock.consultation - before;
+      if(beliefs.inspection){
+        const row=beliefs.inspection;
+        row.after={...budget};
+        if(plan)row.product={intent:plan.intent,length:plan.path.length,first:plan.path[0]};
+      }
       if (plan && beliefs.support) plan.support = beliefs.support;
       resume = false;
       const width = menu.filter((d) => d <= 5).length + (menu.includes(6) ? m.live.length : 0);
@@ -710,6 +758,7 @@ export function createLearner(options = {}) {
       learned,
       role: m.state.turn,
       ...(means&&{means}),
+      ...(population&&{population}),
       laws: m.live.map((row, i) => row.map((r) => m.candidates[i].indexOf(r))),
       priorChanges: trail.slice(-3),
       continuing,
@@ -1123,6 +1172,7 @@ export function createLearner(options = {}) {
       budget,
       diagnostics,
       ...(requests&&{requests}),
+      ...(projections&&{projections}),
       latest: ledger?.records,
       ...(settings.effectAccess && {effects}),
       ...(layer

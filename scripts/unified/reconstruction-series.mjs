@@ -10,6 +10,13 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  population:{
+    prior:'U664',reference:'jointRanking',primary:'population',direct:'directPopulation',
+    general:['jointRanking','population','directPopulation'],
+    series:['jointRanking','traceOnly','dryPopulation','population','directPopulation',
+      'quietPopulation','separateSites','dropComponent','dropShortage'],
+    checkAllNative:true,paired:['traceOnly','dryPopulation']
+  },
   ranking:{
     prior:'U663',reference:'otherMeans',primary:'jointRanking',direct:'directRanking',
     paired:['thirdDistance','onlyFacts','onlyTime','givenFeatures'],
@@ -107,7 +114,7 @@ async function actualObservations(w,a,sequence){
 export async function records(wave,root,set,earlier){
   const w=waves[wave];
   assert(w&&['native','extended',w.special].includes(set));
-  const keys=set===w.special?w.series:w.general??[w.reference,w.primary,w.direct];
+  const keys=set===w.special||set==='native'&&w.checkAllNative?w.series:w.general??[w.reference,w.primary,w.direct];
   const reused=k=>earlier&&(w.reuse??[w.reference]).includes(k);
   const defs=Object.fromEntries(keys.map(k=>[k,{root:reused(k)?earlier:root}]));
   const report=summarize(wave,set,defs,[w.reference,w.primary,...w.paired??[]]);
