@@ -1,0 +1,1788 @@
+{
+  "code": "SS18",
+  "source": "7ac2877bf46dd1e58c5e12175cca9bbb292fd08b",
+  "status": "exploratory",
+  "options": {
+    "revalidate": true,
+    "diverse": true,
+    "bindInquiry": true,
+    "reserve": true,
+    "carryProof": true,
+    "actionable": true,
+    "coalesce": true,
+    "supports": true,
+    "recruit": true,
+    "silhouettes": true,
+    "prioritizeGate": true,
+    "exportPlan": true
+  },
+  "won": 2,
+  "cost": [
+    41,
+    58,
+    8
+  ],
+  "hash": "201e54c49a909185635a1072593987984766ed0c92e8a051f8cc9adba31cda9b",
+  "stopped": "abstention",
+  "reason": "no-supported-project",
+  "unspent": {
+    "search": 23713,
+    "walks": 2,
+    "edges": 3,
+    "investigations": 1,
+    "probes": 12,
+    "tests": 12288
+  },
+  "decisions": [
+    {
+      "i": 0,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 0,
+      "project": {
+        "intent": "complete",
+        "length": 50,
+        "assumptions": [
+          0,
+          2,
+          1
+        ],
+        "coverage": {
+          "missing": 20,
+          "aligned": 5
+        },
+        "intermediate": false
+      },
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 50064,
+        "edges": 220512
+      }
+    },
+    {
+      "i": 1,
+      "command": {
+        "d": 6,
+        "p": [
+          18,
+          36
+        ]
+      },
+      "credit": false,
+      "role": 0,
+      "status": "fixed",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 50064,
+        "edges": 220512
+      }
+    },
+    {
+      "i": 2,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 2,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 50064,
+        "edges": 220512
+      }
+    },
+    {
+      "i": 3,
+      "command": {
+        "d": 6,
+        "p": [
+          21,
+          33
+        ]
+      },
+      "credit": false,
+      "role": 2,
+      "status": "fixed",
+      "retained": false,
+      "ignored": [],
+      "remaining": {
+        "search": 50064,
+        "edges": 220512
+      }
+    },
+    {
+      "i": 4,
+      "command": {
+        "d": 2
+      },
+      "credit": false,
+      "role": 1,
+      "project": {
+        "intent": "complete",
+        "length": 37,
+        "assumptions": [
+          0,
+          3,
+          0
+        ],
+        "intermediate": false
+      },
+      "status": "narrowed",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 5,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 6,
+      "command": {
+        "d": 6,
+        "p": [
+          21,
+          30
+        ]
+      },
+      "credit": false,
+      "role": 1,
+      "status": "fixed",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 7,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 8,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 9,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 10,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 11,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 12,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 13,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 14,
+      "command": {
+        "d": 6,
+        "p": [
+          24,
+          36
+        ]
+      },
+      "credit": false,
+      "role": 0,
+      "status": "fixed",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 15,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 16,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 17,
+      "command": {
+        "d": 3
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 18,
+      "command": {
+        "d": 2
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 19,
+      "command": {
+        "d": 6,
+        "p": [
+          21,
+          39
+        ]
+      },
+      "credit": false,
+      "role": 1,
+      "status": "fixed",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 20,
+      "command": {
+        "d": 2
+      },
+      "credit": false,
+      "role": 2,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 21,
+      "command": {
+        "d": 2
+      },
+      "credit": false,
+      "role": 2,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 22,
+      "command": {
+        "d": 2
+      },
+      "credit": false,
+      "role": 2,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 23,
+      "command": {
+        "d": 2
+      },
+      "credit": false,
+      "role": 2,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 24,
+      "command": {
+        "d": 2
+      },
+      "credit": false,
+      "role": 2,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 25,
+      "command": {
+        "d": 6,
+        "p": [
+          24,
+          36
+        ]
+      },
+      "credit": false,
+      "role": 2,
+      "status": "fixed",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 26,
+      "command": {
+        "d": 3
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 27,
+      "command": {
+        "d": 3
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 28,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 29,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 30,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 31,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 32,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 33,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 34,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 35,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 36,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 37,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 38,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 39,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 40,
+      "command": {
+        "d": 4
+      },
+      "credit": true,
+      "role": 1,
+      "status": "credit",
+      "remaining": {
+        "search": 48454,
+        "edges": 207632
+      }
+    },
+    {
+      "i": 41,
+      "command": {
+        "d": 6,
+        "p": [
+          42,
+          21
+        ]
+      },
+      "credit": false,
+      "role": 0,
+      "project": {
+        "intent": "expose",
+        "length": 5,
+        "assumptions": [],
+        "conditions": [
+          0,
+          1
+        ]
+      },
+      "status": "fixed",
+      "retained": false,
+      "ignored": [],
+      "remaining": {
+        "search": 59259,
+        "edges": 283356
+      }
+    },
+    {
+      "i": 42,
+      "command": {
+        "d": 2
+      },
+      "credit": false,
+      "role": 1,
+      "project": {
+        "intent": "expose",
+        "length": 4,
+        "assumptions": [
+          {
+            "step": 0,
+            "index": 1,
+            "count": 5,
+            "of": 6
+          }
+        ],
+        "conditions": [
+          0,
+          1
+        ]
+      },
+      "status": "narrowed",
+      "retained": false,
+      "ignored": [],
+      "remaining": {
+        "search": 58671,
+        "edges": 270111
+      }
+    },
+    {
+      "i": 43,
+      "command": {
+        "d": 5
+      },
+      "credit": false,
+      "role": 1,
+      "project": {
+        "intent": "expose",
+        "length": 1,
+        "assumptions": [],
+        "conditions": [
+          0,
+          1
+        ]
+      },
+      "status": "fixed",
+      "retained": false,
+      "ignored": [],
+      "remaining": {
+        "search": 58669,
+        "edges": 270104
+      }
+    },
+    {
+      "i": 44,
+      "command": {
+        "d": 6,
+        "p": [
+          45,
+          36
+        ]
+      },
+      "credit": false,
+      "role": 1,
+      "project": {
+        "intent": "complete",
+        "length": 55,
+        "assumptions": [
+          0,
+          3,
+          3
+        ]
+      },
+      "status": "fixed",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 45,
+      "command": {
+        "d": 3
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 46,
+      "command": {
+        "d": 3
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 47,
+      "command": {
+        "d": 6,
+        "p": [
+          42,
+          24
+        ]
+      },
+      "credit": false,
+      "role": 0,
+      "status": "fixed",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 48,
+      "command": {
+        "d": 3
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 49,
+      "command": {
+        "d": 3
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 50,
+      "command": {
+        "d": 2
+      },
+      "credit": false,
+      "role": 1,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 51,
+      "command": {
+        "d": 2
+      },
+      "credit": false,
+      "role": 1,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 52,
+      "command": {
+        "d": 2
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 53,
+      "command": {
+        "d": 2
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 54,
+      "command": {
+        "d": 2
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 55,
+      "command": {
+        "d": 3
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 56,
+      "command": {
+        "d": 3
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 57,
+      "command": {
+        "d": 6,
+        "p": [
+          33,
+          45
+        ]
+      },
+      "credit": false,
+      "role": 1,
+      "status": "fixed",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 58,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 59,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 60,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 0,
+      "status": "narrowed",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 61,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 62,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 63,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 64,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 65,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 66,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 67,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 68,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 69,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 70,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 71,
+      "command": {
+        "d": 6,
+        "p": [
+          30,
+          39
+        ]
+      },
+      "credit": false,
+      "role": 0,
+      "status": "fixed",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 72,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 73,
+      "command": {
+        "d": 6,
+        "p": [
+          54,
+          24
+        ]
+      },
+      "credit": false,
+      "role": 1,
+      "status": "fixed",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 74,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 0,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 75,
+      "command": {
+        "d": 6,
+        "p": [
+          33,
+          39
+        ]
+      },
+      "credit": false,
+      "role": 0,
+      "status": "fixed",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 76,
+      "command": {
+        "d": 3
+      },
+      "credit": false,
+      "role": 1,
+      "status": "consistent",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 77,
+      "command": {
+        "d": 6,
+        "p": [
+          15,
+          42
+        ]
+      },
+      "credit": false,
+      "role": 1,
+      "status": "fixed",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 78,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 2,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 79,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 2,
+      "status": "narrowed",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 80,
+      "command": {
+        "d": 6,
+        "p": [
+          15,
+          39
+        ]
+      },
+      "credit": false,
+      "role": 2,
+      "status": "fixed",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 81,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 1,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 82,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 1,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 83,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 1,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 84,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 1,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 85,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 1,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 86,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 1,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 87,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 1,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 88,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 1,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 89,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 1,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 90,
+      "command": {
+        "d": 1
+      },
+      "credit": false,
+      "role": 1,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 91,
+      "command": {
+        "d": 6,
+        "p": [
+          30,
+          39
+        ]
+      },
+      "credit": false,
+      "role": 1,
+      "status": "fixed",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 92,
+      "command": {
+        "d": 2
+      },
+      "credit": false,
+      "role": 2,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 93,
+      "command": {
+        "d": 2
+      },
+      "credit": false,
+      "role": 2,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 94,
+      "command": {
+        "d": 2
+      },
+      "credit": false,
+      "role": 2,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 95,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 2,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 96,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 2,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 97,
+      "command": {
+        "d": 2
+      },
+      "credit": false,
+      "role": 2,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 98,
+      "command": {
+        "d": 2
+      },
+      "credit": true,
+      "role": 2,
+      "status": "credit",
+      "remaining": {
+        "search": 58579,
+        "edges": 269775
+      }
+    },
+    {
+      "i": 99,
+      "command": {
+        "d": 6,
+        "p": [
+          24,
+          21
+        ]
+      },
+      "credit": false,
+      "role": 0,
+      "project": {
+        "intent": "expose",
+        "length": 8,
+        "assumptions": [],
+        "priority": [
+          1
+        ],
+        "conditions": [
+          1
+        ]
+      },
+      "status": "fixed",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 46191,
+        "edges": 179819
+      }
+    },
+    {
+      "i": 100,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 46191,
+        "edges": 179819
+      }
+    },
+    {
+      "i": 101,
+      "command": {
+        "d": 2
+      },
+      "credit": false,
+      "role": 1,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 46191,
+        "edges": 179819
+      }
+    },
+    {
+      "i": 102,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 46191,
+        "edges": 179819
+      }
+    },
+    {
+      "i": 103,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 46191,
+        "edges": 179819
+      }
+    },
+    {
+      "i": 104,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 46191,
+        "edges": 179819
+      }
+    },
+    {
+      "i": 105,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "common",
+      "retained": true,
+      "ignored": [],
+      "remaining": {
+        "search": 46191,
+        "edges": 179819
+      }
+    },
+    {
+      "i": 106,
+      "command": {
+        "d": 4
+      },
+      "credit": false,
+      "role": 1,
+      "status": "premise",
+      "retained": false,
+      "ignored": [
+        "crates",
+        "threats"
+      ],
+      "remaining": {
+        "search": 46191,
+        "edges": 179819
+      }
+    }
+  ]
+}
