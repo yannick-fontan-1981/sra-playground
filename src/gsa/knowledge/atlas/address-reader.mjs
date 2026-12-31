@@ -7,6 +7,7 @@ import {begin,choose,residual} from './address-intent.mjs';
 import {bindEffect,checkEffect} from './effect-locations.mjs';
 import {inheritExclusion,reacquire} from './address-recovery.mjs';
 import {discover,forecast,adjust} from './address-conditions.mjs';
+import {recoveryMemory} from './address-restoration.mjs';
 import {initialEffort} from './projects.mjs';
 
 function identify(field,p){
@@ -89,10 +90,12 @@ function revise(state,s,n,proposal,receipt,cost,options){
 }
 
 export function createAddressReader(options={}){
-  let step,state,phase,scene,proposal,receipt,cost,reason,budget,investment;
+  let priorMenu,step,state,phase,scene,proposal,receipt,cost,reason,budget,investment;
+  const memory=options.repair?recoveryMemory(options):undefined;
   const operation=(k,f)=>timed(options,k,f);
   const sense=frame=>operation('sensors',()=>scan(frame));
   function boundary(change){
+    memory?.boundary(change);
     if(!change?.host||!budget)budget=initialEffort();
     step=0;state=phase=scene=proposal=receipt=cost=reason=investment=undefined;
   }
@@ -100,10 +103,17 @@ export function createAddressReader(options={}){
   function consider({frame,menu,remaining}){
     if(phase)throw Error('Unsettled decision');
     phase='consider';step++;
+    priorMenu=menu;
     cost=measure(budget,options);
     const log={at:step,remaining};
     function stop(lack){options.trace?.({...log,lack,cost:cost.report()})}
     if(reason)return stop(reason);
+    const returned=memory&&operation('sensors',()=>memory.restored(frame,menu,remaining,cost));
+    if(returned){
+      log.restoration=returned.record;
+      if(returned.lack){reason=returned.lack;return stop(reason)}
+      state=returned.state;
+    }
     if(!menu.includes(6))return stop('no-address-command');
     scene=sense(frame);
     if(!state){
@@ -123,7 +133,15 @@ export function createAddressReader(options={}){
       confirmedMovements:state.links,signature:state.signature};
     proposal=operation('search',()=>choose(state,scene,remaining,cost,options));
     log.assessment=proposal.trace;
-    if(!proposal.plan)return stop(proposal.lack);
+    if(!proposal.plan){
+      const trial=memory&&operation('search',()=>memory.request(state,remaining,cost,log));
+      if(trial){
+        const proof={...log,reason:proposal.lack,repair:trial,cost:cost.report()};
+        options.trace?.(proof);
+        return {host:trial.host,proof};
+      }
+      return stop(proposal.lack);
+    }
     const target=proposal.plan[0];
     receipt=operation('projection',()=>forecast(state,project(state,scene,target,cost),cost));
     if(!receipt)return stop('no-prevision');
@@ -143,6 +161,10 @@ export function createAddressReader(options={}){
   function commit({command}){
     if(phase!=='consider')throw Error('Missing decision');
     phase='commit';
+    memory?.clear();
+    if(memory&&state&&scene){
+      memory.snapshot(state,scene,priorMenu,step);
+    }
     const target=state?identify(state.field,command.p):-1;
     if(!receipt||target!==receipt.target){
       receipt=operation('projection',()=>state&&scene?forecast(state,project(state,scene,target,cost),cost):undefined);

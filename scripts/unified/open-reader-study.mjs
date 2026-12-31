@@ -110,6 +110,12 @@ function turns(o){
     const {candidate:chosen,q:actual}=before;
     assert.equal(commitment,digest(before));
     assert(before.selected&&chosen);
+    if(d.host){
+      assert(!credit&&!after&&!actual);
+      assert.equal(chosen.host,d.host);assert.equal(r.steps[i].action,d.host);
+      verifyStep(chosen.proof);
+      return {host:d.host,chosen,actual:{},after:{cost:chosen.proof.cost},credit:false};
+    }
     const {command}=chosen;
     assert.deepEqual(command,actual.command);
     assert.equal(command.d,r.steps[i].action);
@@ -135,6 +141,7 @@ export function metrics({rows,keys,name}){
     result[k]={
       ...b.length&&{finished:count(b,t=>t.finished),won:sum(b,t=>t.won),active:count(b,t=>t.steps.length>0)},
       gestures:all.length,proposed:count(all,e=>!!e.chosen),agree:count(all,e=>agrees(e.chosen?.command,e.command)),
+      ...all.some(e=>e.host)&&{restorations:count(all,e=>!!e.host)},
       forecast:count(all,e=>!!e.actual.receipt),verified:count(all,e=>e.after.measured),
       matches:count(all,e=>e.after.displaced),credits:count(all,e=>e.credit),
       maxBranches:Math.max(0,...all.map(e=>e.after.cost.branches),...items.map(e=>e.stop?.cost?.branches??0)),
