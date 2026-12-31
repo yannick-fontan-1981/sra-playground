@@ -19742,3 +19742,20 @@ L’ancien lecteur actif propose 1 289 fois, dont 1 171 accords. Le nouveau 
 Sur le dénominateur des 4 231 observations, l’absence de lecture passe de 54 à 5, la limitation de ressources de 2 358 à 2 368. 1 713 673 développements et 11 608 261 transitions du lecteur, contre 1 766 569 et 12 233 456 auparavant. Les contrôles internes augmentent de 4 961 à 249 691. Les temps processeur totaux du pilote sous charge concurrente ne permettent pas de conclure à une accélération. Les crédits additionnels et les pertes de U667w concernent une privation, condition différente. Le relais ne résout pas le problème du calcul consommé avant qu’une décision ne se libère. Une étude à budget identique devra opposer réutilisation de trajectoire et report du calcul de planification, avec maintien de la réception des effets publics.
 
 Qualification masquée U667z engagée sur le même gel, indépendamment des modifications U668 et suivantes. Les comparaisons sur les dix départs ouverts n’apprennent rien sur le score des jeux réservés.
+
+### U671s · Lier le déficit à la demande rétablit deux niveaux sous privation
+
+[Neuf configurations et 22 617 gestes rejoués](evidence/U671s-model.json.gz) sur les dix départs ouverts. [Protocole](U649-protocole.md), gel `8838857a0f115616bf839a9561d211428f1a134d`. Comme en U667w, on retire la nomination du raisonnement relatif. La lecture passive et le relais seuls donnent chacun 29/80 en 2 230 gestes. Avec la faculté de proposer, l’ancien modèle U644 atteint 39. U667 atteint 38. U671 atteint **40/80 en 2 632 gestes, trois jeux**, 254 commandes choisies parmi 1 661 proposées et 2 376 retours reçus sur des gestes d’autrui. Les trois crédits immédiats sur commandes propres ne mesurent pas la contribution causale du lecteur.
+
+Sur SS07, au premier tour, le calcul du modèle U667 identifie déjà les quantités mais ne les rattache pas à l’obstacle de son expérience. U671 établit que tout chemin axial vers la destination locale 293 exige trois consommations sous l’hypothèse courante, pour deux moyens. L’obstruction est conditionnelle. Le lecteur demande à éprouver une conséquence au site 129 dans un projet de onze gestes. Le pilote accepte le clic (15,18) à la place de (35,42). Le premier retour ne révèle aucune liaison. Au geste 14, après révision, le changement attendu est observé avec un récepteur inversé en 153. Crédits aux gestes 41 et 100. Le retrait du lien rétablit le premier choix précédent et perd les deux niveaux. L’exigence de liaison et les moyens de contrôle ont été programmés. La cible, la pénurie et le programme d’expérience ont été calculés sur l’image.
+
+| Intervention | Niveaux | Gestes | Développements | Transitions |
+|---|---:|---:|---:|---:|
+| U667 | 38 | 2 568 | 456 835 | 2 879 266 |
+| Lien seul | 40 | 2 632 | 478 063 | 3 022 261 |
+| Région seule | 38 | 2 568 | 444 122 | 2 828 414 |
+| Lien et région | 40 | 2 632 | 465 350 | 2 971 409 |
+
+Interaction nulle sur le score. À choix et questions identiques, la région évite 12 713 développements et 50 852 transitions dans chaque paire, pour 5 083 contrôles internes de plus. Le calcul direct à hypothèses égales donne les mêmes décisions, questions et gestes, avec le même nombre de développements. Le relevé détaillé change les questions consignées, sans changer une décision. Aucune supériorité du catalogue sur ce calcul direct. Les durées sous charge concurrente ne permettent aucune conclusion de vitesse.
+
+Face au lecteur U644, on retrouve les deux niveaux déjà obtenus sur SS07 et on garde le gain de SS06 au geste 34, avec crédits à 33 et 71. Sur SS10, le premier choix change sans gain. Aucune perte de niveau face à ces deux références sur ces dix ouvertures privées de nomination. Le rôle du lien peut disparaître avec un pilote intact si celui-ci protège ses propres décisions. Ce contrôle est distinct, de même que l’épreuve réservée.

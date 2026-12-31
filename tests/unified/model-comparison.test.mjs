@@ -152,3 +152,27 @@ test('U667 active sharing on the ten intact starts has no action authority over 
   assert.deepEqual([r.absent,r.limited,r.offers,r.agreements,r.protected,r.revised],[5,2368,1380,1219,161,27]);
   assert.equal(r.agreements+r.protected,r.offers);
 });
+
+test('U671 links the missing supply to the proposed experiment before the first click',()=>{
+  const x=archive('U671s');
+  assert.equal(x.source,'8838857a0f115616bf839a9561d211428f1a134d');
+  const record=(c,k)=>x.runs.find(t=>t.tag==='U671'+c).records.find(r=>r.code===k);
+  const pair=(a,b)=>x.pairs.find(t=>t.left==='U671'+a&&t.right==='U671'+b);
+  assert.deepEqual(x.runs.map(t=>t.won),[38,40,38,40,40,40,39,29,29]);
+  assert.equal(x.runs.reduce((n,t)=>n+t.gestures,0),22617);
+  assert.deepEqual(pair('b','e').changes.map(t=>[t.code,t.delta,t.first]),[['SS07',2,1]]);
+  assert.deepEqual(pair('e','h').changes.map(t=>[t.code,t.delta,t.first]),[['SS06',-1,34],['SS10',0,1]]);
+  for(const [a,b]of ['bd','ce','ef','eg','ij']){
+    const p=pair(a,b);
+    assert.deepEqual([p.physical,p.decisions],[[],[]]);
+    if(b!=='g'&&b!=='j')assert.deepEqual(p.questions,[]);
+  }
+  const r=record('g','SS07'),first=r.answered[0];
+  const {incumbent,proposed,eligible,chosen,inquiry}=first.prior;
+  assert.deepEqual([first.at,incumbent,proposed,eligible,chosen],[1,{d:6,p:[35,42]},{d:6,p:[15,18]},true,true]);
+  const short=inquiry.support.shortage,[bound]=inquiry.obstruction;
+  assert.deepEqual([short.required,short.available,bound.target,bound.gap],[3,2,short.to,1]);
+  assert.deepEqual([first.answer.links,r.reached],[[],[41,100]]);
+  assert.deepEqual(r.answered.find(t=>t.at===14).answer.links,[{condition:0,receiver:153,reversed:true}]);
+  assert.deepEqual(record('g','SS06').reached,[33,71]);
+});
