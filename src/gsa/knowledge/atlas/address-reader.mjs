@@ -5,6 +5,7 @@ import {measure,timed} from './address-effort.mjs';
 import {exploreSpace} from './address-space.mjs';
 import {begin,choose,residual} from './address-intent.mjs';
 import {bindEffect,checkEffect} from './effect-locations.mjs';
+import {inheritExclusion,reacquire} from './address-recovery.mjs';
 import {initialEffort} from './projects.mjs';
 
 function identify(field,p){
@@ -58,7 +59,8 @@ function revise(state,s,n,proposal,receipt,cost,options){
   const {values,retained,displaced,lack}=settle(state,claims,s,n,cost);
   if(lack)return {measured:false,lack,values};
   const observation={measured:true,values,displaced,from:where,to:target};
-  if(!displaced){
+  const recovery=options.reacquire&&!displaced?reacquire(s,n,field,where,target,cost):undefined;
+  if(!displaced&&!recovery){
     // A local refusal is narrower than a denial of a law.
     const held=values.some(v=>v.stationary);
     if(!held)return {...observation,lack:'lost-carrier'};
@@ -67,11 +69,13 @@ function revise(state,s,n,proposal,receipt,cost,options){
     return {...observation,denied:[where,target]};
   }
   const plan=proposal?.plan;
+  if(options.reuseExclusion)inheritExclusion(state,where,target);
   state.links++;
   state.spent.add(where);
   state.visited.add(target);
   state.where=target;
-  state.tracks=retained.map(t=>{
+  if(recovery)observation.recovery=recovery;
+  state.tracks=recovery?[recovery.track]:retained.map(t=>{
     const {h}=claims.find(v=>v.id===t.id);
     return {...t,anchor:h.destination};
   });

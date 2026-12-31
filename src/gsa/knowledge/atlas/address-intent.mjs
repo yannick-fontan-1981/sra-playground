@@ -3,6 +3,7 @@
 // affect the next decision. Evidence from leaving a place revises it.
 import {tour} from '../../factors/itinerary.mjs';
 import {taxicab} from '../../factors/scene.mjs';
+import {orderSteps,consistentExclusion,exclude} from './address-recovery.mjs';
 import {offers} from './address-space.mjs';
 
 export function begin(field){
@@ -56,7 +57,7 @@ function checked(goal,required,route,cost){
   return index!=null&&index>=0;
 }
 
-function search(state,allowed,remaining,goal,required,cost,record){
+function search(state,allowed,remaining,goal,required,cost,record,options){
   const {budget}=cost,{field,forbidden,where,visited}=state;
   if(budget.walks<1||budget.search<1||budget.edges<1||!cost.open()){
     record.push({lack:'search-budget'});return;
@@ -65,6 +66,7 @@ function search(state,allowed,remaining,goal,required,cost,record){
   const edges=field.edges.map((a,i)=>a.filter(e=>!e.barrier&&
     (i!==where||allowed.includes(e.to))&&!forbidden.get(i)?.has(e.to)&&
     (!required.length||!visited.has(e.to))&&(i!==goal||!need.size)));
+  orderSteps(field.points,edges,options.order);
   const degree=Math.max(1,...edges.map(t=>t.length));
   const size=edges.reduce((n,t)=>n+t.length,0);
   // Charge the construction, and reserve the maximum number of
@@ -79,7 +81,8 @@ function search(state,allowed,remaining,goal,required,cost,record){
   const route=found?.path.map(e=>e.to);
   const valid=!!route?.length&&checked(goal,required,route,cost);
   record.push({goal,required:required.length,limit,expanded:meter.expanded,
-    cut:!!meter.limited,valid,...valid&&{route}});
+    cut:!!meter.limited,valid,...valid&&{route},
+    ...options.reuseExclusion&&!found&&!meter.limited&&{complete:true}});
   return valid?route:undefined;
 }
 
@@ -95,7 +98,10 @@ export function choose(state,s,remaining,cost,options){
   if(where===goal)return stop('satisfied-without-credit');
   const remainingSites=h.points.flatMap((t,i)=>visited.has(i)?[]:[i]);
   const canComplete=remainingSites.length<=remaining&&remainingSites.length>1;
-  const exhaust=!options.visitOnly&&canComplete&&(state.scope==='trail'||
+  const covered=options.reuseExclusion&&consistentExclusion(state,allowed,remaining,goal,cost);
+  if(covered)trace.exclusion=covered;
+  if(covered&&state.scope==='trail')return stop('no-joint-project');
+  const exhaust=!covered&&!options.visitOnly&&canComplete&&(state.scope==='trail'||
     (!options.noProtection&&state.scope==='possible'));
   const wanted=exhaust?remainingSites:[];
   trace.question=state.links?'does-the-trail-persist':'which-part-arrives-and-leaves';
@@ -116,11 +122,12 @@ export function choose(state,s,remaining,cost,options){
     return {trace,plan:kept.route,cover:kept.cover,reason:'continued'};
   }
   if(exhaust){
-    const plan=search(state,allowed,remaining,goal,wanted,cost,trace.attempts);
+    const plan=search(state,allowed,remaining,goal,wanted,cost,trace.attempts,options);
     if(plan)return {trace,plan,cover:true,reason:state.scope==='trail'?'marked':'both'};
+    if(options.reuseExclusion)exclude(state,allowed,remaining,goal,trace.attempts.at(-1));
     if(state.scope==='trail')return stop('no-joint-project');
   }
-  const plan=search(state,allowed,remaining,goal,[],cost,trace.attempts);
+  const plan=search(state,allowed,remaining,goal,[],cost,trace.attempts,options);
   if(plan)return {trace,plan,cover:false,reason:'reach'};
   return stop(trace.attempts.some(t=>t.cut||t.lack)?'project-budget':'unreachable-in-model');
 }
