@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {SurfaceAdvisor,canTestRoute,weighSurface} from '../../src/gsa/factors/surface-advisor.mjs';
+import {SurfaceAdvisor,canTestRoute,weighSurface,forecastSupport} from '../../src/gsa/factors/surface-advisor.mjs';
+import {keepsCourse} from '../../src/gsa/factors/surface-intentions.mjs';
 import {configuration} from '../../src/gsa/factors/agent.mjs';
 
 const b={left:8,rows:[[1,3,2]],o:{levels_completed:0,
@@ -122,4 +123,36 @@ test('An earned continuation can follow a gesture made by a different reader',()
   assert(review.admitted&&review.decision.renewed);
   assert.deepEqual(review.incumbent,other.command);
   assert.equal(learner.stats.issued,1);
+});
+
+test('A delivery assessment carries neither absolute authority nor unconditional dismissal',()=>{
+  const negative={available:.12,vote:0,witness:{occurred:0,refused:0}};
+  const plausible={...negative,available:.83};
+  assert.equal(forecastSupport(negative,false,false).protect,false);
+  assert.equal(forecastSupport(plausible,false,true).protect,true);
+  assert.equal(forecastSupport(plausible,true,true).protect,false);
+  assert.equal(forecastSupport(plausible,true,false).protect,true);
+  for(const record of [{},{...negative,vote:.1},{...negative,witness:{occurred:1,refused:0}},
+    {...negative,available:2},{...negative,witness:{occurred:-1,refused:2}}])
+    assert(forecastSupport(record,true,true).protect);
+  const plan={...other,delivery:negative};
+  assert(!weighSurface(plan,r,undefined,{},{}).allowed);
+  assert(weighSurface(plan,r,undefined,{},{checkDelivery:true}).allowed);
+  assert.equal(plan.delivery,negative);
+  assert(!weighSurface({...plan,study:{}},r,undefined,{},{checkDelivery:true}).allowed);
+});
+test('Revalidation charges previous visits and keeps only a compatible continuation',()=>{
+  const w={active:true,visited:new Set([0,1]),g:{cells:[0,1,2,3]},memory:'persistent'};
+  const plan={goal:3,scope:'visit',path:[{to:1},{to:2},{to:3}]};
+  const hold=p=>keepsCourse(w,{...plan,...p},'unsettled',{checkSuffix:true});
+  assert(!keepsCourse(w,plan,'unsettled',{}));
+  assert(hold());
+  assert(!hold({path:[{to:1},{to:3}]}));
+  assert(!hold({path:[{to:1},{to:0},{to:2},{to:3}]}));
+  assert(!hold({goal:2}));
+  w.memory='released';
+  assert(!hold());
+  assert(hold({scope:'arrival'}));
+  w.active=false;
+  assert(!hold({scope:'arrival'}));
 });
