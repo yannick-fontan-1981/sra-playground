@@ -12,6 +12,7 @@ import {assessOutcome,openingFor,renewal,continuationOf,canResume,pledge,
   tentative,inquiryWarrant,carryFinding,samePurpose,peerForecast,peerReceipt} from './model-outcome.mjs';
 import {answerToTest} from '../knowledge/atlas/project-evidence.mjs';
 import {initialEffort} from '../knowledge/atlas/projects.mjs';
+import {reviewField} from './field-review.mjs';
 import {compareObligations} from './compatible-projects.mjs';
 
 export const modelPolicy=Object.freeze({
@@ -47,6 +48,7 @@ export function publicPolicy(options){
     ...(options.reserveChoice&&options.constructMeans&&{
       priceStock:true,...(options.skipReuseTest&&{uncostedReuse:true})}),
     ...(options.relinkMeans&&{relateFrames:true,relateReadings:true}),
+    ...(options.fieldMode&&{interpretFields:true,comparePlaces:true,withdrawScope:!!options.dropFieldEvidence}),
     ...(options.rigidModel&&{fixedDynamics:true})};
 }
 const fields='observations absent unbound open limited unsupported repeated offers complete partial reconstructed held asks paired confirmed disagreed nominations agreements eligible withheld protected chosen issued displaced missed restored received outside aligned revised continued credits own solved inferences checks expansions transitions walks queries inferenceLimited measured crossed released obscured corrected';
@@ -86,6 +88,8 @@ export function allowProposal(plan,context,ready,shared,options){
 function proposalRecord(r,reason){
   if(!r)return {reason:reason??'unknown'};
   const p=r.proof;
+  if(p.field)return {proposed:r.command,reason:'offered',intent:p.field.project.intent,
+    field:p.field,effort:p.effort};
   const {intent,length,role,control,pressure,support,phases}=p.project;
   return {proposed:r.command,reason:'offered',continuing:!!p.continuing,
     intent,length,role,control,support,pressure,remaining:p.remaining,effort:p.effort,
@@ -159,6 +163,23 @@ export class ModelAdvisor{
     this.review=review;
     return review;
   }
+  considerField(plan,context){
+    const r=this.suggestion,t=this.stats,p=r.proof.field.project;
+    const field=reviewField({candidate:r,incumbent:this.incumbent,plan,context,
+      mode:this.options.fieldMode,remaining:this.pending.remaining});
+    const {same,eligible}=field;
+    if(this.options.recordModel)this.record={incumbent:this.incumbent,proposed:r.command,eligible,same,
+      busy:!!context.busy,exhausted:context.exhausted,route:plan?.route?.length??0,
+      sequence:sequenceSupport(plan),owner:plan?.relation,project:p.intent,field};
+    if(same){t.agreements++;return}
+    if(!eligible){t.protected++;return}
+    t.eligible++;
+    if(!this.options.actModel||this.options.holdField){t.withheld++;return}
+    t.chosen++;
+    this.selected=true;
+    return {...r.command,proof:{model:{intent:p.intent,horizon:1,complete:false,field},
+      actions:[r.command.d],alternatives:this.incumbent?[this.incumbent]:[]}};
+  }
   arbitrate(plan,realize,context,peer,scene){
     if(!this.pending)return;
     const t=this.stats,r=this.suggestion;
@@ -167,6 +188,7 @@ export class ModelAdvisor{
     const trial=local&&plan?.study===local?plan.trialInference:undefined;
     const review=this.compare(local,trial);
     if(!r)return;
+    if(r.proof.field)return this.considerField(plan,context);
     const verified=!!(this.verified&&r.proof.continuing);
     const inquiry=this.options.explainProbe&&inquiryWarrant(r,this.pending.remaining);
     // A possible measurement can still be taken when nobody else acts.
@@ -270,7 +292,9 @@ export class ModelAdvisor{
       if(this.incumbent&&!agrees(command,this.incumbent))t.displaced++;
     }else if(this.selected)t.missed++;
     else t.outside++;
-    this.channel.commit(command,{selected:this.issued,incumbent:this.incumbent});
+    const actual=this.channel.commit(command,{selected:this.issued,incumbent:this.incumbent});
+    const record=decision.modeling?.question?.modelReview;
+    if(actual?.field&&record)record.actualField={command,issued:this.issued,forecast:actual.field};
   }
   receive({o,rows}){
     if(!this.pending)return;
@@ -322,6 +346,13 @@ export class ModelAdvisor{
       this.comparison.boundary();
       this.previous=this.owned=this.finding=undefined;
       this.verified=false;
+    }
+    if(r?.field){
+      const withdrawn=!!(this.options.dropFieldEvidence&&!this.issued&&!credit&&
+        this.channel.reader.dropLastInference());
+      if(this.options.recordModel)return {field:r.field,withdrawn,credit,issued:this.issued,
+        branches:meter.branches+this.review.cost.branches};
+      return;
     }
     if(this.options.recordModel&&this.options.groundInquiry&&this.suggestion){
       const scope=this.suggestion.proof?.evidence?.scope;

@@ -428,6 +428,8 @@ export function configuration(policy){
     ...(checkpoint.interpretEffects&&!cut.includes('interpreteffects')&&{interpretEffects:true}),
     ...(checkpoint.reserveChoice&&!cut.includes('reservechoice')&&
       {reserveChoice:true,...(checkpoint.skipReuseTest&&{skipReuseTest:true})}),
+    ...(checkpoint.fieldMode&&{fieldMode:checkpoint.fieldMode,holdField:!!checkpoint.holdField,
+      dropFieldEvidence:!!checkpoint.dropFieldEvidence}),
     ...(checkpoint.peerEvidence&&!cut.includes('peerevidence')&&{
       peerEvidence:true,anyPeer:!!checkpoint.anyPeer,observePeer:!!checkpoint.observePeer}),
     ...(checkpoint.compareProjectsByGoal&&!cut.includes('compareprojectsbygoal')&&{compareProjectsByGoal:true,

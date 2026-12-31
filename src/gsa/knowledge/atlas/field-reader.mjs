@@ -55,10 +55,18 @@ function contradict(forecasts,measured,q){
 // A level-local proposal through the public U617 contract. No access to
 // a prior player's command until commit, even when the reader abstains.
 export function createFieldReader(options={}){
-  let tick,budget,state,pending,record,done;
+  let tick,budget,state,pending,record,done,previous;
+  function dropLastInference(){
+    if(!previous||!state||pending)return false;
+    // Keep the public observations and all prior measurements. Withdraw
+    // only the scope update caused by this last measurable transition.
+    Object.assign(state,previous);
+    previous=undefined;
+    return true;
+  }
   function boundary(change){
     if(!change?.host||!budget)budget=initialEffort();
-    tick=0;state=pending=record=done=undefined;
+    tick=0;state=pending=record=done=previous=undefined;
   }
   boundary();
   const meter=(kind,fn)=>{
@@ -69,6 +77,7 @@ export function createFieldReader(options={}){
   const trace=item=>options.trace?.(structuredClone(item));
   function consider({frame,menu,remaining},shared){
     if(pending)throw Error('Missing public feedback');
+    previous=undefined;
     if(shared)budget=shared.budget;
     const q=options.direct?undefined:shared?.ledger??account(atlas??=compileAtlas(),{limit:32,withdraw:options.withdraw??[]});
     const report=record={at:++tick,remaining,menu:menu.slice(),q};
@@ -122,6 +131,7 @@ export function createFieldReader(options={}){
     const command={d:6,p:field.sites[at].slice()};
     const project={intent:'restore-correspondences',operation:rule.operation,residual:conflicts,
       other:alternatives.length-1,source:state.known?'local-measurement':'proposed',
+      ...(options.sharePlaces&&{places:agreed.map(i=>field.boxes[i].slice())}),
       roles:{site:at,prior:field.values[at],target:rule.target[at],margin:rule.strength[at]},
       expected:forecast.map(t=>({scope:t.scope,changes:t.changes})),
       terms:[...new Set(q?.records.flatMap(t=>t.used)??[])],branches,budget:{...budget}};
@@ -170,6 +180,8 @@ export function createFieldReader(options={}){
     if(!live.length)done='unexplained-effect';
     if(!changed.length)done='refused';
     if(!options.frozen){
+      if(options.withdrawScope&&!done&&live.length&&changed.length)
+        previous={live:state.live,known:state.known};
       state.live=live;
       state.known+=Number(live.length>0&&changed.length>0);
     }
@@ -178,5 +190,5 @@ export function createFieldReader(options={}){
       live,terms:[...new Set(record.q?.records.flatMap(t=>t.used)??[])]};
     return receipt;
   }
-  return {consider,commit,receive,boundary};
+  return {consider,commit,receive,boundary,...(options.withdrawScope&&{dropLastInference})};
 }

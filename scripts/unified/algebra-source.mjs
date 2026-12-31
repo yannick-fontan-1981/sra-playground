@@ -20,6 +20,7 @@ export const algebraSource=path=>typeof path==='string'&&(common.test(path)||exp
 const atlasDependencies=new Set([
   'gsa/knowledge/premises.mjs','gsa/knowledge/scope.mjs',
   ...`
+coherent-field field-reader
 access-premises access-relations access-window assembly catalogue causal-order commitments
 conditional-claims conditional-motion conditional-projects consult contact-observation contracts
 direct episode function-duration function-holders function-projects function-relations graph

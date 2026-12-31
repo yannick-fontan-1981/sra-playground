@@ -83,3 +83,74 @@ test('The common reader only spends the remaining account after failing to ident
   assert.deepEqual(r.consider(input).command,offer.command);
   assert.equal(make({withdraw:['reasoning.induction.mode']}).consider(input),undefined);
 });
+
+import {ModelAdvisor} from '../../src/gsa/factors/model-advisor.mjs';
+import {configuration} from '../../src/gsa/factors/agent.mjs';
+
+const trial=(command,more)=>({command,relation:'response',...more});
+const context={busy:false,exhausted:false};
+const actual=([x,y])=>({action:{action_ref:'ACTION6',data:{x,y}},modeling:{question:{}}});
+
+function twoOffers(variant='',other={},busy=false){
+  const surface=display();
+  const input={o:{available_action_refs:['ACTION6'],levels_completed:0},rows:surface.frame,left:7};
+  const reader=new ModelAdvisor(configuration('factoredmodelfield'+variant));
+  reader.before(input);
+  const first=reader.suggestion.command;
+  const [i,j]=surface.id.find(p=>String(surface.point(...p))!==String(first.p));
+  const p=surface.point(i,j);
+  assert.equal(reader.arbitrate(trial({d:6,p}),x=>x,context),undefined);
+  assert(reader.record.field.compatible);
+  assert.equal(reader.record.field.reason,variant==='alone'?'occupied':'shared-objective');
+  const d=actual(p);
+  reader.commit(d);
+  const receipt=d.modeling.question.modelReview;
+  const before=structuredClone(receipt);
+  assert.equal(receipt.actualField.forecast.expected.length,4);
+  surface.restore(i,j);
+  const post=reader.receive(input);
+  assert.deepEqual(receipt,before);
+  assert.deepEqual(post.field.live,['contact']);
+  assert(!post.issued);
+  reader.before({...input,left:6});
+  const next=reader.arbitrate(trial({d:6,p:[1,1]},other),x=>x,{...context,busy});
+  const field=reader.record.field;
+  return {next,first,post,field,reader};
+}
+
+test('A third party supplies an experiment without handing over its own intention',()=>{
+  const full=twoOffers(),withdrawn=twoOffers('private');
+  assert.deepEqual(full.next.p,full.first.p);
+  assert.equal(full.field.reason,'measured-progress');
+  assert.equal(full.next.proof.model.complete,false);
+  assert(!full.post.withdrawn&&withdrawn.post.withdrawn);
+  assert.deepEqual(full.post.field,withdrawn.post.field);
+  assert.equal(withdrawn.next,undefined);
+  assert.equal(withdrawn.field.reason,'wait-for-evidence');
+  assert.equal(withdrawn.field.cost,full.field.cost);
+  assert.deepEqual(twoOffers('direct').next,full.next);
+  assert.equal(twoOffers('watch').next,undefined);
+  assert.equal(twoOffers('alone').next,undefined);
+});
+
+test('Measured progress cannot interrupt a commitment, a study or a protected sequence',()=>{
+  for(const plan of [{continued:true},{study:{}},{sequence:{verified:true}},{route:[{},{}]}])
+    assert.equal(twoOffers('',plan).next,undefined);
+  assert.equal(twoOffers('',{},true).next,undefined);
+  const v=twoOffers();
+  v.reader.commit(actual(v.next.p));
+  const credit=v.reader.receive({o:{levels_completed:1,available_action_refs:['ACTION6']}});
+  assert(credit.issued&&credit.credit);
+  assert(!credit.field.measured);
+  assert.equal(v.reader.stats.displaced,1);
+  assert.equal(v.reader.stats.complete,0);
+});
+
+test('The observer can calculate an eligible replacement while preserving the host',()=>{
+  const v=twoOffers('watch');
+  assert.equal(v.field.reason,'measured-progress');
+  assert.equal(v.reader.stats.withheld,1);
+  assert(!configuration('factoredmodelprovision').fieldMode);
+  assert(configuration('factoredmodelfield').regular);
+  assert(!configuration('factoredmodelfieldwithoutregularity').regular);
+});

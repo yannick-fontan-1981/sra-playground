@@ -559,6 +559,12 @@ const overlays={
   factoredmodeljointcreditrecorded:['factoredmodeljointcredit',{recordModel:true}],
   factoredmodeljointcreditwatch:['factoredmodeljointcreditrecorded',{observePeer:true}],
   factoredmodeljointcreditany:['factoredmodeljointcreditrecorded',{anyPeer:true}],
+  factoredmodelfield:['factoredmodelprovisionrecorded',{fieldMode:'supported'}],
+  factoredmodelfieldwatch:['factoredmodelfield',{holdField:true}],
+  factoredmodelfieldalone:['factoredmodelfield',{fieldMode:'relay'}],
+  factoredmodelfieldsimple:['factoredmodelfield',{fieldMode:'simple'}],
+  factoredmodelfieldprivate:['factoredmodelfield',{dropFieldEvidence:true}],
+  factoredmodelfielddirect:['factoredmodelfield',{directModel:true}],
   factoredmodeljointcreditdirect:['factoredmodeljointcredit',{directModel:true}]
 };
 export const checkpointNames=Object.freeze([...checkpoints,'factoredselfaudit','factoredreadability',...Object.keys(overlays)]);

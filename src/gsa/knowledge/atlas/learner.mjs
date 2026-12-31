@@ -76,6 +76,8 @@ function plain(value) {
 }
 const booleanOptions = [
   'interpretFields',
+  'comparePlaces',
+  'withdrawScope',
   'noStage',
   'noInvestigation',
   'noProbe',
@@ -468,6 +470,7 @@ export function createLearner(options = {}) {
   // scene, remaining investigations, checks and edges belong to this reader.
   let fieldActive=false,fieldTried=false;
   const fieldReader=settings.interpretFields&&createFieldReader({
+    sharePlaces:settings.comparePlaces,withdrawScope:settings.withdrawScope,
     direct:!!settings.direct,charge(kind,ms){
       clock[kind==='analysis'?'search':kind==='revision'?'consultation':kind]+=ms;
     }
@@ -1528,5 +1531,6 @@ export function createLearner(options = {}) {
   }
   return Object.freeze({ consider, commit, receive, boundary, report,
     ...(settings.reportEffort && {effort,debit}),
+    ...(fieldReader?.dropLastInference&&{dropLastInference:fieldReader.dropLastInference}),
     ...(windows && { access: () => windows.read() }) });
 }
