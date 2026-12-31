@@ -19396,3 +19396,7 @@ Sur les dix départs, 16 commandes déjà prévues offrent ce test dans 16 état
 Le pilote partagé et la qualification indépendante restent à leurs mesures U644. Pour invalider une conclusion trop large, éprouver une possibilité construite à partir de lectures sans rôle spatial fourni, dont une expire après l'autre. Le premier essai réservé restera distinct des jeux ouverts.
 
 **Reproduction.** Procédure U655 avec `waves.control`, ensembles `native`, `control`, `extended`. Comparer par `node scripts/unified/reconstruction-series.mjs control <U659> <ensemble> <sortie-neuve.json.gz> <U658>`. Vérifier par `node --test tests/knowledge/atlas/role-experiment.test.mjs tests/unified/activation-series.test.mjs`. [Natif](evidence/U659b-projects.json.gz) · [Retraits et prévisions](evidence/U659c-projects.json.gz) · [Transformations](evidence/U659d-projects.json.gz) · [Inventaire](U649-inventaire.md).
+
+### U660a · Gel de la première composition réservée
+
+Le [protocole U660](U660-protocole.md), le générateur, les témoins et le lecteur symbolique sont enregistrés ensemble avant génération. La première observation sera déterminée par le SHA de ce gel. Les quatre tests séparés portent sur la composition des lectures, l'échéance, la décision commune, les retours incomplets et la frontière d'entrée. Cette épreuve complète le lot 2 du mandat. Elle n'ouvre aucun jeu supplémentaire et ne modifie aucun score natif.
