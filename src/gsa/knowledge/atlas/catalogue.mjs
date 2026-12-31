@@ -1,6 +1,9 @@
 import {library} from './library.mjs';
 import {vocabulary,conditions} from './vocabulary.mjs';
 import {domains} from './contracts.mjs';
+import {hierarchy} from './parents.mjs';
+
+export const parents=hierarchy(library);
 
 // Plain data only. Migrations cannot replace the operator, role types or rights.
 export function record(input,required,optional=[]){
@@ -35,11 +38,11 @@ export function migrate(item){
 
 const privateKey=(id,role)=>role==='$'?id:id+'#'+role;
 const keys=['id','family','topic','question','effect','condition','review','observable',
-  'input','output','type','symptom','guards'];
+  'input','output','type','symptom','guards','parent'];
 
 function indicesFor(f){
   return {
-    id:[f.id],family:[f.family],topic:[f.topic],question:[f.question],effect:[f.output],
+    parent:f.parents,id:[f.id],family:[f.family],topic:[f.topic],question:[f.question],effect:[f.output],
     condition:[...f.inputs,...f.guards],review:[f.inputs[f.roles.findIndex(r=>r.role===f.revision.pivot)]],
     observable:[f.experiment.observable],input:f.roles.map(r=>r.key),output:[f.effect.key],
     type:[f.effect.type],symptom:[f.output],guards:f.guards
@@ -88,7 +91,7 @@ export function compileAtlas(declarations=inventory){
     ids.add(id);
     const f=authorized.get(id),inputs=f.roles.map(r=>keyFor(id,r.role)),output=keyFor(id);
     if(new Set(inputs).size!==inputs.length||inputs.includes(output))throw Error('Ambiguous role '+id);
-    const rule=Object.freeze({...f,guards:Object.freeze(guards),inputs:Object.freeze(inputs),output});
+    const rule=Object.freeze({...f,parents:Object.freeze(parents.describe(id).lineage.slice(1)),guards:Object.freeze(guards),inputs:Object.freeze(inputs),output});
     rules.push(rule);
     for(const [axis,values] of Object.entries(indicesFor(rule)))for(const value of new Set(values)){
       const bucket=lookup[axis];
@@ -116,6 +119,7 @@ export function compileAtlas(declarations=inventory){
     if(!f)return;
     return {
       id,version:f.version,family:f.family,scope:f.scope,question:f.question,
+      inheritance:parents.describe(id),
       model:f.inputs.map((key,i)=>({...properties(key),role:f.roles[i].role})),
       principle:{operator:id,requires:f.guards.map(properties),produces:properties(f.output)},
       experiment:{...f.experiment,term:f.output},
@@ -123,6 +127,6 @@ export function compileAtlas(declarations=inventory){
     };
   }
   const sizes=Object.freeze(Object.fromEntries(keys.map(k=>[k,lookup[k].size])));
-  return Object.freeze({find,scan,keyFor,properties,explain,axes:Object.freeze(keys),
+  return Object.freeze({find,scan,keyFor,properties,explain,parents,axes:Object.freeze(keys),
     size:rules.length,termCount:terms.size,sizes,rules:Object.freeze(rules)});
 }

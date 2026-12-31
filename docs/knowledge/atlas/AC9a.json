@@ -1,0 +1,381 @@
+[
+  {
+    "code": "SS04",
+    "standard": {
+      "won": 8,
+      "cost": [
+        34,
+        54,
+        13,
+        37,
+        79,
+        39,
+        68,
+        73
+      ],
+      "hash": "9d805053195a1522a82f52993469376c92108aa216e83ee085132b130663d07a",
+      "stopped": "end",
+      "steps": 397,
+      "opening": "d2c10996ffaa891fcd2771acf79699fee3395bb25f304d9f5293ec9d9dd62655",
+      "replayed": 397
+    },
+    "blank": {
+      "won": 5,
+      "cost": [
+        34,
+        56,
+        15,
+        37,
+        79,
+        0
+      ],
+      "hash": "c8cf4753d2a43cd225248262f537fd734a0414951289b8a714564581b3357f45",
+      "stopped": "abstention",
+      "steps": 221,
+      "opening": "d2c10996ffaa891fcd2771acf79699fee3395bb25f304d9f5293ec9d9dd62655",
+      "replayed": 221
+    },
+    "observer": {
+      "won": 8,
+      "cost": [
+        34,
+        54,
+        13,
+        37,
+        79,
+        39,
+        68,
+        73
+      ],
+      "hash": "9d805053195a1522a82f52993469376c92108aa216e83ee085132b130663d07a",
+      "stopped": "end",
+      "steps": 397,
+      "opening": "d2c10996ffaa891fcd2771acf79699fee3395bb25f304d9f5293ec9d9dd62655",
+      "replayed": 397,
+      "counts": {
+        "opportunities": 397,
+        "silent": 76,
+        "offered": 321,
+        "aligned": 316,
+        "different": 5,
+        "alone": 0,
+        "declined": 321,
+        "selected": 0,
+        "displaced": 0,
+        "outsider": 397,
+        "committed": 397,
+        "observed": 397,
+        "credits": 8,
+        "restored": 0,
+        "stopped": 0
+      },
+      "unspent": {
+        "search": 60000,
+        "walks": 8,
+        "edges": 300000,
+        "investigations": 4,
+        "probes": 12,
+        "tests": 12288
+      },
+      "series": {
+        "sensors": {
+          "n": 397,
+          "first": 15.081999999998516,
+          "total": 1817.0977999999868,
+          "p95": 8.476800000000367,
+          "over2": 386
+        },
+        "search": {
+          "n": 397,
+          "first": 64.23600000000079,
+          "total": 857.5794999999944,
+          "p95": 0.053300000001399894,
+          "over2": 9
+        },
+        "total": {
+          "n": 397,
+          "first": 91.91330000000016,
+          "total": 3530.096399999995,
+          "p95": 11.369199999999182,
+          "over2": 394
+        },
+        "other": {
+          "n": 397,
+          "first": 12.595300000000861,
+          "total": 855.4191000000137,
+          "p95": 3.615400000004229,
+          "over2": 212
+        }
+      },
+      "branches": {
+        "max": 12,
+        "total": 3018
+      }
+    },
+    "solo": {
+      "won": 5,
+      "cost": [
+        34,
+        56,
+        15,
+        37,
+        79,
+        0
+      ],
+      "hash": "c8cf4753d2a43cd225248262f537fd734a0414951289b8a714564581b3357f45",
+      "stopped": "abstention",
+      "steps": 221,
+      "opening": "d2c10996ffaa891fcd2771acf79699fee3395bb25f304d9f5293ec9d9dd62655",
+      "replayed": 221,
+      "counts": {
+        "opportunities": 222,
+        "silent": 1,
+        "offered": 221,
+        "aligned": 0,
+        "different": 0,
+        "alone": 221,
+        "declined": 0,
+        "selected": 221,
+        "displaced": 0,
+        "outsider": 0,
+        "committed": 221,
+        "observed": 221,
+        "credits": 5,
+        "restored": 0,
+        "stopped": 1
+      },
+      "reason": "unrecognized-scene",
+      "unspent": {
+        "search": 60000,
+        "walks": 8,
+        "edges": 300000,
+        "investigations": 4,
+        "probes": 12,
+        "tests": 12288
+      },
+      "series": {
+        "sensors": {
+          "n": 222,
+          "first": 11.396699999997509,
+          "total": 986.5446000000011,
+          "p95": 7.22609999999986,
+          "over2": 217
+        },
+        "search": {
+          "n": 222,
+          "first": 44.03290000000197,
+          "total": 141.10479999999734,
+          "p95": 0,
+          "over2": 6
+        },
+        "total": {
+          "n": 222,
+          "first": 57.986799999998766,
+          "total": 1571.1339000000335,
+          "p95": 9.99120000000039,
+          "over2": 219
+        },
+        "other": {
+          "n": 222,
+          "first": 2.557199999999284,
+          "total": 443.48450000003504,
+          "p95": 3.000800000001618,
+          "over2": 95
+        }
+      },
+      "branches": {
+        "max": 11,
+        "total": 1628
+      }
+    }
+  },
+  {
+    "code": "SS05",
+    "standard": {
+      "won": 8,
+      "cost": [
+        24,
+        59,
+        51,
+        87,
+        32,
+        26,
+        63,
+        37
+      ],
+      "hash": "d7b7b36b7780f800ed153b173d4a4649bea41368beb33e1e14f3d6d906d574ce",
+      "stopped": "end",
+      "steps": 379,
+      "opening": "fa5e8d5796198451ba87f5d2795bfd749e0a0cc7ad48ce0ce14e2028dd50c4e9",
+      "replayed": 379
+    },
+    "blank": {
+      "won": 1,
+      "cost": [
+        24,
+        5
+      ],
+      "hash": "474406db36d05e49e3fa23fca2360296af69ff674544d7ecb2deff94d07db065",
+      "stopped": "abstention",
+      "steps": 29,
+      "opening": "fa5e8d5796198451ba87f5d2795bfd749e0a0cc7ad48ce0ce14e2028dd50c4e9",
+      "replayed": 29
+    },
+    "observer": {
+      "won": 8,
+      "cost": [
+        24,
+        59,
+        51,
+        87,
+        32,
+        26,
+        63,
+        37
+      ],
+      "hash": "d7b7b36b7780f800ed153b173d4a4649bea41368beb33e1e14f3d6d906d574ce",
+      "stopped": "end",
+      "steps": 379,
+      "opening": "fa5e8d5796198451ba87f5d2795bfd749e0a0cc7ad48ce0ce14e2028dd50c4e9",
+      "replayed": 379,
+      "counts": {
+        "opportunities": 379,
+        "silent": 85,
+        "offered": 294,
+        "aligned": 280,
+        "different": 14,
+        "alone": 0,
+        "declined": 294,
+        "selected": 0,
+        "displaced": 0,
+        "outsider": 379,
+        "committed": 379,
+        "observed": 379,
+        "credits": 8,
+        "restored": 0,
+        "stopped": 0
+      },
+      "unspent": {
+        "search": 60000,
+        "walks": 8,
+        "edges": 300000,
+        "investigations": 4,
+        "probes": 12,
+        "tests": 12288
+      },
+      "series": {
+        "sensors": {
+          "n": 379,
+          "first": 17.95690000000468,
+          "total": 1594.5046000000875,
+          "p95": 6.663399999997637,
+          "over2": 371
+        },
+        "search": {
+          "n": 379,
+          "first": 2.639500000001135,
+          "total": 840.9444999999942,
+          "p95": 0.0385999999998603,
+          "over2": 12
+        },
+        "total": {
+          "n": 379,
+          "first": 25.05949999999939,
+          "total": 3190.9779000000235,
+          "p95": 10.475600000001577,
+          "over2": 371
+        },
+        "other": {
+          "n": 379,
+          "first": 4.463099999993574,
+          "total": 755.5287999999418,
+          "p95": 3.357400000004418,
+          "over2": 166
+        }
+      },
+      "branches": {
+        "max": 14,
+        "total": 2751
+      }
+    },
+    "solo": {
+      "won": 3,
+      "cost": [
+        24,
+        59,
+        51,
+        0
+      ],
+      "hash": "2df6b0e7ed3f75a83c922347cc8ac76aad74e8926cb36d7da2d4e5a73245fcf2",
+      "stopped": "abstention",
+      "steps": 134,
+      "opening": "fa5e8d5796198451ba87f5d2795bfd749e0a0cc7ad48ce0ce14e2028dd50c4e9",
+      "replayed": 134,
+      "counts": {
+        "opportunities": 135,
+        "silent": 1,
+        "offered": 134,
+        "aligned": 0,
+        "different": 0,
+        "alone": 134,
+        "declined": 0,
+        "selected": 134,
+        "displaced": 0,
+        "outsider": 0,
+        "committed": 134,
+        "observed": 134,
+        "credits": 3,
+        "restored": 0,
+        "stopped": 1
+      },
+      "reason": "unrecognized-scene",
+      "unspent": {
+        "search": 60000,
+        "walks": 8,
+        "edges": 300000,
+        "investigations": 4,
+        "probes": 12,
+        "tests": 12288
+      },
+      "series": {
+        "sensors": {
+          "n": 135,
+          "first": 15.964300000003277,
+          "total": 502.99279999999635,
+          "p95": 5.2260000000023865,
+          "over2": 131
+        },
+        "search": {
+          "n": 135,
+          "first": 0.9448999999985972,
+          "total": 12.300499999997555,
+          "p95": 0,
+          "over2": 2
+        },
+        "total": {
+          "n": 135,
+          "first": 18.76800000000003,
+          "total": 711.8228999999774,
+          "p95": 7.41389999999592,
+          "over2": 132
+        },
+        "other": {
+          "n": 135,
+          "first": 1.8587999999981548,
+          "total": 196.52959999998347,
+          "p95": 2.4297000000005937,
+          "over2": 18
+        }
+      },
+      "branches": {
+        "max": 11,
+        "total": 846
+      }
+    },
+    "firstDifference": {
+      "at": 30,
+      "prior": "02a109071cd502751157fd2b698c12f5cbb4021f2e0904b790c8f7bd7bcb723f",
+      "current": 4
+    }
+  }
+]

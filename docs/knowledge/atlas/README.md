@@ -6,6 +6,8 @@ Le [premier compte rendu](../README.md) suit une compétence du capteur à la d�
 
 **Complément AC8** · [Interactions et enquête sur une conclusion](interactions.md). Les 771 formes à plusieurs rôles ont un témoin à deux facteurs. La même procédure d’enquête peut prendre 899 formes pour objet en simulation assistée. La dernière lit les droits imposés.
 
+**Suite AC9** · [Planification du modèle qui engendre les besoins et les décisions](AC9-plan.md) et [hiérarchie des types de mondes et des méthodes](hierarchie.md). L’essai natif commence par les observations seules.
+
 ## 1 · Une même scène, trois objets de connaissance
 
 Devant deux mobiles et une butée, **le monde** dit où chacun s’arrêterait. **Le raisonnement** compare ces positions à ce qui se passerait en l’absence de la butée. **La mobilisation** détermine s’il faut s’en préoccuper pour le but encore ouvert, et si le prochain geste permet déjà de départager deux explications.
