@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {render,aggregate,insert,contactUse,contactEvidence,surfaceEvidence} from '../../scripts/unified/archetype-progress.mjs';
+import {render,aggregate,insert,contactUse,contactEvidence,surfaceEvidence,surfaceUse} from '../../scripts/unified/archetype-progress.mjs';
 import {read} from '../../scripts/unified/harness.mjs';
 import {review} from '../../scripts/unified/admission-comparison.mjs';
 
@@ -160,4 +160,15 @@ test('The disclosed movement controls can change without a new native outcome',(
   assert.equal(b.qualification.retained,0);
   assert.match(surfaceEvidence(),/14 niveaux sur 270/);
   assert.match(surfaceEvidence(),/10 transformations sur 10 contre 7/);
+});
+
+test('Surface votes keep observed credits separate from commands and from attributed gains',()=>{
+  const v=get('U638z-verdict.json');
+  const output=surfaceUse(v.surfaceAdvice);
+  assert.match(output,/8 gestes exécutés/);
+  assert.match(output,/16 constatées dont 0/);
+  assert.match(render(['U638z']),/Édition écartée/);
+  assert.equal(surfaceUse(),undefined);
+  assert.throws(()=>surfaceUse({...v.surfaceAdvice,own:17}));
+  assert.throws(()=>surfaceUse({...v.surfaceAdvice,protected:0}));
 });

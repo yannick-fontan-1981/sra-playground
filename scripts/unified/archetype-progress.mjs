@@ -208,6 +208,20 @@ export function surfaceEvidence(){
     '. La correction du centre et des rôles reproduit ce résultat sur '+recovered(after)+' transformations sur '+
     rows.length+' contre '+recovered(before)+' auparavant. Ces trois jeux avaient déjà été résolus par le pilote complet.';
 }
+export function surfaceUse(t){
+  if(!t)return;
+  assert.equal(t.absent+t.proposed,t.considered);
+  assert.equal(t.consultation,t.agree+t.protected+t.withheld+t.accepted);
+  assert(t.issued<=t.accepted&&t.consultation<=t.proposed);
+  assert(t.own<=t.credited&&t.credited<=t.forecast);
+  return 'Le lecteur de surfaces a formulé '+number(t.proposed)+' propositions. Sur '+
+    number(t.consultation)+' comparaisons, '+number(t.agree)+' accords, '+number(t.protected)+
+    ' choix protégés, '+number(t.withheld)+' sans autorisation et '+number(t.accepted)+
+    ' remplacements acceptés. '+number(t.issued)+' gestes exécutés sur cette base. Sur '+
+    number(t.forecast)+' fins de niveau prévues, '+number(t.credited)+' constatées dont '+
+    number(t.own)+' sur un geste choisi par ce lecteur. Ces observations ne suffisent pas à lui attribuer une victoire.';
+}
+
 export function contactUse(t,inheritance){
   if(!t)return;
   assert.equal(t.absent+t.proposed,t.considered);
@@ -268,6 +282,7 @@ export function render(tags){
     '',
     '**Dernière évaluation vérifiée '+last.tag+'** · '+last.finished+'/138 jeux, '+last.won+'/931 niveaux, '+
       number(last.steps)+' commandes dont '+last.undo+' annulations et '+last.reset+' réinitialisations. '+
+      (last.levels[1]||last.games[1]?'Édition écartée en raison des régressions. ':'')+
       'Nouvelles réussites éligibles sur cette édition, **'+last.eligible+'/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).',
     '',
     '| Lot | Preuve acquise | Question encore ouverte |',
@@ -287,6 +302,7 @@ export function render(tags){
     '',
     '**[Interprétation des destinations](#centre-u637).** '+surfaceEvidence(),
     '',
+    ...v.surfaceAdvice?['**Destinations de surface sur '+last.tag+'.** '+surfaceUse(v.surfaceAdvice),'']:[],
     ...advice?['**Arbitrage du lecteur de contact sur '+last.tag+'.** '+advice,'']:[],
     ...use?['**Appels à la modélisation des rôles sur '+last.tag+'.** '+number(use.covered)+' occasions étaient déjà couvertes. Sur '+number(use.asked)+' demandes, '+number(use.absent)+' sans modèle applicable, '+number(use.silent)+' avec modèle mais sans proposition, '+number(use.declined)+' propositions écartées et '+number(use.used)+' gestes retenus. '+number(use.confirmed)+' de ces gestes ont reçu le retour non terminal attendu. '+number(use.taught)+' observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.','']:[],
     '**Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour '+number(f.trials)+' commandes ordinaires. Il n’ouvre pas d’enquête dans '+number(f.unasked)+' cas. Il interroge un effet dans '+number(f.asked)+' cas et formule '+number(f.models)+' prévisions. Avec '+f.correct+' effets corrects sur '+f.measured+', il dépasse la dernière réponse ('+f.last+') et la majorité ('+f.majority+'). '+f.deferred+' propositions sont différées, '+f.veto+' sont écartées et '+f.aligned+' coïncident avec le geste prévu. La permission d’intervenir coûte '+f.steps+' gestes sur l’ensemble.',

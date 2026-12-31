@@ -6,7 +6,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
 
-**Dernière évaluation vérifiée U630z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+**Dernière évaluation vérifiée U638z** · 62/138 jeux, 453/931 niveaux, 16 364 commandes dont 30 annulations et 7 réinitialisations. Édition écartée en raison des régressions. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
 | Lot | Preuve acquise | Question encore ouverte |
 |---|---|---|
@@ -25,9 +25,11 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **[Interprétation des destinations](#centre-u637).** Sur les 40 jeux de développement, le lecteur de surfaces isolé franchit 14 niveaux sur 270. Les deux buts concurrents en donnent 12 avec ou sans révision. Sur CAVA, le changement de repère et de déplacement donne 1 niveau, la liaison aux préalables porte le total à 2. La correction du centre et des rôles reproduit ce résultat sur 10 transformations sur 10 contre 7 auparavant. Ces trois jeux avaient déjà été résolus par le pilote complet.
 
-**Arbitrage du lecteur de contact sur U630z.** Sur 13 979 lectures, 1 455 sans proposition et 12 524 propositions, dont 18 hors arbitrage. Parmi les propositions examinées, 4 197 accords, 7 215 hors autorisation, 1 058 écartées pour protéger le choix en cours et 36 admises. 36 ont été retenues, dont 3 retours. Sur 33 déplacements exécutés, 26 effets prévus et constatés et 7 prévisions démenties. 0 crédits correspondent à la fin prévue d’un plan choisi par ce lecteur. La mémoire a enregistré 9 relations. Sur 8 tentatives, 5 correspondances, dont 3 à une autre échelle. Le premier geste proposé a été retenu par cet arbitrage 0 fois et joué 5 fois tous lecteurs confondus. Les suites reconnues ont abouti à 5 crédits prévus.
+**Destinations de surface sur U638z.** Le lecteur de surfaces a formulé 264 propositions. Sur 264 comparaisons, 196 accords, 60 choix protégés, 0 sans autorisation et 8 remplacements acceptés. 8 gestes exécutés sur cette base. Sur 21 fins de niveau prévues, 16 constatées dont 0 sur un geste choisi par ce lecteur. Ces observations ne suffisent pas à lui attribuer une victoire.
 
-**Appels à la modélisation des rôles sur U630z.** 9 609 occasions étaient déjà couvertes. Sur 6 842 demandes, 6 109 sans modèle applicable, 706 avec modèle mais sans proposition, 0 propositions écartées et 27 gestes retenus. 26 de ces gestes ont reçu le retour non terminal attendu. 115 observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.
+**Arbitrage du lecteur de contact sur U638z.** Sur 13 919 lectures, 1 407 sans proposition et 12 512 propositions, dont 18 hors arbitrage. Parmi les propositions examinées, 4 184 accords, 7 216 hors autorisation, 1 058 écartées pour protéger le choix en cours et 36 admises. 36 ont été retenues, dont 3 retours. Sur 33 déplacements exécutés, 26 effets prévus et constatés et 7 prévisions démenties. 0 crédits correspondent à la fin prévue d’un plan choisi par ce lecteur. La mémoire a enregistré 9 relations. Sur 8 tentatives, 5 correspondances, dont 3 à une autre échelle. Le premier geste proposé a été retenu par cet arbitrage 0 fois et joué 5 fois tous lecteurs confondus. Les suites reconnues ont abouti à 5 crédits prévus.
+
+**Appels à la modélisation des rôles sur U638z.** 9 609 occasions étaient déjà couvertes. Sur 6 729 demandes, 5 996 sans modèle applicable, 706 avec modèle mais sans proposition, 0 propositions écartées et 27 gestes retenus. 26 de ces gestes ont reçu le retour non terminal attendu. 115 observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.
 
 **Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour 16 473 commandes ordinaires. Il n’ouvre pas d’enquête dans 11 098 cas. Il interroge un effet dans 5 375 cas et formule 833 prévisions. Avec 684 effets corrects sur 791, il dépasse la dernière réponse (661) et la majorité (595). 700 propositions sont différées, 2 sont écartées et 112 coïncident avec le geste prévu. La permission d’intervenir coûte 5 gestes sur l’ensemble.
 
@@ -53,6 +55,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U624z](evidence/U624z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 4 319,025 | 0 |
 | [U626z](evidence/U626z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 3 526,898 | 0 |
 | [U630z](evidence/U630z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 3 330,219 | 0 |
+| [U638z](evidence/U638z-verdict.json) | 62 | 453 | 0 / 0 | 0 / 2 | 16 364 | 4 221,86 | 0 |
 
 Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
 
@@ -18840,3 +18843,10 @@ Les [deux essais avec retrait de la nomination des itinéraires](evidence/U640l-
 L'interaction entre A et B vaut zéro niveau. Le dernier assouplissement apporte six niveaux de ZIPP dans cette combinaison. Sa contribution isolée reste à établir. La valeur de la première comparaison sur AMZE est 0,410. Le choix effectué à la fin reçoit une autre estimation. ZIPP se termine en 101 commandes, AMZE obtient cinq niveaux en 106 et CAVA deux en 41. Ce sont des reprises de parcours de développement sous intervention.
 
 **[Retour au pilote intact](evidence/U640o-comparisons.json.gz)** · `intactRenewal` conserve exactement les 7 144 commandes, dont trois annulations, et 270/270 niveaux sur 40 jeux. 218 propositions, zéro décision remplacée. La CPU brute passe de 1 853,065 à 1 493,799 secondes entre les deux exécutions non alternées. La charge machine interdit une conclusion de vitesse. La qualification indépendante et toute nouvelle admission sont comptées à part.
+
+<a id="choix-u638"></a>
+### U638z · Le changement de décision coûte deux niveaux
+
+Le [verdict agrégé](evidence/U638z-verdict.json) sur `9931943c8` conserve les 62 jeux terminés, 453 niveaux sur 931 au lieu des 455 du témoin U447z. Deux jeux perdent un niveau chacun et 136 gardent le même score. Aucune amélioration ni admission. Rejeu de 16 364 commandes, dont 30 annulations et sept réinitialisations. CPU cumulée de 4 221,860 secondes dans ce passage. Le pilote de référence reste inchangé.
+
+Sur 264 propositions de surface, 196 rejoignent la commande proposée ailleurs, 60 choix restent protégés, huit sont modifiés. 16 crédits correspondent aux 21 fins prévues, tous obtenus sur un geste choisi par un autre raisonnement. Cette comparaison ne permet aucune localisation des pertes. On ne consulte aucun parcours individuel du banc. L'essai U640 était déjà gelé avant ce verdict et suit son propre contrôle.

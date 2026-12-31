@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {aggregate,render,milestones,contactEvidence,contactUse,surfaceEvidence} from './archetype-progress.mjs';
+import {aggregate,render,milestones,contactEvidence,contactUse,surfaceEvidence,surfaceUse} from './archetype-progress.mjs';
 import {read} from './harness.mjs';
 import {verify} from './meaning-transfer.mjs';
 import {review} from './admission-comparison.mjs';
@@ -18,7 +18,7 @@ const fmt=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:1});
 const fraction=(n,d)=>d?fmt(n)+' / '+fmt(d)+' · '+fmt(n*100/d)+' %':'—';
 const tr=(cells,active=false)=>'<tr'+(active?' class="strong"':'')+'>'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
 const meter=(name,n,d,legend)=>'<div class="measure"><div class="label">'+html(name)+'</div><b>'+fmt(n)+'<span> / '+fmt(d)+'</span></b><div class="track" aria-hidden="true"><i style="width:'+100*n/d+'%"></i></div><small>'+html(legend)+'</small></div>';
-const names={U587w:'Témoin',U587x:'Transport',U587y:'Reprise',U587z:'Transport et reprise',U591z:'Obligations',U592z:'Affectations',U593z:'Signes distincts',U594z:'Observation',U596z:'Effet recherché',U599z:'Révision locale',U607z:'Révision par opération',U610z:'Suivi des réflecteurs',U612z:'Suppléance à la demande',U614z:'Reprise et préconditions',U623z:'Arrangements proposés',U624z:'Précédence vérifiée',U626z:'Mémoire des mouvements',U630z:'Destination et faisabilité'};
+const names={U587w:'Témoin',U587x:'Transport',U587y:'Reprise',U587z:'Transport et reprise',U591z:'Obligations',U592z:'Affectations',U593z:'Signes distincts',U594z:'Observation',U596z:'Effet recherché',U599z:'Révision locale',U607z:'Révision par opération',U610z:'Suivi des réflecteurs',U612z:'Suppléance à la demande',U614z:'Reprise et préconditions',U623z:'Arrangements proposés',U624z:'Précédence vérifiée',U626z:'Mémoire des mouvements',U630z:'Destination et faisabilité',U638z:'Destinations de surface',U640z:'Trajets réévalués'};
 const choices={base:'Témoin',local:'Rôles indépendants',joint:'Rôles exclusifs',wait:'Attente initiale',retainedLocal:'Mémoire et rôles indépendants',retainedWait:'Mémoire et attente',retained:'Mémoire, exclusivité et initiative'};
 
 export function currentTags(){
@@ -75,7 +75,7 @@ export function briefing(tags=currentTags()){
     const reference=title.match(/\((#[a-z0-9-]+)\)/)[1];
     return '<details><summary><span class="idx">0'+(i+1)+'</span><span>'+html(clean(title).slice(3))+'</span><span class="reading">'+html(captions[i])+'</span></summary><div class="detail"><p>'+html(clean(detail))+'</p><p>'+html(clean(question))+'</p>'+link('README.md'+reference,'Expérience et limites')+'</div></details>';
   }).join('');
-  const status=fmt(a.steps)+' gestes · '+a.undo+' annulations · '+a.reset+' réinitialisations · Niveaux gagnés / perdus face à U447z '+a.levels.join(' / ');
+  const status=(a.levels[1]||a.games[1]?'Édition écartée · ':'')+fmt(a.steps)+' gestes · '+a.undo+' annulations · '+a.reset+' réinitialisations · Niveaux gagnés / perdus face à U447z '+a.levels.join(' / ');
   const question='U596z · Le lecteur est disponible pour les '+fmt(f.trials)+' commandes ordinaires. Il ne relève pas de contraste pour '+fmt(f.unasked)+' d’entre elles. GSA ouvre '+fmt(f.asked)+' enquêtes. Il manque des exemples dans '+fmt(f.sparse)+' cas, des observations se contredisent dans '+f.ambiguous+' cas et les règles essayées laissent '+fmt(f.unexplained)+' situations sans explication.';
   const decisions='Sur '+fmt(f.models)+' prévisions, '+f.deferred+' sont différées, '+f.veto+' sont écartées, '+f.aligned+' confirment le geste envisagé et '+f.changed+' changent la commande. Sur les '+f.measured+' retours mesurables, '+f.correct+' prévisions sont justes contre '+f.last+' en reprenant le dernier effet. Le droit de choisir autrement coûte '+f.steps+' gestes et apporte '+f.gained+' niveau supplémentaire.';
   const suffix='Après une prévision démentie sur les 20 jeux de vérification, l’omission du geste conserve la victoire dans '+changed.omitWin+' suites sur '+changed.omit+' quand la scène change et '+unchanged.omitWin+' sur '+unchanged.omit+' quand elle reste identique. Les commandes suivantes sont fixées. Une scène identique peut masquer une préparation.';
@@ -95,7 +95,8 @@ export function briefing(tags=currentTags()){
       ' niveaux sur 80. Faire confiance à l’annonce d’achèvement économise '+
       (contact.comparison.certified.steps-contact.comparison.declared.steps)+' gestes sans débloquer de niveau. '+surfaceEvidence(),
     admission:'Sur les 40 jeux ouverts, le lecteur limité aux arrangements et aux reprises a formulé '+fmt(publicCount.proposed)+' propositions pour '+fmt(publicCount.selected)+' substitution. Avec la permission de sonder, '+contact.changed+' gestes changent et '+contact.loss+' niveaux sont perdus.',
-    active:contactUse(a.r.contactAdvice,a.r.contactInheritance)??'Le lecteur de contact n’a pas encore été mesuré sur cette édition.',
+    active:[contactUse(a.r.contactAdvice,a.r.contactInheritance),surfaceUse(a.r.surfaceAdvice)].filter(Boolean).join(' ')||
+      'Le lecteur de contact n’a pas encore été mesuré sur cette édition.',
     transformed:'Sur les '+contact.views+' transformations de '+contact.code+', '+contact.adapted.won+' parcours terminés contre '+contact.prior.won+' auparavant, en '+fmt(contact.adapted.gestures)+' gestes contre '+fmt(contact.prior.gestures)+'. Les '+contact.remaining+' autres parcours transformés sont identiques.',
     controls:'Sur les neuf jeux de contrôle, le témoin et la nouvelle lecture ont les mêmes parcours. Ils gagnent '+u.won+'/'+u.levels+' niveaux avec la transformation complète et '+v.won+'/'+v.levels+' avec la transformation réduite. Ces jeux sont exclus des nouvelles réussites.',
     links:[link('README.md#avancement','Rapport du chantier'),link('README.md#qualifier-u623','Arbitrage partagé'),link('README.md#resultat-u624','Comparaison par retrait'),link('README.md#analogie-u625','Mémoire entre niveaux'),proof('U587z-comparison.json','Intégration de HT'),proof('U593j-paired.json.gz','Rejeux des deux palettes'),proof('U593k-controls.json.gz','Neuf contrôles'),proof('U594u-native.json.gz','Trajectoires de développement'),link('README.md#evaluation-u596','Les effets demandés par le plan'),link('README.md#evaluation-u599','Le coût de la révision locale'),link('README.md#utilite-u601','Le contrôle par omission'),link('README.md#sollicitation-u612','La suppléance à la demande'),link('README.md#experience-u613','La reprise de l’enquête'),link('README.md#reprise-u614','Conserver un sous-objectif'),link('README.md#contribution-u614','Décisions avec et sans suppléance'),link('README.md#effets-u616','Prévisions hors du déplacement'),link('README.md#continu-u617','Lecture continue et décision'),link('README.md#centre-u637','Reconnaître les destinations')].join('')
