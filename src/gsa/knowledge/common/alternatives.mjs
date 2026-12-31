@@ -40,7 +40,7 @@ function occupy(rs,context){
   return {offers,attempts};
 }
 
-function completion(menu){
+export function completion(menu){
   const keys=menu.filter(d=>d!==6&&d!==7);
   return keys.length===1?{d:keys[0]}:null;
 }
@@ -55,7 +55,7 @@ function check(rs,{menu,cost}){
 
 // Substitute equal instances only when the same *whole* projection can
 // be realised with the residual multiset. No repetition of a used source.
-function completionOf(x,contents,first){
+export function completionOf(x,contents,first){
   const used=new Set(x.bindings.map(t=>t[0])),done=new Set(x.bindings.map(t=>t[1]));
   const accept=([i,j])=>{
     if(used.has(i)||done.has(j)||x.types[i]!==contents[j])return false;
@@ -71,7 +71,7 @@ function completionOf(x,contents,first){
   }
   if(used.size===contents.length&&done.size===contents.length)return moves;
 }
-const actionPair=(x,[i,j],holding)=>holding?[touch(holding[0]?x.loose[i]:x.empty[j])]:
+export const actionPair=(x,[i,j],holding)=>holding?[touch(holding[0]?x.loose[i]:x.empty[j])]:
   [touch(x.loose[i]),touch(x.empty[j])];
 // A compatibility matrix can contain many cells. Evaluate the possible
 // common prefixes as a relation before paying for a simulated future.
@@ -181,14 +181,14 @@ function conform(rs,{remaining,cost}){
 // Mobilisation by effect. Neither the producer nor the caller nominates
 // a resource. Direct lookup and effect indexing have the same extension.
 const effects=Object.freeze({occupy,fill,check,conform});
-export function construct(requests,context){
+export function construct(requests,context,extra={}){
   const offers=[],attempts=[],refusals=[];
   let eligible=0;
   for(const items of Map.groupBy(requests,t=>t.ref+'/'+t.law.effect).values()){
     const key=items[0].law.effect;
-    const operation=Object.hasOwn(effects,key)?effects[key]:undefined;
+    const operation=Object.hasOwn(extra,key)?extra[key]:Object.hasOwn(effects,key)?effects[key]:undefined;
     if(!operation){refusals.push({key,cause:'missing-operation'});continue}
-    const result=operation(items,context);
+    const result=operation(items,context,effects[key]);
     eligible+=result.eligible??result.offers.length;
     if(result.attempts)attempts.push(...result.attempts);
     const limited=result.cut??result.attempts?.find(t=>t.cut)?.cut;

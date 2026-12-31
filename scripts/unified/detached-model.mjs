@@ -8,7 +8,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 
 const root=new URL('../../src/',import.meta.url);
-const privateGraph='?relations-without-proposals';
+const graphSuffix='?relations-without-proposals';
 const common='gsa/knowledge/common/',atlas='gsa/knowledge/atlas/',factors='gsa/factors/';
 const name=(base,stem)=>base+stem+'.mjs';
 const pureParts=new Map([
@@ -30,11 +30,13 @@ const pureParts=new Map([
 ]);
 const denied=['coexistence','learner','reading-order','field-reader',
   'placement-reader','complementary-roles','address-restoration','address-recovery',
-  'address-discharge','address-analogy','address-cooperation'].map(t=>name(atlas,t));
+  'address-discharge','address-analogy','address-cooperation','inventory-reader','indicator-reader','indicator-hedge'].map(t=>name(atlas,t));
 const digest=t=>createHash('sha256').update(t).digest('hex');
-let loaded;
-export async function detached(){
-  if(loaded)return loaded;
+const loaded=new Map();
+export async function detached(entry='model'){
+  assert(entry==='model'||entry==='inquiry');
+  if(loaded.has(entry))return loaded.get(entry);
+  const privateGraph=entry==='model'?graphSuffix:'?inquiry-without-proposals';
   const records=new Map();
   const hooks=registerHooks({
     resolve(specifier,options,next){
@@ -49,6 +51,7 @@ export async function detached(){
       assert(url.startsWith(root.href));
       const path=url.slice(root.href.length,-privateGraph.length);
       assert(!denied.includes(path),path);
+      assert(!['supplied','inspect-schedules','legacy-schedules'].some(s=>path===name(common,s)),path);
       assert(/^(?:gsa|logos-engine)\//.test(path)&&/\.(?:mjs|ts)$/.test(path),path);
       const source=readFileSync(fileURLToPath(url),'utf8').replaceAll('\r\n','\n');
       const parts=pureParts.get(path);
@@ -62,10 +65,11 @@ export async function detached(){
     }
   });
   try{
-    const {createCommon}=await import('../../src/gsa/knowledge/common/model.mjs?relations-without-proposals');
+    const module=await import('../../src/gsa/knowledge/common/'+entry+'.mjs'+privateGraph);
+    const createCommon=entry==='model'?module.createCommon:module.createInquiry;
     for(const path of pureParts.keys())assert(records.has(path),path);
     const receipt=Object.fromEntries([...records].sort(([a],[b])=>a<b?-1:a>b?1:0));
-    loaded={createCommon,receipt};
-    return loaded;
+    loaded.set(entry,{createCommon,receipt});
+    return loaded.get(entry);
   }finally{hooks.deregister()}
 }

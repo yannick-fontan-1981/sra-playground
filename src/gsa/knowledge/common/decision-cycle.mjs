@@ -43,7 +43,7 @@ function evidence(book,requests,plans,decision,command,lack,forecast){
       exceptions:['unobserved-control','change-of-context'],cost:p.steps.length
     },{premises,status:'assumed'});
     book.put('project','project/'+i,{
-      steps:p.steps,requires:premises,outcomes:p.variants??p.basis,
+      steps:p.steps,requires:premises,outcomes:p.evidence??p.variants??p.basis,
       commitments:p.sideEffects,remainingCost:p.steps.length,risks:decision.rows.find(t=>t.index===i)?.risk??[],
       resume:'validate-again',abandon:'public-contradiction'
     },{premises:[law.id],status:'projected'});
@@ -69,7 +69,7 @@ function reject(causes,limits,fallback){
   return causes[0]?.cause??causes[0]?.reason??fallback;
 }
 
-export function decisionCycle(settings,project,capture){
+export function decisionCycle(settings,project,capture,extensions){
   const options=parameters(settings);
   let scope=0,clock=0,budget,state,previous,expected,cache,turn,last;
   function boundary(change){
@@ -90,14 +90,17 @@ export function decisionCycle(settings,project,capture){
     if(expected&&(expected.remaining!==input.remaining||expected.hash!==screen([input.frame,input.menu]))){
       previous=state=undefined;cache={};
     }
-    if(!state)state=timed('perception',()=>recognize(input.frame,input.menu,cost,options,
-      capture&&((key,x)=>capture(cache,key,x))));
+    if(!state)state=timed('perception',()=>{
+      const measured=recognize(input.frame,input.menu,cost,options,capture&&((key,x)=>capture(cache,key,x)));
+      extensions?.extend(measured,input.menu,cost);
+      return measured;
+    });
     const facts=timed('perception',()=>publish(state,options));
     const a=timed('intention',()=>agenda(input,facts,{tick:clock,episode:scope,without:options.without}));
     const {book,unknown}=a;
     const requests=a.requests.map(r=>resolve(book,r)).filter(Boolean);
     const built=timed('projection',()=>project(requests,{
-      menu:input.menu,remaining:input.remaining,cost,previous,memo:cache
+      menu:input.menu,remaining:input.remaining,cost,previous,memo:cache,policy:options.policy
     },state));
     const {offers,attempts,refusals,eligible}=built;
     if(options.reverseOptions)offers.reverse();
@@ -111,7 +114,7 @@ export function decisionCycle(settings,project,capture){
     let command=selected?.steps[0],receipts=[];
     if(command){
       validControl(command,input);
-      receipts=timed('verification',()=>predict(state,command,cost));
+      receipts=timed('verification',()=>predict(state,command,cost,extensions));
       const source=requests.find(t=>t.ref===selected.ref)?.relation.relation;
       const support=receipts.find(t=>t.key===source);
       if(!support)lack='no-testable-effect';
@@ -148,7 +151,7 @@ export function decisionCycle(settings,project,capture){
     const {choice,cost,timed}=turn;
     const aligned=same(command,choice?.command);
     turn.command=copy(command);turn.aligned=aligned;
-    if(!aligned)turn.receipts=timed('verification',()=>predict(state,command,cost));
+    if(!aligned)turn.receipts=timed('verification',()=>predict(state,command,cost,extensions));
     const investigate=turn.receipts.some(t=>t.test);
     if(investigate){
       const open=turn.receipts.some(t=>t.test&&t.key==='contact')&&!cache.invested;
@@ -167,14 +170,24 @@ export function decisionCycle(settings,project,capture){
     if(typeof credit!=='boolean')throw Error('Missing credit');
     record(response,credit?['credit']:['credit','frame','menu']);
     const {book,command,applied,timed,cost,aligned,input,selected}=turn;
-    const reads=timed('revision',()=>revise(state,turn.receipts,response,cost));
+    const reads=timed('revision',()=>revise(state,turn.receipts,response,cost,extensions));
     const observed=reads.some(t=>t.status==='confirmed');
     const denied=reads.some(t=>t.status==='contradicted');
     if(!credit){
       expected={hash:screen([response.frame,response.menu]),remaining:input.remaining-1};
     }
-    previous=aligned&&observed&&!denied&&!credit&&selected.steps.length>1?
-      {steps:selected.steps.slice(1),legs:selected.legs?.slice(1)}:undefined;
+    previous=undefined;
+    if(aligned&&observed&&!denied&&!credit&&selected.steps.length>1){
+      const e=selected.evidence;
+      if(!e)previous={steps:selected.steps.slice(1),legs:selected.legs?.slice(1)};
+      else{
+        // Only the branch supported by the actual reading can be resumed.
+        const measured=reads.find(t=>t.status==='confirmed'&&t.reading!=null);
+        const key=e.visible?canonical(measured?.reading??null):'null';
+        const next=e.tree.after.find(t=>t.reading===key)?.then;
+        if(next)previous={steps:[next.command]};
+      }
+    }
     const review={credit,reads,continued:!!previous,actual:command};
     timed('record',()=>{
       const next=book.put('observation','after',{phase:'after',image:credit?null:response.frame,

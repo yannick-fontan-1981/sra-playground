@@ -30,6 +30,9 @@ function describe(view,remaining){
   if(view.relation==='exchange'){
     const pending=view.empty.flatMap((_,i)=>view.bindings.some(([,j])=>j===i)?[]:[i]);
     for(const sign of [1,-1]){
+      // A public response can support a proposed reading without
+      // changing any verified physical assignment. Keep its origin.
+      if(view.syntax?.witness&&view.syntax.witness!==sign)continue;
       const fits=view.targets.filter(t=>t.sense===sign&&
         view.bindings.every(([i,j])=>t.contents[j]===view.types[i]));
       if(!fits.length)continue;
@@ -51,9 +54,15 @@ function describe(view,remaining){
 }
 function information(x,g){
   if(g.sense!=null&&g.effect!=='check'){
+    if(x.syntax?.witness)return {reading:x.syntax.witness,early:x.syntax.witness,
+      needs:'indicated-end',by:'before-incompatible-placement'};
     const seen=new Set(x.changes.filter(t=>t.changes>=2).map(t=>-t.direction));
     const early=new Set(x.changes.filter(t=>t.changes>=1).map(t=>-t.direction));
     // Parallel orientation remains a convention, not a physical refutation.
+    if(x.syntax)return {reading:seen.size===1?[...seen][0]:null,early:early.size===1?[...early][0]:null,
+      needs:x.syntax.asked?'unresolved-after-contact':'end-versus-incidental-frontier',
+      by:'before-incompatible-placement',rivals:['return-to-caller','leave-caller'],
+      neutral:x.syntax.ends,opportunity:!x.held&&!x.syntax.asked};
     return {reading:seen.size===1?[...seen][0]:null,early:early.size===1?[...early][0]:null,
       needs:'direction-while-safe',by:'before-incompatible-placement'};
   }

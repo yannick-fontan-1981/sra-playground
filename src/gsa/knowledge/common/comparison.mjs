@@ -21,7 +21,45 @@ function demandEnd(p,b){
   for(const i of sequence)paid.add(i);
   return b.remaining.every(i=>paid.has(i));
 }
+// Recheck a concrete trace, including delayed discriminating evidence.
+// In particular a correct terminal permutation cannot vindicate a wrong click.
+function followsObservable(e,x){
+  let node=e.tree;
+  for(const [i,cmd] of x.commands.entries()){
+    if(!node||!same(node.command,cmd))return false;
+    if(i+1===x.commands.length)return node.credit.includes(x.world);
+    const key=e.visible?canonical(x.effects[i]??null):'null';
+    node=node.after.find(t=>t.reading===key)?.then;
+  }
+  return false;
+}
+function sameRealization(e,x,id,pairs){
+  const path=e.paths.find(a=>a.id===id);
+  if(!path||!pairs.length||!x.syntax)return false;
+  const steps=[];
+  const [i,j]=pairs[0];
+  if(x.held&&x.held[1]!==[i,j][x.held[0]])return false;
+  const finish=path.commands.at(-1);
+  if(finish.d===6||finish.d===7)return false;
+  if(path.commands[0].d!==6){
+    if(x.held||x.syntax.asked||!x.syntax.ends||!same(path.effects[0],[1])&&!same(path.effects[0],[-1]))return false;
+    steps.push(finish);
+  }
+  for(const [k,[a,b]]of pairs.entries()){
+    if(k||!x.held||x.held[0])steps.push({d:6,p:x.loose[a]});
+    if(k||!x.held||!x.held[0])steps.push({d:6,p:x.empty[b]});
+  }
+  return same(path.commands,[...steps,finish]);
+}
 function verify(p,input,requests){
+  if(p.evidence){
+    const e=p.evidence;
+    if(!same(e.tree.command,p.steps[0])||e.paths.length!==p.scope.length||
+       e.tree.span>input.remaining||e.paths.some(x=>x.commands.length>input.remaining||
+         !same(x.commands[0],p.steps[0])||x.commands.some(c=>!legal(c,input))||
+         !p.scope.includes(x.id)||!followsObservable(e,x)))
+      return 'inconsistent-observable-prefix';
+  }
   if(!p.steps.length||p.steps.some(t=>!legal(t,input)))return 'unavailable-command';
   if(p.steps.length>input.remaining)return 'unaffordable';
   if(!p.scope.length||p.scope.some(id=>!requests.find(t=>t.id===id&&t.ref===p.ref)))return 'no-current-warrant';
@@ -33,9 +71,10 @@ function verify(p,input,requests){
     if(p.variants){
       const compatible=p.variants.filter(v=>v.id===id);
       if(!compatible.length||!compatible.every(v=>{
+        if(p.evidence&&!sameRealization(p.evidence,x,id,v.pairs))return false;
         const pairs=x.bindings.concat(v.pairs);
         if(new Set(pairs.map(t=>t[0])).size!==x.types.length||
-          new Set(pairs.map(t=>t[1])).size!==x.types.length||!same(v.pairs[0],p.first))return false;
+          new Set(pairs.map(t=>t[1])).size!==x.types.length||!p.evidence&&!same(v.pairs[0],p.first))return false;
         return r.law.outcomes.some(a=>pairs.every(([i,j])=>a[j]===x.types[i]));
       }))return 'inconsistent-realization';
     }
@@ -49,7 +88,7 @@ function evaluate(p,requests,plan,policy){
   const cues=distinct(observations.map(m=>policy==='early'?m.early:m.reading).filter(t=>t!=null));
   const sense=policy!=='uncued'&&cues.length===1?cues[0]:null;
   const favoured=sense!=null&&alive.some(r=>r.law.sense===sense);
-  const ambiguous=lost.some(r=>r.law.sense!=null)&&sense==null;
+  const ambiguous=lost.some(r=>r.law.sense!=null)&&sense==null&&!p.permitRisk;
   const live=alive.map(t=>t.law.assumption);
   const risk=lost.map(t=>t.law.assumption);
   const span=p.shared??p.earliest;
@@ -73,7 +112,7 @@ function direct(gains,order){
   }
   return best;
 }
-function rank(gains,priority,cost){
+export function rank(gains,priority,cost){
   const m='reasoning.optimize.lex';
   if(!cost.assess(1,gains.length*priority.length))return;
   if(!cost.q)return direct(gains,priority);
@@ -82,7 +121,8 @@ function rank(gains,priority,cost){
 export function compare({requests,offers,input,cost,previous,policy='protect'}){
   const rows=[],rejected=[];
   for(const [index,p] of offers.entries()){
-    if(!cost.assess(0,p.steps.length+p.basis.length*p.steps.length))return {lack:'comparison-capacity',rows,rejected};
+    const checks=p.evidence?.paths.reduce((n,t)=>n+2*t.commands.length,0)??0;
+    if(!cost.assess(0,p.steps.length+p.basis.length*p.steps.length+checks))return {lack:'comparison-capacity',rows,rejected};
     const reason=verify(p,input,requests);
     if(reason){rejected.push({index,reason});continue}
     rows.push({index,length:shape(p),stamp:canonical(p.steps),

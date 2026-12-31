@@ -101,7 +101,7 @@ function relation(key,v,scene){
       direction:t.d[axis],length:t.gone,changes:t.changes
     }));
     return {relation:key,axis,loose:e.members.map(t=>t.p),empty:e.holes.map(t=>t.p),
-      types,targets,bindings,held,changes,response};
+      types,targets,bindings,held,changes,response,...v.syntax&&{syntax:v.syntax}};
   }
   if(key==='match'){
     const code=codes();

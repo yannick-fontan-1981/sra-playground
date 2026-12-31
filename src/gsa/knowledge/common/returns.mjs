@@ -150,21 +150,23 @@ const operations={
   exchange:[anticipateExchange,readExchange],
   match:[anticipateMatch,readMatch]
 };
-export function predict(state,command,cost){
+export function predict(state,command,cost,extensions){
   const results=[];
   for(const [k,x] of state.available){
-    const t=operations[k][0](x,state.scene,command,cost);
+    const predict=extensions?.measurements?.[k]?.[0]??operations[k][0];
+    const t=predict(x,state.scene,command,cost,operations[k]?.[0]);
     if(t)results.push({key:k,...t});
   }
   return results;
 }
-export function revise(state,receipts,response,cost){
+export function revise(state,receipts,response,cost,extensions){
   if(response.credit)return receipts.map(t=>({relation:t.key,
     status:t.view.change==='credit'?'confirmed':'unmeasured',terminal:true}));
   const after=scan(response.frame),reads=[];
   for(const [k,x]of state.available){
     const t=receipts.find(r=>r.key===k);
-    const out=t?operations[k][1](x,state.scene,after,t,cost):
+    const revise=extensions?.measurements?.[k]?.[1]??operations[k][1];
+    const out=t?revise(x,state.scene,after,t,cost,operations[k]?.[1]):
       {status:'unmeasured',stop:'unbound-effective-action'};
     if(out.stop)state.available.delete(k);
     reads.push({relation:k,...out});

@@ -28,7 +28,7 @@ function contact(x){
     a.touched.every(i=>a.members.includes(i))&&pair(a.bounds)&&yesNo(a.released)&&yesNo(a.constant));
 }
 function exchange(x){
-  record(x,['relation','loose','empty','types','targets','bindings','held','changes','axis','response']);
+  record(x,['relation','loose','empty','types','targets','bindings','held','changes','axis','response'],['syntax']);
   const n=x.loose.length;
   valid(sites(x.loose)&&sites(x.empty)&&x.empty.length===n&&sites([...x.loose,...x.empty]));
   valid(table(x.types,n,nat)&&[0,1].includes(x.axis));
@@ -40,6 +40,16 @@ function exchange(x){
   valid(x.held===null||(pair(x.held)&&x.held[0]<2&&x.held[1]<n));
   valid(array(x.changes,g=>{record(g,['direction','length','changes']);return sign(g.direction)&&nat(g.length)&&nat(g.changes)}));
   valid([null,'retain','exchange','variable'].includes(x.response));
+  if(x.syntax){
+    const q=x.syntax;
+    record(q,['references','groups','witness','asked','ends']);
+    valid(ids(q.references,Math.max(...x.types)+1)&&q.references.every(t=>x.types.includes(t)));
+    valid(Array.isArray(q.groups)&&q.groups.every(g=>g.length&&ids(g,n))&&
+      ids(q.groups.flat(),n)&&q.groups.flat().length===n);
+    valid(q.witness===0||sign(q.witness));
+    valid(yesNo(q.asked)&&(!q.witness||q.asked));
+    valid(q.ends===null||table(q.ends,2,pair));
+  }
 }
 function match(x){
   record(x,['relation','places','values','alternatives','scopes']);
