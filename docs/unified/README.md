@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Dernière évaluation vérifiée U676z** · 62/138 jeux, 455/931 niveaux, 16 438 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
-**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 56 niveaux sur 80 entre U654 et U681. 4 jeux terminés sur les dix départs ouverts. Écarts entre ces deux mesures sur les mêmes départs ouverts, SS03 +1, SS06 +5, SS09 +5, SS10 +3.
+**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 58 niveaux sur 80 entre U654 et U682. 4 jeux terminés sur les dix départs ouverts. Écarts entre ces deux mesures sur les mêmes départs ouverts, SS03 +1, SS06 +5, SS07 +1, SS09 +5, SS10 +4.
 
 | Lecteur isolé | Niveaux natifs | Gains / pertes | Gestes | Développements | Transformations |
 |---|---:|---:|---:|---:|---:|
@@ -31,6 +31,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U677](evidence/U677b-projects.json.gz) · Préserver le choix d’utilisation des moyens | 56/80 | 0 / 0 | 2 733 | 608 365 | [509/800](evidence/U677d-projects.json.gz) |
 | [U679](evidence/U679b-projects.json.gz) · Origine d’un objet et conditions de réception | 56/80 | 0 / 0 | 2 735 | 604 609 | [514/800](evidence/U679d-projects.json.gz) |
 | [U681](evidence/U681b-projects.json.gz) · Emprunt d’une loi et anticipation de la mesure | 56/80 | 0 / 0 | 2 733 | 620 365 | [509/800](evidence/U681d-projects.json.gz) |
+| [U682](evidence/U682b-projects.json.gz) · Réaffectation des contacts et des récepteurs masqués | 58/80 | 2 / 0 | 2 771 | 653 923 | [522/800](evidence/U682d-projects.json.gz) |
 
 Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Mesures ultérieures du pilote sur les mêmes départs. U667w (privation) donne 38/80 en 2 568 gestes. U667x (intact) donne 80/80 en 4 231 gestes. U671s (privation) donne 40/80 en 2 632 gestes. U671t (intact) donne 80/80 en 4 231 gestes. U676k (intact, préfixe confirmé) donne 80/80 en 4 193 gestes. U676k (intact, entrée vérifiée) donne 80/80 en 4 165 gestes. U676k (retrait du contrôle de trajet) donne 79/80 en 4 197 gestes. U680w (privation) donne 40/80 en 2 632 gestes. U683n (privation) donne 41/80 en 2 548 gestes. Chaque essai est comparé à sa propre référence. U669 et U670 repartent tous deux de U668. Une présentation transformée reste une variante du même jeu.
 
@@ -20107,3 +20108,11 @@ Le lecteur U680h reçoit 2 633 observations, fournit 1 661 avis, intervient 
 ### U687b · Figer la mesure avant tout nouveau choix
 
 [Comparaison sur préfixes et en autonomie](../../scripts/unified/discovery-prefixes.mjs) · [Périmètre](../../scripts/unified/discovery-roster.mjs) · [Référence publique U630g](evidence/U687b-prefixes.json.gz) · [Protocole et reproduction](U687-protocole.md). Les 40 empreintes et les budgets ont été contrôlés contre U638j avant exécution. Les trois annulations sont présentes. Sur les 247 commandes de vérification de FITE, CAVA et SKBN, les trois lecteurs ont traversé les frontières prévues, le pilote seul choisissant les gestes. Ces préfixes n’attribuent aucun crédit au lecteur. L’évaluation porte sur des développements ouverts.
+
+### U682e · L’interaction sur les dix vues d’un même passage ne vaut pas dix transferts
+
+[Résultats des douze conditions](evidence/U682d-projects.json.gz) · [Gel U682a](https://github.com/yannick-fontan-1981/sra-playground/commit/e6b5336f094a5f1dbce4b301de8177f47e13105c) · [Contrôles](../../tests/unified/instrument-comparison.test.mjs). 297 332 gestes rejoués. **509 → 522/800, +13, aucune perte par rapport à la référence, 38/100 parcours terminés**. Dix vues du même passage de SS07 gagnent un niveau. Sur SS10 seules trois vues progressent, palette, miroir horizontal et translation.
+
+Les positions de contact reconsidérées seules donnent 512. Réexaminer seul le récepteur donne 509. L’interaction de +10 se concentre sur SS07. Le calcul direct équipé de la même hypothèse reproduit toutes les décisions. Un classement plus simple conservant les attributions donne aussi 522. En retirant l’attribution mais en conservant le classement, le total tombe à 519, avec deux gains de cinq niveaux chacun sur d’autres vues de SS06. Le traitement ne domine donc pas toutes les conditions de retrait. Adjoindre l’indice de U679 monte à 527 avec une interaction nulle sur les cent vues, l’indice ajoutant exactement le même gain de cinq niveaux sur la réflexion antidiagonale de SS06.
+
+**Coût.** 24 511 → 24 834 commandes, 5 372 890 → 5 630 112 développements, 35 479 106 → 37 271 149 transitions, 29 branches maximum. P95 hors capteurs et recherche de 9,09 ms sous charge. Le tableau de bord intègre U682. Les dix départs et leurs transformations restent exposés.

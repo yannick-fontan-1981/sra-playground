@@ -267,7 +267,8 @@ export function development(){
     ['U674','relocate','projectedRole','Déplacement d’un appui déjà installé'],
     ['U677','stock','relocate','Préserver le choix d’utilisation des moyens'],
     ['U679','transferable','stock','Origine d’un objet et conditions de réception'],
-    ['U681','immediateAnalogy','stock','Emprunt d’une loi et anticipation de la mesure']
+    ['U681','immediateAnalogy','stock','Emprunt d’une loi et anticipation de la mesure'],
+    ['U682','linkedContact','stock','Réaffectation des contacts et des récepteurs masqués']
   ];
   const lines=[];
   for(const [id,arm,ref,label]of publications){

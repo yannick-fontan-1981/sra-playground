@@ -57,3 +57,30 @@ test('U682 both the distribution of effects and the visibility of the receiver e
   assert.equal(r('singleContact','SS09').won,2);
   assert.equal(r('alwaysOpen','SS05').won,7);
 });
+
+test('U682 transfer views separate one conditional interaction from independent improvements',()=>{
+  const {x,same}=matrix('U682d'),{arms}=x;
+  assert.equal(Object.values(arms).reduce((n,v)=>n+v.metrics.actions,0),297332);
+  const won=k=>arms[k].metrics.won;
+  assert.deepEqual(['stock','visibleAgain','resituate','linkedContact','joinedContact'].map(won),
+    [509,509,512,522,527]);
+  assert(same('visibleAgain','stock'));
+  assert(same('watchContact','stock'));
+  assert(same('provisionalOpen','linkedContact'));
+  const changes=k=>arms[k].records.flatMap((r,i)=>{
+    const delta=r.won-arms.stock.records[i].won;
+    assert(delta>=0);
+    return delta?[[r.code,r.view,delta]]:[];
+  });
+  const joint=changes('linkedContact');
+  assert.equal(joint.filter(([c,,d])=>c==='SS07'&&d===1).length,10);
+  assert.deepEqual(joint.filter(([c])=>c==='SS10').map(([,v])=>v).sort(),['mirror','palette','shift']);
+  assert.equal(won('linkedContact')-won('visibleAgain')-won('resituate')+won('stock'),10);
+  assert.deepEqual(changes('firstOnly').map(t=>t.join('/')).sort(),['SS06/clockwise/5','SS06/combined/5']);
+  const historic=read('docs/unified/evidence/U679d-projects.json.gz').arms.transferable;
+  const byKey=new Map(historic.records.map(t=>[t.code+'/'+t.view,t.won]));
+  for(const [i,r]of arms.joinedContact.records.entries()){
+    const previous=byKey.get(r.code+'/'+r.view);
+    assert.equal(r.won-arms.linkedContact.records[i].won-previous+arms.stock.records[i].won,0);
+  }
+});
