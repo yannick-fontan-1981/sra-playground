@@ -50,6 +50,15 @@ function describe(view,remaining){
         'settle/'+kind,{exchange:kind,retained:kind===view.recall?.kind});
     }
   }
+  if(view.relation==='commitment'){
+    if(view.staged){
+      pose('resolve-hold',[view.staged.index],'observable-change','release-at-settlement','escrow-until-confirmation');
+    }else if(view.quantity&&view.open.length){
+      pose('use-available',view.open,'renewal-before-next-debit','decrease-outstanding','discharge-each-position');
+    }else if(view.canUndo&&view.last!==null&&view.open.length){
+      pose('reclaim',[view.last],'identical-positions-and-quantity','reopen-capacity','recover-one-expenditure');
+    }
+  }
   if(view.relation==='match'){
     for(const [i,target] of view.alternatives.entries()){
       const differences=view.values.flatMap((v,j)=>v===target[j]?[]:[j]);
@@ -73,6 +82,11 @@ function information(x,g){
     return {reading:seen.size===1?[...seen][0]:null,early:early.size===1?[...early][0]:null,
       needs:'direction-while-safe',by:'before-incompatible-placement'};
   }
+  if(x.relation==='commitment')return {
+    needs:x.staged?'read-release':!x.quantity?'restore-means':x.open.length>x.quantity?
+      'unpriced-renewal':'which-obligations-remain',
+    capacity:x.quantity,open:x.open.length,deficit:Math.max(0,x.open.length-x.quantity),
+    by:'next-unsupported-use',rivals:['spend','recover','incomplete-activation','refusal']};
   if(g.effect==='settle')return {
     needs:g.missing.length>x.vector[0]?'make-up-deficit':'avoid-losing-access',
     units:x.vector[0],partial:x.states.includes(1),before:'last-affordable-operation',
@@ -82,7 +96,8 @@ function information(x,g){
   if(g.effect==='conform')return {needs:'extent-of-change',by:'before-next-restoration'};
   return {needs:g.test,by:'next-observation'};
 }
-const affects={settle:'protect-accessible-units',occupy:'where-to-approach',fill:'which-binding-remains-compatible',
+const affects={'use-available':'keep-future-use','resolve-hold':'identify-release',
+  reclaim:'avoid-exhaustion',settle:'protect-accessible-units',occupy:'where-to-approach',fill:'which-binding-remains-compatible',
   check:'whether-to-test-completion',conform:'which-discrepancy-to-remove'};
 
 export function agenda({frame,menu,remaining},facts,{episode=0,tick=0,without=[]}={}){

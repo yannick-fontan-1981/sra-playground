@@ -73,6 +73,28 @@ function reserve(x){
       x.recall.requires==='available-before'&&x.recall.scope==='one-link'&&x.recall.until==='first-disagreement');
   }
 }
+function commitment(x){
+  record(x,['relation','jobs','quantity','staged','last','observed','open','durations','spent','blocked','canUndo']);
+  const n=x.jobs.length;
+  valid(n<=10&&sites(x.jobs.map(t=>t.p))&&nat(x.quantity)&&yesNo(x.canUndo));
+  for(const t of x.jobs){
+    record(t,['p','domain','facts','local','others']);
+    valid(['convex','enclosed','recessed','distributed'].includes(t.domain));
+    valid(pair(t.local)&&array(t.others,pair));
+    record(t.facts,['aligned','parallel','echo','companion','mixed','compact','equal','along','same','center','wide']);
+    valid(Object.values(t.facts).every(v=>v===null||yesNo(v)));
+  }
+  valid([x.open,x.spent,x.blocked].every(a=>ids(a,n))&&array(x.durations,v=>v===1||v===2));
+  if(x.last!==null)valid(ids([x.last],n));
+  if(x.staged){
+    record(x.staged,['index','finish']);
+    valid(x.open.includes(x.staged.index)&&nat(x.staged.finish)&&x.staged.finish>0);
+  }else valid(x.staged===null);
+  for(const t of x.observed){
+    record(t,['index','signal']);
+    valid(ids([t.index],n)&&yesNo(t.signal));
+  }
+}
 function match(x){
   record(x,['relation','places','values','alternatives','scopes']);
   const n=x.places.length;
@@ -83,7 +105,7 @@ function sameBag(a,b){
   const sorted=x=>x.toSorted((a,b)=>a-b);
   return canonical(sorted(a))===canonical(sorted(b));
 }
-const checks=Object.freeze({contact,exchange,match,reserve});
+const checks=Object.freeze({contact,exchange,match,reserve,commitment});
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 export function distinct(rows){
   const pairs=rows.map(t=>[canonical(t),t]);

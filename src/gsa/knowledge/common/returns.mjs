@@ -166,7 +166,7 @@ export function revise(state,receipts,response,cost,extensions){
   for(const [k,x]of state.available){
     const t=receipts.find(r=>r.key===k);
     const revise=extensions?.measurements?.[k]?.[1]??operations[k][1];
-    const out=t?revise(x,state.scene,after,t,cost,operations[k]?.[1]):
+    const out=t?revise(x,state.scene,after,t,cost,operations[k]?.[1],response.menu):
       {status:'unmeasured',stop:'unbound-effective-action'};
     if(out.stop)state.available.delete(k);
     reads.push({relation:k,...out});
