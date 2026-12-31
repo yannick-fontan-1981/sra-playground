@@ -36,3 +36,22 @@ test('U686 investments and a revised extent interact on one native opening',()=>
   assert.deepEqual(contrast.after.receipt.compatible,[0,1,5]);
   assert.deepEqual([b[162].action,a[162].action,a[200].level,a[201].level],[3,1,4,5]);
 });
+
+test('U686: stock and contact do not provide ten independent transfers',()=>{
+  const {x,same}=matrix('U686d'),{arms}=x;
+  assert.equal(Object.values(arms).reduce((n,v)=>n+v.metrics.actions,0),200567);
+  const won=k=>arms[k].metrics.won;
+  assert.deepEqual(['linkedContact','deposit','physicalExtent','relayStores'].map(won),[522,522,522,532]);
+  assert.equal(won('relayStores')-won('deposit')-won('physicalExtent')+won('linkedContact'),10);
+  const gains=arms.relayStores.records.flatMap((r,i)=>{
+    const before=arms.linkedContact.records[i];
+    assert.deepEqual([r.code,r.view],[before.code,before.view]);
+    return before.hash===r.hash?[]:[[r.code,r.view,r.won-before.won]];
+  });
+  assert.equal(new Set(gains.map(t=>t[1])).size,10);
+  assert.equal(gains.length,10);
+  assert(gains.every(([c,,d])=>c==='SS07'&&d===1));
+  assert.equal(arms.relayStores.metrics.finished,38);
+  for(const k of ['physicalExtent','closedStores','nearbyOnly','unrankedStores'])
+    assert(same('linkedContact',k));
+});
