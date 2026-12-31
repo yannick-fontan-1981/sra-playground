@@ -66,6 +66,23 @@ const block=(w,to)=>{
 function destination(world,c){
   return c.d===6?siteAt(world.g,c.p):world.edges[world.current].find(e=>e.command.d===c.d)?.to;
 }
+// A change of interpretation need not cancel a route, provided that
+// its projected destinations still satisfy the new obligations.
+export function keepsCourse(world,plan,previous,options){
+  if(!world.active||!plan||plan.path.length<2)return false;
+  if(previous===world.memory)return true;
+  if(!options.checkSuffix)return false;
+  const remaining=plan.path.slice(1);
+  if(remaining.at(-1)?.to!==plan.goal)return false;
+  if(world.memory==='released')return plan.scope==='arrival';
+  if(world.memory!=='persistent')return false;
+  const reached=new Set(world.visited);
+  for(const e of remaining){
+    if(reached.has(e.to))return false;
+    reached.add(e.to);
+  }
+  return reached.size===world.g.cells.length;
+}
 export function followMove(world,before,after,c,plan,options={}){
   const {g,current:from,marks}=world;
   const to=destination(world,c),previous=world.memory;
@@ -96,7 +113,7 @@ export function followMove(world,before,after,c,plan,options={}){
     if(world.roles.goals.includes(to)&&world.visited.size<world.g.cells.length)
       world.memory='persistent';
   }
-  if(expected&&plan.path.length>1&&world.memory===previous){
+  if(expected&&keepsCourse(world,plan,previous,options)){
     const {path,scope,goal,touched,complete}=plan;
     world.suffix={path:path.slice(1),scope,goal,touched,complete,memory:world.memory,
       ...plan.required&&{required:plan.required.filter(i=>!world.visited.has(i))}};

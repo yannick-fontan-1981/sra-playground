@@ -12,18 +12,37 @@ export function canTestRoute(plan,busy,exhausted){
     plan?.transactionProof||plan?.delivery||plan?.ending||plan?.receipt)return false;
   return transferGuard(plan?.sequence?{...plan,sequence:undefined}:plan,exhausted);
 }
+// Recording a forecast can be useful even when it contributes no
+// positive preference. Unknown evidence stays protected. Evidence for
+// a side effect and a commitment to obtain it have different scope.
+export function forecastSupport(reading,renewed,share){
+  if(reading==null)return {protect:false};
+  const {available,vote,witness}=reading;
+  const observed=witness?.occurred,denied=witness?.refused;
+  const facts={available,vote,observed,denied};
+  if(!Number.isFinite(available)||available<0||available>1||!Number.isFinite(vote)||
+    !Number.isSafeInteger(observed)||observed<0||!Number.isSafeInteger(denied)||denied<0)
+    return {...facts,protect:true,reason:'uncertain'};
+  if(vote>0||observed>denied)return {...facts,protect:true,reason:'positive'};
+  if(available<=.5)return {...facts,protect:false,reason:'no positive forecast'};
+  if(share&&renewed&&vote===0&&!observed)
+    return {...facts,protect:false,reason:'untried alternative'};
+  return {...facts,protect:true,reason:'predicted'};
+}
 export function weighSurface(plan,r,past,context,options){
   const {busy,exhausted}=context;
   const p=r.proof;
   const renewed=!!(p.resumed&&past&&past.to===p.position&&past.length===p.length+1&&
     past.goal===p.goal&&p.sites===past.sites&&p.scope===past.scope);
+  const support=forecastSupport(plan?.delivery,renewed,options.surfaceAlternative);
+  if(options.checkDelivery&&plan?.delivery&&!support.protect)plan={...plan,delivery:undefined};
   const routed=!!(plan?.route?.length);
   const opening=!!p.contrast?.offered?.includes(p.to);
   const protectedBy=['trialInference','study','continued','movement','course','access','calculation',
     'experiment','instrumental','inference','transactionProof','delivery','ending','receipt'].find(k=>plan?.[k]);
   const facts={busy:!!busy,exhausted:!!exhausted,renewed,routed,opening,
     sequence:sequenceSupport(plan),predecessor:!!plan?.sequence,
-    relation:plan?.relation,forecast:plan?.forecast?.probability};
+    relation:plan?.relation,forecast:plan?.forecast?.probability,...support.reason&&{support}};
   const verdict=(allowed,reason)=>({...facts,allowed,reason});
   if(busy)return verdict(false,context.reason??'another experiment');
   if(canTestRoute(plan,false,exhausted))return verdict(true,'weak incumbent');
@@ -42,7 +61,8 @@ export function weighSurface(plan,r,past,context,options){
 export class SurfaceAdvisor{
   constructor(options,stats=surfaceCounts(),factory=createSurfaceReader){
     this.options=options;this.stats=stats;
-    this.channel=new PublicLearner(factory({indicated:true,centred:true,layered:true,reconcile:true}));
+    this.channel=new PublicLearner(factory({indicated:true,centred:true,layered:true,reconcile:true,
+      checkSuffix:!!options.checkSurface}));
   }
   before({o,rows,left}){
     this.pending=this.choice=this.accepted=this.baseline=this.issued=this.review=undefined;

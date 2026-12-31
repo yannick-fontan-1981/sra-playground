@@ -11,6 +11,8 @@ import {pairing} from './coupling-comparison.mjs';
 import {surfaceCounts} from '../../src/gsa/factors/surface-advisor.mjs';
 
 export const surfacePanels={
+  surfaceFactor:{owner:"itinerary",started:true,arms:{"U640b":"surfacecarry","U640c":"surfaceproof","U640d":"surfacesuffix","U640e":"surfacerenewed","U640f":"surfacechance"}},
+  contactFactor:{owner:"contact",started:true,arms:{"U640g":"surfacecarry","U640h":"surfaceproof","U640i":"surfacesuffix","U640j":"surfacerenewed","U640k":"surfacechance"}},
   persistence:{owner:'itinerary',started:true,arms:{U639b:'surfacerecord',U639c:'surfacecarry'}},
   response:{owner:'contact',started:true,arms:{U639d:'surfacerecord',U639e:'surfacecarry'}},
   complete:{arms:{U630g:'contactstakes',U638c:'surfaceobserver',U638b:'surfaceactive'}},
@@ -46,7 +48,16 @@ export function describeSurface(row,dir,retired){
     for(const [i,d]of decisions.entries()){
       const question=d.modeling?.question;
       const s=question?.access?.surface;
-      if(question?.surfaceReview)guards.push({at:i+1,...question.surfaceReview});
+      if(question?.surfaceReview){
+        const review=question.surfaceReview;
+        const {incumbent:c}=review,step=row.steps[i],d=question.delivery;
+        const mapped=question.referenceFrame?.command;
+        const action=mapped?Number(mapped.action_ref.slice(6)):step.action;
+        const point=mapped?.data??step.point;
+        const retained=c&&c.d===action&&(c.d!==6||c.p[0]===point.x&&c.p[1]===point.y);
+        guards.push({at:i+1,...review,...!retained&&{different:true},...retained&&d&&{retained:{
+          available:d.available,vote:d.vote,observed:d.witness?.occurred,denied:d.witness?.refused}}});
+      }
       if(!s)continue;
       const step=row.steps[i];
       selected.push({at:i+1,level:step.level,command:step.action,point:step.point,
