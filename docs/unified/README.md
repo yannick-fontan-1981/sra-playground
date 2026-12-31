@@ -21298,3 +21298,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U753b · Le nouveau relais perd trois niveaux face au meilleur témoin
 
 [80 parcours joués et rejoués](U753-relais.md). Les deux conditions aboutissent à 39/40 et 267/270. K gagne 35 niveaux, le secours 232. Premier écart à la transmission précoce sur CAVA au geste 21. La transmission intervient après le 42ᵉ geste, avec 13 gestes encore disponibles et sans motif de destination transmissible. Conserver les références à 270, aucune candidature.
+
+### U754b · Un moyen possible peut être inaccessible pour le moment
+
+[7 680 départs et 43 282 gestes en C](U754-disponibilite.md). Sur 160 couples dont 110 résolubles dans le budget, deux apparences réussies dans 56 cas avec K, 22 sans simulation du changement, 52 avec le premier choix et 74 en anticipant dès l'ouverture. Direct identique. Interaction +22, vingt couples exclusifs sur onze géométries. L'anticipation perd aussi deux couples face à K. Le filtrage des causes coûte quatre pertes individuelles par épuisement de recherches. Aucun gain natif attribué.
