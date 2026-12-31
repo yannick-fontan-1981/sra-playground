@@ -20813,3 +20813,25 @@ La segmentation par événement, les rôles, la famille de lois à suffixe, la p
 Refaire les 2 160 scénarios avec le témoin U715, la révision et le direct. Vérifier l’empreinte complète du témoin. Sur les 576 scénarios des quatre lois nouvelles de U715, comparer en outre les retraits de l’allongement, des phases, de la couverture, des cycles provisoires et de la reprise du trajet, le dernier succès, l’oubli après déplacement et une horloge de commandes. 103 tests ciblés, dont démentis, absence d’intervalle mesuré et contrôle par retrait d’une forme de l’atlas.
 
 Reproduire par `node scripts/unified/history-revision.mjs lock <dossier>` depuis une copie propre, puis `worker <dossier> i 4` pour i de 0 à 3, puis `collect <dossier> <preuve.json.gz>`. Ni nouvelle ouverture ni activation dans le pilote courant.
+
+### U717b · Réouvrir une explication suffit souvent, induire le cycle économise des gestes
+
+[11 088 essais, 113 150 commandes](evidence/U717b-revision.json.gz) · [Gel](https://github.com/yannick-fontan-1981/sra-playground/commit/7800ae10f09873964809fb9c570a75c052a0a100). Sur les 2 160 variantes C exposées, le lecteur révisable et le calcul direct obtiennent chacun **1 455 contre 1 221**, 234 gains et aucune perte de crédit. 23 566 gestes contre 21 368. Sur les 45 structures, 42 en hausse et trois stables. Un seul parcours parmi les onze anciennes lois change, sans crédit dans les deux cas et avec treize commandes supplémentaires.
+
+| Politique | Alternance /288 | Gestes sur alternance | Lois plus longues réalisables /160 |
+|---|---:|---:|---:|
+| Sans réouverture U715 | 93 | 1 531 | 2 |
+| Complète et directe | 282 | 2 550 | 47 |
+| Sans élargir le passé | 282 | 2 550 | 2 |
+| Sans changer la phase | 81 | 1 335 | 47 |
+| Sans rapprocher les explications | 282 | 2 661 | 47 |
+| Dernier succès | 282 | 3 090 | 47 |
+| Oubli à chaque déplacement | 186 | 2 280 | 2 |
+| Horloge des commandes | 282 | 2 813 | 47 |
+| Sans réemploi de trajet | 183 | 1 735 | 2 |
+
+**Premier contraste.** Sur `neighbor-0 long 12/21`, le modèle prévoit au geste 6 l’immobilité et constate une arrivée. Il conserve l’itinéraire. Au geste 7, il vise l’origine au lieu de la destination du déplacement suivant. Trois mouvements permettent ensuite d’expliquer les suffixes par 12, 21 puis 12. Le lecteur retrouve une période deux et finit en 18 commandes. Le retrait de `reasoning.abduction.parsimonious` entraîne 21 commandes et dix sondes au lieu de six. Le calcul local reproduit les 18 gestes. Sur les quatre lois, 96 parcours utilisent une périodicité avec 640 prévisions à valeur unique mesurées, toutes vérifiées, contre 398/492 avec l’horloge des commandes. Le dernier succès seul égale tous les crédits. Aucun gain de résolution attribué à l’inférence de période sur ce lot.
+
+**Limites.** Les six échecs d’alternance proviennent d’une même ambiguïté de porteur. Les règles longues donnent 47/80 sur 2211 et 0/80 sur 1122 dans les scénarios physiquement réalisables, dont 45 arrêts par épuisement des sondes sur 1122. Le plafond de calcul est respecté, maximum 31 branches, aucune coupure. Les 576 variantes longues ou alternées coûtent 22,45 s pour le lecteur, 21,63 s en direct, 24,36 s avec dernier succès et 15,86 s sans réouverture. En ms, médiane / p95 / maximum du lecteur 3,208 / 5,938 / 62,517, hors capteurs et recherche 0,566 / 0,989 / 2,594. Mesures en concurrence. Aucun gain natif.
+
+Vérifier par `node scripts/unified/history-revision.mjs check docs/unified/evidence/U717b-revision.json.gz` ou remplacer `check` par `trace` et ajouter `neighbor-0 long 12/21 full`.
