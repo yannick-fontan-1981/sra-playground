@@ -20641,3 +20641,20 @@ Maximum 27 branches sur 32. CPU en secondes, témoin / preuve / direct, trajet 3
 Retenir la relation géométrique du premier contact prédit et effectivement mesuré après un dernier geste vers l’objectif prévu donnant crédit. Exiger une preuve d’applicabilité dans la nouvelle lecture, puis soumettre la nouvelle prévision au retour réel. Le modèle ne reçoit ni l’origine du geste, ni un nom de jeu, ni le niveau. Les critères de rapprochement fournis sont l’orientation relative du déplacement, le caractère dirigé de la cellule et la présence d’une offre distribuée. Seule l’instance de ces rôles est acquise. Aucun tracé, identifiant de site, numéro, couleur ou coordonnée transmis. Un crédit isolé ne suffit pas.
 
 Après 73 tests, comparer `reference`, `borrowwatch`, `paid`, `borrow`, `borrowlocal`, `borrowblocked`, `borrowlate` et `borrowalways` avec `node scripts/unified/address-pilot.mjs ../U711 routes borrowwatch itinerary 3` et les variantes. Geler les trois situations intact, itinerary et contact. Le droit est limité au premier essai sans engagement mieux étayé. Le témoin tardif laisse passer une autre case prédite compatible. Le témoin simple autorise tout premier test du même genre sans exiger de souvenir. La qualification vérifie chaque chaîne de crédit, la prédiction du nouveau geste et l’effet du retrait du droit. Aucune transmission entre univers ni nouvelle autorisation.
+
+### U710b · Une condition visuelle peut empêcher le réemploi d’une connaissance
+
+[Expérience complète](evidence/U710b-layers.json.gz) du [gel U710a](https://github.com/yannick-fontan-1981/sra-playground/commit/24bd76caaaabd852aad21b2f3b64330cd48a8143). `node scripts/unified/indicator-layers.mjs check docs/unified/evidence/U706b-transfer.json.gz docs/unified/evidence/U710b-layers.json.gz`. 71 656 commandes revérifiées lors de la production, 64 structures de développement déjà examinées, deux conventions et deux causes par structure. Le premier constat est fait avant le premier geste. Les 256 tests de chaque colonne comportent des répétitions, dont un doublon structurel signalé dans U706.
+
+| Lecture | Serré | Un geste de moins | Indice caché | Caché avec délai | Reprise financée |
+|---|---:|---:|---:|---:|---:|
+| U706 et convention apprise | 214 | 108 | 110 | 200 | 220 |
+| U710 à froid | 128 | 126 | 128 | 234 | 256 |
+| U710 et convention apprise | 250 | 126 | 128 | 234 | 256 |
+| U710 avec convention inversée | 6 | 126 | 128 | 234 | 254 |
+| U710 chemin court | 186 | 126 | 128 | 234 | 256 |
+| U710 calcul direct | 250 | 126 | 128 | 234 | 256 |
+
+À délai serré, aucune perte face à U706 avec la même convention, 36 gains sur neuf structures. Les trois retraits séparés, contour au bord, indication partagée et destinataire cliquable, ramènent chacun à 238. Retirer le calcul de cavité ramène exactement aux gestes de U706. Le croisement avec la mémoire du sens de la variation donne 250 − 214 − 128 + 110 = **+18**. Sur 18 cas, il faut effectivement les deux contributions pour gagner. Le calcul direct rend les mêmes gestes dans les cinq conditions. Les six échecs à délai serré concernent trois structures où la première intervention sur une autre condition n’a pas nécessairement à être annulée.
+
+Sur les 256 cas serrés, 1 494 commandes dont 88 undo et 34 resets tous contrôlés, 30 656 développements, maximum 22 branches et aucune coupure. Au total 7,24 s mesurées, contre 6,47 s avant révision en 1 342 commandes et 6,99 s en direct. Médiane, p95 et maximum en ms, 4,491 / 9,280 / 52,793 par décision, hors capteurs et recherche 0,459 / 1,305 / 19,095. Ces durées dépendent aussi de la charge. La convention importée peut être désastreuse si elle s’inverse. Aucun déploiement natif et aucun gain indépendant revendiqué.
