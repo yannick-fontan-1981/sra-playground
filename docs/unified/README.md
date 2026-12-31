@@ -18607,3 +18607,21 @@ Le lecteur isolé U625 pouvait prévoir le dernier effet du niveau. Dans le pilo
 **Hypothèse.** La mémoire fournit une raison de proposer, le geste précédent fournit une raison locale de continuer. La première est une relation qui prévoyait l’achèvement avant un crédit. La seconde vérifie que la commande effective, même issue d’une autre compétence, a produit l’arrangement prévu. L’hypothèse ne se propage qu’en présence du même sujet, du même ensemble de destinations et du même type de propagation. Il doit rester exactement une étape de moins. Une nouvelle évaluation à chaque image conserve les protections des enquêtes et des précédences étayées.
 
 **Protocole.** Reprendre les deux départs ouverts du retrait U624 et U626 avec la correction du veto en commun. Comparer la mémoire seule, la poursuite seule, leur combinaison sans condition supplémentaire et la poursuite limitée à une filiation vérifiée. Garder le témoin sans les deux. Un contrôle dissocie la continuité réelle d’une simple ressemblance des propositions. 1 005 tests réussis. Le groupe expérimental s’appelle `corroborated` dans le comparateur. Les éditions précédentes conservent leur comportement.
+
+<a id="cooperation-u629"></a>
+### U629a · Un relais après abstention suffit-il à produire une réussite conjointe ?
+
+**Question.** La version [AC9c](https://github.com/yannick-fontan-1981/sra-playground/blob/05b392677/docs/knowledge/atlas/AC9c.md) de l’architecture des connaissances fait émerger des rôles concurrents. Sur les dix départs ouverts des diagnostics de mouvement relatif, vérifier séparément si elle fournit une possibilité supplémentaire et si son association avec le lecteur historique réussit là où chacun échoue. Le pilote complet et les 20 contrôles restent en dehors de cette comparaison.
+
+**[Banc public U617](evidence/U629a-pair.json.gz).** Les deux lecteurs reçoivent la même image, le menu et le solde, puis la commande retenue et son effet, quelle que soit sa provenance. Le second ne peut agir qu’après abstention du premier. Chaque ordre conserve, jusqu’au geste d’abstention, toutes les commandes et tous les retours de son premier lecteur. Les deux parcours isolés reproduisent les empreintes des dix départs publiés par AC.
+
+| Condition | Jeux sur 10 | Niveaux sur 80 | Gestes | Gestes du lecteur AC | Passages de main | Niveaux gagnés au-delà des deux lecteurs seuls |
+|---|---:|---:|---:|---:|---:|---:|
+| Historique isolé | 2 | 29 | 1 352 | 0 | 0 | — |
+| AC9c isolé | 2 | 30 | 1 429 | 1 429 | 0 | — |
+| Historique puis AC9c | 2 | 30 | 1 426 | 74 | 4 | 0 |
+| AC9c puis historique | 2 | 30 | 1 434 | 1 429 | 1 | 0 |
+
+Sur SS09, le premier lecteur émet la commande initiale puis s’abstient. AC reprend au geste 2 et le niveau est franchi au geste 59. Il y parvient aussi seul. Le retour est donc un gain de couverture de l’offre, sans démonstration d’une coopération nécessaire. L’ordre inverse ajoute cinq commandes sur SS08 sans crédit. Les vingt contrôles avec les mêmes règles calculées directement reproduisent les vingt parcours associés. Les données justifient les règles disponibles dans les deux implémentations. Elles n’établissent pas une utilité supplémentaire de la représentation de l’atlas.
+
+**Reproduction.** Utiliser une copie propre séparée du dépôt de connaissances à `05b392677b66f299c371bc894c73d7855db88f35`, dont les sources de connaissance sont identiques à `91f400a25`. Appeler `node scripts/unified/knowledge-pair.mjs <lot.json.gz> <copie>` puis `node scripts/unified/knowledge-pair.mjs <preuve.json.gz> merge <lot.json.gz>`. La collecte peut être répartie sur des sous-ensembles disjoints des dix départs. 8 501 gestes rejoués, dix tests réussis. Aucun import du pilote vers AC, aucune victoire indépendante. L’expérience suivante doit examiner une condition d’arbitrage utile avant l’abstention.
