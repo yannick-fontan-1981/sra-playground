@@ -58,20 +58,25 @@ export async function integrity(root,codes){
 }
 
 const arms=['observe','certified','declared'];
-export async function compare(root,codes){
+export async function compare(root,codes,{conditions=arms,prepare}={}){
   const create=await opening(root,codes);
   const known=prior().records,records=[];
   for(const code of codes){
     const old=known.find(t=>t.code===code);
     const item={code};
-    for(const arm of arms){
+    for(const arm of conditions){
       const original=studies.staging.ordinary;
       const base=new CoupledOperations(undefined,{...original});
-      const incumbent=()=>referenceReader(original,base);
+      const experiment=prepare?.(base,arm);
+      const incumbent=()=>{
+        const reader=referenceReader(original,base);
+        return experiment?.observe(reader)??reader;
+      };
       const times=[];
       const consult=input=>{
         const start=performance.now();
-        const r=chooseCourse({...input,model:base.model,path:base.plan?.path,
+        const r=experiment?experiment.consult(input):
+          chooseCourse({...input,model:base.model,path:base.plan?.path,
           allowance:base.budget.branches},arm);
         assert(r.cost<=base.budget.branches);
         base.budget.branches-=r.cost;
@@ -93,7 +98,8 @@ export async function compare(root,codes){
             proposed:candidate.command,actual:row.steps[i].action,comparison:r,
             phase:ordinary.proof.phase,alternative:candidate.proof.project.intent,
             credit:d.credit,learned:d.replyA?.left<d.replyA?.prior,
-            answer:d.replyB?.roleTest,nextCredit:row.proof.reached.find(n=>n>=i+1)});
+            answer:d.replyB?.roleTest,...experiment&&{result:experiment.receipts(i+1,row.decisions)},
+            nextCredit:row.proof.reached.find(n=>n>=i+1)});
         }
       }
       times.sort((a,b)=>a-b);
@@ -107,7 +113,7 @@ export async function compare(root,codes){
   verify(root);
   return {release,rules,records};
 }
-export function validate(parts,identities){
+export function validate(parts,identities,conditions=arms){
   const old=prior().records;
   for(const p of [...parts,identities]){
     assert.equal(p.release,release);assert.deepEqual(p.rules,rules);
@@ -125,7 +131,7 @@ export function validate(parts,identities){
     assert.equal(item.proof.count,item.steps);
     checked+=item.steps;
   }
-  for(const k of arms){
+  for(const k of conditions){
     const rows=records.map(r=>r[k]);
     let additional=0,lost=0,novel=0;
     for(const [i,r]of rows.entries()){
