@@ -10,6 +10,13 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  stock:{
+    prior:'U674',reference:'relocate',primary:'stock',direct:'stockDirect',
+    general:['relocate','removePressure','pricedShift','holdStudy','stock','stockDirect','noThreat','stockSimple'],
+    series:['relocate','earlyRoles','removePressure','pricedShift','holdStudy','stock','stockDirect',
+      'noThreat','stockSimple','quietStock'],
+    checkAllNative:true,paired:['removePressure','pricedShift','holdStudy','noThreat','stockSimple']
+  },
   mobility:{
     prior:'U673',reference:'projectedRole',primary:'relocate',direct:'directRelocation',
     general:['projectedRole','handOnly','stageOnly','relocate','directRelocation','omitJoints','trySelection'],

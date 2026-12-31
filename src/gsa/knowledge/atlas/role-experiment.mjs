@@ -77,6 +77,23 @@ export function selectionQuestion(m, cells, open, goal, plan, menu, remaining,
   };
 }
 
+// A collision in role assignment may invalidate the *space* of plans.
+// When all candidate recipients must move, no full allocation can
+// avoid an unverified participant. Investigate before pricing a route.
+export function dependsOnMembers(m,cells,open,goal,menu,remaining,ledger,tried,budget,limit){
+  const {agents,turn}=m.state;
+  if(goal?.role!=='agents'||goal.sites.length!==agents.length||goal.missing.length!==agents.length||
+    !menu.includes(6)||remaining<=goal.missing.length||!budget.probes||budget.edges<2||
+    ledger.cost.branches+3>limit)return;
+  const collisions=rivals(m,cells,open,ledger,tried);
+  if(!collisions.length)return;
+  const group=alternativesFor(collisions,goal);
+  if(!group)return;
+  group.alternative={intent:'allocate',unfilled:goal.missing.length,participants:agents.length,
+    dependants:group.members.filter(t=>t.original&&t.site!==agents[turn]).map(t=>t.site)};
+  return bindings(m,cells,group,ledger,tried,budget,limit);
+}
+
 function rivalWorld(m, role, cells) {
   // Separately indexed gates and conditions. indexWorld/configure must
   // never overwrite a relation of the incumbent hypothesis before review.
@@ -219,7 +236,7 @@ export function alternativesFor(candidates,goal,plan) {
   const members=[...a.values()];
   if (!members.length || members.length>4) return;
   return {members,options:Array.from({length:2**members.length},(_,i)=>i),
-    missing:goal.missing.slice(),alternative:{intent:plan.intent,length:plan.path.length}};
+    missing:goal.missing.slice(),...(plan?{alternative:{intent:plan.intent,length:plan.path.length}}:{})};
 }
 
 function demote(m,site) {

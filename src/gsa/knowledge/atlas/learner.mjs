@@ -21,7 +21,7 @@ import { parseWorld, profiles, purposes, discrepancy } from './habitat.mjs';
 import {readComposite} from './joint-effects.mjs';
 import {chooseQuestion,bindReading,updateBinding} from './project-relevance.mjs';
 import { sharedPremises } from './project-premises.mjs';
-import { selectionQuestion, prepareSelection, reviseSelection, bindings, actionableBinding, motionSensor,
+import { dependsOnMembers, selectionQuestion, prepareSelection, reviseSelection, bindings, actionableBinding, motionSensor,
   transferTrial,reviewTransfer,dependencyTest,readDependencies } from './role-experiment.mjs';
 import { realizeTransfer } from './effect-access.mjs';
 import { initialEffort, stateKey, candidates, compose, unresolved, diversify, experiment,
@@ -29,6 +29,7 @@ import { initialEffort, stateKey, candidates, compose, unresolved, diversify, ex
 import { terms, phased } from './turnstile.mjs';
 import { anticipate, absorb } from './learning.mjs';
 import {evaluateRange} from './reach-witness.mjs';
+import {priceExperiment} from './experiment-cost.mjs';
 import { finance, inquiry, frontier } from './opportunities.mjs';
 import {reviewReach,priceRealized}from './route-alternatives.mjs';
 import { supplyAccess } from './supply-access.mjs';
@@ -106,6 +107,11 @@ const booleanOptions = [
   'groundInquiry',
   'bindShortfall',
   'exploreRoles',
+  'priceMembership',
+  'priceStock',
+  'priceAnyShift',
+  'auditStock',
+  'uncostedReuse',
   'weighDoubt',
   'examineBindings',
   'priceRevision',
@@ -366,6 +372,8 @@ export function createLearner(options = {}) {
   if(settings.reviewGates&&!settings.examineBindings)throw Error('Missing role comparison');
   if(settings.unclaimedControl&&!settings.reviseControl)throw Error('Missing transfer test');
   if(settings.reviseControl&&!settings.examineBindings)throw Error('Missing role membership');
+  if(settings.priceMembership&&!settings.examineBindings)throw Error('Expected open memberships');
+  if((settings.priceAnyShift||settings.auditStock||settings.uncostedReuse)&&!settings.priceStock)throw Error('Expected experiment valuation');
   if (settings.priceRevision && !settings.exploreRoles) throw Error('A price requires a rival');
   if((settings.underReach||settings.overReach)&&(!settings.guessExtent||settings.underReach&&settings.overReach))
     throw Error('Missing unique trial radius');
@@ -646,6 +654,12 @@ export function createLearner(options = {}) {
         }
       }
     }
+    if(!continuing&&settings.priceMembership&&!settings.noInvestigation&&!settings.noProbe){
+      const cells=roleCells??m.g.cells;
+      const need=measured('arbitration',()=>dependsOnMembers(m,cells,open,goal,menu,remaining,
+        ledger,testedRoles,budget,limit));
+      if(need)return askRole(need,cells);
+    }
     if (!continuing) {
       if(projections){
         const inspection=sighting(m,focus,gap,open,menu,remaining,avoid,budget);
@@ -753,8 +767,21 @@ export function createLearner(options = {}) {
             budget.search && budget.edges && ledger.cost.branches+5<=limit) {
           const assignments = m.live.reduce((v,row)=>v*row.length,1);
           if (assignments>budget.walks) {
-            const probe = inquiry(m, menu, avoid, remaining, ledger, budget);
-            if (probe) return {...probe, pressure:{assignments,walks:budget.walks}};
+            let observation;
+            const probe = inquiry(m, menu, avoid, remaining, ledger, budget,settings.priceStock?f=>{observation=f}:undefined);
+            if (probe) {
+              const pressure={assignments,walks:budget.walks};
+              if(settings.priceStock){
+                const answer=priceExperiment(m,{...focus,access:gap.kind},probe,observation,menu,avoid,budget,ledger,settings,()=>
+                  compose(m,{gap,open,inspection:beliefs.inspection,oneTrial:true},remaining,menu,avoid,budget,settings),remaining);
+                if(answer){
+                  beliefs.commitment=answer.record;
+                  if(beliefs.inspection)beliefs.inspection.commitment=answer.record;
+                  if(answer.proposal)return {...answer.proposal,pressure};
+                }
+              }
+              return {...probe,pressure};
+            }
           }
         }
         if (settings.effectAccess && (!open.length || learned || open.every(t=>t.receivers.length)) &&
@@ -882,6 +909,7 @@ export function createLearner(options = {}) {
       ...(casting&&{casting}),
       ...(sign&&{sign}),
       ...(beliefs.price&&{price:beliefs.price}),
+      ...(beliefs.commitment&&{commitment:beliefs.commitment}),
       ...(beliefs.retained&&{retention:beliefs.retained.proof}),
       laws: m.live.map((row, i) => row.map((r) => m.candidates[i].indexOf(r))),
       priorChanges: trail.slice(-3),

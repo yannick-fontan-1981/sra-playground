@@ -330,6 +330,7 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
       laws:rules.map((law,i)=>m.candidates[i].indexOf(law)),limit,width,
       expanded:r.expanded,cut:!!r.cut,planned:r.path?.length,stage,remaining:{...budget}});
     if (!r.path?.length) {
+      if(beliefs.oneTrial)return;
       // Exhausting one full projection is evidence about the method,
       // never a proof that its rules or its objective are impossible.
       if(initial&&beliefs.reconsiderArrival&&r.cut&&budget.walks&&budget.edges>=width&&budget.search) {
@@ -396,5 +397,5 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
       intermediate: !!r.intermediate
     };
   }
-  return experiment(m, pending, remaining, menu, avoid, budget,false,settings.publishInquiry);
+  if(!beliefs.oneTrial)return experiment(m, pending, remaining, menu, avoid, budget,false,settings.publishInquiry);
 }

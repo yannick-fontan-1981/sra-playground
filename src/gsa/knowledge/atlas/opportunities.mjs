@@ -57,7 +57,7 @@ export function finance(ledger, plan, remaining) {
 
 // Price a dedicated observation only if action towards the goal has no
 // surviving route. Reading the next step of an existing plan is free.
-export function inquiry(m, menu, avoid, remaining, ledger, budget) {
+export function inquiry(m, menu, avoid, remaining, ledger, budget, selected) {
   const group = m.live[m.state.turn];
   if (group.length < 2 || remaining < 2 || !budget.probes) return;
   const cmds = menu.filter((d) => move(d) && !avoid?.has(d));
@@ -70,6 +70,7 @@ export function inquiry(m, menu, avoid, remaining, ledger, budget) {
     if (f.local.status !== 'contrast' || f.indices.some((i) => f.projections[i].risk)) continue;
     safe.push({
       d,
+      ...(selected&&{forecast:f}),
       fields: f.local.different,
       predictions: labels(f.indices.map((i) => identify(f.projections[i].state)))
     });
@@ -96,6 +97,7 @@ export function inquiry(m, menu, avoid, remaining, ledger, budget) {
     'measurement'
   ).value;
   if (!best[i]) return;
+  selected?.(best[i].forecast);
   return {
     intent: 'contrast',
     path: [best[i].d],

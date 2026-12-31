@@ -56,7 +56,14 @@ const positionStudy={...regionPlan,positionStudy:true};
 const possibleStudy={...positionStudy,retainLaws:true};
 const projectedRole={...possibleStudy,distinguishSource:true};
 const relocate={...projectedRole,mobileSupport:true};
+const stock={...relocate,priceStock:true};
 export const policies={
+  stock,stockDirect:{...stock,direct:true},
+  noThreat:{...stock,withdraw:['reasoning.planning.threats']},
+  stockSimple:{...stock,uncostedReuse:true},
+  earlyRoles:{...relocate,priceMembership:true},removePressure:{...relocate,priceRevision:false},
+  pricedShift:{...stock,priceAnyShift:true},holdStudy:{...stock,auditStock:true},
+  quietStock:{...stock,traceProjections:false},
   relocate,directRelocation:{...relocate,direct:true},
   handOnly:{...relocate,noRelocation:true},stageOnly:{...relocate,noScopeSearch:true},
   omitJoints:{...relocate,withoutJoints:true},trySelection:{...relocate,switchOnly:true},
@@ -246,6 +253,7 @@ function beforeRecord(p,b){
     ...(p.population&&{population:p.population}),
     ...(p.price&&{price:p.price}),
     ...(p.retention&&{retention:p.retention}),
+    ...(p.commitment&&{commitment:p.commitment}),
     ...(p.project?.phases?.valuation?.kind==='change-support-location'&&{delivery:forecastDelivery(p)}),
     ...(p.casting&&{casting:p.casting}),
     ...(p.sign&&{sign:p.sign}),
@@ -267,7 +275,7 @@ function compact(row,r){
     tokens.push(digest([{...b,candidate:{...b.candidate,proof:bare(p)}},t]));
     for(const q of [...p.calculations??[],...t.calculations??[]])
       for(const k of q.used??[])roles.add(k);
-    const diagnosticEvent=diagnostic(p)||t.reinterpretation||t.control||t.dependencies||t.observation||t.revision||t.revised||t.extent||t.blindExtent;
+    const diagnosticEvent=diagnostic(p)||p.commitment||t.reinterpretation||t.control||t.dependencies||t.observation||t.revision||t.revised||t.extent||t.blindExtent;
     if(diagnosticEvent){
       const prior=beforeRecord(p,b);
       const {calculations,cost:accounted,accessReview,...receipt}=t;
