@@ -10,7 +10,7 @@ import { compileAtlas, record } from './catalogue.mjs';
 import { account } from './consult.mjs';
 import { directAccount } from './direct.mjs';
 import { parseWorld, profiles, purposes, discrepancy } from './habitat.mjs';
-import { selectionQuestion, prepareSelection, reviseSelection, bindings } from './role-experiment.mjs';
+import { selectionQuestion, prepareSelection, reviseSelection, bindings, actionableBinding } from './role-experiment.mjs';
 import { realizeTransfer } from './effect-access.mjs';
 import { initialEffort, stateKey, candidates, compose, unresolved, diversify, experiment } from './projects.mjs';
 import { terms, phased } from './turnstile.mjs';
@@ -95,6 +95,8 @@ const booleanOptions = [
   'serialEffects',
   'flatEffects',
   'resumeQuestion',
+  'reopenQuestion',
+  'confirmedDynamics',
   'functional',
   'recoverFunctions',
   'projectFunctions',
@@ -167,11 +169,11 @@ export function createLearner(options = {}) {
   let imageMenu, m, frameSeen, image, trail, goal, plan, ledger, pending, suggestion, clock, reason;
   let memory, seen, refuted, learned, resume, budget, turn;
   const effects = [];
-  let memo, layer, roleCells, testedRoles, undecided, acquired;
+  let memo, layer, roleCells, testedRoles, undecided, acquired, deferred;
   const windows = settings.exportAccess && new AccessWindows({direct:settings.direct,limit});
   const diagnostics = []; // Output only. No decision reads the measurements.
   function renew() {
-    roleCells = undecided = acquired = undefined;
+    roleCells = undecided = acquired = deferred = undefined;
     imageMenu = m = layer = frameSeen = image = plan = goal = undefined;
     memo = settings.carryProof ? {} : undefined;
     memory = new Set();
@@ -291,6 +293,18 @@ export function createLearner(options = {}) {
         project:{intent:'identify', length:1, role},
         calculations:ledger.records.slice(),cost:{...ledger.cost},remaining,effort:{...budget}
       }};
+    }
+    if (!continuing && deferred && remaining>2 && !settings.noInvestigation &&
+        !settings.noProbe && ledger.cost.branches+3<=limit) {
+      const cells=roleCells??m.g.cells;
+      const price=actionableBinding(m,cells,deferred,goal,menu,testedRoles,budget);
+      if (price) {
+        const exclude=new Set(testedRoles);
+        for (const x of deferred.members)
+          if (!price.checks.some(t=>t.site===x.site)) exclude.add(x.site);
+        const next=bindings(m,cells,deferred,ledger,exclude,budget,limit);
+        if (next) return askRole({...next,reopened:price},cells);
+      }
     }
     if (!continuing && undecided) {
       const group = undecided;
@@ -493,6 +507,7 @@ export function createLearner(options = {}) {
           pending.aligned = true;
           pending.selection = prepareSelection(m, suggestion.cells, role);
           if (settings.resumeQuestion) pending.prepared = suggestion.prepared;
+          deferred=undefined;
           testedRoles.add(role.site);
           return plain({at:turn, aligned:true, role});
         }
@@ -577,10 +592,13 @@ export function createLearner(options = {}) {
         // resume at the unconsumed first step. Legality, budget and the
         // goal are rechecked on the next public observation.
         plan = pending.prepared;
+        if (settings.reopenQuestion && result.next) deferred=result.next;
         result.receipt.deferred = result.next?.members.length;
         result.receipt.resumed = true;
       } else undecided = result.next;
       acquired = result.bound ?? (result.receipt.revision?.kind==='participant'?[result.receipt.revision.role]:[]);
+      if (settings.confirmedDynamics && result.receipt.status==='selected' && !acquired.includes(m.state.turn))
+        acquired=acquired.concat(m.state.turn);
       image = current;
       frameSeen = image.rows;
       return result.receipt;
@@ -609,6 +627,8 @@ export function createLearner(options = {}) {
       expected.forecast.indices.includes(chosen) &&
       identify(expected.forecast.projections[chosen].state) === identify(m.state);
     if (result.learned) learned = true;
+    if (deferred && (result.scope || result.revised || result.status==='reopened' ||
+        deferred.members.some(t=>t.original && !m.state.agents.includes(t.site)))) deferred=undefined;
     if (
       result.scope ||
       result.revised ||

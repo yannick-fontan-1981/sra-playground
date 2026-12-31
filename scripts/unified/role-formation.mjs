@@ -14,7 +14,12 @@ const reassignment={exploreRoles:true,examineBindings:true};
 const selective={...reassignment,priceRevision:true};
 const resumed={...selective,resumeQuestion:true};
 const effects={...resumed,effectAccess:true};
+const deferred={...effects,reopenQuestion:true,confirmedDynamics:true};
 export const variants={
+  deferred, directDeferred:{...deferred,direct:true},
+  pricesOnly:{...effects,confirmedDynamics:true},
+  recallOnly:{...effects,reopenQuestion:true},
+  immediate:{...deferred,resumeQuestion:false},
   resumed,effects,serial:{...effects,serialEffects:true},flat:{...effects,flatEffects:true},
   noResumption:{...selective,effectAccess:true},directEffects:{...effects,direct:true},
   noPhases:{...effects,withdraw:['reasoning.planning.strips']},
@@ -70,9 +75,11 @@ export async function identify(code,version,view='native'){
 }
 
 export async function assess(group,output,study='roles'){
-  assert(['roles','membership','effects'].includes(study));
+  assert(['roles','membership','effects','deferred'].includes(study));
   assert(['opening','disclosed','views'].includes(group));
-  const keys=study==='effects'?
+  const keys=study==='deferred'?
+    ['effects','deferred','directDeferred','recallOnly','pricesOnly','immediate']
+    :study==='effects'?
     ['selective','resumed','effects','directEffects','serial',
       ...(group==='views'?[]:['noResumption','flat']),
       ...(group==='opening'?['noPhases','noAudit','noRebinding','noProbePrice','noMatching','noSeparation']:[])]

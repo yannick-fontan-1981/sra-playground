@@ -228,3 +228,33 @@ function membership(m,role,finding) {
   const bound=added.map(x=>model.state.agents.indexOf(x.site)).filter(i=>i>=0);
   return {next,model,released,bound};
 }
+
+// A negative selection need not justify interrupting a competing plan.
+// Keep only the unresolved membership, and only while its concrete
+// holder is still anchored. A second measurement must both distinguish
+// membership and offer a safe way to test the still competing mechanisms.
+export function actionableBinding(m,cells,group,goal,menu,tried,budget) {
+  if(!group || !menu.includes(6) || budget.probes<2 || !budget.walks ||
+     !budget.edges || !budget.search || !group.missing.some(p=>goal.missing?.includes(p)))return;
+  const product=m.live.reduce((n,row)=>n*row.length,1);
+  if(product<=budget.walks)return;
+  const {agents,turn}=m.state;
+  const checks=[];
+  for(const [k,x] of group.members.entries()){
+    const i=agents.indexOf(x.site);
+    if(!x.original || i<0 || i===turn || tried.has(x.site) || !cells[x.site] ||
+        m.live[i].length<2 || !group.options.some(v=>v&(1<<k)) ||
+        !group.options.some(v=>!(v&(1<<k))))continue;
+    const directions=menu.filter(d=>d>=1&&d<=4);
+    if(budget.tests<directions.length*m.candidates[i].length)break;
+    const state={...m.state,turn:i};
+    for(const d of directions){
+      const test=m.forecast(state,d);
+      budget.tests-=test.list.length;
+      if(test.local.status!=='contrast'||test.indices.some(j=>test.projections[j].risk))continue;
+      checks.push({site:x.site,d,possibilities:m.live[i].length,fields:test.local.different});
+    }
+  }
+  if(!checks.length)return;
+  return {product,walks:budget.walks,checks};
+}
