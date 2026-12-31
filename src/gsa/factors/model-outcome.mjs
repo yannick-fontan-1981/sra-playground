@@ -91,8 +91,14 @@ export function continuationOf(previous,r){
 export function canResume(plan,context,assessment){
   if(context.busy||!context.confirmed||!['supported','testable'].includes(assessment?.status))return false;
   if(plan?.continued||plan?.receipt||plan?.access||plan?.trialInference?.terminal||
-    plan?.inference?.terminal||plan?.ending||plan?.possibleEnd||plan?.agreement)return false;
-  return true;
+    plan?.inference?.terminal||plan?.ending||plan?.possibleEnd)return false;
+  if(!plan?.agreement)return true;
+  // A match of shapes suggests a destination. The host predicts credit
+  // from it only at the final step (see Agent). Defer an earlier approach
+  // only to a completion already under way with a verified physical prefix.
+  // A new experiment, a finding or an unknown distance has no such right.
+  return !!(context.compareClaims&&context.continued&&assessment.status==='supported'&&
+    Array.isArray(plan.route)&&plan.route.length>1);
 }
 export function pledge(r){
   const a=r?.proof?.evidence?.scope;

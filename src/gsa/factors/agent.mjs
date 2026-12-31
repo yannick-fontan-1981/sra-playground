@@ -422,6 +422,7 @@ export function configuration(policy){
     actEffect:!!checkpoint.actEffect&&!cut.includes('acteffect'),
     exploreEffect:!!checkpoint.exploreEffect&&!cut.includes('exploreeffect'),
     singleEffect:!!checkpoint.singleEffect&&!cut.includes('singleeffect'),
+    compareClaims:!!checkpoint.compareClaims&&!cut.includes('compareclaims'),
     compareProjects:!!checkpoint.compareProjects&&!cut.includes('compareprojects'),
     explainProbe:!!checkpoint.explainProbe&&!cut.includes('explainprobe'),
     reconsiderModel:!!checkpoint.reconsiderModel&&!cut.includes('reconsidermodel'),

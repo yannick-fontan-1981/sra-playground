@@ -136,7 +136,8 @@ export class ModelAdvisor{
     const continued=this.options.honourModel&&verified&&continuationOf(this.owned,r);
     const inherited=!!this.finding&&samePurpose(this.finding.goal,r.proof.evidence.scope?.goal);
     const confirmed=!!(continued||inherited)&&!!viable;
-    const authorized=canResume(plan,{...context,confirmed},supported);
+    const authorized=canResume(plan,{...context,confirmed,continued,
+      compareClaims:this.options.compareClaims},supported);
     const eligible=admitted||opening||authorized;
     this.sponsored=authorized||eligible&&!!viable;
     const same=agrees(this.incumbent,r.command);

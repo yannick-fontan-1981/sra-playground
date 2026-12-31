@@ -112,6 +112,19 @@ test('A question earns a continuation only from a specified future difference or
     {status:'credit',changed:[4]}])assert.equal(carryFinding(r,{aligned:true,...patch}),undefined);
   assert.equal(carryFinding(r,{aligned:true,left:1,prior:2,explained:true}).basis,'fewer alternatives');
 });
+test('Only a verified completion may defer an approach to a conjectured match',()=>{
+  const c={confirmed:true,compareClaims:true,continued:true};
+  const a={status:'supported'};
+  const p={agreement:{},route:[3,4]};
+  assert(canResume(p,c,a));
+  for(const patch of [{confirmed:false},{compareClaims:false},{continued:false},{busy:true}])
+    assert(!canResume(p,{...c,...patch},a));
+  for(const patch of [{route:[1]},{route:[]},{route:null},{continued:true},{ending:true},
+    {access:{}},{possibleEnd:true},{trialInference:{terminal:true}},{receipt:true}])
+    assert(!canResume({...p,...patch},c,a));
+  assert(!canResume(p,c,{status:'testable'}));
+});
+
 test('A one-step tentative destination competes while an established or protected one does not',()=>{
   const plan={relation:'contact',route:[2],field:{receipt:{target:3},corroborated:false}};
   assert(tentative(plan,{}));
