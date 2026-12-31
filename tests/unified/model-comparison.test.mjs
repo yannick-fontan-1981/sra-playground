@@ -270,3 +270,21 @@ test('U680 keeps the inputs and native commands fixed when no arbitration right 
   assert.equal(c.expansions,1729929);
   assert.equal(c.transitions,11782597);
 });
+
+test('U676 mask: verified substitutions change the gesture count without additional credits',()=>{
+  const v=read('docs/unified/evidence/U676z-verdict.json'),m=v.modelAdvice;
+  const earlier=read('docs/unified/evidence/U671z-verdict.json');
+  assert.equal(v.source,archive('U676k').source);
+  assert.equal(v.policy,'counted-factoredmodelaligned');
+  assert.equal(v.baseline.key,'U447z');
+  assert.deepEqual([v.examined,v.totals.finished,v.totals.won,v.totals.gestures],[138,62,455,16438]);
+  assert.deepEqual([v.baseline.unchanged,v.baseline.gains,v.baseline.losses],[138,0,0]);
+  assert(v.replay.length&&v.baseline.accepted);
+  assert.notEqual(v.trajectory,earlier.trajectory);
+  assert.equal(v.qualification.eligible.length,0);
+  assert.deepEqual([m.observations,m.absent,m.limited,m.offers,m.agreements,m.protected,m.displaced],
+    [16439,8114,5527,2010,1622,308,80]);
+  assert.equal(earlier.totals.gestures-v.totals.gestures,38);
+  assert(m.expansions<earlier.modelAdvice.expansions&&m.transitions<earlier.modelAdvice.transitions);
+  verifyAdvice(m,v.totals.gestures,v.totals.won);
+});
