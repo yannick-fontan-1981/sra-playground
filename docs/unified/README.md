@@ -19298,3 +19298,30 @@ Lots 2 et 3 du [mandat](../GSA-generation-autonome-des-possibilites.md), gel `e5
 Aucune perte entre U654 et U655 retenu. Gains sur la palette, le miroir et la translation. Pic de 29 branches sur 32. Sur les transformations, 79 épisodes atteignent au moins une limite contre 73. Temps CPU relevés sous charge variable, p95 hors capteurs et recherche à 4,34 ms. Les transitions comprennent les bornes conservatrices des déplacements historiques. La solution plus simple et les orientations sans gain sont des contrôles pour la suite. U656 étudie les cas où un porteur distant manque à la représentation, U657 la nécessité de payer une première recherche avant de reconnaître cette lacune.
 
 **Reproduction.** Les trois ensembles sont `native`, `activation` et `extended`. Sur le gel, `node scripts/unified/project-occasions.mjs run <U655> <ensemble> <bras> 0 1` avec `actors,directActors` et sur le deuxième ensemble les autres bras de `waves.activation.series` hors témoin U654 déjà vérifié. Puis `node scripts/unified/reconstruction-series.mjs activation <U655> <ensemble> <sortie-neuve.json.gz> <U654>`. Vérification indépendante des archives avec `node --test tests/unified/activation-series.test.mjs tests/knowledge/atlas/supply-access.test.mjs`. [Natif](evidence/U655b-projects.json.gz) · [Retraits et prévisions](evidence/U655c-projects.json.gz) · [Transformations](evidence/U655d-projects.json.gz).
+
+### U656 · Proposer une portée avant de la voir
+
+[Mandat](../GSA-generation-autonome-des-possibilites.md), axes A à E. Gel `179bce9b6d30f6e4e7c6454a54b53f4e4b8d3dda`. Lecteur de développement, comparé à U655a. Toutes les observations viennent des images et du menu du premier départ jusqu'à l'arrêt.
+
+**Lacune détectée par la représentation.** Sur SS09 après le premier crédit, les deux participants sont séparés de la charge 246 et de la condition 248, même dans une géographie où tous les passages seraient ouverts. Les contacts ordinaires exigent une position sur cette autre composante. Le modèle suppose qu'une translation pourrait s'étendre à d'autres corps. Il calcule une distance de deux cases depuis la position actuelle 206 d'un participant encore inexploré. Avant la sélection, il simule deux conséquences du même déplacement vers la droite. La translation locale laisse les deux charges en 165 et 246. La translation étendue les met ensemble en 166 et 247. C'est la première proposition qui offre un moyen d'agir sur cette charge à distance.
+
+**Décision et retour.** Au geste global 60 le modèle clique en (21, 33) au lieu de monter. Le contrôle change et le contour visible a le rayon 2. Au geste 61, le mouvement vers la droite laisse une seule loi vivante sur six. Le geste suivant la conserve. Le plan se poursuit avec l'autre participant et le niveau est crédité au geste 85. La possibilité d'étendre un déplacement, la distance maximale par axe, le rôle d'un contour et les conditions d'enquête sont programmés. La nécessité d'examiner une action distante, le participant, la portée candidate, le contraste des deux états et les étapes du trajet sont calculés en jeu.
+
+**Contrôles sur 33 présentations de trois jeux.** 55 niveaux contre 46. Les neuf gains concernent le même deuxième niveau de SS09. En vertical et après un demi-tour le premier niveau échoue. Le simple essai du prochain participant inexploré obtient aussi 55 avec le capteur habituel. Il change 13 autres parcours et demande 2 914 gestes contre 2 891. La sophistication de la question n'explique donc pas à elle seule le progrès.
+
+- Quand le canal de lecture de portée est coupé pour le rôle testé, on obtient 46. Le masquage écarte le rayon décodé sur tous les retours concernés. L'image publique reste identique. Le retrait de la seule nouvelle loi après lecture du contour donne aussi 46.
+- Sans le rayon décodé, l'ajout provisoire de la loi calculée avant le clic rend les neuf gains et les 2 891 gestes. Aucune inscription de cette valeur dans la mémoire des portées observées. La diminuer ou l'augmenter d'une unité ramène chaque fois à 46. Les contrôles des archives imposent sur chaque réussite trois retours du participant testé avec le canal coupé et aucune nouvelle portée reçue par cette voie.
+- Le calcul direct retrouve toutes les décisions de mouvement et les gestes, avec lecture comme avec conjecture. La preuve porte sur l'utilité de la représentation et sa mobilisation. La classe de transformation préexiste. Le cas de plusieurs propositions de portée incompatibles est traité en U657.
+
+| Condition | Niveaux | Terminaisons | Gestes | Développements | Transitions comptées | CPU en secondes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| U655 natif | 43/80 | 3/10 | 2 011 | 511 335 | 3 386 572 | 39,344 |
+| U656 natif | 44/80 | 3/10 | 2 031 | 523 447 | 3 473 401 | 64,201 |
+| Conjecture seule | 44/80 | 3/10 | 2 031 | 525 160 | 3 485 392 | 70,141 |
+| U655 transformé | 416/800 | 30/100 | 19 216 | 4 389 093 | 28 822 164 | 525,189 |
+| U656 transformé | 424/800 | 30/100 | 19 376 | 4 489 503 | 29 541 405 | 609,266 |
+| Conjecture transformée | 424/800 | 30/100 | 19 376 | 4 503 227 | 29 637 473 | 682,141 |
+
+Aucune perte par rapport à U655. Maximum de 29 branches sur 32. Sur les transformations, 71 épisodes rencontrent une limite contre 79. P95 hors capteurs et recherche 4,55 ms contre 3,78 ms en direct. Les passages concurrents ne permettent pas de conclure sur la vitesse. Aucun nouveau jeu terminé, qualification indépendante inchangée.
+
+**Reproduction.** Procédure U655 avec `waves.extend`, ensembles `native`, `extent`, `extended`, réutilisation du témoin U655 `actors`. Pour les trois séries, `node scripts/unified/reconstruction-series.mjs extend <U656> <ensemble> <sortie-neuve.json.gz> <U655>`. Vérifier avec `node --test tests/unified/activation-series.test.mjs tests/knowledge/atlas/reach-witness.test.mjs`. [Natif](evidence/U656b-projects.json.gz) · [Retraits et prévisions](evidence/U656c-projects.json.gz) · [Transformations](evidence/U656d-projects.json.gz).

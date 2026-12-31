@@ -68,3 +68,44 @@ test('U655 keeps the regressions of premature staging and the equivalent simpler
   assert.deepEqual(samples.filter(t=>t.i>65).map(t=>[t.i,t.result.status]),
     [[68,'narrowed'],[74,'narrowed'],[131,'credit']]);
 });
+
+test('U656 separates exposed perception and an invented law from control selection',()=>{
+  for(const [tag,won,gestures,gains]of [['b',44,2031,1],['d',424,19376,8],['c',55,2891,9]]){
+    const {x,pair}=checked('U656'+tag,'actors','extent','directExtent');
+    const data=x.arms.extent.metrics;
+    assert.deepEqual([data.won,data.actions],[won,gestures]);
+    assert.equal(pair('actors','extent').gained,gains);
+    assert(pair('extent','conjecture').differences.every(d=>d.equal));
+    assert(pair('conjecture','directConjecture').differences.every(d=>d.equal&&d.review));
+    const wins=pair('actors','extent').differences.filter(d=>d.delta>0);
+    assert(wins.every(d=>d.code==='SS09'&&d.delta===1));
+    if(tag!=='c')continue;
+    for(const k of ['mute','switchMute','withhold','smaller','larger']){
+      assert.deepEqual([pair('extent',k).lost,pair('extent',k).gained],[9,0]);
+    }
+    assert.equal(pair('extent','switchOnly').lost,0);
+    assert.equal(pair('extent','switchOnly').differences.filter(t=>!t.equal).length,13);
+    const accepted=x.arms.conjecture.records.filter(r=>r.code==='SS09'&&r.won===2);
+    assert.equal(accepted.length,9);
+    for(const r of accepted){
+      const traces=x.observations[r.trace];
+      const question=traces.find(t=>t.after.receipt.extent);
+      const predicted=question.prior.project.phases.supply.question.witnesses[0];
+      assert.equal(predicted.radius,2);
+      const reading=question.after.receipt.extent;
+      assert.equal(reading.status,'conjectured');
+      assert.equal(reading.measured,undefined);
+      assert.equal(reading.live,2);
+      assert.equal(traces.filter(t=>t.after.receipt.blindExtent).length,3);
+      assert(!traces.some(t=>t.i>=question.i&&t.after.receipt.scope));
+    }
+    const r=row(x,'extent','SS09'),test=x.observations[r.trace].find(t=>t.i===60);
+    assert.deepEqual(test.prior.proposed,{d:6,p:[21,33]});
+    const w=test.prior.project.phases.supply.question.witnesses[0];
+    assert.equal(w.local.crates,'[165,246]');
+    assert.equal(w.extended.crates,'[166,247]');
+    assert.equal(test.after.receipt.extent.measured,2);
+    const next=x.details.find(t=>t.code==='SS09'&&t.view==='native').samples.find(t=>t.i===61);
+    assert.deepEqual([next.prior.proposed.d,next.result.prior,next.result.left],[4,6,1]);
+  }
+});
