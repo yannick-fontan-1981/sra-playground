@@ -10,6 +10,33 @@ import {cohort,pairing} from './coupling-comparison.mjs';
 import {modelCounts} from '../../src/gsa/factors/model-advisor.mjs';
 
 export const trials={
+  observation:{
+    U667b:'contactstakes',
+    U667c:'modelobserver',
+    U667d:'modelmeanswatch',
+    U667e:'modelmeansforgetful'
+  },
+  privation:{
+    U667f:'modelmeanswatchwithoutnominationrelative',
+    U667g:'modelgroundswithoutnominationrelative',
+    U667h:'modelmeansrelaywithoutnominationrelative',
+    U667i:'modelmeanswithoutnominationrelative',
+    U667j:'modelmeanscomputedwithoutnominationrelative',
+    U667k:'modelmeansrecordedwithoutnominationrelative',
+    U667l:'modelmeansfixedwithoutnominationrelative',
+    U667m:'modelmeansforgetwithoutnominationrelative',
+    U667n:'modelmeansforgetfulwithoutnominationrelative',
+    U667o:'modelmeansrelationswithoutnominationrelative'
+  },
+  sharing:{
+    U667d:'modelmeanswatch',
+    U667p:'modelgrounds',
+    U667q:'modelmeansrelay',
+    U667r:'modelmeans',
+    U667s:'modelmeanscomputed',
+    U667t:'modelmeansrecorded',
+    U667u:'modelmeansrelations'
+  },
   gated:{
     U644c:'modelgrounds',
     U644h:'modelreasons',
@@ -75,7 +102,7 @@ function episode(dir,row){
   for(const [i,step] of steps.entries()){
     const proposal=review[i]?.access?.model;
     const prior=review[i]?.modelReview,answer=decisions[i]?.modelReceipt?.modelAnswer;
-    if(prior?.chosen||prior?.inquiry||answer?.revision||answer?.links?.length||answer?.check?.length)
+    if(prior?.derivation||prior?.chosen||prior?.inquiry||answer?.revision||answer?.links?.length||answer?.check?.length)
       answered.push({at:i+1,level:step.level,command:step.action,point:step.point,prior,answer});
     if(!proposal)continue;
     selected.push({at:i+1,level:step.level,command:step.action,point:step.point,

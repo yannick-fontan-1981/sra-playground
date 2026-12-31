@@ -355,7 +355,7 @@ export function createLearner(options = {}) {
     renew();
     turn = 0;
     testedRoles = new Set();
-    if (!settings.conserveEffort || !change?.host || !budget) budget = initialEffort();
+    if (!settings.conserveEffort || !(change?.host || change?.forget) || !budget) budget = initialEffort();
     pending = suggestion = reason = ledger = clock = undefined;
   }
   boundary();

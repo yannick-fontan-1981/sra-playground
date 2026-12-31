@@ -19,6 +19,28 @@ export const modelPolicy=Object.freeze({
   exportAccess:true,composeAccess:true,functional:true,recoverFunctions:true,
   reportEffort:true,conserveEffort:true
 });
+// Capabilities only. Bindings, goals, order, future actions and revisions
+// come from the reader. Keep this profile independent of the examiners.
+export const constructivePolicy=Object.freeze({
+  exploreRoles:true,examineBindings:true,priceRevision:true,recordPremises:true,
+  reviewProject:true,combineQuestions:true,reopenQuestion:true,confirmedDynamics:true,
+  effectAccess:true,jointReads:true,axisBands:true,reverseContact:true,
+  recruit:false,deriveSources:true,supports:false,inferNeed:true,fromDefect:true,
+  warrant:true,supplyAccess:true,allocationFree:true,supplyStage:true,
+  finishSupply:true,reviseSupply:true,reviseScope:true,spanInquiry:true,
+  carrySupply:true,frontierScope:true,poolExtent:true,bridgeNeed:true,
+  priceBank:true,reviseControl:true,unclaimedControl:true,reviewGates:true,
+  repairSurface:true,reorderProject:true,testProjection:true,reviseFrame:true,
+  reviewReach:true,priceRealized:true,reviewOrdering:true,mixStocks:true,commonEffect:true
+});
+export function publicPolicy(options){
+  const mode=options.deriveModel?{recoverFunctions:false,projectFunctions:true,staticSchedule:true}:{};
+  return {...modelPolicy,...mode,direct:!!options.directModel,
+    groundInquiry:!!options.groundInquiry,publishInquiry:!!options.explainProbe,
+    ...(options.constructMeans&&constructivePolicy),
+    ...(options.relinkMeans&&{relateFrames:true,relateReadings:true}),
+    ...(options.rigidModel&&{fixedDynamics:true})};
+}
 const fields='observations absent unbound open limited unsupported repeated offers complete partial reconstructed held asks paired confirmed disagreed nominations agreements eligible withheld protected chosen issued displaced missed restored received outside aligned revised continued credits own solved inferences checks expansions transitions walks queries inferenceLimited measured crossed released obscured corrected';
 export const modelCounts=()=>Object.fromEntries(fields.split(' ').map(k=>[k,0]));
 const scale={search:'expansions',edges:'transitions',walks:'walks',tests:'checks',investigations:'queries'};
@@ -51,14 +73,26 @@ export function allowProposal(plan,context,ready,shared,options){
   return !!(shared?.nomination||context.verified);
 }
 
+// Opt-in receipt for the disclosed examiner. It is constructed after
+// consideration. Neither the model nor arbitration consumes a receipt.
+function proposalRecord(r,reason){
+  if(!r)return {reason:reason??'unknown'};
+  const p=r.proof;
+  const {intent,length,role,control,pressure,support,phases}=p.project;
+  return {proposed:r.command,reason:'offered',continuing:!!p.continuing,
+    intent,length,role,control,support,pressure,remaining:p.remaining,effort:p.effort,
+    ...(p.means&&{means:p.means}),...(p.response&&{response:p.response}),
+    ...(p.generated&&{generated:p.generated}),
+    ...(phases&&{phases}),position:p.evidence?.prior,goal:p.evidence?.scope?.goal,
+    forecasts:p.evidence?.alternatives,
+    terms:p.calculations?.map(({source,term,status,used})=>({source,term,status,used}))};
+}
 export class ModelAdvisor{
   constructor(options,make=createLearner){
     this.options=options;
     this.stats=modelCounts();
     this.last=initialEffort();
-    const mode=options.deriveModel?{recoverFunctions:false,projectFunctions:true,staticSchedule:true}:{};
-    this.channel=new PublicLearner(make({...modelPolicy,...mode,direct:!!options.directModel,
-      groundInquiry:!!options.groundInquiry,publishInquiry:!!options.explainProbe}));
+    this.channel=new PublicLearner(make(publicPolicy(options)));
     this.comparison=new AccessArbiter({bindEntry:true,nominate:!!options.preferModel,
       noFacts:!!options.privateModel,noObligation:!!options.undatedModel});
   }
@@ -83,6 +117,8 @@ export class ModelAdvisor{
     this.pending={menu,remaining:left,completed:o.levels_completed};
     const r=this.suggestion=this.channel.consider({frame:rows,menu,remaining:left});
     const bill=this.count();
+    if(this.options.constructMeans&&this.options.recordModel)
+      this.provenance=proposalRecord(r,bill.reason);
     if(!r){t[kindOf(bill.reason)]++;return}
     t.offers++;
     const p=r.proof;
@@ -138,11 +174,13 @@ export class ModelAdvisor{
       openingFor(renew.plan,context,true,supported));
     const admitted=allowProposal(renew.plan,{...context,verified},this.ready,review,this.options);
     const continued=this.options.honourModel&&verified&&continuationOf(this.owned,r);
-    const inherited=!!this.finding&&samePurpose(this.finding.goal,r.proof.evidence.scope?.goal);
+    const inherited=!!this.finding&&samePurpose(this.finding.goal,r.proof.evidence?.scope?.goal);
     const confirmed=!!(continued||inherited)&&!!viable;
     const authorized=canResume(plan,{...context,confirmed,continued,
       compareClaims:this.options.compareClaims},supported);
-    const eligible=admitted||opening||authorized;
+    // A strict relay may not displace even a low-utility incumbent.
+    const eligible=this.options.silentRelay?!plan&&!context.busy&&admitted:
+      admitted||opening||authorized;
     this.sponsored=authorized||eligible&&!!viable;
     const same=agrees(this.incumbent,r.command);
     if(this.options.recordModel){
@@ -176,7 +214,10 @@ export class ModelAdvisor{
       alternatives:this.incumbent?[this.incumbent]:[]}};
   }
   commit(decision){
-    if(this.record&&decision?.modeling?.question)
+    if(this.pending&&this.options.constructMeans&&this.options.recordModel&&decision?.modeling?.question)
+      decision.modeling.question.modelReview={...this.record,chosen:!!this.selected,
+        compared:!!this.record,derivation:this.provenance};
+    else if(this.record&&decision?.modeling?.question)
       decision.modeling.question.modelReview={...this.record,chosen:!!this.selected};
     this.previous=this.owned=this.finding=undefined;
     this.verified=false;
@@ -241,11 +282,22 @@ export class ModelAdvisor{
     if(this.options.honourModel&&this.sponsored&&this.verified)this.owned=pledge(this.suggestion);
     if(this.options.reconsiderModel&&this.sponsored&&!credit&&!this.verified)
       this.finding=carryFinding(this.suggestion,r);
+    // The no-retention control settles the same actual public return,
+    // then removes all its reader state, including the arbiter's warrants.
+    // Do not replenish search or evidence budgets between decisions.
+    if(this.options.forgetModel&&!credit){
+      this.channel.reader.boundary({forget:true});
+      this.comparison.boundary();
+      this.previous=this.owned=this.finding=undefined;
+      this.verified=false;
+    }
     if(this.options.recordModel&&this.options.groundInquiry&&this.suggestion){
       const scope=this.suggestion.proof?.evidence?.scope;
       return {status:r?.status,aligned:r?.aligned,explained:r?.explained,prior:r?.prior,left:r?.left,
         changed:r?.changed,links:r?.newLinks,revision:r?.revision,credit,continued:r?.continued,
-        check:answerToTest(scope,r),finding:this.finding?.basis};
+        check:answerToTest(scope,r),finding:this.finding?.basis,
+        ...(this.options.constructMeans&&{actual:r?.actual,scope:r?.scope,
+          updates:r?.calculations?.map(({source,term,status,used})=>({source,term,status,used}))})};
     }
   }
 }
