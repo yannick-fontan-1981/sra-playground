@@ -82,12 +82,16 @@ export async function execute(arm,code){
   const branch=arms[arm];
   // The actual autonomous run has the old choices removed from the
   // imported code. Check all public outputs again with ordinary linkage.
-  const tracker=history(stripped,branch);
+  return executeCycle(code,branch,stripped,createCommon,digest(receipt));
+}
+export async function executeCycle(code,branch,first,second,linkage){
+  openCode(code);
+  const tracker=history(first,branch);
   const {decisions,terminal,ordinary,...row}=await play(code,{mode:'solo',retain:false,factory:()=>tracker.learner});
   assert.equal(row.hash,row.proof.hash);assert.equal(row.proof.count,row.steps.length);
   const {events,times,recordingMs}=tracker.report();
   const seal=digest(events);
-  const control=history(createCommon,branch);
+  const control=history(second,branch);
   if(row.steps.length){
     assert.deepEqual(await playback(row,control.learner),row.proof);
   }else{
@@ -98,7 +102,7 @@ export async function execute(arm,code){
   const repeated=control.report().events;
   assert.equal(seal,digest(repeated));
   assert.equal(events.length,row.steps.length+Number(row.stopped==='abstention'));
-  return {...check(row),events,times,recordingMs,seal,linkage:digest(receipt)};
+  return {...check(row),events,times,recordingMs,seal,linkage};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)
   await runAdmissions(import.meta.url,Object.keys(arms),execute,{arms,linkage:digest((await detached()).receipt)});

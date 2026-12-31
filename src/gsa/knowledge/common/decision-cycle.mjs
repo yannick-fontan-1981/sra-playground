@@ -1,0 +1,200 @@
+// Opt-in, single-emitter experiment. Inputs end at the public interface.
+// The link at construction time distinguishes external and internal projects.
+import {record} from '../atlas/catalogue.mjs';
+import {initialEffort} from '../atlas/projects.mjs';
+import {measure} from '../atlas/address-effort.mjs';
+import {canonical,immutable} from './knowledge.mjs';
+import {publicInput} from './observer.mjs';
+import {recognize,publish} from './recognize.mjs';
+import {agenda,resolve} from './agenda.mjs';
+import {compare} from './comparison.mjs';
+import {predict,revise} from './returns.mjs';
+
+const same=(x,y)=>canonical(x)===canonical(y);
+const copy=x=>structuredClone(x);
+const screen=x=>JSON.stringify(x);
+const aspects=['perception','intention','projection','comparison','verification','revision','record'];
+const flags=['direct','reverseSensors','invert','repeat','reverseOptions'];
+const policies=['protect','first','early','information','unlinked','uncued'];
+const withdrawals=['arrival','persistent-mark','associated-release','repeat-visible-content',
+  'agreement-after-contact','all-places-occupied'];
+function parameters(input){
+  record(input,[],[...flags,'without','policy','withdraw']);
+  const {policy='protect',without=[],withdraw=[]}=input;
+  if(flags.some(k=>input[k]!=null&&typeof input[k]!=='boolean')||
+    !policies.includes(policy)||!Array.isArray(without)||without.some(x=>!withdrawals.includes(x))||
+    !Array.isArray(withdraw)||!withdraw.every(t=>typeof t==='string')||input.direct&&withdraw.length)
+    throw Error('Unknown intervention');
+  return immutable(copy({...input,policy,without,withdraw}));
+}
+
+function demands(book,requests){
+  return requests.map(t=>({id:t.id,rel:t.relation.relation,end:t.law.assumption,
+    effect:t.law.effect,missing:t.condition.condition,test:t.law.test,information:t.measure,
+    premise:t.premise,roots:book.current(t.premise).basis}));
+}
+function evidence(book,requests,plans,decision,command,lack,forecast){
+  const ids=new Map(requests.map(t=>[t.id,t.premise]));
+  for(const [i,p]of plans.entries()){
+    const premises=p.scope.map(k=>ids.get(k));
+    const condition='projection/'+i;
+    const law=book.put('law',condition,{operation:p.effect,
+      necessary:premises,sufficient:[],added:p.done,removed:p.sideEffects,duration:p.earliest,
+      exceptions:['unobserved-control','change-of-context'],cost:p.steps.length
+    },{premises,status:'assumed'});
+    book.put('project','project/'+i,{
+      steps:p.steps,requires:premises,outcomes:p.variants??p.basis,
+      commitments:p.sideEffects,remainingCost:p.steps.length,risks:decision.rows.find(t=>t.index===i)?.risk??[],
+      resume:'validate-again',abandon:'public-contradiction'
+    },{premises:[law.id],status:'projected'});
+  }
+  const projects=plans.map((_,i)=>'project/'+i);
+  const basis=projects.length?projects:requests.length?[...ids.values()]:['screen'];
+  const d=book.put('decision','choice',{
+    hypotheses:requests.map(t=>t.id),projects,
+    admissible:decision.rows.map(t=>t.index),reasons:{order:decision.order??[],chosen:decision.chosen??null,
+      projected:forecast},command:command??null,rejected:decision.rejected,abstain:lack??null
+  },{premises:basis});
+  return d.value;
+}
+
+function validControl(command,input){
+  record(command,command.d===6?['d','p']:['d']);
+  if(!input.menu.includes(command.d)||command.d===6&&(!Array.isArray(command.p)||
+    command.p.length!==2||!command.p.every(Number.isSafeInteger)||
+    input.frame[command.p[1]]?.[command.p[0]]==null))throw Error('Unavailable operation');
+}
+function reject(causes,limits,fallback){
+  if(limits||causes.some(t=>t.cut))return 'capacity';
+  return causes[0]?.cause??causes[0]?.reason??fallback;
+}
+
+export function decisionCycle(settings,project,capture){
+  const options=parameters(settings);
+  let scope=0,clock=0,budget,state,previous,expected,cache,turn,last;
+  function boundary(change){
+    if(turn?.command)throw Error('Missing result');
+    if(!change||!budget){budget=initialEffort();scope++}
+    clock=0;
+    state=previous=turn=expected=undefined;
+    cache={};
+  }
+  function begin(input){
+    const usage=Object.fromEntries(aspects.map(t=>[t,0]));
+    const timed=(key,fn)=>{
+      const t=performance.now();
+      try{return fn()}finally{usage[key]+=performance.now()-t}
+    };
+    const cost=measure(budget,options);
+    const before={...budget};
+    if(expected&&(expected.remaining!==input.remaining||expected.hash!==screen([input.frame,input.menu]))){
+      previous=state=undefined;cache={};
+    }
+    if(!state)state=timed('perception',()=>recognize(input.frame,input.menu,cost,options,
+      capture&&((key,x)=>capture(cache,key,x))));
+    const facts=timed('perception',()=>publish(state,options));
+    const a=timed('intention',()=>agenda(input,facts,{tick:clock,episode:scope,without:options.without}));
+    const {book,unknown}=a;
+    const requests=a.requests.map(r=>resolve(book,r)).filter(Boolean);
+    const built=timed('projection',()=>project(requests,{
+      menu:input.menu,remaining:input.remaining,cost,previous,memo:cache
+    },state));
+    const {offers,attempts,refusals,eligible}=built;
+    if(options.reverseOptions)offers.reverse();
+    const decision=timed('comparison',()=>compare({
+      requests,offers,input,cost,previous,policy:options.policy
+    }));
+    const selected=offers[decision.chosen];
+    let lack=decision.lack;
+    if(!offers.length)lack=reject([...unknown,...refusals],cost.report().cuts,lack);
+    // The sole emission boundary. Forecast before accepting the choice.
+    let command=selected?.steps[0],receipts=[];
+    if(command){
+      validControl(command,input);
+      receipts=timed('verification',()=>predict(state,command,cost));
+      const source=requests.find(t=>t.ref===selected.ref)?.relation.relation;
+      const support=receipts.find(t=>t.key===source);
+      if(!support)lack='no-testable-effect';
+      if(support?.test&&(!budget.probes||source==='contact'&&!budget.investigations&&!cache.invested))
+        lack='measurement-limit';
+      if(lack)command=undefined;
+    }
+    const forecasts=receipts.map(t=>t.view);
+    const proof=timed('record',()=>{
+      evidence(book,requests,offers,decision,command,lack,forecasts);
+      return immutable(copy({
+        scope,at:clock,remaining:input.remaining,inputs:facts.map(x=>x.relation),missing:state.missing,
+        unknown,requests:demands(book,requests),eligible,plans:offers.length,
+        candidates:offers.map((p,i)=>({index:i,first:p.steps[0],under:p.scope,span:p.shared??p.earliest,
+          length:p.steps.length,measure:p.info,continued:!!p.revalidated})),
+        attempts,refusals,decision,command,lack,forecasts,project:selected,cost:cost.report()
+      }));
+    });
+    const choice=command?{command:copy(command),proof,terminal:!!selected.terminal}:undefined;
+    return {input,book,proof,before,cost,timed,usage,receipts,choice,selected};
+  }
+  function consider(value){
+    const input=publicInput(value);
+    if(turn){
+      if(turn.command||!same(turn.input,input))throw Error('Unsettled choice');
+      return copy(turn.choice);
+    }
+    turn=begin(input);last=turn;
+    return copy(turn.choice);
+  }
+  function commit({command}){
+    if(!turn||turn.command)throw Error('Missing or repeated dispatch');
+    validControl(command,turn.input);
+    const {choice,cost,timed}=turn;
+    const aligned=same(command,choice?.command);
+    turn.command=copy(command);turn.aligned=aligned;
+    if(!aligned)turn.receipts=timed('verification',()=>predict(state,command,cost));
+    const investigate=turn.receipts.some(t=>t.test);
+    if(investigate){
+      const open=turn.receipts.some(t=>t.test&&t.key==='contact')&&!cache.invested;
+      if(!budget.probes||open&&!budget.investigations)turn.receipts=[];
+      else{
+        budget.probes--;
+        if(open){budget.investigations--;cache.invested=true}
+      }
+    }
+    turn.applied={actual:copy(command),aligned,forecasts:turn.receipts.map(t=>copy(t.view)),cost:cost.report()};
+    return copy(turn.applied);
+  }
+  function receive(response){
+    if(!turn?.command)throw Error('Unpaired response');
+    const {credit}=response;
+    if(typeof credit!=='boolean')throw Error('Missing credit');
+    record(response,credit?['credit']:['credit','frame','menu']);
+    const {book,command,applied,timed,cost,aligned,input,selected}=turn;
+    const reads=timed('revision',()=>revise(state,turn.receipts,response,cost));
+    const observed=reads.some(t=>t.status==='confirmed');
+    const denied=reads.some(t=>t.status==='contradicted');
+    if(!credit){
+      expected={hash:screen([response.frame,response.menu]),remaining:input.remaining-1};
+    }
+    previous=aligned&&observed&&!denied&&!credit&&selected.steps.length>1?
+      {steps:selected.steps.slice(1),legs:selected.legs?.slice(1)}:undefined;
+    const review={credit,reads,continued:!!previous,actual:command};
+    timed('record',()=>{
+      const next=book.put('observation','after',{phase:'after',image:credit?null:response.frame,
+        menu:credit?[]:response.menu,remaining:input.remaining-1,event:credit?'credit':'observation',
+        origin:'public-return'},{status:'observed',sources:['return/'+scope+'/'+clock]});
+      book.put('feedback','result',{actual:command,forecast:applied.forecasts,
+        measurement:next.id,comparison:JSON.parse(JSON.stringify(reads)),
+        revision:reads.flatMap(t=>t.revision?[t.revision]:[]),affordable:input.remaining>1
+      },{premises:['screen',next.id],status:'observed'});
+      // The event and its receipt survive a failed projection.
+      if(denied&&aligned)book.retract('project/'+turn.proof.decision.chosen,'effective-action-refuted');
+    });
+    const out={...review,cost:cost.report()};
+    turn.review=out;
+    last=turn;turn=undefined;clock++;
+    return copy(out);
+  }
+  // One-way examiner access. These copies cannot participate in a choice.
+  const trace=()=>last&&copy({proof:last.proof,applied:last.applied,review:last.review,usage:last.usage,before:last.before});
+  const snapshot=()=>last?.book.snapshot({all:true});
+  boundary();
+  return Object.freeze({consider,commit,receive,boundary,trace,snapshot});
+}

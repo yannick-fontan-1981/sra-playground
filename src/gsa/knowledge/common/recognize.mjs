@@ -20,7 +20,7 @@ function codes(){
 // Keep both senses even in the presence of some common solutions.
 // Collapse only identical terminal assignments in the same sense.
 // A type, rather than an individual, occupies each destination.
-function images(scene,e,cost,_options,d){
+function images(scene,e,cost,options,d){
   const p=e.problem;
   if(!cost.assess(0,scene.objects.length*p.groups.length*4))return;
   const anchor=emphasis(scene,e);
@@ -28,9 +28,11 @@ function images(scene,e,cost,_options,d){
   const linked=p.supply.some(t=>t.reference!=null)||p.groups.some(g=>g.body.some(t=>t.reference!=null));
   const code=codes(),types=e.members.map(t=>code(t.kind)),targets=[];
   const orders=[p,opposite(e,d)];
+  const opaque=options.exportAssignments?{lists:[],backward:orders[1]}:undefined;
   for(const [i,layout] of orders.entries()){
     const res=sequences(layout,cost,linked,{});
     if(!res)return;
+    if(opaque)opaque.lists.push(res.solutions);
     if(!cost.assess(0,res.solutions.length*e.members.length))return;
     for(const t of res.solutions){
       const contents=Array(types.length);
@@ -42,12 +44,13 @@ function images(scene,e,cost,_options,d){
   if(!cost.assess(1,scene.all.length*(e.sample.length+e.members.length+e.holes.length)))return;
   const read=distinct(targets);
   const pending=read.some(t=>t.sense!==read[0].sense);
-  return {e,types,targets:read,indicators:pending?gauges(scene,e,d):[],reading:{status:pending?'pending':'deduced'}};
+  return {e,types,...opaque&&{opaque},targets:read,indicators:pending?gauges(scene,e,d):[],reading:{status:pending?'pending':'deduced'}};
 }
-function substitution(scene,cost){
-  const result=observeExpressions(scene,cost,{},images);
+function substitution(scene,cost,capture){
+  const result=observeExpressions(scene,cost,{exportAssignments:!!capture},images);
   if(!result.plan)return {lack:result.lack};
   const {e,axis,types,targets,indicators,reading}=result.plan;
+  if(capture)capture('bindings',result.plan.opaque);
   return {value:{e,axis,types,targets,indicators,reading,bindings:[],held:null,response:null}};
 }
 function incidence(scene,cost){
@@ -57,22 +60,25 @@ function incidence(scene,cost){
   discover(state,scene,cost,{});
   return {value:state};
 }
-function repetitions(scene,cost){
+function repetitions(scene,cost,capture){
   if(cost.available<6)return {lack:'branch-limit'};
   const r=inspectFields(scene,cost.budget,cost.q,{capacity:cost.available});
   const bill=(r.considered??0)+(r.guesses??0);
   if(!cost.assess(bill))return {lack:'branch-limit'};
   if(r.lack)return {lack:r.lack};
+  // Only O keeps the opaque residual order for its plan supplier.
+  // K receives target relations without the priorities or discrepancies.
+  if(capture)capture('edits',r.alternatives);
   const alternatives=distinct(r.alternatives.map(t=>t.target));
   return {value:{field:r.field,alternatives,scopes:['contact','same-reading','global','unchanged']}};
 }
 const sensors=Object.freeze({contact:incidence,exchange:substitution,match:repetitions});
-export function recognize(frame,menu,cost,{reverseSensors=false}={}){
+export function recognize(frame,menu,cost,{reverseSensors=false}={},capture){
   const scene=scan(frame),missing={},available=new Map();
   if(!menu.includes(6))return {scene,available,missing:{address:'no-public-address'}};
   const fields=Object.entries(sensors);
   for(const [k,read] of reverseSensors?fields.toReversed():fields){
-    const {value,lack}=read(scene,cost);
+    const {value,lack}=read(scene,cost,capture);
     if(value)available.set(k,value);
     else missing[k]=lack;
   }
