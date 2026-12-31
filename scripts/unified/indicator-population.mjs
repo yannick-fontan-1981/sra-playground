@@ -9,7 +9,7 @@ export const families=['neighbor','rays','controls','leap'];
 export const block=16;
 const count=n=>Array.from({length:n},(_,i)=>i);
 const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
-function random(seed){
+export function random(seed){
   let tick=0;
   const pick=n=>{
     assert(n>0);
