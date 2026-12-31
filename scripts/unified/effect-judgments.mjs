@@ -121,7 +121,8 @@ export function check(output){
     const again=episode(prior.data[i]);
     for(const [j,s]of again.events.entries())
       for(const k of keys)s.trials[k].us=r.events[j].trials[k].us;
-    assert.deepEqual(r,again);
+    // Compare the actual wire format. An absent scope has no JSON property.
+    assert.deepEqual(r,JSON.parse(JSON.stringify(again)));
   }
   return summary;
 }
