@@ -20543,3 +20543,19 @@ Onze conditions en départ libre sur les 30 cas B. Comparer à la lecture tardiv
 ### U704a · Quel renseignement est nécessaire après le retour ?
 
 [Contrôles](../../scripts/unified/retry-study.mjs). Garder la même justification et le même tarif de retour, modifier seulement ce qui est utilisable ensuite. Répéter la lecture retardée à neuf ou depuis son ancien état, refuser le premier geste antérieur, activer systématiquement la précaution d’ouverture ou la précaution avec visite des marques sans appariement. Ces variantes écartent le type de leçon et la suite anticipée. Les comparer à la conservation ciblée et au direct, sur B, en contrôlant que les choix précédant la première restitution concordent. La question porte sur la réutilisation de la leçon et non sur la décision initiale de payer le retour. 28 tests. Commandes U703a avec `retry-study.mjs`.
+
+### U704b · L’essai de reprise ne départage pas la leçon précise et le changement systématique
+
+[Gel](https://github.com/yannick-fontan-1981/sra-playground/commit/54f34b341d89ff57a06b49e79ee5a3b6750055bb) · [Parcours et décisions](evidence/U704b-retry.json.gz). 210 parcours libres B et 874 commandes rejouées dont 23 retours. Les trois bras communs retrouvent les 90 empreintes de U703. Pour chacune des sept politiques, les commandes, états publics et projets conditionnels sont identiques jusqu’au premier retour inclus sur les deux départs concernés.
+
+| Après la même reprise | CAVA | ZIPP | Niveaux B | Commandes | Développements |
+|---|---:|---:|---:|---:|---:|
+| Conserver la leçon précise | 2 | 6 | 14 | 165 | 1 332 |
+| Calcul direct | 2 | 6 | 14 | 165 | 1 332 |
+| Oublier, relire l’image | 1 | 0 | 7 | 53 | 513 |
+| Reprendre l’ancien état sans leçon | 1 | 0 | 7 | 53 | 513 |
+| Interdire le premier choix | 1 | 4 | 11 | 108 | 964 |
+| Toujours activer les précautions à la reprise | 2 | 6 | 14 | 165 | 1 332 |
+| Même changement avec visite des marques sans lien | 2 | 6 | 14 | 165 | 1 332 |
+
+Après l’échec, interdire le premier choix remplace (44,52) par (30,52) sur CAVA et ne suffit pas. Sur ZIPP ce retrait suffit pour quatre niveaux. Changer systématiquement de politique reproduit toutes les commandes du traitement complet sur les 30 jeux. La conservation de la leçon explique une différence face à l’oubli. Sa spécificité ne donne aucun bénéfice mesuré face au changement systématique. Le déclenchement du retour repose encore sur la même simulation dans tous les bras. La version complète coûte 3,015 s CPU sur les boucles natives, p95 du lecteur 9,290 ms dont le calcul hors capteurs et recherche a un p95 de 0,903 ms. Le changement systématique coûte 2,316 s, p95 7,186 et 0,662 ms. Un passage. Aucune qualification indépendante. Contrôle par `node scripts/unified/retry-study.mjs docs/unified/evidence/U704b-retry.json.gz active check`.
