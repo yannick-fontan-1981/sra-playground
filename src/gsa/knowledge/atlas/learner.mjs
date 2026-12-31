@@ -6,6 +6,7 @@ import { proposeFrame, competingImages, previewReadings, compareReadings } from 
 import {distinguishSource,anticipateSign,verifySign} from './reflected-agents.mjs';
 import { residuals,rebindSurface } from './surface-revision.mjs';
 import { coalesce } from './predictions.mjs';
+import {recoverOrder} from './order-recovery.mjs';
 import { revalidate } from './commitments.mjs';
 import { scan } from '../../factors/scene.mjs';
 import { commandOf, publicOperation } from '../../factors/role-dynamics.mjs';
@@ -72,6 +73,11 @@ const booleanOptions = [
   'direct',
   'fixedDynamics',
   'revalidate',
+  'recoverOrder',
+  'rejoinOnly',
+  'auditRecovery',
+  'separateReads',
+  'separateOnly',
   'essentialOnly',
   'diverse',
   'bindInquiry',
@@ -406,6 +412,9 @@ export function createLearner(options = {}) {
   )
     throw Error('Invalid model control');
   const config = { withdraw, limit };
+  if (settings.separateOnly&&!settings.separateReads||settings.rejoinOnly&&settings.separateReads||
+      (settings.separateReads||settings.rejoinOnly||settings.auditRecovery)&&!settings.recoverOrder||
+      settings.recoverOrder&&!settings.revalidate)throw Error('Missing continuity premise');
   if (settings.keepUntilConflict && settings.revalidate) throw Error('Incompatible continuity controls');
   if (settings.essentialOnly && !settings.revalidate) throw Error('Missing revalidation');
   if (settings.revalidate && without.length)
@@ -910,6 +919,7 @@ export function createLearner(options = {}) {
       ...(sign&&{sign}),
       ...(beliefs.price&&{price:beliefs.price}),
       ...(beliefs.commitment&&{commitment:beliefs.commitment}),
+      ...(plan.recovery&&{recovery:plan.recovery}),
       ...(beliefs.retained&&{retention:beliefs.retained.proof}),
       laws: m.live.map((row, i) => row.map((r) => m.candidates[i].indexOf(r))),
       priorChanges: trail.slice(-3),
@@ -1290,7 +1300,15 @@ export function createLearner(options = {}) {
     const unchecked = settings.keepUntilConflict && !result.scope && plan?.intent === 'complete';
     const accepted = relevant && (!changed || result.recheck?.keep === true || unchecked);
     const progress = !!accepted && (expected.preview.shared || retained);
-    if (progress) {
+    const recovery = settings.recoverOrder&&!aligned&&result.explained&&!changed&&!result.scope&&
+      result.status!=='reopened'&&plan&&measured('search',()=>recoverOrder(
+        m,start,plan,op,budget,ledger,settings,limit-(clock.accessBranches??0)));
+    if(recovery?.proof)result.recovery=recovery.proof;
+    if(recovery?.renewed){
+      plan=recovery.renewed;
+      resume=false;
+    }else if (progress) {
+      if(plan.recovery)delete plan.recovery;
       plan.path.shift();
       plan.footprint?.shift();
       plan.foreseen?.shift();

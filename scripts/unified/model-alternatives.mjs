@@ -115,7 +115,8 @@ async function collect(row,seed,options){
 // The examiner fixes all commands of a completed projection before
 // replaying any of them. A loss of control, a credit or the finite end of
 // that projection ends the branch. There is no course correction.
-async function branch(d,row,steps,trial){
+export async function branch(d,row,steps,trial){
+  assert(row&&cohort.includes(row.code)&&row.answered?.length===steps.length);
   const {at,prior,level}=trial;
   let b=await d.send({type:'load',code:row.code,level:1});
   for(let j=0;j<at-1;j++){
