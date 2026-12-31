@@ -185,3 +185,14 @@ test('A feasible but uncredited destination no longer breaks an evidenced contin
     assert.equal(r.records[1].counts.complete,3);
   }
 });
+
+test('No credited ongoing plan encounters a different command in the intact forty',()=>{
+  const {runs:[prior,current],pairs}=read('docs/unified/evidence/U630h-advice.json.gz');
+  assert.equal(pairs[0].changes.length,0);
+  assert.deepEqual([current.won,current.gestures,current.counts.selected],[270,7144,0]);
+  assert.deepEqual(prior.records.map(t=>t.hash),current.records.map(t=>t.hash));
+  assert.equal(current.inheritance.forecastCredit,5);
+  const relevant=current.records.flatMap(t=>t.reviews).filter(t=>t.comparison.earlier&&t.comparison.continued);
+  assert(relevant.length>0);
+  assert.equal(relevant.filter(t=>t.proposed?.d!==t.incumbent?.d).length,0);
+});

@@ -18677,3 +18677,20 @@ Les conditions observation, intervention conditionnelle et abandon du contrôle 
 Six désaccords opposent un projet de préparation d'enquête à une proposition d'achèvement. Tester si l'enquête reste nécessaire **pour la suite**. L'absence de distinction au premier geste ne tranche pas cette question. Le temps maximal observé pour la seule consultation active est de 2,36 ms sur ce passage, hors perception et recherche des deux lecteurs. Aucune promotion.
 
 Reproduire avec `node scripts/unified/knowledge-exchange.mjs <lot.json.gz> <copie-AC9c>` puis `node scripts/unified/knowledge-exchange.mjs <rapport.json.gz> merge <lot.json.gz>`. Même copie propre à `05b392677` que pour U629a. La fusion vérifie les dix départs et chacune des empreintes de rejeu.
+
+<a id="suites-u632"></a>
+### U630h et U632a · Quand les deux plans prévoient-ils vraiment le même but ?
+
+**Contrôle du pilote complet.** [U630h](evidence/U630h-advice.json.gz) vérifie les 7 144 gestes des quarante départs de développement, tous identiques à U614g. Cinq prévisions après transmission aboutissent. Aucun conflit de commande pendant la progression vérifiée d'une suite héritée. Le bénéfice observé sur le retrait U630f ne se retrouve donc pas dans le pilote complet.
+
+**Simuler avant d'accepter.** [U632a](evidence/U632a-courses.json.gz) utilise la seule sortie supplémentaire du [lecteur AC](https://github.com/yannick-fontan-1981/sra-playground/blob/00880169764c15387d6be7b65f6103d2283ab306/docs/knowledge/atlas/trajectoire.md). Les dix empreintes d'AC9c isolé sont retrouvées sur 1 429 commandes. Les deux lecteurs forment ensuite leurs propositions en parallèle sur la même observation publique. GSA rejoue les deux projets dans le modèle historique. Si les hypothèses d'un participant prévoient des états différents, chaque branche conserve jusqu'au bout les seules lois qui l'ont rendue possible. Un acteur sélectionné plus tard est rattaché à son identité par une position publique unique. La sélection le suit à sa position projetée. Les branches indiscernables partagent leur calcul. Une limite de 32 branches et de 2 048 transitions par projet laisse les cas tronqués ouverts.
+
+| Traitement sur les dix départs | Niveaux | Gestes | Désaccords | Interventions sur désaccord | Transitions supplémentaires |
+|---|---:|---:|---:|---:|---:|
+| Observation | 30/80 | 1 426 | 12 | 0 | 1 505 |
+| Priorité à une suite plus courte ou plus sûre qui atteint le but sous toutes les hypothèses conservées | 30/80 | 1 426 | 12 | 0 | 1 505 |
+| Priorité au seul achèvement annoncé face à l'enquête | 30/80 | 1 421 | 10 | 4 | 1 489 |
+
+Sur les douze conflits de départ, les trajectoires proposées par AC manquent onze fois la condition terminale du lecteur historique **selon son modèle**. Une autre est coupée avant conclusion. Il s'agit de projections et elles ne prouvent aucune impossibilité réelle. Cinq trajectoires historiques sont jugées suffisantes, six sont des approches d'enquête, la dernière dépend des lois choisies. Accepter l'annonce d'achèvement sur les enquêtes économise cinq gestes sur SS03 sans franchir de niveau supplémentaire. Maximum 1 128 transitions supplémentaires sur un désaccord, pic de consultation 3,69 ms dans la condition active. Aucune victoire supplémentaire. Vérifier ensuite si une différence de loi ou d'interprétation de l'objectif suffit à expliquer la divergence.
+
+**Rejeu de 5 702 commandes.** Avec une copie propre de la branche AC à `008801697`, appeler `node scripts/unified/knowledge-courses.mjs identites.json.gz <copie-AC> identity`, puis `node scripts/unified/knowledge-courses.mjs comparaison.json.gz <copie-AC> compare`, et enfin `node scripts/unified/knowledge-courses.mjs rapport.json.gz merge identites.json.gz comparaison.json.gz`. Le pilote de référence et les exclusions restent intacts.
