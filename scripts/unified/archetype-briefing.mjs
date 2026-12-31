@@ -18,7 +18,8 @@ const fmt=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:1});
 const fraction=(n,d)=>d?fmt(n)+' / '+fmt(d)+' · '+fmt(n*100/d)+' %':'—';
 const tr=(cells,active=false)=>'<tr'+(active?' class="strong"':'')+'>'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
 const meter=(name,n,d,legend)=>'<div class="measure"><div class="label">'+html(name)+'</div><b>'+fmt(n)+'<span> / '+fmt(d)+'</span></b><div class="track" aria-hidden="true"><i style="width:'+100*n/d+'%"></i></div><small>'+html(legend)+'</small></div>';
-const names={U587w:'Témoin',U587x:'Transport',U587y:'Reprise',U587z:'Transport et reprise',U591z:'Obligations',U592z:'Affectations',U593z:'Signes distincts',U594z:'Observation',U596z:'Effet recherché',U599z:'Révision locale',U607z:'Révision par opération',U610z:'Suivi des réflecteurs',U612z:'Suppléance à la demande',U614z:'Reprise et préconditions',U623z:'Arrangements proposés',U624z:'Précédence vérifiée',U626z:'Mémoire des mouvements',U630z:'Destination et faisabilité',U638z:'Destinations de surface',U640z:'Trajets réévalués',U641z:'Continuité du modèle',U644z:'Justification des choix'};
+const names={U587w:'Témoin',U587x:'Transport',U587y:'Reprise',U587z:'Transport et reprise',U591z:'Obligations',U592z:'Affectations',U593z:'Signes distincts',U594z:'Observation',U596z:'Effet recherché',U599z:'Révision locale',U607z:'Révision par opération',U610z:'Suivi des réflecteurs',U612z:'Suppléance à la demande',U614z:'Reprise et préconditions',U623z:'Arrangements proposés',U624z:'Précédence vérifiée',U626z:'Mémoire des mouvements',U630z:'Destination et faisabilité',U638z:'Destinations de surface',U640z:'Trajets réévalués',U641z:'Continuité du modèle',U644z:'Justification des choix',
+  U667z:'Construction des moyens',U671z:'Régions et préconditions',U676z:'Comparaison des trajets'};
 const choices={base:'Témoin',local:'Rôles indépendants',joint:'Rôles exclusifs',wait:'Attente initiale',retainedLocal:'Mémoire et rôles indépendants',retainedWait:'Mémoire et attente',retained:'Mémoire, exclusivité et initiative'};
 
 export function currentTags(){
@@ -86,7 +87,12 @@ export function briefing(tags=currentTags()){
     fmt(n.actions),fmt(n.developed),v?proof(id+'d-projects.json.gz',v.won+'/800'):'À vérifier'
   ],i===model.lines.length-1)).join('');
   const values={
-    progression:html(recent.intro),controls:html(recent.controls),models:rowsOfModels,
+    progression:html(recent.intro),models:rowsOfModels,
+    pilotcomparisons:[
+      ...model.pilots.map((r,i)=>({...r,id:i?'U644l':'U644k',mode:i?'privation de référence':'pilote intact de référence'})),
+      ...model.checks
+    ].map(({id,mode,won,commands})=>tr([proof(id+'-model.json.gz',id),
+      html(mode),fmt(won)+'/80',fmt(commands)],false)).join(''),
     analysis:html(a.r.modelAdvice?
       'Dans le pilote partagé '+a.tag+', '+fmt(a.r.modelAdvice.absent)+' occasions sans lecture du modèle sur '+
       fmt(a.r.modelAdvice.observations)+', '+fmt(a.r.modelAdvice.limited)+' limitées par les ressources, '+

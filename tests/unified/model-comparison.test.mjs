@@ -258,3 +258,15 @@ test('U676 separates successful substitutions, mere comparison and the independe
   const change=pair('f','h').changes.find(t=>t.code==='SS03');
   assert.deepEqual([change.first,change.delta],[332,-1]);
 });
+
+test('U680 keeps the inputs and native commands fixed when no arbitration right is granted',()=>{
+  const x=archive('U680v');
+  assert.equal(x.source,'7ec6258d201da6d21cf87d339535771c19572e1c');
+  assert.deepEqual(x.runs.map(t=>[t.won,t.gestures]),[[80,4231],[80,4231]]);
+  const [p]=x.pairs;
+  assert.deepEqual([p.changes,p.decisions,p.questions,p.physical],[[],[],[],[]]);
+  const c=x.runs[1].counts;
+  assert.deepEqual([c.observations,c.absent,c.limited,c.open,c.offers,c.issued,c.received],[4231,5,2221,439,1393,0,4231]);
+  assert.equal(c.expansions,1729929);
+  assert.equal(c.transitions,11782597);
+});

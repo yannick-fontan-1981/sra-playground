@@ -55,4 +55,10 @@ test('The isolated reader uses the archived comparisons, separate from the pilot
   assert.deepEqual(r.views.changes,[['SS10',1],['SS10',1],['SS10',1]]);
   const html=briefing();
   assert(html.includes(r.id)&&html.includes(r.label));
+  const block=html.split('aria-label="Mesures du pilote sur les dix jeux de développement"')[1].split('</table>')[0];
+  assert.equal(block.split('<tr').length-1,1+pilots.length+checks.length);
+  for(const row of checks)assert(block.includes(row.id)&&block.includes(row.mode));
+  assert(block.includes('U676k-model.json.gz')&&block.includes('79/80'));
+  assert.equal(html.split('Sur les neuf jeux de contrôle').length-1,1);
+  assert(!block.includes('neuf jeux'));
 });
