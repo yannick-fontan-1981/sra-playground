@@ -1,0 +1,158 @@
+// Public U617 learner. The substrate, the possible controller and
+// the relation required for completion are three different claims.
+import {scan,contains} from '../../factors/scene.mjs';
+import {measure,timed} from './address-effort.mjs';
+import {exploreSpace} from './address-space.mjs';
+import {begin,choose,residual} from './address-intent.mjs';
+import {bindEffect,checkEffect} from './effect-locations.mjs';
+import {initialEffort} from './projects.mjs';
+
+function identify(field,p){
+  if(!p)return -1;
+  return field.points.findIndex(t=>contains(t.bbox,p));
+}
+function project(state,scene,target,cost){
+  if(!state||target<0||state.where===target)return;
+  const {field,tracks}=state;
+  const p=field.points[target].p;
+  const claims=[];
+  for(const t of tracks){
+    const rule={role:t.role,last:t.anchor,type:'arrival',d:6,offset:t.offset};
+    const h=bindEffect(scene,{d:6,p},rule,cost.q,cost,{openCue:true});
+    if(h)claims.push({id:t.id,h});
+  }
+  if(!claims.length||!cost.open())return;
+  const origin=field.points[state.where].p;
+  return {target,p,origin,claims,alternatives:['stationary','reconfiguration'],
+    trace:state.signature?.length?{survives:state.signature,from:origin,to:p}:undefined};
+}
+
+function settle(state,claims,s,n,cost){
+  const values=claims.map(({id,h})=>{
+    const v=checkEffect(h,s,n);
+    const stationary=n.kinds.get(h.instance.kind)?.some(t=>t.signature===h.instance.signature)??false;
+    return {id,...v,stationary};
+  });
+  if(!cost.assess(1,values.length))return {values,lack:'review-budget'};
+  // Test a fixed conjunction. Absence of a stable image would not
+  // entitle us to fill in any of these three observations.
+  const rows=values.map(v=>[Number(v.pixels),Number(v.released),Number(v.arrival)]);
+  const first=cost.q?cost.q.ask('evidence.counterexample',{
+    'evidence.forecasts':rows,'evidence.return':[1,1,1],'evidence.measured':[0,1,2]
+  },'carrier-identification').value:rows.map(r=>r.indexOf(0));
+  if(!first)return {values,lack:'no-identity-test'};
+  const matches=new Set();
+  for(const [i,j]of first.entries()){
+    if(j<0)matches.add(values[i].id);
+    else values[i].failed=['material','release','arrival'][j];
+  }
+  const retained=state.tracks.filter(t=>matches.has(t.id));
+  return {values,retained,displaced:retained.length>0};
+}
+
+function revise(state,s,n,proposal,receipt,cost,options){
+  if(!state)return {measured:false};
+  state.tail=undefined;
+  if(!receipt)return {measured:false,lack:'unbound-operation'};
+  const {where,field}=state,{target,claims}=receipt;
+  const {values,retained,displaced,lack}=settle(state,claims,s,n,cost);
+  if(lack)return {measured:false,lack,values};
+  const observation={measured:true,values,displaced,from:where,to:target};
+  if(!displaced){
+    // A local refusal is narrower than a denial of a law.
+    const held=values.some(v=>v.stationary);
+    if(!held)return {...observation,lack:'lost-carrier'};
+    if(!state.forbidden.has(where))state.forbidden.set(where,new Set());
+    state.forbidden.get(where).add(target);
+    return {...observation,denied:[where,target]};
+  }
+  const plan=proposal?.plan;
+  state.links++;
+  state.spent.add(where);
+  state.visited.add(target);
+  state.where=target;
+  state.tracks=retained.map(t=>{
+    const {h}=claims.find(v=>v.id===t.id);
+    return {...t,anchor:h.destination};
+  });
+  const trail=options.noResidue?{lack:'withheld'}:residual(state,n,cost);
+  if(plan&&plan[0]===target&&plan.length>1){
+    state.tail={route:plan.slice(1),goal:field.goals[0],cover:!!proposal.cover};
+  }
+  return {...observation,retained:retained.map(t=>t.id),trail,scope:state.scope};
+}
+
+export function createAddressReader(options={}){
+  let step,state,phase,scene,proposal,receipt,cost,reason,budget,investment;
+  const operation=(k,f)=>timed(options,k,f);
+  const sense=frame=>operation('sensors',()=>scan(frame));
+  function boundary(change){
+    if(!change?.host||!budget)budget=initialEffort();
+    step=0;state=phase=scene=proposal=receipt=cost=reason=investment=undefined;
+  }
+  boundary();
+  function consider({frame,menu,remaining}){
+    if(phase)throw Error('Unsettled decision');
+    phase='consider';step++;
+    cost=measure(budget,options);
+    const log={at:step,remaining};
+    function stop(lack){options.trace?.({...log,lack,cost:cost.report()})}
+    if(reason)return stop(reason);
+    if(!menu.includes(6))return stop('no-address-command');
+    scene=sense(frame);
+    if(!state){
+      const r=operation('sensors',()=>exploreSpace(scene,cost,options));
+      log.readings=r.views;
+      if(!r.field){
+        reason=r.lack;
+        return stop(reason);
+      }
+      state=begin(r.field);
+      log.field={points:r.field.points.map(t=>t.p),edges:r.field.edges.map(a=>a.filter(e=>!e.barrier).map(e=>e.to)),
+        start:r.field.start,goals:r.field.goals,condition:r.field.condition};
+    }
+    const h=state.field;
+    log.given={relation:h.law,receptor:h.goals,where:state.where,tracks:state.tracks,
+      confirmedMovements:state.links,signature:state.signature};
+    proposal=operation('search',()=>choose(state,scene,remaining,cost,options));
+    log.assessment=proposal.trace;
+    if(!proposal.plan)return stop(proposal.lack);
+    const target=proposal.plan[0];
+    receipt=operation('projection',()=>project(state,scene,target,cost));
+    if(!receipt)return stop('no-prevision');
+    if(!state.links){
+      if(!budget.probes||!budget.investigations&&!investment||remaining<2){
+        receipt=undefined;
+        return stop('no-experiment-budget');
+      }
+      if(!investment){investment=true;budget.investigations--}
+      budget.probes--;
+    }
+    const command={d:6,p:h.points[target].p};
+    const proof={...log,command,reason:proposal.reason,path:proposal.plan,forecast:receipt,cost:cost.report()};
+    options.trace?.(proof);
+    return {command,proof};
+  }
+  function commit({command}){
+    if(phase!=='consider')throw Error('Missing decision');
+    phase='commit';
+    const target=state?identify(state.field,command.p):-1;
+    if(!receipt||target!==receipt.target){
+      receipt=operation('projection',()=>state&&scene?project(state,scene,target,cost):undefined);
+    }
+    return {step,command,receipt,cost:cost.report()};
+  }
+  function receive({frame,credit}){
+    if(phase!=='commit')throw Error('Expected public command');
+    let review={measured:false,credit};
+    if(!credit&&state&&scene&&!reason){
+      const next=sense(frame);
+      review=operation('revision',()=>revise(state,scene,next,proposal,receipt,cost,options));
+      if(review.lack)reason=review.lack;
+    }
+    const report={...review,cost:cost.report()};
+    phase=scene=proposal=receipt=cost=undefined;
+    return report;
+  }
+  return {boundary,consider,commit,receive};
+}
