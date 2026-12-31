@@ -208,3 +208,20 @@ test('U671 eight intact arms issue the same commands even as proposals change',(
   assert.deepEqual([c.absent,c.limited,c.offers,c.agreements,c.protected,c.revised],[5,2363,1384,1220,164,26]);
   assert.equal(c.agreements+c.protected,c.offers);
 });
+
+test('U671 resolves more questions but does not change the masked trajectory',()=>{
+  const v=read('docs/unified/evidence/U671z-verdict.json'),m=v.modelAdvice;
+  const earlier=read('docs/unified/evidence/U667z-verdict.json');
+  assert.equal(v.source,archive('U671t').source);
+  assert.equal(v.policy,'counted-factoredmodelregionbound');
+  assert.equal(v.baseline.key,'U447z');
+  assert.deepEqual([v.examined,v.totals.finished,v.totals.won,v.totals.gestures],[138,62,455,16476]);
+  assert.deepEqual([v.baseline.unchanged,v.baseline.gains,v.baseline.losses],[138,0,0]);
+  assert(v.replay.length&&v.baseline.accepted);
+  assert.equal(v.trajectory,earlier.trajectory);
+  assert.equal(v.qualification.eligible.length,0);
+  assert.deepEqual([m.observations,m.absent,m.limited,m.offers,m.agreements,m.protected,m.displaced],
+    [16477,8114,5779,1762,1432,328,2]);
+  assert(m.expansions>earlier.modelAdvice.expansions&&m.checks>earlier.modelAdvice.checks);
+  verifyAdvice(m,v.totals.gestures,v.totals.won);
+});
