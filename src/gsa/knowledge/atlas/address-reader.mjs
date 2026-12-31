@@ -143,7 +143,7 @@ export function createAddressReader(initial={}){
     }
     const h=state.field;
     log.given={relation:h.law,receptor:h.goals,where:state.where,tracks:state.tracks,
-      confirmedMovements:state.links,signature:state.signature};
+      confirmedMovements:state.links,signature:state.signature,...h.dual&&{dual:h.dual}};
     proposal=operation('search',()=>choose(state,scene,remaining,cost,options));
     if(options.trackDischarge&&proposal.plan){
       const paid=discharge(state,proposal,cost);

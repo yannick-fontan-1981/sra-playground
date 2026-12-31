@@ -11,6 +11,7 @@ import {readRelation} from './indicator-memory.mjs';
 
 const image=(frame,menu)=>JSON.stringify([frame,menu]);
 const brief=({field,remote,rivals,where})=>({law:field.law,remote:!!remote,actor:where,
+  ...field.dual&&{dual:field.dual},
   requires:rivals.map(t=>t.parts),receiver:field.goals[0],points:field.points.map(t=>t.p)});
 
 function witness(s,scene,at,cost){

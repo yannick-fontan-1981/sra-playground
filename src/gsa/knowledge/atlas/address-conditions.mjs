@@ -2,6 +2,7 @@
 // receiver. Only a repeated effect measured away from the carrier can
 // support the proposed causal scope.
 import {contains} from '../../factors/scene.mjs';
+import {innerRole} from './address-space.mjs';
 import {complete,fluents,transition} from '../../factors/completion.mjs';
 import {conditions,visibleClaim,anticipate,measureClaim} from './episode-conditions.mjs';
 
@@ -17,8 +18,15 @@ export function discover(state,s,cost,options){
   const {points,start,goals,base,condition}=state.field;
   if(goals.length!==1)return;
   const goal=goals[0];
-  const context=[base,...points[start].tones,condition.tone];
+  const context=[base,...points[start].tones];
   const roles=points.map(t=>t.tones.filter(token=>options.boundaryInk||present(s,t,token,true)));
+  const cue=condition.tone;
+  const support=options.layers&&!options.noSharedCue&&cue!=null&&!context.includes(cue)&&
+    points[goal].base!==cue&&roles[goal].includes(cue)&&
+    roles.some((ts,i)=>i!==start&&i!==goal&&points[i].base!==cue&&ts.includes(cue))&&
+    innerRole(s,points[goal],cost,cue);
+  if(support)(state.field.dual??=[]).push({role:'signal-on-control',site:goal,support});
+  else context.push(cue);
   const list=conditions({receiver:goal,roles,context},cost,options);
   // Strong simpler comparison. Visit every other decorated site,
   // irrespective of any association with the proposed destination.
