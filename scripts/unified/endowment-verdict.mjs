@@ -18,7 +18,7 @@ function ticks(rows,metric){
   return [.5,.95,1].map(q=>+values[Math.ceil(q*values.length)-1].toFixed(3));
 }
 
-export function validateRuns(runs,versions,source,full=true){
+export function validateRuns(runs,versions,source,full=true,projection=false){
   const list=Array.from(stocks());
   const stock=read('docs/unified/evidence/U690e-protection.json.gz').records.filter(r=>r.v===0);
   const groups=Object.values(Object.groupBy(stock,r=>r.group));
@@ -37,7 +37,10 @@ export function validateRuns(runs,versions,source,full=true){
     assert.deepEqual(run.config,config);
     assert.equal(run.source,source);
     assert.deepEqual(run.receipt,runs.model.receipt);
-    assert(!Object.keys(run.receipt).some(k=>/inventory-reader|protect-schedule/.test(k)));
+    assert(!Object.keys(run.receipt).some(k=>/inventory-reader/.test(k)));
+    const schedule=run.receipt['gsa/knowledge/atlas/protect-schedule.mjs'];
+    if(projection)assert.deepEqual(schedule?.parts,[[1,37],[39,41]]);
+    else assert(!schedule);
     assert.equal(xs.length,list.length);
     assert.deepEqual(run.summary,report(xs));
     const issued=new Map();
