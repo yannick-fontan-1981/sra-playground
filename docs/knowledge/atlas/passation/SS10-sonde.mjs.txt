@@ -1,0 +1,41 @@
+import {RoleDynamics,commandOf} from './src/gsa/factors/role-dynamics.mjs';import{scan}from'./src/gsa/factors/scene.mjs';import{inferSurface}from'./src/gsa/knowledge/atlas/surfaces.mjs';import{compileAtlas}from'./src/gsa/knowledge/atlas/catalogue.mjs';import{account}from'./src/gsa/knowledge/atlas/consult.mjs';import{identify,indexWorld,wins,images,transition}from'./src/gsa/factors/processes.mjs';
+function another(base){
+ const g=base.g;
+ const free=g.conditions.filter(c=>!c.linked.length&&c.plates.length===1).map(c=>g.cells[c.plates[0]]).filter(t=>t.ends.every(x=>x===t.center)&&t.rim===g.floor);
+ if(free.length!==1)return;
+ const candidate=free[0];
+ const actors=g.base.agents.concat([candidate.i]);const tones=g.tones.concat([candidate.center]);const conditions=g.conditions.filter(t=>!t.plates.includes(candidate.i));
+ const rival=indexWorld({...g,tones,conditions,base:{...g.base,agents:actors},signal:undefined});
+ return new RoleDynamics(rival,{separate:true,calibrate:true})
+}
+import{play}from'./scripts/unified/continuous-play.mjs';import{anticipate,absorb}from'./src/gsa/knowledge/atlas/learning.mjs';import {initialEffort} from './src/gsa/knowledge/atlas/projects.mjs';
+const frames=[],commands=[],tests=[],book=compileAtlas();let limit=3;
+function factory(){
+ let m,q,a,pred,budget=initialEffort(),evidence=new Set(),decision;
+ return {
+ consider(input){
+ frames.push(input);if(commands.length>=limit)return;
+ q=account(book);
+ if(!m){
+ const init=inferSurface(scan(input.frame),input.menu,q,f=>f());if(!init)return;
+ m=another(init);if(!m)return;
+ m.g.outcomes=[{participants:['agents'],conditions:[{sources:m.g.sites,op:'all'}]}];
+ a=-m.state.agents.length;
+ }else{
+ const forecasts=input.menu.filter(d=>d>=1&&d<=4).map(d=>{
+ let f=m.forecast(m.state,d);const rows=f.indices.map(i=>identify(f.projections[i].state));const worst=Math.max(...rows.map(x=>rows.filter(y=>x===y).length));
+ return {d,worst}
+ });a=forecasts.sort((a,b)=>a.worst-b.worst)[0].d;
+ }
+ pred=anticipate(m,m.forecast(m.state,a),[]);
+ const command=commandOf(m.g,m.state,a);commands.push(command);return {command,proof:pred.preview}
+ },
+ commit({command}){return pred.preview},
+ receive({frame,credit}){if(credit)return {credit};
+ const v=m.read(scan(frame),commands.at(-1).p?frames.at(-1).frame:undefined);if(!v)return{missing:true};
+ let r=absorb(m,pred,v,q,evidence); tests.push([m.state,r.status,r.refutations,m.live.map((a,i)=>a.map(x=>m.candidates[i].indexOf(x)))]);return r
+ },
+ boundary(){m=null}
+ }
+}
+const r=await play('SS10',{factory,mode:'solo'});console.log(JSON.stringify({frames,commands,tests,cost:r.cost,hash:r.hash,n:r.proof.count}));
