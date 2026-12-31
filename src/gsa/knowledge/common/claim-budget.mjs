@@ -101,7 +101,7 @@ function schedule(v,ids,first,signals,delays,balance,clock){
   const exposure=3*unresolved+(certain?0:priority(firstSignal));
   return {sequence,events,unresolved,exposure,at};
 }
-export function acquireTerms(rs,ctx,memory,settings,book,timing='global'){
+export function acquireTerms(rs,ctx,memory,settings,book,timing='global',compete){
   delete book.next;
   const r=rs[0],v=r.relation,ids=ordered(v,v.open);
   const work=ids.length,need=r.measure;
@@ -149,6 +149,7 @@ export function acquireTerms(rs,ctx,memory,settings,book,timing='global'){
       offers.push(p);
     }
   }
+  if(compete)item.contested=compete(item,v,offers,ctx);
   item.offers=offers.length;
   return stop(offers.length?null:'no-sustainable-order');
 }

@@ -93,7 +93,12 @@ function evaluate(p,requests,plan,policy){
   const risk=lost.map(t=>t.law.assumption);
   const span=p.shared??p.earliest;
   const evidence=p.info.filter(t=>t.in>0&&t.in<shape(p));
-  const valuation=evidence.length?shape(p)-Math.min(...evidence.map(t=>t.in)):0;
+  const earlier=evidence.length?shape(p)-Math.min(...evidence.map(t=>t.in)):0;
+  // The action list can be a single command although the obligation
+  // continues. Use only a prospective difference before its resolution.
+  const m=p.measurement;
+  const valuation=m&&m.after>0&&m.after<m.before&&m.signal!==m.alternative?
+    Math.max(1,earlier):earlier;
   const keep=!!plan?.steps?.length&&same(p.steps[0],plan.steps[0]);
   const interruption=Number(!!plan?.steps?.length&&!keep);
   const switches=Number(p.sideEffects.includes('revisit'));
@@ -158,6 +163,14 @@ export function compare({requests,offers,input,cost,previous,policy='protect'}){
     const control=direct(ordinary.map(t=>t.gains),order);
     if(offers[outcome.index].watch)outcome=ordinary[control[0]];
   }
+  const hasMeasurement=rows.some(t=>offers[t.index].measurement);
+  if(hasMeasurement){
+    if(!cost.assess(0,rows.length*order.length))return {lack:'comparison-unavailable',rows,rejected};
+    const neutral=rows.map(t=>t.gains.map((gain,i)=>
+      i===4&&offers[t.index].measurement?0:gain));
+    const control=direct(neutral,order);
+    if(offers[outcome.index].measurement?.defer)outcome=rows[control[0]];
+  }
   const ties=indices.map(i=>rows[i].index);
   const answer={rows,rejected,order:order.map(i=>labels[i]),ties,
     preferred:top.index,...blocked?{lack:'ambiguous-without-witness'}:{chosen:outcome.index}};
@@ -165,7 +178,7 @@ export function compare({requests,offers,input,cost,previous,policy='protect'}){
     delete other.stamp;
     if(other.index===outcome.index)continue;
     const decisive=order.find(i=>other.gains[i]!==outcome.gains[i]);
-    rejected.push({index:other.index,reason:policy==='unlinked'||offers[other.index].watch?'right-removed':
+    rejected.push({index:other.index,reason:policy==='unlinked'||offers[other.index].watch||offers[other.index].measurement?.defer?'right-removed':
       decisive==null?'stable-tie':labels[decisive]});
   }
   return answer;

@@ -21238,3 +21238,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U746b · Dix-sept reprises, contrôle par une borne simple
 
 [Les deux vues passent de 81 à 93 sur 120](U746-durees.md) sur C déjà exposé. 186/240 présentations, +17 sans perte face à U745e. Exactement les mêmes décisions en supposant un geste par paiement. La portée locale améliore la prévision des délais de 555 à 732 sur 745 sans avantage de score sur cette borne. Deux pertes face au froid sous les deux vues. 13 354 gestes rejoués.
+
+### U747a · Contester une restriction avant le crédit
+
+[Protocole et témoins avant tirage](U747-enquete.md). Le modèle examine une opposition entre une incidence et une restriction héritée. Éprouver une mesure qui conserve la suite dans les deux issues, sa suppression, une mesure risquée et la remontée après redémarrage. Deux scénarios réutilisent les mêmes cibles, bilan des pertes obligatoire. 111 tests, C exclusivement.

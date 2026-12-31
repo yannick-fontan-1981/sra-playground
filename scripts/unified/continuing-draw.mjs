@@ -9,7 +9,7 @@ const roles=['parallel','aligned','echo','equal'];
 export const collections=['pressure','observation','equipment','unseen','composition'];
 const surfaces=['beam','vessel','claw','bracket'];
 const list=(n,fn)=>count(n).map(fn);
-function random(key){
+export function random(key){
   let i=0;
   const take=n=>parseInt(sha([key,i++]).slice(0,10),16)%n;
   const pick=a=>{assert(a.length);return a[take(a.length)]};
@@ -32,7 +32,7 @@ export function convention(sha1,system){
   const [a,b,c]=r.shuffle(roles);
   return {common:[[a,r.bit()],[b,r.bit()]],pivot:[c,r.bit()]};
 }
-function material(surface,o,mode='ordinary',lag){
+export function material(surface,o,mode='ordinary',lag){
   return {...o,surface,deferred:lag??surface==='vessel',mode};
 }
 function rawTraining(key,collection){
@@ -54,7 +54,7 @@ function rawTraining(key,collection){
 // to the image except by painting actual objects. Include unconditioned
 // draws and negative controls so that constructing a contrast never implies
 // that the observed member is necessarily the rewarding one.
-function naturalSet(surface,keys,desired,r){
+export function naturalSet(surface,keys,desired,r){
   return r.pick(count(16).map(bits).filter(t=>{
     const common=keys.common.every(([k,b])=>t[k]===b);
     const hit=t[keys.pivot[0]]===keys.pivot[1];
@@ -100,7 +100,7 @@ function contrast(key,keys,phase,collection,j){
   });
 }
 
-function appearance(key,n,v){
+export function appearance(key,n,v){
   const r=random([key,v]);
   const positions=r.shuffle(count(6)).slice(0,n).map(place=>({
     x:10+21*(place%3),y:11+21*Math.floor(place/3),

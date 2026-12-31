@@ -104,7 +104,7 @@ export async function learn(specs,prior,initial,settings={}){
       batches.push({first,load,check,packet,cost:clock(cpu,t),checks:study.local.map(t=>t.fit.cost),
         seen:study.events,skipped:study.rejected,status:study.local.map(t=>t.status)});
     }
-    return {open,rows,batches,study,summary:statistics(rows),ms:performance.now()-started,
+    return {open,rows,batches,study,settings,summary:statistics(rows),ms:performance.now()-started,
       initial:sha(initial),final:canonicalArchive(packet)};
   });
 }
