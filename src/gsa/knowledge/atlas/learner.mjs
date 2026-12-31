@@ -20,7 +20,7 @@ import { terms, phased } from './turnstile.mjs';
 import { anticipate, absorb } from './learning.mjs';
 import { finance, inquiry, frontier } from './opportunities.mjs';
 import { enableApproach, inaccessible } from './motion-supply.mjs';
-import { supportProblem, recruit } from './supports.mjs';
+import { supportProblem, recruit, resourceDeficit } from './supports.mjs';
 import { combineLayers, proposeLayers, actualLayer, absorbLayers } from './layered-plans.mjs';
 import { AccessWindows } from './access-window.mjs';
 import { updateVisits } from './function-duration.mjs';
@@ -114,6 +114,8 @@ const booleanOptions = [
   'deriveSources',
   'eagerSources',
   'inferNeed',
+  'fromDefect',
+  'warrant',
   'noExchangeMotion',
   'swapPriority',
   'unspecified',
@@ -180,6 +182,8 @@ export function createLearner(options = {}) {
     throw Error('Missing access composition');
   if (settings.examineBindings && !settings.exploreRoles) throw Error('Reclassification needs an alternative');
   if (settings.priceRevision && !settings.exploreRoles) throw Error('A price requires a rival');
+  if (settings.warrant&&!settings.fromDefect)throw Error('Missing source of information need');
+  if (settings.fromDefect&&!settings.inferNeed)throw Error('Missing origin of need');
   if (settings.inferNeed&&settings.supports)throw Error('Redundant source of contact needs');
   if (settings.deriveSources&&(!(settings.supports||settings.inferNeed)||settings.recruit))throw Error('Conflicting origins of access');
   if ((settings.inferNeed||settings.eagerSources||settings.swapPriority||settings.noExchangeMotion||settings.unspecified||settings.oneCapability)
@@ -389,12 +393,23 @@ export function createLearner(options = {}) {
     }
     if (!continuing) {
       if (!settings.noInvestigation) {
-        const query = settings.inferNeed ? inaccessible(m,open) : undefined;
+        // A missing consequence is a reason to investigate. Being able to
+        // build a path concerns the means of that inquiry. Neither implies
+        // the other. Only spend a joint search on an actual open question.
+        const defect=settings.fromDefect&&frontier(open,gap,ledger,true,true);
+        const needsAccess=gap.kind==='conditional'||gap.kind==='combined';
+        const deficit=defect&&settings.warrant&&!needsAccess&&gap.kind!=='connected'&&
+          resourceDeficit(m,gap,ledger);
+        const demand=defect&&(!settings.warrant||needsAccess||deficit)?defect:undefined;
+        if(deficit)beliefs.support=deficit.explanation;
+        const query = settings.inferNeed ?
+          inaccessible(m,settings.fromDefect?(demand?[demand.subject]:[]):open) : undefined;
         const question = query || settings.supports && supportProblem(m, gap, open, ledger);
-        beliefs.frontier = query ? {subject:query.subject,missing:query.explanation.alternatives}
-          : frontier(open, gap, ledger, settings.unlinked || !!question);
+        beliefs.frontier = settings.fromDefect?demand:
+          query ? {subject:query.subject,missing:query.explanation.alternatives}
+            : frontier(open, gap, ledger, settings.unlinked || !!question);
         if (question && beliefs.frontier) {
-          beliefs.support = question.explanation;
+          beliefs.support = deficit ? {...question.explanation,shortage:deficit.explanation} : question.explanation;
           if(settings.deriveSources)
             beliefs.recruit=()=>enableApproach(m,question,beliefs.frontier.subject,ledger,budget,settings);
           if (settings.recruit)

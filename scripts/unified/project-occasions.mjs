@@ -24,7 +24,11 @@ const joint={...act,jointReads:true};
 const frame={...joint,axisBands:true,reverseContact:true};
 const source={...frame,recruit:false,deriveSources:true};
 const induced={...source,supports:false,inferNeed:true};
+const defect={...induced,fromDefect:true};
+const warranted={...defect,warrant:true};
 export const policies={
+  warranted,directWarranted:{...warranted,direct:true},
+  defect,directDefect:{...defect,direct:true},freeNeed:{...induced,unlinked:true},
   T0:{},T1:variants.selective,T2:passive,T3:protect,T4:act,T5:{...act,direct:true},
   noTransfer:deliberation,noBundle:{...act,combineQuestions:false},
   noSchedule:{...act,forgetSchedule:true},noRecovery:{...act,reopenQuestion:false},
@@ -151,6 +155,7 @@ function runCase(code,key,view,output){
     'once',code,key,view,output],{timeout:600000,stdio:['ignore','pipe','inherit']});
 }
 export function catalog(set) {
+  if(set==='needs')return ['SS04','SS07','SS09','SS10'].flatMap(code=>views.map(view=>({code,view})));
   if(set==='support')return views.map(view=>({code:'SS07',view}));
   if(set==='diagrams')return views.map(view=>({code:'DIM6',view}));
   assert(['pair','native','views','rest','extended'].includes(set));

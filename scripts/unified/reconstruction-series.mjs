@@ -1,0 +1,74 @@
+// Summarize registered public arms without changing the underlying driver.
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {digest,read,save} from './harness.mjs';
+import {settings} from './access-baseline.mjs';
+import {play} from './continuous-play.mjs';
+import {createLearner} from '../../src/gsa/knowledge/atlas/learner.mjs';
+import {summarize,verifyComparison} from './project-comparison.mjs';
+import {policies} from './project-occasions.mjs';
+
+export const waves={
+  defect:{
+    prior:'U653',reference:'induced',primary:'warranted',direct:'directWarranted',
+    general:['frame','induced','warranted','directWarranted'],paired:['frame'],
+    special:'needs',series:['frame','induced','freeNeed','defect','warranted','directWarranted']
+  },
+  supply:{
+    prior:'U652',reference:'frame',primary:'induced',direct:'directInduced',
+    special:'support',series:["frame","noSource","source","induced","directInduced","eager","admissible","proximity","noJoint","noTeam","noSwapMotion","singleSource"]
+  }
+};
+
+async function actualObservations(w,a,sequence){
+  const opt={...settings,composeAccess:true,exportAccess:true,functional:true,
+    recoverFunctions:true,publishInquiry:true,groundInquiry:true,...policies[w.primary]};
+  const row=await play(a.code,{view:a.view,mode:'solo',factory:()=>createLearner(opt)});
+  assert.equal(row.hash,a.hash);
+  assert.deepEqual(row.steps,sequence);
+  const samples=[];
+  for(const [i,d] of row.decisions.entries()){
+    const p=d.before.candidate.proof,t=d.replyA;
+    if(t.prior===t.left&&!t.revision&&!t.revised&&!t.revealed&&!t.scope&&!d.credit)continue;
+    const prior={state:i?sequence[i-1].after:row.opening,forecast:p.evidence?.alternatives,
+      proposed:d.before.candidate.command,turn:p.at,role:p.role,laws:p.laws,plan:p.project.intent};
+    const {calculations,cost,accessReview,...result}=t;
+    samples.push({i:i+1,prior,seal:digest(prior),result});
+  }
+  return {code:a.code,view:a.view,hash:a.hash,proof:row.proof,samples};
+}
+
+export async function records(wave,root,set,earlier){
+  const w=waves[wave];
+  assert(w&&['native','extended',w.special].includes(set));
+  const keys=set===w.special?w.series:w.general??[w.reference,w.primary,w.direct];
+  const defs=Object.fromEntries(keys.map(k=>[k,{root:earlier&&['frame','induced'].includes(k)?earlier:root}]));
+  const report=summarize(wave,set,defs,[w.reference,w.primary,...w.paired??[]]);
+  for(const [k,v]of Object.entries(report.sources)){
+    const ref=earlier&&['frame','induced'].includes(k)?report.sources[w.reference]:report.sources[w.primary];
+    assert.equal(v,ref);
+  }
+  if(set===w.special){
+    report.details=[];
+    for(const a of report.arms[w.primary].records)
+      report.details.push(await actualObservations(w,a,report.sequences[a.hash]));
+  }else if(w.prior){
+    const before=read('docs/unified/evidence/'+w.prior+(set==='native'?'b':'d')+'-projects.json.gz');
+    const reference=before.arms[w.reference].records;
+    for(const [i,v] of report.arms[w.reference].records.entries()){
+      const old=reference[i];
+      assert.deepEqual([v.code,v.view,v.hash,v.opening],[old.code,old.view,old.hash,old.opening]);
+    }
+  }
+  verifyComparison(report);
+  return report;
+}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+  const [wave,root,set,output,earlier]=process.argv.slice(2);
+  assert(Object.hasOwn(waves,wave)&&output&&!existsSync(output));
+  const report=await records(wave,root,set,earlier);
+  for(const [k,v]of Object.entries(report.arms))
+    console.log(k,v.metrics.won,v.metrics.actions,v.metrics.maxBranches);
+  save(output,report);
+}

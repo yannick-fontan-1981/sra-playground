@@ -4,8 +4,8 @@ import { labels } from './learning.mjs';
 
 // Find the gap in the causal map, independently of which path solver
 // might succeed. The observations are potential, not guaranteed effects.
-export function frontier(open, gap, ledger, unlinked = false) {
-  if (!['conditional', 'combined'].includes(gap.kind) && !(unlinked && gap.kind === 'support')) return;
+export function frontier(open, gap, ledger, unlinked = false, independent = false) {
+  if (!independent && !['conditional', 'combined'].includes(gap.kind) && !(unlinked && gap.kind === 'support')) return;
   if (!open.length || open.length > 512) return;
   const map = new Map();
   for (const x of open)

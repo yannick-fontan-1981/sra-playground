@@ -45,6 +45,11 @@ export function landscape(m) {
 }
 export function supportProblem(m, gap, open, ledger) {
   if (gap.kind !== 'support' || !open.some((t) => !t.receivers.length)) return;
+  return resourceDeficit(m,gap,ledger);
+}
+
+// Independent of which (if any) unknown consequence is worth testing.
+export function resourceDeficit(m,gap,ledger) {
   const map = landscape(m);
   if (!map) return;
   const { classes, cells, links, material } = map;
