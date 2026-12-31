@@ -6,7 +6,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
 
-**Dernière évaluation vérifiée U676z** · 62/138 jeux, 455/931 niveaux, 16 438 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+**Dernière évaluation vérifiée U680z** · 62/138 jeux, 455/931 niveaux, 16 410 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
 **Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 59 niveaux sur 80 entre U654 et U686. 4 jeux terminés sur les dix départs ouverts. Écarts entre ces deux mesures sur les mêmes départs ouverts, SS03 +1, SS06 +5, SS07 +2, SS09 +5, SS10 +4.
 
@@ -36,7 +36,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Mesures ultérieures du pilote sur les mêmes départs. U667w (privation) donne 38/80 en 2 568 gestes. U667x (intact) donne 80/80 en 4 231 gestes. U671s (privation) donne 40/80 en 2 632 gestes. U671t (intact) donne 80/80 en 4 231 gestes. U676k (intact, préfixe confirmé) donne 80/80 en 4 193 gestes. U676k (intact, entrée vérifiée) donne 80/80 en 4 165 gestes. U676k (retrait du contrôle de trajet) donne 79/80 en 4 197 gestes. U680w (privation) donne 40/80 en 2 632 gestes. U683n (privation) donne 41/80 en 2 548 gestes. U683o (intact) donne 73/80 en 3 868 gestes. U680x (intact) donne 80/80 en 4 165 gestes. Chaque essai est comparé à sa propre référence. U669 et U670 repartent tous deux de U668. Une présentation transformée reste une variante du même jeu.
 
-Sur les 16 439 occasions du dernier essai masqué, 8 114 sans lecture du modèle, 5 527 limitées par les ressources, 2 010 propositions et 80 remplacements de décision. Les gains du panel sont mesurés séparément.
+Sur les 16 411 occasions du dernier essai masqué, 8 114 sans lecture du modèle, 5 362 limitées par les ressources, 2 187 propositions et 212 remplacements de décision. Les gains du panel sont mesurés séparément.
 
 | Lot | Preuve acquise | Question encore ouverte |
 |---|---|---|
@@ -55,9 +55,9 @@ Sur les 16 439 occasions du dernier essai masqué, 8 114 sans lecture du mod
 
 **[Interprétation des destinations](#centre-u637).** Sur les 40 jeux de développement, le lecteur de surfaces isolé franchit 14 niveaux sur 270. Les deux buts concurrents en donnent 12 avec ou sans révision. Sur CAVA, le changement de repère et de déplacement donne 1 niveau, la liaison aux préalables porte le total à 2. La correction du centre et des rôles reproduit ce résultat sur 10 transformations sur 10 contre 7 auparavant. Ces trois jeux avaient déjà été résolus par le pilote complet.
 
-**Arbitrage du lecteur de contact sur U676z.** Sur 13 941 lectures, 1 451 sans proposition et 12 490 propositions, dont 18 hors arbitrage. Parmi les propositions examinées, 4 202 accords, 7 169 hors autorisation, 1 064 écartées pour protéger le choix en cours et 37 admises. 37 ont été retenues, dont 3 retours. Sur 34 déplacements exécutés, 27 effets prévus et constatés et 7 prévisions démenties. 0 crédits correspondent à la fin prévue d’un plan choisi par ce lecteur. La mémoire a enregistré 8 relations. Sur 7 tentatives, 5 correspondances, dont 3 à une autre échelle. Le premier geste proposé a été retenu par cet arbitrage 0 fois et joué 5 fois tous lecteurs confondus. Les suites reconnues ont abouti à 5 crédits prévus.
+**Arbitrage du lecteur de contact sur U680z.** Sur 13 913 lectures, 1 472 sans proposition et 12 441 propositions, dont 18 hors arbitrage. Parmi les propositions examinées, 4 188 accords, 7 135 hors autorisation, 1 063 écartées pour protéger le choix en cours et 37 admises. 37 ont été retenues, dont 3 retours. Sur 34 déplacements exécutés, 27 effets prévus et constatés et 7 prévisions démenties. 0 crédits correspondent à la fin prévue d’un plan choisi par ce lecteur. La mémoire a enregistré 8 relations. Sur 7 tentatives, 5 correspondances, dont 3 à une autre échelle. Le premier geste proposé a été retenu par cet arbitrage 0 fois et joué 5 fois tous lecteurs confondus. Les suites reconnues ont abouti à 5 crédits prévus.
 
-**Appels à la modélisation des rôles sur U676z.** 9 487 occasions étaient déjà couvertes. Sur 6 926 demandes, 6 193 sans modèle applicable, 706 avec modèle mais sans proposition, 0 propositions écartées et 27 gestes retenus. 26 de ces gestes ont reçu le retour non terminal attendu. 115 observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.
+**Appels à la modélisation des rôles sur U680z.** 9 277 occasions étaient déjà couvertes. Sur 7 108 demandes, 6 375 sans modèle applicable, 706 avec modèle mais sans proposition, 0 propositions écartées et 27 gestes retenus. 26 de ces gestes ont reçu le retour non terminal attendu. 115 observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.
 
 **Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour 16 473 commandes ordinaires. Il n’ouvre pas d’enquête dans 11 098 cas. Il interroge un effet dans 5 375 cas et formule 833 prévisions. Avec 684 effets corrects sur 791, il dépasse la dernière réponse (661) et la majorité (595). 700 propositions sont différées, 2 sont écartées et 112 coïncident avec le geste prévu. La permission d’intervenir coûte 5 gestes sur l’ensemble.
 
@@ -90,6 +90,8 @@ Sur les 16 439 occasions du dernier essai masqué, 8 114 sans lecture du mod
 | [U667z](evidence/U667z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 5 764,648 | 0 |
 | [U671z](evidence/U671z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 5 348,229 | 0 |
 | [U676z](evidence/U676z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 438 | 5 466,01 | 0 |
+| [U680y](evidence/U680y-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 410 | 2 765,182 | 0 |
+| [U680z](evidence/U680z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 410 | 3 048,992 | 0 |
 
 Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
 
@@ -20276,3 +20278,19 @@ Médiane, p95 et maximum 2,78, 6,44 et 11,21 ms pour la protection, hors lecture
 Réutiliser les générateurs de symétrie et le coût de description de `regularities` sur les adresses proposées par `layouts`. L’indice de translation compare les coïncidences à distance fixe aux fréquences marginales. Un modèle propose des classes. Le lecteur doit en déduire les valeurs manquantes, comparer les objectifs proches, construire les contacts nécessaires et distinguer l’effet local, l’effet sur une classe, l’effet global et l’absence de réponse. Les opérateurs, l’hypothèse de restauration et la commande de contact sont fournis. Aucune valeur cible, aucun nom ou exemple propre au jeu ne sont fournis. Une classe de contenus hétérogènes ou une absence de support conduit à l’abstention. Les prévisions du geste d’autrui sont formées avant le retour.
 
 **Gel avant jeu libre.** Reprendre les entrées stables de U687b avec `node scripts/unified/allowed-observations.mjs ../u-lab/U692-inputs`. Pour chaque mode `passive` puis `active`, lancer `node scripts/unified/field-examiner.mjs ../u-lab/U692cases MODE 0 1 ../u-lab/U692-inputs` puis `node scripts/unified/field-examiner.mjs ../u-lab/U692cases MODE collect`. Variante répartie en indiquant l’indice de la tranche et le nombre total à la place de 0 et 1. Onze conditions, un seul départ par jeu et condition. Limites U617, 32 branches par décision, 12 288 comparaisons indexées par épisode, aucune mémoire héritée. Vérifier les choix en calcul direct, avec une couleur rare comme seul critère et par les retraits séparés d’interprétations et d’opérations. Le lecteur isolé rend la main à la première abstention. Les jeux sont rejoués par le contrôleur sans invoquer d’autre proposant.
+
+### U680y et U680z · Neuf propositions supplémentaires, aucune commande différente
+
+[Gel commun](https://github.com/yannick-fontan-1981/sra-playground/commit/7ec6258d201da6d21cf87d339535771c19572e1c) · [Verdict U680y](evidence/U680y-verdict.json) · [Verdict U680z](evidence/U680z-verdict.json) · [Contrôles](../../tests/unified/model-comparison.test.mjs). Les deux qualifications antérieures au mandat U687 sont terminées sans aucune ouverture ni ventilation supplémentaire. **62/138 jeux et 455/931 niveaux dans les deux cas. Aucun gain, aucune perte face à U447z, aucun nouvel admis.** Les 16 410 gestes de chacune des deux politiques, dont 30 annulations et sept réinitialisations, sont vérifiés par rejeu. La trajectoire agrégée est identique entre les deux traitements. 28 gestes de moins que U676z et 131 de moins que U447z.
+
+| Indicateur global de l’examinateur | U676z | U680y | U680z |
+|---|---:|---:|---:|
+| Propositions | 2 010 | 2 178 | 2 187 |
+| Absences de lecture | 8 114 | 8 114 | 8 114 |
+| Limites de calcul | 5 527 | 5 504 | 5 362 |
+| But encore ouvert | 496 | 496 | 629 |
+| Substitutions exécutées | 80 | 212 | 212 |
+| Développements du lecteur | 3 708 329 | 3 708 235 | 3 696 051 |
+| Transitions | 25 208 741 | 25 208 759 | 25 123 583 |
+
+La politique qui autorise un projet dès l’ouverture réalise déjà les 28 gestes d’économie. L’enrichissement de U680z réduit encore les développements de 12 184 et les transitions de 85 176 mais ne change aucun geste. CPU cumulés 2 765,18 s et 3 048,99 s sous charges variables. L’écart entre le travail de recherche et le coût réel interdit de conclure à un gain de vitesse. Le manque de lecture persiste sur 49,44 % des observations du lecteur. Il ne s’agit pas d’un pourcentage d’échecs imputables à la perception. Les prochaines qualifications attendront une influence utile et une épreuve indépendante du mécanisme. Témoin inchangé.

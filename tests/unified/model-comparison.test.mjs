@@ -395,3 +395,26 @@ test('U680 intact: new advances inside the reader leave all previous opening dec
   const key=t=>[t.code,t.hash,t.physical];
   assert.deepEqual(run('p').records.map(key),old.records.map(key));
 });
+
+test('U680 masks: additional offers keep every chosen trajectory and release no admission',()=>{
+  const y=read('docs/unified/evidence/U680y-verdict.json');
+  const z=read('docs/unified/evidence/U680z-verdict.json');
+  const earlier=read('docs/unified/evidence/U676z-verdict.json');
+  for(const v of [y,z]){
+    assert.equal(v.source,archive('U680x').source);
+    assert.equal(v.baseline.key,'U447z');
+    assert.deepEqual([v.examined,v.totals.finished,v.totals.won,v.totals.gestures],[138,62,455,16410]);
+    assert.deepEqual([v.baseline.unchanged,v.baseline.gains,v.baseline.losses],[138,0,0]);
+    assert.deepEqual([v.cost.undo,v.cost.reset],[30,7]);
+    assert(v.replay.length&&v.baseline.accepted);
+    assert.deepEqual(v.qualification.eligible,[]);
+    assert.notEqual(v.trajectory,earlier.trajectory);
+    assert.equal(earlier.totals.gestures-v.totals.gestures,28);
+    verifyAdvice(v.modelAdvice,v.totals.gestures,v.totals.won);
+  }
+  assert.equal(y.trajectory,z.trajectory);
+  assert.deepEqual([y.policy,z.policy],['counted-factoredmodelalignedopening','counted-factoredmodelprovision']);
+  const metrics=m=>[m.absent,m.limited,m.open,m.offers,m.complete,m.displaced,m.expansions,m.transitions];
+  assert.deepEqual(metrics(y.modelAdvice),[8114,5504,496,2178,1901,212,3708235,25208759]);
+  assert.deepEqual(metrics(z.modelAdvice),[8114,5362,629,2187,1905,212,3696051,25123583]);
+});
