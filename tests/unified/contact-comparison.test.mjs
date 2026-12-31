@@ -83,3 +83,41 @@ test('The reader learns on third-party moves but its initial authority does not 
     assert.equal(run.records.reduce((n,r)=>n+r.active.length,0),run.counts.selected);
   }
 });
+
+test('Real predecessors in the complete pilot and missing nominations are different controls',()=>{
+  const a=read('docs/unified/evidence/U624h-advice.json.gz');
+  const old=read('docs/unified/evidence/U623j-advice.json.gz');
+  const [,b]=a.runs;
+  const hashes=x=>x.records.map(t=>[t.code,t.hash].join('/')).sort();
+  assert.deepEqual(hashes(b),hashes(old.runs[2]));
+  const reviews=b.records.flatMap(t=>t.reviews);
+  assert.equal(reviews.length,b.counts.consulted);
+  const blocked=reviews.filter(t=>t.steps&&t.need!=='establish control'&&
+    t.proposed.d!==t.incumbent?.d&&!t.admitted);
+  assert.equal(blocked.length,b.counts.protected);
+  assert.equal(blocked.filter(t=>t.comparison.cause==='trialInference').length,586);
+  assert.equal(blocked.filter(t=>t.comparison.relation==='dependent').length,2);
+});
+test('The first action of an inherited arrangement succeeds but the second may be refused',()=>{
+  const a=read('docs/unified/evidence/U626f-advice.json.gz');
+  const earlier=read('docs/unified/evidence/U624f-advice.json.gz');
+  const [control,marks,fixed,active]=a.runs;
+  assert.deepEqual(control.records.map(t=>t.hash),earlier.runs[1].records.map(t=>t.hash));
+  assert.equal(a.pairs[0].changes.length,0);
+  assert.equal(marks.inheritance.recognized,3);
+  assert.equal(fixed.inheritance.recognized,2);
+  assert.equal(active.inheritance.recognized,3);
+  assert.equal(active.inheritance.displaced,3);
+  assert.equal(active.inheritance.selected,3);
+  assert.equal(active.gestures-control.gestures,12);
+  assert.equal(active.won,control.won);
+  const change=a.pairs.find(x=>x.left===control.tag&&x.right===active.tag).changes[0];
+  const altered=active.records.find(x=>x.code===change.code);
+  const round=i=>altered.reviews.find(t=>t.at===i);
+  assert.equal(change.first,38);
+  assert.equal(round(38).admitted,true);
+  assert.equal(round(38).steps,10);
+  assert.equal(round(39).steps,9);
+  assert.equal(round(39).comparison.continued,true);
+  assert.equal(round(39).admitted,false);
+});
