@@ -31,6 +31,39 @@ export function scene(actor = [3, 3], crate = [3, 2], target = [6, 3]) {
   return { frame, menu: [1, 2, 3, 4], remaining: 10 };
 }
 
+test('exportPlan exposes the unconsumed operations before feedback without owning the plan', () => {
+  const a = createLearner(),
+    b = createLearner({ exportPlan: true });
+  const initial = scene();
+  const v = a.consider(initial),
+    w = b.consider(initial);
+  assert(!Object.hasOwn(v.proof, 'trajectory'));
+  const t = w.proof.trajectory;
+  delete w.proof.trajectory;
+  assert.deepEqual(w, v);
+  assert.deepEqual(t.ops, [4, 4, 4]);
+  assert.deepEqual(t.centers[t.agents[t.turn]], [10, 10]);
+  assert.deepEqual(t.lawDomains, w.proof.laws);
+  assert.deepEqual(t.goal, w.proof.goals[0]);
+  assert.deepEqual(t.pending, w.proof.open);
+  const command = w.command;
+  t.ops.fill(1);
+  t.lawDomains[0].length = 0;
+  t.goal.sites[0] = -1;
+  t.centers[t.agents[0]][0] = -1;
+  assert.deepEqual(b.commit({ command }), a.commit({ command }));
+  const next = scene([4, 3]);
+  const observed = { credit: false, frame: next.frame, menu: next.menu };
+  assert.deepEqual(b.receive(observed), a.receive(observed));
+  const after = b.consider({ ...next, remaining: 9 });
+  assert.deepEqual(after.proof.trajectory.ops, [4, 4]);
+  assert.deepEqual(after.proof.trajectory.centers[after.proof.trajectory.agents[0]], [13, 10]);
+  delete after.proof.trajectory;
+  assert.deepEqual(after, a.consider({ ...next, remaining: 9 }));
+  assert.throws(() => createLearner({ exportPlan: 1 }));
+  assert.throws(() => createLearner().consider({ ...initial, trajectory: t }));
+});
+
 function stranger(options = {}) {
   const model = createLearner(options),
     stream = new PublicLearner(model);

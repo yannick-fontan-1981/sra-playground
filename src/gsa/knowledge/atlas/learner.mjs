@@ -57,6 +57,7 @@ const booleanOptions = [
   'unlinked',
   'supports',
   'recruit',
+  'exportPlan',
   'keepUntilConflict'
 ];
 const knownParents = new Set(atlas.parents.classes.map((c) => c.id));
@@ -259,6 +260,18 @@ export function createLearner(options = {}) {
       remaining,
       effort: { ...budget }
     };
+    // Output only. A selection refers to a local participant at the time
+    // of that operation. No replay, extra forecast or search is performed.
+    if (settings.exportPlan)
+      proof.trajectory = {
+        ops: plan.path,
+        agents: m.state.agents,
+        centers: m.g.cells.map((t) => t.source),
+        turn: m.state.turn,
+        lawDomains: proof.laws,
+        pending: open,
+        goal: focus
+      };
     suggestion = { op, expected, open };
     return { command: commandOf(m.g, m.state, op), terminal, proof };
   }
