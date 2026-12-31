@@ -19,6 +19,8 @@ export const studies={
   recovery:{arrangement:{},recover:{restore:true}},
   controls:{undo:{restore:'undo'},reset:{restore:'reset'},rebuild:{restore:true,rebuild:true}},
   knowledge:{erase:{restore:true,erase:true},unique:{restore:true,unique:true},recover:{restore:true}},
+  coexistence:{exclusive:{restore:true},marked:{restore:true,coexist:'marked'},open:{restore:true,coexist:true}},
+  factor:{coexist:{coexist:true},unique:{restore:true,coexist:true,unique:true},open:{restore:true,coexist:true}},
   alternatives:{unique:{unique:true},assume:{uncritical:true},forget:{retain:false},
     immediate:{noContrast:true,noInference:true}}
 };

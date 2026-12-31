@@ -20,14 +20,14 @@ export function admissibleTransfer(a,active){
 
 // Distinct marks can nominate the same collection of places. Keep one
 // hypothesis per collection. A taught colour never enters this index.
-export function destinations(m,actor,carriers,grounds,{unique=false}={}){
+export function destinations(m,actor,carriers,grounds,{unique=false,coexist=false}={}){
   const ids=new Map(m.cells.map((t,i)=>[key(t.p),i]));
   const entries=new Map();
   if(!actor||!carriers?.length||carriers.includes(actor))return [];
   const occupied=new Set([actor,...carriers]);
   const n=carriers.length;
   function add(rows){
-    if(rows.length!==n||rows.some(t=>occupied.has(t)||grounds.has(t.code)))return;
+    if(rows.length!==n||rows.some(t=>occupied.has(t)||grounds.has(t.code)&&(!coexist||coexist==='marked'&&flat(t))))return;
     const target=stamp(rows,ids),name=target.join(',');
     if(entries.has(name))return;
     const distinct=rows.every(t=>!flat(t));
@@ -64,14 +64,15 @@ export function compatible(m,actor,s,frame){
 }
 
 export class ContactIntentions{
-  constructor({unique=false,uncritical=false,enabled=true,retain=true}={}){
+  constructor({unique=false,uncritical=false,enabled=true,retain=true,coexist=false}={}){
+    this.coexist=coexist;
     this.unique=unique;this.uncritical=uncritical;this.enabled=enabled;this.retain=retain;
     this.contracts=new Map();this.answered=new Set();this.active=undefined;
     this.remaining=intentionLimits.branches;
   }
   register(m,actor,group,grounds){
     if(!this.enabled||!admissibleTransfer(group,['contingent']))return;
-    const options=destinations(m,actor,occupy(m,group),grounds,{unique:this.unique});
+    const options=destinations(m,actor,occupy(m,group),grounds,{unique:this.unique,coexist:this.coexist});
     const list=options.slice(0,intentionLimits.programs).map(t=>({
       ...t,id:identity(group.id,t.target),group,relay:group.relay}));
     this.contracts.set(group.id,list);

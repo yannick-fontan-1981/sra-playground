@@ -18466,3 +18466,25 @@ La deuxième politique lance 23 recherches de condition et forme cinq approches,
 Les cinq reprises vérifient l’image attendue. Le recalcul donne les mêmes 18 empreintes que la reprise. Conserver les hypothèses est ici déterminant, conserver la liste des commandes ne l’est pas. La capacité à considérer plusieurs destinations coûte encore 85 gestes à score constant, sans bénéfice sur ces départs. Aucun jeu supplémentaire terminé. Le test porte sur un composant autonome, sans intervention du reste du pilote.
 
 [Retours réels](evidence/U621a-contacts.json.gz), [retraits de commandes et de la suite](evidence/U621b-contacts.json.gz), [oubli et unicité](evidence/U621c-contacts.json.gz). Huit bras, 5 642 gestes rejoués. `node scripts/unified/contact-trials.mjs <étude> <sortie.json.gz>` avec `recovery`, `controls` et `knowledge`. 33 tests sur l’hôte, les rôles, les prévisions et le retour. Les décisions des éditions précédentes restent inchangées.
+
+<a id="superposition-u622"></a>
+### U622a–c · Une case franchissable peut aussi être un but
+
+Le modèle retirait de la liste des destinations tout matériau révélé sous le corps déplacé. L’observation prouvait seulement qu’il y avait eu passage. Elle laissait ouverte la possibilité que les mêmes emplacements aient une fonction supplémentaire. Nous levons cette exclusion pour les surfaces marquées puis pour toutes les surfaces. GSA construit et confronte lui-même les groupes, les rôles et les trajets. Les deux formulations produisent les mêmes 18 parcours natifs.
+
+**Comparaison factorielle du lecteur isolé.** [Caractère cumulable des rôles](evidence/U622a-contacts.json.gz), [retraits](evidence/U622b-contacts.json.gz), [référence sans retour](evidence/U621a-contacts.json.gz). Les deux premiers bras ont été reproduits sur les mêmes trajectoires ou comparés à leur référence antérieure, à budgets de commandes inchangés.
+
+| Retour sur un essai | Destination compatible avec un sol | Niveaux sur les 18 jeux | Jeux terminés | Gestes |
+|---|---|---:|---:|---:|
+| Non | Non | 3 | 0 | 629 |
+| Non | Oui | 3 | 0 | 640 |
+| Oui | Non | 7 | 0 | 738 |
+| Oui | Oui | 9 | 1 | 734 |
+
+Interaction de deux niveaux et d’un jeu sur ces départs. Les effets se succèdent dans le même parcours. Les quatre premiers niveaux deviennent accessibles grâce à la restauration. La compatibilité des rôles est utile plus tard. Exiger un seul groupe possible avant simulation fait aussi retomber le score à sept niveaux.
+
+**Premier écart utile.** Sur SKBN, au geste 85, GSA envisage trois affectations du second mobile et de ses semblables. Deux permettent un trajet complet. La suite retenue dure 17 gestes et aboutit au crédit 101. Les six crédits interviennent aux gestes 26, 38, 61, 80, 101 et 120. Victoire vérifiée depuis la première image par le rejeu indépendant de 120 gestes, dont deux réinitialisations et une annulation. Les six crédits achèvent une prévision d’arrangement. Le pilote habituel résolvait déjà ce jeu. Aucun gain indépendant. L’autre modification de trajectoire concerne SS09, sans niveau gagné.
+
+**Portée visuelle.** [Dix transformations sur 18 jeux](evidence/U622c-projections.json.gz), 15 780 gestes rejoués dans 360 parcours. Les résultats passent de 75 à 89 niveaux et de 3 à 8 parcours terminés sur 180, sans perte. Les 14 gains et les cinq parcours supplémentaires concernent tous SKBN. La réflexion verticale et le demi-tour restent à cinq niveaux sur six. Ces variantes ne constituent pas cinq jeux nouveaux. Le second jeu dont le parcours change sous les dix transformations, SS09, coûte 34 gestes supplémentaires à score inchangé.
+
+**Reproduction.** `node scripts/unified/contact-trials.mjs <étude> <sortie.json.gz>` avec `coexistence` et `factor`. Pour les projections, `node scripts/unified/contact-views.mjs <lot.json.gz> test palette combined shift mirror transpose vertical halfturn clockwise counterclockwise anti` puis `node scripts/unified/contact-views.mjs <rapport.json.gz> join <lot.json.gz>`. Le calcul peut être réparti en lots disjoints puis joint. 18 tests des rôles, retours, commandes et projections. La politique actuellement qualifiée reste inchangée.

@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {dispatcher} from '../hid/native.mjs';
+import {project,recognized} from '../hid/strategy-views.mjs';
 import {baseline,game,check,digest,sum} from './harness.mjs';
 import {replay} from './replay.mjs';
 import {subset} from './condition-admissions.mjs';
@@ -78,21 +79,23 @@ function prepare(factory){
     restart:()=>{session.replace(factory())}};
 }
 export async function play(code,{factory,incumbent=referenceReader,mode='solo',fresh=false,
-  resetBoth=false,retain=true}={}){
+  resetBoth=false,retain=true,view='native'}={}){
   // The sealed 20 and all unsolved games stay outside this executable.
   assert(subset('development').includes(code));
   assert(choices.includes(mode));
   const challenger=mode==='reference'?undefined:prepare(factory);
   const witness=mode==='solo'?undefined:prepare(incumbent);
   const {levels,budgets}=game.get(code);
-  const {seed,opening}=baseline.find(t=>t.code===code);
-  const host=dispatcher(seed);
+  assert(view==='native'||recognized(view));
+  const {seed,opening:original}=baseline.find(t=>t.code===code);
+  const source=dispatcher(seed),host=view==='native'?source:project(source,view);
   const steps=[],cost=[0],decisions=[];
   let row;
   try{
     let raw=await host.send({type:'load',code,level:1});
     let b=expose(raw);
-    assert.equal(digest(b),opening);
+    const opening=digest(b);
+    if(view==='native')assert.equal(opening,original);
     let stopped='end',terminal;
     const cpuStart=process.cpuUsage(),wall=performance.now();
     while(b.state==='NOT_FINISHED'){
@@ -152,11 +155,11 @@ export async function play(code,{factory,incumbent=referenceReader,mode='solo',f
       b=result;
     }
     const cpu=process.cpuUsage(cpuStart);
-    row=check({code,levels,view:'native',policy:'factoredcontinuous',seed,opening,
+    row=check({code,levels,view,policy:'factoredcontinuous',seed,opening,
       state:b.state,finished:b.state==='WIN',won:b.levelsCompleted,cost,steps,hash:digest(steps),
       mode,fresh,resetBoth,decisions,terminal,stopped,challenger:challenger?.report(),
       ordinary:witness?.report(),cpuUs:cpu.user+cpu.system,elapsedMs:performance.now()-wall});
-  }finally{host.close()}
+  }finally{source.close()}
   const proof=await replay(row);
   assert.equal(proof.count,steps.length);
   assert.equal(proof.hash,row.hash);
