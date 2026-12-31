@@ -10,6 +10,7 @@ import { compileAtlas, record } from './catalogue.mjs';
 import { account } from './consult.mjs';
 import { directAccount } from './direct.mjs';
 import { parseWorld, profiles, purposes, discrepancy } from './habitat.mjs';
+import { sharedPremises } from './project-premises.mjs';
 import { selectionQuestion, prepareSelection, reviseSelection, bindings, actionableBinding } from './role-experiment.mjs';
 import { realizeTransfer } from './effect-access.mjs';
 import { initialEffort, stateKey, candidates, compose, unresolved, diversify, experiment } from './projects.mjs';
@@ -97,6 +98,7 @@ const booleanOptions = [
   'resumeQuestion',
   'reopenQuestion',
   'confirmedDynamics',
+  'recordPremises',
   'functional',
   'recoverFunctions',
   'projectFunctions',
@@ -379,13 +381,13 @@ export function createLearner(options = {}) {
     if (!finance(ledger, plan, remaining)) return abstain('unfunded');
     if (settings.exploreRoles && !continuing) {
       const cells = roleCells ?? m.g.cells;
-      const role = selectionQuestion(m, cells, open, goal, plan, menu, remaining,
-        ledger, testedRoles, budget, limit, settings.examineBindings);
+      const role = measured('arbitration',()=>selectionQuestion(m, cells, open, goal, plan, menu, remaining,
+        ledger, testedRoles, budget, limit, settings.examineBindings));
       if (role) return askRole(role,cells);
     }
     const op = plan.path[0],
-      f = forecast(op);
-    const expected = anticipate(m, f, open);
+      f = measured('projection',()=>forecast(op));
+    const expected = measured('projection',()=>anticipate(m, f, open));
     const { preview, terminal } = expected;
     if (settings.groundInquiry && plan.intent === 'expose')
       plan.obstruction = reasonToTest(plan, focus, open);
@@ -459,10 +461,16 @@ export function createLearner(options = {}) {
     if (clock || !Number.isSafeInteger(input.remaining) || input.remaining < 1)
       throw Error('Out of order consideration or invalid remaining budget');
     reason = suggestion = pending = undefined;
-    clock = { total: 0, sensors: 0, search: 0, consultation: 0, before: 0, actual: 0, after: 0 };
+    clock = { total: 0, projection:0, arbitration:0, sensors: 0, search: 0, consultation: 0, before: 0, actual: 0, after: 0 };
     diagnostics.push(clock);
     const proposed = stage(() => measured('before', () => {
       const proposal = propose(input);
+      if (proposal && settings.recordPremises && !layer && m && goal) {
+        clock.description = 0;
+        const q = suggestion?.role;
+        proposal.proof.prepared = measured('description', () =>
+          sharedPremises(m,goal,q?suggestion.prepared:plan,q,input.remaining));
+      }
       if (windows) {
         clock.access = 0;
         const packet = measured('access', () => windows.before(

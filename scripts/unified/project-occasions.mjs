@@ -1,0 +1,169 @@
+// Examiner only. Plans, review and actual results live in separate
+// records. The learner never receives the name of a case or its view.
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {existsSync} from 'node:fs';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {join} from 'node:path';
+import {digest,sum,read,save,game,baseline} from './harness.mjs';
+import {commonPlaces,settings} from './access-baseline.mjs';
+import {play,firstChange} from './continuous-play.mjs';
+import {variants} from './role-formation.mjs';
+import {createLearner} from '../../src/gsa/knowledge/atlas/learner.mjs';
+import {initialEffort} from '../../src/gsa/knowledge/atlas/projects.mjs';
+
+export const views=['native','palette','mirror','vertical','halfturn','transpose','clockwise',
+  'counterclockwise','anti','combined','shift'];
+const base={...settings,composeAccess:true,exportAccess:true,functional:true,
+  recoverFunctions:true,publishInquiry:true,groundInquiry:true};
+const passive={...variants.selective,recordPremises:true};
+export const policies={
+  T0:{},T1:variants.selective,T2:passive,
+  U647:variants.effects,U648:variants.deferred
+};
+const focus=['SS08','SS10'];
+const bare=({prepared,...p})=>p;
+const metric=(a,p)=>a.length?a[Math.max(0,Math.ceil(p*a.length)-1)]:null;
+export function distribution(a){
+  const ordered=a.toSorted((x,y)=>x-y);
+  return {n:a.length,total:sum(a),median:metric(ordered,.5),p95:metric(ordered,.95),max:ordered.at(-1)??null};
+}
+const clockNames=['sensors','projection','consultation','search','arbitration','description','total','other'];
+function countResources(measurements,decisions,reason){
+  const clocks=Object.fromEntries(clockNames.map(n=>[n,[]]));
+  const used=Object.fromEntries(Object.keys(initialEffort()).map(k=>[k,0]));
+  let left=initialEffort(),branches=0,peaks=0;
+  const failures=new Set(),stints=[];
+  const costs=[];
+  for(const [i,d] of measurements.entries()){
+    if(i>0&&decisions[i-1].credit)left=initialEffort();
+    assert(d.branches>=0&&d.branches<=32);
+    branches=Math.max(branches,d.branches);
+    peaks+=Number(d.branches===32);
+    for(const name of clockNames){
+      const k=name==='other'?Math.max(0,d.total-d.sensors-d.search):d[name]??0;
+      assert(Number.isFinite(k)&&k>=0);
+      clocks[name].push(k);
+    }
+    for(const name of Object.keys(used)){
+      const n=left[name]-d.effort[name];
+      assert(Number.isSafeInteger(n)&&n>=0&&d.effort[name]>=0,name);
+      used[name]+=n;
+      if(d.effort[name]===0)failures.add(name);
+    }
+    costs.push([d.branches,d.effort]);
+    left=d.effort;
+    if(decisions[i]?.credit||i===measurements.length-1){
+      stints.push([...failures]);
+      failures.clear();
+    }
+  }
+  return {used,branches,peaks,logical:digest(costs),stints,clocks,
+    exhaustedAtStop:['search-limit','unfunded'].includes(reason)};
+}
+function diagnostic(p){
+  const s=p?.project;
+  return s?.role||p?.response||p?.prepared?.windows?.length||s?.pressure||
+    s?.phases?.effect||p?.generated;
+}
+function beforeRecord(p,b){
+  return {proposed:b.candidate.command,selected:b.selected,issued:b.q?.command,remaining:p.remaining,
+    effort:p.effort,goal:p.goals,gap:p.gap,position:p.evidence?.prior,
+    project:p.project,prepared:p.prepared,response:p.response,generated:p.generated,
+    live:p.laws,source:p.source,recourse:p.trajectory?.ops,
+    forecast:p.evidence?.alternatives,questions:p.calculations?.map(({source,term,status,used})=>
+      ({source,term,status,used}))};
+}
+function compact(row,r){
+  const {code,view,steps,decisions,hash,won,finished,cost,stopped,cpuUs,elapsedMs,proof,opening,seed}=row;
+  const review=[],tokens=[],traces=[],roles=new Set();
+  let epoch=0;
+  for(const [i,d]of decisions.entries()){
+    const b=d.before,p=b.candidate.proof,t=d.replyA;
+    const before=i?steps[i-1].after:opening;
+    tokens.push(digest([{...b,candidate:{...b.candidate,proof:bare(p)}},t]));
+    for(const q of [...p.calculations??[],...t.calculations??[]])
+      for(const k of q.used??[])roles.add(k);
+    const diagnosticEvent=diagnostic(p)||t.observation||t.revision||t.revised;
+    if(diagnosticEvent){
+      const prior=beforeRecord(p,b);
+      const {calculations,cost:accounted,accessReview,...receipt}=t;
+      traces.push({i:i+1,episode:epoch,id:before,prior,seal:digest(prior),
+        after:{action:steps[i],credit:d.credit,receipt}});
+    }
+    review.push([before,p.project.intent,p.project.length,p.project.role?.site,p.continuing,
+      t.status,t.prior,t.left,!!t.aligned,!!t.explained,!!d.credit]);
+    if(d.credit)epoch++;
+  }
+  assert.equal(proof.hash,hash);
+  assert.equal(proof.count,steps.length);
+  assert.equal(won,epoch);
+  const effort=countResources(r.diagnostics,decisions,r.reason);
+  return {code,view,seed,opening,hash,won,finished,cost,stopped,cpuUs,elapsedMs,proof,
+    heap:process.memoryUsage().heapUsed,peakKiB:process.resourceUsage().maxRSS,
+    remaining:r.budget,counts:effort,stop:r.reason,terms:[...roles].sort(),
+    choices:digest(tokens),review:digest(review),traces,steps};
+}
+
+export async function examine(code,key,view='native'){
+  assert(commonPlaces.includes(code)&&Object.hasOwn(policies,key)&&views.includes(view));
+  let reader;
+  const options={...base,...policies[key]};
+  const row=await play(code,{mode:'solo',view,factory:()=>reader=createLearner(options)});
+  const data=compact(row,reader.report());
+  const config={key,optionsHash:digest(options),allowed:game.get(code).budgets,
+    seed:baseline.find(x=>x.code===code).seed};
+  assert.equal(data.seed,config.seed);
+  for(const [i,n] of data.cost.entries())assert(n<=config.allowed[i]);
+  return {...data,config};
+}
+
+function runCase(code,key,view,output){
+  assert(!existsSync(output));
+  execFileSync(process.execPath,['--max-old-space-size=2048',fileURLToPath(import.meta.url),
+    'once',code,key,view,output],{timeout:600000,stdio:['ignore','pipe','inherit']});
+}
+export function catalog(set) {
+  assert(['pair','native','views','rest','extended'].includes(set));
+  const codes=['pair','views'].includes(set)?focus:
+    set==='rest'?commonPlaces.filter(x=>!focus.includes(x)):commonPlaces;
+  const projected=['views','extended'].includes(set)?views.slice(1):['native'];
+  return codes.flatMap(code=>projected.map(view=>({code,view})));
+}
+export const sourceRevision=()=>execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+
+export function sweep(root,set,arms,part=0,total=1){
+  const cases=catalog(set);
+  assert(Number.isInteger(total)&&total>0&&Number.isInteger(part)&&part>=0&&part<total);
+  const source=sourceRevision();
+  for(const key of arms){
+    assert(Object.hasOwn(policies,key));
+    const indices=cases.map((_,i)=>i).filter(i=>i%total===part);
+    for(const i of indices){
+      const {code,view}=cases[i];
+      const target=join(root,key,code+'-'+view+'.json.gz');
+      if(!existsSync(target))runCase(code,key,view,target);
+      const t=read(target);
+      assert.equal(t.source,source);
+      assert.equal(t.code,code);
+      assert.equal(t.view,view);
+      assert.equal(t.config.key,key);
+      assert.equal(t.config.optionsHash,digest({...base,...policies[key]}));
+      console.log(key,code,view,t.won,t.steps.length,t.counts.branches,t.stop??t.stopped);
+    }
+  }
+}
+
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+  const [command,...args]=process.argv.slice(2);
+  if(command==='once'){
+    const [code,key,view,output]=args;
+    assert(output&&!existsSync(output));
+    const source=sourceRevision(),data=await examine(code,key,view);
+    assert.equal(sourceRevision(),source);
+    save(output,{source,...data});
+  }else if(command==='run'){
+    const [root,set,keys,part='0',total='1']=args;
+    sweep(root,set,keys.split(','),+part,+total);
+  }else throw Error('Expected once or run');
+}
