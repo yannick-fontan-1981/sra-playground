@@ -21148,3 +21148,7 @@ Sur C déjà exposé, 32 bases × 48 variantes. Attendu, écart favorable au cro
 ### U738a · Une continuation peut dépendre d'une condition encore ouverte
 
 Gel d'un contrôle de la lacune U737 sur les mêmes 32 structures et les seuls départs A+B. À nombre égal de scénarios préservés, garder la trace des branches qui exigent encore un retour de contrôle. L'anticipation est une diminution des paris dépendant de cette prémisse, même si la divergence n'apparaît qu'après un préfixe commun. Un pari qui change peut à la fois perdre une configuration et en sauver une autre. Comparaison appariée avec le retrait, le calcul direct et la permutation. La règle est expérimentale et désactivée par défaut. Aucun accès supplémentaire.
+
+### U738b · Borne de couverture atteinte, pertes conservées
+
+[Rapport](U738-reprise.md), gel `07702761a`. 1 149/1 536, +18 et −9 sur la seule structure encore en écart. 32/32 structures à leur borne individuelle, seulement cinq intégralement gagnées. 387 échecs persistent. Même résultat en direct. Le retrait retrouve les 1 140 de U737. 160 parcours natifs inchangés, K à 34/270. Aucune candidature au jury.
