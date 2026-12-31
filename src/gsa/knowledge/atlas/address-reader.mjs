@@ -10,6 +10,7 @@ import {discover,forecast,adjust} from './address-conditions.mjs';
 import {recoveryMemory} from './address-restoration.mjs';
 import {obligation,witness,discharge} from './address-discharge.mjs';
 import {arrivalMemory} from './address-analogy.mjs';
+import {createHistory} from './role-history.mjs';
 import {initialEffort} from './projects.mjs';
 
 function identify(field,p){
@@ -97,12 +98,15 @@ function revise(state,s,n,proposal,receipt,cost,options){
 export function createAddressReader(initial={}){
   let options=initial;
   let priorMenu,step,state,phase,scene,proposal,receipt,cost,reason,budget,investment,previous;
+  let history,interaction,applicable;
   const relation=options.carryArrival&&arrivalMemory();
   const memory=options.repair?recoveryMemory(options):undefined;
   const operation=(k,f)=>timed(options,k,f);
   const sense=frame=>operation('sensors',()=>scan(frame));
   function boundary(change){
     options=initial;
+    if(initial.inferHistory)history=createHistory(change?{}:initial);
+    interaction=applicable=undefined;
     if(relation)relation.boundary(change);
     memory?.boundary(change);
     if(!change?.host||!budget)budget=initialEffort();
@@ -111,7 +115,7 @@ export function createAddressReader(initial={}){
   boundary();
   function consider({frame,menu,remaining},shared){
     if(phase)throw Error('Unsettled decision');
-    previous=undefined;
+    previous=interaction=applicable=undefined;
     phase='consider';step++;
     priorMenu=menu;
     if(shared)budget=shared.budget;
@@ -170,7 +174,11 @@ export function createAddressReader(initial={}){
     const target=proposal.plan[0];
     receipt=operation('projection',()=>forecast(state,project(state,scene,target,cost),cost));
     if(!receipt)return stop('no-prevision');
-    if(!state.links){
+    if(history){
+      interaction=history.plan(state,proposal,receipt,remaining,cost);
+      log.interaction=interaction;
+      if(interaction.lack){receipt=undefined;return stop(interaction.lack)}
+    }else if(!state.links){
       if(!budget.probes||!budget.investigations&&!investment||remaining<2){
         receipt=undefined;
         return stop('no-experiment-budget');
@@ -182,7 +190,7 @@ export function createAddressReader(initial={}){
       const application=relation.propose(state,proposal,receipt,cost);
       if(application)proposal.trace.application=application;
     }
-    const command={d:6,p:h.points[target].p};
+    const command={d:6,p:h.points[interaction?.request??target].p};
     const proof={...log,command,reason:proposal.reason,path:proposal.plan,forecast:receipt,cost:cost.report()};
     options.trace?.(proof);
     return {command,proof};
@@ -193,10 +201,11 @@ export function createAddressReader(initial={}){
     memory?.clear();
     const target=state?identify(state.field,command.p):-1;
     if(memory&&state&&scene)memory.snapshot(state,scene,priorMenu,step,target);
-    if(!receipt||target!==receipt.target){
+    applicable=history&&receipt&&history.commit(target);
+    if(!applicable&&(!receipt||target!==receipt.target)){
       receipt=operation('projection',()=>state&&scene?forecast(state,project(state,scene,target,cost),cost):undefined);
     }
-    return {step,command,receipt,cost:cost.report()};
+    return {step,command,receipt,...applicable&&{interaction},cost:cost.report()};
   }
   function receive({frame,credit}){
     if(phase!=='commit')throw Error('Expected public command');
@@ -207,7 +216,30 @@ export function createAddressReader(initial={}){
         scope:state.scope,signature:state.signature,dependency:state.dependency
       });
       review=operation('revision',()=>revise(state,scene,next,proposal,receipt,cost,options));
+      if(history){
+        const evidence=history.update(state,scene,next,review,cost);
+        if(evidence)review.history=evidence;
+        if(evidence?.status==='unchanged'&&!evidence.conflict){
+          // Only the tested context was refuted. The edge itself
+          // remains in play, with the same geometric constraints.
+          const [i,j]=review.denied;
+          state.forbidden.get(i)?.delete(j);
+          // The latent context may have changed. Let choose() check
+          // the geometry and time again before spending another walk.
+          if(proposal?.plan&&proposal.plan[0]===j&&!options.noReuse){
+            state.tail={route:proposal.plan.slice(),goal:state.field.goals[0],cover:!!proposal.cover,
+              ...proposal.binding&&{binding:proposal.binding}};
+          }
+          review.stillPossible=true;
+        }
+      }
       if(review.lack)reason=review.lack;
+    }
+    if(history&&credit&&applicable&&proposal?.plan?.length===1&&
+       state.field.goals.length===1&&state.field.goals[0]===receipt?.target&&
+       (interaction.role===2||interaction.past.slice(0,-1).includes(2))){
+      const learned=history.exportAfterCredit();
+      if(learned)review.evidence=learned;
     }
     if(relation)relation.settle(state,proposal,receipt,review,cost);
     const report={...review,cost:cost.report()};
