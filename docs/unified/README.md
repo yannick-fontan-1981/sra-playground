@@ -20845,3 +20845,24 @@ Chacune reçoit 31 lois, dont quatre contrôles précédents, deux lois longues 
 Comparaison principale sur les 25 conditions nouvelles par structure, avec les six contrôles comptés séparément. Gains et pertes par rapport au lecteur U715, au dernier succès et à l’oubli. Poids égal par structure. Les cycles déduits sur un préfixe peuvent rester de mauvaises prévisions. Aucune attribution de transfert indépendant sur les jeux natifs.
 
 Exécuter `node scripts/unified/history-confirm.mjs lock <dossier> [graine]`, puis `worker <dossier> i 4` pour i de 0 à 3, puis `collect <dossier> <preuve.json.gz>`. Depuis le même script, `check <preuve.json.gz>` et `trace <preuve.json.gz> <scène> <durée> <loi> <politique>`. 105 tests ciblés avant tirage.
+
+### U718b · Le changement de phase se transfère, une période trop courte reste coûteuse
+
+[9 920 essais, 186 484 gestes](evidence/U718b-confirm.json.gz) · [Gel de C](https://github.com/yannick-fontan-1981/sra-playground/commit/cc2689438203b291dac646893301368f92e140e6). Graine `0066dbc0e6c7e0c054ec4a8f1586508d`. Sur 800 cas nouveaux, **500 contre 440** au dernier succès, 72 gains, 12 pertes et 952 commandes économisées. Le solde est positif sur les 16 structures, avec des lois communes entre structures. 500 contre 456 sans rapprochement des explications, 44 gains, aucune perte. Le calcul direct outillé retrouve les décisions et le crédit.
+
+| Conditions nouvelles | Effectif | Lecteur | Dernier succès | Gains / pertes | Gestes des deux |
+|---|---:|---:|---:|---:|---:|
+| Mot de quatre | 416 | 144 | 140 | 4 / 0 | 10 992 / 11 236 |
+| Période trois | 192 | 192 | 136 | 56 / 0 | 3 488 / 4 108 |
+| Période quatre | 128 | 100 | 100 | 12 / 12 | 2 592 / 2 800 |
+| Bascule à mi-chemin | 64 | 64 | 64 | 0 / 0 | 1 312 / 1 192 |
+
+Le lecteur U715 s'arrête sans aucun crédit sur ces 800 cas. L'oubli donne 40, le retrait de l'élargissement du passé 356, celui du changement de phase 144, l'horloge des commandes 396 et l'exigence de répétition 344. Sur les contrôles distincts, lecteur et dernier succès donnent 128/128 sur les lois courtes et 16/64 sur les deux lois longues exposées. La faible réussite des séquences longues limite la portée du résultat.
+
+**Ce qui change.** Sur `tree-1 exact 12/21/22` les onze premiers choix coïncident avec le retrait du rapprochement. Au douzième, le lecteur vise la destination au lieu de l'origine. À partir du seizième il prévoit d'après une période trois, trois immobilités annoncées et vérifiées, deux déplacements encore ambigus. Il termine en 21 commandes et dix sondes. Le retrait s'arrête après 22 commandes et douze sondes. Le premier changement précède le diagnostic de périodicité. Les rôles d'origine et de destination ainsi que les opérations de réinterprétation sont fournis. Les associations, les suffixes et le calendrier des effets se construisent en jeu.
+
+**Contre-épreuve.** Les douze pertes face au dernier succès concernent toutes `12/21/12/22`. Sur `tree-2 exact`, au geste 12 le lecteur prédit le déplacement à tort avec une période deux. La période quatre est envisagée au geste 20. Les douze sondes seront dépensées sans crédit. Sur les 304 parcours ayant invoqué une périodicité, la bonne période apparaît au moins une fois dans chacun, mais seulement 1 996 des 2 268 choix correspondants couvrent le bon mot. 1 352 des 1 432 prédictions univoques mesurables sont exactes, dont 912/912 sur les périodes trois et 440/520 sur les périodes quatre. Un crédit sans image reste hors mesure.
+
+**Coût.** Sur 992 scénarios par politique, 98,93 s contre 96,05 en direct, 104,42 au dernier succès et 43,56 sans réouverture, en concurrence. Médiane / p95 / maximum en ms 4,059 / 7,143 / 22,225 et hors capteurs et recherche 0,531 / 0,976 / 13,885. Maximum 31 branches et aucune coupure. Effet de l'inférence commune dans une famille synthétique. Aucun changement de pilote ni nouvel essai D.
+
+Vérifier par `node scripts/unified/history-confirm.mjs check docs/unified/evidence/U718b-confirm.json.gz`. Pour l'exemple remplacer `check` par `trace` et ajouter `tree-1 exact 12/21/22 full`.
