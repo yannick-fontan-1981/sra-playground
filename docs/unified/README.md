@@ -18950,3 +18950,25 @@ Le maintien de la ressource et la disponibilité de son bénéficiaire forment d
 **Première décision distincte sur le banc de développement** dans [C5c](evidence/C5c-access.json.gz). Au geste 14 de SS08 les deux lecteurs voient un accès ouvert en (48,30), servi par un contact en (30,21). Le concurrent local propose de descendre. Cela laisserait le bénéficiaire en (45,30) sans le contrôle requis pour entrer au geste suivant. Choisir ce participant permet de faire le pas à droite, prédit avant la décision. L'examen dépense douze transitions en plus des quatre du concurrent local. Le premier crédit arrive en 25 gestes au lieu de 27. Le même niveau est obtenu avec les deux politiques. Sur les dix départs, **14/80 dans les deux bras**, 605 puis 603 gestes, tous rejoués.
 
 Avec le relais usuel [C5d](evidence/C5d-access.json.gz), **40/80 dans les deux bras** et 1 845 gestes identiques. Le contrôle favorable ne justifie donc aucune promotion. Reproduction avec le même outil que C5a, groupes `passive schedule` puis `ordinary relay`. C6 vérifie séparément la contribution de chaque mécanisme et les observations d'entrée et de sortie.
+
+<a id="convergence-c6"></a>
+### C6a–c · Attribution de l'arbitrage temporel
+
+[Prédictions et retours sous contrainte](evidence/C6a-access.json.gz) · [relais intact](evidence/C6b-access.json.gz) · [comparaison contrôlée](evidence/C6c-access.json.gz). Les douze bras cumulent **14 694 gestes rejoués**, mêmes dix ouvertures natives, budgets de chaque lecteur inchangés. Les offres sont engagées avant le retour. Les observations de l'examinateur restent séparées.
+
+| Configuration | Relais usuel, niveaux et gestes | Concurrent local, niveaux et gestes |
+|---|---:|---:|
+| Modèle partagé autorisé | 40 et 1 845 | 14 et 603 |
+| Sans choix | 40 et 1 845 | 14 et 605 |
+| Sans transmission des faits | 40 et 1 845 | 14 et 605 |
+| Sans obligation | 40 et 1 845 | 14 et 605 |
+| Sans révision partagée | 40 et 1 845 | 14 et 603 |
+| Interrogations calculées directement | 40 et 1 845 | 14 et 603 |
+
+Le calcul direct remplace les déductions d'atlas et la datation. Les deux conditions partagent capteurs, simulation physique et arbitrage. La révision retirée est celle du désaccord de lecture commun. Les apprentissages des deux lecteurs demeurent intacts. Le relais usuel reproduit les dix empreintes de C2. La révision commune y sert trois tests d'occultation. Sa suppression retire les trois tests et laisse les gestes inchangés.
+
+Sur SS08 sous contrainte, les entrées puis sorties attendues en (48,30) et (51,30) sont constatées aux gestes 15 et 16, contre 16 et 17 sans autorité. Le repère de porte n'est plus mesurable pendant l'entrée, la position du bénéficiaire reste mesurable. L'examinateur recoupe chaque position à la lecture suivante. Les deux gestes économisés sur le premier niveau ne viennent donc pas uniquement du décalage du passage. Les faits et le calendrier coopèrent pour déplacer une décision. **Aucun niveau supplémentaire ni aucune perte dans ces comparaisons appariées**. Le concurrent artificiellement limité reste très inférieur au relais courant.
+
+Coûts du proposant AC du relais actif, 507 767 développements, 3 387 404 transitions débitées, 4,64 s de capteurs et 4,80 s de recherche. Consultation commune séparée, 164,5 ms cumulées, pire p95 par départ 0,340 ms, maximum 3,42 ms. Lecture plus recherche AC jusqu'à 542 ms. 23 branches au maximum sur 32. Sous contrainte, 308 755 développements contre 309 411 sans autorité, 12 simulations supplémentaires dans les deux bras. Les CPU totaux du relais actif, passif et direct (43,11 s, 35,42 s et 26,42 s) sont des relevés en ordre fixe et charge variable. Aucune conclusion de vitesse.
+
+Rejouer `node scripts/unified/access-experiment.mjs C6a.json.gz schedule passive noFacts noTime noReview direct` puis `node scripts/unified/access-experiment.mjs C6b.json.gz relay monitor unjoined undated unrevised local`. Vérifier les archives avec `node scripts/unified/access-attribution.mjs` et `node --test tests/unified/access-attribution.test.mjs`. La prochaine qualification cherche un projet réellement manquant. L'arbitrage seul ne crée pas une explication causale de la fermeture.
