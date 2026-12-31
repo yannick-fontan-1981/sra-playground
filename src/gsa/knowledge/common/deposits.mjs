@@ -122,8 +122,9 @@ export function validatePacket(input){
     const common=['tests','delay','groups','support','opposition','observedCost'];
     assert(Array.isArray(t.observedCost)&&t.observedCost.length===2&&t.observedCost.every(natural),'invalid testimony cost');
     if(t===ancestor){
-      record(t,[...common,'contexts','refinements','refutations']);
-      assert(natural(t.contexts)&&t.contexts>=2&&clause(t.refinements)&&natural(t.refutations),'single source');
+      record(t,[...common,'contexts','refinements','refutations'],['declared']);
+      if(t.declared!==undefined)assert(t.declared===true&&!profiles.length,'isolated manual comparator only');
+      assert(natural(t.contexts)&&(t.declared?t.contexts===0:t.contexts>=2)&&clause(t.refinements)&&natural(t.refutations),'single source');
     }else{
       record(t,[...common,'domain','exceptions','required']);
       assert(domains.includes(t.domain)&&clause(t.required),'unrecognized context');
@@ -132,7 +133,9 @@ export function validatePacket(input){
     }
     assert(Array.isArray(t.tests)&&t.tests.length>0&&t.tests.length<=32&&
       t.tests.every(s=>clause(s)&&s.length>0),'invalid estimated effect');
-    assert([t.groups,t.support,t.opposition].every(n=>natural(n)&&n>=2),'uncorroborated event');
+    const evidence=[t.groups,t.support,t.opposition];
+    assert(t.declared?[...evidence,...t.observedCost,t.refutations].every(n=>n===0):
+      evidence.every(n=>natural(n)&&n>=2),'uncorroborated event');
     assert(Array.isArray(t.delay)&&t.delay.length===2&&t.delay.every(n=>natural(n)&&n>0)&&
       t.delay[1]>=t.delay[0],'unbounded duration');
   }

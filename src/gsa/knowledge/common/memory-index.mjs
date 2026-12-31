@@ -33,7 +33,7 @@ function node(effect,parent,revision,profile={}){
   const output=parent?[goal,quantity]:[goal];
   return {key:domain?effect+'/'+domain:effect,revision,category:domain?'model':'principle',
     functions:['description','reasoning','mobilization'],roles,links,status:rule?'tested':'admitted',
-    origin:rule?'induced':'declared',effect,
+    origin:rule&&!rule.declared?'induced':'declared',effect,
     conditions:{necessary:[...active,...domain?[['argument','incidence',domain]]:[]],
       sufficient:[],supposed:rule?[['argument','stable',true]]:[],
       unknown:[['stock','other-causes',false]],exclude:[]},
@@ -49,7 +49,7 @@ function node(effect,parent,revision,profile={}){
       terms:rule?terms(rule):['balance-before-commitment']},
     // Only grouped evidence is transported. The detailed lineage with
     // local before and after observations stays in the examiner archive.
-    evidence:rule?[{group:'credible',kind:'for',before:'available-before',after:'restored',cost:rule.observedCost[0]},
+    evidence:rule&&!rule.declared?[{group:'credible',kind:'for',before:'available-before',after:'restored',cost:rule.observedCost[0]},
       {group:'disputed',kind:'against',before:'available-before',after:'lost',cost:rule.observedCost[1]}]:[],
     scope:{verified:rule?['returns-under-observation']:[],assumed:['until-first-disagreement'],
       open:['different-incidence','unknown-earliest-release'],exceptions:rule?.exceptions?.length?
