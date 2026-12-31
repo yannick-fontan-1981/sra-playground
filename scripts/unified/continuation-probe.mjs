@@ -13,7 +13,16 @@ import {read,digest,game,save,check} from './harness.mjs';
 import {replay} from './replay.mjs';
 
 const act='factoredmodeljointcreditrecorded',passive='factoredmodeljointcreditwatch';
+// A second stage crosses three residual representations, with and
+// without the learned rule. Comparisons in the first stage remain intact.
+export const geometry=Object.fromEntries([false,true].flatMap(accepted=>
+  Array.from({length:8},(_,mask)=>{
+    const omit=['memory','areas','outlines'].filter((_,j)=>mask&(1<<j));
+    if(!accepted)omit.push('confirmed');
+    return ['geometry'+Number(accepted)+mask,{policy:act,omit}];
+  })));
 export const settings={
+  ...geometry,
   control:{policy:passive},treatment:{policy:act},
   noRenewal:{policy:act,post:'watch'},noAdvice:{policy:act,post:'mute'},
   noAdviceControl:{policy:passive,post:'mute'},

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {controls} from '../../scripts/unified/continuation-cuts.mjs';
-import {settings} from '../../scripts/unified/continuation-probe.mjs';
+import {settings,geometry} from '../../scripts/unified/continuation-probe.mjs';
 
 class Relative{
   constructor(){
@@ -19,6 +19,16 @@ function example(){
   return a;
 }
 const make=o=>controls(o,o.policy);
+test('three residual cues vary independently while local comparisons stay intact',()=>{
+  assert.equal(new Set(Object.values(geometry).map(t=>t.omit.join(','))).size,16);
+  for(const [name,setup] of Object.entries(geometry)){
+    const a=example(),c=make(setup);
+    c.afterChoice(a);
+    const r=c.enter(a,fresh);
+    assert.equal(r.after.length,name.startsWith('geometry1')?2:0);
+    assert.deepEqual(r.remaining.laws,r.previous.laws);
+  }
+});
 test('no action, role value, identity or donor is accepted as a cut',()=>{
   for(const key of ['command','actor','role','game','donor','id','point','action'])
     assert.throws(()=>make({...settings.control,[key]:1}));
