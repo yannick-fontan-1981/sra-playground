@@ -23,9 +23,52 @@ const make=options=>new AccessArbiter(options);
 const contender=options=>new NearGoal(options);
 export const cases={
   ordinary:{},authority:{nominate:true},near:{short:true},defend:{short:true,nominate:true},
-  noFacts:{short:true,nominate:true,noFacts:true},noTime:{short:true,nominate:true,noObligation:true},
-  noReview:{short:true,nominate:true,noRevision:true},direct:{short:true,nominate:true,direct:true}
+  schedule:{short:true,bindEntry:true,nominate:true},passive:{short:true,bindEntry:true},
+  relay:{bindEntry:true,nominate:true},
+  noFacts:{short:true,bindEntry:true,nominate:true,noFacts:true},
+  noTime:{short:true,bindEntry:true,nominate:true,noObligation:true},
+  noReview:{short:true,bindEntry:true,nominate:true,noRevision:true},
+  direct:{short:true,bindEntry:true,nominate:true,direct:true},
+  unjoined:{bindEntry:true,nominate:true,noFacts:true},undated:{bindEntry:true,nominate:true,noObligation:true},
+  unrevised:{bindEntry:true,nominate:true,noRevision:true},local:{bindEntry:true,nominate:true,direct:true},
+  monitor:{bindEntry:true}
 };
+const pct=a=>a.length?a.slice().sort((x,y)=>x-y)[Math.ceil(a.length*.95)-1]:0;
+function profile(row,data){
+  const ticks=data.diagnostics;
+  const metrics=Object.fromEntries(['total','before','sensors','search','consultation','access','actual','after'].map(k=>{
+    const ms=ticks.map(t=>t[k]??0);
+    return [k,{n:ms.length,total:sum(ms),p95:pct(ms),peak:Math.max(0,...ms)}];
+  }));
+  const spent={search:0,edges:0,walks:0};
+  for(const [i,t]of ticks.entries()){
+    if(!t.effort||!row.decisions[i]?.credit&&i<ticks.length-1)continue;
+    for(const [key,m]of Object.entries({search:60000,edges:300000,walks:8})){
+      assert(t.effort[key]>=0&&t.effort[key]<=m);
+      spent[key]+=m-t.effort[key];
+    }
+  }
+  return {metrics,spent,incumbent:row.ordinary?.times,challenger:row.challenger?.times,
+    elapsed:row.elapsedMs,cpuUs:row.cpuUs};
+}
+// Examiner only. Re-anchor the predecessor's prediction in the next
+// publicly inferred state, not in the original projected trajectory.
+function receipt(row,i,x){
+  const steps=[];
+  for(let j=i;j<row.decisions.length&&j<=i+3;j++){
+    const d=row.decisions[j];
+    const r=d.replyA?.accessReview?.items.find(t=>t.id===x.id);
+    const step=row.steps[j];
+    const next=row.decisions[j+1]?.before;
+    const actual=next?.q?.evidence??next?.candidate?.proof?.evidence;
+    const seen=actual&&!d.credit?actual.frame.centers[actual.prior.agents[x.actor]]:undefined;
+    if(r?.position&&seen)assert.deepEqual(r.position,seen);
+    steps.push({ordinal:j+1,op:step.action,point:step.point,
+      after:step.after,status:r?.status,progress:r?.progress,observed:r?.position,seen,open:r?.open});
+    if(d.credit||r?.status==='crossed'||r?.status==='revised'||r?.status==='expired')break;
+  }
+  return {id:x.id,steps};
+}
 function summary(row,data){
   const a=report(row,data);
   const conclusions={},readings={},duty={},evidence=[];
@@ -54,9 +97,10 @@ function summary(row,data){
       first:ordinary?.command,second:candidate?.command,selected,reconsidered:q.nomination,reason:q.reason};
     decisions.push({...record,step:row.steps[i].action,point:row.steps[i].point});
     if(distinct&&q.rows.length)evidence.push({...record,items:candidate.proof.access.items,
-      rows:q.rows,cost:q.cost,reply:data.history[i],credit:d.credit});
+      rows:q.rows,cost:q.cost,reply:data.history[i],credit:d.credit,
+      ...q.nomination&&{follow:candidate.proof.access.items.map(x=>receipt(row,i,x))}});
   }
-  return {...a,local,motion,maxBranches,compared,offers,shifts,different,conclusions,readings,duty,evidence,decisions};
+  return {...a,profile:profile(row,data),local,motion,maxBranches,compared,offers,shifts,different,conclusions,readings,duty,evidence,decisions};
 }
 
 export async function one(code,key){

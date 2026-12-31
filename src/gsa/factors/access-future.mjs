@@ -23,8 +23,8 @@ function operations(s,menu){
 }
 // An existential witness suffices to withhold a veto. Conversely all
 // live reachable successors must be enumerated before claiming a miss.
-function repair(m,need,beyond,initial,menu,left,pay){
-  if(fastEscape(m,need,beyond,initial))return 'possible';
+function repair(m,need,beyond,initial,menu,left,pay,goal=s=>fastEscape(m,need,beyond,s)){
+  if(goal(initial))return 'possible';
   const seen=new Set([identify(initial)]);
   let now=[initial];
   for(let k=0;k<left;k++){
@@ -36,7 +36,7 @@ function repair(m,need,beyond,initial,menu,left,pay){
         if(!pay())return 'limit';
         const r=projection(m.g,s,op,law);
         if(r.risk)return 'unknown';
-        if(fastEscape(m,need,beyond,r.state))return 'possible';
+        if(goal(r.state))return 'possible';
         const id=identify(r.state);
         if(!seen.has(id)){seen.add(id);next.push(r.state)}
       }
@@ -45,6 +45,43 @@ function repair(m,need,beyond,initial,menu,left,pay){
     now=next;
   }
   return 'miss';
+}
+
+// The schedule comes from the current project. Missing it says nothing
+// about the existence of a later solution or the world's terminal state.
+// Refute a rival only after enumerating every live branch. For the
+// proposed replacement, exhibit a common next command for all live laws.
+function directEntry(m,need,states,menu,left,pay){
+  const all=states.every(s=>s.agents[need.actor]===need.via);
+  if(all)return {kind:'now'};
+  if(left!==1||!states.length||!states.every(s=>s.turn===states[0].turn))return;
+  const first=states[0];
+  const distance=op=>m.g.step[op]?.[first.agents[need.actor]]===need.via?0:1;
+  const actions=operations(first,menu).sort((a,b)=>distance(a)-distance(b));
+  for(const op of actions){
+    if(op<0)continue;
+    let all=true;
+    for(const s of states){
+      const modes=laws(m,s,op);
+      if(!modes.length)return;
+      for(const mode of modes){
+        if(!pay())return;
+        const result=projection(m.g,s,op,mode);
+        if(result.risk||result.state.agents[need.actor]!==need.via){all=false;break}
+      }
+      if(!all)break;
+    }
+    if(all)return {kind:'next',command:{d:op}};
+  }
+}
+function timely(m,need,beyond,ours,theirs,input,left,pay){
+  const goal=s=>wins(m.g,s)||[need.via,beyond].includes(s.agents[need.actor]);
+  for(const t of theirs){
+    const result=repair(m,need,beyond,t.state,input.menu,left,pay,goal);
+    if(result!=='miss')return {kind:result};
+  }
+  const witness=directEntry(m,need,ours.map(t=>t.state),input.menu,left,pay);
+  return witness?{kind:'miss',witness}:{kind:'no witness'};
 }
 
 function outcome(m,need,beyond,command,t){
@@ -73,7 +110,9 @@ export function futureFor(base,x,input,cost,limit){
   const a=f.indices.map(i=>f.projections[i]);
   const ordinary=a.map(t=>outcome(m,need,beyond,offered.command,t));
   const records={ordinary,candidate:[],repair:'unnecessary'};
-  if(ordinary.some(t=>t.terminal||t.open||t.progress==='via'||t.progress==='beyond'||
+  const left=x.entry-input.at;
+  const schedule=input.bindEntry&&left>=0&&left<=1&&left<input.remaining;
+  if(ordinary.some(t=>t.terminal||(!schedule&&t.open)||t.progress==='via'||t.progress==='beyond'||
     t.coverage!=='live'))return records;
   const action=input.candidate?.command;
   if(!action||!input.menu.includes(action.d))return records;
@@ -81,13 +120,18 @@ export function futureFor(base,x,input,cost,limit){
   if(op==null)return records;
   const live=laws(m,m.state,op);
   if(!live.length)return records;
-  const projected=[];
+  const projected=[],ours=[];
   for(const law of live){
     if(!pay())return {...records,repair:'limit'};
-    projected.push(outcome(m,need,beyond,action,projection(m.g,m.state,op,law)));
+    const r=projection(m.g,m.state,op,law);
+    ours.push(r);
+    projected.push(outcome(m,need,beyond,action,r));
   }
   records.candidate=projected;
-  const left=x.entry-input.at;
+  if(schedule){
+    records.timing=timely(m,need,beyond,ours,a,input,left,pay);
+    return {...records,repair:records.timing.kind};
+  }
   if(left<0||left>=input.remaining)return {...records,repair:'unknown'};
   for(const t of a){
     const status=repair(m,need,beyond,t.state,input.menu,left,pay);
@@ -126,7 +170,9 @@ export function resolveAccess(x,input,future,changeable=true){
   if(!complete(ordinary,a))return result('unknown alternative');
   if(ordinary.some(t=>t.terminal))return result('independent completion');
   if(ordinary.some(through))return result('possible passage');
-  if(ordinary.some(t=>t.open))return result('available');
+  const siteOpen=ordinary.some(t=>t.open);
+  const timing=input.bindEntry&&future.timing?.kind==='miss'&&future.timing.witness;
+  if(siteOpen&&!timing)return result('available');
   if(repair!=='miss')return result(repair==='possible'?'replaceable later':'unknown renewal');
   if(!complete(candidate,b)||!complete(x.predictions,b))return result('unmeasured');
   if(candidate.some(t=>t.terminal||t.progress==='beyond'))return result('independent forecast');
@@ -138,6 +184,7 @@ export function resolveAccess(x,input,future,changeable=true){
   if(x.entry===input.at&&candidate.some(t=>t.progress!=='via'))return result('late entry');
   if(!changeable)return result('protected');
   if(candidate.every(t=>t.progress==='via'))return result('enter',true);
+  if(siteOpen&&timing)return result('enable timely entry',true);
   if(candidate.every(t=>substitute(x,t)))return result('replace',true);
   return result(obligation,true);
 }

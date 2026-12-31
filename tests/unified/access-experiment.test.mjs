@@ -8,7 +8,7 @@ import {identify} from '../../src/gsa/factors/processes.mjs';
 import {AccessWindows} from '../../src/gsa/knowledge/atlas/access-window.mjs';
 import {read} from '../../scripts/unified/harness.mjs';
 
-function example(menu=[4,6],tweaks={}){
+function example(menu=[4,6],tweaks={},cargo=false){
   // Two participants. One is standing on a contact. Moving it to
   // the right closes a passage. The other could enter in two commands.
   const cells=Array.from({length:6},(_,i)=>({source:[i%3,Math.floor(i/3)],center:0}));
@@ -18,12 +18,13 @@ function example(menu=[4,6],tweaks={}){
   const g={cells,barrier:[,gate],conditions:[condition],wall:[],water:[],tones:[1,2],sites:[2,5],
     floor:0,m:{cells,hit:([x,y])=>cells[x+3*y]},step:[,,,[-1,0,1,-1,3,4],[1,2,-1,4,5,-1]]};
   const s={turn:1,agents:[0,3],crates:[],mirrors:[],bridges:[],threats:[]};
+  if(cargo){s.agents[1]=4;s.crates.push(3)}
   const m={g,state:s,version:1,live:[[{ }],[{ }]]};
   const forecast=op=>({op,source:identify(s),version:1,indices:[0],projections:[projection(g,s,op,{})]});
   const ordinary={command:{d:4},forecast:forecast(4)},command={d:6,p:[0,0]};
   const expected={forecast:forecast(-1)};
   const r=expected.forecast.projections[0].state;
-  const states=[r,{...r,agents:[1,3]},{...r,agents:[2,3]}];
+  const states=[r,{...r,agents:[1,s.agents[1]]},{...r,agents:[2,s.agents[1]]}];
   const windows=new AccessWindows();
   const access=windows.before(m,0,command,expected,states,1);
   const x=access.items[0];
@@ -121,4 +122,50 @@ test('Both archived comparisons distinguish conflicts and interventions on the s
       assert(arm.rows.every(t=>t.maxBranches<=32&&t.shifts===0&&t.decisions.length===t.replay));
     }
   }
+});
+
+test('An open contact does not suffice when a beneficiary must take control before entry',()=>{
+  const config={bindEntry:true};
+  assert.equal(example(undefined,{},true).compare().prefer,false);
+  const active=example(undefined,config,true);
+  const a=active.compare();
+  assert(a.prefer);
+  assert.equal(a.rows[0].conclusion,'enable timely entry');
+  const f=a.rows[0].future;
+  assert(f.ordinary.every(t=>t.open));
+  assert.deepEqual(f.timing,{kind:'miss',witness:{kind:'next',command:{d:4}}});
+  const insufficient=example(undefined,config,true);
+  insufficient.base.budget.branches=2;
+  assert.equal(insufficient.compare().prefer,false);
+  const relax=example(undefined,config,true);
+  relax.x.entry++;
+  assert.equal(relax.compare().prefer,false);
+  const blocked=example(undefined,config,true);
+  blocked.base.model.g.wall[1]=true;
+  assert.equal(blocked.compare().prefer,false);
+  const unavailable=example(undefined,config,true);
+  unavailable.input.remaining=1;
+  assert.equal(unavailable.compare().prefer,false);
+  const conflict=example(undefined,config,true);
+  conflict.x.predictions[0].coverage='partial';
+  assert.equal(conflict.compare().prefer,false);
+  const empty=example(undefined,config,true);
+  empty.base.model.live[0]=[];
+  assert.equal(empty.compare().prefer,false);
+});
+
+test('The project deadline changes one command only in the independent approach control',()=>{
+  const tight=read('docs/unified/evidence/C5c-access.json.gz');
+  const usual=read('docs/unified/evidence/C5d-access.json.gz');
+  assert.deepEqual(usual.pairs[0].changes,[]);
+  const [a,b]=tight.arms;
+  const [first]=tight.pairs[0].changes;
+  assert.equal(tight.pairs[0].changes.length,1);
+  assert.equal(first.control.prior,first.treatment.prior);
+  assert.equal(first.control.selected,false);
+  assert.equal(first.treatment.selected,true);
+  assert.equal(first.delta,0);
+  assert.equal(first.commands,-2);
+  assert.equal(a.steps-b.steps,2);
+  for(const arm of [...tight.arms,...usual.arms])assert(arm.rows.every(t=>t.maxBranches<=32));
 });

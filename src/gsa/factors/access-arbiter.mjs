@@ -11,7 +11,7 @@ export class AccessArbiter extends SharedAccess{
     const distinct=ordinary?.command&&candidate?.command&&!agrees(ordinary.command,candidate.command);
     const limit=Math.min(12,32-8-4-packet.cost.branches-(candidate.proof.cost?.branches??32));
     let forCandidate=false,blocked=false;
-    const q={...input,at:this.at};
+    const q={...input,at:this.at,bindEntry:!!this.options.bindEntry};
     for(const [i,x]of packet.items.entries()){
       const row=out.rows[i];
       const need=duty(x,this.at);
