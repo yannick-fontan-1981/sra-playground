@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Dernière évaluation vérifiée U644z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
-**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 49 niveaux sur 80 entre U654 et U662. 4 jeux terminés sur les dix départs ouverts. Gains nets sur les départs connus, SS10 +3 et SS09 +2 et SS03 +1 et SS06 +1.
+**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 50 niveaux sur 80 entre U654 et U663. 4 jeux terminés sur les dix départs ouverts. Gains nets sur les départs connus, SS10 +3 et SS09 +2 et SS03 +1 et SS06 +2.
 
 | Lecteur isolé | Niveaux natifs | Gains / pertes | Gestes | Développements | Transformations |
 |---|---:|---:|---:|---:|---:|
@@ -20,6 +20,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U659](evidence/U659b-projects.json.gz) · Rôles et accès révisés | 47/80 | 1 / 0 | 2 237 | 434 829 | [438/800](evidence/U659d-projects.json.gz) |
 | [U661](evidence/U661b-projects.json.gz) · Superpositions et transmission | 48/80 | 1 / 0 | 2 381 | 468 751 | [446/800](evidence/U661d-projects.json.gz) |
 | [U662](evidence/U662b-projects.json.gz) · Objets et projections | 49/80 | 1 / 0 | 2 402 | 470 326 | [449/800](evidence/U662d-projects.json.gz) |
+| [U663](evidence/U663b-projects.json.gz) · Moyens concurrents et distances | 50/80 | 1 / 0 | 2 444 | 471 237 | [455/800](evidence/U663d-projects.json.gz) |
 
 Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Ces contrôles précèdent les modifications du lecteur. Une présentation transformée reste une variante du même jeu.
 
@@ -19496,3 +19497,32 @@ Aucune perte par niveau, mêmes quatre jeux terminés et 38/100 présentations t
 **Prochaine épreuve.** Une première route possible dans un modèle relâché suffit-elle à rendre le moyen envisagé obligatoire ? Le cas suivant met en concurrence des accès qui se ferment mutuellement et un support consommable.
 
 **Reproduction.** Procédure U655, `waves.signs` et ensembles `native`, `signs`, `extended`. Comparer avec `node scripts/unified/reconstruction-series.mjs signs <U662> <ensemble> <sortie-neuve.json.gz> <U661>`. Vérifier avec `node --test tests/knowledge/atlas/projected-signs.test.mjs tests/unified/activation-series.test.mjs`. [Natif](evidence/U662b-projects.json.gz) · [Retraits et prévisions](evidence/U662c-projects.json.gz) · [Transformations](evidence/U662d-projects.json.gz).
+
+### U663 · Chercher un autre moyen après une première réponse positive
+
+[Code gelé](https://github.com/yannick-fontan-1981/sra-playground/commit/a03be96ebee88af58e55f66b3915d595b6c9b0ee) · Lot 3 · Dix départs publics de développement du lecteur isolé. Budget et perception de U662. Aucune indication de méthode ou de trajectoire dans l'entrée du lecteur.
+
+**Besoin extrait du modèle.** Sur le troisième départ de SS06, autoriser le franchissement de tous les accès conditionnels suffit à relier deux régions. La première réponse positive arrêtait l'enquête. Or deux groupes de sept sites ont des conditions opposées. Aucune des deux configurations statiques ne permet le trajet à sec. Cet écart porte sur le chemin dans un seul état des accès. Il reste possible de passer en plusieurs phases.
+
+**Révision et décision.** Le modèle remet en question les prémisses du premier accès et conserve le même point de départ et la même destination. Il trouve deux ensembles minimaux suffisants dans la représentation relâchée, avec les accès ou avec des supports. L'autre moyen donne une expérience réalisable. Au geste 72 la sélection du second participant en (6,18) remplace la direction 2. Après trois mouvements une charge devient un support en 106 et deux charges restent disponibles. La distance doit alors tenir compte du nouvel appui et des sept fermetures actuelles. Au geste 76, les coûts vers les deux destinations valent 21 et 22 pour un acteur, 17 et 18 pour l'autre. L'affectation coûte 39. Le projet de 40 commandes aboutit au crédit au geste 115. Les deux recherches totalisent 46 développements et 343 transitions. Les 43 retours intermédiaires sont couverts par au moins une prévision vivante scellée avant le choix et le crédit est prévu. Les sept présentations débloquées satisfont ce contrôle.
+
+**Rôle de chaque opération.** Sur 33 présentations de trois départs, U662 obtient 63/264, la substitution seule 63, la distance actualisée seule 63, ensemble 70. Interaction de +7 niveaux sur sept présentations du même cas. Conserver l'ancien sol ou ouvrir tous les accès dans le calcul des distances ramène le score à 63. Essayer directement le moyen concurrent suffit aussi à obtenir 70. Le diagnostic d'opposition n'a donc pas de gain propre identifié. Autoriser le partage fictif d'une destination ou enlever la pondération donne aussi 70, avec respectivement 15 et 81 851 développements supplémentaires sur la série. Privilégier dès l'ouverture le centre visuel distinct, contrôle simple repris de U662, atteint 72.
+
+**Généralité du calcul logique.** Le programme propose la prochaine question en fonction des ensembles encore possibles. Une réponse affirmative suffit pour les surensembles et une réponse négative pour les sous-ensembles, seulement pour une requête monotone. Sur les 166 fonctions monotones non constantes de quatre conditions, 453 premiers témoins minimaux et huit consultations supplémentaires au plus, le calcul retrouve les 1 397 ensembles minimaux attendus, premier témoin inclus à chaque essai, en 2 420 consultations. Le retrait de la sélection équilibrée et des implications laisse manquer 190 ensembles à cette limite. Cette épreuve porte sur les possibilités logiques. Les états physiques exigent leur propre simulation. Les catégories de passages, la transformation de la requête, les opérateurs de transport et le calcul de distance restent programmés.
+
+| Mesure | U662 | U663 | Direct à hypothèses égales |
+|---|---:|---:|---:|
+| Niveaux natifs | 49/80 | 50/80 | 50/80 |
+| Gestes natifs | 2 402 | 2 444 | 2 444 |
+| Développements et transitions | 470 326 et 2 978 551 | 471 237 et 3 002 280 | 471 237 et 3 002 280 |
+| CPU natif en secondes | 45,610 | 42,204 | 40,611 |
+| Niveaux transformés | 449/800 | 455/800 | 455/800 |
+| Gestes transformés | 21 588 | 21 840 | 21 840 |
+| Développements et transitions | 4 274 787 et 26 881 302 | 4 280 244 et 27 023 683 | 4 280 244 et 27 023 683 |
+| CPU transformé en secondes | 510,301 | 535,655 | 446,826 |
+
+Aucune perte. Toujours quatre des dix jeux et 38 des 100 présentations transformées terminés. Sur 2 450 occasions natives, huit épisodes atteignent au moins une limite. Au plus 29 branches. Temps médian 4,08 ms, 95e centile 11,86 ms, maximum 645,43 ms. Hors perception et recherche, 95e centile 2,50 ms. Maximum mémoire 400 908 Kio. Les temps CPU sont indicatifs. Le contrôle direct reproduit les décisions, avec moins de CPU sur ces deux passages. Aucun changement du pilote ni nouvelle preuve indépendante.
+
+**Prochaine question.** Une possibilité peut-elle rester introuvable alors que la transition nécessaire est déjà représentée et simulable ? Comparer le prolongement de la même recherche et l'examen des faits conjoints encore inexplorés sur la même géométrie.
+
+**Reproduction.** Procédure U655, `waves.means` et ensembles `native`, `means`, `extended`. Comparer avec `node scripts/unified/reconstruction-series.mjs means <U663> <ensemble> <sortie-neuve.json.gz> <U662>`. Vérifier avec `node --test tests/knowledge/atlas/route-alternatives.test.mjs tests/unified/activation-series.test.mjs`. [Natif](evidence/U663b-projects.json.gz) · [Retraits et prévisions](evidence/U663c-projects.json.gz) · [Transformations](evidence/U663d-projects.json.gz).

@@ -256,7 +256,8 @@ export function development(){
     ['U658','banking','retained','Appuis consommés'],
     ['U659','rebound','banking','Rôles et accès révisés'],
     ['U661','revisedOrder','rebound','Superpositions et transmission'],
-    ['U662','projectedSigns','revisedOrder','Objets et projections']
+    ['U662','projectedSigns','revisedOrder','Objets et projections'],
+    ['U663','otherMeans','projectedSigns','Moyens concurrents et distances']
   ];
   const lines=[];
   for(const [id,arm,ref,label]of publications){

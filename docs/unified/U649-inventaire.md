@@ -41,6 +41,12 @@ Ce relevé nomme les lacunes et situe les interventions. Une question peut recou
 | Ressources, possibilités, stratégies | Le déficit en porteurs est calculé de chaque côté de la coupure. La configuration des porteurs organise la diversité des plans sous budget. La combinaison avec la révision de l'occupation rétablit neuf présentations de SS03. | La construction géométrique de la file existait. Deux orientations résistent. Les reprises sont encore sélectionnées par une condition écrite dans le consommateur. |
 | Métacognition | Une limite de recherche peut entraîner la révision du classement et de la diversité de la frontière, avec lois inchangées. Le témoin qui reproduit la même recherche échoue. | Rechercher le producteur d'une conséquence utile sans nommer le changement de méthode. |
 
+## Mise à jour après U662 et U663
+
+- **Représentations et conservation.** La lecture d'une couleur varie avec sa place. La trace d'un déplacement peut exposer un témoin local et départager deux matériaux sans changer les identités. Sur SS06, la comptabilité des charges suffit déjà à réviser le choix. Pas de gain propre établi pour la lecture des pixels.
+- **Nécessité, moyens et composition.** Après un premier accès obtenu en relâchant les conditions, chercher une autre combinaison minimale en contestant une prémisse. Distinguer un chemin relâché d'un chemin réalisable sous une même configuration, puis d'une succession de configurations. La contradiction statique ne porte que sur le deuxième. Sur SS06 le substitut réussit aussi si on l'essaie directement.
+- **Révision de méthode et ressources.** Après une installation, conserver l'objectif, l'appui obtenu et la phase observée pour réévaluer les distances. Le rétablissement d'un sol praticable et le maintien des fermetures changent la décision. L'affectation injective et la pondération améliorent surtout le coût de recherche. Les quatorze questions n'ont pas encore toutes été confrontées à chacun des quatre niveaux de représentation.
+
 ### Provenance
 
 [Atlas AC9c](../knowledge/atlas/AC9c.md), [AC10a](../knowledge/atlas/AC10a.md), [AC11a](../knowledge/atlas/AC11a.md). Pour les études U, les gels, les contrôles et les preuves sont inscrits dans le [registre des expériences](README.md). L'inventaire n'introduit aucun changement dans le pilote ou dans le nombre de formes.

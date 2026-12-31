@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {isDeepStrictEqual} from 'node:util';
 import {read,digest} from '../../scripts/unified/harness.mjs';
 import {verifyComparison} from '../../scripts/unified/project-comparison.mjs';
 
 const revisions={
+  U663:'a03be96ebee88af58e55f66b3915d595b6c9b0ee',
   U662:'825c0920c561a270bf536f91fe67107458bcc453',
   U661:'8cf8357377e3d1fba9404255bd93c1b9c122fe30',
   U659:'fe4acf18b7bfabbd83cc6db53f48cf08ece25ddd',
@@ -305,5 +307,48 @@ test('U662 tests a fresh projected mark on the common prefix and separates align
     const origin=v.samples.find(t=>t.i===72).prior.registration;
     assert.deepEqual([origin.prior,origin.phase,origin.d],[[2,0],[2,2],3]);
     assert.equal(v.samples.find(t=>t.i===71).result.status,'credit');
+  }
+});
+
+test('U663 revisits one relaxed witness, then prices the realized geometry on a live forecast',()=>{
+  for(const [tag,won,actions,gain]of [['b',50,2444,1],['c',70,3885,7],['d',455,21840,6]]){
+    const {x,pair}=checked('U663'+tag,'projectedSigns','otherMeans','directMeans');
+    const m=x.arms.otherMeans.metrics, main=pair('projectedSigns','otherMeans');
+    assert.deepEqual([m.won,m.actions,main.gained],[won,actions,gain]);
+    const changed=main.differences.filter(t=>!t.equal);
+    assert.equal(changed.length,gain);
+    assert(changed.every(t=>t.code==='SS06'&&t.delta===1));
+    if(tag!=='c')continue;
+    const score=k=>x.arms[k].metrics.won;
+    for(const k of ['alternativeOnly','pricesOnly','measureOnly','oldSurface','allOpen'])assert.equal(score(k),63);
+    assert.equal(score('otherMeans')-score('alternativeOnly')-score('pricesOnly')+score('projectedSigns'),7);
+    for(const k of ['earlySupply','oneTarget','unitCost'])assert.equal(score(k),70);
+    assert.equal(score('quickMeans'),72);
+    for(const event of changed){
+      const {samples}=x.details.find(t=>t.code===event.code&&t.view===event.view);
+      const d=samples.filter(t=>t.prior.tracking);
+      assert.deepEqual([d[0].i,d.length],[event.first.at,44]);
+      const {means}=d[0].prior;
+      assert.equal(means.status,'alternative');
+      assert.deepEqual(means.trials.solutions,[[2],[3]]);
+      assert.deepEqual(means.poses.map(r=>r.supported),[false,false]);
+      for(const [k,t]of d.slice(0,-1).entries()){
+        assert(t.result.explained);
+        assert(t.prior.forecast.some(w=>w.live&&isDeepStrictEqual(w.positions,d[k+1].prior.priorPosition)));
+      }
+      assert(d.at(-1).prior.forecast.some(w=>w.live&&w.credit));
+      assert.equal(d.at(-1).result.status,'credit');
+      if(event.view!=='native')continue;
+      assert.deepEqual([event.first.old.action,event.first.issued.action],[2,6]);
+      const r=row(x,'otherMeans','SS06'), log=i=>x.observations[r.trace].find(t=>t.i===i).prior;
+      assert.deepEqual(r.cost,[33,38,44,1]);
+      const a=log(72),b=log(76);
+      assert.deepEqual(a.project.phases.supply.changes.map(t=>[t.after,t.placed,t.stock]),[[4,[106],2]]);
+      assert.deepEqual(d[4].prior.priorPosition.bridges,[106]);
+      const v=b.project.phases.valuation;
+      assert.deepEqual([v.holds,v.table,v.price,v.estimates],[[106],[[21,22],[17,18]],39,134]);
+      assert.equal(v.excluded.length,7);
+      assert.deepEqual([60000-b.effort.search,300000-b.effort.edges],[46,343]);
+    }
   }
 });
