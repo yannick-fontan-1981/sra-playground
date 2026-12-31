@@ -1,0 +1,64 @@
+{
+  "sha": "463509cb2540a934760a9ba737099a54346fb298",
+  "rep": 0,
+  "condition": "early",
+  "stage": "acquisition",
+  "input": {
+    "frame": [
+      19,
+      7,
+      26,
+      null,
+      null,
+      23,
+      31
+    ],
+    "menu": [
+      45,
+      41,
+      13,
+      22,
+      2,
+      46,
+      6,
+      24,
+      52,
+      50,
+      28
+    ],
+    "remaining": 1
+  },
+  "seal": "8525a35fc6dd31019ae8404aa068aca18f79f7ffb850e248b2f4ab997488e922",
+  "gaps": 2,
+  "proof": {
+    "retained": [],
+    "remaining": 1,
+    "spend": {
+      "branches": 0,
+      "tests": 0,
+      "projections": 0,
+      "cacheHits": 0,
+      "alternatives": 0
+    },
+    "caps": {
+      "branches": 32,
+      "tests": 12288,
+      "projections": 2048
+    },
+    "rounds": [],
+    "status": "no-evidence",
+    "learned": [],
+    "calls": [],
+    "forms": 0,
+    "total": 0
+  },
+  "action": false,
+  "coverage": {
+    "contexts": 0,
+    "effects": 0
+  },
+  "calibrationActions": 0,
+  "evaluationActions": 0,
+  "exit": 1,
+  "cause": "No first experiment"
+}

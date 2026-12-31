@@ -11,6 +11,8 @@ import {compileAtlas} from '../../src/gsa/knowledge/atlas/catalogue.mjs';
 import {createEpisodeReader} from '../../src/gsa/knowledge/atlas/episode-reader.mjs';
 import {series,conditions,laboratory,exactFirst} from './measurement-world.mjs';
 
+// Preserve the failed first draw, including the order of every sample.
+export const seed='463509cb2540a934760a9ba737099a54346fb298';
 export const controls=Object.freeze({
   model:{},direct:{direct:true},single:{single:true},noExpiry:{ignoreLoss:true},
   neither:{single:true,ignoreLoss:true},longer:{single:true,extra:true},
@@ -92,7 +94,10 @@ function control(world,arm,library,capture) {
   const clock={before:[],review:[]},runs=[];
   const startTests=process.cpuUsage(),earlier=performance.now();
   for(const x of world.sample){
-    const result=trial(reader,world,x,clock);
+    // The cold control has no previous episode, even if the reader
+    // initiates an experiment in an unfamiliar incomplete context.
+    const device=arm==='cold'?createEpisodeReader({library}):reader;
+    const result=trial(device,world,x,clock);
     if(!runs.length&&capture)capture(result,training);
     runs.push(compressed(result));
     assert.deepEqual(reader.coverage(),training.learned);
@@ -106,7 +111,7 @@ function control(world,arm,library,capture) {
 export function evaluate(sha,first) {
   const library=compileAtlas(),cases=[],examples=[];
   for(let rep=0;rep<series;rep++)for(const condition of conditions){
-    const world=laboratory(sha,rep,condition);
+    const world=laboratory(seed,rep,condition);
     const data={rep,condition,controls:{}};
     const order=Object.keys(controls);
     const offset=rep%order.length;
@@ -124,7 +129,7 @@ export function evaluate(sha,first) {
     data.indices=world.sample;
     cases.push(data);
   }
-  return {sha,version:1,node:process.version,platform:process.platform,arch:process.arch,
+  return {sha,seed,version:2,node:process.version,platform:process.platform,arch:process.arch,
     conditions,series,controls,cases,examples};
 }
 

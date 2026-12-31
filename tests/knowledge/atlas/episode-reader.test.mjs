@@ -86,3 +86,25 @@ test('Ambiguous third-party choices and foreign input fields cannot train a spur
   assert(!r.consider({...view,frame:[2,null]}));
   assert.equal(r.proof().status,'no-evidence');
 });
+
+test('A blank without a previously visible value need not prevent the first experiment',()=>{
+  const r=createEpisodeReader({library}),blank={frame:[null,null,null],menu:[9,8],remaining:1};
+  assert.equal(r.consider(blank),undefined);
+  r.boundary();
+  const sample={...blank,frame:[1,null,null]};
+  assert.equal(r.consider(sample).command,9);
+  r.commit(9);
+  r.receive({frame:[null,2,1],menu:[],credit:true});
+  r.boundary();
+  assert.equal(r.consider(sample).command,8);
+  r.commit(8);
+  r.receive({frame:[null,null,null],menu:[],credit:false});
+  r.boundary();
+  const detail={...blank,frame:[2,null,1]};
+  assert.equal(r.consider(detail).command,9);
+  r.commit(9);
+  r.receive({frame:detail.frame,menu:[8],credit:false});
+  r.boundary();
+  assert.equal(r.consider({...blank,frame:[2,null,null]}),undefined);
+  assert.deepEqual(r.coverage(),{contexts:2,effects:3});
+});

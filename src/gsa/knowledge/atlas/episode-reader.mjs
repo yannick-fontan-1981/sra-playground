@@ -14,7 +14,7 @@ const same=(a,b)=>a.length===b.length&&a.every(v=>b.includes(v));
 const consistent=(r,x)=>r.length===x.length&&x.every((v,i)=>v==null||v===r[i]);
 const stable=({credit,frame,menu})=>encode([credit,frame,menu.slice().sort((a,b)=>a-b)]);
 
-// Bound one-step records to a particular fully visible opening. If
+// Bind one-step records to a public opening at the learned precision. If
 // duplicates disagree, stop treating that record as a deterministic law.
 export function createEpisodeReader(options={}) {
   const library=options.direct?undefined:options.library??compileAtlas();
@@ -31,8 +31,12 @@ export function createEpisodeReader(options={}) {
     if(received&&(encode(received.frame)!==encode(frame)||!same(received.menu,menu)))
       throw Error('Missing episode boundary');
     if(!live)live=rows.filter(t=>consistent(t.opening,frame));
-    const familiar=frame.every(v=>v!==null);
-    const origin=!received&&familiar;
+    // At the first encounter a blank may be an unoccupied channel.
+    // Once a channel has carried a value, hiding it cannot turn the
+    // coarser view into a new, fully identified training context.
+    const grounded=frame.some(v=>v!=null)&&rows.every(r=>
+      r.opening.length===frame.length&&r.opening.every((v,i)=>v==null||frame[i]!=null));
+    const origin=!received&&grounded;
     const known=origin&&index.get(encode(frame));
     const unknown=origin&&menu.find(op=>!known?.tried.has(op));
     if(stale)prior={status:'unanticipated-return',reason:stale};
