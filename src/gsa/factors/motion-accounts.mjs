@@ -112,6 +112,7 @@ export class MotionAccounts{
       const compatible=mechanisms.filter(k=>x.predictions[k]===actual);
       const retained=x.active.filter(k=>compatible.includes(k));
       const r={id:x.id,actual,compatible,retained};
+      if(retained.length&&retained.length<x.active.length)r.narrowed=true;
       if(new Set(Object.values(x.predictions)).size>1){
         if(!retained.length){
           s.history=[];s.resets++;r.contradiction=true;

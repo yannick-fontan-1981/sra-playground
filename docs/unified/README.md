@@ -18488,3 +18488,20 @@ Interaction de deux niveaux et d’un jeu sur ces départs. Les effets se succè
 **Portée visuelle.** [Dix transformations sur 18 jeux](evidence/U622c-projections.json.gz), 15 780 gestes rejoués dans 360 parcours. Les résultats passent de 75 à 89 niveaux et de 3 à 8 parcours terminés sur 180, sans perte. Les 14 gains et les cinq parcours supplémentaires concernent tous SKBN. La réflexion verticale et le demi-tour restent à cinq niveaux sur six. Ces variantes ne constituent pas cinq jeux nouveaux. Le second jeu dont le parcours change sous les dix transformations, SS09, coûte 34 gestes supplémentaires à score inchangé.
 
 **Reproduction.** `node scripts/unified/contact-trials.mjs <étude> <sortie.json.gz>` avec `coexistence` et `factor`. Pour les projections, `node scripts/unified/contact-views.mjs <lot.json.gz> test palette combined shift mirror transpose vertical halfturn clockwise counterclockwise anti` puis `node scripts/unified/contact-views.mjs <rapport.json.gz> join <lot.json.gz>`. Le calcul peut être réparti en lots disjoints puis joint. 18 tests des rôles, retours, commandes et projections. La politique actuellement qualifiée reste inchangée.
+
+<a id="arbitrage-u623"></a>
+### U623a · Le modèle de contact peut-il modifier utilement le pilote complet ?
+
+**Protocole fixé avant comparaison.** U622 partait seul de l’image initiale. Ici les compétences habituelles disposent toujours de leurs informations et de leurs engagements. Le nouveau lecteur reçoit les pixels publics dans le repère commun, le menu et le solde. Il crée son propre besoin avant de connaître le choix concurrent. Il voit ensuite la commande réellement exécutée, même après refus, puis son retour. Changement de niveau, annulation et réinitialisation ferment l’épisode. Une hypothèse de reprise doit encore retrouver l’image prévue.
+
+| Édition, après `counted-factored` | Droit supplémentaire |
+|---|---|
+| `stagedroles` | Témoin U614 |
+| `contactobserver` | Lecture et prévision, aucune autorité |
+| `contactauthority` | Proposer un arrangement ou une reprise lorsqu’un choix de réponse simple ou une impasse le permet |
+| `contactsearch` | Proposer aussi une enquête et ses premières sondes |
+| `contactexclusive` | Même droit en interdisant le cumul sol et destination, pour contrôler cette hypothèse |
+
+Le pilote conserve les engagements et vérifie les droits de retour. Une proposition identique au choix existant ne compte jamais comme changement. Les compteurs séparent la consultation, l’accord, la protection, l’admission, l’exécution finale, la réduction des hypothèses et le crédit. Chaque décision finale doit encore être comparée aux parcours témoins. Le premier essai porte sur les 40 départs ouverts de U606. Aucune modification de la référence, des 20 réserves ou des exclusions du panel. L’attribution d’un gain indépendant exige le rejeu masqué et la comparaison à U447z.
+
+986 tests passés dont cinq sur le contrat d’arbitrage. Les 371 fonctions liées à la mesure par famille conservent la même empreinte. Aucun score U623 à ce stade.
