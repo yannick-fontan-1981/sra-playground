@@ -22,6 +22,7 @@ function describe(r,field){
       observed:given.confirmedMovements,scope:t.scope,obstruction:t.threatened,
       continuation:path,goal:given.receptor[0],question:t.question,requires:t.missing,
       condition:t.condition,forecast:projected,reason,revalidated:t.revalidated,
+      origin:field.boxes[given.where],region:field.boxes[f.target],
       choices:t.allowed.map(i=>field.points[i])},
     terms:[...new Set(cost.calls.flatMap(t=>t.used??[]))],branches:cost.branches
   }};
@@ -31,7 +32,7 @@ export function createJointFieldReader(options){
   const indication=createFieldReader(options);
   let domain,field,latest;
   const address=createAddressReader({
-    charge:options.charge,direct:options.direct,
+    charge:options.charge,direct:options.direct,recordBounds:true,
     dependencies:!options.noConditions,noProtection:!!options.noProtection,
     noReuse:!!options.noReuse,withdrawScope:options.withdrawScope,
     trace(t){latest=t}

@@ -574,6 +574,17 @@ const overlays={
   factoredmodeladdressnear:['factoredmodeladdress',{noAddressProtection:true}],
   factoredmodeladdresssingle:['factoredmodeladdress',{noAddressConditions:true}],
   factoredmodeladdressfresh:['factoredmodeladdress',{noAddressReuse:true}],
+  factoredmodeladdressrenew:['factoredmodeladdress',{fieldMode:'renewed'}],
+  factoredmodeladdressguard:['factoredmodeladdress',{fieldMode:'guarded'}],
+  factoredmodeladdressstrict:['factoredmodeladdress',{fieldMode:'strict'}],
+  factoredmodeladdressown:['factoredmodeladdress',{fieldMode:'personal'}],
+  factoredmodeladdresswait:['factoredmodeladdress',{fieldMode:'deferred'}],
+  factoredmodeladdresspixel:['factoredmodeladdress',{fieldMode:'pointwise'}],
+  factoredmodeladdresspass:['factoredmodeladdressrenew',{holdField:true}],
+  factoredmodeladdresslocal:['factoredmodeladdressrenew',{directModel:true}],
+  factoredmodeladdressfreshproject:['factoredmodeladdressrenew',{noAddressReuse:true}],
+  factoredmodeladdressnearproject:['factoredmodeladdressrenew',{noAddressProtection:true}],
+  factoredmodeladdressbareproject:['factoredmodeladdressrenew',{noAddressConditions:true}],
   factoredmodeljointcreditdirect:['factoredmodeljointcredit',{directModel:true}]
 };
 export const checkpointNames=Object.freeze([...checkpoints,'factoredselfaudit','factoredreadability',...Object.keys(overlays)]);

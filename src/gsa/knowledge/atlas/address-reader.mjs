@@ -133,7 +133,8 @@ export function createAddressReader(initial={}){
       }
       state=begin(r.field);
       if(options.dependencies)discover(state,scene,cost,options);
-      log.field={points:r.field.points.map(t=>t.p),edges:r.field.edges.map(a=>a.filter(e=>!e.barrier).map(e=>e.to)),
+      log.field={points:r.field.points.map(t=>t.p),
+        ...options.recordBounds&&{boxes:r.field.points.map(t=>t.bbox)},edges:r.field.edges.map(a=>a.filter(e=>!e.barrier).map(e=>e.to)),
         start:r.field.start,goals:r.field.goals,condition:r.field.condition};
     }
     const h=state.field;

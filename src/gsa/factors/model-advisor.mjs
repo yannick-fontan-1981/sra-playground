@@ -167,7 +167,8 @@ export class ModelAdvisor{
   }
   considerField(plan,context){
     const r=this.suggestion,t=this.stats,p=r.proof.field.project;
-    const field=reviewField({candidate:r,incumbent:this.incumbent,plan,context,
+    const field=reviewField({candidate:r,incumbent:this.incumbent,plan,
+      context:{...context,measuredByPeer:this.measuredByPeer},
       mode:this.options.fieldMode,remaining:this.pending.remaining});
     const {same,eligible}=field;
     if(this.options.recordModel)this.record={incumbent:this.incumbent,proposed:r.command,eligible,same,
@@ -300,6 +301,7 @@ export class ModelAdvisor{
   }
   receive({o,rows}){
     if(!this.pending)return;
+    this.measuredByPeer=false;
     const {host,completed}=this.pending,t=this.stats;
     this.pending=undefined;
     if(host){
@@ -350,6 +352,7 @@ export class ModelAdvisor{
       this.verified=false;
     }
     if(r?.field){
+      this.measuredByPeer=!!(!this.issued&&!credit&&r.field.kind==='address'&&r.field.displaced);
       const withdrawn=!!(this.options.dropFieldEvidence&&!this.issued&&!credit&&
         this.channel.reader.dropLastInference());
       if(this.options.recordModel)return {field:r.field,withdrawn,credit,issued:this.issued,

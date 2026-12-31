@@ -4,7 +4,39 @@
 import {canTestRoute,uncommitted} from './surface-advisor.mjs';
 import {agrees} from './public-learner.mjs';
 import {contains} from './scene.mjs';
-import {tentative} from './model-outcome.mjs';
+import {renewal,tentative} from './model-outcome.mjs';
+
+// Protect a delivered effect, an investigation, or a supported plan.
+// Merely producing a forecast is insufficient to show its desirability.
+// Evidence of an arrival can be shared even if the sponsor differs.
+function continuation(p,incumbent,plan,context,mode,result){
+  const peer=!!context.measuredByPeer;
+  const confirmed=p.observed>0&&p.revalidated===p.continuation.length&&
+    !(peer&&mode==='personal');
+  const support=renewal(plan,{verified:confirmed},{
+    renewModel:mode!=='guarded',testModel:mode!=='strict'
+  });
+  const prior=support.plan;
+  const point=incumbent?.d===6&&incumbent.p;
+  const stay=!!(point&&p.origin&&contains(p.origin,point));
+  const shared=!!(point&&p.region&&contains(p.region,point));
+  const boundary={confirmed,peer,stay,shared,advice:support.advice};
+  const decide=(reason,eligible)=>({...result(reason,eligible),boundary});
+  if(!uncommitted(prior,context.busy))return decide('commitment');
+  if(!prior)return decide('silent',true);
+  if(prior.route?.length>1||prior.agreement||prior.possibleEnd||prior.classification)
+    return decide('prior-project');
+  // Sharing a region is compatible with the model, not a certificate
+  // that all pixels are interchangeable. Verify the actual movement.
+  if(shared&&mode!=='pointwise')return decide('shared-region');
+  if(!canTestRoute(prior,false,context.exhausted)&&!tentative(prior,context))
+    return decide('supported-peer');
+  if(confirmed)return decide('supported-continuation',true);
+  // A rival point inside the stationary carrier is a plausible
+  // selection, but it cannot test the proposed arrival on this turn.
+  if(!p.observed&&stay&&mode!=='deferred')return decide('test-arrival',true);
+  return decide('need-a-measurement');
+}
 
 // A path to a putative goal has no authority to break a commitment.
 // Ask what one step can test and whether delay still permits that test.
@@ -22,6 +54,8 @@ export function reviewAddress({candidate,incumbent,plan,context,mode,remaining})
   const result=(reason,eligible=false)=>({...evidence,reason,eligible});
   if(same)return result('agreement');
   if(!grounded)return result('unsupported');
+  if(["renewed","guarded","strict","personal","deferred","pointwise"].includes(mode))
+    return continuation(p,incumbent,plan,context,mode,result);
   if(!uncommitted(plan,context.busy))return result('commitment');
   if(!plan)return result('silent',true);
   if(mode==='relay')return result('occupied');

@@ -7,6 +7,9 @@ import {qualified} from './field-pilot.mjs';
 const profiles={
   reference:'provisionrecorded',fields:'field',passive:'addresswatch',joint:'address',
   relay:'addressalone',simple:'addresssimple',private:'addressprivate',
+  renew:'addressrenew',guard:'addressguard',strict:'addressstrict',own:'addressown',wait:'addresswait',pixel:'addresspixel',
+  watch:'addresspass',local:'addresslocal',freshproject:'addressfreshproject',
+  nearproject:'addressnearproject',bareproject:'addressbareproject',
   direct:'addressdirect',near:'addressnear',single:'addresssingle',fresh:'addressfresh'
 };
 const controls={intact:'',contact:'withoutnominationcontact',itinerary:'withoutnominationitinerary'};
