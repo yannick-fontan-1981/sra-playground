@@ -17,8 +17,8 @@ const tidy=x=>JSON.parse(JSON.stringify(x));
 const count=(a,f)=>a.filter(f).length;
 const key=(p,k)=>JSON.stringify(p?.[k]??null);
 
-export function inspect(r,arm){
-  const {mode,minimum=2}=policies[arm].roles;
+export function inspect(r,arm,settings=policies[arm]){
+  const {mode,minimum=2}=settings.roles;
   const observations={bearer:new Map(),receiver:new Map()};
   let episode=0;
   const visits=[],closures=[];
