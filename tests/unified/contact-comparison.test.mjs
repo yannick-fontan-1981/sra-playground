@@ -121,3 +121,38 @@ test('The first action of an inherited arrangement succeeds but the second may b
   assert.equal(round(39).comparison.continued,true);
   assert.equal(round(39).admitted,false);
 });
+
+test('Reusing a relationship need not change the intervention in the complete pilot',()=>{
+  const a=read('docs/unified/evidence/U626h-advice.json.gz');
+  const [before,after]=a.runs;
+  assert.equal(a.pairs[0].changes.length,0);
+  assert.equal(after.records.length,40);
+  assert.equal(after.won,270);
+  assert.equal(after.gestures,7144);
+  assert.deepEqual(after.records.map(t=>t.hash),before.records.map(t=>t.hash));
+  const t=after.inheritance;
+  assert.deepEqual([t.stored,t.requested,t.recognized,t.changedScale],[7,6,5,3]);
+  assert.deepEqual([t.selected,t.effective,t.displaced,t.repeatCredit,t.forecastCredit],[0,5,5,5,5]);
+  assert.equal(after.counts.selected,0);
+});
+test('Preceding credit plus local progress does not prevent a third interruption',()=>{
+  const a=read('docs/unified/evidence/U628g-advice.json.gz');
+  const [before,joint,loan,persistent,active]=a.runs;
+  assert.deepEqual(a.runs.map(t=>t.won),[7,6,7,6,6]);
+  assert.deepEqual(a.runs.map(t=>t.gestures),[438,346,450,330,336]);
+  for(const r of [before,joint,loan,persistent,active]){
+    assert.equal(r.records[0].hash,before.records[0].hash);
+    verifyContactCounts(r.counts,r.gestures,r.won);
+  }
+  const {recognized,repeatCredit,forecastCredit}=active.inheritance;
+  assert.deepEqual([recognized,repeatCredit,forecastCredit],[3,2,2]);
+  const round=n=>active.records[1].reviews.find(t=>t.at===n);
+  assert.equal(round(67).steps,18);
+  assert.equal(round(70).incumbent.d,round(70).proposed.d);
+  const r=round(71);
+  assert.equal(r.steps,14);
+  assert(r.comparison.continued&&r.comparison.earlier);
+  assert.equal(r.comparison.relation,'correspondence');
+  assert.equal(r.admitted,false);
+  assert.equal(r.comparison.supported,false);
+});

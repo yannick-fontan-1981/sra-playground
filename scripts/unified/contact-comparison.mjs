@@ -18,6 +18,8 @@ export const contactPanels={
   common:{U614g:'stagedroles',...build('bcd',exposed)},
   weigh:{U614g:'stagedroles',U624g:'contactweigh'},
   transmitted:{U614g:'stagedroles',U626g:'contactlessons'},
+  purposes:Object.fromEntries(['contactcorroborated','contactdisputed','contactstakes','contacttrial']
+    .map((k,i)=>['U630'+'bcde'[i],k+suffix])),
   corroborated:Object.fromEntries(['contactweigh','contactjoint','contactlessons','contactpersistence','contactcorroborated']
     .map((k,i)=>['U628'+'bcdef'[i],k+suffix])),
   inheritance:Object.fromEntries(['contactweigh','contactmaps','contactfixedscale','contactlessons']

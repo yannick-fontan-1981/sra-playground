@@ -4,6 +4,7 @@
 import {PublicLearner,agrees} from './public-learner.mjs';
 import {createContactReader} from './contact-world.mjs';
 import {move} from './scene.mjs';
+import {premise} from './prospects.mjs';
 
 const keys='considered absent proposed probe inquiry placement undo reset consulted competing same withheld protected offered selected issued substituted failed restored matched thirdParty credits ownCredit complete learned discoveries narrowed contradictions unobserved';
 export const advisoryCounts=()=>Object.fromEntries(keys.split(' ').map(k=>[k,0]));
@@ -74,12 +75,25 @@ export function sameTrajectory(proof,last){
   return !!last.target?.length&&last.target.length===proof.target?.length&&
     last.target.every((t,i)=>t===proof.target[i]);
 }
+// Can the route reach a visible destination? Would reaching it settle
+// the objective? Consensus on the first claim cannot settle the second.
+// Unknown premises, constructive programmes and established targets
+// retain priority over a competing continuation.
+export function destinationSupport(plan){
+  const basis=premise(plan);
+  const tentative=['observed convergence','distinctive candidate','coincident roles','contact candidate']
+    .includes(basis)&&!plan.field?.corroborated&&!plan.instrumental;
+  const {agreement,models}=plan.tested??{};
+  const split=Number.isSafeInteger(models)&&Number.isSafeInteger(agreement)&&agreement>0&&agreement<models;
+  return {basis,tentative,split,length:plan.route.length};
+}
 export function compareCommitment(plan,choice,options,previous,busy,exhausted){
   const p=choice.proof;
   const facts={relation:plan?.relation,busy:!!busy,exhausted:!!exhausted,
     scored:!!plan?.sequence,supported:sequenceSupport(plan),
     continued:sameTrajectory(p,previous),recovered:!!p.resumed?.match,
     ...options.corroborateContact&&{earlier:!!previous?.earlier}};
+  if(options.compareStakes&&plan?.route?.length)facts.destination=destinationSupport(plan);
   const verdict=(accepted,cause)=>({...facts,accepted,cause});
   if(busy)return verdict(false,'prior investigation');
   if(transferGuard(plan,exhausted))return verdict(true,'available');
@@ -96,7 +110,9 @@ export function compareCommitment(plan,choice,options,previous,busy,exhausted){
   if((predictive||options.pursueContact&&(facts.continued||facts.recovered))&&
      !plan?.inference&&!plan?.practice&&!plan?.transactionProof&&!plan?.delivery&&
      !plan?.classification&&!plan?.instrumental&&!plan?.receipt&&!plan?.ending&&
-     (!plan?.route?.length||plan.relation==='contact'))
+     (!plan?.route?.length||(options.compareStakes?
+       facts.destination.tentative&&(!options.requireSplit||facts.destination.split):
+       plan.relation==='contact')))
     return verdict(true,predictive?'credited relation and verified transition':'verified transition');
   return verdict(false,facts.scored?'score present':'other purpose');
 }

@@ -421,6 +421,8 @@ export function configuration(policy){
     actEffect:!!checkpoint.actEffect&&!cut.includes('acteffect'),
     exploreEffect:!!checkpoint.exploreEffect&&!cut.includes('exploreeffect'),
     singleEffect:!!checkpoint.singleEffect&&!cut.includes('singleeffect'),
+    compareStakes:!!checkpoint.compareStakes&&!cut.includes('comparestakes'),
+    requireSplit:!!checkpoint.requireSplit&&!cut.includes('requiresplit'),
     corroborateContact:!!checkpoint.corroborateContact&&!cut.includes('corroboratecontact'),
     borrowContacts:!!checkpoint.borrowContacts&&!cut.includes('borrowcontacts'),
     passMarksOnly:!!checkpoint.passMarksOnly&&!cut.includes('passmarksonly'),
