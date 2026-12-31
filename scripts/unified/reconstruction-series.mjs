@@ -10,6 +10,14 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  region:{
+    prior:'U668',reference:'population',primary:'regionPlan',direct:'directRegion',
+    general:['population','deferredSpan','regionOnly','regionPlan','directRegion'],
+    series:['population','collectiveSpan','deferredSpan','regionOnly','regionPlan','directRegion',
+      'earlyRegion','aloneRegion','exactRegion','freeRegion','observeRegion','quietRegion',
+      'upfrontRegion','longWalk'],
+    checkAllNative:true,paired:['deferredSpan','regionOnly']
+  },
   spans:{
     prior:'U668',reference:'population',primary:'collectiveSpan',direct:'directSpan',
     general:['population','individualSpan','collectiveSpan','directSpan'],

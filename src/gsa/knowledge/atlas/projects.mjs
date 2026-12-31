@@ -218,10 +218,12 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
     }
     return allocation;
   }
+  let reprice;
   function* trials() {
     let first = true;
     for (const rules of candidates(m, gap)) {
-      yield { laws: rules };
+      yield { laws: rules, initial:first };
+      if(first&&reprice)yield {laws:rules,retry:reprice};
       if (first && budget.walks && budget.search && budget.edges >= width) {
         const extra = split();
         if (extra) yield extra;
@@ -229,7 +231,8 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
       first = false;
     }
   }
-  for (const { laws: rules, missing, aligned } of trials()) {
+  for (const { laws: rules, missing, aligned, initial, retry } of trials()) {
+    const value=retry??beliefs.current;
     // Cover one observation and keep a walk to use what it teaches.
     // The reservation is released once the experiment has been attempted.
     const reserve =
@@ -241,7 +244,7 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
       budget.investigations &&
       !beliefs.learned;
     const limit = Math.min(
-      12000,
+      initial&&beliefs.longTrial?24000:12000,
       budget.search - (reserve ? 1800 : 0),
       Math.floor((budget.edges - (reserve ? 24000 : 0)) / width)
     );
@@ -254,7 +257,7 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
       singlePass: true,
       investigate: stage,
       retainProgress: stage,
-      order: beliefs.current?.order??(stage ? (w) => (w.remote.length ? w.orient : w.ranked) : undefined)
+      order: value?.order??(stage ? (w) => (w.remote.length ? w.orient : w.ranked) : undefined)
     });
     budget.search -= r.expanded;
     // The route solver reports nodes. Charge a conservative upper bound
@@ -267,11 +270,25 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
     if (!r.path?.length) {
       // Exhausting one full projection is evidence about the method,
       // never a proof that its rules or its objective are impossible.
+      if(initial&&beliefs.reconsiderArrival&&r.cut&&budget.walks&&budget.edges>=width&&budget.search) {
+        reprice=beliefs.reconsiderArrival();
+        if(reprice)continue;
+      }
       if (beliefs.blocked && !revised && r.expanded >= limit) {
         revised=true;
         const other=beliefs.blocked({expanded:r.expanded,limit,width,
           laws:rules.map((law,i)=>m.candidates[i].indexOf(law))});
         if(other)return other;
+      }
+      // A shortage under continuous motion does not rule out a
+      // complete program using another already represented effect.
+      // Give that program its ordinary trial before spending a walk
+      // to learn something which it may not need.
+      if(!examined&&settings.deferDefect&&beliefs.unknown?.length&&budget.walks>1){
+        examined=true;
+        const probe=experiment(m,beliefs.unknown,remaining,menu,avoid,budget,false,settings.publishInquiry);
+        if(probe)return {...probe,priority:beliefs.unknown.map(t=>t.i),
+          phases:{dependency:beliefs.price}};
       }
       if (!examined && beliefs.frontier && pending.length) {
         examined = true;
@@ -302,7 +319,7 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
     return {
       path: r.path.map((x) => x.command),
       ...((settings.exportEvidence || settings.exportAccess) && { foreseen: r.path.map((x) => x.edge.state) }),
-      ...(beliefs.current&&{phases:{valuation:beliefs.current.proof}}),
+      ...(value&&{phases:{valuation:value.proof}}),
       ...(missing && { coverage: { missing, aligned } }),
       ...(settings.revalidate &&
         intent === 'complete' && { footprint: r.path.map((x) => identify(x.edge.state)) }),

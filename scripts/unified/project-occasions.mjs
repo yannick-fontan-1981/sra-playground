@@ -49,7 +49,19 @@ const jointRanking={...otherMeans,reviewOrdering:true,mixStocks:true,commonEffec
 const population={...jointRanking,reconsiderPopulation:true,traceProjections:true};
 const measuredSpan={...population,repriceAccess:true};
 const collectiveSpan={...measuredSpan,serveDefect:true};
+const deferredSpan={...measuredSpan,deferDefect:true};
+const upfrontRegion={...deferredSpan,extendArrival:true};
+const regionPlan={...upfrontRegion,afterExhaustion:true};
 export const policies={
+  upfrontRegion,longWalk:{...upfrontRegion,longProjection:true},
+  deferredSpan,regionPlan,directRegion:{...regionPlan,direct:true},
+  regionOnly:{...population,extendArrival:true,afterExhaustion:true},
+  earlyRegion:{...collectiveSpan,extendArrival:true,afterExhaustion:true},
+  aloneRegion:{...regionPlan,personalPrices:true},
+  exactRegion:{...regionPlan,pointsOnly:true},
+  freeRegion:{...regionPlan,noHolders:true},
+  observeRegion:{...regionPlan,observePassage:true},
+  quietRegion:{...regionPlan,traceProjections:false},
   measuredSpan,collectiveSpan,directSpan:{...collectiveSpan,direct:true},
   individualSpan:{...collectiveSpan,personalPrices:true},
   usualOrder:{...measuredSpan,retainDefect:true},

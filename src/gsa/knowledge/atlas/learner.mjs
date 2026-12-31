@@ -11,6 +11,7 @@ import { commandOf, publicOperation } from '../../factors/role-dynamics.mjs';
 import { identify } from '../../factors/processes.mjs';
 import { compileAtlas, record, restrictAtlas } from './catalogue.mjs';
 import { account } from './consult.mjs';
+import {passage} from './landing-region.mjs';
 import {reprice} from './shared-span.mjs';
 import {attachComparison} from './pair-composition.mjs';
 import { directAccount } from './direct.mjs';
@@ -153,9 +154,16 @@ const booleanOptions = [
   'reconsiderPopulation',
   'observePopulation',
   'individualOnly',
+  'extendArrival',
+  'afterExhaustion',
+  'longProjection',
+  'noHolders',
+  'pointsOnly',
+  'observePassage',
   'repriceAccess',
   'personalPrices',
   'serveDefect',
+  'deferDefect',
   'retainDefect',
   'reviewOrdering',
   'commonEffect',
@@ -248,7 +256,13 @@ export function createLearner(options = {}) {
   // labels are passed into the representation, search or arbitration.
   delete settings.repertoire;
   delete settings.recordRequests;
-  if((settings.serveDefect||settings.personalPrices||settings.retainDefect)&&!settings.repriceAccess)
+  if(settings.longProjection&&(settings.afterExhaustion||settings.observePassage))
+    throw Error('Keep the longer direct trial separate');
+  if((settings.noHolders||settings.pointsOnly||settings.observePassage||settings.afterExhaustion||settings.longProjection)&&!settings.extendArrival)
+    throw Error('Missing expansion of the terminal effect');
+  if(settings.deferDefect&&(settings.serveDefect||settings.retainDefect))
+    throw Error('Competing schedules');
+  if((settings.deferDefect||settings.serveDefect||settings.personalPrices||settings.retainDefect)&&!settings.repriceAccess)
     throw Error('Missing collective comparison');
   if((settings.observePopulation||settings.individualOnly)&&!settings.reconsiderPopulation)
     throw Error('Missing population review');
@@ -716,6 +730,17 @@ export function createLearner(options = {}) {
           };
         }
         if(settings.priceRealized)beliefs.current=priceRealized(m,focus,ledger,budget,settings,limit);
+        if(settings.extendArrival&&!beliefs.current&&gap.kind==='support'&&budget.walks&&
+          budget.search&&budget.edges&&open.every(t=>t.receivers.length)){
+          const revise=()=>{
+            const replacement=passage(m,focus,menu,ledger,budget,limit,settings);
+            if(beliefs.inspection&&replacement)beliefs.inspection.passage=replacement.proof;
+            if(replacement&&!settings.observePassage)return replacement;
+          };
+          if(settings.afterExhaustion)beliefs.reconsiderArrival=revise;
+          else if(settings.longProjection)beliefs.longTrial=!!revise();
+          else beliefs.current=revise();
+        }
         return compose(m, beliefs, remaining, menu, avoid, budget, settings);
       });
       clock.search -= clock.consultation - before;
