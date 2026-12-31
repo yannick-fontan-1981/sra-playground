@@ -128,5 +128,14 @@ export function account(atlas, options = {}, profile) {
     });
     return a;
   }
-  return { ask, cost, records };
+  // Structural discovery is a look-up, not authority to execute. Always
+  // return through ask so parent guards, withdrawals and limits apply.
+  function lookup(effect,roles) {
+    const candidates=atlas.find('output',effect).filter(f=>f.roles.length===roles.length&&
+      f.roles.every((t,i)=>t.key===roles[i]));
+    if(candidates.length!==1)return;
+    const {output,inputs}=candidates[0];
+    return {output,inputs};
+  }
+  return { ask, cost, records, lookup };
 }

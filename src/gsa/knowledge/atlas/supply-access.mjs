@@ -1,0 +1,207 @@
+// A cut is a hypothesis about a future need. It ceases to be an
+// obligation as soon as everyone can reach a distinct destination
+// without traversing the cut, even if the access is closed again.
+import {closed,wins,identify} from '../../factors/processes.mjs';
+import {projection} from '../../factors/role-dynamics.mjs';
+import {reach} from '../../factors/travel-space.mjs';
+import {possiblePlan} from '../../factors/possible-plan.mjs';
+import {reasoning} from './function-relations.mjs';
+import {traceSupply,delegate} from './motion-supply.mjs';
+
+const dirs=[1,2,3,4];
+const distinct=xs=>[...new Set(xs)];
+const free=(g,s,x)=>x>=0&&!g.wall[x]&&(!g.water[x]||s.bridges.includes(x));
+export function partitions(g,s,cut,budget){
+  const group=new Int16Array(g.count).fill(-1);
+  const capacities=[];
+  const usable=x=>free(g,s,x)&&!cut.has(x);
+  for(let k=0;k<g.count;k++){
+    if(group[k]!==-1||!usable(k))continue;
+    let n=0;
+    const id=capacities.length;
+    const queue=[k];
+    group[k]=id;
+    for(const at of queue){
+      if(budget.tests<1)return;
+      budget.tests--;
+      if(g.sites.includes(at))n++;
+      for(const d of dirs){
+        const x=g.step[d][at];
+        if(usable(x)&&group[x]===-1){group[x]=id;queue.push(x)}
+      }
+    }
+    capacities.push(n);
+  }
+  function dependence(s){
+    const surplus=capacities.slice();
+    let unmatched=0;
+    for(const x of s.agents){
+      const i=group[x];
+      if(i<0||surplus[i]--<=0)unmatched++;
+    }
+    return unmatched;
+  }
+  return {group,capacities,dependence};
+}
+
+// Vary the support of the proposed gate without acting on the board.
+// Keep only effects requiring all the indicated contacts. Mixed inputs
+// and mechanisms requiring an empty place remain open questions.
+function loads(s,plates,install){
+  const next={...s};
+  for(const k of ['agents','crates','mirrors','threats','covered'])
+    if(s[k])next[k]=s[k].filter(x=>!plates.includes(x));
+  next.crates=next.crates.concat(install);
+  return next;
+}
+export function accessRequirements(m,budget){
+  const {state:s,g}=m;
+  if(!s.crates.length||g.count>1024||g.conditions.length>32||
+     !g.sites.length||g.sites.length!==s.agents.length)return [];
+  const tasks=[];
+  for(const [i,c]of g.conditions.entries()){
+    const {plates,linked}=c;
+    if(!linked.length||!plates.length||plates.length>8||!linked.some(t=>!t.submerged))continue;
+    if(budget.tests<plates.length+1)return [];
+    budget.tests-=plates.length+1;
+    const full=loads(s,plates,plates);
+    const without=plates.map(x=>loads(s,plates,plates.filter(n=>n!==x)));
+    const sites=linked.filter(t=>!t.submerged&&!closed(full,t)&&without.every(z=>closed(z,t))).map(t=>t.i);
+    if(!sites.length)continue;
+    const boundary=partitions(g,s,new Set(sites),budget);
+    if(!boundary)return [];
+    const count=boundary.dependence(s);
+    if(!count)continue;
+    const carriers=plates.filter(x=>s.crates.includes(x));
+    tasks.push({i,plates,sites,count,carriers,boundary});
+  }
+  if(!tasks.length)return [];
+  const open=partitions(g,s,new Set(),budget);
+  if(!open||open.dependence(s))return [];
+  return tasks;
+}
+
+const occupied=(s,x)=>s.crates.includes(x)||s.covered?.includes(x);
+function pending(s,tasks,options){
+  return distinct(tasks.flatMap(t=>!options.permanent&&!t.boundary.dependence(s)?[]:
+    t.plates.filter(x=>!occupied(s,x))));
+}
+const minimum=(xs,f,otherwise)=>{
+  let best=otherwise;
+  for(const x of xs)best=Math.min(best,f(x));
+  return best;
+};
+
+// This score orders the frontier. It cannot certify either failure
+// or success. The full transition has the last word. Recompute the
+// remaining obligations even on a transition meant for another effect.
+export function obligations(m,requirements,trace,options={}){
+  const {g}=m;
+  const dist=reach(g),far=g.w+g.h;
+  const {sites}=trace.evidence;
+  const fields=new Map(sites.map((x,i)=>[x,trace.fields[i]]));
+  const installed=new Set(sites);
+  function approach(s){
+    const missing=pending(s,requirements,options);
+    const distance=g.sites.reduce((n,x)=>n+minimum(s.agents,y=>dist(x,y),far),0);
+    if(!missing.length)return 2*distance;
+    let movement=0,near=far;
+    for(const x of missing){
+      const field=fields.get(x);
+      let best=far,contact=far;
+      for(const k of s.crates){
+        if(installed.has(k)&&!missing.includes(k))continue;
+        const still=options.plainSupply?dist(k,x):field?.get(k)??far;
+        if(still>best)continue;
+        const here=minimum(s.agents,i=>dist(i,k)+Number(i!==s.agents[s.turn]),far);
+        if(still<best){best=still;contact=here}
+        else contact=Math.min(contact,here);
+      }
+      movement+=best;
+      near=Math.min(near,contact);
+    }
+    // An active debt remains more urgent than the direct approach to
+    // the targets. Once paid, the same search continues over all roles.
+    return 2*far*g.sites.length+3*(missing.length+movement)+near+distance/(1+far*g.sites.length);
+  }
+  return {pending:s=>pending(s,requirements,options),approach};
+}
+
+function attempt(m,live,needed,remaining,menu,avoid,budget,options){
+  const {g,state}=m;
+  const limit=Math.min(12000,Math.floor(budget.search/2));
+  const transitions=Math.min(90000,Math.floor(budget.edges/2));
+  if(!limit||!transitions||!budget.walks)return;
+  const moves=menu.filter(x=>x>=1&&x<=5);
+  const actions=s=>menu.includes(6)?moves.concat(s.agents.flatMap((_,i)=>i===s.turn?[]:[-1-i])):moves;
+  const shopping=needed.pending(state);
+  const advance=s=>{
+    if(wins(g,s))return true;
+    if(!options.supplyStage||options.finishSupply&&shopping.length===1)return false;
+    const rest=needed.pending(s);
+    return rest.length<shopping.length&&rest.every(x=>shopping.includes(x));
+  };
+  const r=possiblePlan(state,live,{
+    identify,goal:advance,actions,
+    allow:(_,op,first)=>!first||!avoid?.has(op),
+    depends:(s,op)=>dirs.includes(op)?s.turn:undefined,
+    project:(s,d,law)=>projection(g,s,d,law??{}),
+    estimate:needed.approach
+  },{limit,transitions,remaining,retainStates:true});
+  budget.walks--;
+  budget.search-=r.meter.expanded;
+  budget.edges-=r.meter.steps;
+  return r;
+}
+
+export function supplyAccess(m,goal,remaining,menu,avoid,budget,q,options,record){
+  if(goal.role!=='agents'||!budget.probes||!budget.walks||!budget.tests||!remaining)return;
+  const {g,state:s}=m;
+  const tasks=accessRequirements(m,budget);
+  if(!tasks.length)return;
+  const sites=distinct(tasks.flatMap(t=>t.plates));
+  if(options.coupledSupply&&sites.length<2)return;
+  record.cuts=tasks.map(({boundary,...r})=>r);
+  const missing=pending(s,tasks,options);
+  if(!missing.length){record.status='paid';return}
+  if(sites.length>s.crates.length){record.status='short';return}
+  if(sites.length>8){record.status='limited';return}
+  const brain=reasoning(q,options);
+  const eligible=k=>free(g,s,k)&&(!g.barrier[k]||!closed(s,g.barrier[k]));
+  budget.probes--;
+  // Ablation: keep the same obligations and forward planner, but use
+  // walking distances instead of deriving a carrier for each effect.
+  const trace=options.plainSupply?
+    {status:'possible',evidence:{sites},fields:[],obligations:[]}:
+    traceSupply(m,sites,eligible,()=>false,brain,budget,{...options,consult:q});
+  if(!trace)return;
+  record.supply=trace.evidence;
+  record.status=trace.status;
+  record.events=brain.events;
+  if(trace.status!=='possible')return;
+  const team=options.allocationFree?undefined:delegate(m,trace,brain,q,options);
+  record.chain=trace.obligations;
+  if(!team&&!options.allocationFree){record.status='open';return}
+  const live=options.allocationFree?m.live:team.live;
+  const prospects=obligations(m,tasks,trace,options);
+  const r=attempt(m,live,prospects,remaining,menu,avoid,budget,options);
+  if(!r)return;
+  Object.assign(record,{assignment:team?.actors,abilities:team?.coverage,
+    roles:live.map((row,i)=>row.map(u=>m.candidates[i].indexOf(u))),
+    status:r.status,cost:r.meter});
+  if(!r.path?.length)return;
+  const laws=r.supported.map((row,i)=>m.candidates[i].indexOf(row[0]));
+  const changes=[];
+  let active=prospects.pending(s);
+  for(const [i,state]of r.projections.entries()){
+    const next=prospects.pending(state);
+    if(next.length!==active.length||next.some(x=>!active.includes(x))){
+      changes.push({after:i+1,active:next,passage:tasks.map(t=>t.boundary.dependence(state))});
+      active=next;
+    }
+  }
+  record.changes=changes;
+  const done=wins(g,r.projections.at(-1));
+  return {intent:done?'complete':'stage',intermediate:!done,path:r.path,assumptions:laws,foreseen:r.projections,
+    footprint:r.projections.map(identify),uncertain:r.status==='conditional',phases:{supply:record}};
+}

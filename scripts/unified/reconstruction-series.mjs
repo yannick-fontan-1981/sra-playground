@@ -10,7 +10,13 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  activation:{
+    prior:'U654',reference:'warranted',primary:'actors',direct:'directActors',
+    special:'activation',series:['warranted','actors','directActors','whole','oneAtOnce','terminal',
+      'staged','multiple','geometric','unchanged','assigned','priced','unpriced'],paired:['staged','assigned','priced']
+  },
   defect:{
+    reuse:['frame','induced'],
     prior:'U653',reference:'induced',primary:'warranted',direct:'directWarranted',
     general:['frame','induced','warranted','directWarranted'],paired:['frame'],
     special:'needs',series:['frame','induced','freeNeed','defect','warranted','directWarranted']
@@ -43,10 +49,11 @@ export async function records(wave,root,set,earlier){
   const w=waves[wave];
   assert(w&&['native','extended',w.special].includes(set));
   const keys=set===w.special?w.series:w.general??[w.reference,w.primary,w.direct];
-  const defs=Object.fromEntries(keys.map(k=>[k,{root:earlier&&['frame','induced'].includes(k)?earlier:root}]));
+  const reused=k=>earlier&&(w.reuse??[w.reference]).includes(k);
+  const defs=Object.fromEntries(keys.map(k=>[k,{root:reused(k)?earlier:root}]));
   const report=summarize(wave,set,defs,[w.reference,w.primary,...w.paired??[]]);
   for(const [k,v]of Object.entries(report.sources)){
-    const ref=earlier&&['frame','induced'].includes(k)?report.sources[w.reference]:report.sources[w.primary];
+    const ref=reused(k)?report.sources[w.reference]:report.sources[w.primary];
     assert.equal(v,ref);
   }
   if(set===w.special){

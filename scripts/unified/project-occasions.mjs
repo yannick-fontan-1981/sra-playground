@@ -26,7 +26,20 @@ const source={...frame,recruit:false,deriveSources:true};
 const induced={...source,supports:false,inferNeed:true};
 const defect={...induced,fromDefect:true};
 const warranted={...defect,warrant:true};
+const supply={...warranted,supplyAccess:true,allocationFree:true};
+const staged={...supply,supplyStage:true};
+const terminal={...staged,finishSupply:true};
+const actors={...terminal,reviseSupply:true};
+const assigned={...actors,allocationFree:false};
 export const policies={
+  actors,directActors:{...actors,direct:true},terminal,staged,assigned,
+  multiple:{...terminal,coupledSupply:true},
+  unpriced:{...assigned,priceSupply:true,withdraw:['reasoning.constraints.matchingCosts']},
+  priced:{...assigned,priceSupply:true},
+  whole:{...actors,supplyStage:false,finishSupply:false},
+  oneAtOnce:{...actors,finishSupply:false},
+  geometric:{...actors,plainSupply:true},
+  unchanged:{...actors,permanent:true},
   warranted,directWarranted:{...warranted,direct:true},
   defect,directDefect:{...defect,direct:true},freeNeed:{...induced,unlinked:true},
   T0:{},T1:variants.selective,T2:passive,T3:protect,T4:act,T5:{...act,direct:true},
@@ -93,7 +106,7 @@ function countResources(measurements,decisions,reason){
 function diagnostic(p){
   const s=p?.project;
   return s?.role||p?.response||p?.prepared?.windows?.length||s?.pressure||
-    s?.phases?.effect||p?.generated||p?.world?.orientation||!p?.continuing&&s?.enlisted;
+    s?.phases?.effect||s?.phases?.supply||p?.generated||p?.world?.orientation||!p?.continuing&&s?.enlisted;
 }
 function beforeRecord(p,b){
   return {proposed:b.candidate.command,selected:b.selected,issued:b.q?.command,remaining:p.remaining,
@@ -132,6 +145,10 @@ function compact(row,r){
   return {code,view,seed,opening,hash,won,finished,cost,stopped,cpuUs,elapsedMs,proof,
     heap:process.memoryUsage().heapUsed,peakKiB:process.resourceUsage().maxRSS,
     ...(r.orientation&&{lastOrientation:r.orientation}),
+    ...(r.effects?.some(x=>x.cuts)&&{cuts:r.effects.filter(x=>x.cuts).map(x=>{
+      const {at,observation,status,cuts,cost,changes,roles,supply,impasse}=x;
+      return {at,observation,status,cuts,cost,changes,roles,impasse,price:supply?.cover?.price};
+    })}),
     remaining:r.budget,counts:effort,stop:r.reason,terms:[...roles].sort(),
     choices:digest(tokens),review:digest(review),traces,steps};
 }
@@ -155,6 +172,7 @@ function runCase(code,key,view,output){
     'once',code,key,view,output],{timeout:600000,stdio:['ignore','pipe','inherit']});
 }
 export function catalog(set) {
+  if(set==='activation')return ['SS03','SS04','SS09','SS10','SS18'].flatMap(code=>views.map(view=>({code,view})));
   if(set==='needs')return ['SS04','SS07','SS09','SS10'].flatMap(code=>views.map(view=>({code,view})));
   if(set==='support')return views.map(view=>({code:'SS07',view}));
   if(set==='diagrams')return views.map(view=>({code:'DIM6',view}));

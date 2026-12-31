@@ -19,6 +19,7 @@ import { initialEffort, stateKey, candidates, compose, unresolved, diversify, ex
 import { terms, phased } from './turnstile.mjs';
 import { anticipate, absorb } from './learning.mjs';
 import { finance, inquiry, frontier } from './opportunities.mjs';
+import { supplyAccess } from './supply-access.mjs';
 import { enableApproach, inaccessible } from './motion-supply.mjs';
 import { supportProblem, recruit, resourceDeficit } from './supports.mjs';
 import { combineLayers, proposeLayers, actualLayer, absorbLayers } from './layered-plans.mjs';
@@ -120,6 +121,15 @@ const booleanOptions = [
   'swapPriority',
   'unspecified',
   'oneCapability',
+  'supplyAccess',
+  'supplyStage',
+  'finishSupply',
+  'coupledSupply',
+  'reviseSupply',
+  'plainSupply',
+  'allocationFree',
+  'permanent',
+  'priceSupply',
   'jointReads',
   'singleReading',
   'noPosition',
@@ -182,6 +192,10 @@ export function createLearner(options = {}) {
     throw Error('Missing access composition');
   if (settings.examineBindings && !settings.exploreRoles) throw Error('Reclassification needs an alternative');
   if (settings.priceRevision && !settings.exploreRoles) throw Error('A price requires a rival');
+  if(settings.finishSupply&&!settings.supplyStage)throw Error('Missing intermediate goals');
+  if(settings.plainSupply&&!settings.allocationFree)throw Error('Missing preimage for role assignment');
+  if ((settings.supplyStage||settings.coupledSupply||settings.reviseSupply||settings.allocationFree||settings.permanent||settings.priceSupply)&&!settings.supplyAccess)
+    throw Error('Missing projected access');
   if (settings.warrant&&!settings.fromDefect)throw Error('Missing source of information need');
   if (settings.fromDefect&&!settings.inferNeed)throw Error('Missing origin of need');
   if (settings.inferNeed&&settings.supports)throw Error('Redundant source of contact needs');
@@ -450,6 +464,20 @@ export function createLearner(options = {}) {
           const joint = realizeTransfer(m,focus,rules,remaining,menu,avoid,budget,ledger,settings,record);
           if (record.key && !settings.reportEffort) effects.push(record);
           if (joint) return joint;
+        }
+        if(settings.supplyAccess){
+          const build=impasse=>{
+            if(ledger.cost.branches+8>limit)return;
+            const record={at:turn,observation:diagnostics.length,impasse};
+            const project=supplyAccess(m,focus,remaining,menu,avoid,budget,ledger,settings,record);
+            if(record.cuts&&!settings.reportEffort)effects.push(record);
+            return project;
+          };
+          if(settings.reviseSupply)beliefs.blocked=build;
+          else{
+            const project=build();
+            if(project)return project;
+          }
         }
         return compose(m, beliefs, remaining, menu, avoid, budget, settings);
       });

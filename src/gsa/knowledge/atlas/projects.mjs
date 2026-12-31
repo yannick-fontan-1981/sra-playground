@@ -208,6 +208,7 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
     menu.filter((x) => move(x) || x === 5).length + Number(menu.includes(6)) * state.agents.length;
   if (!width) return;
   let examined = false,
+    revised = false,
     considered = false,
     allocation;
   function split() {
@@ -261,6 +262,14 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
     budget.edges -= width * r.expanded;
     budget.walks--;
     if (!r.path?.length) {
+      // Exhausting one full projection is evidence about the method,
+      // never a proof that its rules or its objective are impossible.
+      if (beliefs.blocked && !revised && r.expanded >= limit) {
+        revised=true;
+        const other=beliefs.blocked({expanded:r.expanded,limit,width,
+          laws:rules.map((law,i)=>m.candidates[i].indexOf(law))});
+        if(other)return other;
+      }
       if (!examined && beliefs.frontier && pending.length) {
         examined = true;
         const goals = [beliefs.frontier.subject];

@@ -39,6 +39,38 @@ function supportsEdge(g,s,from,target,wet,pose,law){
   if(result.risk||result.state===local)return false;
   return wet?result.state.bridges.includes(target):result.state.crates.includes(target);
 }
+// Recover a witness from a scalar minimum with lexicographic tie costs.
+// Low digits encode column choices, one digit for each row. This applies
+// only on the small integral domain checked here. For all other inputs,
+// keep the initial qualifying assignment, not an approximate witness.
+export function pricedCover(cover,q){
+  const rows=cover.fields.map(t=>new Map(t.options));
+  const ids=[...new Set(rows.flatMap(row=>[...row.keys()]))].sort((x,y)=>x-y);
+  if(!rows.length||rows.length>6||ids.length>10||ids.length<rows.length)return;
+  if(!rows.every((r,i)=>r.has(cover.chosen[i])))return;
+  const old=rows.reduce((s,r,i)=>s+r.get(cover.chosen[i]),0);
+  if(!Number.isSafeInteger(old)||old<=0)return;
+  const base=ids.length+1,scale=base**rows.length;
+  const costs=rows.map((row,i)=>ids.map((id,j)=>{
+    const steps=row.get(id)??(old+1);
+    if(!Number.isSafeInteger(steps)||steps<0)return NaN;
+    return scale*steps+(j+1)*base**(rows.length-1-i);
+  }));
+  if(!costs.every(r=>r.every(x=>Number.isSafeInteger(x*rows.length))))return;
+  const goal='minimumCost:r';
+  const form=q.lookup?.(goal,['costs:matrix']);
+  const result={goal,old,ids,initial:cover.chosen};
+  if(!form)return {...result,status:'unretrieved'};
+  const answer=q.ask(form.output,{[form.inputs[0]]:costs},'reduce-cost-of-simultaneous-supply');
+  const n=answer.value;
+  if(!Number.isSafeInteger(n))return {...result,status:answer.status};
+  const chosen=rows.map((_,i)=>ids[Math.floor(n/base**(rows.length-1-i))%base-1]);
+  const price=Math.floor(n/scale);
+  if(price>old||new Set(chosen).size!==rows.length||!rows.every((r,i)=>r.has(chosen[i]))||
+      rows.reduce((v,r,i)=>v+r.get(chosen[i]),0)!==price)return {...result,status:'invalid'};
+  return {...result,status:price<old?'improved':'equal',price,chosen:price<old?chosen:cover.chosen};
+}
+
 export function traceSupply(m,sites,region,wet,brain,budget,settings={}){
   const {g,state:s}=m;
   const {laws,owners}=types(m);
@@ -88,6 +120,11 @@ export function traceSupply(m,sites,region,wet,brain,budget,settings={}){
     const fields=[];
     cover=suppliers(needs,step,budget,brain,(_,field)=>fields.push(field));
     if(cut||cover.status!=='possible')return {evidence:evidence(),status:cut?'limited':cover.status};
+    if(settings.priceSupply&&settings.consult){
+      const certificate=pricedCover(cover,settings.consult);
+      if(certificate)cover.price=certificate;
+      if(certificate?.chosen)cover.chosen=certificate.chosen;
+    }
     const obligations=[];
     let broken=false;
     for(const [i,id]of cover.chosen.entries()){

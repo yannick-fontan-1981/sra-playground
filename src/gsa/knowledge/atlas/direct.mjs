@@ -2,6 +2,7 @@
 // route budgets and candidate laws. Compute each requested value locally,
 // with no search of the atlas and no call to its kernels. Invocation is
 // confined to an explicit experimental control, never a fallback.
+import {assignment} from '../../factors/diverse-search.mjs';
 const sorted = (xs) => Array.from(new Set(xs)).sort((a, b) => a - b);
 const points = (xs) => Array.from(xs).sort(([x, y], [u, v]) => x - u || y - v);
 const adjacent = [
@@ -222,6 +223,11 @@ function calculate(term, v) {
       if(!p('known'))return -1;
       if(p('maintain'))return 1;
       return p('needAt')>p('now')?3:2;
+    }
+    case 'reasoning.constraints.matchingCosts': {
+      const costs=v[term+'#costs'];
+      if(costs.length>costs[0].length||costs[0].length>12)return;
+      return assignment(costs,costs[0].length);
     }
     case 'reasoning.constraints.hall': {
       // Maximum matching, instead of considering every subset of jobs.
@@ -513,5 +519,11 @@ export function directAccount({ limit }) {
     records.push({ source, ...result, used: [], branches, premises: Object.keys(values) });
     return result;
   }
-  return { ask, records, cost };
+  function lookup(effect,roles) {
+    if(effect==='minimumCost:r'&&roles.length===1&&roles[0]==='costs:matrix'){
+      const output='reasoning.constraints.matchingCosts';
+      return {output,inputs:[output+'#costs']};
+    }
+  }
+  return { ask, records, cost, lookup };
 }
