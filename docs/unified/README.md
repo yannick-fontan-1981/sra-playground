@@ -21218,3 +21218,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U745b · F3, réemploi d'une spécialisation acquise après redémarrage
 
 [Rapport et exemple](U745b-reemploi.md) · [Archive](evidence/U745b-first.json.gz). V2 en C sous les hypothèses du gel. Sur 24 nouvelles configurations dans la famille apprise, 12 puis 22 crédits. Dix gains, aucune perte au retrait du droit à calcul égal. Neuf gains subsistent face au contrôle avec observations locales. Sur les mêmes situations croisées depuis l'autre source, 12 contre 12. Aucun avantage de l'index sur le direct. 68 processus, 848 épisodes et 3 435 gestes vérifiés. Le résultat suivant sera celui du parent seul, sans les spécialisations.
+
+### U745c · F4 et F5, transfert du parent et rôle des spécialistes
+
+[Rapport](U745c-remontee.md) · [Preuves](evidence/U745c-join.json.gz). Sur les 24 tests du troisième domaine, 13 puis 18 avec le seul parent sans exemples ni fiches locales. Six gains, une perte sur une paire indiscernable, sept changements au retrait du droit à calcul égal. Sur les 72, M0 33, X 39, Y 41, M2 52. Interaction +5. Restauration et ordre inverse vérifiés, aucun intérêt démontré face au calcul direct doté de la même déduction. V3 conditionnel en C, le parent optimiste rencontre déjà des démentis. Les limites motivent l'essai d'obstruction prévu au gel.
