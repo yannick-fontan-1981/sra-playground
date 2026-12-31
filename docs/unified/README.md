@@ -20595,3 +20595,17 @@ Après les 62 tests, comparer avec `node scripts/unified/address-pilot.mjs ../U7
 La reprise perdait son appui quand le dernier contact transformait une obligation de couverture ou d’activation en simple accès. La nouvelle option annonce avant le geste quel unique contact doit encore être établi. Elle exige ensuite l’arrivée et le changement prévu du récepteur ou l’apparition d’une marque prévue qui reste présente sur tous les sites parcourus. Elle ne reprend la priorité que si le trajet reconstruit indépendamment coïncide avec la suite annoncée, avec accès possible et aucune obligation réapparue. Retrait de `world.goal.finish`, calcul direct à mêmes relations et contre-exemples inclus dans les 66 tests. Le coût est imputé au lecteur.
 
 Sur les seules commandes rejouées de B, les six fins de couverture dans ZIPP et deux transitions vers la sortie dans CAVA portent cette preuve. Le test d’influence reste à faire. Utiliser `node scripts/unified/address-pilot.mjs ../U709 routes paidwatch itinerary 3`, avec reference, paidwatch, paid, paidlocal et renew en intact et après les deux privations distinctes, puis paidguard, paidstrict, paidown. La vérification associe le retour à l’annonce scellée et compare toute la suite restante. Aucun droit supplémentaire et aucune modification du pilote par défaut.
+
+### U708b · Le geste d’un autre lecteur a parfois une conséquence décisionnelle
+
+[Contrôles vérifiés](evidence/U708b-address.json.gz) du gel [U708a](https://github.com/yannick-fontan-1981/sra-playground/commit/7af7b5abdf9fb7ded0a2ac512ab99a12944e1cc2). Trois diagnostics B déjà ouverts. Les 28 conditions totalisent 84 parcours et 5 831 commandes, dont 11 séquences distinctes et 761 gestes réexécutés en regroupant les doublons exacts. Vérification locale par `node scripts/unified/address-qualification.mjs replay docs/unified/evidence/U708b-address.json.gz`.
+
+| Droit retiré | Témoin ou passif | Révision | Commandes émises | Calcul direct | Premier écart natif |
+|---|---|---|---|---|---|
+| Aucun | 18/18 en 219 | 18 en 219 | 0 | identique | Aucun |
+| Trajet | 6/18 en 244 | 7 en 247 | 7 | identique | AMZE geste 1, (19,31) remplace (17,19) |
+| Contact | 12/18 en 147 | 13 en 159 | 12 | identique | CAVA geste 2, (27,49) remplace (13,49) |
+
+Dans CAVA, le clic (20,35) choisi par le pilote était aussi prévu par le lecteur. Deux descriptions matérielles anticipent chacune 17 pixels, la libération et l’arrivée. Le retour confirme les deux. Les six contacts suivants sont de nouveau accessibles dans le plan. Refuser à l’arbitre l’usage du résultat de tiers (`own`), recalculer sans continuité (`freshproject`) ou protéger chaque pronostic (`guard`) laisse 12/18. Le test retire le droit d’utiliser la mesure dans la décision, sans effacer l’observation chez le lecteur. L’accord initial ne tranche pas entre les deux identités. La même révision sans hypothèse de couverture suffit sur ce cas.
+
+Dans AMZE, `wait` laisse 6/18. `guard` et `freshproject` obtiennent aussi 7, en 323 gestes. Dans ZIPP le deuxième geste devient (48,12) à la place de la commande 3, sans crédit. U709a étudie la perte de continuité au dernier contact. Temps CPU cumulés des trois diagnostics intacts, 26,20 s témoin, 32,44 s passif, 32,33 s actif, 31,02 s direct. Relevés isolés sous charge, aucune accélération établie. Ces deux compensations ne s’additionnent pas en un gain du pilote intact.
