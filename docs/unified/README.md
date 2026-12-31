@@ -21258,3 +21258,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U749a · Autorité de la relation retrouvée dans K
 
 [Protocole actif F6](../../scripts/unified/role-recall.mjs). 40 ouvertures A+B × 14 conditions depuis le premier geste, contrôlées par rejeu. Le même graphe d'importations isolées que U748 conserve les calculs de géométrie et les primitives. Les commandes de H et les projets historiques sont inaccessibles. Factoriel déplacement × finalité, droit fermé malgré le calcul, oubli au crédit, seuil abaissé, index plat, calcul direct, ordre et duplication des preuves, premier choix, indice précoce, retrait de l'indice, de la liaison ou de la question. Le rappel peut résoudre une ambiguïté. Sa réussite seule ne suffit ni à établir la nécessité des deux relations ni à prouver l'utilité du registre.
+
+### U749b · Deux rôles retrouvés, une suite perdue
+
+[F6 isolé, 560 parcours à partir de l'ouverture](U749-rappel.md). K seul atteint 5/40 et 34/270 en 435 gestes. Sur CAVA, les deux relations ensemble permettent d'agir au geste 20. Chaque retrait arrête K. La résolution reste à deux niveaux, avec un surcoût de 19 gestes. Sur SB26, retirer la sonde conserve les huit niveaux pour un geste de moins. Le direct reproduit les décisions. 122 tests réussis. Aucun gain externe.
