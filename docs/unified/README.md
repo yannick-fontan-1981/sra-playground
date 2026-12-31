@@ -20926,3 +20926,19 @@ Une bande indépendante, vue entre les populations, est mesurée par `readStrip`
 Comparer à calcul direct, abstention en cas de désaccord, convention positive, indice inversé, premier indice immédiatement exploité et diagnostic d'une commande de vérification anticipée. Ce diagnostic enregistre séparément les deux extrémités et l'absence de réponse distinctive sans leur conférer d'autorité. Le contrôle où la bande enseigne une convention trompeuse doit également être étudié en C. Aucun changement du pilote.
 
 `node scripts/unified/order-views.mjs <dossier> worker 0 1`, puis remplacer `worker 0 1` par `collect <preuve.json.gz>`. Pour la vérification hors jeu passer `<preuve.json.gz> check`.
+
+### U721b · Quatre orientations récupérées, même résultat dès le premier indice
+
+[77 trajectoires, 9 460 gestes rejoués](evidence/U721b-order.json.gz) · [Gel](https://github.com/yannick-fontan-1981/sra-playground/commit/4a1ef93f6a281ce92d7ace787623598401f8f39f). SB26 natif reste à 8/8 en 124 gestes. Les dix vues déjà exposées passent de **76 à 80/80**, soit 10/10 apparences terminées, avec quatre gains et aucune perte. Un seul univers de développement. Les quatre différences concernent le dernier niveau, après inversion du sens dans lequel les éléments du programme sont présentés. Aucun nouveau crédit du pilote intact ou hors développement.
+
+| Politique | Natif /8 | Vues complètes /10 | Niveaux /80 | Gestes sur les vues |
+|---|---:|---:|---:|---:|
+| Décision différée, calcul direct, premier indice | 8 | 10 | 80 | 1 240 |
+| S'en tenir aux accords | 7 | 0 | 70 | 1 150 |
+| Convention positive après les accords | 8 | 6 | 76 | 1 240 |
+| Interprétation inversée de la jauge | 7 | 0 | 70 | 1 240 |
+| Test anticipé puis décision différée | 8 | 10 | 80 | 1 250 |
+
+L'obligation de choisir un sens n'apparaît qu'à la dernière ouverture, quatre programmes par sens, aucun arrangement complet commun. Quatre placements restent réalisables dans les deux sens. Au geste 116, après les quatre déplacements de la frontière entre les populations, le modèle choisit une convention. En miroir, le premier geste différent de la convention positive est le **117**, trajectoire `2725c066cbf22c0a045b3f50036463ee475b114fee2926dee2be28ad9b1e569c`. Le test anticipé ne modifie qu'un pixel et aucune des deux extrémités à départager. Aucun bénéfice démontré du délai ni de la sonde dédiée. La corrélation entre progression de jauge et lecture n'est pas une loi reconnue indépendamment.
+
+Sur les vues, les 580 placements et les 500 prévisions ultérieures de maintien de l'échange sont vérifiés. Maximum 26 branches. Médiane / p95 / maximum en ms, lecteur 1,476 / 3,651 / 16,121 dont hors perception et recherche 0,196 / 0,297 / 1,388. Direct 1,450 / 3,354 / 26,591 dont 0,136 / 0,238 / 2,165. CPU du banc respectivement 55,484 et 57,217 s en concurrence. Contrôle par `node scripts/unified/order-views.mjs docs/unified/evidence/U721b-order.json.gz check`. Les 266 tests ciblés précédant ce gel ont réussi.
