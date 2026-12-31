@@ -19220,3 +19220,31 @@ Lot 2, partie informationnelle, gel `e28728e20160261ce0764b4d0fb0d2dbaa18ed7b`. 
 Maximum de 29 branches. Dans les cent vues, 28 724 497 transitions, 430 596 Kio de mémoire au maximum, recherche maximale 968,35 ms. Pas de classement de vitesse sous charge. Aucun écart de crédit ou d'exploration face à T4. Les premiers échecs en l'absence de relation ne doivent pas être confondus avec le résultat final. Aucun changement du pilote partagé.
 
 **Reproduction.** Même banc que U650, listes `groups` de `scripts/unified/joint-measurement.mjs`. `node scripts/unified/joint-measurement.mjs <racine> <native|views|extended> <sortie-neuve.json.gz>`. `node --test tests/unified/joint-measurement.test.mjs tests/unified/project-comparison.test.mjs`. [U651b, 9 720 commandes](evidence/U651b-projects.json.gz) · [U651c, 16 286](evidence/U651c-projects.json.gz) · [U651d, 51 890](evidence/U651d-projects.json.gz). Prochain contre-exemple, une opération qui donne une lecture mais en détruit une autre. [Inventaire vivant des quinze domaines](U649-inventaire.md).
+
+### U652 · Réviser une convention commune à partir des effets accessibles
+
+[Lot 2, mandat](../GSA-generation-autonome-des-possibilites.md) · [Protocole](U649-protocole.md) · Gel `6fa9502c19bb1efcf9a89a3d004a9efd7533766f`. Les onze présentations de DIM6, depuis l'image initiale, constituent un seul diagnostic connu. Il n'y a pas d'indice de transformation ou de jeu dans le modèle.
+
+**Question née du modèle.** L'ancien lecteur associait la disposition horizontale du dessin à une loi de contact. Deux possibilités étaient confondues, le diagramme est orienté autrement ou bien il exprime une autre loi. Le nouveau lecteur mesure l'axe du couple et examine de part et d'autre la bande qui peut illustrer les supports. À partir des effets manquants dans les emplacements de réception, il cherche les sources possibles en remontant les positions de la charge et de son porteur. Il admet les porteurs autorisés disponibles et les portes ouvertes, une hypothèse provisoire sur les couches. Il faut pouvoir affecter des charges distinctes aux emplacements simultanés. Si une demande reste sans fournisseur, l'inversion de la convention est essayée sur toutes les paires de même axe. Les positions relatives sont conservées. Seules les préférences changent. Les lois restent concurrentes jusqu'au contact.
+
+**Premier effet.** Dans la vue en miroir, le premier examen laisse quatre demandes sans fournisseur après seize vérifications. L'autre lecture obtient une affectation complète en 276 vérifications supplémentaires. L'agent peut sélectionner le porteur en (25,39) au lieu de s'arrêter sans commande. Au cinquième geste, direction 1, la prédiction du site 58 l'emporte sur le maintien au site 67. La première charge est déplacée et le premier niveau est franchi en 46 gestes. Le budget ne se renouvelle qu'au crédit. Au geste 131, la correction locale choisit la direction 3 et la correction partagée la direction 1. La version locale termine encore le cinquième niveau, puis échoue au suivant.
+
+| Condition | Niveaux sur 88 | Développements |
+| --- | ---: | ---: |
+| U651 | 37 | 85 332 |
+| Axe seul | 56 | 27 705 |
+| Révision du sens seule | 53 | 92 367 |
+| Ensemble | 88 | 41 815 |
+| Calcul direct équivalent | 88 | 41 815 |
+| Révision limitée aux porteurs en échec | 76 | 90 369 |
+| Appuis possibles sur toutes les couches | 76 | 46 793 |
+| Sans les bandes de supports | 62 | 144 657 |
+| Second essai mécanique après échec | 80 | 136 194 |
+| Recherche plus longue à lecture fixe, axe disponible | 56 | 28 617 |
+| Bonne lecture et recherche jointe sans décomposition | 0 | 660 000 |
+
+**Attribution.** Interaction 88 − 56 − 53 + 37 = 16 niveaux sur ces présentations. Le changement d'axe à lui seul perd le premier niveau sur deux vues où la loi de poussée par défaut convenait. L'effet combiné récupère les sept parcours incomplets, deux à partir du premier geste, cinq à partir du geste 47. La convention change sur 32 des 88 ouvertures de niveau, quatre présentations. 253 prévisions de contact sont départagées par les retours, 22 révisions supplémentaires concernent le sol masqué. Les 3 047 gestes du traitement ont été rejoués une deuxième fois pour relier ces observations aux prédictions. Le sens à inverser, les coordonnées et les affectations proviennent du calcul. Les deux lois, la possibilité de retourner la convention commune, le caractère attribué aux emplacements et la restriction à un appui par couche sont fournis. Le calcul direct reproduit les décisions. Pas d'avantage propre à l'index établi.
+
+**Qualification du lecteur.** Dix natifs, 42/80, trois jeux, 1 944 gestes identiques à U651. Cent transformations, 362 à 413/800, 23 à 30 présentations terminées, aucune perte. Les 51 crédits viennent de la même source DIM6. Aucun autre jeu gagné. 19 004 gestes, 19 074 occasions, 483 épisodes. Le nombre d'épisodes touchant une limite passe de 67 à 74, dont les sept fins auparavant inaccessibles. 47 arrêts de recherche, 20 sans projet, trois scènes non reconnues. 4 328 490 développements, 28 491 023 transitions, maximum de 29 branches. CPU cumulé 368,136 s contre 375,316 et 360,822 pour le direct sous charge, pic 427 524 Kio. Sur ces 100 vues, médiane, p95 et maximum hors capteurs et recherche de 1,02, 2,51 et 53,65 ms. Recherche maximale 816,89 ms. Sur le seul diagnostic des onze vues, p95 résiduel 1,22 ms, CPU 11,094 s. Les projections des couches sont incluses dans la préparation et la recherche. Le compteur de projection isolée ne les chronomètre pas. Aucun résultat indépendant.
+
+**Reproduction.** Node 24, commandes de U650 pour les groupes de `scripts/unified/supply-comparison.mjs` puis `node scripts/unified/supply-comparison.mjs <racine> <native|diagrams|extended> <sortie-neuve.json.gz>`. `node --test tests/knowledge/atlas/backward-supply.test.mjs tests/unified/supply-comparison.test.mjs`. [U652b, 5 832 gestes](evidence/U652b-projects.json.gz) · [U652c, 23 028 gestes et confirmations](evidence/U652c-projects.json.gz) · [U652d, 55 303 gestes](evidence/U652d-projects.json.gz). Ne pas additionner les présentations communes. Contre-épreuve suivante, une même remontée des fournisseurs peut-elle créer la combinaison des rôles sans nommer les opérations de dégagement et de franchissement ?
