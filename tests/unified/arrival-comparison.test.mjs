@@ -47,3 +47,51 @@ test('U669 keeps every loss visible even when a variant spends fewer gestures',(
     assert(lost.every(d=>d.code==='SS05'&&d.delta===-8));
   }
 });
+
+function interaction(arms,key){
+  const [base,a,b,ab]=['population','deferredSpan','regionOnly','regionPlan'].map(k=>arms[k].metrics[key]);
+  return ab-a-b+base;
+}
+const second='311f0a8b26a3d9ef4debf4158b46de9e4a4fca75';
+test('U670 both changes are required, direct and withdrawn controls retain separate meanings',()=>{
+  const {x,arms,compare}=study('U670b',second,'regionPlan','directRegion');
+  assert.equal(interaction(arms,'won'),2);
+  assert.equal(interaction(arms,'finished'),0);
+  assert.deepEqual(compare('population','regionPlan').differences.filter(t=>!t.equal)
+    .map(t=>[t.code,t.delta]),[['SS06',2]]);
+  for(const k of ['deferredSpan','regionOnly','aloneRegion','exactRegion','observeRegion','longWalk'])
+    assert.equal(arms[k].metrics.won,51);
+  for(const k of ['freeRegion','quietRegion']){
+    assert.equal(arms[k].metrics.won,53);
+    assert(compare('regionPlan',k).differences.every(t=>t.equal&&t.review));
+  }
+  assert.equal(arms.earlyRegion.metrics.won,45);
+  assert.equal(arms.upfrontRegion.metrics.won,52);
+  const at=k=>arms[k].records.find(t=>t.code==='SS06');
+  const row=at('regionPlan');
+  const work=k=>at(k).projections.find(t=>t.at===150).trials.map(v=>v.expanded);
+  assert.deepEqual(work('regionPlan'),[12000,1805]);
+  assert.deepEqual(work('freeRegion'),[12000,5782]);
+  assert.deepEqual(work('longWalk'),[18838]);
+  const action=x.observations[row.trace].find(t=>t.i===150);
+  const projection=row.projections.find(t=>t.at===150);
+  assert.deepEqual(action.prior.project.phases.valuation,projection.passage);
+  assert.deepEqual(projection.passage.entries,[266,274]);
+  assert.deepEqual(projection.passage.holds,[104]);
+  assert.equal(action.prior.project.length,44);
+  assert.deepEqual(action.prior.recourse.map(v=>v<0?6:v),
+    x.sequences[row.hash].slice(149,193).map(v=>v.action));
+  assert.deepEqual(row.proof.reached.slice(4),[193,223]);
+});
+
+test('U670 only repeats its local effect where the corresponding situation is reached',()=>{
+  const {arms,compare}=study('U670d',second,'regionPlan','directRegion');
+  assert.equal(interaction(arms,'won'),12);
+  assert.equal(interaction(arms,'finished'),0);
+  const pair=compare('population','regionPlan');
+  assert.deepEqual([pair.gained,pair.lost],[12,0]);
+  assert.deepEqual(pair.differences.filter(t=>!t.equal).map(t=>[t.code,t.view,t.delta]),
+    ['palette','vertical','halfturn','transpose','counterclockwise','shift'].map(v=>['SS06',v,2]));
+  assert.equal(arms.regionPlan.records.filter(r=>r.code==='SS06'&&r.won===1).length,4);
+  assert.deepEqual([arms.regionPlan.metrics.won,arms.regionPlan.metrics.finished],[473,38]);
+});

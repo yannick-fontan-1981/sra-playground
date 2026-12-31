@@ -258,7 +258,10 @@ export function development(){
     ['U661','revisedOrder','rebound','Superpositions et transmission'],
     ['U662','projectedSigns','revisedOrder','Objets et projections'],
     ['U663','otherMeans','projectedSigns','Moyens concurrents et distances'],
-    ['U664','jointRanking','otherMeans','Classement et simultanéité']
+    ['U664','jointRanking','otherMeans','Classement et simultanéité'],
+    ['U668','population','jointRanking','Révision du sol'],
+    ['U669','collectiveSpan','population','Enquête immédiate écartée'],
+    ['U670','regionPlan','population','Région d’arrivée après épuisement du premier essai']
   ];
   const lines=[];
   for(const [id,arm,ref,label]of publications){
@@ -275,7 +278,8 @@ export function development(){
       const changes=comparison.differences.filter(t=>t.delta);
       return {source:x.sources[arm],actions:m.actions,won:m.won,levels:m.levels,finished:m.finished,
         max:m.maxBranches,developed:m.expanded,transitions:m.transitions,cpu:m.cpuUs/1e6,
-        gained:comparison.gained,lost:comparison.lost,changes:changes.map(t=>[t.code,t.delta])};
+        gained:comparison.gained,lost:comparison.lost,changes:changes.map(t=>[t.code,t.delta]),
+        ...(key==='b'&&{scores:row.records.map(t=>[t.code,t.won])})};
     };
     const native=take('b'),views=existsSync(root+'evidence/'+id+'d-projects.json.gz')?take('d'):undefined;
     if(views)assert.equal(views.source,native.source);
@@ -287,20 +291,43 @@ export function development(){
     assert.equal(run.levels,80);
     return {won:run.won,commands:run.gestures};
   });
-  return {lines,pilots};
+  const checks=[];
+  for(const [id,name,mode]of [
+    ['U667w','modelmeanswithoutnominationrelative','privation'],
+    ['U667x','modelmeans','intact'],
+    ['U671s','modelregionboundwithoutnominationrelative','privation'],
+    ['U671t','modelregionbound','intact']
+  ]){
+    const path=id+'-model.json.gz';
+    if(!existsSync(root+'evidence/'+path))continue;
+    const run=record(path).runs.find(r=>r.policy==='counted-factored'+name);
+    assert.equal(run.levels,80);
+    checks.push({id,mode,won:run.won,commands:run.gestures});
+  }
+  return {lines,pilots,checks};
 }
 
-export function developmentStatus({lines,pilots}){
+export function developmentStatus({lines,pilots,checks=[]}){
   const last=lines.at(-1),first=lines[0];
-  const deltas=new Map();
-  for(const r of lines.slice(1))for(const [name,v]of r.native.changes)
-    deltas.set(name,(deltas.get(name)??0)+v);
-  const raised=[...deltas].filter(([,v])=>v>0).map(([name,n])=>name+' +'+n);
+  // Some trials were rejected. The next trial can inherit an older reference.
+  const base=new Map(first.native.scores);
+  const end=new Map(last.native.scores);
+  assert.equal(base.size,10);
+  assert.equal(end.size,10);
+  const changes=[];
+  for(const [name,v]of end){
+    assert(base.has(name));
+    const delta=v-base.get(name);
+    if(delta)changes.push(name+(delta>0?' +':' ')+delta);
+  }
   const intro='Le lecteur isolé passe de '+first.native.won+' à '+last.native.won+
     ' niveaux sur 80 entre '+first.id+' et '+last.id+'. '+last.native.finished+
-    ' jeux terminés sur les dix départs ouverts.'+(raised.length?' Gains nets sur les départs connus, '+raised.join(' et ')+'.':'');
+    ' jeux terminés sur les dix départs ouverts.'+(changes.length?' Écarts entre ces deux mesures sur les mêmes départs ouverts, '+changes.join(', ')+'.':'');
   const controls='Sur ces dix jeux, les contrôles U644 du pilote partagé donnent '+pilots[1].won+
-    '/80 en privation et '+pilots[0].won+'/80 avec le pilote intact. Ces contrôles précèdent les modifications du lecteur. Une présentation transformée reste une variante du même jeu.';
+    '/80 en privation et '+pilots[0].won+'/80 avec le pilote intact.'+
+    (checks.length?' Mesures ultérieures du pilote sur les mêmes départs. '+
+      checks.map(r=>r.id+' ('+r.mode+') donne '+r.won+'/80 en '+number(r.commands)+' gestes.').join(' '):'')+
+    ' Chaque essai est comparé à sa propre référence. U669 et U670 repartent tous deux de U668. Une présentation transformée reste une variante du même jeu.';
   const rows=lines.map(({id,label,native:n,views:v})=>'| ['+id+'](evidence/'+id+'b-projects.json.gz) · '+label+
     ' | '+n.won+'/80 | '+n.gained+' / '+n.lost+' | '+number(n.actions)+' | '+number(n.developed)+
     ' | '+(v?'['+v.won+'/800](evidence/'+id+'d-projects.json.gz)':'À vérifier')+' |');

@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Dernière évaluation vérifiée U644z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
-**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 51 niveaux sur 80 entre U654 et U664. 4 jeux terminés sur les dix départs ouverts. Gains nets sur les départs connus, SS10 +3 et SS09 +2 et SS03 +1 et SS06 +3.
+**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 53 niveaux sur 80 entre U654 et U670. 4 jeux terminés sur les dix départs ouverts. Écarts entre ces deux mesures sur les mêmes départs ouverts, SS03 +1, SS06 +5, SS09 +2, SS10 +3.
 
 | Lecteur isolé | Niveaux natifs | Gains / pertes | Gestes | Développements | Transformations |
 |---|---:|---:|---:|---:|---:|
@@ -22,8 +22,11 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U662](evidence/U662b-projects.json.gz) · Objets et projections | 49/80 | 1 / 0 | 2 402 | 470 326 | [449/800](evidence/U662d-projects.json.gz) |
 | [U663](evidence/U663b-projects.json.gz) · Moyens concurrents et distances | 50/80 | 1 / 0 | 2 444 | 471 237 | [455/800](evidence/U663d-projects.json.gz) |
 | [U664](evidence/U664b-projects.json.gz) · Classement et simultanéité | 51/80 | 1 / 0 | 2 475 | 500 040 | [461/800](evidence/U664d-projects.json.gz) |
+| [U668](evidence/U668b-projects.json.gz) · Révision du sol | 51/80 | 0 / 0 | 2 482 | 536 153 | [461/800](evidence/U668d-projects.json.gz) |
+| [U669](evidence/U669b-projects.json.gz) · Enquête immédiate écartée | 43/80 | 0 / 8 | 2 107 | 532 960 | [421/800](evidence/U669d-projects.json.gz) |
+| [U670](evidence/U670b-projects.json.gz) · Région d’arrivée après épuisement du premier essai | 53/80 | 2 / 0 | 2 562 | 561 995 | [473/800](evidence/U670d-projects.json.gz) |
 
-Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Ces contrôles précèdent les modifications du lecteur. Une présentation transformée reste une variante du même jeu.
+Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Mesures ultérieures du pilote sur les mêmes départs. U667w (privation) donne 38/80 en 2 568 gestes. Chaque essai est comparé à sa propre référence. U669 et U670 repartent tous deux de U668. Une présentation transformée reste une variante du même jeu.
 
 Sur les 16 477 occasions du dernier essai masqué, 8 163 sans lecture du modèle, 5 900 limitées par les ressources, 1 604 propositions et 2 remplacements de décision. Les gains du panel sont mesurés séparément.
 
@@ -19692,3 +19695,20 @@ Lecture enrichie, direct à inférences égales, enregistrement détaillé et re
 **Comparaison à l’ancien actif.** Un gain sur SS06, deux pertes sur SS07, aucun changement de score sur SS10 malgré une commande différente dès le départ. Au geste 34 de SS06 le lecteur obtient une sélection à la place du déplacement proposé. Il projette 41 gestes pour deux destinations. La sélection a l’effet prévu et le pilote atteint le crédit au geste global 71, avec d’autres propositions en chemin. À l’ouverture de SS07, l’ancien lecteur intervient sur un essai de onze gestes. Le nouveau lecteur propose le même clic en (15, 18). L’arbitre garde le clic en (35, 42) qui ne produit aucun changement visible. La pénurie de trois pour deux est calculée. L’explication du moyen d’approcher le capteur inclut maintenant cette pénurie dans un autre champ. Le consommateur la cherche encore directement et ne retrouve aucune raison d’intervenir. Le problème se situe entre connaissance disponible et prise de décision.
 
 U671 teste la liaison entre les deux prémisses et son retrait sans changer le seuil de l’arbitre. Les deux premiers niveaux de SS07 doivent être vérifiés séparément d’un éventuel gain sur SS06. Aucun gain de transfert indépendant n’est établi ici. Le pilote de référence reste inchangé.
+
+### U670e · Une arrivée intermédiaire peut suffire
+
+Développement, lecteur seul. Sur les dix départs [natifs](evidence/U670b-projects.json.gz), **53/80 contre 51, quatre jeux terminés dans les deux cas**. L’unique changement de parcours est SS06, de quatre à six niveaux. Les huit niveaux de SS05, perdus en donnant immédiatement priorité au manque collectif de U669, sont préservés. [Protocole](U649-protocole.md), source `311f0a8b26a3d9ef4debf4158b46de9e4a4fca75`, 14 conditions, mêmes plafonds. Le premier axe A diffère l’enquête sur le manque collectif après échec de la recherche initiale. Le second B autorise les arrivées qui donnent accès à une destination sans la toucher.
+
+| Conditions | Niveaux | Gestes | Développements | Transitions |
+|---|---:|---:|---:|---:|
+| U668 | 51 | 2 482 | 536 153 | 3 471 157 |
+| A seule | 51 | 2 477 | 523 834 | 3 434 321 |
+| B seule | 51 | 2 482 | 536 153 | 3 471 157 |
+| A + B | 53 | 2 562 | 561 995 | 3 701 525 |
+
+**Ce que construit le modèle.** Au geste 144 de SS06, une première simulation s’arrête à 12 000 développements. Le modèle a chiffré une pénurie collective de supports. Au lieu du trajet commençant vers le bas, il essaie la gauche pour enquêter sur une condition sans récepteur. Après quatre gestes, deux obstacles ont disparu. Au geste 150, il a aussi observé le déplacement d’un pivot et réduit les cinq lois du second participant à une seule. Un nouveau calcul de 12 000 développements échoue. Aucune arrivée directe proposée ne convient. GSA remonte alors des deux destinations à une région de 27 sites, en déduit deux couples départ–arrivée distincts et trouve une condition que doit maintenir un autre objet. Il calcule un nouveau plan en 1 805 développements. Il joue à droite au lieu de s’abstenir. Les 44 gestes prévus à cet instant sont bien exécutés jusqu’au crédit 193, puis le niveau suivant est gagné en 30 gestes. Le septième niveau reste ouvert.
+
+**Ce que permettent d’attribuer les retraits.** Interaction locale de +2 niveaux et 0 jeu. Le gain du sixième niveau dépend de l’accès au départ suivant. Le calcul direct muni des mêmes opérations reproduit les décisions et les révisions. Aucune preuve de supériorité du volume de l’atlas. Restreindre aux destinations exactes, ignorer la pénurie collective ou prolonger simplement la recherche initiale (18 838 développements au geste 150) ramène à 51. Sans estimation du rôle du porteur, le même plan aboutit en 5 782 développements. La priorité immédiate donne 45 et perd SS05. Classer les arrivées avant le premier essai donne 52. Les critères de déclenchement, l’inversion et la recherche physique restent programmés. Les circonstances, les positions, les dépendances et le projet sont reconstruits en jeu. Maximum de 29 branches sur 32, p95 de 5,19 ms hors capteurs et recherche, pointe de recherche de 1,64 s sous charge concurrente. La cible de 2 ms reste dépassée.
+
+**[Cent transformations](evidence/U670d-projects.json.gz).** 473/800 contre 461, 38 parcours terminés sur 100. A et B prises séparément donnent chacune 461. Les douze crédits gagnés et aucune perte viennent des six vues de SS06 où le lecteur atteint la situation. Sous miroir, rotation horaire, réflexion selon l’autre diagonale et transformation combinée, il reste au premier crédit. Les 94 autres parcours ont les mêmes gestes. Le direct reproduit le résultat. Cette répétition à travers six vues du même univers ne mesure pas le transfert à un autre jeu. Le pilote privé U671 teste la transmission des raisons d’enquêter. U672 vérifiera si la région peut aussi servir à préparer une mesure dont le geste immédiatement utile reste inconnu. Aucun changement de la référence masquée.

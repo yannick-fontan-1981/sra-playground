@@ -28,8 +28,15 @@ test('The reduced intensity is separate and controls exist for every declared pr
 });
 
 test('The isolated reader uses the archived comparisons, separate from the pilot and blind jury',async()=>{
-  const {development}=await import('../../scripts/unified/archetype-progress.mjs');
-  const {lines,pilots}=development();
+  const {development,developmentStatus}=await import('../../scripts/unified/archetype-progress.mjs');
+  const {lines,pilots,checks}=development();
+  const until=lines.slice(0,lines.findIndex(t=>t.id==='U670')+1);
+  assert.equal(until.at(-1).native.won,53);
+  const status=developmentStatus({lines:until,pilots,checks});
+  assert(status.intro.includes('SS06 +5'));
+  assert(!status.intro.includes('SS05'));
+  assert(status.controls.includes('U667w (privation) donne 38/80'));
+  assert.deepEqual(until.slice(-3).map(r=>r.native.won),[51,43,53]);
   assert.deepEqual(pilots.map(t=>t.won),[80,39]);
   const r=lines.find(t=>t.id==='U658');
   assert.deepEqual([r.native.won,r.views.won,r.native.actions,r.views.actions],[46,435,2191,20310]);
