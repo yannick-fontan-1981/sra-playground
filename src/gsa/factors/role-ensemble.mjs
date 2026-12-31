@@ -51,6 +51,7 @@ export class CoupledOperations{
     this.seen=new Map();this.budget={...effort};
     this.begun=false;this.model=this.pending=this.plan=undefined;
     this.image=this.menu=undefined;this.rivals=0;
+    this.accessMap=undefined;
     this.asked=new Set();this.enquiries=0;this.received=false;this.witnessed=false;this.unfinished=false;
   }
   start(g,prior){
@@ -59,6 +60,7 @@ export class CoupledOperations{
     if(!g){t.missed++;return}
     const {separate,calibrate}=this.options;
     const m=this.model=new RoleDynamics(g,{prior,separate,calibrate});
+    if(this.options.shareAccess)this.accessMap=g.m;
     if(prior)t.inherited+=m.live.filter((list,i)=>m.candidates[i].length>list.length).length;
     t.framed++;
     t.constructed+=m.live.reduce((n,a)=>n+a.length,0);
@@ -285,6 +287,7 @@ export class CoupledOperations{
       t.replaced++;
     }
     if(!read){t.missing++;this.model=this.plan=undefined;return {ok:false}}
+    if(this.options.shareAccess)this.accessMap=read.map;
     const role=m.state.turn,before=key(m);
     const answer=!rival&&answerCondition(pending?.question,read,this.asked);
     const result=m.receive(forecast,read);
