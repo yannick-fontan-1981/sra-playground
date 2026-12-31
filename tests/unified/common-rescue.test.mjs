@@ -24,3 +24,15 @@ test('only the accounting origin changes when a fresh reference takes over',()=>
   assert.equal(accountFrom(x,3).frame,x.frame);
   assert.throws(()=>accountFrom(x,5));
 });
+
+import {rescuePolicy} from '../../scripts/unified/rescue.mjs';
+import {check,read} from '../../scripts/unified/harness.mjs';
+test('receipts identify the real historical authority on every native undo',()=>{
+  const h=read('docs/unified/evidence/U722b-intact.json.gz');
+  const withUndo=h.run.records.filter(t=>t.steps.some(s=>s.action==='undo'));
+  assert.equal(withUndo.length,2);
+  for(const row of withUndo){
+    assert.throws(()=>check({...row,policy:'experimental-rescue'}));
+    check({...row,policy:rescuePolicy});
+  }
+});

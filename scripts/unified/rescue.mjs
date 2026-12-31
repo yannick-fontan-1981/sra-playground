@@ -21,6 +21,7 @@ const visible=({frame,level,levelsCompleted,state,availableActionIds})=>
 const encode=x=>JSON.parse(JSON.stringify(x));
 const ordinary=c=>({type:'action',actionId:c.d,...c.p&&{data:{x:c.p[0],y:c.p[1]}}});
 const decode=q=>({d:q.actionId,...q.data&&{p:[q.data.x,q.data.y]}});
+export const rescuePolicy='experimental-rescue-'+intact;
 const params={authority:'latch-on-first-decline',intact};
 let manifest;
 
@@ -130,6 +131,8 @@ export async function rescue(code){
     const host=q.type==='undo'||q.type==='reset';
     if(!waiting&&eligible())examine();
     if(host){
+      assert(hand,'host commands are exclusive to the historical tail');
+      if(q.type==='undo')assert(before.canUndo);
       if(waiting)stream.restore(q.type);
       else stream.boundary({host:q.type});
     }else{
@@ -167,7 +170,7 @@ export async function rescue(code){
     }
   }finally{device.close()}
   const elapsedMs=performance.now()-stamp;
-  const row=check({code,levels,seed,view:'native',policy:'experimental-rescue',
+  const row=check({code,levels,seed,view:'native',policy:rescuePolicy,
     opening,won:current.levelsCompleted,finished:current.state==='WIN',state:current.state,
     steps,cost,hash:digest(steps)});
   const seen=first.done(),other=follower(createCommon);
