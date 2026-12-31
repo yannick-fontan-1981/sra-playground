@@ -87,7 +87,56 @@ function pair(a,b,prev,next){
   return {a,b,lost,gained,prior,differences};
 }
 
-export function summarize(pack,set,definitions){
+export function verifyComparison(x){
+  const {arms:a,pairs,sequences,observations}=x;
+  const first=Object.values(a)[0].records;
+  for(const [hash,v]of Object.entries(sequences))assert.equal(digest(v),hash);
+  for(const [h,traces] of Object.entries(observations)){
+    assert.equal(h,digest(traces));
+    for(const t of traces)assert.equal(t.seal,digest(t.prior));
+  }
+  for(const {metrics:m,records} of Object.values(a)){
+    assert.equal(m.won,sum(records,r=>r.won));
+    assert.equal(m.actions,sum(records,r=>r.proof.count));
+    assert(m.maxBranches<=32);
+    assert(m.expanded<=60000*m.episodes);
+    assert(m.transitions<=300000*m.episodes);
+    assert.equal(m.clock.total.n,m.opportunities);
+    assert(m.memoryKiB.max>0);
+    assert.equal(records.length,first.length);
+    for(const [i,r]of records.entries()){
+      const seq=sequences[r.hash];
+      assert.equal(r.proof.hash,r.hash);
+      assert.equal(r.proof.count,seq.length);
+      for(const key of ['code','view','opening'])assert.equal(r[key],first[i][key]);
+      for(const t of observations[r.trace]){
+        assert.equal(t.id,t.i===1?r.opening:seq[t.i-2].after);
+        assert.deepEqual(t.after.action,seq[t.i-1]);
+      }
+    }
+  }
+  for(const t of pairs){
+    const prior=a[t.a].records,next=a[t.b].records;
+    const delta=prior.map((v,i)=>next[i].won-v.won);
+    assert.equal(t.gained,sum(delta,v=>Math.max(v,0)));
+    assert.equal(t.lost,sum(delta,v=>Math.max(-v,0)));
+    const changed=t.differences.filter(v=>!v.equal);
+    assert.equal(changed.length,prior.filter((v,i)=>v.hash!==next[i].hash).length);
+    for(const d of changed){
+      const i=prior.findIndex(v=>v.code===d.code&&v.view===d.view);
+      const l=sequences[prior[i].hash],r=sequences[next[i].hash];
+      assert.equal(d.delta,delta[i]);
+      assert.equal(d.steps,r.length-l.length);
+      assert.deepEqual(l.slice(0,d.first.at-1),r.slice(0,d.first.at-1));
+      assert.notDeepEqual(l[d.first.at-1],r[d.first.at-1]);
+      assert.deepEqual(d.first.old??null,l[d.first.at-1]??null);
+      assert.deepEqual(d.first.issued??null,r[d.first.at-1]??null);
+    }
+  }
+  return (p,q)=>pairs.find(t=>t.a===p&&t.b===q);
+}
+
+export function summarize(pack,set,definitions,comparators=null){
   const cases=catalog(set);
   if(['native','extended'].includes(set))assert.deepEqual([...new Set(cases.map(v=>v.code))].sort(),commonPlaces);
   const sources={},observations={},sequences={},arms={},pairs=[];
@@ -105,10 +154,10 @@ export function summarize(pack,set,definitions){
       return t;
     });
     for(const [k,earlier]of checked)
-      if([['T0','T1'],['T0','T3'],['T0','T4'],['T1','T2'],['T1','T3'],['T3','T4'],['T4','T5']]
+      if(comparators||[['T0','T1'],['T0','T3'],['T0','T4'],['T1','T2'],['T1','T3'],['T3','T4'],['T4','T5']]
           .some(([a,b])=>a===k&&b===key)||k==='T4'||k==='T3'&&key==='noTransfer')
         pairs.push(pair(k,key,earlier,rows));
-    if(['T0','T1','T3','T4'].includes(key))checked.set(key,rows);
+    if((comparators??['T0','T1','T3','T4']).includes(key))checked.set(key,rows);
     previous=rows;
     const records=rows.map(r=>{
       const {config,counts,traces,steps,...entry}=r;

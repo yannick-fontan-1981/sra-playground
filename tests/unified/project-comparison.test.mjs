@@ -1,35 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {read,digest,sum} from '../../scripts/unified/harness.mjs';
+import {read} from '../../scripts/unified/harness.mjs';
+import {verifyComparison} from '../../scripts/unified/project-comparison.mjs';
 
 const fixture=id=>read('docs/unified/evidence/'+id+'-projects.json.gz');
 function check(x){
-  const {arms:a,pairs,sequences,observations}=x;
-  for(const [hash,v]of Object.entries(sequences))assert.equal(digest(v),hash);
-  for(const [h,traces] of Object.entries(observations)){
-    assert.equal(h,digest(traces));
-    for(const t of traces)assert.equal(t.seal,digest(t.prior));
-  }
-  for(const {metrics:m,records} of Object.values(a)){
-    assert.equal(m.won,sum(records,r=>r.won));
-    assert.equal(m.actions,sum(records,r=>r.proof.count));
-    assert(m.maxBranches<=32);
-    assert(m.expanded<=60000*m.episodes);
-    assert(m.transitions<=300000*m.episodes);
-    assert.equal(m.clock.total.n,m.opportunities);
-    assert(m.memoryKiB.max>0);
-    for(const [i,r]of records.entries()){
-      const seq=sequences[r.hash];
-      assert.equal(r.proof.hash,r.hash);
-      assert.equal(r.proof.count,seq.length);
-      assert.equal(r.opening,a.T1.records[i].opening);
-      for(const t of observations[r.trace]){
-        assert.equal(t.id,t.i===1?r.opening:seq[t.i-2].after);
-        assert.deepEqual(t.after.action,seq[t.i-1]);
-      }
-    }
-  }
-  const contrast=(p,q)=>pairs.find(t=>t.a===p&&t.b===q);
+  const contrast=verifyComparison(x);
   assert.deepEqual(contrast('T1','T2').differences,[]);
   assert(contrast('T4','T5').differences.every(t=>t.equal&&t.review));
   assert.equal(contrast('T0','T4').lost,0);

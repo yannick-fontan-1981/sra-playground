@@ -1,0 +1,27 @@
+# Inventaire des besoins de modélisation
+
+[Registre U](README.md) · [Mandat](../GSA-generation-autonome-des-possibilites.md) · [Protocole](U649-protocole.md)
+
+Ce relevé nomme les lacunes et situe les interventions. Une question peut recouvrir plusieurs formes. Les quinze lignes ne mesurent aucune complétude. Une hypothèse survit au plus dans la portée de l'expérience qui la porte. Les essais ci-dessous relèvent du développement ouvert.
+
+| Domaine | Expression disponible et limite observée | Calcul exploité et statut |
+| --- | --- | --- |
+| Entités et parties | Le dessin et la fonction peuvent diverger. SS10 admet un participant de plus que la première lecture. | Donner plusieurs appartenances à un site, prévoir les activations et retenir les affectations compatibles. Enrichissement U646. La production des candidats reste limitée. |
+| Fonctions | Maintenir une condition et faire avancer l'acteur peuvent exiger deux porteurs. DIM6 rend insuffisant un rôle fixé à l'avance. | Relier une obligation à ses fournisseurs et au moment de consommation. Réutilisation des demandes fonctionnelles. |
+| Possibilités | Une lecture de position reste ambiguë même après un déplacement sur SS10. | Calculer quels couples demeurent confondus et chercher ensemble des preuves complémentaires. Composition temporaire U651. |
+| Nécessité et suffisance | Sélectionner un objet ne prouve pas sa dynamique. Deux rôles peuvent conduire au même geste. | Distinguer possibilité de commande et effet de contact. Signaler la première prémisse dont l'issue diffère. Enrichissement U650. |
+| Causalité | Un pas peut changer une liaison à distance. SS10 révèle un lien inversé qui n'était pas prédit. | La mise à jour compare le retour réel aux effets prévus et peut garder une partie des lectures. Question ouverte sur la découverte complète des effets secondaires. |
+| Temps et histoire | Sur SS08, deux mesures utiles n'ont pas la même échéance. | Faire dépendre l'enquête de la dernière occasion disponible et du prochain témoin déjà prévu. Liaison U650. La détection de la perte est partielle. |
+| Conservation | Une révision de rôle peut interrompre une suite encore valable. SS09 permet aussi de continuer sans vérification. | Réexaminer les effets requis du suffixe. Réutilisation AC9c, nécessité non établie sur ce cas. |
+| Ressources | SS07 manque d'appuis sous l'hypothèse d'une seule loi. DIM6 exige d'employer un porteur à un autre endroit. | Comparer le nombre d'appuis accessibles au minimum nécessaire et les affecter provisoirement. Réutilisation AC10a et U647. La production de capacités alternatives reste guidée. |
+| Équivalences | Un même fournisseur peut simultanément répondre à deux obligations. Deux positions finales identiques peuvent cependant cacher des effets différents. | Partager la couverture de demandes coïncidentes entre placement et observation. Fusion U651, cinq gestes économisés et aucun crédit nouveau. |
+| Représentations | Le sens de lecture du diagramme est confondu avec une propriété de contact. Sur DIM6 en miroir le lecteur reste sans plan. | Le lecteur exploite déjà des correspondances de couleur. Reconstruction de l'axe, du sens et de leur lien aux supports à tester séparément. Question ouverte. |
+| Incertitude | Une question disponible peut coûter un niveau si elle interrompt une autre mesure. | Conserver ou différer avant de déplacer. Liaison U650, SS08 rétabli. L'identité des gestes avec U648 ne prouve aucun gain additionnel. |
+| Buts et intentions | Le lecteur suppose que les destinations et les prises doivent être remplies. La couverture des conditions peut être insuffisante. | Comparer les effets du projet aux obligations. L'invention d'une finalité différente sur un démenti reste ouverte. |
+| Invention conceptuelle | Sur SS10 la position seule ignore les effets que subit l'occupant d'un autre site. | La notion de trace est programmée. Les sites et la lecture composée viennent des projections. Composition U651, aucune invention autonome d'un capteur. |
+| Métacognition | Dépenser le budget ne réfute aucune hypothèse. Sur les cent transformations, U650 s'arrête 47 fois par limite de recherche et 20 fois faute de projet soutenu. | Séparer les motifs d'arrêt dans l'examinateur. Déclencher la transformation utile depuis le modèle reste à éprouver. Question ouverte. |
+| Stratégies | Une expérience sert aussi à poursuivre un plan. Le faire systématiquement pourrait supprimer le seul indice restant. | Estimer l'utilité d'une expérience et identifier la mesure sur le trajet. Enrichissement U650 et U651. Faire varier la durée du témoin et la consommation. |
+
+### Provenance
+
+[Atlas AC9c](../knowledge/atlas/AC9c.md), [AC10a](../knowledge/atlas/AC10a.md), [AC11a](../knowledge/atlas/AC11a.md). Pour les études U, les gels, les contrôles et les preuves sont inscrits dans le [registre des expériences](README.md). L'inventaire n'introduit aucun changement dans le pilote ou dans le nombre de formes.
