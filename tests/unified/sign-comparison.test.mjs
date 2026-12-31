@@ -55,3 +55,35 @@ test('U688 common versus individual effects, interactions, and losses against a 
   assert.equal(a.noHistory.metrics.sharp,0);
   assert.equal(a.noTest.metrics.sharp,0);
 });
+
+test('U689 the learner reconstitutes both supports, and refuses the equally supported double arrangement',()=>{
+  const {old,extra}=read('docs/unified/evidence/U689b-reconstruction.json.gz');
+  for(const batch of [old,extra]){
+    assert.equal(batch.source,'fbbfcc4ad0aa366db7b75a0c8380ec5970fac076');
+    verifySigns(batch);
+    const {arms}=batch;
+    for(const [i,r]of arms.inferred.records.entries()){
+      assert.equal(r.intervention,null);
+      assert.equal(r.actionHash,arms.plain.records[i].actionHash);
+      assert.equal(r.forecastHash,arms.plain.records[i].forecastHash);
+    }
+    const n=k=>arms[k].metrics.credits;
+    assert.equal(n('inferred')-n('boundary')-n('relation')+n('stable'),8);
+  }
+  assert.deepEqual(['stable','boundary','relation','inferred','nearest','simple'].map(k=>
+    [old.arms[k].metrics.credits,extra.arms[k].metrics.credits]),
+    [[36,8],[44,16],[44,16],[60,32],[60,16],[44,16]]);
+  for(const r of extra.arms.inferred.records){
+    if(r.pair==='double-population'){
+      assert.equal(r.stopped,'ambiguous-population');
+      assert.equal(r.length,0);
+    }else assert(r.gained);
+  }
+  const pick=k=>extra.arms[k].records.find(r=>r.pair==='equal-information'&&!r.side&&!r.variant);
+  const core=pick('inferred'),split=pick('split');
+  const rows=core.events[0].prior.interpretation.proposal.candidates;
+  assert.deepEqual(rows.map(t=>[t.readings,t.loss]),[[3,1],[3,1],[3,0],[3,0]]);
+  assert.equal(split.lossAt,0);
+  assert.equal(core.length,2);
+  assert.deepEqual([core,split].map(t=>t.events[0].prior.command.p),[[21,37],[37,10]]);
+});
