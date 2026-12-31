@@ -19119,3 +19119,23 @@ Sur SS10, de quatre répartitions locales à deux puis une par deux sélections.
 Sur les dix départs, l'essai avec le contrôle symétrique et l'enquête réservée aux participants découverts passe de 41/80 en 1 877 gestes à 40/80 en 1 822 gestes. Même perte avec le contrôle symétrique seul. SS08 au geste 102, le test de sélection laisse le contrôle intact. La deuxième sélection déplace le contrôle et détourne l'agent d'une expérience déjà préparée. Cette seconde question aurait pu être différée. La comparaison suivante doit préserver l'engagement si rien de pertinent n'a changé.
 
 `node scripts/unified/role-formation.mjs <sortie-neuve.json.gz> opening membership`, puis `views` et `disclosed` avec des destinations distinctes. `node --test tests/knowledge/atlas/role-experiment.test.mjs tests/unified/role-membership.test.mjs`. [Contrastes](evidence/U646b-roles.json.gz) · [Changements de vue](evidence/U646c-roles.json.gz) · [Développement et retraits](evidence/U646d-roles.json.gz).
+
+### U647 · Retrouver les moyens d'un effet et en recomposer l'ordre
+
+À partir de `a91f44a5d`. Le lecteur seul part des destinations qu'il croit à atteindre. Il relâche les restrictions des portes pour ne pas confondre fermeture et pénurie physique. Quand le stock est insuffisant pour atteindre une zone à pied, il remonte d'une arrivée imaginée à un point de départ et à une orientation possibles. Il chiffre le manque d'appuis pour rejoindre cette origine. Les hypothèses de trajet et de transfert réutilisent la géométrie disponible. Une occupation peut se consommer. La recherche recalcule les effets qui restent à fournir dans chaque monde simulé et vérifie le trajet par transitions physiques. La décomposition de ce type de transfert et l'estimation des coûts restent écrites par nous. Le modèle instancie les rôles, les lieux, les obligations et le chemin en jeu. Il essaie la première géométrie classée parmi seize au plus.
+
+SS10 ouvert. Après les deux sélections, les deux expériences de mouvement et la mise au jour d'une liaison, le modèle cherche à atteindre deux destinations. Il projette un accès par réflexion avec deux appuis. Au geste 7, l'ancien lecteur isolé s'arrête. Le nouveau choisit la direction 1. La commande 6 de sélection dans le contrôle qui privilégie la première obligation disponible donne un autre parcours gagnant. Dans le trajet libre, l'orientation se réalise après 9 gestes du projet, la connexion après 47. La présence nécessaire est produite deux fois, après 49 et 56. Deux arrivées après 50 et 59. Les 58 observations intermédiaires concordent, puis le crédit au geste global 65 est vérifié.
+
+| Condition d'ouverture | Niveaux | Gestes | Développements pour le transfert | Arêtes pour le transfert |
+| --- | ---: | ---: | ---: | ---: |
+| Reprise seule | 0 | 6 | 0 | 0 |
+| Distance aux buts avec mêmes lois | 0 | 6 | 12 000 | 84 000 |
+| Première obligation prête privilégiée | 1 | 78 | 1 411 | 9 870 |
+| Effets disponibles en concurrence | 1 | 65 | 4 008 | 28 049 |
+| Calcul direct équivalent | 1 | 65 | 4 008 | 28 049 |
+
+Le seul retrait du contrôle de continuité laisse les choix intacts. Le retrait de la composition bloque cette voie par construction. La comparaison à coût borné avec la distance directe apporte une preuve plus forte. Retirer la réattribution, le calcul des expériences discriminantes, la comparaison de motifs ou le déclenchement par le coût laisse zéro crédit ici. Face aux transformations, six réussites sur onze. Après un premier clic sans effet les cinq autres présentations poursuivent une enquête mais oublient une autre question.
+
+Sur les dix ouvertures de développement, 40/80 sans les deux changements, 41 avec la reprise du plan, 41 avec le transfert et 42 avec les deux. Interaction sur les niveaux égale à zéro. SS08 retrouve un niveau par reprise. SS10 en obtient un par décomposition. SS06 ajoute 14 gestes sans crédit de plus. SS07 consomme deux recherches de transfert sans conclure. Le total de développements augmente de 436 233 à 488 494. Le calcul direct à hypothèses égales reproduit les observations et les choix. Les trois comparaisons totalisent 15 148 gestes vérifiés, y compris leurs répétitions. Aucun nouveau gain indépendant.
+
+`node scripts/unified/role-formation.mjs <sortie-neuve.json.gz> opening effects`, puis `views` et `disclosed`. `node --test tests/unified/effect-formation.test.mjs tests/knowledge/atlas/effect-access.test.mjs`. [Retraits](evidence/U647b-roles.json.gz) · [Transformations](evidence/U647c-roles.json.gz) · [Réplication ouverte](evidence/U647d-roles.json.gz).
