@@ -41,7 +41,15 @@ const consume={...retained,bridgeNeed:true};
 const banking={...consume,priceBank:true};
 const reassign={...banking,reviseControl:true,unclaimedControl:true};
 const rebound={...reassign,reviewGates:true};
+const restored={...rebound,repairSurface:true};
+const revisedOrder={...restored,reorderProject:true};
 export const policies={
+  restored,revisedOrder,directOrder:{...revisedOrder,direct:true},methodOnly:{...rebound,reorderProject:true},
+  exactly:{...revisedOrder,strictBinding:true},allColours:{...revisedOrder,enumerateBindings:true},
+  formation:{...revisedOrder,previousOrder:true},orderedOnly:{...revisedOrder,originalQueue:true},
+  repeatOrder:{...revisedOrder,previousOrder:true,originalQueue:true},
+  noIsolation:{...revisedOrder,ignoreIsolation:true},noApproach:{...revisedOrder,ignoreApproach:true},
+  oneGroup:{...revisedOrder,singleGroup:true},
   rebound,directRebound:{...rebound,direct:true},reassign,
   unlinkedMarks:{...rebound,unclaimedControl:false},
   leftAsIs:{...banking,reviewGates:true},
@@ -139,7 +147,7 @@ function countResources(measurements,decisions,reason){
 function diagnostic(p){
   const s=p?.project;
   return s?.role||s?.control||s?.dependencyTest||p?.response||p?.prepared?.windows?.length||s?.pressure||
-    s?.phases?.effect||s?.phases?.supply||p?.generated||p?.world?.orientation||!p?.continuing&&s?.enlisted;
+    s?.phases?.reconsideration||s?.phases?.effect||s?.phases?.supply||p?.generated||p?.world?.orientation||!p?.continuing&&s?.enlisted;
 }
 function beforeRecord(p,b){
   return {proposed:b.candidate.command,selected:b.selected,issued:b.q?.command,remaining:p.remaining,
@@ -160,7 +168,7 @@ function compact(row,r){
     tokens.push(digest([{...b,candidate:{...b.candidate,proof:bare(p)}},t]));
     for(const q of [...p.calculations??[],...t.calculations??[]])
       for(const k of q.used??[])roles.add(k);
-    const diagnosticEvent=diagnostic(p)||t.control||t.dependencies||t.observation||t.revision||t.revised||t.extent||t.blindExtent;
+    const diagnosticEvent=diagnostic(p)||t.reinterpretation||t.control||t.dependencies||t.observation||t.revision||t.revised||t.extent||t.blindExtent;
     if(diagnosticEvent){
       const prior=beforeRecord(p,b);
       const {calculations,cost:accounted,accessReview,...receipt}=t;
@@ -206,6 +214,7 @@ function runCase(code,key,view,output){
     'once',code,key,view,output],{timeout:600000,stdio:['ignore','pipe','inherit']});
 }
 export function catalog(set) {
+  if(set==='revision')return ['SS03','SS06','SS08'].flatMap(code=>views.map(view=>({code,view})));
   if(set==='control')return ['SS08','SS09','SS10'].flatMap(code=>views.map(view=>({code,view})));
   if(set==='banks')return ['SS06','SS07','SS10'].flatMap(code=>views.map(view=>({code,view})));
   if(set==='span')return ['SS09','SS10','SS18'].flatMap(code=>views.map(view=>({code,view})));

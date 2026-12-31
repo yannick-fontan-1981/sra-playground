@@ -10,6 +10,12 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  revision:{
+    prior:'U659',reference:'rebound',primary:'revisedOrder',direct:'directOrder',
+    paired:['restored','methodOnly','repeatOrder','orderedOnly','formation'],
+    special:'revision',series:['rebound','revisedOrder','directOrder','restored','methodOnly',
+      'exactly','allColours','formation','orderedOnly','repeatOrder','noIsolation','noApproach','oneGroup']
+  },
   control:{
     prior:'U658',reference:'banking',primary:'rebound',direct:'directRebound',
     paired:['reassign','leftAsIs'],
@@ -59,10 +65,13 @@ async function actualObservations(w,a,sequence){
   assert.equal(row.hash,a.hash);
   assert.deepEqual(row.steps,sequence);
   const samples=[];
+  let tracking=false;
   for(const [i,d] of row.decisions.entries()){
     const p=d.before.candidate.proof,t=d.replyA;
-    if(t.prior===t.left&&!t.revision&&!t.revised&&!t.revealed&&!t.scope&&!d.credit&&!t.extent&&!t.blindExtent&&!t.dependencies&&!t.control)continue;
+    if(!p.continuing)tracking=!!p.project.phases?.reconsideration;
+    if(!tracking&&!t.reinterpretation&&t.prior===t.left&&!t.revision&&!t.revised&&!t.revealed&&!t.scope&&!d.credit&&!t.extent&&!t.blindExtent&&!t.dependencies&&!t.control)continue;
     const prior={state:i?sequence[i-1].after:row.opening,forecast:p.evidence?.alternatives,
+      ...(tracking&&{priorPosition:p.evidence?.prior,tracking}),
       ...(p.project.control&&{control:p.project.control}),
       ...(p.project.dependencyTest&&{dependencyTest:p.project.dependencyTest}),
       proposed:d.before.candidate.command,turn:p.at,role:p.role,laws:p.laws,plan:p.project.intent};

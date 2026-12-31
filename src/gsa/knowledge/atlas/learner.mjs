@@ -1,6 +1,8 @@
 // Continuous model. No named task, requested predicate, incumbent plan,
 // game identifier, previous solution or knowledge of the next observation.
 import { inferSurface, raster, reconsiderSupport } from './surfaces.mjs';
+import { reconsiderProject } from './project-revision.mjs';
+import { residuals,rebindSurface } from './surface-revision.mjs';
 import { coalesce } from './predictions.mjs';
 import { revalidate } from './commitments.mjs';
 import { scan } from '../../factors/scene.mjs';
@@ -133,6 +135,15 @@ const booleanOptions = [
   'reviseControl',
   'unclaimedControl',
   'reviewGates',
+  'repairSurface',
+  'strictBinding',
+  'enumerateBindings',
+  'reorderProject',
+  'previousOrder',
+  'ignoreIsolation',
+  'ignoreApproach',
+  'singleGroup',
+  'originalQueue',
   'anyBank',
   'fullBank',
   'priceBank',
@@ -214,6 +225,10 @@ export function createLearner(options = {}) {
   if (!settings.composeAccess && (settings.noExchange || settings.noRecovery || settings.noPreparatoryTest))
     throw Error('Missing access composition');
   if (settings.examineBindings && !settings.exploreRoles) throw Error('Reclassification needs an alternative');
+  if((settings.previousOrder||settings.ignoreIsolation||settings.ignoreApproach||settings.singleGroup||settings.originalQueue)&&!settings.reorderProject)
+    throw Error('Missing method revision');
+  if((settings.strictBinding||settings.enumerateBindings)&&!settings.repairSurface)
+    throw Error('Missing surface revision');
   if(settings.reviewGates&&!settings.examineBindings)throw Error('Missing role comparison');
   if(settings.unclaimedControl&&!settings.reviseControl)throw Error('Missing transfer test');
   if(settings.reviseControl&&!settings.examineBindings)throw Error('Missing role membership');
@@ -528,6 +543,15 @@ export function createLearner(options = {}) {
             if(project)return project;
           }
         }
+        if(settings.reorderProject){
+          const prior=beliefs.blocked;
+          beliefs.blocked=cause=>{
+            const record={at:turn};
+            const result=reconsiderProject(m,focus,remaining,menu,avoid,budget,cause,settings,record);
+            if(record.scope&&!settings.reportEffort)effects.push(record);
+            return result??prior?.(cause);
+          };
+        }
         return compose(m, beliefs, remaining, menu, avoid, budget, settings);
       });
       clock.search -= clock.consultation - before;
@@ -831,7 +855,25 @@ export function createLearner(options = {}) {
     const received=masking?{...observation,outline:undefined}:observation;
     const dependent=readDependencies(m,pending.depends,received);
     const transfer=pending.control&&reviewTransfer(m,pending.control,received,ledger);
+    const start=m.state;
     const result = absorb(m, expected, received, ledger, memory, settings.fixedDynamics);
+    if(settings.repairSurface&&!settings.fixedDynamics&&!result.explained&&!result.scope&&image&&imageMenu){
+      const missing=residuals(m,start,expected.forecast,received);
+      if(missing.length){
+        const revision=measured('sensors',()=>rebindSurface(m,image,{start,op,point:command.p,after:current},
+          missing,imageMenu,budget,ledger,settings,limit-(clock.accessBranches??0)));
+        if(revision){
+          result.reinterpretation={status:revision.status,...revision.trace};
+          if(revision.model){
+            m=revision.model;
+            memory.clear();
+            tracking=deferred=reviewGroup=undecided=extension=undefined;
+            if(settings.carryProof)memo={};
+            result.revised=true;
+          }
+        }
+      }
+    }
     if(dependent)result.dependencies=dependent;
     if(transfer){
       result.control=transfer.event;
