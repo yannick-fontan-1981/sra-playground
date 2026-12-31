@@ -19,6 +19,8 @@ import { compileAtlas, record, restrictAtlas } from './catalogue.mjs';
 import { account } from './consult.mjs';
 import {passage} from './landing-region.mjs';
 import {realign} from './instrument-roles.mjs';
+import {testExtent} from './contact-extent.mjs';
+import {invest} from './replenishment.mjs';
 import {receiverReview} from './receiver-review.mjs';
 import {reconsiderMobility} from './mobile-support.mjs';
 import {reprice} from './shared-span.mjs';
@@ -121,6 +123,7 @@ const booleanOptions = [
   'exploreRoles',
   'priceMembership',
   'reviewOcclusion','continuousRead','forecastOnly',
+  'testContactExtent','replenish','unpricedDeposit','localDeposit','fixedStock','observeInvestment',
   'scopeEffect','instanceOnly','allocateControls','cutControls','byExtent','reviseControls','sharePlaces',
   'observedActions','uniformControl','oneStepOnly','requireContours','invertOcclusion',
   'realign','singlePartner','spendReserved','allowUnbound','basicOrder','omitAssignment','skipSupport','nearOnly','auditRoles',
@@ -290,6 +293,8 @@ function sighting(m,focus,gap,open,menu,remaining,avoid,budget){
 export function createLearner(options = {}) {
   record(options, [], ['withdraw', 'without', 'limit', 'contactSearch', 'detach', 'repertoire', 'recordRequests', ...booleanOptions]);
   const settings = structuredClone(options);
+  if((settings.unpricedDeposit||settings.localDeposit||settings.fixedStock||settings.observeInvestment)&&!settings.replenish)
+    throw Error('Missing reconstruction of disposable resources');
   if((settings.scopeEffect||settings.allocateControls)&&!settings.observedActions||
     settings.instanceOnly&&!settings.scopeEffect||
     (settings.cutControls||settings.byExtent||settings.reviseControls||settings.sharePlaces)&&!settings.allocateControls||settings.cutControls&&settings.byExtent)
@@ -502,7 +507,10 @@ export function createLearner(options = {}) {
     return measured('sensors', () => scan(input.map((row) => Array.from(row))));
   }
   function forecast(op) {
-    return settings.coalesce ? coalesce(m, op) : m.forecast(m.state, op);
+    const extent=settings.testContactExtent&&!settings.fixedDynamics&&testExtent(m,op,budget);
+    const outcome=settings.coalesce ? coalesce(m, op) : m.forecast(m.state, op);
+    if(extent)outcome.extent=extent;
+    return outcome;
   }
   function abstain(cause) {
     reason = cause;
@@ -915,6 +923,11 @@ export function createLearner(options = {}) {
             }
           }
         }
+        if(settings.replenish&&gap.kind==='support'&&!beliefs.current&&!beliefs.retained&&
+          !beliefs.firstChoice&&!beliefs.unknown?.length){
+          const possible=invest(m,focus,menu,remaining,avoid,budget,ledger,limit,settings,beliefs.inspection);
+          if(possible)return possible;
+        }
         const primary=compose(m, beliefs, remaining, menu, avoid, budget, settings);
         if(settings.seekEarlier&&!settings.sameLawFirst&&primary){
           const next=seekEarlier(m,primary,ledger,budget,limit,settings,assume=>
@@ -1020,6 +1033,7 @@ export function createLearner(options = {}) {
         ...(plan.checkedAt != null && { checkedAt: plan.checkedAt })
       },
       inquiry: inquiryKind,
+      ...(f.extent&&{extent:f.extent}),
       preview,
       calculations: ledger.records.slice(),
       cost: { ...ledger.cost },
@@ -1159,6 +1173,7 @@ export function createLearner(options = {}) {
           aligned: pending.aligned,
           reason,
           forecast: expected.preview,
+          ...(f.extent&&{extent:f.extent}),
           ...(pending.rivals&&{rivals:pending.rivals.map(t=>t.proof)}),
           ...(settings.exportEvidence && {
             evidence: currentEvidence(m, turn, expected, pending.aligned ? plan : undefined, goal, open)

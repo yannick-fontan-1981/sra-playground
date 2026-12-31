@@ -62,7 +62,16 @@ const transferable={...receiver,traceConversion:true};
 const immediateAnalogy={...stock,traceConversion:true,seekEarlier:true};
 const resituate={...stock,realign:true};
 const linkedContact={...resituate,reviewOcclusion:true};
+const deposit={...linkedContact,replenish:true};
+const physicalExtent={...linkedContact,testContactExtent:true};
+const relayStores={...deposit,testContactExtent:true};
 export const policies={
+  deposit,physicalExtent,relayStores,plainStores:{...relayStores,direct:true},
+  stockAudit:{...relayStores,observeInvestment:true},
+  closedStores:{...relayStores,fixedStock:true},
+  nearbyOnly:{...relayStores,localDeposit:true},
+  unrankedStores:{...relayStores,unpricedDeposit:true},
+  quietStores:{...relayStores,traceProjections:false},
   resituate,visibleAgain:{...stock,reviewOcclusion:true},
   linkedContact,rawContact:{...linkedContact,direct:true},
   watchContact:{...linkedContact,auditRoles:true},
@@ -255,7 +264,7 @@ function countResources(measurements,decisions,reason){
 }
 function diagnostic(p){
   const s=p?.project;
-  return p?.comparison||p?.casting||p?.sign||s?.phases?.ordering||s?.phases?.enableMeasurement||p?.retention||p?.price||p?.population||p?.means||s?.phases?.valuation||p?.rivals||p?.at===0&&(p.world?.surface?.registration||p.world?.surface?.distinction)||
+  return p?.extent||s?.phases?.resources||p?.comparison||p?.casting||p?.sign||s?.phases?.ordering||s?.phases?.enableMeasurement||p?.retention||p?.price||p?.population||p?.means||s?.phases?.valuation||p?.rivals||p?.at===0&&(p.world?.surface?.registration||p.world?.surface?.distinction)||
     s?.role||s?.control||s?.dependencyTest||p?.response||p?.prepared?.windows?.length||s?.pressure||
     s?.phases?.reconsideration||s?.phases?.effect||s?.phases?.supply||p?.generated||p?.world?.orientation||!p?.continuing&&s?.enlisted;
 }
@@ -284,6 +293,7 @@ function beforeRecord(p,b){
     ...(p.commitment&&{commitment:p.commitment}),
     ...(p.project?.phases?.valuation?.kind==='change-support-location'&&{delivery:forecastDelivery(p)}),
     ...(p.casting&&{casting:p.casting}),
+    ...(p.extent&&{contactExtent:p.extent}),
     ...(p.sign&&{sign:p.sign}),
     ...(p.rivals&&{rivals:p.rivals}),
     ...(p.comparison&&{comparison:p.comparison}),

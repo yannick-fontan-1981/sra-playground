@@ -10,6 +10,13 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  replenishment:{
+    prior:'U682',reference:'linkedContact',primary:'relayStores',direct:'plainStores',
+    general:['linkedContact','deposit','physicalExtent','closedStores','nearbyOnly','unrankedStores','relayStores','plainStores'],
+    series:['linkedContact','deposit','physicalExtent','stockAudit','closedStores','nearbyOnly',
+      'unrankedStores','relayStores','plainStores','quietStores'],
+    checkAllNative:true,paired:['deposit','physicalExtent','closedStores','nearbyOnly','unrankedStores']
+  },
   instruments:{
     prior:'U677',reference:'stock',primary:'linkedContact',direct:'rawContact',
     general:['stock','visibleAgain','resituate','watchContact','plainRoute','firstOnly','shortContact',
