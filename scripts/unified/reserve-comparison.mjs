@@ -27,7 +27,7 @@ export function trial(spec,view,arm,track=true){
   const world=reserveWorld(spec,view);
   const journal=[],bills=[];
   let counter,question;
-  const learner=!options.random&&createInventoryReader(options.cold?undefined:structuredClone(source),
+  const learner=options.random?undefined:createInventoryReader(options.cold?undefined:structuredClone(source),
     {...options,charge(k,v){counter[k]+=v},record(v){question=v}});
   const delegate=options.passive?createInventoryReader():undefined;
   let won=false,stopped;
