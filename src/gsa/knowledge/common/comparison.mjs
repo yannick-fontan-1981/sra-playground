@@ -148,7 +148,16 @@ export function compare({requests,offers,input,cost,previous,policy='protect'}){
   if(!indices?.length)return {lack:'comparison-unavailable',rows,rejected};
   const top=rows[indices[0]];
   const blocked=top.ambiguous&&!['first','unlinked'].includes(policy);
-  const outcome=policy==='unlinked'?rows[0]:top;
+  let outcome=policy==='unlinked'?rows[0]:top;
+  const inherited=rows.some(t=>offers[t.index].conditioned);
+  if(inherited){
+    // Compute the counterfactual winner in either arm at the same cost.
+    if(!cost.assess(0,rows.length*order.length))return {lack:'comparison-unavailable',rows,rejected};
+    const ordinary=rows.filter(t=>!offers[t.index].conditioned);
+    if(!ordinary.length)return {lack:'no-control-outcome',rows,rejected};
+    const control=direct(ordinary.map(t=>t.gains),order);
+    if(offers[outcome.index].watch)outcome=ordinary[control[0]];
+  }
   const ties=indices.map(i=>rows[i].index);
   const answer={rows,rejected,order:order.map(i=>labels[i]),ties,
     preferred:top.index,...blocked?{lack:'ambiguous-without-witness'}:{chosen:outcome.index}};
@@ -156,7 +165,7 @@ export function compare({requests,offers,input,cost,previous,policy='protect'}){
     delete other.stamp;
     if(other.index===outcome.index)continue;
     const decisive=order.find(i=>other.gains[i]!==outcome.gains[i]);
-    rejected.push({index:other.index,reason:policy==='unlinked'?'right-removed':
+    rejected.push({index:other.index,reason:policy==='unlinked'||offers[other.index].watch?'right-removed':
       decisive==null?'stable-tie':labels[decisive]});
   }
   return answer;

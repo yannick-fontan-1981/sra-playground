@@ -126,5 +126,52 @@ export function capacity(rs,context,options){
   }
   const p=compose(rs,rows,context,options);
   p.attempts.unshift(need);
+  if(options.consult&&p.offers.length&&!p.cut){
+    const proposal=options.consult(rs,context,rows,p,options);
+    const item=proposal.item;
+    p.attempts.push(item);
+    if(!proposal.allocation)return p;
+    const {members,need:minimum,stock,worlds}=proposal.allocation;
+    const fast=members.slice(0,Math.min(stock,members.length));
+    if(fast.length<minimum)throw Error('Insufficient affordable progress');
+    const plan=fast.concat(Array((missing.length-fast.length)*2).fill(-2));
+    if(plan.length>remaining){item.stop='unfunded-composition';return p}
+    const projected=[];
+    try{
+      for(const world of worlds){
+        const kind=rs[world].law.exchange,steps=[],done=[],read=[],stock=[];
+        let state=q;
+        for(const id of plan){
+          if(!possibilities(state).includes(id))break;
+          const result=project(state,id,kind);
+          const left=naturals(result.w);
+          if(state===result.w)break;
+          steps.push(result.command);
+          stock.push(result.w.vector);
+          done.push(naturals(state).filter(i=>!left.includes(i)));
+          state=result.w;
+          read.push(result.observed);
+        }
+        if(naturals(state).length||steps.length!==plan.length)continue;
+        projected.push({world,steps,done,read:read.slice(0,-1),
+          basis:{sites:done.flat(),law:kind,stock},
+          assumptions:['jointly-affordable','visible-vacancy-order','repeat-partial-operation'],
+          sideEffects:['committed-units','recovery-before-deadline']});
+      }
+    }catch(e){
+      if(e!==out&&e!==unknown)throw e;
+      item.stop='unavailable-verification';return p;
+    }
+    item.certificates=projected.length;
+    if(projected.length!==worlds.length){item.stop='incomplete-common-future';return p}
+    const extra=compose(rs,projected,context,{...options,singleRank:true});
+    item.verified=extra.attempts;
+    if(!extra.offers.length){item.stop='common-future-unavailable';return p}
+    for(const t of extra.offers){
+      p.offers.push({...t,conditioned:true,...proposal.ignore&&{watch:true}});
+      item.proposals++;
+    }
+    item.used=!proposal.ignore;
+  }
   return p;
 }

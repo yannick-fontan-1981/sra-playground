@@ -34,9 +34,9 @@ const denied=['coexistence','learner','reading-order','field-reader',
 const digest=t=>createHash('sha256').update(t).digest('hex');
 const loaded=new Map();
 export async function detached(entry='model'){
-  assert(entry==='model'||entry==='inquiry');
+  assert(['model','inquiry','inherited'].includes(entry));
   if(loaded.has(entry))return loaded.get(entry);
-  const privateGraph=entry==='model'?graphSuffix:'?inquiry-without-proposals';
+  const privateGraph=entry==='model'?graphSuffix:'?'+entry+'-without-proposals';
   const records=new Map();
   const hooks=registerHooks({
     resolve(specifier,options,next){
@@ -54,9 +54,12 @@ export async function detached(entry='model'){
       assert(!['supplied','inspect-schedules','legacy-schedules'].some(s=>path===name(common,s)),path);
       assert(/^(?:gsa|logos-engine)\//.test(path)&&/\.(?:mjs|ts)$/.test(path),path);
       const source=readFileSync(fileURLToPath(url),'utf8').replaceAll('\r\n','\n');
-      const parts=pureParts.get(path);
+      const protection=path===name(atlas,'protect-schedule');
+      if(protection)assert(entry==='inherited','historical protection in strict control');
+      const parts=protection?[[1,37],[39,41]]:pureParts.get(path);
       const lines=source.split('\n');
       const kept=parts?parts.map(([a,b])=>lines.slice(a-1,b).join('\n')).join('\n'):source;
+      if(protection)assert(!kept.includes('.rank')&&lines[37].includes('t.rank='));
       if(parts||path.startsWith(common))
         assert(!/\b(?:choose|conditional|sharedChoice|optionsFor|tour|create[A-Z][a-z]+Reader|coexistence)\s*\(/.test(kept),path);
       records.set(path,{hash:digest(kept),...(parts&&{parts,from:digest(source)})});

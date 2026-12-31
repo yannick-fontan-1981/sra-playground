@@ -9,7 +9,10 @@ import {enterprises} from './enterprises.mjs';
 import {recognizeStock,transfer,expect as revenue,revise as reconcile} from './endowment.mjs';
 import {capacity} from './funding.mjs';
 
-export function createInquiry({variation={},resources, ...settings}={}){
+export function createInquiry(input={}){
+  return assembleInquiry(input);
+}
+export function assembleInquiry({variation={},resources,...settings}={},consult){
   const options={obligations:false,independent:true,question:true,visible:true,permitRisk:true,...variation};
   record(variation,[],['obligations','independent','question','visible','permitRisk']);
   if(Object.values(options).some(v=>typeof v!=='boolean'))throw Error('Unsupported intervention');
@@ -25,7 +28,7 @@ export function createInquiry({variation={},resources, ...settings}={}){
       recognizeStock(v,m,c,{full,partial},recall);
     };
     extensions.measurements.reserve=[revenue,reconcile];
-    effects.settle=(r,c)=>capacity(r,c,{...options,reuse,factor,singleRank});
+    effects.settle=(r,c)=>capacity(r,c,{...options,reuse,factor,singleRank,consult});
   }
   return decisionCycle(settings,(r,c)=>construct(r,c,effects),undefined,extensions);
 }
