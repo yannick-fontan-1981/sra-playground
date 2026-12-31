@@ -10,6 +10,19 @@ import {cohort,pairing} from './coupling-comparison.mjs';
 import {modelCounts} from '../../src/gsa/factors/model-advisor.mjs';
 
 export const trials={
+  gated:{
+    U644c:'modelgrounds',
+    U644h:'modelreasons',
+    U644i:'modelgroundscomputed'
+  },
+  displaced:{
+    U644d:'modelgroundswithoutnominationrelative',
+    U644b:'modelreasonswithoutnominationrelative',
+    U644e:'modelgroundscomputedwithoutnominationrelative',
+    U644f:'modelgroundsretrievedwithoutnominationrelative',
+    U644g:'modelcommitmentwithoutnominationrelative',
+    U644j:'modellearningwithoutnominationrelative'
+  },
   purpose:{
     U642f:'modelobserver',
     U642e:'modellearning',
@@ -58,14 +71,17 @@ function episode(dir,row){
   verifyAdvice(counts,steps.length,won);
   for(const [key,amount] of Object.entries({walks:8,expansions:60000,transitions:300000,
     checks:12288,queries:4}))assert(counts[key]<=amount*(won+1),key);
-  const selected=[];
+  const selected=[],answered=[];
   for(const [i,step] of steps.entries()){
     const proposal=review[i]?.access?.model;
+    const prior=review[i]?.modelReview,answer=decisions[i]?.modelReceipt?.modelAnswer;
+    if(prior?.chosen||prior?.inquiry||answer?.revision||answer?.links?.length||answer?.check?.length)
+      answered.push({at:i+1,level:step.level,command:step.action,point:step.point,prior,answer});
     if(!proposal)continue;
     selected.push({at:i+1,level:step.level,command:step.action,point:step.point,
       outcome:decisions[i].outcome,changed:step.changed,model:proposal});
   }
-  return {...data,counts,selected};
+  return {...data,counts,selected,...(answered.length&&{answered})};
 }
 
 export function compareModels(root,name,definitions=trials){

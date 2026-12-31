@@ -19155,3 +19155,25 @@ Le déclencheur de réouverture reste écrit dans le lecteur. On ne sait pas enc
 ### U649 · Génération autonome des possibilités
 
 Le [mandat complet du 31 décembre](../GSA-generation-autonome-des-possibilites.md) et le [protocole des lots 1 et 2](U649-protocole.md) prolongent C7. HID reprend seul le pilote et le patrimoine de connaissances. Le point encore ouvert après U648 est de décider avant le premier geste si une incertitude va changer une prémisse et si elle peut attendre. L'accès de U647 reste un moyen dont la famille a été choisie par programmation. La suite doit tester sa reconstruction et ses limites.
+
+### U642–U644 · Expériences et reprise d'un projet dans le pilote
+
+Résultats des contrôles lancés avant U647. Le protocole et les dix jeux sont les mêmes entre bras d'une même archive. Chaque archive impose une révision commune aux bras, l'égalité des entrées, l'audit des sources et le rejeu de chaque parcours. La privation retire à une compétence historique son droit de nominer. Le lecteur ne reçoit pas le détail du retrait.
+
+| Révision et bras | Intact | Avec privation | Gestes dans cette dernière condition |
+| --- | ---: | ---: | ---: |
+| `6d34bd9d1` observation | 80/80 | 29/80 | 2 230 |
+| Reprise d'un engagement | — | 35/80 | 2 427 |
+| Comparaison des projets | — | 36/80 | 2 463 |
+| Droit d'enquêter | — | 38/80 | 2 533 |
+| Réemploi de la découverte | 77/80 | 38/80 | 2 527 |
+| `298d5b28a` engagement confirmé face à une correspondance provisoire | — | 39/80 | 2 493 |
+| Exigence d'un obstacle pour interrompre une autre enquête | 80/80 | 39/80 | 2 493 |
+
+Sur U642, permettre toute enquête testable coûte trois niveaux sur SS09 intact à partir du geste 178. Après privation, sur SS07, autoriser une enquête ajoute deux crédits. Au geste 14 du bras instrumenté U644b, direction 2 au lieu de 3. Le modèle prévoit le basculement d'une condition, découvre le récepteur 153 avec signe inversé, sans expliquer toute la scène. Réutiliser le résultat modifie le geste suivant et économise six commandes sans crédit de plus. Sur DIM6, U644g face à U644j, premier écart au geste 244. L'acteur sélectionné en (45, 18) remplace la direction 3, car la suite déjà engagée se vérifie et la correspondance concurrente reste à distance. Le support présumé est révisé aux gestes 250 et 274. Un crédit de plus. Le retrait de la reconstruction des obligations au profit des tâches fournies conserve les mêmes trajectoires dans ce contrôle. Aucun avantage de score propre à l'organisation de l'atlas.
+
+U644c intact et le calcul direct conservent 80/80 en 4 231 gestes avec les décisions, les questions et les parcours du témoin U641b. Les versions de diagnostic ajoutent un relevé à la question. Leurs mouvements et décisions restent identiques. U644d et le direct atteignent 39 avec 234 propositions exécutées. Le coût CPU cumulé va de 1 006 à 1 446 secondes sur les bras intacts U644 et de 780 à 948 sur les bras privés, avec concurrence entre processus. Aucune conclusion de vitesse.
+
+**Qualification U644z.** `counted-factoredmodelgrounds` sur `298d5b28a`, 62/138, 455/931, 16 476 commandes dont 30 undo et 7 reset. Aucune perte, aucun gain. Parmi les 1 604 propositions, 1 349 accords, 253 divergences écartées et 2 remplacements exécutés. L'empreinte des trajets change. Aucun crédit terminal signé par le modèle. Sur 16 477 occasions, 8 163 lectures impossibles et 5 900 limites de calcul, comme U641z. CPU agrégé 5 813,572 secondes contre 5 429,091 sur U641z sous charges concurrentes. Examen strictement agrégé. U447z, exclusions et pilote usuel inchangés.
+
+`node scripts/unified/model-comparison.mjs <racine-développement> <purpose|removed|gated|displaced> <sortie-neuve.json.gz>`. `node --test tests/unified/model-comparison.test.mjs`. [U642 intact](evidence/U642n-model.json.gz) · [U642 privé](evidence/U642o-model.json.gz) · [U644 intact](evidence/U644k-model.json.gz) · [U644 privé et réponses](evidence/U644l-model.json.gz) · [Verdict U644z](evidence/U644z-verdict.json).
