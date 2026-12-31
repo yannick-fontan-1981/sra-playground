@@ -23,17 +23,19 @@ function check(n,cap){
   if(!Number.isSafeInteger(n)||n<0||n>cap)throw Error('Exceeded shared allowance '+n+'/'+cap);
   return n;
 }
-export function createCoexistence(arm,settings,{direct=false,withdraw=[],audit}={}){
+export function createCoexistence(arm,settings,{direct=false,withdraw=[],narrow=false,reserveTail=false,audit}={}){
   if(!arms.includes(arm)||settings.interpretFields||settings.interpretAddresses||
     settings.direct||settings.withdraw||settings.repertoire||
     direct&&withdraw.length||withdraw.length&&arm==='embedded')throw Error('Invalid reference');
   const group=combined.includes(arm),relay=arm==='relay';
   const members=group?order:[arm==='embedded'?'motion':arm];
   const eager=group&&!relay;
+  if((narrow||reserveTail)&&!relay)throw Error('Only the relay admits reservation controls');
+  const first=eager||narrow?24:32;
   const precedence=arm==='reversed'?members.toReversed():members;
   const base=members.includes('motion')&&createPooledLearner({
     ...settings,conserveEffort:true,reportEffort:true,recordRequests:true,withdraw,direct,
-    limit:eager?24:32,...arm==='embedded'&&{interpretFields:true,interpretAddresses:true,
+    limit:first,...arm==='embedded'&&{interpretFields:true,interpretAddresses:true,
       trackDischarge:true,carryArrival:true}
   });
   let balance=base?base.balance:initialEffort(),turn,record,pending;
@@ -81,7 +83,8 @@ export function createCoexistence(arm,settings,{direct=false,withdraw=[],audit}=
     let left=32,winner;
     for(const [i,key]of members.entries()){
       // Reserve one place per downstream reader in the eager arms.
-      const cap=key==='motion'?(eager?24:32):left-(eager?members.length-i-1:0);
+      const cap=key==='motion'?first:
+        left-(eager?members.length-i-1:Number(reserveTail&&key==='placement'));
       if(relay&&(winner||cap<=0)){
         idle.add(key);
         record.details[key]={idle:true,reason:winner?'relay':'capacity'};
