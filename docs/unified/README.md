@@ -20752,3 +20752,26 @@ Croiser les 11 lois précédentes, deux plus longues que la mémoire du lecteur 
 Comparer acquisition froide, génération, moindre travail, horizon court, retrait du coût des liaisons, tous les relevés, deux groupes fixes de quatre relevés avec leurs calculs directs. Les deux groupes de U713b rassemblent respectivement les lois mixtes commençant à l’origine et celles commençant à l’arrivée. Ce découpage est fourni par l’expérimentateur. Chaque groupe joue chaque cible. Le bilan principal compare les stratégies fixes à la génération sur le tout puis les graphes non rencontrés. Pour les huit lois mixtes, le bilan conditionné sur la compatibilité sert uniquement au diagnostic de transfert positif ou abusif. On ne sait pas choisir ce groupe à l’avance. Rapporter les effets appariés par structure, avec dispersion entre structures et par famille. Aucun résultat C ne vaut gain de jeu natif.
 
 Depuis une copie propre, `node scripts/unified/history-transfer.mjs lock <dossier-neuf> [graine]`, puis `worker <dossier> i 4` pour i de 0 à 3 et `collect <dossier> <preuve.json.gz>` avec le même script. Vérification par `check <preuve.json.gz>`. Mesures par `node scripts/unified/history-metrics.mjs <preuve.json.gz>`. 94 tests ciblés avant tirage. Les seuls contrôles du nouveau banc avant gel utilisent les scènes exposées, sans exécution du lecteur sur une loi nouvelle.
+
+### U715b · Une expérience mieux ordonnée transfère, le calcul du coût de reprise ne progresse pas
+
+[Gel](https://github.com/yannick-fontan-1981/sra-playground/commit/5b0ad7419525967049846e53df0d1ee7f6eff12f) · [21 600 essais, 215 046 commandes](evidence/U715b-crossings.json.gz) · [Mesures](../../scripts/unified/history-metrics.mjs). Graine `93916bf707dd8a67b28498abc25e911d`. 48 géométries C désormais exposées, 45 structures dont 41 différentes des références sous le test de U715a. Une même structure est rejouée à trois durées et sous quinze lois. 128 scénarios par bras sont physiquement trop courts. Aucun changement du pilote ni du panel.
+
+| Politique fixe | Réussites /2 160 | Gestes | Gains / pertes du bras face à la génération | Hors recouvrement /1 890 |
+|---|---:|---:|---:|---:|
+| Génération sans souvenir | 1 221 | 21 368 | — | 1 060 |
+| Onze souvenirs | 1 221 | 21 368 | 0 / 0 | 1 060 |
+| Acquisition froide | 1 161 | 21 300 | 55 / 115 | 1 010 |
+| Moindre travail | 1 211 | 21 414 | 49 / 59 | 1 052 |
+| Projection à un geste | 1 209 | 21 262 | 0 / 12 | 1 050 |
+| Sans coût des liaisons | 1 223 | 21 732 | 90 / 88 | 1 062 |
+| Paquet α | 1 166 | 22 030 | 261 / 316 | 1 013 |
+| Paquet β | 1 211 | 21 271 | 49 / 59 | 1 052 |
+
+Ici α et β désignent les deux paquets de quatre relevés du laboratoire. Hors recouvrement, génération contre acquisition froide, 98 gains, 48 pertes, 33 structures en progrès et 2 en baisse. Écart moyen pondéré par structure +2,6 points, erreur type descriptive 0,3 point. Sur les 48 scènes entières, voisinages 384 contre 368, rayons 432 contre 400, sauts 405 contre 393. La génération gagne 62 cas au délai court, en perd deux au moyen, préserve le score au long. Sur `neighbor-0 middle 222`, au geste 5, (9,43) au lieu de (9,55) permet le premier mouvement prévu par une des cinq conditions restantes. La suite aboutit en 26 gestes contre épuisement du droit de sonder à froid. Le coût des liaisons étudié sur U714 fait économiser 364 gestes mais perd deux crédits nets. Le direct des deux paquets reproduit les choix. La génération reproduit les 21 368 commandes des onze souvenirs.
+
+**Erreur de transfert.** Sur les huit lois mixtes, 940/1 152 si le paquet correspond, 658/1 152 si on prend l’autre, 752 pour la génération. La sélection du bon paquet demanderait de connaître la cible. Aucune politique utilisant un seul paquet de manière fixe ne rejoint la génération. Il reste à découvrir un indice qui autorise le réemploi.
+
+**Rupture.** Lorsque la loi alterne, 93/288, dont 12 réussites en un déplacement qui ne testent aucun changement, 69 en deux et 12 en trois. Aucune réussite plus longue. Sur `neighbor-0 long 12/21`, la prévision du sixième geste est démentie. Au geste 11, un contexte 021 précédemment immobile produit une arrivée. Le lecteur conserve le trajet et rejette son explication sans pouvoir la remplacer. 189 contradictions, aucune suivie d’une victoire. Pour les règles à quatre gestes, deux réussites parmi les 160 cas assez longs, toutes deux sur un déplacement unique. Le modèle doit envisager que la condition dépende du moment ou d’un passé plus long.
+
+Plafond 29 branches, zéro coupure de calcul. Génération, 10 133 sondes, acquisition froide 10 904. Temps en ms médian / p95 / maximum de la génération, 3,857 / 6,917 / 35,559, hors capteurs et recherche 0,555 / 1,036 / 21,083. Totaux 88,53 s contre 86,34 s à froid et 89,09 s avec tous les souvenirs. Quatre processus, aucun gain de vitesse établi. Vérifier par `node scripts/unified/history-transfer.mjs check docs/unified/evidence/U715b-crossings.json.gz`. Pour le détail remplacer `check` par `trace` et ajouter `neighbor-0 long 12/21 generated`.
