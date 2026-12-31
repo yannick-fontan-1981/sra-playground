@@ -308,7 +308,8 @@ export function development(){
     ['U676k','modelalignedfresh','intact, entrée vérifiée'],
     ['U676k','modelalignedmatchedfresh','retrait du contrôle de trajet'],
     ['U680w','modelprovisionwithoutnominationrelative','privation'],
-    ['U683n','modeljointcreditwithoutnominationrelative','privation']
+    ['U683n','modeljointcreditwithoutnominationrelative','privation'],
+    ['U683o','modeljointcredit','intact']
   ]){
     const path=id+'-model.json.gz';
     if(!existsSync(root+'evidence/'+path))continue;

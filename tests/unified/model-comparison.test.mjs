@@ -343,3 +343,34 @@ test('U683: measured evidence survives a peer decision and changes one continuat
     assert.deepEqual(r.reached,active?[58]:[]);
   }
 });
+
+test('U683: evidence on another proposal can regress a later level in the intact pilot',()=>{
+  const x=archive('U683o');
+  assert.equal(x.source,'33c699e5fc2ad7497a209a8f06741dcddff9df85');
+  const run=k=>x.runs.find(t=>t.tag==='U683'+k);
+  const record=(j,id)=>run(j).records.find(t=>t.code===id);
+  const pair=(a,b)=>x.pairs.find(t=>t.left==='U683'+a&&t.right==='U683'+b);
+  assert.deepEqual(x.runs.map(t=>[t.won,t.gestures]),[[80,4165],[73,3868],[80,4165],[72,3900],[73,3868],[73,3868]]);
+  assert.deepEqual(pair('h','i').changes.map(t=>[t.code,t.delta,t.first]),
+    [['SS04',0,7],['SS06',0,182],['SS09',0,63],['SS18',-7,3]]);
+  assert.deepEqual(pair('i','k').changes.filter(t=>t.delta).map(t=>[t.code,t.delta,t.first]),[['SS03',-1,349]]);
+  for(const [a,b]of ['hj','im','lm']){
+    const p=pair(a,b);
+    assert.deepEqual([p.physical,p.decisions],[[],[]]);
+  }
+  assert.deepEqual(pair('l','m').questions,[]);
+  for(const k of ['i','j']){
+    const r=record(k,'SS18'),active=k==='i';
+    const [,b,c]=r.answered;
+    assert.deepEqual(b.prior.peerForecast,{predicted:3,possible:4,any:false});
+    assert.deepEqual(b.answer.peerReceipt,{confirmed:true,retained:active});
+    assert.deepEqual([c.at,c.prior.proposed,c.prior.incumbent,c.prior.length,c.prior.chosen],
+      [3,{d:1},{d:4},50,active]);
+    assert.deepEqual(r.answered.filter(t=>t.prior?.peerForecast).map(t=>t.at),active?[2]:[2,346]);
+    assert.deepEqual(r.reached,active?[43]:[55,111,186,226,271,322,345,425]);
+    const next=r.answered.find(t=>t.at===r.reached[0]+1);
+    assert.deepEqual([next.level,next.prior.owner,next.prior.chosen,next.prior.derivation.remaining],[2,'relative',false,80]);
+    assert.deepEqual(next.prior.proposed,{d:6,p:[42,21]});
+    assert.deepEqual(next.prior.incumbent,{d:6,p:active?[15,42]:[42,21]});
+  }
+});
