@@ -21,7 +21,7 @@ const intervention=(omit=[],settings={})=>{
     repertoire:allForms.filter(k=>!omit.includes(k)),...settings};
 };
 export const experiments={
-  whole:intervention(),
+  fullRelations:intervention(),
   minusTwo:intervention(cuts.slice(0,2)),minusFour:intervention(cuts),
   linkedTwo:intervention(cuts.slice(0,2),linked),linkedFour:intervention(cuts,linked),
   onlyFrame:intervention(cuts,{relateFrames:true}),
