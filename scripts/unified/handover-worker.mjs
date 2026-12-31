@@ -28,7 +28,8 @@ const {configuration,agent}=await import('../../src/gsa/factors/agent.mjs');
 const digest=t=>createHash('sha256').update(JSON.stringify(t)).digest('hex');
 const message=async()=>(await once(process,'message'))[0];
 process.send({ready:true});
-const {examples,handoff}=await message();
+const {examples,handoff,contrast}=await message();
+const control=contrast&&(await import('./continuation-cuts.mjs')).controls(contrast,policy);
 const fresh=()=>agent(configuration(policy),structuredClone(examples));
 let a=fresh(),revision=0,reading,owed,board;
 if(handoff){
@@ -102,7 +103,7 @@ async function decide(left){
     request={type:'action',actionId,...actionId===6&&{data:c.data}};
   }
   owed={left,request};
-  return {request,strategy:vote.strategy,question:digest([vote.modeling?.question]),
+  return {request,...control&&{inspection:control.afterChoice(a)},strategy:vote.strategy,question:digest([vote.modeling?.question]),
     compass:a.frame??null,credits:a.credits.size,revision,
     premises:Object.keys(vote.modeling?.question??{}),
     tags:Object.keys(a.pending?.plan??{}).filter(k=>a.pending.plan[k]!=null),
@@ -125,9 +126,10 @@ for(;;){
   if(m.type==='enter'){
     cut(m.intervention);
     if(m.clock!==undefined){assert(Number.isSafeInteger(m.clock)&&m.clock>=0);revision=m.clock}
+    const change=control?.enter(a,fresh);
     a.boundary();
     reading=await observe(m.board);
-    reply={entered:true};
+    reply={entered:true,...change&&{cut:change}};
   }else if(m.type==='decision')reply=await decide(m.left);
   else{
     assert.equal(m.type,'return');assert(owed);

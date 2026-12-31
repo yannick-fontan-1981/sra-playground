@@ -35,10 +35,14 @@ export function comparable(f,h){
   return {n,m,agreed,lastCredit,won:f.modelCredits,opening:f.steps[n-1].after};
 }
 
-export async function isolate(examples,handoff){
+export async function isolate(examples,handoff,contrast){
+  if(contrast){
+    assert(!handoff);
+    assert(['factoredmodeljointcreditrecorded','factoredmodeljointcreditwatch'].includes(contrast.policy));
+  }
   const child=fork(new URL('./handover-worker.mjs',import.meta.url),[],{
     windowsHide:true,execArgv:[],serialization:'advanced',env:{SystemRoot:process.env.SystemRoot,
-      GSA_COMPOSE:'all',GSA_FOLD:'0',GSA_UNIFIED:intact.replace(/^counted-/,''),
+      GSA_COMPOSE:'all',GSA_FOLD:'0',GSA_UNIFIED:contrast?.policy??intact.replace(/^counted-/,''),
       I1_ARM:'active',GSA_A11:'1',GSA_A12:'1',GSA_AN:'1',GSA_NIGHT:'228c',GSA_I16:'1',
       GSA_I11:'1',GSA_GOAL:'1',GSA_ADMISSION:'1',GSA_ROUTING:'1',GSA_I3:'1'}});
   let pending;
@@ -49,7 +53,7 @@ export async function isolate(examples,handoff){
     assert(!pending);pending={resolve,reject};if(m)child.send(m);
   });
   assert((await send()).ready);
-  const start=await send({examples,handoff});
+  const start=await send({examples,handoff,...contrast&&{contrast}});
   assert(start.initialized);
   if(handoff)assert.equal(start.received,handoff.allow?handoff.values.length:0);
   return {send,async finish(){const stats=await send({type:'finish'});assert.equal((await done)[0],0);return stats},
