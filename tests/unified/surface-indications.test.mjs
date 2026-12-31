@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {scan} from '../../src/gsa/factors/scene.mjs';
-import {indicatedSurfaces,symmetries} from '../../src/gsa/factors/surface-indications.mjs';
+import {indicatedSurfaces,symmetries,commonCentre} from '../../src/gsa/factors/surface-indications.mjs';
 import {createSurfaceReader} from '../../src/gsa/factors/surface-intentions.mjs';
 import {combine} from '../../scripts/unified/surface-trials.mjs';
 import {read} from '../../scripts/unified/harness.mjs';
@@ -99,4 +99,37 @@ test('The replayed diagnostic separates scale and obligation and keeps all contr
   assert.equal(c.totals.active.won,14);
   assert.equal(d.records.length,30);
   assert.equal(d.totals.active.won,134);
+});
+test('The destination remains a distinct layer on an offered place',()=>{
+  const learner=createSurfaceReader({indicated:true,centred:true,layered:true});
+  const result=learner.consider(view({step:[2,0],end:[1,3]}));
+  assert(result.terminal);
+  assert.equal(result.proof.length,1);
+  assert.deepEqual(result.command.p,[9,21]);
+});
+test('A centre is invariant to reflections and to exchange of the two axes',()=>{
+  const transpose=a=>a[0].map((_,i)=>a.map(r=>r[i]));
+  const a=[[4,4,4,4],[4,2,2,4],[4,2,2,4],[4,4,4,4],[4,4,4,4]];
+  const b=a.map(r=>r.slice());
+  b[2][1]=7;
+  for(const [z,value]of [[a,2],[b,undefined]]){
+    for(const r of [z,transpose(z)])for(const t of [r,r.slice().reverse()]){
+      assert.equal(commonCentre(t),value);
+      assert.equal(commonCentre(t.map(l=>l.slice().reverse())),value);
+    }
+  }
+  assert.equal(commonCentre([[0,0],[0,0]]),0);
+});
+test('A moved rival supersedes a stationary mark only after the actual choice',()=>{
+  const [b,c,d]=['b','c','d'].map(k=>combine([read('docs/unified/evidence/U637'+k+'-surfaces.json.gz')]));
+  const {active,layered,initial}=b.records[0];
+  assert.equal(layered.hash,initial.hash);
+  const revised=active.reviews.filter(t=>t.result.revision);
+  assert.equal(revised.length,1);
+  assert.equal(layered.first.at,revised[0].at+1);
+  assert.equal(layered.won,active.won);
+  assert.equal(c.totals.active.won,14);
+  assert.equal(d.records.length,30);
+  assert.equal(d.totals.active.won,140);
+  assert(d.records.every(t=>t.active.won>=2));
 });

@@ -16,14 +16,21 @@ function tile(rows,bbox){
   const [x,y,u,v]=bbox;
   return rows.slice(y,v+1).map(r=>r.slice(x,u+1));
 }
-function address(rows,item,i){
+export function commonCentre(lines){
+  // Pixel reflections may exchange the two nearest samples on each
+  // even axis. A distinct colour on that seam suspends the reading.
+  const h=lines.length,w=lines[0].length,x=Math.floor(w/2),y=Math.floor(h/2);
+  const c=lines[y][x];
+  if([y,h-y-1].every(j=>[x,w-x-1].every(i=>lines[j][i]===c)))return c;
+}
+function address(rows,item,i,options){
   const {t,base,pattern,parts,p}=item;
   const {bbox}=t;
   const lines=tile(rows,bbox),center=midpoint(bbox);
-  const middle=rows[center[1]][center[0]];
+  const middle=options.centred?commonCentre(lines):rows[center[1]][center[0]];
   const corners=[[0,0],[0,-1],[-1,0],[-1,-1]].map(([u,v])=>lines.at(v).at(u));
   const ink=parts.filter(x=>x.color!==base).sort((a,b)=>b.size-a.size);
-  const enclosed=!!pattern&&enclosedCentre(lines,middle);
+  const enclosed=!!pattern&&middle!=null&&enclosedCentre(lines,middle);
   return {i,bbox,p:center,q:p,lines,middle,pattern,corners,ink,enclosed,base,unique:item.peers.length===1};
 }
 function align(cells,from,offered,ground){
@@ -44,14 +51,16 @@ export function indicatedSurfaces(s,menu,options={}){
   for(const f of frames(s).slice(0,surfaceBounds.frames)){
     if(f.members.length>surfaceBounds.cells)continue;
     const field=places(s,f);
-    const cells=field.cells.map((t,i)=>address(s.rows,t,i));
+    const cells=field.cells.map((t,i)=>address(s.rows,t,i,options));
     const ground=field.base,empty=cells.filter(t=>!t.pattern&&t.base===ground);
     if(!empty.length)continue;
-    const goals=cells.filter(t=>t.enclosed&&t.unique&&t.base===ground);
+    const enclosed=cells.filter(t=>t.enclosed&&t.unique);
     const sources=cells.filter(t=>t.ink.length&&t.unique&&t.base===ground&&!t.enclosed);
-    if(!goals.length||!sources.length)continue;
+    if(!enclosed.length||!sources.length)continue;
     for(const [signal,offered]of by(cells,t=>t.base)){
       if(signal===ground||!offered.some(t=>!t.pattern)||offered.length>8||offered.length<2)continue;
+      const goals=enclosed.filter(t=>t.base===ground||options.layered&&t.base===signal);
+      if(!goals.length)continue;
       for(const source of sources){
         const fit=align(cells,source,offered,ground);
         if(!fit)continue;

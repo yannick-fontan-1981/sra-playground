@@ -16,7 +16,12 @@ export function itineraryCohort(){
 }
 const settings={active:{},arrival:{arrivalOnly:true},complete:{completeOnly:true},fixed:{fixed:true},free:{noCues:true}};
 const first={indicated:true};
+const layered={...first,centred:true,layered:true};
+const centred={...layered,reconcile:true};
 const sets={
+  correction:{roster:'sample',models:{active:centred},views:true},
+  handoff:{roster:'focused',models:{active:centred,layered,initial:first}},
+  reserve:{roster:'development',models:{active:centred}},
   indications:{roster:'development',models:{active:first}},
   identification:{roster:'focused',models:{active:first,unlinked:{...first,unlinked:true},coarse:{}}},
   orbits:{roster:'sample',models:{active:first},views:true}
@@ -53,7 +58,7 @@ export function summary(r,control){
     if(result.predicted)predicted.push(i+1);
     if(result.revised)changes.push({at:i+1,previous:result.previous,now:result.now,
       carried:result.carried,retained:result.retained,command:d.before.candidate.command});
-    if(!proof.resumed||proof.terminal||result.status!=='moved'){
+    if(!proof.resumed||proof.terminal||result.status!=='moved'||result.revision){
       reviews.push({at:i+1,level:r.steps[i].level,proof,commitment:d.commitment,result});
     }
   }

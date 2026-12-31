@@ -143,7 +143,24 @@ export function createSurfaceReader(options={}){
         worlds=undefined;return {status:'unreadable'};
       }
       const answers=worlds.map(w=>followMove(w,input,frame,command,w===choice?.w?choice.p:undefined,options));
-      return answers[worlds.indexOf(choice?.w)]??{status:'outside',answers};
+      const outcome=answers[worlds.indexOf(choice?.w)]??{status:'outside',answers};
+      if(options.reconcile){
+        // A command can be a valid test in several interpretations.
+        // A carrier that stayed behind should not overrule a rival
+        // which predicted both a transfer and its new neighbourhood.
+        const explained=worlds.find((w,i)=>w.active&&answers[i].status==='moved'&&
+          answers[i].signal?.consistent&&answers[i].signal.offered);
+        if(explained){
+          const rejected=[];
+          for(const [i,w]of worlds.entries()){
+            if(!w.active||!w.indication||answers[i].status!=='refused')continue;
+            if(!w.indication.offered.includes(answers[i].to))continue;
+            rejected.push(w.current);w.active=false;
+          }
+          if(rejected.length)outcome.revision={rejected,kept:explained.roles.source.i};
+        }
+      }
+      return outcome;
     }
   };
 }
