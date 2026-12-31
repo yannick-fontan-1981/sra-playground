@@ -89,12 +89,14 @@ function revise(state,s,n,proposal,receipt,cost,options){
   return {...observation,retained:retained.map(t=>t.id),trail,scope:state.scope};
 }
 
-export function createAddressReader(options={}){
+export function createAddressReader(initial={}){
+  let options=initial;
   let priorMenu,step,state,phase,scene,proposal,receipt,cost,reason,budget,investment;
   const memory=options.repair?recoveryMemory(options):undefined;
   const operation=(k,f)=>timed(options,k,f);
   const sense=frame=>operation('sensors',()=>scan(frame));
   function boundary(change){
+    options=initial;
     memory?.boundary(change);
     if(!change?.host||!budget)budget=initialEffort();
     step=0;state=phase=scene=proposal=receipt=cost=reason=investment=undefined;
@@ -113,6 +115,10 @@ export function createAddressReader(options={}){
       log.restoration=returned.record;
       if(returned.lack){reason=returned.lack;return stop(reason)}
       state=returned.state;
+      if(returned.retry){
+        options={...initial,noProtection:false,onlyAfter:false,
+          ...returned.retry==='decorations'&&{anyMark:true}};
+      }
     }
     if(!menu.includes(6))return stop('no-address-command');
     scene=sense(frame);
@@ -162,10 +168,8 @@ export function createAddressReader(options={}){
     if(phase!=='consider')throw Error('Missing decision');
     phase='commit';
     memory?.clear();
-    if(memory&&state&&scene){
-      memory.snapshot(state,scene,priorMenu,step);
-    }
     const target=state?identify(state.field,command.p):-1;
+    if(memory&&state&&scene)memory.snapshot(state,scene,priorMenu,step,target);
     if(!receipt||target!==receipt.target){
       receipt=operation('projection',()=>state&&scene?forecast(state,project(state,scene,target,cost),cost):undefined);
     }

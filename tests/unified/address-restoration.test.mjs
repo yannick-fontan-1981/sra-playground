@@ -81,3 +81,21 @@ test('an undo can preserve a reading while discarding progress in the erased bra
   assert.deepEqual(q.state.signature,[8]);
   assert(!q.state.spent.size);
 });
+
+test('only the assigned control survives the checked return',()=>{
+  for(const retry of ['precaution','decorations','same','avoid']){
+    const {frame,menu,state,cost,scene}=configure();
+    const a=recoveryMemory({onlyAfter:true,retry});
+    a.snapshot(state,scene,menu,1,3);
+    state.where=5;state.visited.add(5);state.impeded=true;
+    assert(a.request(state,6,cost,{}));
+    a.boundary({host:'undo'});
+    const restored=a.restored(frame,menu,5,cost);
+    assert.equal(restored.record.knowledge,undefined);
+    assert.equal(restored.record.expected,undefined);
+    assert(!restored.state?.impeded);
+    if(retry==='avoid')assert.deepEqual([...restored.state.forbidden.get(0)],[3]);
+    else if(retry==='same')assert.equal(restored.state.forbidden.size,0);
+    else assert.equal(restored.state,undefined);
+  }
+});

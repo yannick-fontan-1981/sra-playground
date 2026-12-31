@@ -34,8 +34,8 @@ function sameMenu(a,b){
 
 export function recoveryMemory(options={}){
   let opening,previous,offered,pending,used=false;
-  function snapshot(state,scene,menu,step){
-    const saved={state:structuredClone(state),frame:scene.rows,menu:menu.slice(),at:step};
+  function snapshot(state,scene,menu,step,chosen){
+    const saved={state:structuredClone(state),frame:scene.rows,menu:menu.slice(),at:step,chosen};
     opening??=saved;
     previous=saved;
   }
@@ -83,7 +83,22 @@ export function recoveryMemory(options={}){
     const match=remaining===item.remaining;
     const record={host,ancestor:target.at,exact,match,remaining};
     if(!exact||!match)return {record,lack:'unverified-restoration'};
+    // Controls agree up to and including restoration. None can read
+    // the kind of lesson or the proposed project after that point.
+    const retry=options.retry;
     if(options.forget)return {record:{...record,discarded:true}};
+    if(retry){
+      const recordOnly={...record,discarded:true,retry};
+      if(['precaution','decorations'].includes(retry))return {record:recordOnly,retry};
+      const state=structuredClone(target.state);
+      if(retry==='avoid'&&target.chosen>=0){
+        const from=state.where;
+        if(!state.forbidden.has(from))state.forbidden.set(from,new Set());
+        state.forbidden.get(from).add(target.chosen);
+        recordOnly.excluded=target.chosen;
+      }else if(!['same','avoid'].includes(retry))throw Error('Unknown retry');
+      return {record:recordOnly,state};
+    }
     const state=structuredClone(target.state);
     apply(state,knowledge);
     return {record:{...record,knowledge,expected:item.plan},state};
