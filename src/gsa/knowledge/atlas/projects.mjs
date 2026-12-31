@@ -281,7 +281,7 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
     const intent = wins(g, last) ? 'complete' : 'stage';
     return {
       path: r.path.map((x) => x.command),
-      ...(settings.exportEvidence && { foreseen: r.path.map((x) => x.edge.state) }),
+      ...((settings.exportEvidence || settings.exportAccess) && { foreseen: r.path.map((x) => x.edge.state) }),
       ...(missing && { coverage: { missing, aligned } }),
       ...(settings.revalidate &&
         intent === 'complete' && { footprint: r.path.map((x) => identify(x.edge.state)) }),

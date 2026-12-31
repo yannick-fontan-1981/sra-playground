@@ -15,6 +15,7 @@ import { anticipate, absorb } from './learning.mjs';
 import { finance, inquiry, frontier } from './opportunities.mjs';
 import { supportProblem, recruit } from './supports.mjs';
 import { combineLayers, proposeLayers, actualLayer, absorbLayers } from './layered-plans.mjs';
+import { AccessWindows } from './access-window.mjs';
 import { currentEvidence, layeredEvidence } from './project-evidence.mjs';
 
 const atlas = compileAtlas();
@@ -61,6 +62,7 @@ const booleanOptions = [
   'recruit',
   'exportPlan',
   'exportEvidence',
+  'exportAccess',
   'keepUntilConflict',
   'silhouettes',
   'noConfirmContact',
@@ -125,6 +127,7 @@ export function createLearner(options = {}) {
   let imageMenu, m, frameSeen, image, trail, goal, plan, ledger, pending, suggestion, clock, reason;
   let memory, seen, refuted, learned, resume, budget, turn;
   let memo, layer;
+  const windows = settings.exportAccess && new AccessWindows({direct:settings.direct,limit});
   const diagnostics = []; // Output only. No decision reads the measurements.
   function renew() {
     imageMenu = m = layer = frameSeen = image = plan = goal = undefined;
@@ -136,6 +139,7 @@ export function createLearner(options = {}) {
     trail = [];
   }
   function boundary() {
+    if (windows) windows.boundary();
     renew();
     turn = 0;
     budget = initialEffort();
@@ -338,16 +342,29 @@ export function createLearner(options = {}) {
     reason = suggestion = pending = undefined;
     clock = { total: 0, sensors: 0, search: 0, consultation: 0, before: 0, actual: 0, after: 0 };
     diagnostics.push(clock);
-    const proposed = stage(() => measured('before', () => plain(propose(input))));
+    const proposed = stage(() => measured('before', () => {
+      const proposal = propose(input);
+      if (windows) {
+        clock.access = 0;
+        const packet = measured('access', () => windows.before(
+          layer ?? m, turn, proposal?.command, suggestion?.expected,
+          layer ? layer.plan?.program.map(t => t.state) : plan?.foreseen, ledger.cost.branches
+        ));
+        clock.accessBranches = windows.spent.branches;
+        clock.accessChecks = windows.spent.checks;
+        if (packet) proposal.proof.access = packet;
+      }
+      return plain(proposal);
+    }));
     clock.reason = reason;
     clock.effort = { ...budget };
-    clock.branches = ledger.cost.branches;
+    clock.branches = ledger.cost.branches + (clock.accessBranches ?? 0);
     return proposed;
   }
   function commit(input) {
     record(input, ['command']);
     if (!clock || pending) throw Error('Unpaired command');
-    return stage(() =>
+    const projection = stage(() =>
       measured('actual', () => {
         const { command } = input;
         pending = { command: plain(command) };
@@ -392,6 +409,15 @@ export function createLearner(options = {}) {
         });
       })
     );
+    if (windows) {
+      const access = stage(() => measured('actual', () => measured('access', () =>
+        windows.commit(pending.command,pending.expected,pending.aligned))));
+      if (access) {
+        projection.access = plain(access);
+        clock.accessChecks += access.cost.checks;
+      }
+    }
+    return projection;
   }
   function learn({ frame, credit }) {
     if (layer) {
@@ -418,6 +444,7 @@ export function createLearner(options = {}) {
       plan?.intent === 'complete' || plan?.intent === 'stage'
         ? plan.assumptions?.[m.state.turn]
         : plan?.assigned?.[m.state.turn];
+    if (windows) pending.accessMap = observation.map;
     const result = absorb(m, expected, observation, ledger, memory, settings.fixedDynamics);
     const retained =
       chosen != null &&
@@ -485,11 +512,20 @@ export function createLearner(options = {}) {
       throw Error('Unpaired observation');
     const start = ledger.records.length;
     const answer = stage(() =>
-      measured('after', () =>
-        plain({ ...learn(input), at: turn, calculations: ledger.records.slice(start), cost: ledger.cost })
-      )
+      measured('after', () => {
+        const result = learn(input);
+        if (windows) {
+          const review = measured('access', () => windows.after(layer ?? m, {
+            credit: input.credit, readable: layer ? !!result.actual : !!pending.accessMap,
+            map: pending.accessMap, latent: result.latent, invalidated: result.status === 'reference'
+          }));
+          if (review) result.accessReview = review;
+        }
+        return plain({ ...result, at: turn, calculations: ledger.records.slice(start), cost: ledger.cost });
+      })
     );
-    clock.branches = ledger.cost.branches;
+    clock.branches = ledger.cost.branches + (clock.accessBranches ?? 0);
+    if (windows && clock.branches > limit) throw Error('Access exceeded shared query budget');
     clock.effort = { ...budget };
     clock = pending = suggestion = ledger = undefined;
     turn++;
@@ -511,5 +547,6 @@ export function createLearner(options = {}) {
       trail
     });
   }
-  return Object.freeze({ consider, commit, receive, boundary, report });
+  return Object.freeze({ consider, commit, receive, boundary, report,
+    ...(windows && { access: () => windows.read() }) });
 }

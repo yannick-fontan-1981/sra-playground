@@ -112,6 +112,15 @@ export function held(s, i, t) {
   return t.holder === 'agent' ? s.agents[i] === t.site : s.boxes[i].includes(t.site);
 }
 export const stamp = (s) => String.fromCharCode(s.turn, ...s.agents, ...s.boxes.flatMap((r) => [-1, ...r]));
+export function availableGround(g,s,i,x,assumptions){
+  const permit = assumptions.supports?.[i];
+  return g.owners[x] === i ||
+    (!permit
+      ? s.agents.some((y, j) => j !== i && y === x)
+      : permit.some((v) =>
+          v.role === 'agent' ? s.agents[v.layer] === x : v.role === 'cargo' && s.boxes[v.layer].includes(x)
+        ));
+}
 export function step(g, s, d, assumptions = {}) {
   const i = s.turn,
     a = s.agents[i];
@@ -121,14 +130,7 @@ export function step(g, s, d, assumptions = {}) {
     return { ...s, turn: next };
   }
   if (d < 1 || d > 4) return;
-  const permit = assumptions.supports?.[i];
-  const ground = (x) =>
-    g.owners[x] === i ||
-    (!permit
-      ? s.agents.some((y, j) => j !== i && y === x)
-      : permit.some((v) =>
-          v.role === 'agent' ? s.agents[v.layer] === x : v.role === 'cargo' && s.boxes[v.layer].includes(x)
-        ));
+  const ground = (x) => availableGround(g,s,i,x,assumptions);
   if (
     g.owners[a] === i &&
     (s.agents.some((y, j) => j !== i && y === a) || s.boxes.some((r, j) => j !== i && r.includes(a)))

@@ -18893,3 +18893,22 @@ Reprise avec `node scripts/unified/access-baseline.mjs <copie.json.gz>` puis `no
 [Qualification](evidence/U640z-verdict.json) sur le code `e456806f1` figé avant U638z. Face au témoin U447z, 62 jeux terminés, 453 niveaux sur 931 et deux pertes dans deux jeux. Les 16 364 commandes sont vérifiées en rejeu, dont 30 annulations et sept réinitialisations. Empreinte des scores identique à U638z et empreinte des parcours différente. Temps CPU de 2 884,962 secondes sur ce passage. Aucune estimation causale de vitesse entre deux campagnes non alternées.
 
 264 propositions, 196 accords, 58 protections et 10 remplacements. Le modèle poursuit 171 fois un trajet, contre 159 sur U638z. Il anticipe 16 crédits reçus sur 21 prévus. Aucun de ces crédits sur une commande décidée par lui. Le bénéfice de suppléance sur les trois interventions ouvertes ne s'étend donc pas au panel intact. Aucune nouvelle admission. Édition écartée, sans consultation d'échecs individuels. La suite examine ce qui rend l'accès nécessaire et les conditions d'une substitution réellement justifiée.
+
+<a id="convergence-c3"></a>
+### C3b · Fenêtres d'accès observées avant le choix
+
+[Résultats et premiers désaccords](evidence/C3b-access.json.gz). L'option `exportAccess` fonctionne indépendamment des deux sorties de diagnostic. Elle rapproche les états déjà projetés d'une porte, d'un pont, d'une surface empruntée ou d'une condition distante. La demande vient du projet courant du modèle. Recherche bornée aux 24 prochains états au plus, quatre bénéficiaires et 128 vérifications par occasion. Aucune transition physique ajoutée. L'avis utilise `compilePremises` et `reviewNeeds`. L'agent réserve de la place pour l'engagement et la réponse, avec un maximum constaté de 23 branches sur 32.
+
+**Égalité passive** · Les 6 370 commandes des 40 parcours retrouvent une à une les empreintes de C2a après retrait des trois seuls champs passifs. Contrôle des propositions, des engagements, de la réponse, de la poursuite et de l'abstention finale. Le rejeu natif préserve chaque empreinte. Le coût de l'observation supplémentaire est mesuré à part des recherches. Un retour arrière au point de départ ne crée plus de demande dans la direction opposée. Annuler ou recommencer efface les témoins.
+
+| Configuration | Demandes datées | Fenêtres locales | Franchissements mesurés | Plus grand p95 de lecture par parcours |
+|---|---:|---:|---:|---:|
+| AC seul | 1 191 | 120 | 67 | 0,190 ms |
+| AC observe HID | 715 | 69 | 37 | 0,146 ms |
+| Relais | 1 157 | 119 | 66 | 0,129 ms |
+
+En relais, 619 maintiens, 40 établissements, 431 reports et 67 avis insuffisants. La durée totale des calculs ajoutés sur cette série est de 70,116 ms. Les 356 projections de supports superposés restent partielles. Les 16 coupures interdisent l'arbitrage. Chaque franchissement annoncé concorde avec deux positions scellées de part et d'autre du geste, dans la même représentation. Trois fermetures accompagnent une sortie. Aucun crédit seul ne sert de preuve.
+
+**Contre-exemple à corriger en C4** · Trois pertes apparentes, codées `lost` par cette première mesure, sont réfutées par la suite observée. Malgré l'altération du signe au geste 375 de SS05 et aux gestes 128 et 142 de SS08, le support reste en place et le passage est emprunté au geste suivant. Il faut distinguer la lecture du signe et la permanence de la condition. Parmi douze désaccords, trois seulement portent sur une fenêtre déjà exprimée. Tous concernent un besoin futur. La seule comparaison des ouvertures à un pas n'a modifié aucun choix.
+
+Reproduction depuis cette révision avec `node scripts/unified/access-observation.mjs <copie.json.gz>`, puis `node --test tests/knowledge/atlas/access-window.test.mjs tests/unified/access*.test.mjs`. La correction du double HID a également fait apparaître un contrôle historique de provenance dans l'atlas. À `fd89e2632`, les textes avant et après correction sont vérifiés par une transformation réversible et deux empreintes. Le dossier U448e reste inchangé.
