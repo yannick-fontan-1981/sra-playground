@@ -18521,3 +18521,14 @@ Le pilote conserve les engagements et vérifie les droits de retour. Une proposi
 **Diagnostic.** SS02 conserve trois niveaux, SKBN aucun. Sur ce dernier, l’arrangement change le geste 12 avec un trajet prévisionnel de 23 gestes. Les dix actions sélectionnées à des moments différents produisent leur effet immédiat, sans crédit. Au geste 13, la réponse concurrente porte notamment un champ `sequence` sans confirmation, sans acceptation et de gain nul. U623a protège toute présence de ce champ. Or `precedence.mjs` inscrit aussi ses évaluations négatives. La première correction à éprouver consiste à distinguer une évaluation et un engagement effectif. La seconde porte sur la prévision vérifiée du pas précédent. Les deux doivent être contrôlées séparément.
 
 **Reproduction.** Sur le pilote `f74024cb2`, lancer `panel.mjs` puis `replay.mjs` avec les éditions de `contactPanels.hidden`. Conserver les dossiers `<racine>/<tag>-development/native/<édition>`. Lancer `node scripts/unified/contact-comparison.mjs <racine> hidden <sortie.json.gz>`. Six tests passés sur le comptage, la proposition et la lecture des reçus.
+
+<a id="engagement-u624"></a>
+### U624a · Une évaluation peut-elle à elle seule interdire la suite d’un plan ?
+
+**Deux hypothèses séparées.** Un score de précédence attaché à une réponse peut être nul sans qu’aucune obligation ait été observée. Et une action proposée par un tiers peut valider l’étape d’un autre plan. Au retour, vérifier la réalisation publique puis exiger le même sujet, les mêmes destinations, le même mode de propagation et une étape de moins. Une restauration ne rétablit une possibilité qu’après contrôle de l’image. Les enquêtes en cours, les calculs engagés, les expériences et les précédences étayées conservent leurs protections.
+
+**Contrôles.** Les quatre éditions `contactrecord`, `contactweigh`, `contactcarry`, `contactjoint` comparent le témoin instrumenté, l’évaluation de la précédence seule, la continuité vérifiée seule et leur composition. Les deux jeux du diagnostic U623i sont rejoués avec le retrait identique. La commande candidate, l’option concurrente et le motif sont produits avant le retour. `contactjointsearch` permet un contrôle supplémentaire sur les sondes. Il reste hors qualification générale tant que leur innocuité n’est pas établie.
+
+**Contre-exemple.** Sur les départs ouverts, U623d perd les trois derniers niveaux de SS09 face à U623c. Les 397 et 321 commandes ont été rejouées. Les cinq premiers crédits sont identiques aux gestes 27, 51, 96, 155 et 177. Au geste 178, une sonde de contrôle remplace la commande 4 par 1. La suite comporte cinq autres substitutions. On peut attribuer la régression au droit supplémentaire sur cette paire. L’effet du seul geste 178 n’est pas isolé.
+
+990 tests passés, dont trois nouveaux sur le soutien réel d’une précédence, la correspondance exacte de la suite et la réfutation après le geste d’un tiers.

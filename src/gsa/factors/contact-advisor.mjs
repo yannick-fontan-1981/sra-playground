@@ -20,13 +20,50 @@ export function transferGuard(plan,exhausted){
     plan.sequence||plan.access||plan.calculation||plan.experiment)return false;
   return exhausted||plan.relation==='response'||plan.relation==='responseTo';
 }
+// A score is attached even when the predecessor test failed. Retain a
+// positive assessment or an actual commitment, not a bookkeeping field.
+export function sequenceSupport(plan){
+  const s=plan?.sequence;
+  if(!s)return false;
+  return !!(s.accepted||s.verified||s.gain>0||plan.instrumental);
+}
+export function sameTrajectory(proof,last){
+  if(!proof?.subject||!proof.continued||!last||last.subject!==proof.subject||
+    last.steps!==proof.steps+1||last.relay!==proof.relay)return false;
+  return !!last.target?.length&&last.target.length===proof.target?.length&&
+    last.target.every((t,i)=>t===proof.target[i]);
+}
+export function compareCommitment(plan,choice,options,previous,busy,exhausted){
+  const p=choice.proof;
+  const facts={relation:plan?.relation,busy:!!busy,exhausted:!!exhausted,
+    scored:!!plan?.sequence,supported:sequenceSupport(plan),
+    continued:sameTrajectory(p,previous),recovered:!!p.resumed?.match};
+  const verdict=(accepted,cause)=>({...facts,accepted,cause});
+  if(busy)return verdict(false,'prior investigation');
+  if(transferGuard(plan,exhausted))return verdict(true,'available');
+  const binding=['trialInference','study','continued','movement','course','access','calculation','experiment']
+    .find(k=>plan?.[k]);
+  if(binding)return verdict(false,binding);
+  if(facts.supported)return verdict(false,'supported predecessor');
+  if(options.weighSequence&&facts.scored&&transferGuard({...plan,sequence:undefined},exhausted))
+    return verdict(true,'unsupported predecessor');
+  // The previous public command must have advanced this exact plan.
+  // Another proposal may have supplied that command. A verified return
+  // can also re-establish the starting point of a paid plan.
+  if(options.pursueContact&&(facts.continued||facts.recovered)&&
+     !plan?.inference&&!plan?.practice&&!plan?.transactionProof&&!plan?.delivery&&
+     !plan?.classification&&!plan?.instrumental&&!plan?.receipt&&!plan?.ending&&
+     (!plan?.route?.length||plan.relation==='contact'))
+    return verdict(true,'verified transition');
+  return verdict(false,facts.scored?'score present':'other purpose');
+}
 export class ContactAdvisor{
   constructor(options,stats=advisoryCounts(),factory=createContactReader){
     this.options=options;this.stats=stats;
     this.channel=new PublicLearner(factory({restore:true,coexist:!options.soleGround}));
   }
   before({o,rows,left}){
-    this.opportunity=this.admitted=this.baseline=this.choice=this.selected=undefined;
+    this.opportunity=this.admitted=this.baseline=this.choice=this.selected=this.review=undefined;
     if(o.state==='GAME_OVER'||!Number.isSafeInteger(left)||left<1)return;
     const commands=menu(o);
     if(!commands.length||!commands.some(move)&&!this.started)return;
@@ -45,12 +82,17 @@ export class ContactAdvisor{
     t.consulted++;
     const c=plan?.command&&input(plan.command,plan);
     this.baseline=c;
+    if(this.options.recordContact)this.review={incumbent:c,
+      proposed:choice.command??choice.host,need:choice.proof.need,steps:choice.proof.steps,
+      comparison:compareCommitment(plan,choice,this.options,this.progress,busy,exhausted)};
     if(c&&agrees(c,choice.command)){t.same++;return}
     if(c)t.competing++;
     if(!this.options.actContact||!this.options.tryContact&&!choice.proof.subject&&!choice.host){
       t.withheld++;return;
     }
-    if(busy||!transferGuard(plan,exhausted)){t.protected++;return}
+    if(this.review?!this.review.comparison.accepted:busy||!transferGuard(plan,exhausted)){
+      t.protected++;return;
+    }
     if(choice.host){
       const before=choice.host==='undo'?previous:initial;
       const allowed=choice.host==='undo'?b.canUndo:b.canReset;
@@ -66,6 +108,11 @@ export class ContactAdvisor{
   }
   commit(decision){
     const t=this.stats;
+    this.progress=undefined;
+    if(this.review&&decision){
+      const log=decision.modeling?.question??decision.restoration;
+      if(log)log.contactReview={...this.review,admitted:!!this.admitted};
+    }
     if(!this.opportunity){
       if(decision?.host){this.channel.boundary();this.started=false}
       return;
@@ -99,6 +146,8 @@ export class ContactAdvisor{
     }
     const credit=o.levels_completed>this.opportunity.completed;
     const reply=this.channel.receive({credit,frame:rows,menu:menu(o)});
+    if(this.options.recordContact&&reply?.outcome?.realized&&this.choice?.proof.subject)
+      this.progress=this.choice.proof;
     if(credit){
       t.credits++;
       if(this.selected)t.ownCredit++;
