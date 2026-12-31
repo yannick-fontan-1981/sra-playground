@@ -21286,3 +21286,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U752b · Un niveau par coopération sur les ouvertures de développement
 
 [16 bras sur 40 ouvertures, 6 784 gestes rejoués](U752-continuite.md). K isolé passe de 34 à 35 niveaux, cinq jeux terminés. Aucun écart sur les 39 autres parcours. Sur CAVA, influence de la disponibilité × suivi matériel, 2, 2, 2, 3. Le témoin réactif et le calcul direct réussissent aussi. L'anticipation économise 626 développements et quatre recherches face au réactif. Au geste 42 le mobile n'est plus à l'arrivée attendue. Aucun gain indépendant.
+
+### U753a · Compatibilité des deux simulations avec le secours
+
+[Reprise expérimentale](../../scripts/unified/route-relay.mjs) de U750 sur les 40 ouvertures pour le modèle conditionnel et le modèle réactif du gel U752. Le préfixe autonome doit reproduire U752b. Même dépense effective de gestes et transfert d'une marque uniquement si le besoin est encore ouvert. Le premier essai de développement ne dépasse pas 3/6 sur CAVA, 42 gestes de K puis 13 de secours. Le bras stable antérieur est conservé.
