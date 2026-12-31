@@ -19597,3 +19597,23 @@ Le relevé couvre aussi les demandes sans proposition. En présence des 35 forme
 **Transformations.** 35, 100 et 300 formes incluant les producteurs retenus reproduisent la référence à 900 sur les 100 ouvertures transformées, 38/100 jeux, 461/800 niveaux, 22 026 gestes par condition. Même empreinte de parcours dans chaque cas, 4 452 936 développements et 28 319 853 transitions par condition. Rien n'établit que 35 soient minimales ou suffisantes en terrain neuf. Les 865 restantes n'ont pas encore bénéficié d'une recherche générale de solutions de remplacement.
 
 **Décision.** Chercher des calculs équivalents à partir de la structure du besoin, d'abord la distinction entre deux prévisions et la réfutation après mesure. Le test U666 est gelé sur [1eed21841](https://github.com/yannick-fontan-1981/sra-playground/commit/1eed21841da0c831bd218cefc24c4f1a09a30acd). Le nouveau bras de contrôle est nommé `fullRelations` pour éviter une collision avec une politique historique. Pas de changement du pilote usuel.
+
+### U666e · Une même fonction reconstruite de huit façons
+
+[Mesures par condition et par jeu](relations.md) · [Code gelé](https://github.com/yannick-fontan-1981/sra-playground/commit/1eed21841da0c831bd218cefc24c4f1a09a30acd) · [Protocole](U649-protocole.md). Lecteur isolé. Les deux séries rejouent 126 394 commandes sur 620 départs, contrôles compris.
+
+**Méthode.** Au lieu de transmettre le nom du calcul de réfutation ou de discrimination, deux consommateurs décrivent les colonnes à faire coïncider et celles qui doivent distinguer les cas. L'induction hors jeu essaie 58 liaisons d'arguments sur 21 producteurs et dix orientations sur cinq connecteurs. Elle conserve dix signatures sur sept producteurs et deux connecteurs après 125 821 essais finis. En jeu, la recherche passe des ports disponibles à une opération ou à la combinaison d'une égalité, d'une différence et d'une intersection. L'ordre logique, les critères et les conversions de données sont encore programmés. Les formes et leurs conditions d'usage sont vérifiées dans le compte courant. Aucun ajout aux 900.
+
+**Observation et action.** Sur SS10, le premier clic en (12,45) produit un témoin d'activité correspondant à la cellule 283. Les quatre prévisions 223, 283, 223 et 283 font écarter les première et troisième. Avec les quatre réponses directes retirées et sans liaison, le rôle reste indéterminé, deuxième clic en (12,36), zéro crédit. Avec la liaison, le participant est réattribué et le lecteur clique en (12,33). Ce clic ne modifie pas les pixels. Le parcours complet passe quatre niveaux. Le mérite du geste seul reste indéterminé.
+
+| Retrait quadruple | Jeux /10 | Niveaux /80 | Gestes |
+|---|---:|---:|---:|
+| Sans liaison | 1 | 31 | 1 408 |
+| Réexamen des classements seul | 1 | 31 | 1 408 |
+| Réfutation seule | 4 | 50 | 2 444 |
+| Les deux | 4 | 51 | 2 475 |
+| Sans jointure, sans égalité ou sans différence | 1 | 31 | 1 408 |
+
+**Contribution.** Interaction +1 niveau sur SS06. Chaque chemin de remplacement retrouve les dix empreintes. Deux combinaisons sans opérateur commun retrouvent les 100 empreintes transformées, 461/800 au lieu de 298 après privation, 38/100 jeux au lieu de 10. Les calculs de contrôle indépendants réénumèrent les paires et démentis mesurables, avec un test qui falsifie volontairement une réponse archivée. Les 2 712 démentis natifs sont des lignes incompatibles avec une mesure, répétitions comprises.
+
+**Coût et limites.** 1 038 compositions en trois opérations, 3 114 branches et 41 512 contrôles supplémentaires imputés à la recherche de relations. Sept demandes sans budget sur SS18, zéro changement de geste par rapport au témoin complet. Sommet de 31 branches contre 29. CPU 57,05 s avec reconstruction et relevé, 53,77 s avec les producteurs usuels et relevé, 52,24 s en direct sans relevé, sous charge non équilibrée. Même simulation, 500 040 développements et 3 218 430 transitions. La réparation restaure les résultats initiaux. Aucune supériorité sur le direct ni gain indépendant. [U667](https://github.com/yannick-fontan-1981/sra-playground/commit/b6f062ff670892bf56437295fe1063c23c123573) teste maintenant les droits du lecteur dans le pilote séparément.

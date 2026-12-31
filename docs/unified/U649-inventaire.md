@@ -47,6 +47,12 @@ Ce relevé nomme les lacunes et situe les interventions. Une question peut recou
 - **Nécessité, moyens et composition.** Après un premier accès obtenu en relâchant les conditions, chercher une autre combinaison minimale en contestant une prémisse. Distinguer un chemin relâché d'un chemin réalisable sous une même configuration, puis d'une succession de configurations. La contradiction statique ne porte que sur le deuxième. Sur SS06 le substitut réussit aussi si on l'essaie directement.
 - **Révision de méthode et ressources.** Après une installation, conserver l'objectif, l'appui obtenu et la phase observée pour réévaluer les distances. Le rétablissement d'un sol praticable et le maintien des fermetures changent la décision. L'affectation injective et la pondération améliorent surtout le coût de recherche. Les quatorze questions n'ont pas encore toutes été confrontées à chacun des quatre niveaux de représentation.
 
+### U665–U666 · Besoin de calcul, équivalence et méthode
+
+- **Équivalence et méthode.** Deux usages ont besoin d'une distinction entre lignes partageant certaines propriétés. Les opérateurs particuliers peuvent manquer. U666 rapproche leurs ports par leurs effets sur des tables finies et réemploie trois opérations. La recherche peut aussi retrouver un seul substitut. Réutilisation, relation nouvelle et composition temporaire. Le déclencheur, les attributs, le critère de désaccord et le type de composition sont encore fournis.
+- **Ressources et incertitude.** L'alternative en trois opérations paie davantage de branches. Sur sept consultations de SS18 le budget de comparaison est déjà insuffisant, avec abstention. L'égalité des gestes ne valide pas ces réponses absentes. Il reste à montrer dans quelles circonstances la mesure justifierait la réservation d'une part du budget.
+- **Effet de la richesse du répertoire.** Avec sélections rétrospectives, 35 formes suffisent sur les dix ouvertures. Le retrait de 30 d'entre elles coûte des crédits. La complémentarité entre deux opérations existe à taille fixe. Le croisement entre les questions et les moyens réellement mobilisés est détaillé dans [U665](repertoire.md) et [U666](relations.md).
+
 ### Provenance
 
 [Atlas AC9c](../knowledge/atlas/AC9c.md), [AC10a](../knowledge/atlas/AC10a.md), [AC11a](../knowledge/atlas/AC11a.md). Pour les études U, les gels, les contrôles et les preuves sont inscrits dans le [registre des expériences](README.md). L'inventaire n'introduit aucun changement dans le pilote ou dans le nombre de formes.
