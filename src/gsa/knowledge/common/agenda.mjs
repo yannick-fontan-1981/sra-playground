@@ -1,0 +1,120 @@
+// No question is accepted from a host. Build the competing ends before
+// mobilising an operator. These are hypotheses of meaning, not rewards.
+import {knowledge} from './knowledge.mjs';
+import {packet,distinct} from './relations.mjs';
+
+function describe(view,remaining){
+  const goals=[];
+  function pose(effect,missing,test,signal,assumption,extra={}){
+    if(!missing.length)return;
+    goals.push({effect,missing,test,signal,assumption,...extra});
+  }
+  if(view.relation==='contact'){
+    const {places,at,visited,residue,outlets,association}=view;
+    // A singled-out receiving site suggests arrival. It neither states a
+    // reward nor rules out other obligations, including all first visits.
+    if(outlets.length!==1||outlets[0]===at)return goals;
+    const end=outlets[0];
+    pose('occupy',[end],'relocation','arrival','arrival-alone');
+    const free=places.flatMap((_,i)=>visited.includes(i)?[]:[i]);
+    if(residue!=='restored'&&free.length>1&&free.length<=remaining&&free.includes(end)){
+      pose('occupy',free,'departure-signature','persistent-mark','leave-no-gap',
+        {once:true,protect:residue==='trail',end});
+    }
+    if(association&&!association.released&&association.receiver===end){
+      const due=association.members.filter(i=>!association.touched.includes(i));
+      if(due.length)pose('occupy',[...due,end],'receiver-change','associated-release',
+        'all-associated-or-less',{end,contacts:due,bounds:association.bounds});
+    }
+  }
+  if(view.relation==='exchange'){
+    const pending=view.empty.flatMap((_,i)=>view.bindings.some(([,j])=>j===i)?[]:[i]);
+    for(const sign of [1,-1]){
+      const fits=view.targets.filter(t=>t.sense===sign&&
+        view.bindings.every(([i,j])=>t.contents[j]===view.types[i]));
+      if(!fits.length)continue;
+      const outcomes=distinct(fits.map(t=>t.contents));
+      pose(pending.length?'fill':'check',pending.length?pending:['credit'],
+        pending.length?'selection-and-two-ends':'credit-only',
+        pending.length?'repeat-visible-content':'all-places-occupied',
+        'orientation/'+sign,{sense:sign,outcomes});
+    }
+  }
+  if(view.relation==='match'){
+    for(const [i,target] of view.alternatives.entries()){
+      const differences=view.values.flatMap((v,j)=>v===target[j]?[]:[j]);
+      pose('conform',differences,'affected-subset','agreement-after-contact',
+        'supported-pattern/'+i,{target});
+    }
+  }
+  return goals;
+}
+function information(x,g){
+  if(g.sense!=null&&g.effect!=='check'){
+    const seen=new Set(x.changes.filter(t=>t.changes>=2).map(t=>-t.direction));
+    const early=new Set(x.changes.filter(t=>t.changes>=1).map(t=>-t.direction));
+    // Parallel orientation remains a convention, not a physical refutation.
+    return {reading:seen.size===1?[...seen][0]:null,early:early.size===1?[...early][0]:null,
+      needs:'direction-while-safe',by:'before-incompatible-placement'};
+  }
+  if(g.once)return {needs:'residue-after-departure',by:'before-premature-arrival'};
+  if(g.contacts)return {needs:'response-of-another-site',by:'before-arrival'};
+  if(g.effect==='conform')return {needs:'extent-of-change',by:'before-next-restoration'};
+  return {needs:g.test,by:'next-observation'};
+}
+const affects={occupy:'where-to-approach',fill:'which-binding-remains-compatible',
+  check:'whether-to-test-completion',conform:'which-discrepancy-to-remove'};
+
+export function agenda({frame,menu,remaining},facts,{episode=0,tick=0,without=[]}={}){
+  const book=knowledge({episode,tick});
+  const view=book.put('observation','screen',{phase:'before',image:frame,menu,remaining,
+    event:null,origin:'public-screen'},{status:'observed',sources:['screen/'+episode+'/'+tick]});
+  const current=packet(facts),requests=[],unknown=[];
+  for(const [i,x] of current.entries()){
+    const ref='reading/'+i;
+    book.put('assertion',ref,{subject:'display',relation:x.relation,domain:x},
+      {premises:[view.id],until:tick,withdraw:['inconsistent-measurement','lost-grounding']});
+    const readings=describe(x,remaining);
+    if(!readings.length){unknown.push({ref,reason:'no-actionable-difference'});continue}
+    for(const [j,g]of readings.entries()){
+      const id=ref+'/'+j,reading=g.assumption;
+      const rivals=readings.filter(h=>h!==g).map(h=>h.assumption);
+      const measurement=information(x,g);
+      const claim=book.put('hypothesis','candidate/'+id,{
+        assumptions:[reading],excludes:rivals,discriminants:[g.test],
+        forecasts:[g.signal],counterexamples:['missing-credit','unexpected-effect']
+      },{premises:[ref],status:'assumed',until:tick});
+      const end=book.put('goal','end/'+id,{
+        result:g,evidence:[ref],completion:g.test,rivals,signal:'public-credit'
+      },{premises:[claim.id],status:'assumed'});
+      const due=book.put('obligation','due/'+id,{
+        condition:g.missing,mode:'establish',beneficiary:end.id,due:remaining,
+        means:[g.effect],capacity:1,witness:g.signal
+      },{premises:[end.id]});
+      const need=book.put('need','need/'+id,{missing:g.missing,affected:affects[g.effect],
+        value:g.signal,measurement,lastUseful:Math.max(0,remaining-1)
+      },{premises:[due.id]});
+      if(without.includes(g.signal)){
+        book.retract(claim.id,'withheld-assumption','expired');
+        unknown.push({ref,reason:'withdrawn',signal:g.signal});
+        continue;
+      }
+      // Derive the dispatch key by reading the obligation in the store.
+      // Neither the emitter nor a measurement adapter supplies that key.
+      const obligation=book.current(need.premises[0]);
+      requests.push({id,ref,need:need.id,effect:obligation.value.means[0]});
+    }
+  }
+  if(!current.length)unknown.push({ref:view.id,reason:'no-anchored-operator'});
+  return {book,requests,unknown};
+}
+
+export function resolve(book,r){
+  const need=book.current(r.need);
+  if(!need)return;
+  const due=book.current(need.premises[0]),source=book.current(r.ref);
+  const goal=due&&book.current(due.value.beneficiary);
+  if(!source||!goal)return;
+  return {id:r.id,ref:r.ref,premise:r.need,law:goal.value.result,condition:due.value,
+    relation:source.value.domain,measure:need.value.measurement};
+}

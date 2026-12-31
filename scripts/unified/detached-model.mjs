@@ -1,0 +1,71 @@
+// Examiner-only loader for the autonomy control. Link a separate module
+// graph. Only the measured functions below survive from mixed modules.
+// It never edits the checkout or the ordinary reference imports.
+import assert from 'node:assert/strict';
+import {registerHooks} from 'node:module';
+import {fileURLToPath} from 'node:url';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+
+const root=new URL('../../src/',import.meta.url);
+const privateGraph='?relations-without-proposals';
+const common='gsa/knowledge/common/',atlas='gsa/knowledge/atlas/',factors='gsa/factors/';
+const name=(base,stem)=>base+stem+'.mjs';
+const pureParts=new Map([
+  [name(atlas,'address-reader'),[[7,7],[20,57]]],
+  [name(atlas,'address-intent'),[[10,45]]],
+  [name(atlas,'address-conditions'),[[4,5],[7,77]]],
+  [name(atlas,'conditional-argument'),[[4,5],[10,12],[15,42]]],
+  [name(atlas,'projects'),[[11,18]]],
+  [name(factors,'visits'),[[32,43]]],
+  [name(factors,'itinerary'),[[115]]],
+  [name(factors,'allowance'),[[1,1],[7,22]]],
+  [name(factors,'continuations'),[[1,65]]],
+  [name(factors,'effect-arguments'),[[4,5],[8,8],[12,38]]],
+  [name(factors,'relative-edits'),[[17,27]]],
+  [name(factors,'regularities'),[[4,5],[7,7],[9,124]]],
+  [name(factors,'diverse-search'),[[45,61]]],
+  [name(factors,'site-roles'),[[4,4],[8,34]]],
+  [name(factors,'references'),[[6,6],[10,87]]]
+]);
+const denied=['coexistence','learner','reading-order','field-reader',
+  'placement-reader','complementary-roles','address-restoration','address-recovery',
+  'address-discharge','address-analogy','address-cooperation'].map(t=>name(atlas,t));
+const digest=t=>createHash('sha256').update(t).digest('hex');
+let loaded;
+export async function detached(){
+  if(loaded)return loaded;
+  const records=new Map();
+  const hooks=registerHooks({
+    resolve(specifier,options,next){
+      if(!options.parentURL?.endsWith(privateGraph))return next(specifier,options);
+      assert(/^\.\.?\//.test(specifier),'Non-local dependency');
+      const request=new URL(specifier,options.parentURL);
+      assert(request.href.startsWith(root.href)&&!request.search&&!request.hash);
+      return {shortCircuit:true,url:request.href+privateGraph};
+    },
+    load(url,options,next){
+      if(!url.endsWith(privateGraph))return next(url,options);
+      assert(url.startsWith(root.href));
+      const path=url.slice(root.href.length,-privateGraph.length);
+      assert(!denied.includes(path),path);
+      assert(/^(?:gsa|logos-engine)\//.test(path)&&/\.(?:mjs|ts)$/.test(path),path);
+      const source=readFileSync(fileURLToPath(url),'utf8').replaceAll('\r\n','\n');
+      const parts=pureParts.get(path);
+      const lines=source.split('\n');
+      const kept=parts?parts.map(([a,b])=>lines.slice(a-1,b).join('\n')).join('\n'):source;
+      if(parts||path.startsWith(common))
+        assert(!/\b(?:choose|conditional|sharedChoice|optionsFor|tour|create[A-Z][a-z]+Reader|coexistence)\s*\(/.test(kept),path);
+      records.set(path,{hash:digest(kept),...(parts&&{parts,from:digest(source)})});
+      if(!parts)return next(url,options);
+      return {format:'module',source:kept,shortCircuit:true};
+    }
+  });
+  try{
+    const {createCommon}=await import('../../src/gsa/knowledge/common/model.mjs?relations-without-proposals');
+    for(const path of pureParts.keys())assert(records.has(path),path);
+    const receipt=Object.fromEntries([...records].sort(([a],[b])=>a<b?-1:a>b?1:0));
+    loaded={createCommon,receipt};
+    return loaded;
+  }finally{hooks.deregister()}
+}

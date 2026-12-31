@@ -1,0 +1,166 @@
+// Construct projected histories, starting with a missing condition.
+// The legacy functions used below can exclude a successor or measure
+// distance. Neither returns a trajectory or a favoured first command.
+import {obligations,precedents} from '../../factors/continuations.mjs';
+import {canonical} from './knowledge.mjs';
+
+const linksOf=x=>x.links.map(a=>a.map(to=>({to})));
+const bySize=(x,a,b)=>x.links[a].length-x.links[b].length||a-b;
+const size=x=>x.links.reduce((s,a)=>s+a.length,0);
+const freeAt=x=>x.places.flatMap((_,i)=>x.visited.includes(i)?[]:[i]);
+
+export function validPath(x,legs,law,remaining){
+  if(!legs.length||legs.length>remaining||!x.open.includes(legs[0]))return false;
+  const end=law.end??law.missing[0];
+  if(legs.at(-1)!==end||legs.slice(0,-1).includes(end))return false;
+  const seen=new Set(x.visited);
+  let here=x.at;
+  for(const i of legs){
+    if(!x.links[here]?.includes(i)||law.once&&seen.has(i))return false;
+    seen.add(i);
+    here=i;
+  }
+  return law.missing.every(i=>legs.includes(i));
+}
+
+function open(cost,stats){
+  if(!cost.budget.walks||!cost.budget.search||!cost.budget.edges||!cost.open()){
+    stats.cut='search-allowance';return false;
+  }
+  cost.budget.walks--;
+  return true;
+}
+function expand(cost,n,stats,count=1){
+  const b=cost.budget;
+  if(b.search<count||b.edges<n){
+    stats.cut='development-allowance';return false;
+  }
+  b.search-=count;
+  b.edges-=n;
+  stats.expanded+=count;
+  stats.transitions+=n;
+  return true;
+}
+function approach(x,end,remaining,cost,memo,stats){
+  // A distance is independent of which first step is currently lit.
+  // Cache this relation, never a winner or a choice for some other frame.
+  const key=canonical([x.links,end]);
+  if(memo.distances?.key!==key){
+    if(!open(cost,stats)||!expand(cost,2*size(x),stats,x.links.length))return [];
+    const {distance}=precedents(linksOf(x),end);
+    memo.distances={key,distance};
+  }
+  const {distance}=memo.distances;
+  const out=[];
+  for(const i of x.open){
+    if(distance[i]+1>remaining)continue;
+    const legs=[i];
+    while(legs.at(-1)!==end){
+      const j=legs.at(-1);
+      if(!cost.assess(0,x.links[j].length)){stats.cut='distance-validation';return out}
+      const to=x.links[j].filter(k=>distance[k]===distance[j]-1).sort((a,b)=>a-b);
+      if(!to.length)throw Error('Invalid distance certificate');
+      legs.push(to[0]);
+    }
+    out.push(legs);
+  }
+  return out;
+}
+
+// Every touched point is consumed once under this particular assumption.
+// Enforce consistency of all successors before committing to one of them.
+function spanning(x,end,remaining,cost,stats){
+  const free=new Set(freeAt(x));
+  if(free.size>remaining||!free.has(end)||!open(cost,stats))return [];
+  const edges=linksOf(x),path=[],out=[],spent=new Set();
+  const visit=from=>{
+    if(!free.size)return from===end;
+    if(from===end)return false;
+    const key=from+'/'+[...free].sort((a,b)=>a-b).join(',');
+    if(spent.has(key))return false;
+    if(!expand(cost,x.links[from].length,stats))return false;
+    const result=obligations(edges,from,end,free);
+    stats.constraints++;
+    if(result?.impossible){
+      stats.refusals[result.impossible]=(stats.refusals[result.impossible]??0)+1;
+      spent.add(key);return false;
+    }
+    const choices=(result?.options??x.links[from]).filter(j=>free.has(j));
+    choices.sort((a,b)=>bySize(x,a,b));
+    for(const next of choices){
+      free.delete(next);
+      path.push(next);
+      const valid=visit(next);
+      free.add(next);
+      if(valid)return true;
+      path.pop();
+      if(stats.cut)return false;
+    }
+    spent.add(key);
+    return false;
+  };
+  for(const i of x.open.toSorted((a,b)=>bySize(x,a,b))){
+    if(!free.delete(i))continue;
+    path.length=0;
+    path.push(i);
+    if(visit(i))out.push(path.slice());
+    free.add(i);
+    if(stats.cut)break;
+  }
+  return out;
+}
+
+// An endpoint can require some other contacts without forbidding
+// revisits. Track the remaining obligations in the *same* simulated state.
+function joint(x,end,members,remaining,cost,stats){
+  if(members.length+1>remaining||!open(cost,stats))return [];
+  const found=new Map(),visited=new Set(),frontier=[];
+  const extend=(from,to)=>{
+    if(!expand(cost,1,stats,0))return;
+    const missing=from.missing.filter(i=>i!==to);
+    if(to===end&&missing.length)return;
+    const prefix=from.steps[0]??to;
+    const key=[prefix,to,...missing].join(',');
+    if(visited.has(key))return;
+    visited.add(key);
+    const steps=from.steps.concat(to);
+    if(to===end){found.set(prefix,steps);return}
+    if(steps.length+missing.length+1<=remaining)frontier.push({to,steps,missing});
+  };
+  if(!expand(cost,0,stats))return [];
+  for(const i of x.open)extend({missing:members,steps:[]},i);
+  for(const item of frontier){
+    if(found.has(item.steps[0]))continue;
+    if(!expand(cost,0,stats))break;
+    for(const to of x.links[item.to]){
+      extend(item,to);
+      if(found.has(item.steps[0])||stats.cut)break;
+    }
+    if(stats.cut)break;
+  }
+  return [...found.values()];
+}
+
+export function materialize(requests,remaining,cost,memo,previous){
+  const out=[],attempts=[];
+  for(const {law,relation:x,id}of requests){
+    const end=law.end??law.missing[0];
+    const stats={id,expanded:0,transitions:0,constraints:0,refusals:{},resumed:false};
+    attempts.push(stats);
+    let paths;
+    if((law.once||law.contacts)&&previous?.length&&
+      cost.assess(0,previous.length)&&validPath(x,previous,law,remaining)){
+      // A checked continuation competes with the approach and other possible ends.
+      paths=[previous];stats.resumed=true;
+    }else if(law.once)paths=spanning(x,end,remaining,cost,stats);
+    else if(law.contacts)paths=joint(x,end,law.contacts,remaining,cost,stats);
+    else paths=approach(x,end,remaining,cost,memo,stats);
+    stats.possible=paths.length;
+    for(const legs of paths){
+      if(!validPath(x,legs,law,remaining))throw Error('Invalid composition');
+      out.push(legs);
+    }
+  }
+  const unique=new Map(out.map(t=>[t.join(','),t]));
+  return {paths:[...unique.values()],attempts};
+}

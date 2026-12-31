@@ -1,0 +1,113 @@
+// One comparison for every requested effect. No historical score,
+// proposer order, vote count or chosen command is an input.
+import {canonical} from './knowledge.mjs';
+
+export const criteria=Object.freeze(['confirmed','open-ends','convention','time-to-fork',
+  'information','keeps-commitment','recovery','shortness','exposure']);
+const shape=x=>x.steps.length;
+const all=criteria.map((_,i)=>i);
+const useful=[0,1,2,4,3,5,6,7,8];
+const simple=[7];
+const first=(a,b)=>a.length-b.length||(a.stamp<b.stamp?-1:a.stamp>b.stamp?1:0);
+const distinct=a=>[...new Set(a)];
+const same=(a,b)=>canonical(a)===canonical(b);
+const ok=(v,s)=>Number.isSafeInteger(v)&&v>=0&&v<s;
+const legal=(cmd,input)=>input.menu.includes(cmd.d)&&(cmd.d!==6?
+  cmd.p==null:Array.isArray(cmd.p)&&cmd.p.length===2&&ok(cmd.p[0],input.frame[0].length)&&ok(cmd.p[1],input.frame.length));
+
+function demandEnd(p,b){
+  const paid=new Set();
+  const sequence=b.pairs?.map(t=>t[1])??b.sites??p.done.flat();
+  for(const i of sequence)paid.add(i);
+  return b.remaining.every(i=>paid.has(i));
+}
+function verify(p,input,requests){
+  if(!p.steps.length||p.steps.some(t=>!legal(t,input)))return 'unavailable-command';
+  if(p.steps.length>input.remaining)return 'unaffordable';
+  if(!p.scope.length||p.scope.some(id=>!requests.find(t=>t.id===id&&t.ref===p.ref)))return 'no-current-warrant';
+  for(const id of p.scope){
+    const r=requests.find(t=>t.id===id);
+    const b=p.basis.filter(t=>t.id===id);
+    if(!b.length||!b.some(t=>demandEnd(p,t)))return 'incomplete-outcome';
+    const x=r.relation;
+    if(p.variants){
+      const compatible=p.variants.filter(v=>v.id===id);
+      if(!compatible.length||!compatible.every(v=>{
+        const pairs=x.bindings.concat(v.pairs);
+        if(new Set(pairs.map(t=>t[0])).size!==x.types.length||
+          new Set(pairs.map(t=>t[1])).size!==x.types.length||!same(v.pairs[0],p.first))return false;
+        return r.law.outcomes.some(a=>pairs.every(([i,j])=>a[j]===x.types[i]));
+      }))return 'inconsistent-realization';
+    }
+  }
+}
+function evaluate(p,requests,plan,policy){
+  const applicable=requests.filter(r=>r.ref===p.ref);
+  const alive=applicable.filter(t=>p.scope.includes(t.id));
+  const lost=applicable.filter(t=>!p.scope.includes(t.id));
+  const observations=alive.flatMap(r=>r.law.sense!=null&&r.law.effect!=='check'?[r.measure]:[]);
+  const cues=distinct(observations.map(m=>policy==='early'?m.early:m.reading).filter(t=>t!=null));
+  const sense=policy!=='uncued'&&cues.length===1?cues[0]:null;
+  const favoured=sense!=null&&alive.some(r=>r.law.sense===sense);
+  const ambiguous=lost.some(r=>r.law.sense!=null)&&sense==null;
+  const live=alive.map(t=>t.law.assumption);
+  const risk=lost.map(t=>t.law.assumption);
+  const span=p.shared??p.earliest;
+  const evidence=p.info.filter(t=>t.in>0&&t.in<shape(p));
+  const valuation=evidence.length?shape(p)-Math.min(...evidence.map(t=>t.in)):0;
+  const keep=!!plan?.steps?.length&&same(p.steps[0],plan.steps[0]);
+  const interruption=Number(!!plan?.steps?.length&&!keep);
+  const switches=Number(p.sideEffects.includes('revisit'));
+  const gains=[-lost.filter(t=>t.law.protect).length,-lost.length,Number(favoured),span,
+    valuation,Number(keep),-interruption-switches,-shape(p),-p.exposure];
+  return {live,risk,sense,ambiguous,gains,span,keep,interruption};
+}
+function direct(gains,order){
+  let best=[];
+  for(let i=0;i<gains.length;i++){
+    const j=best[0];
+    if(j==null){best=[i];continue}
+    const why=order.find(k=>gains[i][k]!==gains[j][k]);
+    if(why==null)best.push(i);
+    else if(gains[i][why]>gains[j][why])best=[i];
+  }
+  return best;
+}
+function rank(gains,priority,cost){
+  const m='reasoning.optimize.lex';
+  if(!cost.assess(1,gains.length*priority.length))return;
+  if(!cost.q)return direct(gains,priority);
+  return cost.q.ask(m,{[m+'#priority']:priority,[m+'#gains']:gains},'preserve-feasible-outcomes').value;
+}
+export function compare({requests,offers,input,cost,previous,policy='protect'}){
+  const rows=[],rejected=[];
+  for(const [index,p] of offers.entries()){
+    if(!cost.assess(0,p.steps.length+p.basis.length*p.steps.length))return {lack:'comparison-capacity',rows,rejected};
+    const reason=verify(p,input,requests);
+    if(reason){rejected.push({index,reason});continue}
+    rows.push({index,length:shape(p),stamp:canonical(p.steps),
+      ...evaluate(p,requests,previous,policy)});
+  }
+  if(!rows.length)return {lack:'no-admissible-project',rows,rejected};
+  rows.sort(first);
+  const order=policy==='information'?useful:
+    policy==='early'?[2,7,8]:policy==='first'?simple:all;
+  // Rights removal pays for the complete original comparison. Only the
+  // deciding link is cut. It falls back to the first verified projection.
+  const indices=rank(rows.map(t=>t.gains),order,cost);
+  if(!indices?.length)return {lack:'comparison-unavailable',rows,rejected};
+  const top=rows[indices[0]];
+  const blocked=top.ambiguous&&!['first','unlinked'].includes(policy);
+  const outcome=policy==='unlinked'?rows[0]:top;
+  const ties=indices.map(i=>rows[i].index);
+  const answer={rows,rejected,order:order.map(i=>criteria[i]),ties,
+    preferred:top.index,...blocked?{lack:'ambiguous-without-witness'}:{chosen:outcome.index}};
+  for(const other of rows){
+    delete other.stamp;
+    if(other.index===outcome.index)continue;
+    const decisive=order.find(i=>other.gains[i]!==outcome.gains[i]);
+    rejected.push({index:other.index,reason:policy==='unlinked'?'right-removed':
+      decisive==null?'stable-tie':criteria[decisive]});
+  }
+  return answer;
+}
