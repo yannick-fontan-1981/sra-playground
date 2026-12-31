@@ -7,16 +7,17 @@ import { closed } from '../../factors/processes.mjs';
 
 const directions = [1, 2, 3, 4],
   reverse = [0, 2, 1, 4, 3];
+export function materialAt(g,s,i) {
+  if (g.wall[i]) return 0;
+  if (s.bridges.includes(i)) return 1;
+  const gate = g.barrier[i];
+  if (gate && closed(s, gate)) return gate.submerged ? 2 : 0;
+  return g.water[i] ? 2 : 1;
+}
 export function landscape(m) {
   const { g, state: s } = m;
   if (g.count > 1024) return;
-  const material = Array.from(g.wall, (wall, i) => {
-    if (wall) return 0;
-    if (s.bridges.includes(i)) return 1;
-    const gate = g.barrier[i];
-    if (gate && closed(s, gate)) return gate.submerged ? 2 : 0;
-    return g.water[i] ? 2 : 1;
-  });
+  const material = Array.from(g.wall, (_,i) => materialAt(g,s,i));
   const classes = material.map(() => -1),
     cells = [],
     links = [];

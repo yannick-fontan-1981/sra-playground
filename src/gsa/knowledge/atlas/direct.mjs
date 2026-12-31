@@ -72,6 +72,34 @@ function centers(p) {
   const winners = Array.from(scores).filter((t) => t[1] === best);
   if (winners.length <= 4096) return points(winners.map(([k]) => k.split(',').map(Number)));
 }
+// Components after deletion, via an independent DFS with low-link values.
+// The atlas implementation instead recomputes components for every removal.
+function separatingPoints(figure) {
+  if(figure.length>160)return;
+  const at=new Map(figure.map((p,i)=>[p.join(),i]));
+  const order=[],low=[],cuts=new Set();
+  let next=1;
+  function follow(i,parent){
+    low[i]=order[i]=next++;
+    const [x,y]=figure[i];
+    let children=0;
+    for(const p of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){
+      const k=at.get(p.join());
+      if(k===undefined||k===parent)continue;
+      if(order[k])low[i]=Math.min(low[i],order[k]);
+      else{
+        children++;
+        follow(k,i);
+        low[i]=Math.min(low[i],low[k]);
+        if(parent!==undefined&&low[k]>=order[i])cuts.add(i);
+      }
+    }
+    if(parent===undefined&&children>1)cuts.add(i);
+  }
+  for(let i=0;i<figure.length;i++)if(!order[i])follow(i);
+  return figure.filter((_,i)=>cuts.has(i)).sort(([x,y],[a,b])=>x-a||y-b);
+}
+
 function calculate(term, v) {
   switch (term) {
     case 'mobilization.relevance.ambiguity': {
@@ -312,6 +340,8 @@ function calculate(term, v) {
       }
       return cost[w*b[1]+b[0]];
     }
+    case 'world.shapes.joint':
+      return separatingPoints(v[term+'#figure']);
     case 'world.network.component': {
       const arcs=v[term+'#links'],at=v[term+'#origin'];
       const close=(x,y)=>{
@@ -559,6 +589,10 @@ export function directAccount({ limit }) {
     return result;
   }
   function lookup(effect,roles) {
+    if(effect==='articulations:cells'&&roles.length===1&&roles[0]==='figure:cells'){
+      const output='world.shapes.joint';
+      return {output,inputs:[output+'#figure']};
+    }
     if(effect==='wallsToOpen:n'&&roles.join()==='board:grid,origin:p,target:p'){
       const output='reasoning.navigation.demolish';
       return {output,inputs:['board','origin','target'].map(k=>output+'#'+k)};

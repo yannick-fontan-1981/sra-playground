@@ -10,6 +10,14 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  mobility:{
+    prior:'U673',reference:'projectedRole',primary:'relocate',direct:'directRelocation',
+    general:['projectedRole','handOnly','stageOnly','relocate','directRelocation','omitJoints','trySelection'],
+    series:['projectedRole','handOnly','stageOnly','relocate','directRelocation',
+      'omitJoints','trySelection','quietRelocation','dropReach',
+      'immediateDelivery','lateDelivery','unfilteredDelivery'],
+    checkAllNative:true,paired:['handOnly','stageOnly','omitJoints','trySelection']
+  },
   casting:{
     prior:'U672',reference:'possibleStudy',primary:'projectedRole',direct:'directRoleFrame',
     general:['possibleStudy','groundOnly','geometryOnly','projectedRole','directRoleFrame'],

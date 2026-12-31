@@ -14,7 +14,7 @@ function prototype(m,i){
 // The same translation at a second, disconnected place. Treat a shared
 // direction as a hypothesis. Actually simulate it, including collateral
 // motion of other pieces. A larger radius can introduce new interference.
-export function reachWitness(m,who,source,site,menu,budget){
+export function reachWitness(m,who,source,site,menu,budget,members='crates',field){
   const {g,state:s}=m;
   const radius=range(g,source,who.place),base=prototype(m,who.index);
   if(!radius||!base)return;
@@ -23,13 +23,15 @@ export function reachWitness(m,who,source,site,menu,budget){
   for(const op of menu){
     if(op<1||op>4)continue;
     const after=g.step[op][source];
-    if(after<0||g.wall[after]||debt(g,after,site)>=debt(g,source,site))continue;
+    if(after<0||g.wall[after]||(field?field[after]<0||field[after]>=field[source]:
+      debt(g,after,site)>=debt(g,source,site)))continue;
     if(budget.tests<2)return;
     budget.tests-=2;
     const shared=projection(g,state,op,trial),local=projection(g,state,op,base);
-    if(shared.risk||!shared.state.crates.includes(after)||shared.state.crates.includes(source)||
-        !local.state.crates.includes(source))continue;
+    if(shared.risk||!shared.state[members].includes(after)||shared.state[members].includes(source)||
+        !local.state[members].includes(source))continue;
     return {source,site,op,after,radius,base:codeOf(base),
+      ...(members!=='crates'&&{members}),
       preserves:'unit-translation',varies:'extent',refute:{source,after},
       local:local.reading,extended:shared.reading};
   }

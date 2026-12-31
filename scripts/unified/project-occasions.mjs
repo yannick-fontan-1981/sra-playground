@@ -55,7 +55,16 @@ const regionPlan={...upfrontRegion,afterExhaustion:true};
 const positionStudy={...regionPlan,positionStudy:true};
 const possibleStudy={...positionStudy,retainLaws:true};
 const projectedRole={...possibleStudy,distinguishSource:true};
+const relocate={...projectedRole,mobileSupport:true};
 export const policies={
+  relocate,directRelocation:{...relocate,direct:true},
+  handOnly:{...relocate,noRelocation:true},stageOnly:{...relocate,noScopeSearch:true},
+  omitJoints:{...relocate,withoutJoints:true},trySelection:{...relocate,switchOnly:true},
+  quietRelocation:{...relocate,traceProjections:false},
+  immediateDelivery:{...relocate,alwaysReprice:true},
+  lateDelivery:{...relocate,postponePricing:true},
+  unfilteredDelivery:{...relocate,priceAllMobility:true,alwaysReprice:true},
+  dropReach:{...relocate,withholdOperation:true},
   projectedRole,directRoleFrame:{...projectedRole,direct:true},
   groundOnly:{...projectedRole,dropGeometry:true},
   geometryOnly:{...projectedRole,dropFooting:true},
@@ -215,6 +224,21 @@ function diagnostic(p){
     s?.role||s?.control||s?.dependencyTest||p?.response||p?.prepared?.windows?.length||s?.pressure||
     s?.phases?.reconsideration||s?.phases?.effect||s?.phases?.supply||p?.generated||p?.world?.orientation||!p?.continuing&&s?.enlisted;
 }
+// Decode only already planned gestures. For a selection the address
+// depends on the simulated identity's position before that gesture.
+// No subsequent frame or actual command enters this record.
+export function forecastDelivery(p){
+  if(p.project?.phases?.valuation?.kind!=='change-support-location')return;
+  const {ops,centers}=p.trajectory??{};
+  const {scope,prior}=p.evidence??{};
+  if(!ops?.length||ops.length!==scope?.states?.length)return;
+  return ops.map((op,i)=>{
+    const before=i?scope.states[i-1]:prior,after=scope.states[i];
+    const target=op<0?centers[before.agents[-1-op]]:null;
+    const command=op<0?{d:6,p:target}:{d:op};
+    return {command,agents:after.agents,bridges:after.bridges,crates:after.crates};
+  });
+}
 function beforeRecord(p,b){
   return {proposed:b.candidate.command,selected:b.selected,issued:b.q?.command,remaining:p.remaining,
     effort:p.effort,goal:p.goals,gap:p.gap,position:p.evidence?.prior,
@@ -222,6 +246,7 @@ function beforeRecord(p,b){
     ...(p.population&&{population:p.population}),
     ...(p.price&&{price:p.price}),
     ...(p.retention&&{retention:p.retention}),
+    ...(p.project?.phases?.valuation?.kind==='change-support-location'&&{delivery:forecastDelivery(p)}),
     ...(p.casting&&{casting:p.casting}),
     ...(p.sign&&{sign:p.sign}),
     ...(p.rivals&&{rivals:p.rivals}),

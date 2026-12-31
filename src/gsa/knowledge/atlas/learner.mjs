@@ -13,6 +13,7 @@ import { identify } from '../../factors/processes.mjs';
 import { compileAtlas, record, restrictAtlas } from './catalogue.mjs';
 import { account } from './consult.mjs';
 import {passage} from './landing-region.mjs';
+import {reconsiderMobility} from './mobile-support.mjs';
 import {reprice} from './shared-span.mjs';
 import {attachComparison} from './pair-composition.mjs';
 import { directAccount } from './direct.mjs';
@@ -146,6 +147,15 @@ const booleanOptions = [
   'repairSurface',
   'testProjection',
   'distinguishSource',
+  'mobileSupport',
+  'priceAllMobility',
+  'alwaysReprice',
+  'postponePricing',
+  'withholdOperation',
+  'switchOnly',
+  'withoutJoints',
+  'noScopeSearch',
+  'noRelocation',
   'dropGeometry',
   'dropFooting',
   'observeCasting',
@@ -269,6 +279,12 @@ export function createLearner(options = {}) {
   // labels are passed into the representation, search or arbitration.
   delete settings.repertoire;
   delete settings.recordRequests;
+  if(settings.alwaysReprice&&settings.postponePricing||
+    (settings.withholdOperation||settings.alwaysReprice||settings.postponePricing)&&!settings.mobileSupport)
+    throw Error('Incompatible acquisition policy');
+  if(settings.mobileSupport&&!settings.reviseScope||
+    (settings.switchOnly||settings.noScopeSearch||settings.noRelocation||settings.withoutJoints||settings.priceAllMobility)&&!settings.mobileSupport)
+    throw Error('Missing support mobility hypothesis');
   if((settings.dropGeometry||settings.dropFooting||settings.observeCasting||settings.holdContext||
       settings.noSignTest)&&!settings.distinguishSource)throw Error('Expected an active role comparison');
   if((settings.requireExact||settings.unattended)&&!settings.positionStudy||
@@ -396,12 +412,12 @@ export function createLearner(options = {}) {
   const effects = [];
   const projections=settings.traceProjections?[]:undefined;
   let memo, layer, roleCells, testedRoles, undecided, acquired, deferred;
-  let reviewGroup,tracking,choiceReport,contrast,readings,heldLaws;
+  let reviewGroup,tracking,choiceReport,contrast,readings,heldLaws,acquisition;
   const windows = settings.exportAccess && new AccessWindows({direct:settings.direct,limit});
   const diagnostics = []; // Output only. No decision reads the measurements.
   function renew() {
     roleCells = undecided = acquired = deferred = undefined;
-    reviewGroup = tracking = choiceReport = contrast = heldLaws = undefined;
+    reviewGroup = tracking = choiceReport = contrast = heldLaws = acquisition = undefined;
     readings = imageMenu = m = layer = frameSeen = image = plan = goal = undefined;
     memo = settings.carryProof ? {} : undefined;
     memory = new Set();
@@ -697,6 +713,27 @@ export function createLearner(options = {}) {
             }else if(!settings.reportEffort)effects.push(record);
           }
         }
+        if(settings.mobileSupport&&!settings.noInvestigation&&!settings.noProbe){
+          const mobility=reconsiderMobility(m,focus,menu,inspected,remaining,avoid,budget,
+            ledger,settings,limit,gap);
+          if(mobility){
+            if(beliefs.inspection)beliefs.inspection.mobility=mobility.record;
+            if(mobility.plan)return mobility.plan;
+            if(mobility.value){
+              // Spend the first trial on the operation just acquired for
+              // this demand. For an old ability, try the ordinary route
+              // before using a different estimate on the very same laws.
+              const update=acquisition?.model===m&&acquisition.until===turn&&
+                acquisition.sites.length===mobility.record.sites.length&&
+                acquisition.sites.every((site,i)=>mobility.record.sites[i]===site);
+              const immediate=settings.alwaysReprice||(!settings.postponePricing&&!!update);
+              mobility.record.priority=immediate?'now':'after-cut';
+              if(update)mobility.record.from=turn-1;
+              if(immediate)beliefs.current=mobility.value;
+              else beliefs.retryDelivery=mobility.value;
+            }
+          }
+        }
         if (settings.composeAccess && profile.dynamicAccess) {
           const proposal = terms(m, focus, open, ledger, settings);
           if (proposal?.inspect?.length && !settings.noInvestigation && !settings.noPreparatoryTest) {
@@ -763,7 +800,7 @@ export function createLearner(options = {}) {
             return result??prior?.(cause);
           };
         }
-        if(settings.priceRealized)beliefs.current=priceRealized(m,focus,ledger,budget,settings,limit);
+        if(settings.priceRealized)beliefs.current=priceRealized(m,focus,ledger,budget,settings,limit)??beliefs.current;
         if(settings.extendArrival&&!beliefs.current&&gap.kind==='support'&&budget.walks&&
           budget.search&&budget.edges&&open.every(t=>t.receivers.length)){
           const revise=()=>{
@@ -775,6 +812,7 @@ export function createLearner(options = {}) {
           else if(settings.longProjection)beliefs.longTrial=!!revise();
           else beliefs.current=revise();
         }
+        if(beliefs.retryDelivery&&!beliefs.current)beliefs.reconsiderArrival=()=>beliefs.retryDelivery;
         return compose(m, beliefs, remaining, menu, avoid, budget, settings);
       });
       clock.search -= clock.consultation - before;
@@ -1157,7 +1195,13 @@ export function createLearner(options = {}) {
         undecided=transfer.next;
       }
     }
-    if(pending.range)result.extent=evaluateRange(m,result,pending.range,received,settings);
+    if(pending.range){
+      const demand=settings.mobileSupport&&plan?.phases?.supply?.demand;
+      const control=demand&&settings.withholdOperation?{...settings,rejectExtent:true}:settings;
+      result.extent=evaluateRange(m,result,pending.range,received,control);
+      if(demand&&result.extent?.registered&&result.extent.live>0)
+        acquisition={model:m,until:turn+1,sites:demand.sites.slice()};
+    }
     if(masking)result.blindExtent=true;
     if(measuredRole){
       result.observation=measuredRole.event;
