@@ -71,3 +71,21 @@ test('a safe joint completion outranks a useless signal under the preservation p
   assert.equal(options(paths,{policy:'information'}).command.d,2);
   assert.equal(options(paths,{visible:false}).command.d,1);
 });
+test('a delayed fork keeps an unproved condition attached to the full path',()=>{
+  const rows=[
+    {...trace(0,[2,1,1]),pending:['must-resume']},
+    {...trace(1,[2,1,2]),pending:[]}
+  ];
+  const r=options(rows,{risk:true});
+  assert.deepEqual(r.plan.kept,[1]);
+  assert.deepEqual(r.plan.pending,[]);
+  assert.deepEqual(r.sacrificed,[0]);
+  const plain=options(rows.map(({pending,...v})=>v),{risk:true});
+  assert.deepEqual(plain.plan.kept,[0]);
+  assert.deepEqual(plain.plan.after[0].then.command,r.plan.after[0].then.command);
+  const win=options(rows.concat([{...trace(0,[2,1,2]),pending:['must-resume']}]),{risk:true});
+  assert.deepEqual(win.plan.kept,[0,1]);
+  assert.deepEqual(win.plan.pending,[0]);
+  assert.deepEqual(options(rows.toReversed(),{risk:true,direct:true}).plan,r.plan);
+  assert.throws(()=>options([{...rows[0],pending:['p','p']}]));
+});

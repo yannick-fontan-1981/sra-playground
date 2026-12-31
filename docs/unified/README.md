@@ -21144,3 +21144,7 @@ Sur C déjà exposé, 32 bases × 48 variantes. Attendu, écart favorable au cro
 ### U737b · Coopération entre enquête et choix de continuation
 
 [Étude et reproduction](U737-condition.md), gel `5ec037a9d`. Sur les 40 départs A+B, 320 parcours et 3 120 commandes vérifiées. K 5/40 et 34/270, même score et une mesure silencieuse supplémentaire sur SB26. Aucun gain autonome natif. Sur les 32 structures de placement déjà exposées, 16 896 épisodes et 227 988 gestes. 864, 1 008, 939 et 1 140 sur 1 536. Interaction +57, 54 épisodes propres à la combinaison sur 17 structures. Par rapport à U736, +643, −39. Les pertes concernent des désaccords sans réponse à temps. Direct à parité. L'écart de neuf au plafond de 1 149 tient à une révision qui oublie de comparer la dépendance à une reprise. Deux vérifications d'archives et contrôles de portée supplémentaires. Aucun test réservé.
+
+### U738a · Une continuation peut dépendre d'une condition encore ouverte
+
+Gel d'un contrôle de la lacune U737 sur les mêmes 32 structures et les seuls départs A+B. À nombre égal de scénarios préservés, garder la trace des branches qui exigent encore un retour de contrôle. L'anticipation est une diminution des paris dépendant de cette prémisse, même si la divergence n'apparaît qu'après un préfixe commun. Un pari qui change peut à la fois perdre une configuration et en sauver une autre. Comparaison appariée avec le retrait, le calcul direct et la permutation. La règle est expérimentale et désactivée par défaut. Aucun accès supplémentaire.

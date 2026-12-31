@@ -19,7 +19,10 @@ function check(rows,size,horizon){
   plain(rows);
   const coherent=new Map();
   for(const row of rows){
-    record(row,['world','steps']);
+    record(row,['world','steps'],['pending']);
+    if(row.pending!=null)requireProof(Array.isArray(row.pending)&&
+      row.pending.every(x=>typeof x==='string'&&x.length)&&
+      uniq(row.pending).length===row.pending.length,'invalid-continuation-requirement');
     requireProof(natural(row.world)&&row.world<size&&row.steps.length>0&&
       row.steps.length<=horizon,'invalid-completion');
     let prefix=''+row.world;
@@ -68,6 +71,8 @@ export function weave({rows,size,horizon,cost,visible=true,policy='preserve',ris
   const distinct=uniq(rows.map(r=>r.world)).sort((a,b)=>a-b);
   const key=previous&&utterance(previous);
   const order=policy==='information'?[0,2,3,4,1]:[0,1,2,3,4];
+  const track=rows.some(t=>t.pending!=null);
+  if(track)order.splice(1,0,5);
   function build(group,depth){
     costs.maxDepth=Math.max(costs.maxDepth,depth+1);
     const buckets=Map.groupBy(group,r=>utterance(r.steps[depth].command));
@@ -95,7 +100,15 @@ export function weave({rows,size,horizon,cost,visible=true,policy='preserve',ris
       const next=children.length>1?1:1+(children[0]?.common??0);
       const hold=Number(depth===0&&cmd===key);
       const values=[kept.length,-span,gain,hold,next];
-      options.push({command,after,credit,kept,span,information:gain,common:next,values});
+      // Keep separate worlds. A branch requiring an extra event cannot
+      // claim the same rights as an equally good unconditional witness.
+      const pending=track?[
+        ...credit.filter(w=>bins.credit.filter(t=>t.world===w).every(t=>t.pending?.length)),
+        ...children.flatMap(t=>t.pending)
+      ].sort((a,b)=>a-b):null;
+      if(track)values.push(-pending.length);
+      options.push({command,after,credit,kept,span,information:gain,common:next,values,
+        ...track&&{pending}});
     }
     if(depth===0)roots.push(...options);
     if(options.length===1)return options[0];
@@ -117,6 +130,7 @@ export function weave({rows,size,horizon,cost,visible=true,policy='preserve',ris
       const certificates=[];
       for(const k of root.kept){
         const i=rows.findIndex(r=>{
+          if(track&&!root.pending.includes(k)&&r.pending?.length)return false;
           if(r.world!==k||utterance(r.steps[0].command)!==utterance(root.command))return false;
           pay(0,r.steps.length);
           return follows(root,r,visible);

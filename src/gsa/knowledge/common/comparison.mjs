@@ -99,6 +99,12 @@ function evaluate(p,requests,plan,policy){
   const switches=Number(p.sideEffects.includes('revisit'));
   const gains=[-lost.filter(t=>t.law.protect).length,-lost.length,Number(favoured),span,
     valuation,Number(keep),-interruption-switches,-shape(p),-p.exposure];
+  const unresolved=p.evidence?.tree.pending;
+  if(unresolved){
+    gains.push(-unresolved.length);
+    return {live,risk,sense,ambiguous,gains,span,keep,interruption,
+      requires:p.evidence.paths.filter(t=>unresolved.includes(t.world)).map(t=>({id:t.id,conditions:t.pending}))};
+  }
   return {live,risk,sense,ambiguous,gains,span,keep,interruption};
 }
 function direct(gains,order){
@@ -130,8 +136,12 @@ export function compare({requests,offers,input,cost,previous,policy='protect'}){
   }
   if(!rows.length)return {lack:'no-admissible-project',rows,rejected};
   rows.sort(first);
-  const order=policy==='information'?useful:
-    policy==='early'?[2,7,8]:policy==='first'?simple:all;
+  const guarded=rows.some(t=>t.gains.length>criteria.length);
+  if(guarded)for(const t of rows)if(t.gains.length===criteria.length)t.gains.push(0);
+  const labels=guarded?[...criteria,'unestablished-continuation']:criteria;
+  const order=policy==='information'?useful.slice():
+    policy==='early'?[2,7,8]:policy==='first'?simple:all.slice();
+  if(guarded&&order.includes(1))order.splice(order.indexOf(1)+1,0,criteria.length);
   // Rights removal pays for the complete original comparison. Only the
   // deciding link is cut. It falls back to the first verified projection.
   const indices=rank(rows.map(t=>t.gains),order,cost);
@@ -140,14 +150,14 @@ export function compare({requests,offers,input,cost,previous,policy='protect'}){
   const blocked=top.ambiguous&&!['first','unlinked'].includes(policy);
   const outcome=policy==='unlinked'?rows[0]:top;
   const ties=indices.map(i=>rows[i].index);
-  const answer={rows,rejected,order:order.map(i=>criteria[i]),ties,
+  const answer={rows,rejected,order:order.map(i=>labels[i]),ties,
     preferred:top.index,...blocked?{lack:'ambiguous-without-witness'}:{chosen:outcome.index}};
   for(const other of rows){
     delete other.stamp;
     if(other.index===outcome.index)continue;
     const decisive=order.find(i=>other.gains[i]!==outcome.gains[i]);
     rejected.push({index:other.index,reason:policy==='unlinked'?'right-removed':
-      decisive==null?'stable-tie':criteria[decisive]});
+      decisive==null?'stable-tie':labels[decisive]});
   }
   return answer;
 }

@@ -57,6 +57,7 @@ function realization(x,form,rs,world,commit,measure){
   const {pairs,depends}=form;
   const steps=[],done=[],sideEffects=['occupies-site','consumes-supply'];
   const assumptions=depends.includes(world)?['return-required']:[];
+  const pending=assumptions.slice();
   const info=[];
   if(measure){
     steps.push(commit);
@@ -73,7 +74,7 @@ function realization(x,form,rs,world,commit,measure){
   }
   steps.push(commit);
   done.push([]);
-  return {steps,done,pairs,world,sideEffects,assumptions,info,
+  return {steps,done,pairs,world,sideEffects,assumptions,pending,info,
     ...measure&&{read:{0:[rs[world].law.sense]}}};
 }
 

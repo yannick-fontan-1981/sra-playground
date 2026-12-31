@@ -5,7 +5,8 @@ import {canonical} from './knowledge.mjs';
 
 export function compose(requests,arguments_,context,options={}){
   const {cost,remaining,previous}=context;
-  const rows=arguments_.map(a=>({world:a.world,steps:a.steps.map((command,i)=>({
+  const track=options.obligations&&arguments_.some(a=>a.pending?.length);
+  const rows=arguments_.map(a=>({world:a.world,...track&&{pending:a.pending??[]},steps:a.steps.map((command,i)=>({
     command,credit:i===a.steps.length-1,seen:a.read?.[i]??null
   }))}));
   const result=weave({rows,size:requests.length,horizon:remaining,cost,
@@ -17,7 +18,8 @@ export function compose(requests,arguments_,context,options={}){
   const offers=[];
   for(const tree of result.roots){
     const chosen=tree.kept.map(world=>{
-      const index=rows.findIndex(r=>r.world===world&&follows(tree,r,options.visible!==false));
+      const index=rows.findIndex(r=>r.world===world&&
+        (!track||tree.pending.includes(world)||!r.pending?.length)&&follows(tree,r,options.visible!==false));
       if(index<0)throw Error('No consistent execution');
       return arguments_[index];
     });
@@ -34,7 +36,8 @@ export function compose(requests,arguments_,context,options={}){
       ...(example.pairs&&{variants:chosen.map(a=>({id:requests[a.world].id,pairs:a.pairs})),
         first:example.pairs[0]}),info,sideEffects,
       evidence:{tree,visible:options.visible!==false,paths:chosen.map(a=>({id:requests[a.world].id,world:a.world,commands:a.steps,
-        effects:a.read??{},assumptions:a.assumptions??[]}))},
+        effects:a.read??{},assumptions:a.assumptions??[],
+        ...track&&{pending:a.pending??[]}}))},
       permitRisk:!!options.permitRisk&&tree.kept.length<requests.length
         &&!result.roots.some(t=>t.kept.length===requests.length)});
   }

@@ -7,8 +7,8 @@ import {relations,expect,revise} from './binding-evidence.mjs';
 import {enterprises} from './enterprises.mjs';
 
 export function createInquiry({variation={},...settings}={}){
-  const options={independent:true,question:true,visible:true,permitRisk:true,...variation};
-  record(variation,[],['independent','question','visible','permitRisk']);
+  const options={obligations:false,independent:true,question:true,visible:true,permitRisk:true,...variation};
+  record(variation,[],['obligations','independent','question','visible','permitRisk']);
   if(Object.values(options).some(v=>typeof v!=='boolean'))throw Error('Unsupported intervention');
   const effects={fill:(r,c,ordinary)=>enterprises(r,c,ordinary,options)};
   const extensions={extend:relations,measurements:{exchange:[expect,revise]}};
