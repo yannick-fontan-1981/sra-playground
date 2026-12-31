@@ -22,7 +22,8 @@ import { sharedPremises } from './project-premises.mjs';
 import { selectionQuestion, prepareSelection, reviseSelection, bindings, actionableBinding, motionSensor,
   transferTrial,reviewTransfer,dependencyTest,readDependencies } from './role-experiment.mjs';
 import { realizeTransfer } from './effect-access.mjs';
-import { initialEffort, stateKey, candidates, compose, unresolved, diversify, experiment } from './projects.mjs';
+import { initialEffort, stateKey, candidates, compose, unresolved, diversify, experiment,
+  positionForTest, retainedLaws } from './projects.mjs';
 import { terms, phased } from './turnstile.mjs';
 import { anticipate, absorb } from './learning.mjs';
 import {evaluateRange} from './reach-witness.mjs';
@@ -156,6 +157,10 @@ const booleanOptions = [
   'observePopulation',
   'individualOnly',
   'extendArrival',
+  'positionStudy',
+  'retainLaws',
+  'requireExact',
+  'unattended',
   'afterExhaustion',
   'longProjection',
   'noHolders',
@@ -257,6 +262,8 @@ export function createLearner(options = {}) {
   // labels are passed into the representation, search or arbitration.
   delete settings.repertoire;
   delete settings.recordRequests;
+  if((settings.requireExact||settings.unattended)&&!settings.positionStudy||
+    settings.positionStudy&&!settings.deferDefect)throw Error('Missing question to prepare');
   if(settings.longProjection&&(settings.afterExhaustion||settings.observePassage))
     throw Error('Keep the longer direct trial separate');
   if((settings.noHolders||settings.pointsOnly||settings.observePassage||settings.afterExhaustion||settings.longProjection)&&!settings.extendArrival)
@@ -380,12 +387,12 @@ export function createLearner(options = {}) {
   const effects = [];
   const projections=settings.traceProjections?[]:undefined;
   let memo, layer, roleCells, testedRoles, undecided, acquired, deferred;
-  let reviewGroup,tracking,choiceReport,contrast,readings;
+  let reviewGroup,tracking,choiceReport,contrast,readings,heldLaws;
   const windows = settings.exportAccess && new AccessWindows({direct:settings.direct,limit});
   const diagnostics = []; // Output only. No decision reads the measurements.
   function renew() {
     roleCells = undecided = acquired = deferred = undefined;
-    reviewGroup = tracking = choiceReport = contrast = undefined;
+    reviewGroup = tracking = choiceReport = contrast = heldLaws = undefined;
     readings = imageMenu = m = layer = frameSeen = image = plan = goal = undefined;
     memo = settings.carryProof ? {} : undefined;
     memory = new Set();
@@ -537,6 +544,10 @@ export function createLearner(options = {}) {
     }
     const open = unresolved(m, memory, profile);
     const beliefs = { open, gap, learned, resume, conditional: profile.dynamicAccess };
+    if(heldLaws){
+      beliefs.retained=retainedLaws(m,heldLaws.prior,focus,heldLaws.reading);
+      heldLaws=undefined;
+    }
     const avoid = seen.get(stateKey(m));
     const legal = (p) =>
       p?.path.length && permitted(menu, p.path[0]) && !avoid?.has(p.path[0]) && p.path.length <= remaining;
@@ -607,6 +618,7 @@ export function createLearner(options = {}) {
         inspection.at=diagnostics.length;
         inspection.turn=turn;
         if(population)inspection.population=population;
+        if(beliefs.retained)inspection.retention=beliefs.retained.proof;
         beliefs.inspection=inspection;
       }
       if (!settings.noInvestigation) {
@@ -623,6 +635,8 @@ export function createLearner(options = {}) {
           if(bound?.status==='shortage'){
             beliefs.price=bound;
             beliefs.unknown=open.filter(t=>defect.missing.includes(t.i)&&!t.receivers.length);
+            if(settings.positionStudy)
+              beliefs.position=()=>positionForTest(m,beliefs.unknown,remaining,menu,avoid,budget,ledger,limit,settings);
           }
         }
         const demand=defect&&(!settings.warrant||needsAccess||deficit||settings.retainDefect&&beliefs.price)?defect:undefined;
@@ -807,6 +821,7 @@ export function createLearner(options = {}) {
       ...(means&&{means}),
       ...(population&&{population}),
       ...(beliefs.price&&{price:beliefs.price}),
+      ...(beliefs.retained&&{retention:beliefs.retained.proof}),
       laws: m.live.map((row, i) => row.map((r) => m.candidates[i].indexOf(r))),
       priorChanges: trail.slice(-3),
       continuing,
@@ -936,6 +951,10 @@ export function createLearner(options = {}) {
         if(readings?.length)
           pending.rivals=pending.aligned?suggestion.rivals:
             previewReadings(m,readings,command,budget,ledger,limit-(clock.accessBranches??0),image.rows);
+        if(pending.aligned&&settings.retainLaws&&plan?.intent==='complete'&&
+          plan.path.length>1&&plan.assumptions&&goal?.sites)
+          pending.priorLaws={model:m,role:goal.role,places:goal.sites.slice(),
+            laws:m.candidates.map((rows,i)=>rows[plan.assumptions[i]])};
         if(pending.aligned&&suggestion.selection)pending.control=suggestion.selection;
         if(pending.aligned&&suggestion.depends)pending.depends=suggestion.depends;
         if(settings.carrySupply){
@@ -1127,6 +1146,8 @@ export function createLearner(options = {}) {
       expected.forecast.indices.includes(chosen) &&
       identify(expected.forecast.projections[chosen].state) === identify(m.state);
     if (result.learned) learned = true;
+    if(pending.priorLaws&&result.learned&&!result.explained)
+      heldLaws={prior:pending.priorLaws,reading:result};
     if (tracking && (result.scope || result.revised || result.status==='reopened' ||
         tracking.members.some(t=>t.original && !m.state.agents.includes(t.site)))) tracking=undefined;
     if (deferred && (result.scope || result.revised || result.status==='reopened' ||

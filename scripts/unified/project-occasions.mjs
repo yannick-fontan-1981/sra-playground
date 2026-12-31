@@ -52,7 +52,14 @@ const collectiveSpan={...measuredSpan,serveDefect:true};
 const deferredSpan={...measuredSpan,deferDefect:true};
 const upfrontRegion={...deferredSpan,extendArrival:true};
 const regionPlan={...upfrontRegion,afterExhaustion:true};
+const positionStudy={...regionPlan,positionStudy:true};
+const possibleStudy={...positionStudy,retainLaws:true};
 export const policies={
+  positionStudy,possibleStudy,directStudy:{...possibleStudy,direct:true},
+  retainedLaws:{...regionPlan,retainLaws:true},
+  exactStudy:{...possibleStudy,requireExact:true},
+  entryStudy:{...possibleStudy,unattended:true},
+  quietStudy:{...possibleStudy,traceProjections:false},
   upfrontRegion,longWalk:{...upfrontRegion,longProjection:true},
   deferredSpan,regionPlan,directRegion:{...regionPlan,direct:true},
   regionOnly:{...population,extendArrival:true,afterExhaustion:true},
@@ -196,7 +203,7 @@ function countResources(measurements,decisions,reason){
 }
 function diagnostic(p){
   const s=p?.project;
-  return s?.phases?.ordering||p?.price||p?.population||p?.means||s?.phases?.valuation||p?.rivals||p?.at===0&&(p.world?.surface?.registration||p.world?.surface?.distinction)||
+  return s?.phases?.ordering||s?.phases?.enableMeasurement||p?.retention||p?.price||p?.population||p?.means||s?.phases?.valuation||p?.rivals||p?.at===0&&(p.world?.surface?.registration||p.world?.surface?.distinction)||
     s?.role||s?.control||s?.dependencyTest||p?.response||p?.prepared?.windows?.length||s?.pressure||
     s?.phases?.reconsideration||s?.phases?.effect||s?.phases?.supply||p?.generated||p?.world?.orientation||!p?.continuing&&s?.enlisted;
 }
@@ -206,6 +213,7 @@ function beforeRecord(p,b){
     ...(p.means&&{means:p.means}),
     ...(p.population&&{population:p.population}),
     ...(p.price&&{price:p.price}),
+    ...(p.retention&&{retention:p.retention}),
     ...(p.rivals&&{rivals:p.rivals}),
     ...((p.world?.surface?.registration||p.world?.surface?.distinction)&&{surface:p.world.surface}),
     project:p.project,prepared:p.prepared,response:p.response,generated:p.generated,

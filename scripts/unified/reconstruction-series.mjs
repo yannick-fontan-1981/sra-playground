@@ -10,6 +10,13 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  laboratory:{
+    prior:'U670',reference:'regionPlan',primary:'possibleStudy',direct:'directStudy',
+    general:['regionPlan','positionStudy','retainedLaws','possibleStudy','directStudy'],
+    series:['regionPlan','positionStudy','retainedLaws','possibleStudy','directStudy',
+      'exactStudy','entryStudy','quietStudy'],
+    checkAllNative:true,paired:['positionStudy','retainedLaws']
+  },
   region:{
     prior:'U668',reference:'population',primary:'regionPlan',direct:'directRegion',
     general:['population','deferredSpan','regionOnly','regionPlan','directRegion'],

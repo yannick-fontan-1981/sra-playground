@@ -1,5 +1,6 @@
 // Derive competing projects from the current model. The path solver supplies
 // conditional trajectories. It never chooses a goal on behalf of the learner.
+import {landingSet} from './landing-region.mjs';
 import { route } from '../../factors/routes.mjs';
 import { reach } from '../../factors/travel-space.mjs';
 import { closed, identify, wins } from '../../factors/processes.mjs';
@@ -171,6 +172,67 @@ export function experiment(m, goals, remaining, menu, avoid, budget, conditioned
   };
 }
 
+// When the model cannot produce the sought measurement yet, it can
+// still establish access to the place where a missing relation might
+// be exercised. A single path must work for every remaining law.
+// Entry is not confirmation of the unknown relation.
+export function positionForTest(m,unresolved,remaining,menu,avoid,budget,q,limit,options={}){
+  if(!budget.investigations||budget.walks<2||!budget.search||!budget.edges||remaining<3)return;
+  const {g,state}=m,parts=[];
+  for(const t of unresolved){
+    if(t.receivers.length||!t.sites.length)continue;
+    const sites=landingSet(g,state,t.sites,q,budget,limit);
+    if(!sites||state.agents.some(x=>sites.has(x)))continue;
+    parts.push({i:t.i,sites,points:t.sites,from:t.from});
+  }
+  if(!parts.length)return;
+  const attends=(z,t)=>{
+    const region=options.requireExact?t.points:t.sites;
+    const inside=x=>options.requireExact?region.includes(x):region.has(x);
+    return options.unattended?z.agents.some(inside):inside(z.agents[z.turn]);
+  };
+  const result=possiblePlan(state,m.live,{
+    identify,goal:z=>wins(g,z)||parts.some(t=>attends(z,t)),
+    actions:z=>controls(z,menu),
+    allow:(z,d,first)=>!first||!avoid?.has(d),
+    depends:(z,d)=>move(d)?z.turn:undefined,
+    project:(z,d,law)=>projection(g,z,d,law??{})
+  },{remaining:remaining-1,retainStates:true,limit:Math.min(1800,budget.search),
+    transitions:Math.min(24000,budget.edges)});
+  budget.investigations--;
+  budget.walks--;
+  budget.search-=result.meter.expanded;
+  budget.edges-=result.meter.steps;
+  if(!result.path?.length||result.status!=='common')return;
+  const final=result.projections.at(-1);
+  const change=parts.filter(t=>attends(final,t)).map(({i,sites,points,from})=>({
+    index:i,points,from,region:[...sites],
+    before:state.agents.slice(),after:final.agents.slice(),turn:final.turn
+  }));
+  if(!change.length)return;
+  return {path:result.path,intent:'stage',intermediate:true,foreseen:result.projections,
+    phases:{enableMeasurement:{change,work:result.meter}},uncertain:false};
+}
+
+// A new consequence can invalidate the predicted board without
+// contesting the actors' motion laws. Reuse the compatible assignment
+// for one fresh attempt, never the old path or its predicted state.
+export function retainedLaws(m,prior,goal,reading){
+  if(!goal?.sites||!reading||!prior||prior.model!==m||prior.role!==goal.role||prior.places.length!==goal.sites.length||
+    !prior.places.every(x=>goal.sites.includes(x))||!reading.learned||reading.scope||
+    reading.revised||reading.explained||reading.status==='reference'||reading.status==='unexplained'||
+    prior.laws.length!==m.live.length||!prior.laws.every((law,i)=>law&&m.live[i].includes(law)))return;
+  return {laws:prior.laws,proof:{reason:'unpredicted consequence with live laws',
+    revised:reading.invalid.slice(),links:reading.newLinks.map(t=>({...t})),
+    assignment:prior.laws.map((law,i)=>m.candidates[i].indexOf(law))}};
+}
+function* reconsidered(m,beliefs){
+  const saved=beliefs.retained?.laws;
+  if(saved)yield saved;
+  for(const laws of candidates(m,beliefs.gap))
+    if(!saved||!saved.every((t,i)=>t===laws[i]))yield laws;
+}
+
 // The unresolved transition is retained even when another simultaneous
 // discovery interrupts its pursuit. Full success and access are distinct.
 export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
@@ -221,7 +283,7 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
   let reprice;
   function* trials() {
     let first = true;
-    for (const rules of candidates(m, gap)) {
+    for (const rules of reconsidered(m, beliefs)) {
       yield { laws: rules, initial:first };
       if(first&&reprice)yield {laws:rules,retry:reprice};
       if (first && budget.walks && budget.search && budget.edges >= width) {
@@ -289,6 +351,10 @@ export function compose(m, beliefs, remaining, menu, avoid, budget, settings) {
         const probe=experiment(m,beliefs.unknown,remaining,menu,avoid,budget,false,settings.publishInquiry);
         if(probe)return {...probe,priority:beliefs.unknown.map(t=>t.i),
           phases:{dependency:beliefs.price}};
+        if(beliefs.position){
+          const proposal=beliefs.position();
+          if(proposal)return proposal;
+        }
       }
       if (!examined && beliefs.frontier && pending.length) {
         examined = true;
