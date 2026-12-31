@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {aggregate,render,milestones,contactEvidence,contactUse} from './archetype-progress.mjs';
+import {aggregate,render,milestones,contactEvidence,contactUse,surfaceEvidence} from './archetype-progress.mjs';
 import {read} from './harness.mjs';
 import {verify} from './meaning-transfer.mjs';
 import {review} from './admission-comparison.mjs';
@@ -93,12 +93,12 @@ export function briefing(tags=currentTags()){
       ' fois. Rejouer leurs plans dans le monde du lecteur historique utilise '+fmt(contact.comparison.certified.projections)+
       ' transitions simulées. Les trois arbitrages donnent '+contact.comparison.certified.won+
       ' niveaux sur 80. Faire confiance à l’annonce d’achèvement économise '+
-      (contact.comparison.certified.steps-contact.comparison.declared.steps)+' gestes sans débloquer de niveau.',
+      (contact.comparison.certified.steps-contact.comparison.declared.steps)+' gestes sans débloquer de niveau. '+surfaceEvidence(),
     admission:'Sur les 40 jeux ouverts, le lecteur limité aux arrangements et aux reprises a formulé '+fmt(publicCount.proposed)+' propositions pour '+fmt(publicCount.selected)+' substitution. Avec la permission de sonder, '+contact.changed+' gestes changent et '+contact.loss+' niveaux sont perdus.',
     active:contactUse(a.r.contactAdvice,a.r.contactInheritance)??'Le lecteur de contact n’a pas encore été mesuré sur cette édition.',
     transformed:'Sur les '+contact.views+' transformations de '+contact.code+', '+contact.adapted.won+' parcours terminés contre '+contact.prior.won+' auparavant, en '+fmt(contact.adapted.gestures)+' gestes contre '+fmt(contact.prior.gestures)+'. Les '+contact.remaining+' autres parcours transformés sont identiques.',
     controls:'Sur les neuf jeux de contrôle, le témoin et la nouvelle lecture ont les mêmes parcours. Ils gagnent '+u.won+'/'+u.levels+' niveaux avec la transformation complète et '+v.won+'/'+v.levels+' avec la transformation réduite. Ces jeux sont exclus des nouvelles réussites.',
-    links:[link('README.md#avancement','Rapport du chantier'),link('README.md#qualifier-u623','Arbitrage partagé'),link('README.md#resultat-u624','Comparaison par retrait'),link('README.md#analogie-u625','Mémoire entre niveaux'),proof('U587z-comparison.json','Intégration de HT'),proof('U593j-paired.json.gz','Rejeux des deux palettes'),proof('U593k-controls.json.gz','Neuf contrôles'),proof('U594u-native.json.gz','Trajectoires de développement'),link('README.md#evaluation-u596','Les effets demandés par le plan'),link('README.md#evaluation-u599','Le coût de la révision locale'),link('README.md#utilite-u601','Le contrôle par omission'),link('README.md#sollicitation-u612','La suppléance à la demande'),link('README.md#experience-u613','La reprise de l’enquête'),link('README.md#reprise-u614','Conserver un sous-objectif'),link('README.md#contribution-u614','Décisions avec et sans suppléance'),link('README.md#effets-u616','Prévisions hors du déplacement'),link('README.md#continu-u617','Lecture continue et décision')].join('')
+    links:[link('README.md#avancement','Rapport du chantier'),link('README.md#qualifier-u623','Arbitrage partagé'),link('README.md#resultat-u624','Comparaison par retrait'),link('README.md#analogie-u625','Mémoire entre niveaux'),proof('U587z-comparison.json','Intégration de HT'),proof('U593j-paired.json.gz','Rejeux des deux palettes'),proof('U593k-controls.json.gz','Neuf contrôles'),proof('U594u-native.json.gz','Trajectoires de développement'),link('README.md#evaluation-u596','Les effets demandés par le plan'),link('README.md#evaluation-u599','Le coût de la révision locale'),link('README.md#utilite-u601','Le contrôle par omission'),link('README.md#sollicitation-u612','La suppléance à la demande'),link('README.md#experience-u613','La reprise de l’enquête'),link('README.md#reprise-u614','Conserver un sous-objectif'),link('README.md#contribution-u614','Décisions avec et sans suppléance'),link('README.md#effets-u616','Prévisions hors du déplacement'),link('README.md#continu-u617','Lecture continue et décision'),link('README.md#centre-u637','Reconnaître les destinations')].join('')
   };
   return source.replace(/\{\{([a-z]+)\}\}/g,(_,k)=>{assert(Object.hasOwn(values,k));return values[k]});
 }

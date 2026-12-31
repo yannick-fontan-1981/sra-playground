@@ -191,6 +191,23 @@ export function contactEvidence(){
     adapted:stats('after'),views:group.length,remaining:a.records.length-group.length,
     publicCount,loss:basis.won-experiment.won,changed:experiment.counts.selected};
 }
+export function surfaceEvidence(){
+  const goals=record('U635b-surfaces.json.gz'),contrast=record('U636b-surfaces.json.gz');
+  const native=record('U637c-surfaces.json.gz'),before=record('U636d-surfaces.json.gz');
+  const after=record('U637d-surfaces.json.gz');
+  assert.deepEqual(before.records.map(t=>[t.code,t.view]),after.records.map(t=>[t.code,t.view]));
+  assert.equal(contrast.records.length,1);
+  const code=contrast.records[0].code;
+  const rows=after.records.filter(t=>t.code===code);
+  const recovered=g=>g.records.filter(t=>t.code===code&&t.active.won>=contrast.totals.active.won).length;
+  assert.equal(goals.records.every(t=>t.active.hash===t.fixed.hash),true);
+  return 'Sur les '+native.records.length+' jeux de développement, le lecteur de surfaces isolé franchit '+
+    native.totals.active.won+' niveaux sur '+native.totals.active.levels+'. Les deux buts concurrents en donnent '+
+    goals.totals.active.won+' avec ou sans révision. Sur '+code+', le changement de repère et de déplacement donne '+
+    contrast.totals.unlinked.won+' niveau, la liaison aux préalables porte le total à '+contrast.totals.active.won+
+    '. La correction du centre et des rôles reproduit ce résultat sur '+recovered(after)+' transformations sur '+
+    rows.length+' contre '+recovered(before)+' auparavant. Ces trois jeux avaient déjà été résolus par le pilote complet.';
+}
 export function contactUse(t,inheritance){
   if(!t)return;
   assert.equal(t.absent+t.proposed,t.considered);
@@ -267,6 +284,8 @@ export function render(tags){
     '**Remplacer une proposition.** Dans le [diagnostic de substitution](#resultat-u624), le retrait du proposant dominant laisse '+contacts.repeated[0].won+'/'+contacts.levels+' niveaux sur '+contacts.code+'. Corriger le veto en rétablit '+contacts.repeated[1].won+'. Autoriser aussi la poursuite des effets vérifiés en conserve '+contacts.repeated[3].won+'. La [comparaison des destinations](#appui-u630) en rétablit '+contacts.goals[2].won+' en '+contacts.goals[2].gestures+' gestes, ou '+contacts.goals[3].gestures+' sans exiger de crédit antérieur. Le pilote complet conserve ses '+number(contacts.intact.steps)+' commandes sur les '+contacts.intact.games+' jeux ouverts.',
     '',
     '**Comparer deux projets.** Sur les [dix départs de développement](#suites-u632), '+contacts.comparison.certified.conflicts+' désaccords entre lecteurs. Les trois arbitrages donnent chacun '+contacts.comparison.certified.won+' niveaux sur 80. Suivre l’annonce d’achèvement plutôt que l’enquête à '+contacts.comparison.declared.offered+' reprises économise '+(contacts.comparison.certified.steps-contacts.comparison.declared.steps)+' gestes sans gain de niveau.',
+    '',
+    '**[Interprétation des destinations](#centre-u637).** '+surfaceEvidence(),
     '',
     ...advice?['**Arbitrage du lecteur de contact sur '+last.tag+'.** '+advice,'']:[],
     ...use?['**Appels à la modélisation des rôles sur '+last.tag+'.** '+number(use.covered)+' occasions étaient déjà couvertes. Sur '+number(use.asked)+' demandes, '+number(use.absent)+' sans modèle applicable, '+number(use.silent)+' avec modèle mais sans proposition, '+number(use.declined)+' propositions écartées et '+number(use.used)+' gestes retenus. '+number(use.confirmed)+' de ces gestes ont reçu le retour non terminal attendu. '+number(use.taught)+' observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.','']:[],

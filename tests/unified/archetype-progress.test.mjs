@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {render,aggregate,insert,contactUse,contactEvidence} from '../../scripts/unified/archetype-progress.mjs';
+import {render,aggregate,insert,contactUse,contactEvidence,surfaceEvidence} from '../../scripts/unified/archetype-progress.mjs';
 import {read} from '../../scripts/unified/harness.mjs';
 import {review} from '../../scripts/unified/admission-comparison.mjs';
 
@@ -150,4 +150,14 @@ test('A prediction transferred to a new episode can duplicate a decision already
     [9,8,5,3,5,0,5]);
   assert.match(contactUse(withMemory.contactAdvice,r),/5 correspondances/);
   assert.throws(()=>contactUse(withMemory.contactAdvice,{...r,selected:3}));
+});
+
+test('The disclosed movement controls can change without a new native outcome',()=>{
+  const a=get('U626z-verdict.json'),b=get('U630z-verdict.json');
+  assert.equal(a.trajectory,b.trajectory);
+  assert.deepEqual(a.contactAdvice,b.contactAdvice);
+  assert.equal(b.baseline.unchanged,138);
+  assert.equal(b.qualification.retained,0);
+  assert.match(surfaceEvidence(),/14 niveaux sur 270/);
+  assert.match(surfaceEvidence(),/10 transformations sur 10 contre 7/);
 });

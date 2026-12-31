@@ -6,7 +6,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
 
-**Dernière évaluation vérifiée U626z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
+**Dernière évaluation vérifiée U630z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
 | Lot | Preuve acquise | Question encore ouverte |
 |---|---|---|
@@ -23,9 +23,11 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Comparer deux projets.** Sur les [dix départs de développement](#suites-u632), 12 désaccords entre lecteurs. Les trois arbitrages donnent chacun 30 niveaux sur 80. Suivre l’annonce d’achèvement plutôt que l’enquête à 4 reprises économise 5 gestes sans gain de niveau.
 
-**Arbitrage du lecteur de contact sur U626z.** Sur 13 979 lectures, 1 455 sans proposition et 12 524 propositions, dont 18 hors arbitrage. Parmi les propositions examinées, 4 197 accords, 7 215 hors autorisation, 1 058 écartées pour protéger le choix en cours et 36 admises. 36 ont été retenues, dont 3 retours. Sur 33 déplacements exécutés, 26 effets prévus et constatés et 7 prévisions démenties. 0 crédits correspondent à la fin prévue d’un plan choisi par ce lecteur. La mémoire a enregistré 9 relations. Sur 8 tentatives, 5 correspondances, dont 3 à une autre échelle. Le premier geste proposé a été retenu par cet arbitrage 0 fois et joué 5 fois tous lecteurs confondus. Les suites reconnues ont abouti à 5 crédits prévus.
+**[Interprétation des destinations](#centre-u637).** Sur les 40 jeux de développement, le lecteur de surfaces isolé franchit 14 niveaux sur 270. Les deux buts concurrents en donnent 12 avec ou sans révision. Sur CAVA, le changement de repère et de déplacement donne 1 niveau, la liaison aux préalables porte le total à 2. La correction du centre et des rôles reproduit ce résultat sur 10 transformations sur 10 contre 7 auparavant. Ces trois jeux avaient déjà été résolus par le pilote complet.
 
-**Appels à la modélisation des rôles sur U626z.** 9 609 occasions étaient déjà couvertes. Sur 6 842 demandes, 6 109 sans modèle applicable, 706 avec modèle mais sans proposition, 0 propositions écartées et 27 gestes retenus. 26 de ces gestes ont reçu le retour non terminal attendu. 115 observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.
+**Arbitrage du lecteur de contact sur U630z.** Sur 13 979 lectures, 1 455 sans proposition et 12 524 propositions, dont 18 hors arbitrage. Parmi les propositions examinées, 4 197 accords, 7 215 hors autorisation, 1 058 écartées pour protéger le choix en cours et 36 admises. 36 ont été retenues, dont 3 retours. Sur 33 déplacements exécutés, 26 effets prévus et constatés et 7 prévisions démenties. 0 crédits correspondent à la fin prévue d’un plan choisi par ce lecteur. La mémoire a enregistré 9 relations. Sur 8 tentatives, 5 correspondances, dont 3 à une autre échelle. Le premier geste proposé a été retenu par cet arbitrage 0 fois et joué 5 fois tous lecteurs confondus. Les suites reconnues ont abouti à 5 crédits prévus.
+
+**Appels à la modélisation des rôles sur U630z.** 9 609 occasions étaient déjà couvertes. Sur 6 842 demandes, 6 109 sans modèle applicable, 706 avec modèle mais sans proposition, 0 propositions écartées et 27 gestes retenus. 26 de ces gestes ont reçu le retour non terminal attendu. 115 observations de gestes tiers ont réduit les hypothèses. Ces nombres portent sur des appels, plusieurs peuvent concerner un même obstacle.
 
 **Reconnaître un manque et agir.** Sur [U596z](#evaluation-u596), le lecteur est disponible pour 16 473 commandes ordinaires. Il n’ouvre pas d’enquête dans 11 098 cas. Il interroge un effet dans 5 375 cas et formule 833 prévisions. Avec 684 effets corrects sur 791, il dépasse la dernière réponse (661) et la majorité (595). 700 propositions sont différées, 2 sont écartées et 112 coïncident avec le geste prévu. La permission d’intervenir coûte 5 gestes sur l’ensemble.
 
@@ -50,6 +52,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U623z](evidence/U623z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 4 551,637 | 0 |
 | [U624z](evidence/U624z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 4 319,025 | 0 |
 | [U626z](evidence/U626z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 3 526,898 | 0 |
+| [U630z](evidence/U630z-verdict.json) | 62 | 455 | 0 / 0 | 0 / 0 | 16 476 | 3 330,219 | 0 |
 
 Les écarts sont calculés face à U447z, sans cumuler plusieurs fois le même jeu. Les diagnostics ouverts et les transformations de jeux connus sont exclus de l’objectif de dix réussites indépendantes. Les temps CPU isolés restent sensibles à la charge. Les taux historiques qui suivent ont chacun leur propre périmètre.
 
@@ -18781,3 +18784,12 @@ Sur les dix vues de chacun des trois départs ayant donné lieu à une commande,
 Le lecteur conserve aussi des interprétations concurrentes. Si un clic offert par deux modèles laisse un mobile supposé en place tandis qu'un autre se déplace et explique les indications suivantes, le premier perd sa priorité. Sur CAVA, au geste 20, la première hypothèse est écartée. Le geste 21 change. Le lecteur fait 39 gestes contre 40 avant de renoncer, sans dépasser les deux niveaux. Les deux corrections de perception seules gardent la même empreinte native que U636. Les quarante départs ouverts totalisent 14 niveaux sur 270 et 174 gestes. La révision change une décision et laisse le score inchangé.
 
 Reproduction par `surface-trials.mjs`, modes `handoff`, `reserve`, `correction`. Les trois mesures restent des diagnostics de développement. [U637b](evidence/U637b-surfaces.json.gz), [U637c](evidence/U637c-surfaces.json.gz), [U637d](evidence/U637d-surfaces.json.gz), 2 037 gestes rejoués. Pour la coopération, comparer ce lecteur au pilote intact, en observation et en cas d'absence d'une proposition justifiée. Les 1 089 tests de la sélection élargie passent.
+
+<a id="evaluation-u630"></a>
+### U630z · La solution de rechange ne se cumule pas avec le pilote intact
+
+[Verdict des 138 jeux](evidence/U630z-verdict.json) sur `ad756fa10`, édition `contactstakes`. **62 jeux, 455 niveaux, aucune régression, aucune réussite nouvelle.** Les 16 476 commandes, dont 30 annulations et 7 réinitialisations, ont été rejouées. Leurs empreintes sont identiques à U626z. Le coût observé est de 3 330,219 secondes CPU. La variation de durée d'un seul passage ne démontre pas d'accélération.
+
+Sur les 12 524 propositions, 12 506 sont examinées. 4 197 concordent, 7 215 ne sont pas autorisées, 1 058 sont écartées pour protéger la décision en cours et 36 sont retenues. Parmi ces dernières, trois restaurations et 33 gestes ordinaires dont 26 à effet attendu et sept démentis. Aucun crédit directement obtenu par un de ces 33 gestes. Le nouveau critère de destination ne change aucune action supplémentaire. [Le gain de SKBN](#appui-u630) met en évidence une suppléance en l'absence d'un autre raisonnement sur une admission de développement.
+
+Conserver U447z. La prochaine expérience de coopération porte sur les indications de mouvement et les buts concurrents des surfaces. Séparer le gain du lecteur isolé, le remplacement d’un proposant absent et le gain du pilote intact.
