@@ -114,7 +114,19 @@ function evaluate(role,live,past,count,left,more,cost,method){
   return {role,expected,prices,possible,moves,gain,supported,information,after,rank,...delay&&{delay}};
 }
 
-function test(rows,v,cost){
+export function weigh(live,prefix,count,remaining,cost,method,first=live.length){
+  const lookahead=['compare','feasible','economy','noDeadline','noSplit','reserve','protect'].includes(method);
+  const two=lookahead&&cost.available>=13;
+  const alternatives=[END,ORIGIN].map(k=>evaluate(k,live,prefix,count,remaining,two,cost,method));
+  if(alternatives.some(t=>!t))return {lack:'comparison-budget'};
+  const best=alternatives.reduce((a,b)=>better(b.rank,a.rank)?b:a);
+  // A deadline may remove a possible success. It never disproves
+  // a source. Only a public measurement may do that.
+  return {method,first,two,live:live.map(a=>a.slice()),prefix:prefix.slice(),count,remaining,
+    alternatives,role:best.role,forecast:best.expected,uncertain:best.gain>0};
+}
+
+export function test(rows,v,cost){
   if(!cost.assess(1,rows.length))return;
   if(!cost.q)return rows.map(x=>x===v?-1:0);
   return cost.q.ask('evidence.counterexample',{
@@ -166,15 +178,7 @@ export function competition(options,validate,order,depth){
       first=live.length;
       if(!live.length){completed=true;return}
     }
-    const lookahead=['compare','feasible','economy','noDeadline','noSplit','reserve','protect'].includes(method);
-    const two=lookahead&&cost.available>=13;
-    const alternatives=[END,ORIGIN].map(k=>evaluate(k,live,prefix,count,remaining,two,cost,method));
-    if(alternatives.some(t=>!t))return {lack:'comparison-budget'};
-    const best=alternatives.reduce((a,b)=>better(b.rank,a.rank)?b:a);
-    // A deadline may remove a possible success. It never disproves
-    // a source. Only a public measurement may do that.
-    return {method,first,two,live:live.map(a=>a.slice()),prefix:prefix.slice(),count,remaining,
-      alternatives,role:best.role,forecast:best.expected,uncertain:best.gain>0};
+    return weigh(live,prefix,count,remaining,cost,method,first);
   }
   function receive(proposal,effect,cost){
     if(!proposal||completed||!live)return;

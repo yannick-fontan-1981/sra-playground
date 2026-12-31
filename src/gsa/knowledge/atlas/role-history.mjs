@@ -1,4 +1,5 @@
 import {competition} from './history-selection.mjs';
+import {reinterpret} from './history-revision.mjs';
 
 // Construct a condition of action in the coordinates of an effect.
 // 0 separates two measured transitions. 1 and 2 address the start
@@ -106,19 +107,22 @@ export function createHistory(options={}){
   let prior=validate(options.historyEvidence);
   if(prior.length&&options.historyBank)throw Error('Ambiguous source');
   const pool=options.historyBank&&competition(options,validate,order,depth);
+  const revision=options.reinterpretHistory?reinterpret(options,depth):undefined;
   const local=[],visits=new Set();
   let from,to,prefix=[],prepared,actual,revoked,ambiguous;
   function plan(state,proposal,receipt,remaining,cost){
     prepared=actual=undefined;
-    if(ambiguous)return {lack:'inconsistent-context'};
+    const rebuilding=revision?.active;
+    if(ambiguous&&!rebuilding)return {lack:'inconsistent-context'};
     if(state.where!==from||receipt.target!==to){
       from=state.where;to=receipt.target;prefix=[];
     }
-    const rows=prior.concat(local),width=order(rows,cost);
+    const rows=prior.concat(local),width=rebuilding?depth:order(rows,cost);
     if(width==null)return {lack:'no-context-induction'};
     const available=remaining-proposal.plan.length+1;
     if(available<=0)return {lack:'no-time-to-compose'};
-    const selected=pool?.compare(prefix,proposal.plan.length,remaining,cost);
+    const selected=rebuilding?revision.proposal(prefix,proposal.plan.length,remaining,cost):
+      pool?.compare(prefix,proposal.plan.length,remaining,cost);
     if(selected?.lack)return selected;
     const result=selected?{best:{word:[selected.role]},alternatives:selected.alternatives.length}:
       candidates(prefix,rows,width,available,cost,options);
@@ -129,7 +133,7 @@ export function createHistory(options={}){
     const expect=supports[0]?.effect;
     const possible=options.allowStale?role===END||prefix.includes(END):past.includes(END);
     const predicted=selected?(selected.uncertain?null:selected.forecast[0]):possible?expect:0;
-    const needsMeasure=predicted==null||best.untried!=null;
+    const needsMeasure=predicted==null||best.untried!=null||selected?.experiment;
     if(needsMeasure&&(!cost.budget.probes||!cost.budget.investigations&&!prefix.length))
       return {lack:'no-experiment-budget'};
     if(needsMeasure){
@@ -150,19 +154,20 @@ export function createHistory(options={}){
     return !!actual;
   }
   function update(state,s,n,review,cost){
-    if(!actual){prefix=[];return}
+    if(!actual){revision?.interrupt();prefix=[];return}
     const p=actual;
     actual=undefined;
-    if(!review.measured||review.lack)return;
+    if(!review.measured||review.lack){revision?.interrupt();return}
     const motion=!!review.displaced;
     if(!motion&&(!review.denied||s.w!==n.w||s.h!==n.h||
        !cost.assess(1,s.w*s.h)||!s.rows.every((row,y)=>row.every((v,x)=>n.rows[y][x]===v)))){
-      prefix=[];return {status:'unmeasured'};
+      revision?.interrupt();prefix=[];return {status:'unmeasured'};
     }
     if(!cost.test(local.length+prior.length+1))return {status:'insufficient'};
     const effect=Number(motion),past=p.past;
     const contrary=p.prediction!==null&&p.prediction!==effect;
     const verdict=pool?.receive(p.selected,effect,cost);
+    const changed=revision?.measure(p.selected,p.role,effect,cost,verdict);
     const removed=!!(prior.length&&contrary&&!options.holdHistory);
     if(removed){prior=[];revoked=true}
     const old=local.find(t=>code(t.past)===code(past));
@@ -172,13 +177,14 @@ export function createHistory(options={}){
     else prefix.push(p.role);
     // The next proposal re-reads the context length. While sources
     // remain live, billing the same inference twice serves no decision.
-    const width=verdict?.after?undefined:order(prior.concat(local),cost);
+    const width=verdict?.after||revision?.active?undefined:order(prior.concat(local),cost);
     return {status:motion?'arrival':'unchanged',past:past.slice(),effect,contrary,removed,
       ...verdict&&{selection:verdict},
-      width,conflict:!!ambiguous,distinct:visits.size};
+      ...changed&&{revision:changed,staticConflict:!!ambiguous},
+      width,conflict:!!ambiguous&&!revision?.active,distinct:visits.size};
   }
   function exportAfterCredit(){
-    if(ambiguous||visits.size<2||!local.length)return;
+    if(revision?.active||ambiguous||visits.size<2||!local.length)return;
     return {version:1,evidence:local.map(copyRow).sort((a,b)=>code(a.past).localeCompare(code(b.past)))};
   }
   return {plan,commit,update,exportAfterCredit};
