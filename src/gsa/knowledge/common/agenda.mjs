@@ -43,6 +43,13 @@ function describe(view,remaining){
         'orientation/'+sign,{sense:sign,outcomes});
     }
   }
+  if(view.relation==='reserve'){
+    const remaining=view.states.flatMap((v,i)=>v<2?[i]:[]);
+    for(const kind of view.live){
+      pose('settle',remaining,'replenishment-or-expense','quantity-at-commitment',
+        'settle/'+kind,{exchange:kind,retained:kind===view.recall?.kind});
+    }
+  }
   if(view.relation==='match'){
     for(const [i,target] of view.alternatives.entries()){
       const differences=view.values.flatMap((v,j)=>v===target[j]?[]:[j]);
@@ -66,12 +73,16 @@ function information(x,g){
     return {reading:seen.size===1?[...seen][0]:null,early:early.size===1?[...early][0]:null,
       needs:'direction-while-safe',by:'before-incompatible-placement'};
   }
+  if(g.effect==='settle')return {
+    needs:g.missing.length>x.vector[0]?'make-up-deficit':'avoid-losing-access',
+    units:x.vector[0],partial:x.states.includes(1),before:'last-affordable-operation',
+    revoked:x.rejected,contrast:'change-of-quantity'};
   if(g.once)return {needs:'residue-after-departure',by:'before-premature-arrival'};
   if(g.contacts)return {needs:'response-of-another-site',by:'before-arrival'};
   if(g.effect==='conform')return {needs:'extent-of-change',by:'before-next-restoration'};
   return {needs:g.test,by:'next-observation'};
 }
-const affects={occupy:'where-to-approach',fill:'which-binding-remains-compatible',
+const affects={settle:'protect-accessible-units',occupy:'where-to-approach',fill:'which-binding-remains-compatible',
   check:'whether-to-test-completion',conform:'which-discrepancy-to-remove'};
 
 export function agenda({frame,menu,remaining},facts,{episode=0,tick=0,without=[]}={}){

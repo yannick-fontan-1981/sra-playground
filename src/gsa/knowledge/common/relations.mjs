@@ -51,6 +51,28 @@ function exchange(x){
     valid(q.ends===null||table(q.ends,2,pair));
   }
 }
+function reserve(x){
+  record(x,['relation','places','vector','states','links','live','recall','rejected',
+    'other','acquired','partial','verified','stalled']);
+  const n=x.places.length;
+  valid(sites(x.places)&&n<=8&&table(x.vector,3,nat)&&table(x.states,n,v=>nat(v)&&v<4));
+  valid(table(x.links,n,t=>nat(t)&&t<=1)&&x.links.reduce((s,t)=>s+t,0)<=x.vector[1]);
+  valid(x.other===null||nat(x.other)&&x.other>0&&![6,7].includes(x.other));
+  valid(yesNo(x.partial)&&[x.live,x.rejected].every(a=>
+    array(a,k=>['spent','dependent','any','unrelated','exclude-linked','requires-link'].includes(k))));
+  for(const a of [x.verified,x.stalled])valid(array(a,k=>['plain','linked','sequence'].includes(k)));
+  for(const a of x.acquired){
+    record(a,['before','exposed','after']);
+    valid([a.before,a.exposed,a.after].every(q=>table(q,3,nat)));
+  }
+  if(x.recall!==null){
+    record(x.recall,['kind','paid','committed','capacity','requires','scope','until','evidence']);
+    record(x.recall.evidence,['positive','negative']);
+    valid(x.live.includes(x.recall.kind)&&nat(x.recall.evidence.positive)&&nat(x.recall.evidence.negative)&&
+      x.recall.paid===1&&x.recall.committed===1&&x.recall.capacity===1&&
+      x.recall.requires==='available-before'&&x.recall.scope==='one-link'&&x.recall.until==='first-disagreement');
+  }
+}
 function match(x){
   record(x,['relation','places','values','alternatives','scopes']);
   const n=x.places.length;
@@ -61,7 +83,7 @@ function sameBag(a,b){
   const sorted=x=>x.toSorted((a,b)=>a-b);
   return canonical(sorted(a))===canonical(sorted(b));
 }
-const checks=Object.freeze({contact,exchange,match});
+const checks=Object.freeze({contact,exchange,match,reserve});
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 export function distinct(rows){
   const pairs=rows.map(t=>[canonical(t),t]);
@@ -78,7 +100,7 @@ export function packet(input){
     // corroborating readings is never a priority. Spatial axes are data.
     for(const k of ['open','outlets','visited','bindings','targets','changes','alternatives','scopes'])
       if(x[k])x[k]=distinct(x[k]);
-    if(x.links)x.links=x.links.map(distinct);
+    if(x.relation==='contact')x.links=x.links.map(distinct);
     if(x.association)for(const k of ['members','touched'])x.association[k]=distinct(x.association[k]);
   }
   return immutable(distinct(rows));

@@ -6,11 +6,26 @@ import {construct} from './alternatives.mjs';
 import {relations,expect,revise} from './binding-evidence.mjs';
 import {enterprises} from './enterprises.mjs';
 
-export function createInquiry({variation={},...settings}={}){
+import {recognizeStock,transfer,expect as revenue,revise as reconcile} from './endowment.mjs';
+import {capacity} from './funding.mjs';
+
+export function createInquiry({variation={},resources, ...settings}={}){
   const options={obligations:false,independent:true,question:true,visible:true,permitRisk:true,...variation};
   record(variation,[],['obligations','independent','question','visible','permitRisk']);
   if(Object.values(options).some(v=>typeof v!=='boolean'))throw Error('Unsupported intervention');
   const effects={fill:(r,c,ordinary)=>enterprises(r,c,ordinary,options)};
   const extensions={extend:relations,measurements:{exchange:[expect,revise]}};
+  if(resources!=null){
+    record(resources,[],['full','partial','memory']);
+    const {full=false,partial=true,memory=null}=resources;
+    if(typeof full!=='boolean'||typeof partial!=='boolean')throw Error('Invalid induction settings');
+    const recall=transfer(memory);
+    extensions.extend=(v,m,c)=>{
+      relations(v,m,c);
+      recognizeStock(v,m,c,{full,partial},recall);
+    };
+    extensions.measurements.reserve=[revenue,reconcile];
+    effects.settle=(r,c)=>capacity(r,c,options);
+  }
   return decisionCycle(settings,(r,c)=>construct(r,c,effects),undefined,extensions);
 }
