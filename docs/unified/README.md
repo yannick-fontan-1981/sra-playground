@@ -20499,3 +20499,9 @@ Commande par partition avec Node 24, `node --max-old-space-size=2048 scripts/uni
 ### U700b · Départ, arrivée et conservation des marques sur préfixes publics
 
 [Prévisions](evidence/U700b-address.json.gz). 183 propositions, 164 accords avec le choix d’origine, 165 déplacements confirmés sur 167 mesures. Aucune victoire libre attribuée aux préfixes. Les deux démentis, CAVA gestes 40 et 73, bornent la validité de la seule arrivée sur le point choisi.
+
+### U700c · L’ordre entre protection et mesure a un effet causal
+
+[Bilan](U700-traversee.md) · [Contrôles natifs](evidence/U700c-address.json.gz). Seize bras sur les 30 départs B. 1 409 gestes rejoués. AMZE 6 en 34, ZIPP 6 en 101 et CAVA 1 en 11. Deux jeux, treize niveaux pour le lecteur isolé. Protection et révision ensemble 13, protection seule 9, révision seule 7, sans les deux 7. Interaction +4 entièrement due à AMZE où la révision évite de répéter une recherche. Sur ZIPP la protection seule suffit au premier choix différent. Les méthodes locales gagnent deux et trois niveaux, le direct retrouve les treize et toutes les décisions. Le pilote de référence gagne déjà les 190 niveaux. Aucun résultat indépendant.
+
+Distinguer la connaissance obtenue après le choix d’une économie par simple réutilisation, et la contribution de la première hypothèse d’une nécessité fonctionnelle. En développement, CAVA fournit un refus d’accès où un changement de représentation paraît plus utile qu’une augmentation de la recherche.
