@@ -16,7 +16,7 @@ import {file as saved} from './rescue-verdict.mjs';
 
 const visible=({frame,level,levelsCompleted,state,availableActionIds})=>
   ({frame,level,levelsCompleted,state,availableActionIds});
-function publicBoard(x,offset,initial){
+export function publicBoard(x,offset,initial){
   const b=visible(accountFrom(x,offset));
   return {...b,canUndo:!!x.canUndo,canReset:true,...!initial&&x.frames?.length>1&&{frames:x.frames}};
 }
@@ -35,7 +35,7 @@ export function comparable(f,h){
   return {n,m,agreed,lastCredit,won:f.modelCredits,opening:f.steps[n-1].after};
 }
 
-async function isolate(examples){
+export async function isolate(examples,handoff){
   const child=fork(new URL('./handover-worker.mjs',import.meta.url),[],{
     windowsHide:true,execArgv:[],serialization:'advanced',env:{SystemRoot:process.env.SystemRoot,
       GSA_COMPOSE:'all',GSA_FOLD:'0',GSA_UNIFIED:intact.replace(/^counted-/,''),
@@ -49,7 +49,9 @@ async function isolate(examples){
     assert(!pending);pending={resolve,reject};if(m)child.send(m);
   });
   assert((await send()).ready);
-  assert((await send({examples})).initialized);
+  const start=await send({examples,handoff});
+  assert(start.initialized);
+  if(handoff)assert.equal(start.received,handoff.allow?handoff.values.length:0);
   return {send,async finish(){const stats=await send({type:'finish'});assert.equal((await done)[0],0);return stats},
     close(){if(child.exitCode===null&&child.signalCode===null)child.kill()}};
 }

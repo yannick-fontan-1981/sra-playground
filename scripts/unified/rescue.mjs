@@ -25,9 +25,9 @@ export const rescuePolicy='experimental-rescue-'+intact;
 const params={authority:'latch-on-first-decline',intact};
 let manifest;
 
-function follower(factory){
+function follower(factory,learner){
   const k=factory(),events=[];
-  let current,wall=0;
+  let current,frame,wall=0,initiative=true;
   function call(key,input){
     const start=performance.now(),value=k[key](input);
     wall+=performance.now()-start;
@@ -37,6 +37,12 @@ function follower(factory){
     if(!current)return;
     const t=k.trace(),c=t.review?.cost??t.proof.cost;
     assert(c.branches<=32);
+    if(learner&&initiative&&t.review?.credit){
+      const stamp=performance.now();
+      current.association=learner.after(frame,t);
+      wall+=performance.now()-stamp;
+    }
+    frame=undefined;
     current.bill=c.spent;current.branches=c.branches;
     current.receipt=digest([t.applied,t.review]);
     current.changed=t.review?.reads?.some(r=>r.status==='contradicted')??false;
@@ -44,7 +50,9 @@ function follower(factory){
   }
   const watcher={
     consider(x){
+      if(learner)frame=x.frame;
       const r=call('consider',x),p=k.trace().proof;
+      if(!r)initiative=false;
       current={before:digest(p),...r?{command:r.command}:{lack:p.lack}};
       return r;
     },
@@ -110,13 +118,14 @@ async function continueWithHistory(code,seed,budgets,at,advance){
     manifest:{source:manifest.source,fingerprint:manifest.fingerprint,policy:intact},...packet};
 }
 
-export async function rescue(code){
+export async function rescue(code,transfer){
   const {levels}=openCode(code),{budgets}=game.get(code);
   const {seed}=baseline.find(t=>t.code===code);
   const {createCommon,receipt}=await detached();
-  const first=follower(createCommon),stream=new PublicLearner(first.watcher),device=dispatcher(seed);
+  const knowledge=transfer?.acquire();
+  const first=follower(createCommon,knowledge),stream=new PublicLearner(first.watcher),device=dispatcher(seed);
   const steps=[],cost=[0],decisions=[];
-  let current,waiting=false,hand,history,opening,firstOffer;
+  let current,waiting=false,hand,history,opening,firstOffer,held;
   const eligible=()=>current.state==='NOT_FINISHED'&&!!current.availableActionIds.length&&
     cost.at(-1)<budgets[current.level-1];
   function examine(){
@@ -164,7 +173,10 @@ export async function rescue(code){
       if(choice){await advance(ordinary(choice.command));continue}
       hand={at:steps.length+1,won:current.levelsCompleted,used:cost.at(-1),
         received:digest(visible(current)),remaining:tailBudget(budgets,current.levelsCompleted,cost.at(-1))};
-      history=await continueWithHistory(code,seed,hand.remaining,current,advance);
+      held=knowledge?.release();
+      history=transfer&&steps.length?
+        await transfer.resume(await trainingPacket(intact,code),held,hand.remaining,current,advance):
+        await continueWithHistory(code,seed,hand.remaining,current,advance);
       if(waiting){stream.stop();waiting=false}
       break;
     }
@@ -173,10 +185,15 @@ export async function rescue(code){
   const row=check({code,levels,seed,view:'native',policy:rescuePolicy,
     opening,won:current.levelsCompleted,finished:current.state==='WIN',state:current.state,
     steps,cost,hash:digest(steps)});
-  const seen=first.done(),other=follower(createCommon);
+  const second=transfer?.acquire();
+  const seen=first.done(),other=follower(createCommon,second);
   const proof=await playback(row,other.watcher,'watch');
   const independent=other.done();
   assert.deepEqual(seen.events,independent.events);
+  if(knowledge){
+    assert.deepEqual(knowledge.claims(),second.claims());
+    if(held)assert.deepEqual(held,second.release());
+  }
   const n=hand?hand.at-1:steps.length;
   assert.equal(stream.counts.selected,n);
   assert.equal(history?.steps.length??0,steps.length-n);
@@ -207,6 +224,7 @@ export async function rescue(code){
   assert.equal(k.steps.length,n);
   for(const [j,t]of k.events.entries())assert.equal(seen.events[j].before,digest(t.proof));
   return {...row,proof,elapsedMs,hand,history,firstOffer,decisions,linkage:digest(receipt),counts:stream.counts,
+    ...knowledge&&{retention:{held,claims:knowledge.claims()}},
     modelSteps:n,delegated:steps.length-n,modelCredits:k.won,delegatedCredits:row.won-k.won,...seen};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)

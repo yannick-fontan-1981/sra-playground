@@ -15,7 +15,9 @@ registerHooks({load(url,context,next){
     throw Error('Unexpected dependency '+url);
   if(url.includes('/src/')){
     const path=url.split('/src/').at(-1);
-    assert(algebraSource(path)||modelSource(path,policy),path);
+    // The only additional module is an import-free value validator. It
+    // runs for both arms of the experimental transfer, never in H.
+    assert(algebraSource(path)||modelSource(path,policy)||path==='gsa/knowledge/common/role-token.mjs',path);
     modules.add(path);
   }
   return next(url,context);
@@ -26,9 +28,23 @@ const {configuration,agent}=await import('../../src/gsa/factors/agent.mjs');
 const digest=t=>createHash('sha256').update(JSON.stringify(t)).digest('hex');
 const message=async()=>(await once(process,'message'))[0];
 process.send({ready:true});
-const {examples}=await message();
+const {examples,handoff}=await message();
 const fresh=()=>agent(configuration(policy),structuredClone(examples));
 let a=fresh(),revision=0,reading,owed,board;
+if(handoff){
+  const {acceptToken}=await import('../../src/gsa/knowledge/common/role-token.mjs');
+  assert.deepEqual(Object.keys(handoff).sort(),['allow','values']);
+  assert.equal(typeof handoff.allow,'boolean');
+  assert(Array.isArray(handoff.values)&&handoff.values.length<=32);
+  const inherited=new Map();
+  for(const t of handoff.values){
+    const {pattern,base,inks}=acceptToken(t);
+    assert(!inherited.has(pattern));
+    inherited.set(pattern,{base,inks:[...inks]});
+  }
+  assert.equal(a.space.memory.landmarks.size,0);
+  if(handoff.allow)a.space.memory.landmarks=inherited;
+}
 function cut(which){
   assert(!owed);
   if(which==='retain')return;
@@ -97,7 +113,7 @@ async function decide(left){
       carried:Object.keys(a.transmitted??{}),alphabet:a.alphabet?.operators.size}};
 }
 let time=0;
-process.send({initialized:true});
+process.send({initialized:true,...handoff&&{received:a.space.memory.landmarks.size}});
 for(;;){
   const m=await message(),start=performance.now();
   let reply;
