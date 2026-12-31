@@ -19081,3 +19081,23 @@ Les quatre conditions intactes ont les mêmes gestes, empreintes physiques, inte
 Pour les trois derniers passages, suffixe `withoutnominationrelative`. On retire la proposition d'un lecteur historique tout en conservant les mêmes images d'ouverture et les mêmes droits d'action. SS09, deuxième geste, une direction remplace le clic (18, 27) sur la foi d'un projet de 46 pas. Le retour enregistré est négatif, le déroulement et les restaurations changent, aucun niveau gagné. Calcul direct aux mêmes hypothèses et voie de l'atlas identiques. Ces ablations diagnostiquent une dépendance de l'agent. Elles ne mesurent aucun transfert indépendant.
 
 Reproduction avec Node 24 sur un espace de travail isolé à la source indiquée. Pour chaque ligne, `scripts/unified/panel.mjs` puis `scripts/unified/replay.mjs` sous `<racine>/U641b-development`, etc. Les étiquettes, politiques et dix ouvertures sont fixées par `trials` et `cohort`. Depuis la version de l'examinateur incluse ici, exécuter `node scripts/unified/model-comparison.mjs <racine> intact <sortie-neuve.json.gz>` puis `omitted` dans un deuxième fichier. Contrôles par `node --test tests/unified/model-*.test.mjs`. [U641i · Intact](evidence/U641i-model.json.gz) · [U641j · Retrait](evidence/U641j-model.json.gz).
+
+### U645 · Ce qu'une sélection prouve et ce qu'elle laisse indécis
+
+Essais du lecteur isolé sur les départs de développement, source `d8a604bed`. La sonde de la passation AC avait révélé qu'une figure pouvait être contrôlée. Le lecteur doit désormais construire cet essai depuis les pixels et le menu, sans recevoir ni site ni enchaînement. L'enquête initiale vise à agir sur une condition sans récepteur. Une comparaison des partitions de couleurs avec les participants inactifs fait naître une interprétation concurrente. Une sélection distingue le maintien du contrôle actuel de son transfert à la figure. La décision est prise sur une prédiction antérieure au retour. Si aucune des deux hypothèses ne rend compte de l'observation, l'agent s'abstient.
+
+**SS10.** Le premier geste passe de la direction 2 à un clic sur (12, 45). La marque active passe de la cellule 223 à la cellule 283. L'essai écarte la lecture purement passive de 283 sous l'hypothèse de sélection. Il laisse ouverte la nature de 203, initialement comptée comme participante. La version U645 ajoute un sujet par précaution. Son nombre total de trois reste une hypothèse. En considérant les 125 combinaisons des lois de trois sujets pour six recherches, le modèle choisit deux contrastes, directions 3 et 4. Les cinq lois du sujet testé passent à trois puis à une. Une charge suit le déplacement du participant, de 282 à 283. Le calcul direct avec les mêmes hypothèses retrouve les gestes et les interprétations. En retirant `reasoning.analogy.agreement` ou `mobilization.inquiry.worst`, on retrouve les huit anciens gestes. Retirer `reasoning.revision.disprove` empêche la révision attendue. Aucun crédit dans ces conditions.
+
+**Effet de la présentation.** Sur l'original et dix transformations publiques, six premières sélections produisent un transfert du contrôle et cinq le maintien. L'ordre de lecture change la première attribution. Un contrôle symétrique des candidats reste nécessaire. Le traitement direct reproduit également les onze parcours.
+
+| Dix départs ouverts | Niveaux sur 80 | Gestes | Développements |
+|---|---:|---:|---:|
+| Origine C7h | 41 | 1 877 | 461 150 |
+| A · Reconsidérer un rôle | 41 | 1 871 | 460 322 |
+| B · Mesurer avant de chercher quand les combinaisons dépassent le budget | 38 | 1 765 | 379 780 |
+| A et B | 38 | 1 760 | 375 934 |
+| Direct à déductions égales | 38 | 1 760 | 375 934 |
+
+**Décision.** Le choix prématuré d'une enquête coûte trois niveaux sur SS08 dès le geste 26. L'interaction A × B en niveaux est nulle. La baisse de calcul accompagnée de pertes ne constitue pas une amélioration. Garder B hors pilote. Contrôler la valeur du changement de question avant de lui consacrer une action. Aucune réussite indépendante.
+
+Reproduction avec `node scripts/unified/role-formation.mjs <sortie-neuve.json.gz> opening`, puis `views` et `disclosed` avec des destinations distinctes. Rejeu systématique par `continuous-play`. `node --test tests/knowledge/atlas/role-experiment.test.mjs tests/unified/role-formation.test.mjs`. [Retraits](evidence/U645b-roles.json.gz) · [Transformations](evidence/U645c-roles.json.gz) · [Dix départs](evidence/U645d-roles.json.gz).
