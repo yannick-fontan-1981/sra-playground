@@ -12,6 +12,7 @@ import {assessOutcome,openingFor,renewal,continuationOf,canResume,pledge,
   tentative,inquiryWarrant,carryFinding,samePurpose} from './model-outcome.mjs';
 import {answerToTest} from '../knowledge/atlas/project-evidence.mjs';
 import {initialEffort} from '../knowledge/atlas/projects.mjs';
+import {compareObligations} from './compatible-projects.mjs';
 
 export const modelPolicy=Object.freeze({
   revalidate:true,diverse:true,bindInquiry:true,reserve:true,carryProof:true,actionable:true,
@@ -181,9 +182,25 @@ export class ModelAdvisor{
     const confirmed=!!(continued||inherited)&&!!viable;
     const authorized=canResume(plan,{...context,confirmed,continued,
       compareClaims:this.options.compareClaims},supported);
+    // A complete live project may have a cheaper implementation.
+    // The reader receives no competing goal, choice, price or plan.
+    // Test only the fixed suffix already generated at this point.
+    let comparison;
+    if(this.options.compareProjectsByGoal&&!this.options.silentRelay&&!admitted&&!opening&&!authorized){
+      comparison=compareObligations(plan,r,{
+        incumbent:this.incumbent,assessment:supported,busy:context.busy,verified,retained,
+        menu:this.pending.menu,remaining:this.pending.remaining,allowance:this.last.edges
+      },{requirePrefix:!this.options.allowFresh,matchOnly:this.options.matchOnly,
+        requireConsensus:this.options.consensusOnly});
+      if(comparison?.cost){
+        this.channel.reader.debit(comparison.cost);
+        this.count();
+      }
+    }
+    const competing=!!comparison?.prefer&&!this.options.retainIncumbent;
     // A strict relay may not displace even a low-utility incumbent.
     const eligible=this.options.silentRelay?!plan&&!context.busy&&admitted:
-      admitted||opening||authorized;
+      admitted||opening||authorized||competing;
     this.sponsored=authorized||eligible&&!!viable;
     const same=agrees(this.incumbent,r.command);
     if(this.options.recordModel){
@@ -192,7 +209,7 @@ export class ModelAdvisor{
         'transactionProof','calculation'].filter(k=>plan?.[k]);
       this.record={incumbent:this.incumbent,proposed:r.command,eligible,admitted,opening,verified,same,
         busy:!!context.busy,exhausted:context.exhausted,route:plan?.route?.length??0,guards,
-        sequence:sequenceSupport(plan),owner:plan?.relation,
+        sequence:sequenceSupport(plan),owner:plan?.relation,...(comparison&&{comparison}),
         confirmed,authorized,renewed:!!retained,advice:renew.advice,
         ...(this.options.groundInquiry&&inquiry&&{inquiry}),
         surface,continued:!!continued,finding:inherited?this.finding.basis:undefined,
@@ -209,6 +226,7 @@ export class ModelAdvisor{
       continuing:p.continuing,verified:!!verified,complete:this.ready,
       obligation:p.project.obligation,review:review.reason,gap:p.gap?.kind,
       ...(opening&&!admitted&&{origin:supported}),
+      ...(competing&&{comparison}),
       ...(authorized&&continued&&{fulfilledPrefix:true}),
       ...(authorized&&inherited&&{finding:this.finding.basis}),
       ...(conditional&&{question:conditional.checks}),

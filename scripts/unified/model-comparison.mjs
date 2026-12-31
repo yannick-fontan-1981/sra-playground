@@ -10,6 +10,11 @@ import {cohort,pairing} from './coupling-comparison.mjs';
 import {modelCounts} from '../../src/gsa/factors/model-advisor.mjs';
 
 export const trials={
+  alternatives:{
+    U676b:'modelregionrecorded',U676c:'modelalignedrecorded',U676d:'modelalignedcost',
+    U676e:'modelalignedmatched',U676f:'modelalignedfresh',U676g:'modelalignedfirst',
+    U676h:'modelalignedmatchedfresh',U676i:'modelaligned',U676j:'modelalignedcomputed'
+  },
   linkage:{
     U671b:'modelmeanswithoutnominationrelative',
     U671c:'modelboundwithoutnominationrelative',
