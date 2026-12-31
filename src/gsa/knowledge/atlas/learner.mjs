@@ -13,7 +13,8 @@ import { parseWorld, profiles, purposes, discrepancy } from './habitat.mjs';
 import {readComposite} from './joint-effects.mjs';
 import {chooseQuestion,bindReading,updateBinding} from './project-relevance.mjs';
 import { sharedPremises } from './project-premises.mjs';
-import { selectionQuestion, prepareSelection, reviseSelection, bindings, actionableBinding, motionSensor } from './role-experiment.mjs';
+import { selectionQuestion, prepareSelection, reviseSelection, bindings, actionableBinding, motionSensor,
+  transferTrial,reviewTransfer,dependencyTest,readDependencies } from './role-experiment.mjs';
 import { realizeTransfer } from './effect-access.mjs';
 import { initialEffort, stateKey, candidates, compose, unresolved, diversify, experiment } from './projects.mjs';
 import { terms, phased } from './turnstile.mjs';
@@ -129,6 +130,9 @@ const booleanOptions = [
   'reviseSupply',
   'spanInquiry',
   'bridgeNeed',
+  'reviseControl',
+  'unclaimedControl',
+  'reviewGates',
   'anyBank',
   'fullBank',
   'priceBank',
@@ -210,6 +214,9 @@ export function createLearner(options = {}) {
   if (!settings.composeAccess && (settings.noExchange || settings.noRecovery || settings.noPreparatoryTest))
     throw Error('Missing access composition');
   if (settings.examineBindings && !settings.exploreRoles) throw Error('Reclassification needs an alternative');
+  if(settings.reviewGates&&!settings.examineBindings)throw Error('Missing role comparison');
+  if(settings.unclaimedControl&&!settings.reviseControl)throw Error('Missing transfer test');
+  if(settings.reviseControl&&!settings.examineBindings)throw Error('Missing role membership');
   if (settings.priceRevision && !settings.exploreRoles) throw Error('A price requires a rival');
   if((settings.underReach||settings.overReach)&&(!settings.guessExtent||settings.underReach&&settings.overReach))
     throw Error('Missing unique trial radius');
@@ -553,6 +560,8 @@ export function createLearner(options = {}) {
     const { preview, terminal } = expected;
     if (settings.groundInquiry && plan.intent === 'expose')
       plan.obstruction = reasonToTest(plan, focus, open);
+    const selection=settings.reviseControl&&op<0&&remaining>1&&
+      transferTrial(m,roleCells??m.g.cells,op,goal,plan,ledger,testedRoles,budget,limit,settings.unclaimedControl);
     const inquiryKind = plan.intent === 'contrast' ? 'dedicated' : preview.shared ? 'none' : 'on-path';
     const proof = {
       at: turn,
@@ -581,6 +590,7 @@ export function createLearner(options = {}) {
       continuing,
       project: {
         intent: plan.intent,
+        ...(selection&&{control:selection}),
         length: plan.path.length,
         assumptions: plan.assumptions,
         ...(plan.coverage && { coverage: plan.coverage }),
@@ -615,7 +625,9 @@ export function createLearner(options = {}) {
         goal: focus
       };
     if (settings.exportEvidence) proof.evidence = currentEvidence(m, turn, expected, plan, focus, open);
-    suggestion = { op, expected, open };
+    const depends=dependencyTest(m,f);
+    if(depends)proof.project.dependencyTest=depends;
+    suggestion = { op, expected, open, selection, depends };
     return { command: commandOf(m.g, m.state, op), terminal, proof };
   }
   function consider(input) {
@@ -690,6 +702,8 @@ export function createLearner(options = {}) {
           pending.probe=bindReading(group,m.state,op,contrast);
         }
         pending.aligned = op === suggestion?.op;
+        if(pending.aligned&&suggestion.selection)pending.control=suggestion.selection;
+        if(pending.aligned&&suggestion.depends)pending.depends=suggestion.depends;
         if(settings.carrySupply){
           const step=pending.aligned&&plan?.phases?.supply;
           extension=step?.impasse&&!(step.bank&&settings.forgetBank)?
@@ -753,7 +767,7 @@ export function createLearner(options = {}) {
     const current = read(frame);
     if (pending.selection) {
       const result = measured('sensors', () =>
-        reviseSelection(m, pending.selection, current, image.rows, ledger));
+        reviseSelection(m, pending.selection, current, image.rows, ledger, settings.reviewGates?imageMenu:undefined));
       if (!result) {
         renew();
         image = current;
@@ -815,7 +829,17 @@ export function createLearner(options = {}) {
     if(sealed&&pending.range)sealed.add(pending.range.who.index);
     const masking=sealed?.has(observation.state.turn);
     const received=masking?{...observation,outline:undefined}:observation;
+    const dependent=readDependencies(m,pending.depends,received);
+    const transfer=pending.control&&reviewTransfer(m,pending.control,received,ledger);
     const result = absorb(m, expected, received, ledger, memory, settings.fixedDynamics);
+    if(dependent)result.dependencies=dependent;
+    if(transfer){
+      result.control=transfer.event;
+      if(transfer.next){
+        testedRoles.add(pending.control.site);
+        undecided=transfer.next;
+      }
+    }
     if(pending.range)result.extent=evaluateRange(m,result,pending.range,received,settings);
     if(masking)result.blindExtent=true;
     if(measuredRole){

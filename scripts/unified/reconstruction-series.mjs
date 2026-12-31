@@ -10,6 +10,12 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  control:{
+    prior:'U658',reference:'banking',primary:'rebound',direct:'directRebound',
+    paired:['reassign','leftAsIs'],
+    special:'control',series:['banking','rebound','directRebound','reassign','leftAsIs',
+      'unlinkedMarks','noAnalogy']
+  },
   consume:{
     prior:'U657',reference:'retained',primary:'banking',direct:'directBanking',
     general:['retained','banking','directBanking','consume'],paired:['consume','saturateOnce'],
@@ -55,8 +61,10 @@ async function actualObservations(w,a,sequence){
   const samples=[];
   for(const [i,d] of row.decisions.entries()){
     const p=d.before.candidate.proof,t=d.replyA;
-    if(t.prior===t.left&&!t.revision&&!t.revised&&!t.revealed&&!t.scope&&!d.credit&&!t.extent&&!t.blindExtent)continue;
+    if(t.prior===t.left&&!t.revision&&!t.revised&&!t.revealed&&!t.scope&&!d.credit&&!t.extent&&!t.blindExtent&&!t.dependencies&&!t.control)continue;
     const prior={state:i?sequence[i-1].after:row.opening,forecast:p.evidence?.alternatives,
+      ...(p.project.control&&{control:p.project.control}),
+      ...(p.project.dependencyTest&&{dependencyTest:p.project.dependencyTest}),
       proposed:d.before.candidate.command,turn:p.at,role:p.role,laws:p.laws,plan:p.project.intent};
     const {calculations,cost,accessReview,...result}=t;
     samples.push({i:i+1,prior,seal:digest(prior),result});

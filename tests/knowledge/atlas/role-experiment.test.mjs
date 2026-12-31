@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {rivals, selectionQuestion, chooseInterpretation} from '../../../src/gsa/knowledge/atlas/role-experiment.mjs';
+import {rivals, selectionQuestion, chooseInterpretation, transferTrial, reviewTransfer,
+  dependencyTest, readDependencies} from '../../../src/gsa/knowledge/atlas/role-experiment.mjs';
 import {compileAtlas} from '../../../src/gsa/knowledge/atlas/catalogue.mjs';
 import {account} from '../../../src/gsa/knowledge/atlas/consult.mjs';
 import {directAccount} from '../../../src/gsa/knowledge/atlas/direct.mjs';
@@ -70,4 +71,49 @@ test('A transfer confirms the selected subject and leaves the membership of its 
   assert.deepEqual(chooseInterpretation(second,1,q).excluded,[1]);
   assert(!bindings(m,cells,current,q,new Set([1,2]),capacity(),32));
   assert(!bindings(m,cells,current,q,new Set([2]),capacity(),q.cost.branches+1));
+});
+
+const trialScene={...model,g:{...model.g,conditions:[],sites:[],gates:[]}};
+const trial=(ledger=account(view),allow=true,budget=capacity(),seen=new Set())=>
+  transferTrial(trialScene,cells.slice(0,3),-2,{missing:[8]},plan,ledger,seen,budget,32,allow);
+
+test('A planned hand-off provides a measurement before expanding to unassigned signs',()=>{
+  const budget=capacity();
+  const t=trial(account(view),true,budget);
+  assert.deepEqual(t,trial(directAccount({limit:32})));
+  assert.deepEqual(t.members.map(x=>x.site),[2,1]);
+  assert.deepEqual(budget,{probes:2,tests:1,edges:4});
+  assert.equal(t.site,1);
+  const measured=state=>reviewTransfer(model,t,{state},account(view));
+  const no=measured(model.state),yes=measured({...model.state,turn:1});
+  assert.deepEqual(no.next.options,[0,1]);
+  assert.equal(no.event.contradicted,true);
+  assert.equal(yes.event.contradicted,false);
+  assert.equal(yes.next,undefined);
+  assert.equal(measured({...model.state,crates:[3]}),undefined);
+  assert.equal(measured({...model.state,turn:1,agents:[1,2]}),undefined);
+  assert.equal(measured(undefined),undefined);
+  assert.equal(trial(account(view),false),undefined);
+  assert.equal(trial(account(view),true,capacity(),new Set([1])),undefined);
+  assert.equal(trial(account(view),true,{edges:1,tests:30}),undefined);
+  assert.equal(trial(account(view,{withdraw:['reasoning.analogy.agreement']})),undefined);
+});
+
+test('Receiver readings require independent visibility after a held condition changes',()=>{
+  const gate={i:5,key:7,reversed:false,condition:{plates:[3],op:'all'}};
+  const m={...model,g:{floor:8,barrier:{5:gate}},rebound:{site:3,targets:[5]}};
+  const on={...m.state,crates:[3]};
+  const forecast={indices:[0,1],projections:[{state:m.state},{state:on}]};
+  const tests=dependencyTest(m,forecast);
+  assert.deepEqual(tests[0].options,[{active:0,open:false},{active:1,open:true}]);
+  assert.equal(dependencyTest(m,{...forecast,indices:[0]}),undefined);
+  const check=(state,cell)=>readDependencies(m,tests,{state,map:{cells:{5:cell}}})[0].status;
+  const visible={center:8,corner:7};
+  assert.equal(check(on,visible),'consistent');
+  assert.equal(check(on,{center:2,corner:7}),'contradicted');
+  assert.equal(check(on,{...visible,corner:1}),'unmeasured');
+  assert.equal(check(on,undefined),'unmeasured');
+  assert.equal(check({...on,agents:[5,1]},visible),'unmeasured');
+  assert.equal(check({...on,covered:[5]},visible),'unmeasured');
+  assert.equal(check(model.state,{center:2,corner:7}),'unchanged');
 });

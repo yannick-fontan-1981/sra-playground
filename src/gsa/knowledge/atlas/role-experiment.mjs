@@ -1,10 +1,10 @@
 // A planned experiment may depend on an unverified classification.
 // Derive the rival from inactive bodies in this view. A similarity of
 // pixels only warrants a test, never a new body by itself.
-import { RoleDynamics, codeOf } from '../../factors/role-dynamics.mjs';
+import { RoleDynamics, codeOf, registration } from '../../factors/role-dynamics.mjs';
 import { reasoning } from './function-relations.mjs';
 import { compositeReading } from './joint-effects.mjs';
-import { copy, identify, indexWorld } from '../../factors/processes.mjs';
+import { closed, copy, held, identify, indexWorld, visibleCondition } from '../../factors/processes.mjs';
 
 function pattern(t) {
   if (!t?.lines?.length || t.tip || !t.source || t.center === t.rim) return;
@@ -122,7 +122,42 @@ export function chooseInterpretation(role, observed, ledger) {
   return {active:live[0],left:live.length,excluded:role.options.filter((_,i)=>disproved[i]!==-1)};
 }
 
-export function reviseSelection(m, pending, image, prior, ledger) {
+// Re-evaluate a relation suppressed by the former role assignment.
+// This is a conjecture about access, not a measured remote effect.
+// Use the same sensor once on the current image. Do not reindex an
+// actor, a landmark, or a moving object in order to obtain a link.
+function reassess(m, released, image, menu, cells) {
+  if (!menu || released.length!==1 || !cells) return;
+  const {g, state:s}=m, site=released[0], signal=cells[site]?.center;
+  if (signal==null || g.tones.includes(signal)) return;
+  const k=registration(image,menu,undefined,{tones:g.tones,signal,goal:g.goal,cargo:g.ink});
+  if (!k || k.w!==g.w || k.h!==g.h || k.floor!==g.floor ||
+      k.cells.some((cell,i)=>cell.source?.[0]!==g.cells[i]?.source?.[0] ||
+        cell.source?.[1]!==g.cells[i]?.source?.[1])) return;
+  const link=k.conditions.find(c=>c.plates.includes(site)&&c.linked.length);
+  if (!link || k.tones.length!==g.tones.length || new Set(g.tones).size!==k.tones.length ||
+      g.tones.some((tone,j)=>k.base.agents[k.tones.indexOf(tone)]!==s.agents[j]) ||
+      k.tones[k.base.turn]!==g.tones[s.turn]) return;
+  const same=(a=[],b=[])=>a.length===b.length&&a.every(x=>b.includes(x));
+  if (!same(g.sites,k.sites) || ['crates','bridges','threats','mirrors','covered'].some(key=>!same(s[key],k.base[key]))) return;
+  if (g.conditions.some(c=>c.linked.length&&!k.conditions.some(d=>
+      same(c.plates,d.plates)&&same(c.linked.map(t=>t.i),d.linked.map(t=>t.i))))) return;
+  k.tones=g.tones.slice();
+  k.base=copy(s);
+  if(g.areas)k.areas=new Map(g.areas);
+  if(g.outlines)k.outlines=new Map(g.outlines);
+  const revised=new RoleDynamics(k,{separate:true,calibrate:true});
+  revised.surface=m.surface;
+  for (const [j,row] of revised.candidates.entries()) {
+    const prior=new Set(m.live[j].map(codeOf)), keep=row.filter(x=>prior.has(codeOf(x)));
+    if(!keep.length)return;
+    revised.live[j]=keep;
+  }
+  revised.rebound={site,signal,targets:link.linked.map(t=>t.i),status:'conjectured'};
+  return {model:revised,evidence:revised.rebound};
+}
+
+export function reviseSelection(m, pending, image, prior, ledger, menu) {
   const {alternate,role,stay,select}=pending;
   const old=m.read(image,prior), added=alternate===m?old:alternate.read(image,prior);
   const moved=added && identify(added.state)===select;
@@ -137,10 +172,12 @@ export function reviseSelection(m, pending, image, prior, ledger) {
   const details=model.receive(undefined,reading);
   const assignment=role.members && membership(model,role,finding);
   const swapped=assignment?.released.length>0;
+  const review=swapped && menu && reassess(assignment.model,assignment.released,image,menu,reading.map?.cells);
   const status=swapped?'reassigned':changed?(role.original?'selected':'reclassified'):'retained';
-  return {model:assignment?.model??model,cells:reading.map?.cells,next:assignment?.next,
+  return {model:review?.model??assignment?.model??model,cells:reading.map?.cells,next:assignment?.next,
     bound:assignment?.bound,receipt:{
     aligned:true,explained:true,status,
+    ...(review?{relation:review.evidence}:{}),
     prior:role.options.length,left:finding.left,active:finding.active,
     excluded:finding.excluded,scope:!!details.scope,revised:swapped||(changed&&!role.original)||!!details.revised,
     ...(swapped?{revision:{kind:'reassignment',released:assignment.released,bound:assignment.bound}}:
@@ -336,4 +373,81 @@ function reconsiderMotion(original,role,cells,worlds,ledger,budget,settings){
   if(!cover.chosen)return {...original,reconstruction};
   return {...original,id:'joint',reconstruction,readings:cover.readings,
     fields:cover.chosen.map(i=>fields[i])};
+}
+
+// A control selection required by a plan is also a membership test.
+// Predict the two visible outcomes before issuing it. No alternative
+// role is promoted merely because the predicted hand-off failed.
+export function transferTrial(m,cells,op,goal,plan,q,tried,budget,limit,includeUnclassified=false){
+  if(!Number.isInteger(op)||op>=0||!goal?.missing?.length||!plan?.path.length||
+     budget.tests<1||budget.edges<2||q.cost.branches+4>limit)return;
+  const {state:s,g}=m;
+  const site=s.agents[-op-1],from=s.agents[s.turn];
+  if(site==null||site===from||tried.has(site))return;
+  const unbound=g.conditions.flatMap((c,i)=>c.linked.length?[]:[{i,from:false,sites:c.plates,receivers:[]}]);
+  if(includeUnclassified&&cells){
+    const unavailable=new Set(g.conditions.flatMap(c=>c.plates).concat(g.sites,g.gates.map(t=>t.i)));
+    // Candidates can be absent from both the current team and the
+    // conditions. Only the subsequent analogy can propose a match.
+    for(const [i,t] of cells.entries())if(!unavailable.has(i)&&!t.flat)
+      unbound.push({i:-1,from:false,sites:[i],receivers:[]});
+  }
+  const candidates=rivals(m,cells,unbound,q,tried).filter(t=>t.similar===site);
+  const group=alternativesFor(candidates,goal,plan);
+  if(!group||budget.tests<group.options.length)return;
+  const i=group.members.findIndex(t=>t.site===site);
+  if(i<0)return;
+  budget.tests-=group.options.length;
+  budget.edges-=2;
+  return {...group,site,from,original:true,readings:group.options.map(k=>(k&(1<<i))?site:from)};
+}
+
+export function reviewTransfer(m,trial,observation,q){
+  if(!trial||!observation?.state||trial.from!==m.state.agents[m.state.turn])return;
+  const site=observation.state.agents[observation.state.turn];
+  const index=m.state.agents.indexOf(trial.site);
+  if(index<0||![trial.from,trial.site].includes(site))return;
+  const expected=site===trial.site?{...m.state,turn:index}:m.state;
+  if(identify(observation.state)!==identify(expected))return;
+  const finding=chooseInterpretation(trial,site,q);
+  if(!finding)return;
+  const {members,missing,alternative}=trial;
+  const options=trial.options.filter(k=>!finding.excluded.includes(k));
+  const changed=site!==trial.site;
+  return {event:{site:trial.site,measured:site,contradicted:changed,options},
+    next:changed&&options.length>1?{members,missing,alternative,options}:undefined};
+}
+
+// A local refutation may have changed a remote access prediction.
+// State any contrast before the gesture. Never infer an open passage
+// from the mere presence of a body on a prospective trigger.
+export function dependencyTest(m, forecast) {
+  const link=m.rebound;
+  if (!link) return;
+  const tests=[];
+  for(const i of link.targets){
+    const gate=m.g.barrier[i];
+    if(!gate?.condition || gate.layered || gate.dir || !gate.condition.plates.includes(link.site))continue;
+    const before=!closed(m.state,gate);
+    const options=forecast.indices.map(j=>{
+      const state=forecast.projections[j].state;
+      return {active:held(state,gate.condition),open:!closed(state,gate)};
+    });
+    if(options.some(t=>t.open!==before))tests.push({site:link.site,receiver:i,before,options});
+  }
+  if(tests.length)return tests;
+}
+export function readDependencies(m,tests,received) {
+  if(!tests)return;
+  return tests.map(({site,receiver,before,options})=>{
+    const s=received.state,gate=m.g.barrier[receiver],t=received.map?.cells?.[receiver];
+    const active=held(s,gate.condition);
+    const expected=new Set(options.filter(x=>x.active===active).map(x=>x.open));
+    const open=!t||t.corner!==gate.key||s.covered?.includes(receiver)?null:
+      (visibleCondition(m.g,s,received.map,gate)??null);
+    const status=open==null?'unmeasured':!expected.size?'unanticipated':
+      expected.size!==1?'ambiguous':!expected.has(open)?'contradicted':
+      before===open?'unchanged':'consistent';
+    return {site,receiver,active,open,status};
+  });
 }
