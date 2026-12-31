@@ -21170,3 +21170,9 @@ Gel sur les 48 conditions déjà exposées. Factoriel complet de trois opératio
 ### U740b · Référence stricte et écart au spécialiste
 
 [Analyse](U740-continuations.md), gel `7927e81c3`. K à 31/48 contre U739 à 22/48. Neuf gains, zéro perte. Trois épisodes exigent les trois économies. Sans mémoire 20, mélangée 24, génération large 26, direct 31. U690e et son contrôle simple à 32. Trois choix opposés sans arbitrage public et une véritable occasion de construire une meilleure suite commune. Garder toutes ces références distinctes dans l'axe filiation et apprentissage continu.
+
+### U741a · Filiation, spécialisation et apprentissage continu
+
+L'[avenant F0 à F7](GSA-filiation-specialisation-apprentissage-continu.md) complète le [mandat P1 à P7](GSA-unification-modelisation-raisonnement-decision.md). Les textes originaux restent inchangés. Copie de 41 557 octets, SHA256 `EF0E138128AFD8E80A4FA68353747A9308C4CBCE6913C8401495686D1BEED4C4`. La filiation est un axe transversal du même cycle. Les 900 formes, les spécialistes, les gels et les droits du pilote historique sont conservés.
+
+[Inventaire et versions](U727-cloture.md), [transmission après crédit](U732-transmission.md), [appuis](U734-conversion.md), [placement](U738-reprise.md), [contrôle de la réserve](U739-reserve.md), [réutilisation](U740-continuations.md) et [spécialiste U690e](evidence/U690e-protection.json.gz) sont les points de départ. Les essais de filiation commencent par la mobilisation d'une protection depuis une demande du modèle sur ces mêmes 48 cas. Garder à part K strict, les contrôles simples et le calcul direct. Les admissions longitudinales seront limitées à C après gel des codes, données de départ et conditions. Ni passage entre jeux natifs hors protocole, ni nouvelle inspection du jury, ni activation par défaut.
