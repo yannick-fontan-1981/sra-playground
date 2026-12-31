@@ -20294,3 +20294,27 @@ Réutiliser les générateurs de symétrie et le coût de description de `regula
 | Transitions | 25 208 741 | 25 208 759 | 25 123 583 |
 
 La politique qui autorise un projet dès l’ouverture réalise déjà les 28 gestes d’économie. L’enrichissement de U680z réduit encore les développements de 12 184 et les transitions de 85 176 mais ne change aucun geste. CPU cumulés 2 765,18 s et 3 048,99 s sous charges variables. L’écart entre le travail de recherche et le coût réel interdit de conclure à un gain de vitesse. Le manque de lecture persiste sur 49,44 % des observations du lecteur. Il ne s’agit pas d’un pourcentage d’échecs imputables à la perception. Les prochaines qualifications attendront une influence utile et une épreuve indépendante du mécanisme. Témoin inchangé.
+
+### U692b–c · De la correspondance à un but modifiable sur deux univers de développement
+
+[Gel U692a](https://github.com/yannick-fontan-1981/sra-playground/commit/abc86f1ba20c244e7ee315af7535b014d653e288) · [Passages imposés](evidence/U692b-fields.json.gz) · [Départs libres](evidence/U692c-fields.json.gz) · [Vérification](../../tests/unified/field-examiner.test.mjs). Onze variantes sur les 30 univers B, 190 niveaux. Deux jeux sont entièrement résolus depuis la première image par le nouveau lecteur seul. Aucune solution n’est transmise au lecteur. **Ces jeux étaient déjà résolus par le pilote intact et ils ont orienté le développement. Le gain indépendant reste nul.**
+
+**Observation des tiers.** Sur les 2 913 commandes du témoin, dont trois annulations, 150 offres, 95 accords, 137 prévisions sur le geste effectivement émis et 125 retours mesurables. À chaque retour mesurable, la prévision locale survit. 42 concernent un autre clic que celui proposé. Les 12 crédits ne servent pas à confirmer l’image terminale. Sur la première image de SYME, le lecteur propose (37,5). Le pilote clique en (13,23). Le lecteur avait prévu avant retour que le site 28 pourrait prendre la valeur 9. C’est le seul site qui change. Il écarte un effet global, un effet sur les cases de même apparence et l’absence de changement. La commande suivante peut être prédite avec une seule hypothèse. Le temps médian de l’observateur est de 0,067 ms, p95 0,64 ms et maximum 19,28 ms sur les commandes ordinaires, scellement inclus. Maximum de 23 branches.
+
+**Fausse occasion.** Les 13 autres propositions se trouvent toutes au dernier niveau de FT09 dans la trajectoire imposée. Les clics du pilote ne touchent pas le champ supposé. Aucune mesure, aucun accord, aucune preuve d’utilité. Le lecteur autonome ne franchit pas le premier écran de cet univers. Aucun essai libre commencé directement au dernier niveau.
+
+| Départs libres depuis la première image | Jeux /30 | Niveaux /190 | Gestes |
+|---|---:|---:|---:|
+| Nouveau lecteur | 2 | 12 | 137 |
+| Calcul local équivalent, hypothèses figées ou seul effet local (chacun) | 2 | 12 | 137 |
+| Couleur la plus rare | 0 | 3 | 29 |
+| Sans translations | 1 | 6 | 78 |
+| Sans symétries | 1 | 6 | 59 |
+| Sans composition de symétries | 1 | 9 | 95 |
+| Sans occultation | 1 | 6 | 59 |
+| Sans induction du mode | 0 | 0 | 0 |
+| Sans lecture des contradictions | 0 | 0 | 2 |
+
+**Interprétation.** DNOI 6/6 en 3, 6, 8, 12, 18 et 12 gestes. SYME 6/6 en 9, 12, 15, 8, 14 et 20 gestes. Les trois derniers niveaux de SYME demandent la composition dans le répertoire testé. 870 commandes rejouées entre les onze bras. L’absence du test des contradictions bloque le contrat de continuation. Figer le domaine de lois ou ne garder que la loi locale reproduit chaque geste. Le retrait du contrôle ne démontre donc aucun bénéfice de l’apprentissage des lois. Le témoignage favorable concerne la construction et l’utilisation d’une correspondance, opération déjà disponible dans les facteurs historiques et jusque-là non mobilisée par le lecteur U686.
+
+Coût cumulé des passages libres du lecteur 1,564 s CPU contre 1,389 s au direct. P95 des décisions sur DNOI et SYME 11,60 et 8,44 ms, incluant la perception et l’analyse. Le lecteur de U687c complétait deux niveaux de SS02 et aucun des deux jeux ci-dessus. Pris isolément le nouveau lecteur perd ces deux niveaux. Vérifier la coexistence avant de compter le résultat d’une combinaison. Aucun changement du pilote autonome livré.
