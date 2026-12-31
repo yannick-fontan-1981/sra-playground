@@ -18,6 +18,7 @@ import { realizeTransfer } from './effect-access.mjs';
 import { initialEffort, stateKey, candidates, compose, unresolved, diversify, experiment } from './projects.mjs';
 import { terms, phased } from './turnstile.mjs';
 import { anticipate, absorb } from './learning.mjs';
+import {evaluateRange} from './reach-witness.mjs';
 import { finance, inquiry, frontier } from './opportunities.mjs';
 import { supplyAccess } from './supply-access.mjs';
 import { enableApproach, inaccessible } from './motion-supply.mjs';
@@ -126,6 +127,13 @@ const booleanOptions = [
   'finishSupply',
   'coupledSupply',
   'reviseSupply',
+  'reviseScope',
+  'tryUnseen',
+  'maskExtent',
+  'rejectExtent',
+  'guessExtent',
+  'underReach',
+  'overReach',
   'plainSupply',
   'allocationFree',
   'permanent',
@@ -192,9 +200,13 @@ export function createLearner(options = {}) {
     throw Error('Missing access composition');
   if (settings.examineBindings && !settings.exploreRoles) throw Error('Reclassification needs an alternative');
   if (settings.priceRevision && !settings.exploreRoles) throw Error('A price requires a rival');
+  if((settings.underReach||settings.overReach)&&(!settings.guessExtent||settings.underReach&&settings.overReach))
+    throw Error('Missing unique trial radius');
+  if((settings.tryUnseen||settings.maskExtent||settings.rejectExtent||settings.guessExtent)&&!settings.reviseScope)
+    throw Error('Missing reach test');
   if(settings.finishSupply&&!settings.supplyStage)throw Error('Missing intermediate goals');
   if(settings.plainSupply&&!settings.allocationFree)throw Error('Missing preimage for role assignment');
-  if ((settings.supplyStage||settings.coupledSupply||settings.reviseSupply||settings.allocationFree||settings.permanent||settings.priceSupply)&&!settings.supplyAccess)
+  if ((settings.supplyStage||settings.coupledSupply||settings.reviseSupply||settings.reviseScope||settings.allocationFree||settings.permanent||settings.priceSupply)&&!settings.supplyAccess)
     throw Error('Missing projected access');
   if (settings.warrant&&!settings.fromDefect)throw Error('Missing source of information need');
   if (settings.fromDefect&&!settings.inferNeed)throw Error('Missing origin of need');
@@ -226,7 +238,7 @@ export function createLearner(options = {}) {
     throw Error('The direct control has no atlas withdrawals');
   account(atlas, config); // validate the removals before the first observation
   let imageMenu, m, frameSeen, image, trail, goal, plan, ledger, pending, suggestion, clock, reason;
-  let memory, seen, refuted, learned, resume, budget, turn;
+  let memory, seen, refuted, learned, resume, budget, turn, inspected, sealed;
   const effects = [];
   let memo, layer, roleCells, testedRoles, undecided, acquired, deferred;
   let reviewGroup,tracking,choiceReport,contrast;
@@ -238,6 +250,8 @@ export function createLearner(options = {}) {
     imageMenu = m = layer = frameSeen = image = plan = goal = undefined;
     memo = settings.carryProof ? {} : undefined;
     memory = new Set();
+    if(settings.reviseScope)inspected=new Set();
+    if(settings.maskExtent)sealed=new Set();
     seen = new Map();
     refuted = new Map();
     learned = resume = false;
@@ -322,6 +336,7 @@ export function createLearner(options = {}) {
     profile = profiles(atlas, m, menu, without);
     if (!m) return abstain('unrecognized-scene');
     if (!profile.positioned) return abstain('missing-frame-of-reference');
+    if(inspected)inspected.add(m.state.turn);
     const { focus, hypotheses } = purposes(m, ledger, turn, refuted);
     if (!focus) return abstain('no-supported-goal');
     if (focus.role !== goal?.role) plan = undefined;
@@ -469,7 +484,7 @@ export function createLearner(options = {}) {
           const build=impasse=>{
             if(ledger.cost.branches+8>limit)return;
             const record={at:turn,observation:diagnostics.length,impasse};
-            const project=supplyAccess(m,focus,remaining,menu,avoid,budget,ledger,settings,record);
+            const project=supplyAccess(m,focus,remaining,menu,avoid,budget,ledger,settings,record,inspected);
             if(record.cuts&&!settings.reportEffort)effects.push(record);
             return project;
           };
@@ -648,6 +663,7 @@ export function createLearner(options = {}) {
           pending.probe=bindReading(group,m.state,op,contrast);
         }
         pending.aligned = op === suggestion?.op;
+        if(pending.aligned&&settings.reviseScope)pending.range=plan?.phases?.supply?.question;
         const open = suggestion?.open ?? unresolved(m, memory, profiles(atlas, m, imageMenu, without));
         const expected = (pending.expected = pending.aligned
           ? suggestion.expected
@@ -764,7 +780,12 @@ export function createLearner(options = {}) {
     const reading=pending.probe?.fields?
       readComposite(pending.probe.fields,position,observation.map?.cells):position;
     const measuredRole=pending.probe&&updateBinding(pending.probe,reading);
-    const result = absorb(m, expected, observation, ledger, memory, settings.fixedDynamics);
+    if(sealed&&pending.range)sealed.add(pending.range.who.index);
+    const masking=sealed?.has(observation.state.turn);
+    const received=masking?{...observation,outline:undefined}:observation;
+    const result = absorb(m, expected, received, ledger, memory, settings.fixedDynamics);
+    if(pending.range)result.extent=evaluateRange(m,result,pending.range,received,settings);
+    if(masking)result.blindExtent=true;
     if(measuredRole){
       result.observation=measuredRole.event;
       if(measuredRole.event.status!=='unmeasured'){

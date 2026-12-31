@@ -7,6 +7,7 @@ import {reach} from '../../factors/travel-space.mjs';
 import {possiblePlan} from '../../factors/possible-plan.mjs';
 import {reasoning} from './function-relations.mjs';
 import {traceSupply,delegate} from './motion-supply.mjs';
+import {scopeQuestion} from './reach-witness.mjs';
 
 const dirs=[1,2,3,4];
 const distinct=xs=>[...new Set(xs)];
@@ -154,7 +155,7 @@ function attempt(m,live,needed,remaining,menu,avoid,budget,options){
   return r;
 }
 
-export function supplyAccess(m,goal,remaining,menu,avoid,budget,q,options,record){
+export function supplyAccess(m,goal,remaining,menu,avoid,budget,q,options,record,inspected){
   if(goal.role!=='agents'||!budget.probes||!budget.walks||!budget.tests||!remaining)return;
   const {g,state:s}=m;
   const tasks=accessRequirements(m,budget);
@@ -164,6 +165,15 @@ export function supplyAccess(m,goal,remaining,menu,avoid,budget,q,options,record
   record.cuts=tasks.map(({boundary,...r})=>r);
   const missing=pending(s,tasks,options);
   if(!missing.length){record.status='paid';return}
+  if(options.reviseScope){
+    const review=scopeQuestion(m,missing,inspected,menu,remaining,avoid,budget,q,
+      ()=>partitions(g,s,new Set(),budget),options);
+    if(review){
+      record.question=review;
+      record.status='test';
+      return {intent:'contrast',path:[-1-review.who.index],uncertain:true,phases:{supply:record}};
+    }
+  }
   if(sites.length>s.crates.length){record.status='short';return}
   if(sites.length>8){record.status='limited';return}
   const brain=reasoning(q,options);

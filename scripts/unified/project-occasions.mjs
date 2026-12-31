@@ -31,7 +31,16 @@ const staged={...supply,supplyStage:true};
 const terminal={...staged,finishSupply:true};
 const actors={...terminal,reviseSupply:true};
 const assigned={...actors,allocationFree:false};
+const extent={...actors,reviseScope:true};
+const mute={...extent,maskExtent:true};
+const conjecture={...mute,guessExtent:true};
 export const policies={
+  extent,directExtent:{...extent,direct:true},
+  switchOnly:{...extent,tryUnseen:true},switchMute:{...mute,tryUnseen:true},mute,
+  withhold:{...extent,rejectExtent:true},
+  conjecture,directConjecture:{...conjecture,direct:true},
+  smaller:{...conjecture,underReach:true},larger:{...conjecture,overReach:true},
+  immediateExtent:{...extent,reviseSupply:false},
   actors,directActors:{...actors,direct:true},terminal,staged,assigned,
   multiple:{...terminal,coupledSupply:true},
   unpriced:{...assigned,priceSupply:true,withdraw:['reasoning.constraints.matchingCosts']},
@@ -127,7 +136,7 @@ function compact(row,r){
     tokens.push(digest([{...b,candidate:{...b.candidate,proof:bare(p)}},t]));
     for(const q of [...p.calculations??[],...t.calculations??[]])
       for(const k of q.used??[])roles.add(k);
-    const diagnosticEvent=diagnostic(p)||t.observation||t.revision||t.revised;
+    const diagnosticEvent=diagnostic(p)||t.observation||t.revision||t.revised||t.extent||t.blindExtent;
     if(diagnosticEvent){
       const prior=beforeRecord(p,b);
       const {calculations,cost:accounted,accessReview,...receipt}=t;
@@ -172,6 +181,7 @@ function runCase(code,key,view,output){
     'once',code,key,view,output],{timeout:600000,stdio:['ignore','pipe','inherit']});
 }
 export function catalog(set) {
+  if(set==='extent')return ['SS09','SS10','SS18'].flatMap(code=>views.map(view=>({code,view})));
   if(set==='activation')return ['SS03','SS04','SS09','SS10','SS18'].flatMap(code=>views.map(view=>({code,view})));
   if(set==='needs')return ['SS04','SS07','SS09','SS10'].flatMap(code=>views.map(view=>({code,view})));
   if(set==='support')return views.map(view=>({code:'SS07',view}));

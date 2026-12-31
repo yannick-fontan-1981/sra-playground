@@ -10,6 +10,12 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  extend:{
+    prior:'U655',reference:'actors',primary:'extent',direct:'directExtent',
+    general:['actors','extent','directExtent','conjecture','directConjecture'],paired:['conjecture','mute','switchOnly'],
+    special:'extent',series:['actors','extent','directExtent','mute','conjecture','directConjecture',
+      'switchOnly','switchMute','withhold','smaller','larger','immediateExtent']
+  },
   activation:{
     prior:'U654',reference:'warranted',primary:'actors',direct:'directActors',
     special:'activation',series:['warranted','actors','directActors','whole','oneAtOnce','terminal',
@@ -36,7 +42,7 @@ async function actualObservations(w,a,sequence){
   const samples=[];
   for(const [i,d] of row.decisions.entries()){
     const p=d.before.candidate.proof,t=d.replyA;
-    if(t.prior===t.left&&!t.revision&&!t.revised&&!t.revealed&&!t.scope&&!d.credit)continue;
+    if(t.prior===t.left&&!t.revision&&!t.revised&&!t.revealed&&!t.scope&&!d.credit&&!t.extent&&!t.blindExtent)continue;
     const prior={state:i?sequence[i-1].after:row.opening,forecast:p.evidence?.alternatives,
       proposed:d.before.candidate.command,turn:p.at,role:p.role,laws:p.laws,plan:p.project.intent};
     const {calculations,cost,accessReview,...result}=t;
