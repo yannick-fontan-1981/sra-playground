@@ -21266,3 +21266,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U750a · Vérifier l'interférence avec le secours historique
 
 [Relais expérimental](../../scripts/unified/role-relay.mjs) depuis la première image. Quatre bras sur A+B. Croiser l'usage des deux connaissances par K avec le droit de lire la marque au moment d'une abstention. Le budget restant est transmis sans remboursement. Une marque ne sort de K que si une ambiguïté actuelle la justifie. Les théories et commandes passées restent inaccessibles au secours. Contrôle de mise au point sur CAVA, abstention au geste 20 puis lecture 6/6 en 84, poursuite puis relais 2/6 en 41. Le préfixe doit égaler U749b et le parcours complet est à rejouer. Aucun changement du pilote. Mesurer les pertes et les crédits propres séparément.
+
+### U751a · La disparition d'un passage avant l'arbitrage
+
+[Diagnostic de durée](U751-duree.md) sur trois trajets publics de U749 en parallèle du relais U750. Sur 158 suites à contrôler, 150 identiques, une reconstruite, sept révisions faute d'indice d'accès. Six réintroduisent la même transition dans la simulation sans expliquer ce qui changerait. Un seul cas répété. La prochaine comparaison portera sur la conservation et la réouverture conditionnelle de cet accès.
