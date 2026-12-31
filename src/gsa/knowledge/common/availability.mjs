@@ -82,6 +82,36 @@ export function reviewShift(expected,seen){
   return 'confirmed';
 }
 
+// A cause that lies behind the very obstacle it is meant to release
+// needs another cause first. Preserve it as a rival rather than declaring
+// it false. All bindings of the same closed set share one connectivity test.
+export function reachableCauses(x,possibilities,cost){
+  const {field,where}=x;
+  const considered=[];
+  const live=[];
+  for(const same of Map.groupBy(possibilities,a=>canonical(a.closed)).values()){
+    const blocked=new Set(same[0].closed);
+    const reached=new Set([where]);
+    if(cost.available<3||!cost.budget.walks||!cost.open())return {status:'limited',considered};
+    cost.budget.walks--;
+    for(const i of reached){
+      const list=field.edges[i];
+      if(!cost.budget.search||!cost.assess(0,list.length))return {status:'limited',considered};
+      cost.budget.search--;
+      for(const e of list)if(!e.barrier&&!blocked.has(e.to)&&!x.forbidden.get(i)?.has(e.to))
+        reached.add(e.to);
+    }
+    for(const rule of same){
+      if(!cost.assess(0,rule.controls.length))return {status:'limited',considered};
+      const available=rule.controls.filter(j=>j!==where&&reached.has(j));
+      considered.push({rule,available,count:reached.size});
+      if(available.length)live.push(rule);
+    }
+  }
+  return {status:live.length===1?'one':live.length?'several':'deferred',
+    considered,...live.length===1&&{active:live[0]}};
+}
+
 function refresh(x,scene,cost){
   const m=x.availability;
   if(!m)return;
@@ -98,6 +128,12 @@ function refresh(x,scene,cost){
   if(!observed&&!m.refuted){
     const eligible=m.bindings.filter(a=>intersects(a.closed,missing)||m.anticipate);
     if(eligible.length===1)m.active=eligible[0];
+    else if(eligible.length>1&&m.feasible){
+      const results=reachableCauses(x,eligible,cost);
+      const {active,...diagnostic}=results;
+      m.origin=diagnostic;
+      if(active)m.active=active;
+    }
   }
   let law=m.active;
   if(law&&intersects(law.closed,now)){
@@ -118,12 +154,16 @@ function refresh(x,scene,cost){
   // They cease to be applicable as soon as its observed state changes.
   const bans=samples.filter(t=>!closed.includes(t[1]));
   x.access={bans,closed,opened,controls,observed:samples,confirmations:m.confirmations,
+    ...m.origin&&{origin:m.origin},
     status:law?m.confirmations?'corroborated':'supposed':m.refuted?'revised':'local'};
 }
 
 export function install(x,scene,cost,options){
   const {field}=x;
-  if(options.parts)x.parts=anchors(x,scene,cost);
+  if(options.parts){
+    x.parts=anchors(x,scene,cost);
+    x.selective=options.selective;
+  }
   if(field.condition.tone==null)return;
   const groups=families(field,cost);
   x.availability={groups,bindings:options.infer?bind(groups,cost):[],absent:new Map(),
@@ -150,6 +190,8 @@ function revise(x,before,after,receipt,cost,ordinary){
   const parts=test&&{...test,claims:receipt.parts.claims};
   const from=x.where,out=ordinary(x,before,after,receipt,cost,parts),m=x.availability;
   if(test)out.material=test.checks;
+  // After an actual merge the next departure also needs the part.
+  if(x.selective)x.recovering=out.continuity==='predicted-material';
   if(!m||out.stop)return out;
   const f=receipt.shift;
   if(f&&out.status==='confirmed'){

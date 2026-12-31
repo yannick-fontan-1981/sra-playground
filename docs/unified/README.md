@@ -21290,3 +21290,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U753a · Compatibilité des deux simulations avec le secours
 
 [Reprise expérimentale](../../scripts/unified/route-relay.mjs) de U750 sur les 40 ouvertures pour le modèle conditionnel et le modèle réactif du gel U752. Le préfixe autonome doit reproduire U752b. Même dépense effective de gestes et transfert d'une marque uniquement si le besoin est encore ouvert. Le premier essai de développement ne dépasse pas 3/6 sur CAVA, 42 gestes de K puis 13 de secours. Le bras stable antérieur est conservé.
+
+### U754a · Préenregistrement de la composition en C
+
+[Protocole et hypothèses avant le tirage](U754-protocole.md). Deux interprétations concurrentes de l'ouverture peuvent être distinguées par l'accès au moyen présumé. Douze conditions, 40 géométries, quatre lois chacune et deux apparences corrélées. Aucun souvenir transmis, vérification indépendante de la faisabilité dans le budget. Inclure les leurres, l'inertie et une alternance due au mouvement. Aucune extension des droits.

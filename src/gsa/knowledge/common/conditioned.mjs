@@ -7,8 +7,8 @@ import {availability} from './availability.mjs';
 export function createInquiry({roles={},access={},...settings}={}){
   record(roles,[],['mode','minimum','flat']);
   if(settings.resources)throw Error('External evidence is not an input');
-  record(access,[],['anticipate','temporary','group','infer','reopen','monitor','parts']);
-  const options={anticipate:false,temporary:false,group:true,infer:true,reopen:true,monitor:false,parts:true,...access};
+  record(access,[],['anticipate','temporary','group','infer','reopen','monitor','parts','selective','feasible']);
+  const options={anticipate:false,temporary:false,group:true,infer:true,reopen:true,monitor:false,parts:true,selective:false,feasible:false,...access};
   if(!Object.values(options).every(x=>typeof x==='boolean'))throw Error('Unknown availability control');
   const store=roleHistory({...roles,direct:!!settings.direct});
   const k=assembleInquiry(settings,undefined,undefined,store,availability(options));

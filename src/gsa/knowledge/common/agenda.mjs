@@ -97,7 +97,7 @@ function information(x,g){
     return {needs:'duration-of-missing-access',by:'before-reusing-a-missing-link',
       rivals:['only-this-source','until-a-change','spontaneous-change','misleading-appearance'],
       contrast:a.closed,opposite:a.opened,possibleCauses:a.controls,status:a.status,
-      observations:a.observed,confirmed:a.confirmations,also:g.contacts?'response-of-another-site':null};
+      ...a.origin&&{priorAvailability:a.origin},observations:a.observed,confirmed:a.confirmations,also:g.contacts?'response-of-another-site':null};
   }
   if(g.contacts)return {needs:'response-of-another-site',by:'before-arrival'};
   if(g.effect==='conform')return {needs:'extent-of-change',by:'before-next-restoration'};

@@ -23,7 +23,17 @@ function contact(x){
   valid(nat(x.effects)&&nat(x.accepted));
   if(x.access){
     const a=x.access;
-    record(a,['bans','closed','opened','controls','observed','confirmations','status']);
+    record(a,['bans','closed','opened','controls','observed','confirmations','status'],['origin']);
+    if(a.origin){
+      record(a.origin,['status','considered']);
+      valid(['limited','one','several','deferred'].includes(a.origin.status));
+      for(const v of a.origin.considered){
+        record(v,['rule','count','available']);
+        const r=v.rule;record(r,['closed','opened','controls']);
+        valid(ids([...r.closed,...r.opened,...r.controls],n)&&ids(v.available,n)&&
+          v.available.every(j=>r.controls.includes(j))&&nat(v.count)&&v.count<=n);
+      }
+    }
     for(const p of [a.bans,a.observed])valid(array(p,t=>pair(t)&&ids(t,n)));
     valid(ids([...a.closed,...a.opened,...a.controls],n)&&nat(a.confirmations));
     valid(['supposed','corroborated','local','revised'].includes(a.status));

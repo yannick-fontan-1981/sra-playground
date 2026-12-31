@@ -29,7 +29,12 @@ export function anticipateParts(x,s,command,cost){
   if(to<0||to===x.where)return;
   const origin=field.points[x.where],dest=field.points[to];
   const rows=[];
+  const exposed=x.selective&&!x.recovering;
+  if(exposed&&!cost.assess(0,x.parts.length*dest.tones.length))return;
   for(const {id,tone,ds,offset}of x.parts){
+    // The surface colour alone cannot signal a foreground merger.
+    // Use the initial local drawing, never a future frame or trajectory.
+    if(exposed&&(tone===field.base||tone===field.condition.tone||!dest.tones.includes(tone)))continue;
     if(!x.tracks.some(t=>t.id===id))continue;
     if(!cost.assess(0,ds.length*4))return;
     const old=ds.map(d=>shift(d,origin.p)),now=ds.map(d=>shift(d,dest.p));
