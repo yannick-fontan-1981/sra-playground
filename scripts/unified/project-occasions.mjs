@@ -37,7 +37,13 @@ const conjecture={...mute,guessExtent:true};
 const structural={...extent,spanInquiry:true,carrySupply:true,frontierScope:true};
 const retained={...structural,poolExtent:true};
 const hiddenRange={...retained,maskExtent:true,guessExtent:true};
+const consume={...retained,bridgeNeed:true};
+const banking={...consume,priceBank:true};
 export const policies={
+  consume,banking,directBanking:{...banking,direct:true},
+  anyBank:{...banking,anyBank:true},remainingRoute:{...banking,fullBank:true},
+  lostMethod:{...consume,forgetBank:true},onlyPrices:{...banking,localBank:true},
+  saturateOnce:{...banking,forgetBank:true},
   retained,directRetained:{...retained,direct:true},
   hiddenRange,directHiddenRange:{...hiddenRange,direct:true},
   firstExtent:{...hiddenRange,poolExtent:false},
@@ -166,6 +172,7 @@ function compact(row,r){
   return {code,view,seed,opening,hash,won,finished,cost,stopped,cpuUs,elapsedMs,proof,
     heap:process.memoryUsage().heapUsed,peakKiB:process.resourceUsage().maxRSS,
     ...(r.orientation&&{lastOrientation:r.orientation}),
+    ...(r.effects?.some(x=>x.bank)&&{banks:r.effects.filter(x=>x.bank)}),
     ...(r.effects?.some(x=>x.cuts)&&{cuts:r.effects.filter(x=>x.cuts).map(x=>{
       const {at,observation,status,cuts,cost,changes,roles,supply,impasse}=x;
       return {at,observation,status,cuts,cost,changes,roles,impasse,price:supply?.cover?.price};
@@ -193,6 +200,7 @@ function runCase(code,key,view,output){
     'once',code,key,view,output],{timeout:600000,stdio:['ignore','pipe','inherit']});
 }
 export function catalog(set) {
+  if(set==='banks')return ['SS06','SS07','SS10'].flatMap(code=>views.map(view=>({code,view})));
   if(set==='span')return ['SS09','SS10','SS18'].flatMap(code=>views.map(view=>({code,view})));
   if(set==='extent')return ['SS09','SS10','SS18'].flatMap(code=>views.map(view=>({code,view})));
   if(set==='activation')return ['SS03','SS04','SS09','SS10','SS18'].flatMap(code=>views.map(view=>({code,view})));

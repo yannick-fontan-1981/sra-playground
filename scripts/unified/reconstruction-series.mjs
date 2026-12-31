@@ -10,6 +10,12 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  consume:{
+    prior:'U657',reference:'retained',primary:'banking',direct:'directBanking',
+    general:['retained','banking','directBanking','consume'],paired:['consume','saturateOnce'],
+    special:'banks',series:['retained','banking','directBanking','consume','anyBank','remainingRoute',
+      'saturateOnce','lostMethod','onlyPrices']
+  },
   span:{
     prior:'U656',reference:'extent',primary:'retained',direct:'directRetained',
     general:['extent','retained','directRetained','hiddenRange','directHiddenRange'],

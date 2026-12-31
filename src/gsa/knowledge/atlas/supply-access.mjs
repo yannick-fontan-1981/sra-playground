@@ -8,6 +8,7 @@ import {possiblePlan} from '../../factors/possible-plan.mjs';
 import {reasoning} from './function-relations.mjs';
 import {traceSupply,delegate} from './motion-supply.mjs';
 import {scopeQuestion} from './reach-witness.mjs';
+import {bankNeed} from './bank-need.mjs';
 
 const dirs=[1,2,3,4];
 const distinct=xs=>[...new Set(xs)];
@@ -168,8 +169,18 @@ export function supplyAccess(m,goal,remaining,menu,avoid,budget,q,options,record
   const inspect=record.impasse?.lookFor==='disconnected';
   if(inspect&&(!menu.includes(6)||m.live.some(row=>row.some(l=>l.area))||
     !s.agents.some((_,i)=>!inspected.has(i))))return;
-  const tasks=accessRequirements(m,budget,options);
-  if(!tasks.length)return;
+  const precost=record.impasse?.lookFor==='consumption';
+  const tasks=precost?[]:accessRequirements(m,budget,options);
+  if(!tasks.length){
+    if(inspect||!options.bridgeNeed)return;
+    const bank=bankNeed(m,q,budget,options);
+    if(!bank||precost&&(bank.need.profile!=='saturated'||bank.need.required<2))return;
+    budget.probes--;
+    record.bank=bank.need;
+    const r=attempt(m,m.live,bank,remaining,menu,avoid,budget,
+      {...options,finishSupply:false,supplyStage:!options.fullBank});
+    return submitted(m,bank,r,tasks,record);
+  }
   const sites=distinct(tasks.flatMap(t=>t.plates));
   if(options.coupledSupply&&sites.length<2)return;
   record.cuts=tasks.map(({boundary,...r})=>r);
@@ -207,10 +218,16 @@ export function supplyAccess(m,goal,remaining,menu,avoid,budget,q,options,record
   const prospects=obligations(m,tasks,trace,options);
   const r=attempt(m,live,prospects,remaining,menu,avoid,budget,
     tasks.some(t=>t.abstract)?{...options,finishSupply:false}:options);
-  if(!r)return;
   Object.assign(record,{assignment:team?.actors,abilities:team?.coverage,
-    roles:live.map((row,i)=>row.map(u=>m.candidates[i].indexOf(u))),
-    status:r.status,cost:r.meter});
+    roles:live.map((row,i)=>row.map(u=>m.candidates[i].indexOf(u)))});
+  return submitted(m,prospects,r,tasks,record);
+}
+
+function submitted(m,prospects,r,tasks,record){
+  if(!r)return;
+  const {g,state:s}=m;
+  record.status=r.status;
+  record.cost=r.meter;
   if(!r.path?.length)return;
   const laws=r.supported.map((row,i)=>m.candidates[i].indexOf(row[0]));
   const changes=[];
@@ -218,7 +235,8 @@ export function supplyAccess(m,goal,remaining,menu,avoid,budget,q,options,record
   for(const [i,state]of r.projections.entries()){
     const next=prospects.pending(state);
     if(next.length!==active.length||next.some(x=>!active.includes(x))){
-      changes.push({after:i+1,active:next,passage:tasks.map(t=>t.boundary.dependence(state))});
+      changes.push({after:i+1,active:next,passage:tasks.map(t=>t.boundary.dependence(state)),
+        ...(record.bank&&{placed:state.bridges.filter(t=>!s.bridges.includes(t)),stock:state.crates.length})});
       active=next;
     }
   }

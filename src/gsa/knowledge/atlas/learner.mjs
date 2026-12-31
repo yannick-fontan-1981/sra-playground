@@ -128,6 +128,12 @@ const booleanOptions = [
   'coupledSupply',
   'reviseSupply',
   'spanInquiry',
+  'bridgeNeed',
+  'anyBank',
+  'fullBank',
+  'priceBank',
+  'localBank',
+  'forgetBank',
   'frontierScope',
   'poolExtent',
   'minimumExtent',
@@ -210,7 +216,8 @@ export function createLearner(options = {}) {
   if(settings.minimumExtent&&(!settings.reviseScope||settings.poolExtent))throw Error('Ambiguous extent policy');
   if((settings.tryUnseen||settings.poolExtent||settings.frontierScope||settings.maskExtent||settings.rejectExtent||settings.guessExtent)&&!settings.reviseScope)
     throw Error('Missing reach test');
-  if((settings.carrySupply||settings.spanInquiry)&&!settings.supplyAccess)throw Error('Missing reachability inquiry');
+  if((settings.fullBank||settings.anyBank||settings.priceBank||settings.localBank||settings.forgetBank)&&!settings.bridgeNeed)throw Error('Missing bank objective');
+  if((settings.carrySupply||settings.spanInquiry||settings.bridgeNeed)&&!settings.supplyAccess)throw Error('Missing reachability inquiry');
   if(settings.finishSupply&&!settings.supplyStage)throw Error('Missing intermediate goals');
   if(settings.plainSupply&&!settings.allocationFree)throw Error('Missing preimage for role assignment');
   if ((settings.supplyStage||settings.coupledSupply||settings.reviseSupply||settings.reviseScope||settings.allocationFree||settings.permanent||settings.priceSupply)&&!settings.supplyAccess)
@@ -489,17 +496,23 @@ export function createLearner(options = {}) {
           if (joint) return joint;
         }
         if(settings.supplyAccess){
+          let triedBank=false;
           const build=impasse=>{
-            if(ledger.cost.branches+8>limit)return;
+            if(triedBank||ledger.cost.branches+8>limit)return;
             const record={at:turn,observation:diagnostics.length,impasse};
             const project=supplyAccess(m,focus,remaining,menu,avoid,budget,ledger,settings,record,inspected);
-            if(record.cuts&&!settings.reportEffort)effects.push(record);
+            if(record.bank)triedBank=true;
+            if((record.cuts||record.bank)&&!settings.reportEffort)effects.push(record);
             return project;
           };
           if(settings.reviseSupply&&!extension){
             if(settings.frontierScope){
               const inquiry=build({lookFor:'disconnected'});
               if(inquiry)return inquiry;
+            }
+            if(settings.priceBank&&!m.g.conditions.length){
+              const purchase=build({lookFor:'consumption'});
+              if(purchase)return purchase;
             }
             beliefs.blocked=build;
           }
@@ -679,7 +692,8 @@ export function createLearner(options = {}) {
         pending.aligned = op === suggestion?.op;
         if(settings.carrySupply){
           const step=pending.aligned&&plan?.phases?.supply;
-          extension=step?.impasse?{from:step.impasse.from??step.observation,reviewedAt:turn}:undefined;
+          extension=step?.impasse&&!(step.bank&&settings.forgetBank)?
+            {from:step.impasse.from??step.observation,reviewedAt:turn}:undefined;
         }
         if(pending.aligned&&settings.reviseScope)pending.range=plan?.phases?.supply?.question;
         const open = suggestion?.open ?? unresolved(m, memory, profiles(atlas, m, imageMenu, without));
