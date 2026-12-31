@@ -55,8 +55,8 @@ export function createQuantityReader(memory,options={}){
   const link=()=>carried??local;
   const limits=()=>{
     const start=initialEffort();
-    return {search:Math.max(0,Math.min(6000,start.search-used.search)),
-      edges:Math.max(0,Math.min(30000,start.edges-used.edges))};
+    return {search:Math.max(0,Math.min(options.tight?750:6000,(options.tight?7500:start.search)-used.search)),
+      edges:Math.max(0,Math.min(options.tight?3750:30000,(options.tight?37500:start.edges)-used.edges))};
   };
   function consider({frame,menu,remaining}){
     if(pending)throw Error('Return expected');

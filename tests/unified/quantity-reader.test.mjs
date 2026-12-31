@@ -118,3 +118,32 @@ test('An irreversible disagreement under competing finalities does not justify a
   assert.deepEqual(l.receive({credit:true}),{status:'credit',measured:false});
   assert.equal(l.samples().length,0);
 });
+
+import {subject,arms} from '../../scripts/unified/pulse-subject.mjs';
+import {archive} from '../../scripts/unified/pulse-attempt.mjs';
+test('The examiner seal does not change after feedback, and a third party has its own forecast',()=>{
+  const bank=archive();
+  for(const name of [...Object.keys(arms),'induce']){
+    const reader=subject(name,portable),frame=plate();
+    const decision=reader.consider({frame,remaining:4,menu:[5,6]});
+    const command={d:6,p:[30,16]};
+    reader.commit({command});
+    const sealed=bank.stamp({decision,prior:reader.evidence()});
+    const evidence=bank.read(sealed);
+    const f=plate();
+    f[16][31]=9;
+    reader.receive({frame:f,credit:false});
+    const receipt=reader.cost();
+    assert(receipt.branches<=32);
+    assert.deepEqual(evidence,bank.read(sealed));
+    if(name==='observe'){
+      assert.deepEqual(decision.command.p,[11,16]);
+      assert.equal(decision.authority,'simple');
+    }
+    if(name==='transfer'){
+      assert.equal(evidence.prior.issued.own,false);
+      assert.equal(evidence.prior.issued.act,1);
+      assert.equal(evidence.prior.proof.models.length,16);
+    }
+  }
+});
