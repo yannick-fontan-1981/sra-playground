@@ -428,6 +428,7 @@ export function configuration(policy){
     ...(checkpoint.interpretEffects&&!cut.includes('interpreteffects')&&{interpretEffects:true}),
     ...(checkpoint.reserveChoice&&!cut.includes('reservechoice')&&
       {reserveChoice:true,...(checkpoint.skipReuseTest&&{skipReuseTest:true})}),
+    ...(checkpoint.trackDischarge&&{trackDischarge:true}),
     ...(checkpoint.addressMode&&{addressMode:true,noAddressProtection:!!checkpoint.noAddressProtection,
       noAddressConditions:!!checkpoint.noAddressConditions,noAddressReuse:!!checkpoint.noAddressReuse}),
     ...(checkpoint.fieldMode&&{fieldMode:checkpoint.fieldMode,holdField:!!checkpoint.holdField,

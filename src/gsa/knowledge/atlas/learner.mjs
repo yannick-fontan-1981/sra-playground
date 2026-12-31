@@ -78,6 +78,7 @@ function plain(value) {
 const booleanOptions = [
   'interpretFields',
   'interpretAddresses',
+  'trackDischarge',
   'noAddressProtection',
   'noAddressConditions',
   'noAddressReuse',
@@ -476,6 +477,7 @@ export function createLearner(options = {}) {
   let fieldActive=false,fieldTried=false;
   const secondary=settings.interpretAddresses?createJointFieldReader:createFieldReader;
   const fieldReader=settings.interpretFields&&secondary({
+    ...(settings.trackDischarge&&{trackDischarge:true}),
     ...(settings.interpretAddresses&&{noProtection:!!settings.noAddressProtection,
       noConditions:!!settings.noAddressConditions,noReuse:!!settings.noAddressReuse}),
     sharePlaces:settings.comparePlaces,withdrawScope:settings.withdrawScope,

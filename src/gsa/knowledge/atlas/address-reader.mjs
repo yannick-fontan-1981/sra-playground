@@ -8,6 +8,7 @@ import {bindEffect,checkEffect} from './effect-locations.mjs';
 import {inheritExclusion,reacquire} from './address-recovery.mjs';
 import {discover,forecast,adjust} from './address-conditions.mjs';
 import {recoveryMemory} from './address-restoration.mjs';
+import {obligation,witness,discharge} from './address-discharge.mjs';
 import {initialEffort} from './projects.mjs';
 
 function identify(field,p){
@@ -84,7 +85,10 @@ function revise(state,s,n,proposal,receipt,cost,options){
   });
   const trail=options.noResidue?{lack:'withheld'}:residual(state,n,cost);
   if(plan&&plan[0]===target&&plan.length>1){
-    state.tail={route:plan.slice(1),goal:field.goals[0],cover:!!proposal.cover,...proposal.binding&&{binding:proposal.binding}};
+    const evidence=options.trackDischarge&&witness(proposal.trace.due,state,s,n,receipt,observation,cost);
+    if(evidence)observation.paid=evidence;
+    state.tail={route:plan.slice(1),goal:field.goals[0],cover:!!proposal.cover,
+      ...evidence&&{evidence},...proposal.binding&&{binding:proposal.binding}};
   }
   return {...observation,retained:retained.map(t=>t.id),trail,scope:state.scope};
 }
@@ -141,6 +145,15 @@ export function createAddressReader(initial={}){
     log.given={relation:h.law,receptor:h.goals,where:state.where,tracks:state.tracks,
       confirmedMovements:state.links,signature:state.signature};
     proposal=operation('search',()=>choose(state,scene,remaining,cost,options));
+    if(options.trackDischarge&&proposal.plan){
+      const paid=discharge(state,proposal,cost);
+      if(paid){
+        proposal.trace.discharge=paid;
+        proposal.trace.revalidated=paid.replanned;
+      }
+      const due=obligation(state,proposal);
+      if(due)proposal.trace.due=due;
+    }
     log.assessment=proposal.trace;
     if(!proposal.plan){
       const trial=memory&&operation('search',()=>memory.request(state,remaining,cost,log));

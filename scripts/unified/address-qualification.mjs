@@ -20,8 +20,34 @@ function address({before,after}){
     assert.equal(p.goal,p.continuation.at(-1));
     assert(p.forecast.arrivals.length);
     assert(u.derivation.field.branches<=32);
+    if(p.due){
+      assert.equal(p.due.contact,p.forecast.target);
+      assert.equal(p.due.goal,p.goal);
+      assert.deepEqual(p.due.due,[p.forecast.target]);
+      assert(p.continuation.length>1);
+    }
+    if(p.discharge){
+      assert.deepEqual(p.discharge.open,[]);
+      assert.equal(p.discharge.replanned,p.continuation.length);
+      assert.equal(p.revalidated,p.continuation.length);
+      assert.equal(p.discharge.goal,p.goal);
+    }
     if(u.compared)assert.equal(p.continuation.length,u.field.cost);
     if(u.chosen)assert(!u.same&&u.eligible&&!u.busy);
+    const decision=u.field,scope=decision?.boundary;
+    if(scope){
+      if(scope.confirmed){
+        assert(p.observed>0);
+        assert.equal(p.revalidated,p.continuation.length);
+      }
+      if(decision.reason==='supported-continuation'){
+        assert(scope.confirmed&&!scope.advice?.protect);
+        assert(!u.busy&&!u.sequence);
+      }
+      if(decision.reason==='test-arrival')assert(!p.observed&&scope.stay);
+      if(decision.reason==='shared-region')assert(scope.shared&&!u.chosen);
+      if(scope.advice?.protect)assert(!u.chosen);
+    }
   }
   if(!r)return;
   assert(a.branches<=32&&r.branches<=a.branches);
@@ -38,6 +64,18 @@ function address({before,after}){
       assert(r.retained.length);
     }
     if(r.condition?.count!=null)assert(forecast.condition);
+    if(r.paid){
+      const {witness,fresh,...terms}=r.paid;
+      assert.deepEqual(terms,p.due);
+      assert(r.displaced&&forecast.target===terms.contact);
+      if(terms.kind==='activation'){
+        assert.equal(witness,'receiver-change');
+        assert(forecast.condition.advances&&r.condition.changed===true&&!r.condition.invalid);
+      }else{
+        assert.equal(witness,'retained-mark');
+        assert(fresh.length&&fresh.every(t=>forecast.trace.survives.includes(t)));
+      }
+    }
   }
   if(a.credit)assert(!r.measured);
 }
@@ -52,7 +90,19 @@ function summary(run){
     assert.equal(r.source,manifest.source);
     assert.equal(r.policy,manifest.policy);
     assert.equal(r.view,manifest.view);
-    for(const event of r.events)verifyEvent(r,event,address);
+    let last;
+    for(const event of r.events){
+      verifyEvent(r,event,address);
+      const p=event.before.trial?.derivation?.field?.project;
+      if(p?.discharge){
+        assert.equal(event.before.at,last.before.at+1);
+        assert.equal(event.before.level,last.before.level);
+        const {replanned,open,...evidence}=p.discharge;
+        assert.deepEqual(evidence,last.after.reply.field.paid);
+        assert.deepEqual(p.continuation,last.before.trial.derivation.field.project.continuation.slice(1));
+      }
+      last=event;
+    }
   }
   const events=records.flatMap(r=>r.events);
   const offers=events.map(e=>e.before.trial).filter(t=>t?.derivation?.field?.project?.kind==='address');
@@ -64,7 +114,7 @@ function summary(run){
   }
   const steps=records.flatMap(r=>r.steps);
   const issued=count(responses,t=>t.issued);
-  if(['passive','reference','fields'].includes(arm))assert(!issued);
+  if(['passive','reference','fields','watch','paidwatch'].includes(arm))assert(!issued);
   return {games:records.length,won:sum(records,t=>t.won),levels:sum(records,t=>t.levels),
     complete:count(records,t=>t.finished),gestures:steps.length,cpuUs:sum(records,t=>t.cpuUs),
     decisionMs:sum(records,t=>t.decisionAndReturnMs),undo:count(steps,t=>t.action==='undo'),
@@ -90,7 +140,9 @@ export function compare(runs){
     for(const key of ['source','fingerprint','node'])assert.equal(r.manifest[key],runs[0].manifest[key]);
     const find=t=>runs.find(q=>q.history===history&&q.arm===t);
     const changes=contrast(find('reference'),r);
-    if(['passive','reference'].includes(arm))assert.deepEqual(changes,[]);
+    if(['passive','reference','watch','paidwatch'].includes(arm))assert.deepEqual(changes,[]);
+    if(arm==='paidlocal')assert.deepEqual(contrast(find('paid'),r),[]);
+    if(arm==='local')assert.deepEqual(contrast(find('renew'),r),[]);
     if(arm==='direct')assert.deepEqual(contrast(find('joint'),r),[]);
     return {arm,history,...summary(r),changes};
   });
@@ -116,7 +168,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     const protocols=pairs.map(t=>{
       const [history,...arms]=t.split(',');
       assert(arms.length&&new Set(arms).size===arms.length);
-      assert(arms.includes('reference')&&arms.includes('passive'));
+      assert(arms.includes('reference')&&(arms.includes('passive')||arms.includes('watch')||arms.includes('paidwatch')));
       return [history,arms.join(' ')];
     });
     const data=collect(path,set,protocols);
