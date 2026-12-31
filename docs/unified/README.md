@@ -21166,3 +21166,7 @@ Gel de onze comparaisons sur les 36 présentations de référence et les 12 oppo
 ### U740a · Clore le contrôle des dépenses de recherche de U739
 
 Gel sur les 48 conditions déjà exposées. Factoriel complet de trois opérations. Revalider les calculs de continuation à conditions inchangées, spécialiser le calcul de variation des quantités sur les seules prémisses requises, et confier le classement des commandes initiales au seul comparateur qui peut les émettre. Garder la mémoire réelle, le mélange, l'oubli et le calcul direct. Même plafond de 32 et huit recherches. Hypothèse, lever les arrêts dus à ces plafonds sans corriger automatiquement les paris. Préserver les spécialistes de U690e et le témoin strict pour la comparaison de filiation. Aucun changement du pilote.
+
+### U740b · Référence stricte et écart au spécialiste
+
+[Analyse](U740-continuations.md), gel `7927e81c3`. K à 31/48 contre U739 à 22/48. Neuf gains, zéro perte. Trois épisodes exigent les trois économies. Sans mémoire 20, mélangée 24, génération large 26, direct 31. U690e et son contrôle simple à 32. Trois choix opposés sans arbitrage public et une véritable occasion de construire une meilleure suite commune. Garder toutes ces références distinctes dans l'axe filiation et apprentissage continu.
