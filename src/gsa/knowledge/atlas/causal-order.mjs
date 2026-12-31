@@ -38,3 +38,34 @@ export function composeObligations(q,initial,operators,goal,{acceptUnreviewed=fa
     restore:(lost?.[i]??[]).filter(t=>requested[i].includes(t)).map(t=>names[t])}));
   return {initial,operators,goal,schedule,reviewed:!!lost};
 }
+
+// Only persistent facts can discharge every occurrence in a backward
+// pass. Charge a consumable fact to its earliest actual use. A second
+// consumer must obtain a new supply. This is an estimate, never a proof
+// of reachability or permission to skip the physical projection.
+export function remainingEffects(facts,spec,outline) {
+  const steps=outline.schedule.map(x=>spec.operators[x.index]);
+  const consumable=new Set(steps.flatMap(op=>op.takes));
+  const need=new Set(spec.goal), candidates=[];
+  for(let i=steps.length-1;i>=0;i--){
+    const op=steps[i];
+    const useful=op.gives.filter(x=>need.has(x));
+    if(!useful.length)continue;
+    for(const x of op.gives)need.delete(x);
+    if(useful.every(x=>facts.has(x)&&!consumable.has(x)))continue;
+    candidates.push(op);
+    for(const x of op.needs)need.add(x);
+  }
+  const stock=new Set(facts);
+  const pending=[];
+  for(let i=candidates.length-1;i>=0;i--){
+    const op=candidates[i];
+    if(op.gives.every(x=>stock.has(x)))continue;
+    pending.push(op);
+    for(const x of op.takes)stock.delete(x);
+    for(const x of op.gives)stock.add(x);
+  }
+  const ready=pending.filter(op=>op.needs.every(x=>facts.has(x))&&
+    !op.gives.every(x=>facts.has(x)));
+  return {facts,pending,ready};
+}

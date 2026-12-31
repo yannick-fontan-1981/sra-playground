@@ -11,7 +11,8 @@ import { account } from './consult.mjs';
 import { directAccount } from './direct.mjs';
 import { parseWorld, profiles, purposes, discrepancy } from './habitat.mjs';
 import { selectionQuestion, prepareSelection, reviseSelection, bindings } from './role-experiment.mjs';
-import { initialEffort, stateKey, compose, unresolved, diversify, experiment } from './projects.mjs';
+import { realizeTransfer } from './effect-access.mjs';
+import { initialEffort, stateKey, candidates, compose, unresolved, diversify, experiment } from './projects.mjs';
 import { terms, phased } from './turnstile.mjs';
 import { anticipate, absorb } from './learning.mjs';
 import { finance, inquiry, frontier } from './opportunities.mjs';
@@ -90,6 +91,10 @@ const booleanOptions = [
   'weighDoubt',
   'examineBindings',
   'priceRevision',
+  'effectAccess',
+  'serialEffects',
+  'flatEffects',
+  'resumeQuestion',
   'functional',
   'recoverFunctions',
   'projectFunctions',
@@ -161,6 +166,7 @@ export function createLearner(options = {}) {
   account(atlas, config); // validate the removals before the first observation
   let imageMenu, m, frameSeen, image, trail, goal, plan, ledger, pending, suggestion, clock, reason;
   let memory, seen, refuted, learned, resume, budget, turn;
+  const effects = [];
   let memo, layer, roleCells, testedRoles, undecided, acquired;
   const windows = settings.exportAccess && new AccessWindows({direct:settings.direct,limit});
   const diagnostics = []; // Output only. No decision reads the measurements.
@@ -278,7 +284,7 @@ export function createLearner(options = {}) {
       p?.path.length && permitted(menu, p.path[0]) && !avoid?.has(p.path[0]) && p.path.length <= remaining;
     const continuing = !!legal(plan);
     function askRole(role, cells) {
-      suggestion = { role, cells, open };
+      suggestion = { role, cells, open, prepared:plan };
       plan = undefined;
       return {command:role.command, terminal:false, proof:{
         at:turn, gap, goals:hypotheses, open, continuing:false,
@@ -332,6 +338,14 @@ export function createLearner(options = {}) {
             const probe = inquiry(m, menu, avoid, remaining, ledger, budget);
             if (probe) return {...probe, pressure:{assignments,walks:budget.walks}};
           }
+        }
+        if (settings.effectAccess && (!open.length || learned || open.every(t=>t.receivers.length)) &&
+            ledger.cost.branches+6<=limit) {
+          const rules = candidates(m,gap).next().value;
+          const record = {at:turn,observation:diagnostics.length};
+          const joint = realizeTransfer(m,focus,rules,remaining,menu,avoid,budget,ledger,settings,record);
+          if (record.key && !settings.reportEffort) effects.push(record);
+          if (joint) return joint;
         }
         return compose(m, beliefs, remaining, menu, avoid, budget, settings);
       });
@@ -478,6 +492,7 @@ export function createLearner(options = {}) {
             command.p.every((v,i)=>v===role.command.p[i])) {
           pending.aligned = true;
           pending.selection = prepareSelection(m, suggestion.cells, role);
+          if (settings.resumeQuestion) pending.prepared = suggestion.prepared;
           testedRoles.add(role.site);
           return plain({at:turn, aligned:true, role});
         }
@@ -555,7 +570,16 @@ export function createLearner(options = {}) {
         m = result.model;
       }
       roleCells = result.cells;
-      undecided = result.next;
+      const stable = pending.prepared && !result.receipt.revised && !result.receipt.scope &&
+        result.receipt.status==='retained' && sameImage(frameSeen,frame);
+      if (stable) {
+        // No assignment has changed, so avoid a second intervention and
+        // resume at the unconsumed first step. Legality, budget and the
+        // goal are rechecked on the next public observation.
+        plan = pending.prepared;
+        result.receipt.deferred = result.next?.members.length;
+        result.receipt.resumed = true;
+      } else undecided = result.next;
       acquired = result.bound ?? (result.receipt.revision?.kind==='participant'?[result.receipt.revision.role]:[]);
       image = current;
       frameSeen = image.rows;
@@ -673,6 +697,7 @@ export function createLearner(options = {}) {
       budget,
       diagnostics,
       latest: ledger?.records,
+      ...(settings.effectAccess && {effects}),
       ...(layer
         ? { layered: true, laws: layer.rules.laws, revisions: layer.changes,
           ...(settings.functional && { attempt: layer.attempt }) }

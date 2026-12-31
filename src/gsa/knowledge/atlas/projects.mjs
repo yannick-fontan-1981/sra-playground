@@ -30,7 +30,7 @@ function controls(s, menu) {
   return available;
 }
 
-function* candidates(m, gap) {
+export function* candidates(m, gap) {
   const choices = m.live.map((row, i) => {
     const radius = m.g.areas?.get(m.g.tones[i]) ?? (i === m.g.base.turn ? m.g.range : undefined);
     // An observed outline supports a displacement within its extent. Keep

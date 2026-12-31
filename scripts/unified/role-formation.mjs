@@ -12,7 +12,16 @@ import {createLearner} from '../../src/gsa/knowledge/atlas/learner.mjs';
 const both={exploreRoles:true,weighDoubt:true};
 const reassignment={exploreRoles:true,examineBindings:true};
 const selective={...reassignment,priceRevision:true};
+const resumed={...selective,resumeQuestion:true};
+const effects={...resumed,effectAccess:true};
 export const variants={
+  resumed,effects,serial:{...effects,serialEffects:true},flat:{...effects,flatEffects:true},
+  noResumption:{...selective,effectAccess:true},directEffects:{...effects,direct:true},
+  noPhases:{...effects,withdraw:['reasoning.planning.strips']},
+  noAudit:{...effects,withdraw:['mobilization.continuity.obligations']},
+  noRebinding:{...effects,examineBindings:false},noProbePrice:{...effects,priceRevision:false},
+  noMatching:{...effects,withdraw:['reasoning.analogy.agreement']},
+  noSeparation:{...effects,withdraw:['mobilization.inquiry.worst']},
   reassignment,selective,
   unpriced:{exploreRoles:true,priceRevision:true},
   directSelective:{...selective,direct:true},
@@ -43,7 +52,8 @@ export async function identify(code,version,view='native'){
     const {role,pressure}=p.project;
     const check={index:i+1,command:c.command,role,pressure,prior:r.prior,
       left:r.left,status:r.status,explained:r.explained,active:r.active,
-      excluded:r.excluded,revision:r.revision,compatible:r.compatible};
+      excluded:r.excluded,revision:r.revision,compatible:r.compatible,
+      resumed:r.resumed,deferred:r.deferred};
     claims.push(check);
     if(role||pressure){
       const actual=p.evidence?.prior;
@@ -55,13 +65,18 @@ export async function identify(code,version,view='native'){
     }
   }
   return {...row,view,trials,decisionsAndRevisions:digest(claims),laws:report.laws,
+    ...(report.effects && {effects:report.effects}),
     cutoff:report.reason,budget:report.budget,cpuUs:raw.cpuUs};
 }
 
 export async function assess(group,output,study='roles'){
-  assert(['roles','membership'].includes(study));
+  assert(['roles','membership','effects'].includes(study));
   assert(['opening','disclosed','views'].includes(group));
-  const keys=study==='membership'?
+  const keys=study==='effects'?
+    ['selective','resumed','effects','directEffects','serial',
+      ...(group==='views'?[]:['noResumption','flat']),
+      ...(group==='opening'?['noPhases','noAudit','noRebinding','noProbePrice','noMatching','noSeparation']:[])]
+    :study==='membership'?
     (group==='views'?['initial','reassignment','selective','directSelective']:
       ['initial','unpriced','reassignment','selective','directSelective',
        ...(group==='opening'?['noAnalogy','noCounter','noDiscrimination']:[])])
