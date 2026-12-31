@@ -4,6 +4,7 @@
 import {tour} from '../../factors/itinerary.mjs';
 import {taxicab} from '../../factors/scene.mjs';
 import {orderSteps,consistentExclusion,exclude} from './address-recovery.mjs';
+import {conditional} from './address-conditions.mjs';
 import {offers} from './address-space.mjs';
 
 export function begin(field){
@@ -114,8 +115,12 @@ export function choose(state,s,remaining,cost,options){
       (options.nearest?d(a)-d(b):0));
     return {trace,plan:[ranked[0]],reason:options.nearest?'near':'local'};
   }
+  if(state.dependency){
+    const project=conditional(state,allowed,remaining,cost,options,trace);
+    if(project)return project;
+  }
   const kept=state.tail;
-  if(kept&&kept.route.length<=remaining&&allowed.includes(kept.route[0])&&
+  if(kept&&!kept.binding&&kept.route.length<=remaining&&allowed.includes(kept.route[0])&&
       kept.goal===goal&&!!wanted.length===kept.cover&&
       !options.noReuse&&cost.assess(1,kept.route.length)&&checked(goal,wanted,kept.route,cost)){
     trace.revalidated=kept.route.length;

@@ -6,6 +6,7 @@ import {exploreSpace} from './address-space.mjs';
 import {begin,choose,residual} from './address-intent.mjs';
 import {bindEffect,checkEffect} from './effect-locations.mjs';
 import {inheritExclusion,reacquire} from './address-recovery.mjs';
+import {discover,forecast,adjust} from './address-conditions.mjs';
 import {initialEffort} from './projects.mjs';
 
 function identify(field,p){
@@ -60,6 +61,7 @@ function revise(state,s,n,proposal,receipt,cost,options){
   if(lack)return {measured:false,lack,values};
   const observation={measured:true,values,displaced,from:where,to:target};
   const recovery=options.reacquire&&!displaced?reacquire(s,n,field,where,target,cost):undefined;
+  if(state.dependency)observation.condition=adjust(state,n,receipt,displaced||!!recovery,cost,options);
   if(!displaced&&!recovery){
     // A local refusal is narrower than a denial of a law.
     const held=values.some(v=>v.stationary);
@@ -81,7 +83,7 @@ function revise(state,s,n,proposal,receipt,cost,options){
   });
   const trail=options.noResidue?{lack:'withheld'}:residual(state,n,cost);
   if(plan&&plan[0]===target&&plan.length>1){
-    state.tail={route:plan.slice(1),goal:field.goals[0],cover:!!proposal.cover};
+    state.tail={route:plan.slice(1),goal:field.goals[0],cover:!!proposal.cover,...proposal.binding&&{binding:proposal.binding}};
   }
   return {...observation,retained:retained.map(t=>t.id),trail,scope:state.scope};
 }
@@ -112,6 +114,7 @@ export function createAddressReader(options={}){
         return stop(reason);
       }
       state=begin(r.field);
+      if(options.dependencies)discover(state,scene,cost,options);
       log.field={points:r.field.points.map(t=>t.p),edges:r.field.edges.map(a=>a.filter(e=>!e.barrier).map(e=>e.to)),
         start:r.field.start,goals:r.field.goals,condition:r.field.condition};
     }
@@ -122,7 +125,7 @@ export function createAddressReader(options={}){
     log.assessment=proposal.trace;
     if(!proposal.plan)return stop(proposal.lack);
     const target=proposal.plan[0];
-    receipt=operation('projection',()=>project(state,scene,target,cost));
+    receipt=operation('projection',()=>forecast(state,project(state,scene,target,cost),cost));
     if(!receipt)return stop('no-prevision');
     if(!state.links){
       if(!budget.probes||!budget.investigations&&!investment||remaining<2){
@@ -142,7 +145,7 @@ export function createAddressReader(options={}){
     phase='commit';
     const target=state?identify(state.field,command.p):-1;
     if(!receipt||target!==receipt.target){
-      receipt=operation('projection',()=>state&&scene?project(state,scene,target,cost):undefined);
+      receipt=operation('projection',()=>state&&scene?forecast(state,project(state,scene,target,cost),cost):undefined);
     }
     return {step,command,receipt,cost:cost.report()};
   }
