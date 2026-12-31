@@ -263,7 +263,8 @@ export function development(){
     ['U669','collectiveSpan','population','Enquête immédiate écartée'],
     ['U670','regionPlan','population','Région d’arrivée après épuisement du premier essai'],
     ['U672','possibleStudy','regionPlan','Préparation d’une mesure et révision partielle'],
-    ['U673','projectedRole','possibleStudy','Participant et image projetée']
+    ['U673','projectedRole','possibleStudy','Participant et image projetée'],
+    ['U674','relocate','projectedRole','Déplacement d’un appui déjà installé']
   ];
   const lines=[];
   for(const [id,arm,ref,label]of publications){

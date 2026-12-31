@@ -193,3 +193,18 @@ test('U667 offers more choices at lower expansion counts but does not change the
   assert(m.expansions<earlier.modelAdvice.expansions&&m.checks>earlier.modelAdvice.checks);
   verifyAdvice(m,v.totals.gestures,v.totals.won);
 });
+
+test('U671 eight intact arms issue the same commands even as proposals change',()=>{
+  const x=archive('U671t');
+  assert.equal(x.source,'8838857a0f115616bf839a9561d211428f1a134d');
+  assert.deepEqual(x.runs.map(t=>[t.finished,t.won,t.gestures]),Array(8).fill([10,80,4231]));
+  assert.equal(x.runs.reduce((n,t)=>n+t.gestures,0),33848);
+  for(const r of x.runs.filter(r=>r.counts))assert.deepEqual([r.counts.issued,r.counts.own],[0,0]);
+  for(const p of x.pairs){
+    assert.deepEqual([p.changes.length,p.decisions.length,p.physical.length],[0,0,0]);
+    assert.equal(p.questions.length,[p.left,p.right].includes('U671q')?10:0);
+  }
+  const c=x.runs.find(t=>t.tag==='U671o').counts;
+  assert.deepEqual([c.absent,c.limited,c.offers,c.agreements,c.protected,c.revised],[5,2363,1384,1220,164,26]);
+  assert.equal(c.agreements+c.protected,c.offers);
+});

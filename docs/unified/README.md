@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Dernière évaluation vérifiée U667z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
-**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 55 niveaux sur 80 entre U654 et U673. 4 jeux terminés sur les dix départs ouverts. Écarts entre ces deux mesures sur les mêmes départs ouverts, SS03 +1, SS06 +5, SS09 +4, SS10 +3.
+**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 56 niveaux sur 80 entre U654 et U674. 4 jeux terminés sur les dix départs ouverts. Écarts entre ces deux mesures sur les mêmes départs ouverts, SS03 +1, SS06 +5, SS09 +5, SS10 +3.
 
 | Lecteur isolé | Niveaux natifs | Gains / pertes | Gestes | Développements | Transformations |
 |---|---:|---:|---:|---:|---:|
@@ -27,8 +27,9 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U670](evidence/U670b-projects.json.gz) · Région d’arrivée après épuisement du premier essai | 53/80 | 2 / 0 | 2 562 | 561 995 | [473/800](evidence/U670d-projects.json.gz) |
 | [U672](evidence/U672b-projects.json.gz) · Préparation d’une mesure et révision partielle | 54/80 | 1 / 0 | 2 625 | 570 211 | [484/800](evidence/U672d-projects.json.gz) |
 | [U673](evidence/U673b-projects.json.gz) · Participant et image projetée | 55/80 | 1 / 0 | 2 649 | 610 743 | [491/800](evidence/U673d-projects.json.gz) |
+| [U674](evidence/U674b-projects.json.gz) · Déplacement d’un appui déjà installé | 56/80 | 1 / 0 | 2 733 | 608 365 | [497/800](evidence/U674d-projects.json.gz) |
 
-Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Mesures ultérieures du pilote sur les mêmes départs. U667w (privation) donne 38/80 en 2 568 gestes. U667x (intact) donne 80/80 en 4 231 gestes. U671s (privation) donne 40/80 en 2 632 gestes. Chaque essai est comparé à sa propre référence. U669 et U670 repartent tous deux de U668. Une présentation transformée reste une variante du même jeu.
+Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Mesures ultérieures du pilote sur les mêmes départs. U667w (privation) donne 38/80 en 2 568 gestes. U667x (intact) donne 80/80 en 4 231 gestes. U671s (privation) donne 40/80 en 2 632 gestes. U671t (intact) donne 80/80 en 4 231 gestes. Chaque essai est comparé à sa propre référence. U669 et U670 repartent tous deux de U668. Une présentation transformée reste une variante du même jeu.
 
 Sur les 16 477 occasions du dernier essai masqué, 8 114 sans lecture du modèle, 5 791 limitées par les ressources, 1 749 propositions et 2 remplacements de décision. Les gains du panel sont mesurés séparément.
 
@@ -19823,3 +19824,15 @@ Le calcul passe de 5 013 577 à 5 249 815 développements et de 32 734
 Sur les mêmes 16 477 occasions que U644z, le lecteur passe de 1 604 à 1 749 propositions, avec 1 424 accords, 323 propositions distinctes protégées et deux substitutions effectivement exécutées. Aucun crédit immédiat sur ces deux commandes. L’absence de lecture passe de 8 163 à 8 114 observations, la limitation de ressources de 5 900 à 5 791. Les demandes ouvertes passent de 518 à 531, les lectures non soutenues restent à 292. Les deux premiers taux restent à 49,24 % et 35,15 %, loin du jalon de division par deux.
 
 3 734 895 développements et 25 274 846 transitions du lecteur contre 3 800 318 et 25 957 436. Les contrôles internes passent de 5 416 à 1 706 346. Le temps processeur total sous charge concurrente est de 5 765 secondes. Le calcul n’est pas interchangeable entre ces postes. Le constat porte sur l’accès aux moyens et le coût. Aucun gain de résolution, aucun effet causal indépendant démontré. Les variantes ultérieures restent à qualifier après leurs contrôles de développement.
+
+### U671t · Davantage de propositions, toujours aucun remplacement dans le pilote intact
+
+[Même gel que U671s, huit configurations](evidence/U671t-model.json.gz), 33 848 commandes contrôlées. Chaque condition conserve dix parcours complets et les mêmes 4 231 commandes pour 80/80. Sur U671o, 1 384 offres, dont 1 220 accords et 164 écarts protégés. U671m en compte 1 380. Le coût de la recherche du modèle passe de 1 713 673 à 1 742 113 développements et de 11 608 261 à 11 867 773 transitions. Les changements de relevé sur U671q ne sont pas des interventions. L’écart de deux niveaux obtenu en U671s est donc limité à la privation.
+
+### U674e · Six présentations du même problème de déplacement
+
+[Sept conditions, 165 347 commandes rejouées](evidence/U674d-projects.json.gz), gel `2b671f5d09a368375c562d1f7647fe1f59903e60` comme [U674b](evidence/U674b-projects.json.gz). Le lecteur isolé passe de **491 à 497/800**, 38 présentations terminées sur 100 dans les deux cas. Six écarts de trajectoire et six crédits supplémentaires, tous sur SS09. Aucun niveau perdu. Le premier écart apparaît au geste 229 sous changement de palette, miroir et translation, au 220 sous transposition, rotation horaire et transformation combinée. Après sélection, les six séries de 84 commandes correspondent aux six suites prévues à l’avance, y compris les coordonnées de sélection. Cette vérification porte sur la commande et le crédit. Elle ne prouve pas l’exactitude de chaque détail du monde projeté.
+
+L’acquisition seule, l’estimation seule et le retrait des points d’articulation restent à 491. L’association et son équivalent direct donnent les mêmes commandes à 497. Choisir le premier participant disponible suffit également sur ces données. Les calculs passent de 5 249 815 à 5 235 544 développements, de 34 401 745 à 34 434 022 transitions, les gestes de 23 408 à 23 909. Maximum de 29 branches et p95 hors capteurs et recherche de 3,97 ms pour la combinaison sur cette série en parallèle, au-dessus de la cible.
+
+Deux présentations de SS09 s’arrêtent encore après les trois premières commandes. Deux autres atteignent quatre niveaux. L’hypothèse d’un conflit entre une mesure et la préservation des moyens nécessaires à la suite est enregistrée séparément en [U677](U649-protocole.md). Aucune observation d’échec masqué ne participe à ces décisions.

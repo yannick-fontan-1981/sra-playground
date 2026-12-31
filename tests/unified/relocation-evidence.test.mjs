@@ -51,3 +51,26 @@ test('U674 observes the radius and subsequently the motion of the installed supp
     .filter(t=>t.delta).map(t=>[t.code,t.delta]),[['SS06',-2],['SS09',1]]);
   assert.equal(Object.values(x.arms).reduce((n,a)=>n+a.metrics.actions,0),32305);
 });
+
+test('U674 repositions an installed support under six changed presentations of one opening',()=>{
+  const {x,compare,metrics}=loadStudy('U674d');
+  assert.deepEqual(keys.map(k=>metrics(k).won),[491,491,491,497,497,491,497]);
+  assert.equal(keys.reduce((n,k)=>n+metrics(k).actions,0),165347);
+  assert.deepEqual(keys.map(k=>metrics(k).finished),keys.map(()=>38));
+  const diff=compare('projectedRole','relocate').differences.filter(t=>!t.equal);
+  assert.deepEqual(diff.map(r=>[r.view,r.first.at]),[
+    ['palette',229],['mirror',229],['transpose',220],['clockwise',220],['combined',220],['shift',229]
+  ]);
+  for(const [k,v]of [['handOnly',6],['omitJoints',6],['trySelection',0]])
+    assert.equal((compare(k,'relocate')??compare('relocate',k)).differences.filter(t=>!t.equal).length,v);
+  for(const row of diff){
+    assert.deepEqual([row.code,row.delta],['SS09',1]);
+    const r=x.arms.relocate.records.find(t=>t.code===row.code&&t.view===row.view);
+    const step=x.observations[r.trace].find(t=>t.prior.delivery);
+    assert.deepEqual([step.i,step.after.receipt.left],[row.first.at+1,1]);
+    const steps=x.sequences[r.hash].slice(step.i-1,step.i-1+84);
+    assert.deepEqual(step.prior.delivery.map(t=>t.command),steps.map(t=>
+      ({d:t.action,...t.point&&{p:[t.point.x,t.point.y]}})));
+    assert.equal(steps.at(-1).level,6);
+  }
+});
