@@ -156,3 +156,32 @@ test('Preceding credit plus local progress does not prevent a third interruption
   assert.equal(r.admitted,false);
   assert.equal(r.comparison.supported,false);
 });
+
+test('A feasible but uncredited destination no longer breaks an evidenced continuation',()=>{
+  const a=read('docs/unified/evidence/U630f-advice.json.gz');
+  const previous=read('docs/unified/evidence/U628g-advice.json.gz').runs.at(-1);
+  const [before,split,active,local]=a.runs;
+  assert.deepEqual(previous.records.map(t=>t.hash),before.records.map(t=>t.hash));
+  assert.deepEqual(a.runs.map(t=>t.records[1].won),[3,4,6,6]);
+  assert.deepEqual(a.runs.map(t=>t.records[1].gestures),[146,260,124,118]);
+  for(const r of a.runs){
+    assert.equal(r.records[0].hash,before.records[0].hash);
+    verifyContactCounts(r.counts,r.gestures,r.won);
+  }
+  const changed=(left,right)=>a.pairs.find(x=>x.left===left.tag&&x.right===right.tag).changes;
+  const at=(r,n)=>r.records[1].reviews.find(t=>t.at===n);
+  assert.equal(changed(before,active)[0].first,71);
+  assert.equal(at(before,71).admitted,false);
+  const r=at(active,71);
+  assert.deepEqual(r.comparison.destination,{basis:'observed convergence',tentative:true,split:true,length:5});
+  assert.deepEqual([r.admitted,r.steps,r.incumbent.d,r.proposed.d],[true,14,2,4]);
+  assert.equal(changed(split,active)[0].first,39);
+  assert.equal(at(split,39).comparison.destination.split,false);
+  assert.equal(at(split,39).admitted,false);
+  assert.equal(at(active,39).admitted,true);
+  for(const r of [active,local]){
+    assert.equal(r.inheritance.forecastCredit,5);
+    assert.equal(r.records[1].counts.ownCredit,3);
+    assert.equal(r.records[1].counts.complete,3);
+  }
+});

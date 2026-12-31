@@ -18650,3 +18650,19 @@ Dans le [pilote complet](evidence/U626h-advice.json.gz), l'héritage mémorise s
 [Après retrait du proposant dominant](evidence/U628g-advice.json.gz), cinq éditions du même code donnent trois niveaux sur SS02, à commandes identiques. Sur SKBN, peser la note donne quatre niveaux en 248 gestes. Poursuivre après une transition vérifiée donne trois en 156. Transmettre sans poursuivre donne quatre en 260. Transmettre et poursuivre donne trois en 140. Exiger aussi le lien à un crédit antérieur donne trois en 146. Le lecteur prépare au geste 67 une suite de 18 commandes. Les quatre premières aboutissent, y compris le geste 70 proposé par un tiers. Au 71, l'objectif concurrent s'appuie sur une convergence de formes et un trajet de cinq gestes. Un seul de ses deux modèles prévoit de l'atteindre. Une ressemblance a été observée. Le pilote n'a pas encore constaté de victoire à cet endroit.
 
 **Essai suivant, fixé avant les départs.** Comparer la justification de la destination avec celle du déplacement. Une hypothèse de destination fondée sur la seule perception peut céder devant une relation déjà créditée et une transition vérifiée sur la suite en cours. Les programmes engagés, les preuves d'usage, les objectifs corroborés et les motifs non classés restent protégés. Tester aussi la condition plus stricte d'un désaccord sur la faisabilité du trajet et le retrait de l'exigence de crédit antérieur. Les deux admissions sont ouvertes, les mêmes actions restent payantes et aucun résultat n'est fixé dans le pilote. Reproduction avec les groupes `transmitted`, `corroborated` et `purposes` de `scripts/unified/contact-comparison.mjs`.
+
+<a id="appui-u630"></a>
+### U630f · Quand la faisabilité du trajet ne garantit pas l'utilité du but
+
+[Quatre comparaisons](evidence/U630f-advice.json.gz) depuis la première image sur `ad756fa10`. Retrait du proposant dominant pour les deux admissions déjà résolues concernées. Rejeu natif des 1 408 gestes. SS02 reste exactement à trois niveaux sur huit en 190 gestes. Les autres chiffres portent sur SKBN.
+
+| Justification exigée du lecteur de placement | Niveaux | Gestes | Première différence avec U630b |
+|---|---:|---:|---:|
+| U630b · Conservation de la priorité antérieure | 3/6 | 146 | — |
+| U630c · Exiger aussi des avis divergents sur le trajet concurrent | 4/6 | 260 | 39 |
+| U630d · Distinguer destination supposée et destination corroborée | 6/6 | 124 | 71 |
+| U630e · Même comparaison, sans obligation de réussite passée | 6/6 | 118 | 9 |
+
+Sur U630d, mêmes images et gestes que U630b jusqu'au geste 70. Au geste 71, la commande 4 continue la suite déjà amorcée. La 2 visait la convergence visuelle. Le crédit arrive au geste 84 comme prévu. Les deux prévisions suivantes se terminent aux gestes 105 et 124. Des cinq prévisions après transmission qui aboutissent, certaines sont exécutées avec d'autres lecteurs. Seuls trois derniers gestes sur six sont attribués au proposant de placement. Le rejeu établit l'effet de la règle sur l'ensemble du parcours. Il n'isole pas le seul geste 71 des interventions ultérieures.
+
+Au geste 39 de U630c, le trajet concurrent vers un contact est jugé praticable à l'unanimité. Son intérêt terminal reste à prouver. Subordonner l'intervention à un désaccord sur la faisabilité empêche ici la poursuite. U630e conserve la mémoire et retire seulement l'obligation de s'en justifier pour arbitrer. Une réussite antérieure n'est donc pas indispensable pour donner la priorité à une suite vérifiée. Aucun gain externe. Contrôle du pilote complet séparé.
