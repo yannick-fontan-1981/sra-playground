@@ -55,6 +55,7 @@ export function obligations(g, s, ledger, options = {}) {
       afterReservation: limited
     });
   }
+  if(options.requestsOnly)return {requests,proof};
   // Finishing the helper may undo the condition before it is consumed.
   // Compare schedules at the level of commitments before simulating paths.
   const order = s.agents.map((_, i) => i);

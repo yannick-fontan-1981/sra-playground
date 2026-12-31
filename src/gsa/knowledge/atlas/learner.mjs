@@ -17,6 +17,7 @@ import { finance, inquiry, frontier } from './opportunities.mjs';
 import { supportProblem, recruit } from './supports.mjs';
 import { combineLayers, proposeLayers, actualLayer, absorbLayers } from './layered-plans.mjs';
 import { AccessWindows } from './access-window.mjs';
+import { updateVisits } from './function-duration.mjs';
 import { currentEvidence, layeredEvidence } from './project-evidence.mjs';
 
 const atlas = compileAtlas();
@@ -79,13 +80,23 @@ const booleanOptions = [
   'sustained',
   'staticSchedule',
   'noSubstitute',
-  'noReservation'
+  'noReservation',
+  'functional',
+  'givenRequirements'
 ];
 const knownParents = new Set(atlas.parents.classes.map((c) => c.id));
 
 export function createLearner(options = {}) {
-  record(options, [], ['withdraw', 'without', 'limit', 'contactSearch', ...booleanOptions]);
+  record(options, [], ['withdraw', 'without', 'limit', 'contactSearch', 'detach', ...booleanOptions]);
   const settings = structuredClone(options);
+  if (settings.functional && (!settings.silhouettes || settings.globalOnly))
+    throw Error('Functional interpretation requires an enabled layer model');
+  if ((settings.givenRequirements || settings.detach) && !settings.functional)
+    throw Error('Missing functional interpretation');
+  const detachable = ['samePlacement','indispensable','substitute','reservation','shortage','support',
+    'protect','trigger','compatible','sideEffects','realization','interference','duration','capacity'];
+  if (settings.detach && (!Array.isArray(settings.detach) || settings.detach.some(t => !detachable.includes(t))))
+    throw Error('Unknown functional relation');
   if (settings.sustained && !settings.globalOnly)
     throw Error('Continuous direct frontier requires joint search');
   if ((settings.agentOnly && settings.cargoOnly) || (settings.globalOnly && settings.staticSchedule))
@@ -441,7 +452,12 @@ export function createLearner(options = {}) {
   }
   function learn({ frame, credit }) {
     if (layer) {
+      const plan = layer.plan, prior = layer.state;
       const result = absorbLayers(layer, pending, { credit, frame }, ledger, settings, turn, measured);
+      if (settings.functional) {
+        const updates = updateVisits(layer,plan,turn,result,prior);
+        if (updates) result.functions=updates;
+      }
       if (!credit) frameSeen = frame.map((row) => Array.from(row));
       return result;
     }
@@ -559,7 +575,8 @@ export function createLearner(options = {}) {
       diagnostics,
       latest: ledger?.records,
       ...(layer
-        ? { layered: true, laws: layer.rules.laws, revisions: layer.changes }
+        ? { layered: true, laws: layer.rules.laws, revisions: layer.changes,
+          ...(settings.functional && { attempt: layer.attempt }) }
         : { laws: m?.live.map((row, i) => row.map((r) => m.candidates[i].indexOf(r))) }),
       refuted: [...refuted],
       goal,

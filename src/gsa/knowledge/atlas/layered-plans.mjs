@@ -2,6 +2,8 @@
 // finite gate model. The image may be sufficient for only part of it.
 import { pairedSurface, layeredWorld, illustrated } from './insignia.mjs';
 import { obligations, routeTasks, stamp } from './pledges.mjs';
+import { discover } from './function-projects.mjs';
+import { bindVisits, forecastVisits } from './function-duration.mjs';
 import { jointPath, sustainedPath } from './leases.mjs';
 import { finance } from './opportunities.mjs';
 import { commandOf, publicOperation } from '../../factors/role-dynamics.mjs';
@@ -102,9 +104,24 @@ export function proposeLayers(m, profile, q, budget, settings, menu, remaining, 
   const continuing = !!m.plan;
   let protocol;
   if (!continuing) {
-    if (!settings.globalOnly && !m.changes.some((t) => t.kind === 'borrow') && !rules.cargoOnly)
-      protocol = obligations(g, s, q, settings);
+    if (!settings.globalOnly && !m.changes.some((t) => t.kind === 'borrow') && !rules.cargoOnly) {
+      if (settings.functional) {
+        const prior = settings.givenRequirements ? obligations(g,s,q,{...settings,requestsOnly:true}) : undefined;
+        if (!settings.givenRequirements || prior) protocol = discover(m,q,budget,settings,prior);
+      } else protocol = obligations(g, s, q, settings);
+    }
     m.plan = measure('search', () => build(m, menu, remaining, budget, settings, protocol?.schedule));
+    if (settings.functional) {
+      m.attempt = protocol?.report;
+      if (m.plan) {
+        const fallback = m.plan.cost.some(t=>!['finish','prepare'].includes(t.kind));
+        m.plan.generation = m.generation = (m.generation ?? 0) + 1;
+        if (!fallback) {
+          m.plan.visits = bindVisits(m,protocol,m.plan,m.generation,turn,budget);
+          if (!m.plan.visits) m.plan=undefined;
+        }
+      }
+    }
   }
   if (!m.plan)
     return stop(!budget.walks || !budget.search || !budget.edges ? 'search-limit' : 'unmet-conditions');
@@ -114,6 +131,7 @@ export function proposeLayers(m, profile, q, budget, settings, menu, remaining, 
   if (!menu.includes(choice.d) || m.tried.get(stamp(s))?.has(op)) return stop('unavailable-or-repeated');
   if (!finance(q, { path: program, intent: 'complete' }, remaining)) return stop('unfunded');
   const expected = forecastLayers(m, op, q, settings);
+  const obligation = settings.functional && forecastVisits(m,q,turn,settings,expected);
   if (stamp(expected.alternatives[0].state) !== stamp(program[0].state)) return stop('broken-projection');
   const proof = {
     at: turn,
@@ -147,7 +165,10 @@ export function proposeLayers(m, profile, q, budget, settings, menu, remaining, 
       length: program.length,
       task,
       intermediate: task.kind === 'prepare',
-      ...(!continuing && { cost, protocol })
+      ...(!continuing && { cost, protocol }),
+      ...(settings.functional && { generation: m.generation,
+        ...(!continuing && { visits: m.plan.visits }),
+        ...(obligation && { obligation }) })
     },
     inquiry: expected.preview.shared ? 'none' : 'on-path',
     preview: expected.preview,

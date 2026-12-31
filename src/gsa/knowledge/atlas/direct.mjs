@@ -169,6 +169,51 @@ function calculate(term, v) {
         }
       return points(out);
     }
+    case 'reasoning.constraints.hitting': {
+      const options=v[term+'#alternatives'],values=[...new Set(options.flat())];
+      if(options.length>64||values.length>12)return;
+      let best;
+      // Branch on the least supplied outstanding question. Ties use
+      // the input order of the symbols, not their numeric identities.
+      const visited=new Set();
+      function cover(chosen,outstanding){
+        if(visited.has(chosen))return;
+        visited.add(chosen);
+        const result=values.filter((_,i)=>chosen&(1<<i));
+        if(!outstanding.length){
+          if(!best||result.length<best.result.length||result.length===best.result.length&&chosen<best.chosen)
+            best={chosen,result};
+          return;
+        }
+        if(best&&result.length>=best.result.length)return;
+        const focus=outstanding.reduce((a,b)=>a.length<=b.length?a:b);
+        for(const x of focus)cover(chosen|(1<<values.indexOf(x)),outstanding.filter(a=>!a.includes(x)));
+      }
+      cover(0,options);
+      return best&&sorted(best.result);
+    }
+    case 'reasoning.planning.threats': {
+      const a=v[term+'#produced'],p=v[term+'#consumed'],d=v[term+'#destroyed'];
+      if(a.length!==p.length||p.length!==d.length||a.length>70)return;
+      const result=[];
+      for(const [i,needed]of p.entries())for(const x of needed){
+        let j=i-1;
+        while(j>=0&&!a[j].includes(x))j--;
+        if(j<0)continue;
+        for(let k=j+1;k<i;k++)if(d[k].includes(x)){
+          if(result.length>=512)return;
+          result.push([j,k,i,x]);
+        }
+      }
+      return result;
+    }
+    case 'mobilization.continuity.temporal': {
+      const p=name=>v[term+'#'+name];
+      if(!p('applicable'))return 0;
+      if(!p('known'))return -1;
+      if(p('maintain'))return 1;
+      return p('needAt')>p('now')?3:2;
+    }
     case 'reasoning.constraints.hall': {
       // Maximum matching, instead of considering every subset of jobs.
       const rows = v[term + '#domains'],

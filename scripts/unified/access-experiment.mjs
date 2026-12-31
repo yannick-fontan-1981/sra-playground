@@ -121,7 +121,8 @@ export function compare(a,b){
     assert.equal(u.after,v.after);
   }
   if(a.hash===b.hash){assert(n===a.replay&&n===b.replay);return}
-  assert.equal(a.decisions[n]?.prior??a.decisions[n-1]?.after,b.decisions[n]?.prior??b.decisions[n-1]?.after);
+  const prefix=t=>t.decisions[n]?.prior??(n?t.decisions[n-1]?.after:t.opening);
+  assert.equal(prefix(a),prefix(b));
   return {code:a.code,step:n+1,control:a.decisions[n],treatment:b.decisions[n],
     delta:b.won-a.won,commands:b.replay-a.replay};
 }
