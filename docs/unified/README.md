@@ -20366,3 +20366,25 @@ Sur une planche construite pour le test, une hypothèse injectée change le prem
 Lorsqu’une condition ferme toutes les continuations ou qu’il ne reste qu’une expérience déjà refusée, le lecteur peut simuler sa suppression dans le solde du même budget. Le moyen envisagé doit permettre un contraste observable. Les deux prévisions restent séparées pour ne pas compter la surprise comme une confirmation du modèle antérieur. Sur les trois diagnostics ouverts après U695, les deux types de révision combinés permettent d’atteindre le crédit. Le premier exemple de circulation prévoit deux suites de deux gestes. Le geste en (13,39) contredit les deux modèles initiaux et confirme leurs deux projections alternatives. Son prix de préparation est de huit développements et soixante transitions, auxquels s’ajoute la vérification des deux contrastes.
 
 Reprendre les 576 départs libres et les mêmes mémoires de U695 sans requalifier cette population en réserve. Témoin U695 reproduit jusque dans les empreintes des décisions. Comparer retrait lié à chaque loi, implications séparées, rappel des exceptions, expérience qui relaxe une condition, compositions, direct, coût réduit et départ froid. Le lecteur garde son comportement U695 en l’absence de ces options. `node --max-old-space-size=3072 scripts/unified/pulse-revisions.mjs ../U696b-revisions.json.gz` depuis le gel, puis `node --test tests/unified/condition-scope.test.mjs tests/unified/condition-induction.test.mjs tests/unified/pulse-result.test.mjs tests/unified/quantity-reader.test.mjs`.
+
+### U696b · Une condition peut rester nécessaire après la perte de sa suffisance
+
+[Gel](https://github.com/yannick-fontan-1981/sra-playground/commit/dd18a1cf19fddf581854a6b4cc0aea49bef4af9f) · [Journal complet](evidence/U696b-revisions.json.gz) · [Vérificateur](../../scripts/unified/pulse-review.mjs). Relecture de 18 447 commandes sur les 576 présentations de U695 désormais exposées. Le témoin reproduit chaque empreinte. Les gains et pertes ci-dessous sont appariés face à ce témoin.
+
+| Intervention | Crédits | Gains | Pertes | Gestes |
+|---|---:|---:|---:|---:|
+| U695 transféré | 394 | 0 | 0 | 1 834 |
+| Retrait du couple loi et condition | 396 | 12 | 10 | 1 820 |
+| Deux implications distinctes par loi | 394 | 4 | 4 | 1 810 |
+| Implications et exceptions mémorisées | 404 | 14 | 4 | 1 824 |
+| Contestation du dernier blocage seule | 398 | 4 | 0 | 1 864 |
+| Implications et contestation | 398 | 8 | 4 | 1 840 |
+| Les trois et calcul direct, chacun | 408 | 18 | 4 | 1 890 |
+| Les trois, plafond de recherche réduit | 400 | 18 | 12 | 1 861 |
+| Froid avec contestation | 350 | 16 | 60 | 1 814 |
+
+Le traitement complet gagne 8, 2, 2 et 2 présentations respectivement dans la circulation, les signes, le décalage et les marques. Sept bases en progrès, une en recul et 64 inchangées. Les changements de porteur passent de 44 à 52 sur 76. Les 264/272 de la convention conservée sont préservés. Le rappel des exceptions ajoute dix crédits sans perte face à la même combinaison privée de ce rappel. Interroger une condition bloquante en ajoute quatre sans perte sur le bras qui possède déjà les exceptions. L’interaction de ces deux ajouts avec les implications séparées comme socle est nulle sur le score. La révision directionnelle seule ne gagne rien en moyenne.
+
+Le direct retrouve toutes les décisions et conclusions, avec les mêmes 874 298 développements et 5 378 352 transitions. Maximum 32 branches, aucun appel refusé pour dépassement du budget. Médiane, p95 et maximum 2,705, 12,487 et 18,981 ms, hors perception et recherche 0,439, 0,963 et 1,921 ms. Le temps processeur cumulé vaut 9,547 s, contre 8,903 au témoin et 8,912 au direct. La charge des requêtes et des comparaisons doit être comptée même avec moins de transitions. Contrôle complet par `node scripts/unified/pulse-review.mjs docs/unified/evidence/U696b-revisions.json.gz`.
+
+Les quatre pertes proviennent de `record/held-15` sous la loi concurrente. Il faut ici une absence. La première commande est refusée en présence de l’appui. Au lieu de mesurer le cas opposé, le lecteur conserve une nécessité encore possible et privilégie de nouveaux essais de même signe. Quand il découvre que la commande peut agir sans appui, le délai est consommé. Il faut en outre vérifier qu’une nouvelle relation locale puisse prendre la place des deux implications réfutées. Ces observations orientent le développement. Aucune nouvelle réserve, aucun changement du pilote par défaut.
