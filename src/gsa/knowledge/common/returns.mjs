@@ -14,9 +14,11 @@ const status=(value,expected=true)=>value===undefined?'unmeasured':
   value===expected?'confirmed':'contradicted';
 const locate=(shapes,p)=>p?shapes.findIndex(t=>contains(t.bbox,p)):-1;
 
-function anticipateContact(x,s,command,cost){
+function anticipateContact(x,s,command,cost,parts){
   const target=locate(x.field.points,command.p);
-  const facts=forecast(x,project(x,s,target,cost),cost);
+  const whole=project(x,s,target,cost);
+  const facts=forecast(x,whole??(parts&&{target:parts.target,p:parts.p,origin:parts.origin,
+    claims:parts.claims,partial:true}),cost);
   if(!facts)return;
   const {origin,p,claims,condition}=facts;
   const test=!x.links;
@@ -24,9 +26,16 @@ function anticipateContact(x,s,command,cost){
     alternatives:['stationary','reconfiguration'],...condition&&{receiver:condition.receiver,
       possibleResponses:condition.models.map(m=>[m.requires,m.change])}}};
 }
-function readContact(x,before,after,{facts},cost){
-  const {target,claims}=facts;
-  const {displaced,values,retained,lack}=settle(x,claims,before,after,cost);
+function readContact(x,before,after,{facts},cost,parts){
+  const {target}=facts;
+  let claims=facts.claims;
+  let {displaced,values,retained,lack}=facts.partial?{values:[]}:settle(x,claims,before,after,cost);
+  const recovered=!displaced&&!lack&&parts?.retained?.length;
+  if(recovered){
+    retained=x.tracks.filter(t=>parts.retained.includes(t.id));
+    claims=parts.claims;
+    displaced=retained.length>0;
+  }
   if(lack)return {status:'unmeasured',stop:lack};
   const condition=adjust(x,after,facts,displaced,cost,{});
   if(!displaced){
@@ -42,6 +51,7 @@ function readContact(x,before,after,{facts},cost){
   x.tracks=retained.map(t=>({...t,anchor:claims.find(k=>k.id===t.id).h.destination}));
   const previous=x.scope,marks=residual(x,after,cost);
   return {status:'confirmed',at:target,retained:x.tracks.length,
+    ...recovered&&{continuity:'predicted-material'},
     residue:x.scope,markTest:marks.lack??'measured',condition,
     ...x.scope!==previous&&{revision:x.scope==='trail'?'distinguishing-mark':'no-lasting-mark'}};
 }
@@ -153,8 +163,8 @@ const operations={
 export function predict(state,command,cost,extensions){
   const results=[];
   for(const [k,x] of state.available){
-    const predict=extensions?.measurements?.[k]?.[0]??operations[k][0];
-    const t=predict(x,state.scene,command,cost,operations[k]?.[0]);
+    const extended=extensions?.measurements?.[k]?.[0];
+    const t=extended?extended(x,state.scene,command,cost,operations[k]?.[0]):operations[k][0](x,state.scene,command,cost);
     if(t)results.push({key:k,...t});
   }
   return results;
@@ -165,9 +175,10 @@ export function revise(state,receipts,response,cost,extensions){
   const after=scan(response.frame),reads=[];
   for(const [k,x]of state.available){
     const t=receipts.find(r=>r.key===k);
-    const revise=extensions?.measurements?.[k]?.[1]??operations[k][1];
-    const out=t?revise(x,state.scene,after,t,cost,operations[k]?.[1],response.menu):
-      {status:'unmeasured',stop:'unbound-effective-action'};
+    const extended=extensions?.measurements?.[k]?.[1];
+    const out=!t?{status:'unmeasured',stop:'unbound-effective-action'}:
+      extended?extended(x,state.scene,after,t,cost,operations[k]?.[1],response.menu):
+        operations[k][1](x,state.scene,after,t,cost);
     if(out.stop)state.available.delete(k);
     reads.push({relation:k,...out});
   }

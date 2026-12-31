@@ -1,6 +1,7 @@
 // Future use of a presently missing transition needs an explanation.
 // Observations, analogical extensions and projected changes have separate
 // witnesses. Nothing here chooses an action or consults a chosen plan.
+import {anchors,anticipateParts,verifyParts} from './projected-parts.mjs';
 import {offers} from '../atlas/address-space.mjs';
 import {canonical} from './knowledge.mjs';
 
@@ -122,6 +123,7 @@ function refresh(x,scene,cost){
 
 export function install(x,scene,cost,options){
   const {field}=x;
+  if(options.parts)x.parts=anchors(x,scene,cost);
   if(field.condition.tone==null)return;
   const groups=families(field,cost);
   x.availability={groups,bindings:options.infer?bind(groups,cost):[],absent:new Map(),
@@ -132,7 +134,9 @@ export function install(x,scene,cost,options){
 // A single transparent contact. Record a forecast of remote changes
 // BEFORE seeing their values. Also run when another controller acts.
 function expect(x,scene,command,cost,ordinary){
-  const receipt=ordinary(x,scene,command,cost);
+  const parts=anticipateParts(x,scene,command,cost);
+  let receipt=ordinary(x,scene,command,cost,parts);
+  if(parts&&receipt)receipt={...receipt,parts,view:{...receipt.view,parts:parts.view}};
   const law=x.availability?.active;
   if(!receipt||!law)return receipt;
   const changed=law.controls.includes(receipt.facts.target);
@@ -142,7 +146,10 @@ function expect(x,scene,command,cost,ordinary){
   return {...receipt,shift,view:{...receipt.view,shift}};
 }
 function revise(x,before,after,receipt,cost,ordinary){
-  const from=x.where,out=ordinary(x,before,after,receipt,cost),m=x.availability;
+  const test=receipt.parts&&verifyParts(receipt.parts,after,cost);
+  const parts=test&&{...test,claims:receipt.parts.claims};
+  const from=x.where,out=ordinary(x,before,after,receipt,cost,parts),m=x.availability;
+  if(test)out.material=test.checks;
   if(!m||out.stop)return out;
   const f=receipt.shift;
   if(f&&out.status==='confirmed'){
