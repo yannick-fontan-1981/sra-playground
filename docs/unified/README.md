@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Dernière évaluation vérifiée U671z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
-**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 56 niveaux sur 80 entre U654 et U677. 4 jeux terminés sur les dix départs ouverts. Écarts entre ces deux mesures sur les mêmes départs ouverts, SS03 +1, SS06 +5, SS09 +5, SS10 +3.
+**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 56 niveaux sur 80 entre U654 et U679. 4 jeux terminés sur les dix départs ouverts. Écarts entre ces deux mesures sur les mêmes départs ouverts, SS03 +1, SS06 +5, SS09 +5, SS10 +3.
 
 | Lecteur isolé | Niveaux natifs | Gains / pertes | Gestes | Développements | Transformations |
 |---|---:|---:|---:|---:|---:|
@@ -29,6 +29,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U673](evidence/U673b-projects.json.gz) · Participant et image projetée | 55/80 | 1 / 0 | 2 649 | 610 743 | [491/800](evidence/U673d-projects.json.gz) |
 | [U674](evidence/U674b-projects.json.gz) · Déplacement d’un appui déjà installé | 56/80 | 1 / 0 | 2 733 | 608 365 | [497/800](evidence/U674d-projects.json.gz) |
 | [U677](evidence/U677b-projects.json.gz) · Préserver le choix d’utilisation des moyens | 56/80 | 0 / 0 | 2 733 | 608 365 | [509/800](evidence/U677d-projects.json.gz) |
+| [U679](evidence/U679b-projects.json.gz) · Origine d’un objet et conditions de réception | 56/80 | 0 / 0 | 2 735 | 604 609 | [514/800](evidence/U679d-projects.json.gz) |
 
 Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Mesures ultérieures du pilote sur les mêmes départs. U667w (privation) donne 38/80 en 2 568 gestes. U667x (intact) donne 80/80 en 4 231 gestes. U671s (privation) donne 40/80 en 2 632 gestes. U671t (intact) donne 80/80 en 4 231 gestes. U676k (intact, préfixe confirmé) donne 80/80 en 4 193 gestes. U676k (intact, entrée vérifiée) donne 80/80 en 4 165 gestes. U676k (retrait du contrôle de trajet) donne 79/80 en 4 197 gestes. Chaque essai est comparé à sa propre référence. U669 et U670 repartent tous deux de U668. Une présentation transformée reste une variante du même jeu.
 
@@ -19946,6 +19947,16 @@ Le lecteur dispose du test d’une loi observée chez un autre acteur, du moteur
 
 ### U681b · Le coût d’évincer une hypothèse de coopération
 
-[Onze conditions depuis l’ouverture](evidence/U681b-projects.json.gz) au même gel que U681c, 30 009 commandes contrôlées. Le gain d’une reprise à historique imposé ne se retrouve pas sur les dix départs natifs de développement. Le lecteur prudent et le calcul direct obtiennent **56/80 en 2 733 commandes**, parcours inchangés. Après 199 commandes sur SS10, la loi concurrente ferait diverger le projet au 37ᵉ pas prévu. La recherche comparative est coupée à 12 000 développements (84 000 transitions facturées). Aucune confiance acquise, aucune commande changée, aucun bénéfice.
+[Onze conditions depuis l’ouverture](evidence/U681b-projects.json.gz) au même gel que U681c, 30 009 commandes contrôlées. Le gain d’une reprise à historique imposé ne se retrouve pas sur les dix départs natifs de développement. Le lecteur prudent et le calcul direct obtiennent **56/80 en 2 733 commandes**, parcours inchangés. Avant le choix 199 sur SS10, la loi concurrente ferait diverger le projet au 37ᵉ pas prévu. La recherche comparative est coupée à 12 000 développements (84 000 transitions facturées). Aucune confiance acquise, aucune commande changée, aucun bénéfice.
 
-L’emprunt prioritaire qui suffisait sur U681c obtient **55/80**. Sur SS07, après 43 commandes, il reste deux essais. Donner la poussée aux deux participants prend 2 562 développements. Le deuxième essai, poussée et mouvement sans influence, en prend 506 et épuise le nombre de recherches. L’ordre témoin essayait d’abord ce second couple puis poussée et traction. Ce dernier construit en 1 121 développements un trajet de 58 commandes validé jusqu’au crédit. La perte porte sur la possibilité de rechercher ce dernier couple. La suite doit justifier les attributions à partir de leur utilité dans le projet et chiffrer les alternatives évincées. Aucune de ces politiques n’est promue dans le pilote.
+L’emprunt prioritaire qui suffisait sur U681c obtient **55/80**. Sur SS07, après 42 commandes, il reste deux essais. Donner la poussée aux deux participants prend 2 562 développements. Le deuxième essai, poussée et mouvement sans influence, en prend 506 et épuise le nombre de recherches. L’ordre témoin essayait d’abord ce second couple puis poussée et traction. Ce dernier construit en 1 121 développements un trajet de 58 commandes validé jusqu’au crédit. La perte porte sur la possibilité de rechercher ce dernier couple. La suite doit justifier les attributions à partir de leur utilité dans le projet et chiffrer les alternatives évincées. Aucune de ces politiques n’est promue dans le pilote.
+
+### U679e · Un départ transformé donne accès à cinq niveaux de plus
+
+[Matériel contrôlé](evidence/U679d-projects.json.gz) au [gel](https://github.com/yannick-fontan-1981/sra-playground/commit/253ca9f31668d7d9f3400d37438ba5fa1ca3236a). 196 878 commandes des huit conditions sur les cent vues de développement. **509 → 514/800, +5 et aucune perte, 38/100 parcours complets dans les deux cas.** Quatre trajectoires changées. Les cinq crédits dépendent tous du même départ de SS06 réfléchi selon l’antidiagonale. Les traiter comme cinq transferts indépendants surestimerait le résultat.
+
+Au choix 34 le lecteur privilégie la position 294 comme origine. Depuis 275, l’objet se trouverait sur une interruption du sol sans en assurer la continuité. Les deux hypothèses produisent le même premier geste 4. Au choix 35, prendre 1 au lieu de 4 engage le projet de 32 commandes. L’ancien lecteur s’arrête après 35 commandes et un crédit. Le traitement franchit six niveaux en 226 commandes. Retirer l’autorité de la préférence ou sa prémisse rétablit la référence. Le calcul direct et le seul indice de couleur au centre réussissent aussi ce même parcours. La révision tardive n’apporte aucun niveau. Pas d’avantage démontré sur le calcul simple.
+
+**Coût.** 24 511 → 24 708 commandes, 5 372 890 → 5 437 589 développements, 35 479 106 → 35 956 732 transitions facturées. Maximum 30 branches. Le résultat natif U679b reste à 56/80. Il ne s’agit pas d’un nouvel univers.
+
+Précision de lecture U681b. Les rangs de projection 43 et 199 sont les choix en cours, soit après 42 et 198 gestes respectivement. Le lecteur qui a consommé ses recherches sur SS07 s’arrête après le 42ᵉ geste.

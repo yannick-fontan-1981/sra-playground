@@ -140,3 +140,21 @@ test('U681 from opening a copied role can spend the last opportunity for a disti
   assert.deepEqual([alternative.at,alternative.comparison.old.at,alternative.comparison.status],
     [199,37,'unresolved']);
 });
+
+test('U679 the five additional credits share one transformed opening and a simpler cue',()=>{
+  const {x,same,pairs}=study('U679d');
+  assert.equal(Object.values(x.arms).reduce((n,t)=>n+t.metrics.actions,0),196878);
+  assert(same('receiver','transferable')&&same('stock','readReceipt')&&same('stock','withholdOrigin'));
+  const differences=pairs('stock','transferable').differences;
+  assert.equal(differences.filter(t=>!t.equal).length,4);
+  assert.deepEqual(differences.filter(t=>t.delta).map(t=>[t.code,t.view,t.delta]),[['SS06','anti',5]]);
+  const r=k=>x.arms[k].records.find(t=>t.code==='SS06'&&t.view==='anti');
+  assert.equal(r('visibleTone').hash,r('transferable').hash);
+  const base=x.sequences[r('stock').hash],revised=x.sequences[r('transferable').hash];
+  assert.deepEqual([base.length,revised.length],[35,226]);
+  assert.deepEqual(base.slice(0,34),revised.slice(0,34));
+  assert.deepEqual([base[34].action,revised[34].action],[4,1]);
+  const before=x.observations[r('transferable').trace].find(t=>t.i===34).prior;
+  assert.deepEqual(before.surface.reception.choices.map(t=>[t.source,t.excluded]),[[275,true],[294,false]]);
+  assert.equal(before.surface.reception.selected,1);
+});
