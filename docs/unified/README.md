@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Dernière évaluation vérifiée U644z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
-**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 47 niveaux sur 80 entre U654 et U659. 3 jeux terminés sur les dix départs ouverts. Gains nets sur les départs connus, SS10 +3 et SS09 +2.
+**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 48 niveaux sur 80 entre U654 et U661. 4 jeux terminés sur les dix départs ouverts. Gains nets sur les départs connus, SS10 +3 et SS09 +2 et SS03 +1.
 
 | Lecteur isolé | Niveaux natifs | Gains / pertes | Gestes | Développements | Transformations |
 |---|---:|---:|---:|---:|---:|
@@ -18,6 +18,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U657](evidence/U657b-projects.json.gz) · Obstacles liés | 45/80 | 1 / 0 | 2 111 | 452 310 | [432/800](evidence/U657d-projects.json.gz) |
 | [U658](evidence/U658b-projects.json.gz) · Appuis consommés | 46/80 | 1 / 0 | 2 191 | 433 451 | [435/800](evidence/U658d-projects.json.gz) |
 | [U659](evidence/U659b-projects.json.gz) · Rôles et accès révisés | 47/80 | 1 / 0 | 2 237 | 434 829 | [438/800](evidence/U659d-projects.json.gz) |
+| [U661](evidence/U661b-projects.json.gz) · Superpositions et transmission | 48/80 | 1 / 0 | 2 381 | 468 751 | [446/800](evidence/U661d-projects.json.gz) |
 
 Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Ces contrôles précèdent les modifications du lecteur. Une présentation transformée reste une variante du même jeu.
 
@@ -19436,3 +19437,32 @@ Chaque colonne correspond à 12 tirages de huit états, avec commandes, couleurs
 Le lecteur apprend la table des effets individuels à partir des actions qu'il choisit. La projection de plusieurs lectures, la grammaire de couverture, les hypothèses de stabilité et le moment de réexaminer la première représentation sont encore programmés. Il s'agit d'une composition inédite de connaissances acquises sur les mêmes mondes, sans preuve de transfert vers un jeu inconnu. La suite doit mettre à l'épreuve la découverte de la transformation elle-même et la comparer à une représentation initiale déjà assez riche.
 
 **Vérifier** avec `node --test tests/knowledge/atlas/episode-reader.test.mjs tests/unified/held-observations.test.mjs`. Le contrôle rejoue les commandes des douze politiques, recalcule le comparateur, reconstruit le premier apprentissage et vérifie les scellés avant chaque action du premier essai corrigé. L'empreinte commune des parcours et des diagnostics hors temps est `da4a34adb5982bf82d7bfac90bfb2205a2a368b3b7bc23b117e42433f27c8ae1`.
+
+### U661 · Faire varier une propriété visuelle, puis la méthode de recherche
+
+Le lot 3 commence sur une contradiction du lecteur isolé, puis sur une recherche qui s'épuise. Développement ouvert, contrôle au [code U661a](https://github.com/yannick-fontan-1981/sra-playground/commit/8cf8357377e3d1fba9404255bd93c1b9c122fe30) avec U659 conservé. Le pilote partagé résolvait déjà ces dix jeux.
+
+**SS03, dernier départ atteint par le lecteur.** Au geste 331 depuis l'ouverture, la lecture de l'occupation signale six charges là où la carte initiale en voyait quatre. Les deux dessins supplémentaires sont restés identiques. Une apparition physique explique mal cette différence. La nouvelle hypothèse remet en cause l'interprétation de la surface, en conservant le repère, les autres occupants, le déplacement et les destinations. L'égalité du centre est compatible avec les dessins mais échoue à rétablir le compte. Pour chaque objet, trois sommets sur quatre portent un même signe et le quatrième varie. En remplaçant l'unanimité par une majorité locale, le lecteur récupère les deux charges ainsi que les relations entre les appuis et les trois récepteurs. Le premier geste différent est le 332, commande 3 au lieu de 4. Une prévision incompatible avec les récepteurs ou un changement d'épisode impose de réexaminer cette lecture.
+
+**Seconde insuffisance.** Au geste 334, il reste une loi de mouvement et la projection initiale a atteint 12 000 développements sans achever. Le mécanisme historique `rankRoutes` identifiait déjà une file de six emplacements entre un actionneur et un appui. La relation physique et le schéma d'alignement sont fournis. La faiblesse du classement est de pouvoir privilégier une formation presque prête qui laisse une partie de la réserve du mauvais côté de l'accès. Le nouveau calcul estime les places à pourvoir, le déficit du côté où les appuis seront requis et l'approche d'une source. Les objets en surplus n'ajoutent aucune obligation. La recherche conserve des configurations d'occupation différentes à chaque profondeur, dans le budget restant. La portée est limitée à une transmission sans concurrente, avec une loi restante par acteur. Seules l'affectation, les valeurs et la suite sont reconstruites. Les circonstances de la reprise et le choix de ces transformations restent programmés.
+
+**Prévision vérifiable.** Il manque six appuis au début, dont deux que la réserve du côté récepteur ne peut pas fournir. La reprise utilise 9 426 développements et 37 704 transitions pour prévoir 161 gestes. La transmission requiert les six places occupées au même instant avant le pas 153 de ce projet, soit le geste 486. Les 160 retours intermédiaires conservent le projet. Le crédit arrive au geste 494. Les nombres d'actions par niveau sont 42, 27, 61, 46, 42, 64, 48 et 164. Les interventions isolent la recherche d'une possibilité, sans attribuer au lecteur la découverte du principe de transmission.
+
+**Limites de l'attribution.** La représentation a été travaillée sur les ouvertures autorisées. Le diagnostic a inclus une comparaison après coup avec les commandes publiques du pilote U644c sur SS03. Avec la loi retenue et la lecture corrigée, les 143 états intermédiaires de participants du dernier niveau concordent. Cette vérification est conditionnée par des connaissances acquises ensuite. Aucune commande de cette trajectoire ne sert d'entrée au lecteur. L'ordre de recherche et la largeur ont été étudiés sur ce même diagnostic. Les variantes graphiques ne sont pas des jeux indépendants.
+
+**Retraits.** Sur SS03, SS06 et SS08, chacun en onze présentations, le témoin, la relecture seule et la réorganisation seule donnent 131/264. Ensemble elles donnent 140/264. L'interaction de +9 crédits est concentrée sur SS03. Une lecture qui exige l'égalité stricte, le classement antérieur, la file de recherche antérieure, leur répétition à budget disponible, l'oubli de l'isolement ou la suppression de la diversité des configurations ramènent chacun à 131. Sans la distance d'approche, une présentation réussit encore et le total est de 132. Sur le départ natif, avec la seule relecture le lecteur s'arrête après 340 commandes. La continuation commune est suivie d'un geste 341 supplémentaire avec les deux changements. Énumérer toutes les valeurs candidates au lieu d'utiliser la majorité suffit également et reproduit les décisions. L'essai établit l'intérêt de rouvrir la propriété, sans avantage de résolution propre au répertoire.
+
+| Série | Niveaux | Terminés | Gestes | Développements | Transitions | CPU en secondes |
+|---|---:|---:|---:|---:|---:|---:|
+| U659, dix natifs | 47/80 | 3/10 | 2 237 | 434 829 | 2 837 669 | 39,908 |
+| U661, dix natifs | 48/80 | 4/10 | 2 381 | 468 751 | 2 973 362 | 47,138 |
+| U661, direct natif | 48/80 | 4/10 | 2 381 | 468 751 | 2 973 362 | 47,109 |
+| U659, transformations | 438/800 | 30/100 | 20 448 | 3 805 707 | 24 674 780 | 428,704 |
+| U661, transformations | 446/800 | 38/100 | 21 516 | 4 145 283 | 26 033 122 | 477,357 |
+| U661, direct transformé | 446/800 | 38/100 | 21 516 | 4 145 283 | 26 033 122 | 450,810 |
+
+Aucune perte par niveau sur les 110 départs. Le calcul direct à mêmes hypothèses reproduit les parcours et les révisions. Sur les onze présentations de SS03, la réinterprétation aboutit onze fois. La transposition et la rotation antihoraire épuisent le nombre de recherches et restent à sept crédits. Sur 54 épisodes natifs et 2 387 occasions, dont six abstentions terminales, maximum de 29 branches et huit épisodes ayant atteint au moins un plafond. Temps par occasion en millisecondes, médiane 4,89, 95e centile 14,57, maximum 591,36. Hors capteurs et recherche, 2,79 au 95e centile. Maximum du processus 409 588 Kio. Comparaisons CPU entre passages concurrents, sans conclusion de vitesse générale. Les contrôles du pilote intact, avec privation et masqué restent ceux de U644.
+
+**Prochaine réfutation.** Un signe supplémentaire pourrait être une projection d'un occupant existant. La règle qui ajoute les charges deviendrait dangereuse si elle confond une image avec un moyen matériel supplémentaire. Voir le [protocole de révision](U649-protocole.md) et l'[inventaire](U649-inventaire.md).
+
+**Reproduction.** Procédure U655, politique `waves.revision`, ensembles `native`, `revision`, `extended`. Comparer avec `node scripts/unified/reconstruction-series.mjs revision <U661> <ensemble> <sortie-neuve.json.gz> <U659>`. Vérifier par `node --test tests/knowledge/atlas/surface-revision.test.mjs tests/unified/activation-series.test.mjs`. [Départs natifs](evidence/U661b-projects.json.gz) · [Interventions et prévisions](evidence/U661c-projects.json.gz) · [Transformations](evidence/U661d-projects.json.gz).

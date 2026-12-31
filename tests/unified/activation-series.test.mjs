@@ -4,6 +4,7 @@ import {read,digest} from '../../scripts/unified/harness.mjs';
 import {verifyComparison} from '../../scripts/unified/project-comparison.mjs';
 
 const revisions={
+  U661:'8cf8357377e3d1fba9404255bd93c1b9c122fe30',
   U659:'fe4acf18b7bfabbd83cc6db53f48cf08ece25ddd',
   U657:'691427ad768f233056ea1bf81bf1cc9cb88ae5e1',
   U658:'f39d3893258db07b6e453653bf535297a6efe196',
@@ -14,7 +15,7 @@ const revisions={
 const row=(x,k,id,v='native')=>x.arms[k].records.find(r=>r.code===id&&r.view===v);
 function checked(tag,ref,main,direct){
   const x=read('docs/unified/evidence/'+tag+'-projects.json.gz');
-  const key=tag.slice(0,-1),earlier='U'+(Number(key.slice(1))-1);
+  const key=tag.slice(0,-1),earlier=({U661:'U659'})[key]??'U'+(Number(key.slice(1))-1);
   for(const [arm,rev] of Object.entries(x.sources))assert.equal(rev,revisions[arm===ref?earlier:key]);
   const pair=verifyComparison(x);
   assert.equal(pair(ref,main).lost,0);
@@ -196,6 +197,64 @@ test('U659 revises both the agent and the dependent access relation following a 
         assert.equal(after.open,i!==1);
         assert.equal(before.before,!after.open);
         assert(before.options.length&&before.options.every(t=>t.open===after.open));
+      }
+    }
+  }
+});
+
+test('U661 separates the new reading of persistent marks from a new ordering after search exhaustion',()=>{
+  for(const [tag,won,actions,gain]of [['b',48,2381,1],['c',140,7196,9],['d',446,21516,8]]){
+    const {x,pair}=checked('U661'+tag,'rebound','revisedOrder','directOrder');
+    const m=x.arms.revisedOrder.metrics;
+    assert.deepEqual([m.won,m.actions,pair('rebound','revisedOrder').gained],[won,actions,gain]);
+    const diff=pair('rebound','revisedOrder').differences.filter(d=>!d.equal);
+    assert(diff.length&&diff.every(t=>t.code==='SS03'));
+    assert.equal(row(x,'revisedOrder','SS03')?.won,tag==='d'?undefined:8);
+    if(tag!=='c')continue;
+    const delta=diff.find(t=>t.view==='native');
+    assert.deepEqual([delta.first.at,delta.first.old.action,delta.first.issued.action],[332,4,3]);
+    const score=k=>x.arms[k].metrics.won;
+    const home=k=>row(x,k,'SS03').won;
+    for(const k of ['rebound','restored','methodOnly','exactly','formation','orderedOnly',
+      'repeatOrder','noIsolation','noApproach','oneGroup'])assert.equal(home(k),7);
+    assert.equal(home('allColours'),8);
+    assert.equal(score('revisedOrder')-score('restored')-score('methodOnly')+score('rebound'),9);
+    assert(pair('revisedOrder','allColours').differences.every(t=>t.equal));
+    assert.equal(score('noApproach'),132);
+    assert.deepEqual(x.arms.revisedOrder.records.filter(r=>r.code==='SS03'&&r.won===7)
+      .map(t=>t.view).sort(),['counterclockwise','transpose']);
+    const trace=x.observations[row(x,'revisedOrder','SS03').trace];
+    const detail=x.details.find(t=>t.code==='SS03'&&t.view==='native');
+    const clash=detail.samples.find(t=>t.i===331);
+    const repair=clash.result.reinterpretation;
+    assert.equal(clash.result.explained,false);
+    assert.equal(repair.status,'reconstructed');
+    assert.deepEqual(repair.missing.map(r=>r.site),[186,211]);
+    assert.deepEqual(repair.checked.map(r=>r.reason),['unexplained-occupancy','candidate']);
+    const next=trace.find(t=>t.i===334).prior.project.phases.reconsideration;
+    assert.equal(next.cause.expanded,next.cause.limit);
+    assert.equal(next.cap,next.cause.limit);
+    assert.deepEqual([next.expanded,next.transitions,next.initial.deficit],[9426,37704,2]);
+    assert.deepEqual([next.assembly.length,next.transfer.after,next.transfer.status],[6,153,'forecast']);
+    const run=detail.samples.filter(t=>t.prior.tracking);
+    assert.equal(run.length,161);
+    for(const [j,t]of run.entries()){
+      assert.equal(t.i,334+j);
+      const predictions=t.prior.forecast.filter(f=>f.live);
+      assert.equal(predictions.length,1);
+      if(j+1===next.transfer.after){
+        assert(next.assembly.every(i=>t.prior.priorPosition.crates.includes(i)));
+        assert(!t.prior.priorPosition.crates.includes(next.requested));
+        assert(predictions[0].positions.crates.includes(next.requested));
+        assert(next.target.includes(predictions[0].positions.agents[0]));
+      }
+      if(j===run.length-1){
+        assert.equal(predictions[0].credit,true);
+        assert.equal(t.result.status,'credit');
+        assert.equal(t.result.predicted,true);
+      }else{
+        assert(t.result.explained&&t.result.continued);
+        assert.deepEqual(predictions[0].positions,run[j+1].prior.priorPosition);
       }
     }
   }

@@ -33,6 +33,14 @@ Ce relevé nomme les lacunes et situe les interventions. Une question peut recou
 | Incertitude, invention conceptuelle | U653–U654 distinguent enquête et moyen d'y répondre. U656 fait varier une constante d'interaction. U657 propose la portée partagée qui rend plusieurs effets compatibles. | La plus petite portée et la plus fréquente sont encore indiscernables au score. L'opérateur général de variation est fourni. |
 | Métacognition, stratégies | Changer de représentation lorsque l'effet visé est absent ou qu'une commande utile dément une prémisse. Retirer une composante à la fois puis les deux ensemble. | Vérifier en terrain réservé la possibilité de retrouver une procédure adéquate à partir des observations sans ordre de tâches injecté. |
 
+## Mise à jour après U661
+
+| Domaine | Apport vérifié | Limite encore ouverte |
+|---|---|---|
+| Entités, parties, représentations | Une divergence dans le compte des occupants déclenche une relecture des parties stables. Une propriété majoritaire peut coexister avec une marque minoritaire portant une relation. Les lectures égales en sortie sont confrontées à la même occupation. | La liste des parties est fournie. Énumérer les couleurs réussit autant sur ce cas. Tester la distinction entre objet et manifestation apparente. |
+| Ressources, possibilités, stratégies | Le déficit en porteurs est calculé de chaque côté de la coupure. La configuration des porteurs organise la diversité des plans sous budget. La combinaison avec la révision de l'occupation rétablit neuf présentations de SS03. | La construction géométrique de la file existait. Deux orientations résistent. Les reprises sont encore sélectionnées par une condition écrite dans le consommateur. |
+| Métacognition | Une limite de recherche peut entraîner la révision du classement et de la diversité de la frontière, avec lois inchangées. Le témoin qui reproduit la même recherche échoue. | Rechercher le producteur d'une conséquence utile sans nommer le changement de méthode. |
+
 ### Provenance
 
 [Atlas AC9c](../knowledge/atlas/AC9c.md), [AC10a](../knowledge/atlas/AC10a.md), [AC11a](../knowledge/atlas/AC11a.md). Pour les études U, les gels, les contrôles et les preuves sont inscrits dans le [registre des expériences](README.md). L'inventaire n'introduit aucun changement dans le pilote ou dans le nombre de formes.
