@@ -19631,3 +19631,22 @@ Le relevé couvre aussi les demandes sans proposition. En présence des 35 forme
 L'oubli porte sur les relations révisées et les projets du lecteur, ainsi que sur les appuis de son arbitre. Les dépenses restent décomptées. La différence de 1 120 propositions ne mesure ni 1 120 apprentissages ni un gain de résolution. Même dénominateur de 4 231 observations pour les trois versions. La réduction de 54 à 5 ne porte pas sur les 8 163 scènes non reconnues du panel masqué. Les CPU totaux du pilote sont respectivement de 893,25 s sans lecteur, 612,03 s avec l'ancien, 617,53 s avec le nouveau et 758,58 s avec oubli. Charge concurrente variable, aucune conclusion de vitesse.
 
 **Suite.** Comparer les droits d'intervention à privation égale, puis vérifier l'arbitrage sur le pilote intact avant qualification. L'observation passive seule ne donne aucun droit d'agir.
+
+### U668e · Réviser le terrain avant de changer le plan
+
+[Code gelé](https://github.com/yannick-fontan-1981/sra-playground/commit/22922bc05951cc78990a05be8c835f415a42fd20) · [Protocole](U649-protocole.md) · [Dix départs](evidence/U668b-projects.json.gz) · [Parcours imposés](evidence/U668c-exposure.json.gz) · [Cent transformations](evidence/U668d-projects.json.gz).
+
+Le modèle retenait un obstacle permanent malgré un but supposé qui exigeait de relier deux participants à deux places. L’hypothèse de travail est conditionnelle. À effectif constant et en supposant le but réalisable par liaison axiale, chaque place doit pouvoir recevoir un participant distinct, même en accordant provisoirement tous les franchissements de matière transformable. Une pénurie déclenche la comparaison de deux lectures du sol. Un déplacement discontinu ou une destination mal interprétée pourraient aussi expliquer cette pénurie.
+
+Le code apporte cette famille de rivaux, la recherche par signature de deux opérations existantes et la règle de révision. Dans la partie, GSA construit les régions, les domaines, le défaut de couverture et le choix entre surfaces. Sur SS06 et SS09, les deux domaines d’origine sont vides. L’autre lecture offre les deux places aux deux participants. La première commande modifiée de SS06 est la 144ᵉ, à l’ouverture du cinquième niveau. Au lieu d’aller à gauche, le lecteur descend pour engager un plan supposé de 49 gestes. Le contact attendu échoue au 154ᵉ, la suite est abandonnée. Sur SS09 le nouveau raisonnement garde le même geste. Désactiver la révision ou retirer l’une des deux formes rétablit les anciennes trajectoires. La comparaison individuelle sans affectation retrouve les nouvelles sur ces dix départs. La nécessité du raisonnement collectif n’est donc pas établie ici. Le calcul direct donne les mêmes choix et révisions.
+
+| Série | Avant et après, jeux puis niveaux | Gestes avant puis après | Développements avant puis après | Transitions débitées avant puis après |
+|---|---:|---:|---:|---:|
+| Dix départs autonomes | 4/10 · 51/80 | 2 475 → 2 482 | 500 040 → 536 153 | 3 218 430 → 3 471 157 |
+| Cent transformations connues | 38/100 · 461/800 | 22 026 → 22 076 | 4 452 936 → 4 741 860 | 28 319 853 → 30 341 817 |
+
+Aucun crédit gagné ou perdu dans ces deux comparaisons. Six parcours transformés changent. Plafond observé 29 branches sur 32. P95 hors capteurs et recherche en natif 3,63 ms contre 2,88 ms en direct, sous charge parallèle. Le surcoût de simulation ne se justifie pas encore par la résolution.
+
+**Exposition séparée.** Sur les 4 231 gestes imposés de U667b, la prédiction de l’action effective, fixée avant le retour, devient compatible avec 25 observations de plus, de 3 804 à 3 829. SS06 +4, SS07 +15, SS09 +6, aucune perte. Une des hypothèses peut suffire à ce décompte. Les propositions passent de 1 380 à 1 387, les accords avec la commande effective de 1 221 à 1 228. Ces nombres répondent à trois questions différentes. Le lecteur n’a choisi aucune commande de cet essai. Contrôles par `node --test tests/unified/terrain-exposure.test.mjs`.
+
+La question suivante porte sur la représentation de la dépense. Une lecture du sol plus compatible peut encourager un projet impossible si le raisonnement accorde à chaque participant la totalité du stock commun. Comparer les prix individuels à une borne sur l’union des installations et mesurer ce qui change en retirant cette relation. Aucun changement du pilote, du panel indépendant ou du témoin.
