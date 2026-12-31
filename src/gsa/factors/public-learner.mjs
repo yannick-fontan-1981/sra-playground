@@ -44,6 +44,11 @@ export class PublicLearner{
     if(r==null){t.silent++;return}
     if(!r.proof||typeof r.proof!=='object'||r.then)throw Error('Missing proposal evidence');
     if(r.utility!=null&&!Number.isFinite(r.utility))throw Error('Invalid preference');
+    if(r.host!=null){
+      if(!['undo','reset'].includes(r.host)||r.command)throw Error('Invalid restoration');
+      state.request=r.host;t.offered++;
+      return {host:r.host,proof:structuredClone(r.proof)};
+    }
     const command=copyCommand(r.command,menu,frame);
     state.suggestion=command;t.offered++;
     return {command:copyCommand(command,menu,frame),proof:structuredClone(r.proof),
@@ -57,6 +62,7 @@ export class PublicLearner{
     const t=this.counts;
     const actual=copyCommand(command,c.menu,c.frame);
     if(selected&&!agrees(actual,c.suggestion))throw Error('Unproposed choice');
+    if(c.request)t.declined++;
     if(c.suggestion){
       t[!incumbent?'alone':agrees(c.suggestion,incumbent)?'aligned':'different']++;
       if(!selected)t.declined++;
@@ -76,6 +82,16 @@ export class PublicLearner{
     this.current=undefined;
     if(credit){this.counts.credits++;this.reader.boundary()}
     return result;
+  }
+  restore(host,{selected=false}={}){
+    const c=this.current,t=this.counts;
+    if(!c||c.command||!['undo','reset'].includes(host)||selected&&host!==c.request)
+      throw Error('Unexpected restoration');
+    if(selected)t.restoreSelected=(t.restoreSelected??0)+1;
+    else if(c.request||c.suggestion)t.declined++;
+    t.restored++;t.hostSteps=(t.hostSteps??0)+1;
+    this.current=undefined;
+    this.reader.boundary({host});
   }
   boundary(){
     // Undo/reset is a discontinuity, never an ordinary negative label.

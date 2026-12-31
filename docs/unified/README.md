@@ -18445,3 +18445,24 @@ La deuxième politique lance 23 recherches de condition et forme cinq approches,
 **Décision et limite.** Quatre trajectoires changent. 120 commandes poursuivent une intention construite, dont 45 avec plusieurs destinations en concurrence. 111 retours conformes et neuf démentis. Les trois arrangements atteints ne concluent pas le niveau. L’essai a donc bien influencé le comportement et coûté 56 gestes supplémentaires. Aucun bénéfice de résolution attribuable. Le mécanisme ne rejoint pas le pilote par défaut. Le prochain test porte sur la possibilité de conserver le sens d’une expérience après avoir rétabli une situation antérieure où le projet restait réalisable.
 
 `node scripts/unified/contact-trials.mjs base <sortie.json.gz>` et `node --test tests/unified/inferred-arrangements.test.mjs`. Les contrôles avec les trois dépendances comptent 19 tests réussis.
+
+<a id="restaurer-u621"></a>
+### U621a–c · Revenir sur les conséquences d’un essai en gardant ce qu’il a enseigné
+
+**Principe.** Quand il n’a plus de trajet pour une intention qu’il a construite, le modèle peut appliquer sa nouvelle compréhension à l’image précédente ou à l’ouverture. Il demande une véritable annulation ou réinitialisation seulement s’il trouve alors une suite qui tient dans le budget restant après paiement du retour. L’hôte exécute une commande, jamais une restauration privée. Le modèle vérifie l’image publique avant de reprendre. Au plus trois retours par épisode. L’égalité visuelle ne garantit pas celle d’un éventuel état latent. Les prévisions restent révisables après le retour.
+
+**Premier résultat causal sur une admission.** Sur SKBN, à partir de l’ouverture, trois gestes suffisent à reconstruire un contrôle et une interaction. La nouvelle position du mobile secondaire n’offre plus de plan. Le modèle trouve un trajet de 22 gestes depuis l’ouverture, demande un reset au geste 4, vérifie le retour et atteint le premier crédit au geste 26. Avec et sans conservation des connaissances, les quatre premiers gestes et leurs images sont identiques. La première divergence a lieu au geste 5. Les crédits suivants arrivent aux gestes cumulés 38, 61 et 80. Le lecteur seul passe de 0 à 4 niveaux sur 6. Le pilote complet gagnait déjà ce jeu. Aucune admission indépendante.
+
+| Variante sur les 18 jeux ouverts | Niveaux | Gestes | Retours |
+|---|---:|---:|---:|
+| Sans retour | 3 | 629 | 0 |
+| Undo seul | 3 | 649 | 4 |
+| Reset seul | 7 | 780 | 5 |
+| Les deux, oubli après le retour | 3 | 717 | 8 |
+| Les deux, conservation des connaissances et recalcul | 7 | 738 | 5 |
+| Les deux, conservation et reprise du trajet | 7 | 738 | 5 |
+| Même procédure restreinte à un seul groupe admissible | 7 | 653 | 4 |
+
+Les cinq reprises vérifient l’image attendue. Le recalcul donne les mêmes 18 empreintes que la reprise. Conserver les hypothèses est ici déterminant, conserver la liste des commandes ne l’est pas. La capacité à considérer plusieurs destinations coûte encore 85 gestes à score constant, sans bénéfice sur ces départs. Aucun jeu supplémentaire terminé. Le test porte sur un composant autonome, sans intervention du reste du pilote.
+
+[Retours réels](evidence/U621a-contacts.json.gz), [retraits de commandes et de la suite](evidence/U621b-contacts.json.gz), [oubli et unicité](evidence/U621c-contacts.json.gz). Huit bras, 5 642 gestes rejoués. `node scripts/unified/contact-trials.mjs <étude> <sortie.json.gz>` avec `recovery`, `controls` et `knowledge`. 33 tests sur l’hôte, les rôles, les prévisions et le retour. Les décisions des éditions précédentes restent inchangées.

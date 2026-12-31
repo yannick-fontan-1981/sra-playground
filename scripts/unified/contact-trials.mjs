@@ -16,6 +16,9 @@ export function motionCohort(){
 }
 export const studies={
   base:{contact:{enabled:false},arrangement:{}},
+  recovery:{arrangement:{},recover:{restore:true}},
+  controls:{undo:{restore:'undo'},reset:{restore:'reset'},rebuild:{restore:true,rebuild:true}},
+  knowledge:{erase:{restore:true,erase:true},unique:{restore:true,unique:true},recover:{restore:true}},
   alternatives:{unique:{unique:true},assume:{uncritical:true},forget:{retain:false},
     immediate:{noContrast:true,noInference:true}}
 };
@@ -38,6 +41,7 @@ export function score(rows){
       if(v.need==='establish control')t.controls++;
       if(replyA?.status==='grounded')t.identified++;
       if(v.unassisted&&v.unassisted!==command.d)t.changed++;
+      if(before.candidate.host){t.returns=(t.returns??0)+1;continue}
       if(!v.subject)continue;
       t.pursued++;
       if(v.meter.rivals>1)t.competing++;
@@ -87,7 +91,7 @@ export async function compare(settings,roster=motionCohort()){
     arms.push(arm);
     console.log(JSON.stringify(total));
   }
-  return {scope:'First frame of completed development games, no external objective, host or other decision provider.',
+  return {scope:'First frame of completed development games, no external objective or other decision provider. Host returns charged as actions.',
     roster,arms};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){

@@ -7,6 +7,7 @@ import {MotionView,trackedOccupant} from './motion-view.mjs';
 import {landmarks,roleMap,readDisplacement} from './role-bearer.mjs';
 import {tiles} from './tiling.mjs';
 import {ContactHistory} from './contact-history.mjs';
+import {requestRestoration,keepTicket,reinstate} from './recover-arrangement.mjs';
 import {MotionAccounts} from './motion-accounts.mjs';
 import {ContactIntentions} from './inferred-arrangements.mjs';
 import {chooseExperiment,chooseProbe,discoveryBounds,trialKey} from './contact-opportunity.mjs';
@@ -32,7 +33,9 @@ export class ContactWorld{
     this.options=options;
     this.boundary();
   }
-  boundary(){
+  boundary({host}={}){
+    this.resume=host&&keepTicket(this,host);
+    this.returns=0;this.restored=new Set();this.opening=this.ticket=undefined;
     this.detector=new MotionView();this.history=new ContactHistory();
     this.accounts=new MotionAccounts();this.aims=new ContactIntentions(this.options);
     this.grounds=this.history.known;
@@ -46,6 +49,9 @@ export class ContactWorld{
     this.frame={frame,menu};this.inquiry=undefined;
     if(!this.detector.menu||!menu.some(move))return;
     const scene=scan(frame);this.frame.scene=scene;
+    const resumed=reinstate(this,scene);
+    this.opening??=scene;
+    this.ticket=undefined;
     const marks=this.marks;
     if(!marks){
       if(this.tests>=discoveryBounds.probes)return;
@@ -63,8 +69,10 @@ export class ContactWorld{
     const intent=this.aims.consider(m,actor,groups,this.grounds,this.denied,menu,remaining,avoid);
     if(intent){
       this.inquiry=intent;
-      return {command:{d:intent.route[0].command},proof:planEvidence(intent)};
+      return {command:{d:intent.route[0].command},proof:{...planEvidence(intent),...resumed&&{resumed}}};
     }
+    const restore=requestRestoration(this,scene,menu,remaining,groups);
+    if(restore)return restore;
     return chooseExperiment(m,actor,marks,menu,remaining,this);
   }
   currentKey(m,actor){
@@ -74,6 +82,7 @@ export class ContactWorld{
   commit({command}){
     const {d}=command;
     const {scene,map}=this.frame;
+    this.previous=scene;this.ticket=undefined;
     const pending=this.pending={command,scene};
     if(!move(d)||!scene||!map)return;
     const {trial}=this.history.question(map,this.marks,d)??{};

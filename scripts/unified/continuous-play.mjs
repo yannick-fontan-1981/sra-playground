@@ -51,11 +51,11 @@ function timed(channel,key,data,times,options){
 export function channelSummary(c,t){
   const r=c.counts;
   assert.equal(r.opportunities,r.offered+r.silent);
-  assert.equal(r.opportunities,r.committed+r.stopped);
+  assert.equal(r.opportunities,r.committed+r.stopped+(r.hostSteps??0));
   assert.equal(r.committed,r.observed);
   assert.equal(r.committed,r.selected+r.outsider);
   assert(r.displaced<=r.selected);
-  assert(r.declined+r.selected<=r.offered);
+  assert(r.declined+r.selected+(r.restoreSelected??0)<=r.offered);
   assert(r.credits<=r.observed);
   return {counts:r,times:Object.fromEntries(Object.entries(t).map(([k,a])=>
     [k,{n:a.length,totalMs:sum(a),p95Ms:percentile(a)}]))};
@@ -90,7 +90,8 @@ export async function play(code,{factory,incumbent=referenceReader,mode='solo',f
   const steps=[],cost=[0],decisions=[];
   let row;
   try{
-    let b=expose(await host.send({type:'load',code,level:1}));
+    let raw=await host.send({type:'load',code,level:1});
+    let b=expose(raw);
     assert.equal(digest(b),opening);
     let stopped='end',terminal;
     const cpuStart=process.cpuUsage(),wall=performance.now();
@@ -108,13 +109,32 @@ export async function play(code,{factory,incumbent=referenceReader,mode='solo',f
         terminal={candidate,ordinary};
         break;
       }
+      if(plan.host){
+        assert(['undo','reset'].includes(plan.host));
+        // The examiner checks host rights, never fabricates a state.
+        // No capability flag or next image is sent to either reader.
+        if(!cost.at(-1)||plan.host==='undo'&&!raw.canUndo||plan.host==='reset'&&raw.canReset===false){
+          stopped='unavailable';challenger?.session.stop();witness?.session.stop();break;
+        }
+        const before={selected,ordinary,candidate},commitment=digest(before);
+        raw=await host.send({type:plan.host});
+        const result=expose(raw);
+        assert.equal(result.level,b.level);assert.equal(result.levelsCompleted,b.levelsCompleted);
+        challenger?.session.restore(plan.host,{selected});
+        witness?.session.restore(plan.host,{selected:!selected});
+        if(retain)decisions.push({before,commitment,credit:false,host:plan.host});
+        steps.push({level:b.level,action:plan.host,changed:digest(b.frame)!==digest(result.frame),after:digest(result)});
+        cost[cost.length-1]++;
+        b=result;continue;
+      }
       const c=plan.command;
       const q=challenger?.invoke('commit',c,{selected,incumbent:ordinary?.command});
       const w=witness?.invoke('commit',c,{selected:!selected,incumbent:candidate?.command});
       const point=c.p&&{x:c.p[0],y:c.p[1]};
       const before={selected,ordinary,candidate,q,w};
       const commitment=digest(before);
-      const result=expose(await host.send({type:'action',actionId:c.d,...point&&{data:point}}));
+      raw=await host.send({type:'action',actionId:c.d,...point&&{data:point}});
+      const result=expose(raw);
       const credit=result.levelsCompleted>b.levelsCompleted;
       const reply={frame:result.frame,menu:result.availableActionIds,credit};
       const replyA=challenger?.invoke('receive',reply);
