@@ -10,6 +10,13 @@ import {summarize,verifyComparison} from './project-comparison.mjs';
 import {policies} from './project-occasions.mjs';
 
 export const waves={
+  spans:{
+    prior:'U668',reference:'population',primary:'collectiveSpan',direct:'directSpan',
+    general:['population','individualSpan','collectiveSpan','directSpan'],
+    series:['population','measuredSpan','individualSpan','collectiveSpan',
+      'directSpan','usualOrder','quietSpan','dropDemolition'],
+    checkAllNative:true,paired:['individualSpan']
+  },
   population:{
     prior:'U664',reference:'jointRanking',primary:'population',direct:'directPopulation',
     general:['jointRanking','population','directPopulation'],

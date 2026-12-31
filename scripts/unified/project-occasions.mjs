@@ -47,7 +47,14 @@ const projectedSigns={...revisedOrder,testProjection:true,reviseFrame:true};
 const otherMeans={...projectedSigns,reviewReach:true,priceRealized:true};
 const jointRanking={...otherMeans,reviewOrdering:true,mixStocks:true,commonEffect:true};
 const population={...jointRanking,reconsiderPopulation:true,traceProjections:true};
+const measuredSpan={...population,repriceAccess:true};
+const collectiveSpan={...measuredSpan,serveDefect:true};
 export const policies={
+  measuredSpan,collectiveSpan,directSpan:{...collectiveSpan,direct:true},
+  individualSpan:{...collectiveSpan,personalPrices:true},
+  usualOrder:{...measuredSpan,retainDefect:true},
+  quietSpan:{...collectiveSpan,traceProjections:false},
+  dropDemolition:{...collectiveSpan,withdraw:['reasoning.navigation.demolish']},
   population,directPopulation:{...population,direct:true},
   traceOnly:{...jointRanking,traceProjections:true},
   separateSites:{...population,individualOnly:true},
@@ -177,7 +184,7 @@ function countResources(measurements,decisions,reason){
 }
 function diagnostic(p){
   const s=p?.project;
-  return s?.phases?.ordering||p?.population||p?.means||s?.phases?.valuation||p?.rivals||p?.at===0&&(p.world?.surface?.registration||p.world?.surface?.distinction)||
+  return s?.phases?.ordering||p?.price||p?.population||p?.means||s?.phases?.valuation||p?.rivals||p?.at===0&&(p.world?.surface?.registration||p.world?.surface?.distinction)||
     s?.role||s?.control||s?.dependencyTest||p?.response||p?.prepared?.windows?.length||s?.pressure||
     s?.phases?.reconsideration||s?.phases?.effect||s?.phases?.supply||p?.generated||p?.world?.orientation||!p?.continuing&&s?.enlisted;
 }
@@ -186,6 +193,7 @@ function beforeRecord(p,b){
     effort:p.effort,goal:p.goals,gap:p.gap,position:p.evidence?.prior,
     ...(p.means&&{means:p.means}),
     ...(p.population&&{population:p.population}),
+    ...(p.price&&{price:p.price}),
     ...(p.rivals&&{rivals:p.rivals}),
     ...((p.world?.surface?.registration||p.world?.surface?.distinction)&&{surface:p.world.surface}),
     project:p.project,prepared:p.prepared,response:p.response,generated:p.generated,

@@ -11,6 +11,7 @@ import { commandOf, publicOperation } from '../../factors/role-dynamics.mjs';
 import { identify } from '../../factors/processes.mjs';
 import { compileAtlas, record, restrictAtlas } from './catalogue.mjs';
 import { account } from './consult.mjs';
+import {reprice} from './shared-span.mjs';
 import {attachComparison} from './pair-composition.mjs';
 import { directAccount } from './direct.mjs';
 import { parseWorld, profiles, purposes, discrepancy } from './habitat.mjs';
@@ -152,6 +153,10 @@ const booleanOptions = [
   'reconsiderPopulation',
   'observePopulation',
   'individualOnly',
+  'repriceAccess',
+  'personalPrices',
+  'serveDefect',
+  'retainDefect',
   'reviewOrdering',
   'commonEffect',
   'fixedFeatures',
@@ -243,6 +248,8 @@ export function createLearner(options = {}) {
   // labels are passed into the representation, search or arbitration.
   delete settings.repertoire;
   delete settings.recordRequests;
+  if((settings.serveDefect||settings.personalPrices||settings.retainDefect)&&!settings.repriceAccess)
+    throw Error('Missing collective comparison');
   if((settings.observePopulation||settings.individualOnly)&&!settings.reconsiderPopulation)
     throw Error('Missing population review');
   if((settings.relateFrames&&!settings.reviewOrdering)||
@@ -595,7 +602,15 @@ export function createLearner(options = {}) {
         const needsAccess=gap.kind==='conditional'||gap.kind==='combined';
         const deficit=defect&&settings.warrant&&!needsAccess&&gap.kind!=='connected'&&
           resourceDeficit(m,gap,ledger);
-        const demand=defect&&(!settings.warrant||needsAccess||deficit)?defect:undefined;
+        if(settings.repriceAccess&&defect&&!deficit&&gap.kind==='support'){
+          const bound=reprice(m,focus,ledger,budget,limit,settings);
+          if(beliefs.inspection)beliefs.inspection.accessPrice=bound;
+          if(bound?.status==='shortage'){
+            beliefs.price=bound;
+            beliefs.unknown=open.filter(t=>defect.missing.includes(t.i)&&!t.receivers.length);
+          }
+        }
+        const demand=defect&&(!settings.warrant||needsAccess||deficit||settings.retainDefect&&beliefs.price)?defect:undefined;
         if(deficit)beliefs.support=deficit.explanation;
         const query = settings.inferNeed ?
           inaccessible(m,settings.fromDefect?(demand?[demand.subject]:[]):open) : undefined;
@@ -615,6 +630,12 @@ export function createLearner(options = {}) {
       if (settings.diverse) beliefs.alternative = () => diversify(m, gap, menu, ledger);
       const before = clock.consultation;
       plan = measured('search', () => {
+        if(settings.serveDefect&&beliefs.price&&beliefs.unknown?.length&&
+          budget.walks>1&&budget.edges>0&&budget.search>0){
+          const result=experiment(m,beliefs.unknown,remaining,menu,avoid,budget,false,settings.publishInquiry);
+          if(result)return {...result,priority:beliefs.unknown.map(t=>t.i),
+            phases:{dependency:beliefs.price}};
+        }
         if(settings.reviewReach&&focus.role==='agents'&&budget.walks&&budget.probes&&
           profile.dynamicAccess&&settings.supplyAccess){
           const route=reviewReach(m,gap,ledger,budget,settings,limit);
@@ -759,6 +780,7 @@ export function createLearner(options = {}) {
       role: m.state.turn,
       ...(means&&{means}),
       ...(population&&{population}),
+      ...(beliefs.price&&{price:beliefs.price}),
       laws: m.live.map((row, i) => row.map((r) => m.candidates[i].indexOf(r))),
       priorChanges: trail.slice(-3),
       continuing,

@@ -296,6 +296,22 @@ function calculate(term, v) {
       if (rows.length <= 512) return rows;
       return;
     }
+    case 'reasoning.navigation.demolish': {
+      const grid=v[term+'#board'],a=v[term+'#origin'],b=v[term+'#target'];
+      const h=grid.length,w=grid[0].length;
+      if(w*h>1600||grid[a[1]]?.[a[0]]==null||grid[b[1]]?.[b[0]]==null)return;
+      const start=w*a[1]+a[0],cost=new Int32Array(w*h).fill(w*h+1),queue=[start];
+      cost[start]=Number(!!grid[a[1]][a[0]]);
+      for(const i of queue){
+        const x=i%w,y=Math.floor(i/w);
+        for(const [u,j]of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){
+          if(grid[j]?.[u]==null)continue;
+          const k=w*j+u,n=cost[i]+Number(!!grid[j][u]);
+          if(n<cost[k]){cost[k]=n;queue.push(k)}
+        }
+      }
+      return cost[w*b[1]+b[0]];
+    }
     case 'world.network.component': {
       const arcs=v[term+'#links'],at=v[term+'#origin'];
       const close=(x,y)=>{
@@ -543,6 +559,10 @@ export function directAccount({ limit }) {
     return result;
   }
   function lookup(effect,roles) {
+    if(effect==='wallsToOpen:n'&&roles.join()==='board:grid,origin:p,target:p'){
+      const output='reasoning.navigation.demolish';
+      return {output,inputs:['board','origin','target'].map(k=>output+'#'+k)};
+    }
     if(effect==='minimumShortage:n'&&roles.length===1&&roles[0]==='domains:sets'){
       const output='reasoning.constraints.hall';
       return {output,inputs:[output+'#domains']};
