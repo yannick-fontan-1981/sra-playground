@@ -21222,3 +21222,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U745c · F4 et F5, transfert du parent et rôle des spécialistes
 
 [Rapport](U745c-remontee.md) · [Preuves](evidence/U745c-join.json.gz). Sur les 24 tests du troisième domaine, 13 puis 18 avec le seul parent sans exemples ni fiches locales. Six gains, une perte sur une paire indiscernable, sept changements au retrait du droit à calcul égal. Sur les 72, M0 33, X 39, Y 41, M2 52. Interaction +5. Restauration et ordre inverse vérifiés, aucun intérêt démontré face au calcul direct doté de la même déduction. V3 conditionnel en C, le parent optimiste rencontre déjà des démentis. Les limites motivent l'essai d'obstruction prévu au gel.
+
+### U745d · F4 et F5, effet rétroactif et contre-exemple masqué par le crédit
+
+[Rapport](U745d-retention.md) · [Preuves](evidence/U745d-revise.json.gz). Après Z, 72 à 106 sur les mêmes 120 situations, 34 gains dont 24 sur X et Y, zéro perte face à M2. V4 dans ce cadre. La règle de restriction des porteurs est encore trop forte sur les 12 cas perméables. Le crédit terminal y supprime la mesure qui pourrait la réfuter. 25 922 commandes rejouées. Identité avec l'ordre inverse et le direct. Les deux régressions initiales aux lois opposées demeurent. Aucune candidature au jury.

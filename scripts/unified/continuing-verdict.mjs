@@ -63,10 +63,20 @@ function checkPublic(run,rows,training,tape){
   }
   return result;
 }
+// The launcher waits for exit before every next fork. Windows may
+// recycle a PID once that process is gone. Test for reuse of the full
+// startup receipt, not uniqueness of the numerical OS handle over time.
+export function checkLaunch(ids,run){
+  const {pid,elapsed,cpu,startup}=run.open;
+  assert(Number.isSafeInteger(pid)&&pid>0&&elapsed>0&&cpu>=0&&startup>0);
+  const ticket=sha([pid,elapsed,cpu,startup]);
+  assert(!ids.has(ticket),'reused startup receipt');
+  ids.add(ticket);
+}
 function verifyLearning(run,sources,earlier,previous,ids){
   assert.equal(run.initial,sha(previous));
   checkPublic(run,sources,true,new Map());
-  assert(!ids.has(run.open.pid));ids.add(run.open.pid);
+  checkLaunch(ids,run);
   let study,next=previous;
   const history=earlier.slice();
   for(const [j,batch]of run.batches.entries()){
@@ -100,6 +110,7 @@ function fold(row,prior){
   const last=sourceSet.at(-1);
   if(row.training){
     old.push(verifyLearning(row.training,last,source,original,ids));
+    checkLaunch(ids,row.exposure);
     checkPublic(row.exposure,last,false,new Map());
     if(row.forgotten){
       const f=verifyLearning(row.forgotten,last,[],emptyPacket(),ids);
@@ -121,7 +132,7 @@ function fold(row,prior){
     const p=packet(row.packets[run.setup.packet]);
     if(expected[name])equivalent(p,expected[name]);
     if(name.startsWith('ancestor'))assert(!p.profiles.length);
-    assert(!ids.has(run.open.pid));ids.add(run.open.pid);
+    checkLaunch(ids,run);
     for(const r of run.rows)assert.equal(r.packet,sha(p));
     checkPublic(run,specs,false,new Map());
   }
@@ -137,6 +148,7 @@ function fold(row,prior){
     pairs.push({at:i,other:left,kind:t.stratum});
   }
   const inventory=Object.values(runs).concat([row.training,row.exposure,row.forgotten].filter(Boolean));
+  assert.equal(inventory.length,ids.size);
   const all=inventory.flatMap(t=>t.rows);
   return {program:sha((row.training??prior.at(-1).training).open.receipt),
     sample:specs.length,bases:new Set(specs.map(t=>t.base)).size,overlap:overlap.length,
