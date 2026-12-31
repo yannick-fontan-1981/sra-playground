@@ -2,6 +2,7 @@
 // game identifier, previous solution or knowledge of the next observation.
 import {correspondences} from './effect-carriers.mjs';
 import {proposeEffects,prepareEffects,receiveEffects} from './observed-actions.mjs';
+import {createJointFieldReader} from './address-cooperation.mjs';
 import {createFieldReader} from './field-reader.mjs';
 import { inferSurface, raster, reconsiderSupport, revisePopulation } from './surfaces.mjs';
 import { reconsiderProject } from './project-revision.mjs';
@@ -76,6 +77,10 @@ function plain(value) {
 }
 const booleanOptions = [
   'interpretFields',
+  'interpretAddresses',
+  'noAddressProtection',
+  'noAddressConditions',
+  'noAddressReuse',
   'comparePlaces',
   'withdrawScope',
   'noStage',
@@ -469,7 +474,10 @@ export function createLearner(options = {}) {
   // An interpretation of a previously unreadable public image. Its account,
   // scene, remaining investigations, checks and edges belong to this reader.
   let fieldActive=false,fieldTried=false;
-  const fieldReader=settings.interpretFields&&createFieldReader({
+  const secondary=settings.interpretAddresses?createJointFieldReader:createFieldReader;
+  const fieldReader=settings.interpretFields&&secondary({
+    ...(settings.interpretAddresses&&{noProtection:!!settings.noAddressProtection,
+      noConditions:!!settings.noAddressConditions,noReuse:!!settings.noAddressReuse}),
     sharePlaces:settings.comparePlaces,withdrawScope:settings.withdrawScope,
     direct:!!settings.direct,charge(kind,ms){
       clock[kind==='analysis'?'search':kind==='revision'?'consultation':kind]+=ms;
@@ -615,6 +623,10 @@ export function createLearner(options = {}) {
         return suggestion.proposal??abstain(suggestion.reason);
       }
     }
+    // A failed interpretation has no private coordinate system. Keep
+    // the public raster (reference and coordinates only) for a later
+    // reading. Do not replace it with the premises of an absent world.
+    if (!m && settings.interpretAddresses) return abstain('unrecognized-scene');
     profile = profiles(atlas, m, menu, without);
     if (!m) return abstain('unrecognized-scene');
     if (!profile.positioned) return abstain('missing-frame-of-reference');

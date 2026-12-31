@@ -91,7 +91,7 @@ function revise(state,s,n,proposal,receipt,cost,options){
 
 export function createAddressReader(initial={}){
   let options=initial;
-  let priorMenu,step,state,phase,scene,proposal,receipt,cost,reason,budget,investment;
+  let priorMenu,step,state,phase,scene,proposal,receipt,cost,reason,budget,investment,previous;
   const memory=options.repair?recoveryMemory(options):undefined;
   const operation=(k,f)=>timed(options,k,f);
   const sense=frame=>operation('sensors',()=>scan(frame));
@@ -99,14 +99,16 @@ export function createAddressReader(initial={}){
     options=initial;
     memory?.boundary(change);
     if(!change?.host||!budget)budget=initialEffort();
-    step=0;state=phase=scene=proposal=receipt=cost=reason=investment=undefined;
+    step=0;previous=state=phase=scene=proposal=receipt=cost=reason=investment=undefined;
   }
   boundary();
-  function consider({frame,menu,remaining}){
+  function consider({frame,menu,remaining},shared){
     if(phase)throw Error('Unsettled decision');
+    previous=undefined;
     phase='consider';step++;
     priorMenu=menu;
-    cost=measure(budget,options);
+    if(shared)budget=shared.budget;
+    cost=measure(budget,options,shared);
     const log={at:step,remaining};
     function stop(lack){options.trace?.({...log,lack,cost:cost.report()})}
     if(reason)return stop(reason);
@@ -121,7 +123,7 @@ export function createAddressReader(initial={}){
       }
     }
     if(!menu.includes(6))return stop('no-address-command');
-    scene=sense(frame);
+    scene=shared?.scene??sense(frame);
     if(!state){
       const r=operation('sensors',()=>exploreSpace(scene,cost,options));
       log.readings=r.views;
@@ -180,6 +182,9 @@ export function createAddressReader(initial={}){
     let review={measured:false,credit};
     if(!credit&&state&&scene&&!reason){
       const next=sense(frame);
+      if(options.withdrawScope)previous=structuredClone({
+        scope:state.scope,signature:state.signature,dependency:state.dependency
+      });
       review=operation('revision',()=>revise(state,scene,next,proposal,receipt,cost,options));
       if(review.lack)reason=review.lack;
     }
@@ -187,5 +192,17 @@ export function createAddressReader(initial={}){
     phase=scene=proposal=receipt=cost=undefined;
     return report;
   }
-  return {boundary,consider,commit,receive};
+  // Withdraw only conclusions supported by the last return. Keep the
+  // observed position, actual contacts, costs and the public itinerary.
+  function dropLastInference(){
+    if(!previous||!state||phase)return false;
+    const c=state.dependency;
+    if(c&&previous.dependency)previous.dependency.observed=c.observed;
+    const changed=JSON.stringify([state.scope,state.signature,c])!==
+      JSON.stringify([previous.scope,previous.signature,previous.dependency]);
+    Object.assign(state,previous);
+    previous=undefined;
+    return changed;
+  }
+  return {boundary,consider,commit,receive,...options.withdrawScope&&{dropLastInference}};
 }

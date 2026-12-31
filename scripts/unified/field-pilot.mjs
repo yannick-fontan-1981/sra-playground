@@ -17,14 +17,14 @@ const modes=Object.freeze({
 });
 
 export function cohort(set){
-  assert(['contact','A','B','development'].includes(set),'Development only');
-  const list=set==='contact'?contact:registry.filter(t=>set==='development'||t.population===set).map(t=>t.code);
+  assert(['contact','routes','A','B','development'].includes(set),'Development only');
+  const list=set==='routes'?['AMZE','CAVA','ZIPP']:set==='contact'?contact:registry.filter(t=>set==='development'||t.population===set).map(t=>t.code);
   for(const code of list){
     const t=openCode(code);
     assert.equal(t.rights,'development-native');
-    if(set==='contact')assert.equal(t.population,'B');
+    if(['contact','routes'].includes(set))assert.equal(t.population,'B');
   }
-  assert.equal(list.length,{contact:3,A:10,B:30,development:40}[set]);
+  assert.equal(list.length,{contact:3,routes:3,A:10,B:30,development:40}[set]);
   return list.toSorted();
 }
 
@@ -35,8 +35,12 @@ export function edition(arm,history){
 }
 
 export async function compare(root,set,arm,history,count=3){
+  return qualified(root,set,edition(arm,history),count);
+}
+export async function qualified(root,set,policy,count){
+  assert(/^counted-factoredmodel[a-z]+$/.test(policy));
   const git=(...args)=>execFileSync('git',args,{encoding:'utf8',windowsHide:true}).trim();
-  const codes=cohort(set),policy=edition(arm,history);
+  const codes=cohort(set);
   assert(!process.env.HID_VIEW);
   assert(!git('status','--porcelain'),'Use a clean checkout');
   const source=git('rev-parse','HEAD');
@@ -56,7 +60,7 @@ export async function compare(root,set,arm,history,count=3){
   assert.equal(proof.executed,proof.steps);
   assert.equal(git('rev-parse','HEAD'),source);
   save(join(dir,'checked.json.gz'),proof);
-  console.log('Checked',set,arm,history,proof.records,proof.steps,summary.won,summary.pilotCpuMs);
+  console.log('Checked',set,policy,proof.records,proof.steps,summary.won,summary.pilotCpuMs);
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [root,set,arm,history,n='3']=process.argv.slice(2);

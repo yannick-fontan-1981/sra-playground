@@ -6,7 +6,37 @@ import {agrees} from './public-learner.mjs';
 import {contains} from './scene.mjs';
 import {tentative} from './model-outcome.mjs';
 
+// A path to a putative goal has no authority to break a commitment.
+// Ask what one step can test and whether delay still permits that test.
+export function reviewAddress({candidate,incumbent,plan,context,mode,remaining}){
+  const p=candidate.proof.field.project;
+  const same=agrees(candidate.command,incumbent);
+  const projected=p.forecast;
+  const head=p.continuation[0],cost=p.continuation.length;
+  const inScope=p.choices.some(v=>agrees({d:6,p:v},incumbent));
+  const grounded=cost>0&&cost<=remaining&&p.continuation.at(-1)===p.goal&&
+    p.site!==head&&head===projected?.target&&projected.arrivals.length>0&&
+    p.choices.some(v=>agrees({d:6,p:v},candidate.command));
+  const evidence={kind:'address',same,cost,slack:remaining-cost,grounded,inScope,
+    observed:p.observed,maintained:p.scope==='trail',condition:!!p.condition};
+  const result=(reason,eligible=false)=>({...evidence,reason,eligible});
+  if(same)return result('agreement');
+  if(!grounded)return result('unsupported');
+  if(!uncommitted(plan,context.busy))return result('commitment');
+  if(!plan)return result('silent',true);
+  if(mode==='relay')return result('occupied');
+  if(plan.route?.length>1||plan.agreement||plan.possibleEnd||plan.classification)
+    return result('prior-project');
+  if(mode==='simple')return result('first-proposal',true);
+  if(inScope)return result('compatible');
+  if(!canTestRoute(plan,false,context.exhausted)&&!tentative(plan,context))return result('supported-peer');
+  if(!p.observed&&!context.exhausted&&cost<remaining)return result('wait-for-measurement');
+  return result(p.observed?'verified-arrival':'last-funded-test',true);
+}
+
 export function reviewField({candidate,incumbent,plan,context,mode,remaining}){
+  if(candidate.proof.field.project.kind==='address')
+    return reviewAddress({candidate,incumbent,plan,context,mode,remaining});
   const p=candidate.proof.field.project;
   const same=agrees(candidate.command,incumbent);
   const local=p.source==='local-measurement';

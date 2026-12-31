@@ -565,6 +565,15 @@ const overlays={
   factoredmodelfieldsimple:['factoredmodelfield',{fieldMode:'simple'}],
   factoredmodelfieldprivate:['factoredmodelfield',{dropFieldEvidence:true}],
   factoredmodelfielddirect:['factoredmodelfield',{directModel:true}],
+  factoredmodeladdress:['factoredmodelfield',{addressMode:true}],
+  factoredmodeladdresswatch:['factoredmodeladdress',{holdField:true}],
+  factoredmodeladdressalone:['factoredmodeladdress',{fieldMode:'relay'}],
+  factoredmodeladdresssimple:['factoredmodeladdress',{fieldMode:'simple'}],
+  factoredmodeladdressdirect:['factoredmodeladdress',{directModel:true}],
+  factoredmodeladdressprivate:['factoredmodeladdress',{dropFieldEvidence:true}],
+  factoredmodeladdressnear:['factoredmodeladdress',{noAddressProtection:true}],
+  factoredmodeladdresssingle:['factoredmodeladdress',{noAddressConditions:true}],
+  factoredmodeladdressfresh:['factoredmodeladdress',{noAddressReuse:true}],
   factoredmodeljointcreditdirect:['factoredmodeljointcredit',{directModel:true}]
 };
 export const checkpointNames=Object.freeze([...checkpoints,'factoredselfaudit','factoredreadability',...Object.keys(overlays)]);
