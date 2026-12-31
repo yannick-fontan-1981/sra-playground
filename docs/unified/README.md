@@ -21242,3 +21242,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U747a · Contester une restriction avant le crédit
 
 [Protocole et témoins avant tirage](U747-enquete.md). Le modèle examine une opposition entre une incidence et une restriction héritée. Éprouver une mesure qui conserve la suite dans les deux issues, sa suppression, une mesure risquée et la remontée après redémarrage. Deux scénarios réutilisent les mêmes cibles, bilan des pertes obligatoire. 111 tests, C exclusivement.
+
+### U747b · Coût d'une exception trop générale
+
+[Quatre retours supplémentaires](U747-verdict.md), 16 premiers choix changés à coût et offres constants, 16 crédits contre huit si l'on force le test avec la dernière unité. La règle est aussi apprise sans cette anticipation. Après redémarrage, 120/140 dans les deux versions, huit gains et huit pertes appariées. Rétention 186 → 179/240. M3 conservé, aucun transfert en natif. 29 442 gestes contrôlés.
