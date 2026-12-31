@@ -20978,3 +20978,19 @@ Essais de mise au point sur les préfixes exposés et sept ouvertures déjà aut
 Les 320 parcours de U723a sont terminés. Le relais obtient 95/270 en 3 331 gestes. Les deux ordres simultanés ne dépassent pas 88/270, avec quatre départs en perte contre le relais. L'ordre de préférence ne change aucune commande. Vérification des réservations de calcul et archive détaillée en préparation.
 
 [Mandat §3.3](GSA-unification-modelisation-raisonnement-decision.md). `node scripts/unified/watch-intact.mjs ../u-lab/U724-native watch 4`. HR supplémentaire, H décide en processus enfant dans les conditions historiques, les quatre lecteurs simultanés de U723a observent dans le parent. Les observations stables sont copiées avant la transmission au pilote. Les lecteurs n'obtiennent ni film, ni question du pilote, ni sa décision avant l'engagement, ni identifiant. Aucune réponse de l'observateur ne retourne au pilote. Les comptes sont indépendants entre H et observateur, partagés entre les quatre lecteurs. Contrôler les trajectoires et questions avec U722b puis reconstruire le suivi des lecteurs au rejeu natif. Deux essais de préparation sur les admissions ouvertes avec et sans restauration reproduisent les deux signatures. Le contrôle HP sur l'état commun suivra séparément.
+
+### U723b · P0 · Ce que le cumul sait effectivement faire
+
+[Gel](https://github.com/yannick-fontan-1981/sra-playground/commit/2d0c7bb851626608be41580bb8eb3565d9dda0e2) · [320 parcours, 15 933 commandes](evidence/U723b-coexistence.json.gz). Contrôle par `node scripts/unified/coexistence-verdict.mjs`. Pour reconstruire, ajouter un nouveau chemin de sortie puis la racine locale de U723a. Chaque configuration joue depuis l'ouverture sans geste imposé. La réexécution contrôle les décisions et les consultations. Aucun transfert de résultats entre bras.
+
+| Configuration | Jeux /40 | A /80 | B /190 | Niveaux /270 | Commandes | Sans départ |
+|---|---:|---:|---:|---:|---:|---:|
+| Mouvement | 4 | 59 | 2 | 61 | 2 916 | 29 |
+| Correspondances | 2 | 0 | 12 | 12 | 137 | 38 |
+| Placement | 1 | 0 | 8 | 8 | 124 | 39 |
+| Trajet | 2 | 0 | 14 | 14 | 154 | 37 |
+| Relais intégré antérieur | 8 | 59 | 28 | 87 | 3 207 | 24 |
+| Consultation simultanée, chacun des deux ordres | 7 | 53 | 35 | 88 | 3 032 | 23 |
+| Relais sur abstention | 9 | 59 | 36 | 95 | 3 331 | 23 |
+
+Le relais est conservé comme témoin R. Les signatures des deux ordres simultanés sont égales sur les 40. **Zéro occasion à deux offres**. Quatre pertes face au relais, DIM6 au geste 90 (−1 niveau), SB26 au 109 (−1), SS06 et SS09 au 144 (−2 et −3). SS10 diverge au 260 sans variation de score. Le relais ajoute seulement SB26 aux trajectoires intégrées. Aucune victoire attribuée à une composition. Sur le relais, 900 formes accessibles, 43 visées ou traversées par les consultations instrumentées, 38 citées dans les calculs des preuves avant choix. La causalité demande les retraits séparés. Cette comparaison entre lecteurs ne mesure aucun gain contre H.
