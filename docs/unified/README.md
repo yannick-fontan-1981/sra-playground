@@ -21254,3 +21254,7 @@ Le banc décompte la confirmation avant de comparer toutes les restaurations. Il
 ### U748b · Une réponse pour quatre ambiguïtés
 
 [Contrôle passif F6](U748-observation.md). Les 40 départs A+B, 270 niveaux et 7 078 commandes conservent les empreintes du pilote intact. 445 propositions internes, 374 concordantes, aucune autorité. À la commande 20 du parcours de H sur CAVA, le modèle peut retrouver deux rôles à partir de retours indépendants. Il s'abstient en l'absence de droit de lecture. Aucun gain attribué. Le rappel doit maintenant être testé dans K seul.
+
+### U749a · Autorité de la relation retrouvée dans K
+
+[Protocole actif F6](../../scripts/unified/role-recall.mjs). 40 ouvertures A+B × 14 conditions depuis le premier geste, contrôlées par rejeu. Le même graphe d'importations isolées que U748 conserve les calculs de géométrie et les primitives. Les commandes de H et les projets historiques sont inaccessibles. Factoriel déplacement × finalité, droit fermé malgré le calcul, oubli au crédit, seuil abaissé, index plat, calcul direct, ordre et duplication des preuves, premier choix, indice précoce, retrait de l'indice, de la liaison ou de la question. Le rappel peut résoudre une ambiguïté. Sa réussite seule ne suffit ni à établir la nécessité des deux relations ni à prouver l'utilité du registre.
