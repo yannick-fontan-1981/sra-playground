@@ -54,6 +54,7 @@ export class SharedAccess{
     const facts=packet&&!this.options.noFacts?provide(packet.items.map(address)):undefined;
     const rows=[],items=[];
     const cost={checks:facts?.cost.checks??0,branches:0,transitions:0};
+    if(facts?.cost.limited)cost.limited=true;
     const eligible=!!packet&&!packet.cost.truncated&&!facts?.cost.limited;
     for(const x of packet?.items??[]){
       const fact=factsFor(x,facts);

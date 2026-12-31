@@ -10,6 +10,7 @@ import {studies} from './isolated-roles.mjs';
 import {CoupledOperations} from '../../src/gsa/factors/role-ensemble.mjs';
 import {sight} from '../../src/gsa/factors/access-facts.mjs';
 import {SharedAccess} from '../../src/gsa/factors/access-beliefs.mjs';
+import {futureFor} from '../../src/gsa/factors/access-future.mjs';
 import {createLearner} from '../../src/gsa/knowledge/atlas/learner.mjs';
 
 export class Witness extends CoupledOperations{
@@ -19,12 +20,12 @@ export class Witness extends CoupledOperations{
   boundary(){super.boundary();this.offered=undefined}
 }
 
-export function channels({policy=settings,witness=studies.staging.ordinary,options={},make}={}){
+export function channels({policy=settings,witness=studies.staging.ordinary,options={},make,contender}={}){
   const history=[],learners=[],latencies=[];
   let left,serial=0;
   const view=make?make(options):new SharedAccess(options);
   const incumbent=()=>{
-    left=new Witness(witness);
+    left=contender?contender(witness):new Witness(witness);
     return referenceReader(witness,left);
   };
   const factory=()=>{
@@ -41,8 +42,10 @@ export function channels({policy=settings,witness=studies.staging.ordinary,optio
   };
   const consult=input=>{
     const now=performance.now();
-    const comparison=view.before(input,addresses=>left.facts(addresses));
-    latencies.push({access:performance.now()-now,branches:comparison.cost.branches});
+    const comparison=view.before(input,addresses=>left.facts(addresses),
+      (x,q,cost,limit)=>futureFor(left,x,q,cost,limit));
+    if(left.local)comparison.cost.local=left.local;
+    latencies.push({access:performance.now()-now,branches:comparison.cost.branches+(left.local??0)});
     serial++;
     return comparison;
   };
