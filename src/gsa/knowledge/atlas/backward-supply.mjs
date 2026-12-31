@@ -18,7 +18,7 @@ export function contactPlaces(step,target,dir,polarity){
 
 // Sources are identities, not places. Two effects at distinct sites at
 // the same time require distinct witnesses. A truncated expansion is open.
-export function suppliers(demands,predecessor,budget,brain){
+export function suppliers(demands,predecessor,budget,brain,record){
   const rows=[],fields=[];
   const before=budget.tests;
   function finish(status,extra={}){
@@ -40,6 +40,7 @@ export function suppliers(demands,predecessor,budget,brain){
         pending.push(x);
       }
     }
+    record?.(request,seen);
     const eligible=stock.filter(t=>seen.has(t.at));
     fields.push({site,size:seen.size,options:eligible.map(t=>[t.id,seen.get(t.at)])});
     rows.push(eligible.map(t=>t.id));

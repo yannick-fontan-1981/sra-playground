@@ -19,6 +19,7 @@ import { initialEffort, stateKey, candidates, compose, unresolved, diversify, ex
 import { terms, phased } from './turnstile.mjs';
 import { anticipate, absorb } from './learning.mjs';
 import { finance, inquiry, frontier } from './opportunities.mjs';
+import { enableApproach, inaccessible } from './motion-supply.mjs';
 import { supportProblem, recruit } from './supports.mjs';
 import { combineLayers, proposeLayers, actualLayer, absorbLayers } from './layered-plans.mjs';
 import { AccessWindows } from './access-window.mjs';
@@ -110,6 +111,13 @@ const booleanOptions = [
   'extendFailure',
   'localContact',
   'freeSupport',
+  'deriveSources',
+  'eagerSources',
+  'inferNeed',
+  'noExchangeMotion',
+  'swapPriority',
+  'unspecified',
+  'oneCapability',
   'jointReads',
   'singleReading',
   'noPosition',
@@ -172,6 +180,10 @@ export function createLearner(options = {}) {
     throw Error('Missing access composition');
   if (settings.examineBindings && !settings.exploreRoles) throw Error('Reclassification needs an alternative');
   if (settings.priceRevision && !settings.exploreRoles) throw Error('A price requires a rival');
+  if (settings.inferNeed&&settings.supports)throw Error('Redundant source of contact needs');
+  if (settings.deriveSources&&(!(settings.supports||settings.inferNeed)||settings.recruit))throw Error('Conflicting origins of access');
+  if ((settings.inferNeed||settings.eagerSources||settings.swapPriority||settings.noExchangeMotion||settings.unspecified||settings.oneCapability)
+    &&!settings.deriveSources)throw Error('No resource allocation');
   if (settings.recruit && !settings.supports) throw Error('A division of work requires a proposed support');
   if (
     settings.contactSearch !== undefined &&
@@ -377,10 +389,14 @@ export function createLearner(options = {}) {
     }
     if (!continuing) {
       if (!settings.noInvestigation) {
-        const question = settings.supports && supportProblem(m, gap, open, ledger);
-        beliefs.frontier = frontier(open, gap, ledger, settings.unlinked || !!question);
+        const query = settings.inferNeed ? inaccessible(m,open) : undefined;
+        const question = query || settings.supports && supportProblem(m, gap, open, ledger);
+        beliefs.frontier = query ? {subject:query.subject,missing:query.explanation.alternatives}
+          : frontier(open, gap, ledger, settings.unlinked || !!question);
         if (question && beliefs.frontier) {
           beliefs.support = question.explanation;
+          if(settings.deriveSources)
+            beliefs.recruit=()=>enableApproach(m,question,beliefs.frontier.subject,ledger,budget,settings);
           if (settings.recruit)
             beliefs.recruit = () =>
               recruit(m, question, beliefs.frontier.subject, ledger, budget, settings.contactSearch);

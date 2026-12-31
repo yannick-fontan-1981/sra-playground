@@ -22,11 +22,19 @@ const deliberation={...protect,combineQuestions:true,reopenQuestion:true,confirm
 const act={...deliberation,effectAccess:true};
 const joint={...act,jointReads:true};
 const frame={...joint,axisBands:true,reverseContact:true};
+const source={...frame,recruit:false,deriveSources:true};
+const induced={...source,supports:false,inferNeed:true};
 export const policies={
   T0:{},T1:variants.selective,T2:passive,T3:protect,T4:act,T5:{...act,direct:true},
   noTransfer:deliberation,noBundle:{...act,combineQuestions:false},
   noSchedule:{...act,forgetSchedule:true},noRecovery:{...act,reopenQuestion:false},
   U647:variants.effects,U648:variants.deferred,
+  induced,directInduced:{...induced,direct:true},eager:{...induced,eagerSources:true},
+  noTeam:{...induced,withdraw:['reasoning.factor.join']},
+  noJoint:{...induced,withdraw:['reasoning.constraints.hitting']},
+  source,directSource:{...source,direct:true},noSource:{...frame,recruit:false},
+  singleSource:{...induced,oneCapability:true},admissible:{...induced,unspecified:true},
+  proximity:{...induced,swapPriority:true},noSwapMotion:{...induced,noExchangeMotion:true},
   retry:{...joint,axisBands:true,swapAfterFailure:true},
   longer:{...joint,axisBands:true,extendFailure:true},
   framedFlat:{...frame,globalOnly:true,functional:false,recoverFunctions:false,sustained:true},
@@ -81,7 +89,7 @@ function countResources(measurements,decisions,reason){
 function diagnostic(p){
   const s=p?.project;
   return s?.role||p?.response||p?.prepared?.windows?.length||s?.pressure||
-    s?.phases?.effect||p?.generated||p?.world?.orientation;
+    s?.phases?.effect||p?.generated||p?.world?.orientation||!p?.continuing&&s?.enlisted;
 }
 function beforeRecord(p,b){
   return {proposed:b.candidate.command,selected:b.selected,issued:b.q?.command,remaining:p.remaining,
@@ -143,6 +151,7 @@ function runCase(code,key,view,output){
     'once',code,key,view,output],{timeout:600000,stdio:['ignore','pipe','inherit']});
 }
 export function catalog(set) {
+  if(set==='support')return views.map(view=>({code:'SS07',view}));
   if(set==='diagrams')return views.map(view=>({code:'DIM6',view}));
   assert(['pair','native','views','rest','extended'].includes(set));
   const codes=['pair','views'].includes(set)?focus:
