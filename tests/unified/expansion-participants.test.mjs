@@ -37,10 +37,10 @@ test('planning in receiver coordinates is independent of advice on moving to the
   const base=configuration('factoredexpanded');
   assert.deepEqual(configuration('factoredrolesetswithoutrolebindingpreflight'),base);
   function dispatch(inputProjection){
-    const agent={pending:{c:{d:4},plan:{inputProjection}},meanings:{advise:intent=>({intent,key:3})},
-      choose:()=>({action:{action_ref:'ACTION4'},modeling:{question:{}}})};
+    const agent=Object.assign(Object.create(Reasoner.prototype),{pending:{c:{d:4},plan:{inputProjection}},meanings:{advise:intent=>({intent,key:3})},
+      choose:()=>({action:{action_ref:'ACTION4'},modeling:{question:{}}})});
     const b={o:{available_action_refs:menu.map(d=>'ACTION'+d)}};
-    return Reasoner.prototype.translate.call(agent,b).action.action_ref;
+    return agent.translate(b).action.action_ref;
   }
   assert.equal(dispatch({control:4}),'ACTION4');
   assert.equal(dispatch(),'ACTION3');

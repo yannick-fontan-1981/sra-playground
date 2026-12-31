@@ -543,13 +543,47 @@ export const switches=`
 `.trim().split(/\s+/);
 if(new Set(switches).size!==switches.length||new Set(checkpointNames).size!==checkpointNames.length)
   throw Error('Duplicate policy or removal');
-const pattern=new RegExp('^'+switches.map(k=>'('+k+')?').join('')+'$');
+// Read old policy names in their original order of precedence. Optional
+// groups used to try the first matching switch before skipping it. Index
+// the possible starts rather than testing every switch at every position.
+const ranks=new Map(switches.map((k,i)=>[k,i]));
+const heads=new Map();
+for(const k of switches){
+  const head=k[0];
+  if(!heads.has(head))heads.set(head,[]);
+  heads.get(head).push(k);
+}
+function compact(suffix,at=0,after=-1){
+  if(at===suffix.length)return [];
+  for(const k of heads.get(suffix[at])??[]){
+    const rank=ranks.get(k);
+    if(rank<=after||!suffix.startsWith(k,at))continue;
+    const rest=compact(suffix,at+k.length,rank);
+    if(rest)return [k,...rest];
+  }
+}
+function ordered(keys){
+  return keys.every((k,i)=>ranks.has(k)&&(!i||ranks.get(k)>ranks.get(keys[i-1])));
+}
 export function withdrawals(policy){
   const [,suffix='',extra]=policy.split('without');
+  if(extra!=null)throw Error('Unknown ablation');
   // Experimental withholding at the decision boundary. Do not change
   // any of the transferred inputs or suppress other uses of a skill.
-  if(extra==null&&/^nomination[a-z]+$/.test(suffix))return [suffix];
-  const match=pattern.exec(suffix);
-  if(extra!=null||!match)throw Error('Unknown ablation');
-  return match.slice(1).filter(Boolean);
+  if(/^nomination[a-z]+$/.test(suffix))return [suffix];
+  const plain=compact(suffix);
+  if(plain)return plain;
+  const explicit=suffix.split('plus');
+  if(explicit.length>1&&ordered(explicit))return explicit;
+  throw Error('Unknown ablation');
+}
+// Preserve all unambiguous names. A separator is necessary, for instance,
+// to distinguish revisionrole + comparison from revision + rolecomparison.
+export function withdrawalSuffix(keys){
+  if(!Array.isArray(keys)||!ordered(keys))throw Error('Unordered ablation');
+  const plain=keys.join(''), matches=xs=>xs.length===keys.length&&xs.every((x,i)=>x===keys[i]);
+  if(matches(withdrawals('without'+plain)))return plain;
+  const explicit=keys.join('plus');
+  if(!matches(withdrawals('without'+explicit)))throw Error('Ambiguous ablation');
+  return explicit;
 }

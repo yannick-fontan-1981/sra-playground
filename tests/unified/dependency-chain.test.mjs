@@ -113,15 +113,23 @@ test('the transfer gate controls learned relations independently of local compos
   assert.equal(configuration('factoredremedy').chains,false);
 });
 test('the comparison has exactly the requested withdrawals across names and combinations',async()=>{
-  const {switches,withdrawals}=await import('../../src/gsa/factors/editions.mjs');
+  const {switches,withdrawals,withdrawalSuffix}=await import('../../src/gsa/factors/editions.mjs');
   assert.equal(switches.length,new Set(switches).size);
   for(const prefix of ['factoredlinks','counted-factoredlinks']){
     assert.deepEqual(withdrawals(prefix),[]);
     for(const [i,k] of switches.entries()){
       assert.deepEqual(withdrawals(prefix+'without'+k),[k]);
-      for(const h of switches.slice(i+1))
-        assert.deepEqual(withdrawals(prefix+'without'+k+h),[k,h]);
+      for(const h of switches.slice(i+1)){
+        const name=withdrawalSuffix([k,h]);
+        assert.deepEqual(withdrawals(prefix+'without'+name),[k,h]);
+        if(name!==k+h)assert.deepEqual([k,h,name],['revisionrole','comparison','revisionrolepluscomparison']);
+      }
     }
+    assert.deepEqual(withdrawals(prefix+'withoutrevisionrolecomparison'),['revision','rolecomparison']);
+    assert.deepEqual(withdrawals(prefix+'withoutrevisionrolepluscomparison'),['revisionrole','comparison']);
+    for(const s of ['inkplusink','comparisonplusrevisionrole','plusink','inkplus','inkplusundefined'])
+      assert.throws(()=>withdrawals(prefix+'without'+s));
+    assert.throws(()=>withdrawalSuffix(['revision','revision']));
     assert.throws(()=>withdrawals(prefix+'withoutinkink'));
     assert.throws(()=>withdrawals(prefix+'withoutstreakwithoutink'));
   }
