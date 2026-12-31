@@ -32,6 +32,9 @@ test('The isolated reader uses the archived comparisons, separate from the pilot
   const {lines,pilots,checks}=development();
   const until=lines.slice(0,lines.findIndex(t=>t.id==='U670')+1);
   assert.equal(until.at(-1).native.won,53);
+  const preparation=lines.find(t=>t.id==='U672');
+  assert.equal(preparation.native.won,54);
+  assert.equal(preparation.views.won,484);
   const status=developmentStatus({lines:until,pilots,checks});
   assert(status.intro.includes('SS06 +5'));
   assert(!status.intro.includes('SS05'));

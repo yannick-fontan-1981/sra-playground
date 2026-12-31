@@ -261,7 +261,8 @@ export function development(){
     ['U664','jointRanking','otherMeans','Classement et simultanéité'],
     ['U668','population','jointRanking','Révision du sol'],
     ['U669','collectiveSpan','population','Enquête immédiate écartée'],
-    ['U670','regionPlan','population','Région d’arrivée après épuisement du premier essai']
+    ['U670','regionPlan','population','Région d’arrivée après épuisement du premier essai'],
+    ['U672','possibleStudy','regionPlan','Préparation d’une mesure et révision partielle']
   ];
   const lines=[];
   for(const [id,arm,ref,label]of publications){

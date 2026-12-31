@@ -8,7 +8,7 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 
 **Dernière évaluation vérifiée U644z** · 62/138 jeux, 455/931 niveaux, 16 476 commandes dont 30 annulations et 7 réinitialisations. Nouvelles réussites éligibles sur cette édition, **0/10**. La référence autonome reste [U447z](evidence/U447z-verdict.json).
 
-**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 53 niveaux sur 80 entre U654 et U670. 4 jeux terminés sur les dix départs ouverts. Écarts entre ces deux mesures sur les mêmes départs ouverts, SS03 +1, SS06 +5, SS09 +2, SS10 +3.
+**Génération autonome des possibilités.** Le lecteur isolé passe de 42 à 54 niveaux sur 80 entre U654 et U672. 4 jeux terminés sur les dix départs ouverts. Écarts entre ces deux mesures sur les mêmes départs ouverts, SS03 +1, SS06 +5, SS09 +3, SS10 +3.
 
 | Lecteur isolé | Niveaux natifs | Gains / pertes | Gestes | Développements | Transformations |
 |---|---:|---:|---:|---:|---:|
@@ -25,8 +25,9 @@ Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/
 | [U668](evidence/U668b-projects.json.gz) · Révision du sol | 51/80 | 0 / 0 | 2 482 | 536 153 | [461/800](evidence/U668d-projects.json.gz) |
 | [U669](evidence/U669b-projects.json.gz) · Enquête immédiate écartée | 43/80 | 0 / 8 | 2 107 | 532 960 | [421/800](evidence/U669d-projects.json.gz) |
 | [U670](evidence/U670b-projects.json.gz) · Région d’arrivée après épuisement du premier essai | 53/80 | 2 / 0 | 2 562 | 561 995 | [473/800](evidence/U670d-projects.json.gz) |
+| [U672](evidence/U672b-projects.json.gz) · Préparation d’une mesure et révision partielle | 54/80 | 1 / 0 | 2 625 | 570 211 | [484/800](evidence/U672d-projects.json.gz) |
 
-Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Mesures ultérieures du pilote sur les mêmes départs. U667w (privation) donne 38/80 en 2 568 gestes. Chaque essai est comparé à sa propre référence. U669 et U670 repartent tous deux de U668. Une présentation transformée reste une variante du même jeu.
+Sur ces dix jeux, les contrôles U644 du pilote partagé donnent 39/80 en privation et 80/80 avec le pilote intact. Mesures ultérieures du pilote sur les mêmes départs. U667w (privation) donne 38/80 en 2 568 gestes. U667x (intact) donne 80/80 en 4 231 gestes. Chaque essai est comparé à sa propre référence. U669 et U670 repartent tous deux de U668. Une présentation transformée reste une variante du même jeu.
 
 Sur les 16 477 occasions du dernier essai masqué, 8 163 sans lecture du modèle, 5 900 limitées par les ressources, 1 604 propositions et 2 remplacements de décision. Les gains du panel sont mesurés séparément.
 
@@ -19731,3 +19732,13 @@ Développement, lecteur seul. Sur les dix départs [natifs](evidence/U670b-proje
 **[Cent transformations](evidence/U672d-projects.json.gz).** 484/800 contre 473, 38 parcours terminés sur 100, aucune perte. Les onze gains viennent de huit présentations du même jeu. Les deux autres s’arrêtent avant ce niveau. Préparer l’essai ou conserver les affectations de manière isolée laisse le total à 473. Le direct retrouve 484, les mêmes commandes et les mêmes révisions. Les présentations avec transposition, rotation horaire et transformation combinée franchissent aussi le niveau suivant. La variation selon la présentation appelle un contrôle de l’attribution des rôles.
 
 **Coûts et portée.** 37 formes recensées sur les deux ensembles, 29 branches au maximum. Sur les dix départs, médiane hors capteurs et recherche 2,48 ms, p95 6,20 ms, maximum 49,22 ms, pointe de recherche 1,62 s, pic mémoire 404 460 Kio. Sur les transformations, 23 108 gestes, 5 013 577 développements et 32 734 802 transitions. Le p95 de 8,57 ms contre 4,65 en direct sous charge concurrente appelle une mesure isolée. Aucun contrôle du pilote intact ni aucun nouveau jeu indépendant n’est attribué à ces essais.
+
+### U667x · Le pilote intact ne change aucun choix sur les dix départs ouverts
+
+[Sept séries appariées](evidence/U667x-model.json.gz), [protocole](U649-protocole.md), gel `b6f062ff670892bf56437295fe1063c23c123573`. Même niveau de départ, budget, empreinte des gestes et empreinte des décisions sur les 21 comparaisons. 80/80 dans chaque condition, 4 231 gestes chacune. Les 29 617 gestes ont été rejoués. Le relevé détaillé modifie l’empreinte des questions dans les six comparaisons qui l’impliquent. Les quinze autres conservent aussi les questions.
+
+L’ancien lecteur actif propose 1 289 fois, dont 1 171 accords. Le nouveau en propose 1 380, dont 1 219 accords. Les 161 autres candidatures rencontrent une décision protégée. **Aucun geste imposé, aucun niveau supplémentaire attribuable au lecteur.** Le nouveau lecteur reçoit les 4 231 observations, révise son modèle 27 fois et poursuit 1 162 fois son plan. Le relais ne trouve aucune occasion. Le direct muni des mêmes inférences produit les mêmes décisions. La réélaboration des comparaisons perd une proposition sans affecter le choix.
+
+Sur le dénominateur des 4 231 observations, l’absence de lecture passe de 54 à 5, la limitation de ressources de 2 358 à 2 368. 1 713 673 développements et 11 608 261 transitions du lecteur, contre 1 766 569 et 12 233 456 auparavant. Les contrôles internes augmentent de 4 961 à 249 691. Les temps processeur totaux du pilote sous charge concurrente ne permettent pas de conclure à une accélération. Les crédits additionnels et les pertes de U667w concernent une privation, condition différente. Le relais ne résout pas le problème du calcul consommé avant qu’une décision ne se libère. Une étude à budget identique devra opposer réutilisation de trajectoire et report du calcul de planification, avec maintien de la réception des effets publics.
+
+Qualification masquée U667z engagée sur le même gel, indépendamment des modifications U668 et suivantes. Les comparaisons sur les dix départs ouverts n’apprennent rien sur le score des jeux réservés.

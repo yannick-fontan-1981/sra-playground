@@ -137,3 +137,18 @@ test('U667 privation separates changed actions, effects of retention and both di
   assert.equal(gain.selected[0].model.horizon,41);
   assert.deepEqual(gain.reached,[33,71]);
 });
+
+test('U667 active sharing on the ten intact starts has no action authority over a protected plan',()=>{
+  const x=archive('U667x');
+  assert.equal(x.source,'b6f062ff670892bf56437295fe1063c23c123573');
+  assert.deepEqual(x.runs.map(t=>[t.won,t.gestures]),Array(7).fill([80,4231]));
+  assert.equal(x.runs.reduce((n,t)=>n+t.gestures,0),29617);
+  for(const r of x.runs)assert.deepEqual([r.counts.issued,r.counts.own],[0,0]);
+  for(const p of x.pairs){
+    assert.deepEqual([p.changes.length,p.decisions.length,p.physical.length],[0,0,0]);
+    assert.equal(p.questions.length,[p.left,p.right].includes('U667t')?10:0);
+  }
+  const r=x.runs.find(t=>t.tag==='U667r').counts;
+  assert.deepEqual([r.absent,r.limited,r.offers,r.agreements,r.protected,r.revised],[5,2368,1380,1219,161,27]);
+  assert.equal(r.agreements+r.protected,r.offers);
+});
