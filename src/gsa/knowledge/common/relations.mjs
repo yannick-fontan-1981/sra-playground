@@ -128,10 +128,25 @@ function commitment(x){
   }
 }
 function match(x){
-  record(x,['relation','places','values','alternatives','scopes']);
+  record(x,['relation','places','values','alternatives','scopes'],['incidence']);
   const n=x.places.length;
   valid(sites(x.places)&&table(x.values,n,nat)&&array(x.alternatives,t=>table(t,n,nat)));
   valid(array(x.scopes,s=>['contact','same-reading','global','unchanged'].includes(s)));
+  if(x.incidence){
+    const t=x.incidence;
+    record(t,['controls','guards','vacant','live','failures']);
+    valid(n<=8&&ids(t.guards,n)&&t.guards.length>0&&t.guards.length<=2&&nat(t.vacant));
+    valid(array(t.controls,a=>{
+      record(a,['at','members']);
+      return pair(a.at)&&ids(a.members,n)&&a.members.length>1;
+    })&&sites(t.controls.map(a=>a.at))&&t.controls.length<=12);
+    valid(array(t.live,r=>table(r,t.guards.length,v=>['point','continuous','personal'].includes(v))));
+    valid(array(t.failures,z=>{
+      record(z,['at','state']);
+      return pair(z.at)&&table(z.state,n,nat);
+    }));
+    t.live=distinct(t.live);t.controls=distinct(t.controls);t.failures=distinct(t.failures);
+  }
 }
 // An unordered set of correspondences and a local transition model.
 // Occupants can coincide. The order of the axes and actor indices has

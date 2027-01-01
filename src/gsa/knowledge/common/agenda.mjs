@@ -77,7 +77,11 @@ function describe(view,remaining){
   if(view.relation==='match'){
     for(const [i,target] of view.alternatives.entries()){
       const differences=view.values.flatMap((v,j)=>v===target[j]?[]:[j]);
-      pose('conform',differences,'affected-subset','agreement-after-contact',
+      if(view.incidence){
+        for(const terms of view.incidence.live)
+          pose('conform',differences,'intermediate-service','agreement-after-contact',
+            'supported-pattern/'+i+'/'+terms.join('/'),{target,terms});
+      }else pose('conform',differences,'affected-subset','agreement-after-contact',
         'supported-pattern/'+i,{target});
     }
   }
@@ -119,6 +123,9 @@ function information(x,g){
     needs:'how-to-realize-correspondences',by:'before-consuming-available-support',
     rivals:['independent-occupancy','maintained-dependency','reusable-support'],
     affected:g.missing.map(i=>x.marks[i]),present:g.members.filter(i=>!g.missing.includes(i))};
+  if(g.effect==='conform'&&x.incidence)return {
+    needs:'admissible-intermediate-occupancy',by:'before-risking-a-service',
+    sites:x.incidence.guards,alternatives:x.incidence.live,affected:g.missing};
   if(g.effect==='conform')return {needs:'extent-of-change',by:'before-next-restoration'};
   return {needs:g.test,by:'next-observation'};
 }

@@ -58,11 +58,12 @@ const denied=['coexistence','learner','reading-order','field-reader',
 const digest=t=>createHash('sha256').update(t).digest('hex');
 const loaded=new Map();
 export async function detached(entry='model'){
-  assert(['model','inquiry','inherited','acquisition','episode','conditioned','mobile','reachable'].includes(entry));
+  assert(['model','inquiry','inherited','acquisition','episode','conditioned','mobile','reachable','incidence'].includes(entry));
   if(loaded.has(entry))return loaded.get(entry);
   const privateGraph=entry==='model'?graphSuffix:'?'+entry+'-without-proposals';
   const physical=entry==='mobile'||entry==='reachable';
-  const fragments=physical?new Map([...pureParts,...measurements,...(entry==='reachable'?localFacts:[])]):pureParts;
+  const fragments=physical?new Map([...pureParts,...measurements,...(entry==='reachable'?localFacts:[])]):
+    entry==='incidence'?new Map([...pureParts,[name(common,'means'),[[3,6]]]]):pureParts;
   const records=new Map();
   const hooks=registerHooks({
     resolve(specifier,options,next){
@@ -78,7 +79,8 @@ export async function detached(entry='model'){
       const path=url.slice(root.href.length,-privateGraph.length);
       assert(!denied.includes(path),path);
       if(physical)assert(!['learner','effect-access','mobile-support','rival-support','layered-plans','projects-solver','causal-order','turnstile','supports','staging'].some(s=>path===name(atlas,s)),path);
-      if(entry==='acquisition'||entry==='episode'||entry==='conditioned'||physical)assert(!['common-coverage','inherited','possibility-family','supplied']
+      if(entry==='incidence')assert(!['occupation','mobile','reachable','proximity','continuity'].some(s=>path===name(common,s)),path);
+      if(entry==='incidence'||entry==='acquisition'||entry==='episode'||entry==='conditioned'||physical)assert(!['common-coverage','inherited','possibility-family','supplied']
         .some(stem=>path===name(common,stem)),path);
       assert(!['supplied','inspect-schedules','legacy-schedules'].some(s=>path===name(common,s)),path);
       assert(/^(?:gsa|logos-engine)\//.test(path)&&/\.(?:mjs|ts)$/.test(path),path);

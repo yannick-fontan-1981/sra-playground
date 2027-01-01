@@ -21396,3 +21396,7 @@ La vérification du format de sélection refuse les majuscules avant tout dépar
 ### U764b · La permanence d'une fonction a une portée limitée
 
 [440 parcours en 7 780 commandes](U764-duree.md). K maintient les 40 trajectoires de U761b. Une charge demeure sur un récepteur alors que la condition est absente dès l'ouverture. La règle de permanence au repos est contestée au 247, avant décision. Contact, interruption, retour puis usage aux gestes 278, 279, 280 et 283. Les contrôles nominatif, continu et révisé donnent 4, 7 et 8 niveaux sur DIM6. Ponctuel simple et direct à égalité. 47 utilisations confirmées sur 49, six nouvelles vérifications portent sur des charges dont une non mesurable. Le [registre](distillation/registre.md) distingue cette restriction de la preuve de transfert encore requise.
+
+### U765a · Préenregistrer le transfert du maintien vers des échanges et rotations
+
+[Protocole](U765-protocole.md) de la [distillation DIM6](distillation/DIM6.md). Depuis les pixels, le mécanisme commun compare les hypothèses de durée avant d'associer une opération à un projet. Aucun calcul du spécialiste de déplacement. Une commande refusée à un emplacement est distincte de la réfutation d'une hypothèse. 209 tests communs réussis. Une seule base de mise au point avant gel. À horizon trois, cinq lois individuelles y sont faisables, trois sont compatibles avec une même stratégie publique. À quatre, les cinq deviennent compatibles. Les 72 bases C attendent ce gel. Aucune ouverture supplémentaire ni activation native.

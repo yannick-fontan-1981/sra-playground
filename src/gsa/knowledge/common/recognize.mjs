@@ -105,6 +105,7 @@ function relation(key,v,scene){
     return {relation:key,axis,loose:e.members.map(t=>t.p),empty:e.holes.map(t=>t.p),
       types,targets,bindings,held,changes,response,...v.syntax&&{syntax:v.syntax}};
   }
+  if(key==='match'&&v.report?.incidence)return v.report;
   if(key==='match'){
     const code=codes();
     return {relation:key,places:v.field.sites,values:v.field.values.map(code),
