@@ -21812,3 +21812,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U835a — Entrer en relation avec une image encore inexpliquée](U835-protocole.md). G3, vingt silences, recours limité à deux mesures et confrontation sur les quarante départs, neuf bras. Distinction entre prévision, modification du test suivant et crédit.
 
 - [U836a — Métaconnaissance des affinités intellectuelles](U836-affinites.md). [Mandat M1–M9](GSA-metaconnaissance-affinites-intellectuelles.md) intégré à [G0–G8](U834-generation.md). Première carte des liens codés, méthodes et indications à retirer. Aucun acquis de mémoire attribué à la seule déclaration.
+
+- [U835b — Première relation sans premier crédit](U835-resultats.md) et [U836b — Carte des capacités](U836-carte.md). 360 parcours, 0 perte, six deuxièmes gestes changés. 18 formes observées dans les réponses de l'atlas, 900 vérifiées sur leurs propres essais.

@@ -32,3 +32,8 @@ Aucun de ces raccordements n'est encore retiré par ce document. Un retrait de l
 ## M6–M9 · Preuves attendues
 
 Une mémoire exécutable ne reçoit pas les verdicts privés de l'examinateur. En C isolé, séparer enregistrement, rappel et droit d'influence sous programme inchangé. Retirer physiquement les exemples et les spécialistes sources avant redémarrage. Comparer aux méthodes simples, à la génération à froid, au cache et aux liens mélangés. Chercher le cas nuisible, l'exception, l'inversion d'ordre et la rétention. Les cas de transfert et les rendus répliqués ont des dénominateurs distincts. Une expérience native ne peut démarrer avec une mémoire de C. Conserver le témoin H et le contrôle du solde de relève F. Aucun droit sur les confirmations ni D.
+
+## Premiers contrôles
+
+- [G3, U835b](U835-resultats.md). 20/20 premiers gestes, 13/40 prévisions concordantes et 0/20 premier crédit parmi les silences, 15/40 et 112/270 sur les 40 départs, en 3 918 gestes. Six suivis changés et une prévision de moins que le contrôle. Préserver les parcours complets.
+- [M1–M2, U836b](U836-carte.md). [900 formes](U836-formes.md), 18 mobilisées, diagnostic de l'ambiguïté sur les 48 hypothèses de correspondance. Éprouver ensuite la liaison sans ordre fourni.

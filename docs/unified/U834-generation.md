@@ -33,3 +33,6 @@ Les 40 départs de développement restent seuls autorisés. Aucun tirage de conf
 ## Métaconnaissance et choix des expériences
 
 Le [mandat M1–M9](GSA-metaconnaissance-affinites-intellectuelles.md) précise comment tester la découverte d'une relation entre capacités. [U836](U836-affinites.md) fixe l'inventaire des indications fournies en développement et les contrôles de retrait. L'échelle des preuves de filiation et le registre de distillation restent applicables. Aucun de ces textes n'élargit le périmètre.
+
+- [G3, U835b](U835-resultats.md). 20/20 premiers gestes, 13/40 prévisions concordantes et 0/20 premier crédit parmi les silences, 15/40 et 112/270 sur les 40 départs, en 3 918 gestes. Six suivis changés et une prévision de moins que le contrôle. Préserver les parcours complets.
+- [M1–M2, U836b](U836-carte.md). [900 formes](U836-formes.md), 18 mobilisées, diagnostic de l'ambiguïté sur les 48 hypothèses de correspondance. Éprouver ensuite la liaison sans ordre fourni.
