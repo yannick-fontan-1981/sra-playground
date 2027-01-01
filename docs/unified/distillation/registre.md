@@ -127,6 +127,7 @@ U839 et U841, [contrôle des deux premières dispositions](../evidence/U843a-pre
 | [LS20 L4](LS20-L3-L5.md#niveau-4) · [U855](../U855-resultats.md) | 4/7 | Adjacence d’un signe orientée par un changement | Cycle local d’encres vérifié, autres dispositions construites | Nouvelle orientation apprise localement |
 | [LS20 L5](LS20-L3-L5.md#niveau-5) · [U855](../U855-resultats.md) | 5/7 | Préserver une classe et réviser sa réalisation | Retrait du maintien, puis reprise sur une autre opération | Recalcul après crédit, aucune sauvegarde native |
 | [LS20 L6](LS20-L6.md) · [U856](../U856-resultats.md) | 6/7 | Concilier une rencontre, une transformation partiellement prévue et la poursuite d’obligations distinctes | Quatre variations contrôlées, une libération observée et réemploi d’une projection temporelle | Cadences et conséquences acquises pendant le niveau, cours explicite relu après redémarrage |
+| [LS20 L7 et jeu](LS20-L7.md) · [U857](../U857-resultats.md) | 7/7 avec K instruit | Réexaminer une perte de visibilité et réancrer un effet appris | Projection temporelle et reprise conditionnelle testées avec et sans connaissances antérieures | Effets appris dans la partie, aucune acquisition native entre parties |
 
 ### Autres résultats par version
 

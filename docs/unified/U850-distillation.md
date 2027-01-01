@@ -45,3 +45,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 - [U855b — Substitution et mouvement secondaire](U855-resultats.md). Cours explicite, 26 089 gestes rejoués. K instruit 16/40 et 129/270 contre 15/40 et 119/270, sans perte. LS20 5/7 et trois nouvelles fiches. Premier écart puis deux niveaux supplémentaires après U854b. Aucun gain indépendant.
 
 - [U856b — Trajets et obligations dans le temps](U856-resultats.md) · [LS20 niveau 6](distillation/LS20-L6.md). 28 797 gestes rejoués. K instruit à 16/40, 130/270 et 4 379 gestes, contre 15/40, 119/270 et 4 087 pour le témoin. Une progression par rapport à U855b sur LS20, interaction +1, aucune perte. Mobilisation locale, aucun nouveau transfert indépendant.
+
+- [U857b — Préserver une fonction sous visibilité partielle](U857-resultats.md) · [LS20 niveau 7 et bilan](distillation/LS20-L7.md). 32 920 gestes vérifiés. K instruit à 17/40, 131/270 en 4 442 gestes, témoin à 15/40, 119/270 en 4 087. LS20 7/7 en 388 gestes avec réemploi local. Deux interactions de +1 sur le même crédit. Aucune perte, enseignement explicite, aucun gain indépendant revendiqué.
