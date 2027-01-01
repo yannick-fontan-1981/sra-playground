@@ -10,6 +10,9 @@ import {agenda,resolve} from './agenda.mjs';
 import {compare} from './comparison.mjs';
 import {predict,revise} from './returns.mjs';
 import {comparePremise} from './effect-revision.mjs';
+import {admit} from './response-sites.mjs';
+import {distinguish,predictLocal} from './contrast-inquiry.mjs';
+import {examineLocal} from './response-return.mjs';
 
 const same=(x,y)=>canonical(x)===canonical(y);
 const copy=x=>structuredClone(x);
@@ -20,7 +23,11 @@ const policies=['protect','first','early','information','unlinked','uncued'];
 const withdrawals=['arrival','persistent-mark','associated-release','repeat-visible-content',
   'agreement-after-contact','all-places-occupied'];
 function parameters(input){
-  record(input,[],[...flags,'without','policy','withdraw','correspondence']);
+  record(input,[],[...flags,'without','policy','withdraw','correspondence','opportunity']);
+  if(input.opportunity!==undefined){
+    record(input.opportunity,[],['simple','one','blind','noRight','stopAfterObservation']);
+    if(!Object.values(input.opportunity).every(t=>typeof t==='boolean'))throw Error('Invalid inquiry control');
+  }
   if(input.correspondence!==undefined){
     const field=input.correspondence;
     record(field,[],['audit','noTranslation','noReflection','noComposition','noOcclusion']);
@@ -78,6 +85,8 @@ function reject(causes,limits,fallback){
 export function decisionCycle(settings,project,capture,extensions){
   const options=parameters(settings);
   const roles=extensions?.roles;
+  if(options.opportunity)extensions={extend(){},...extensions,
+    measurements:{...extensions?.measurements,response:[predictLocal,examineLocal]}};
   let scope=0,clock=0,budget,state,previous,expected,cache,turn,last;
   function boundary(change){
     if(turn?.command)throw Error('Missing result');
@@ -108,11 +117,16 @@ export function decisionCycle(settings,project,capture,extensions){
       extensions?.extend(measured,input.menu,cost);
       return measured;
     });
+    if(options.opportunity){
+      usage.generation=0;
+      if(!previous)timed('generation',()=>admit(state,input,cost,options.opportunity));
+    }
     const facts=timed('perception',()=>publish(state,options));
     const a=timed('intention',()=>agenda(input,facts,{tick:clock,episode:scope,without:options.without}));
     const {book,unknown}=a;
     const requests=a.requests.map(r=>resolve(book,r)).filter(Boolean);
-    const built=timed('projection',()=>project(requests,{
+    const local=state.available.has('response');
+    const built=timed(local?'generation':'projection',()=>(local?distinguish:project)(requests,{
       menu:input.menu,remaining:input.remaining,cost,previous,memo:cache,policy:options.policy
     },state));
     const {offers,attempts,refusals,eligible}=built;
@@ -140,7 +154,9 @@ export function decisionCycle(settings,project,capture,extensions){
         lack='measurement-limit';
       // Cost-matched experimental withdrawal after the normal projection,
       // comparison and forecast. Keep the recorded counterfactual choice.
-      if(!lack&&selected.measureOnly)lack='choice-right-withheld';
+      if(!lack&&(selected.measureOnly||local&&(options.opportunity.noRight||
+        options.opportunity.stopAfterObservation&&state.available.get('response').history)))
+        lack='choice-right-withheld';
       if(lack)command=undefined;
     }
     const forecasts=receipts.map(t=>t.view);
@@ -150,6 +166,7 @@ export function decisionCycle(settings,project,capture,extensions){
       return immutable(copy({
         scope,at:clock,remaining:input.remaining,inputs:facts.map(x=>x.relation),missing:state.missing,
         ...roles?.query()&&{roles:roles.query()},...recognition&&{recognition},
+        ...options.opportunity&&state.contrasts&&!local&&{preparation:state.contrasts},
         unknown,requests:demands(book,requests),eligible,plans:offers.length,
         candidates:offers.map((p,i)=>({index:i,first:p.steps[0],under:p.scope,span:p.shared??p.earliest,
           length:p.steps.length,measure:p.info,continued:!!p.revalidated})),
@@ -178,7 +195,8 @@ export function decisionCycle(settings,project,capture,extensions){
     const investigate=turn.receipts.some(t=>t.test);
     if(investigate){
       const open=turn.receipts.some(t=>t.test&&t.key==='contact')&&!cache.invested;
-      const trial=aligned&&turn.selected?.exercise&&turn.selected.steps.length===1;
+      const trial=aligned&&turn.selected?.exercise&&turn.selected.steps.length===1||
+        turn.receipts.some(t=>t.test&&t.key==='response');
       if(!budget.probes||(open||trial)&&!budget.investigations)turn.receipts=[];
       else{
         budget.probes--;

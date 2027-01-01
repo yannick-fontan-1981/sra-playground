@@ -21808,3 +21808,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U834b, G0 — Première matrice des 20 silences de B](U834-matrice.md). 3 695 décisions K10 lues, les 20 premiers écrans silencieux rechargés à empreinte identique. Les 20 s’arrêtent avant la publication d’une relation, sans coupure de calcul déclarée. Quatre tests ciblés, journal en lecture seule.
 
 - [U833b, G2 — L’entrée du moyen devient un sous-but](U833-resultats.md). 720 parcours A+B, 67 583 gestes. Le modèle isolé passe de 109 à 112 niveaux sur 270, 15 jeux conservés sur 40. Un seul premier déblocage sur SS10. Le témoin de SS07 isole la perte de la restriction commune. Aucune victoire indépendante.
+
+- [U835a — Entrer en relation avec une image encore inexpliquée](U835-protocole.md). G3, vingt silences, recours limité à deux mesures et confrontation sur les quarante départs, neuf bras. Distinction entre prévision, modification du test suivant et crédit.

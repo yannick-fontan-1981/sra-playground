@@ -279,7 +279,27 @@ function sameBag(a,b){
   const sorted=x=>x.toSorted((a,b)=>a-b);
   return canonical(sorted(a))===canonical(sorted(b));
 }
-const checks=Object.freeze({contact,exchange,match,reserve,commitment,mobility,constraint,expression});
+// No diagnosis or operation chosen by a reader is a valid site.
+function response(x){
+  record(x,['relation','width','height','sites','observed','previous','vector','location','extent','question','partial']);
+  valid(nat(x.width)&&nat(x.height)&&yesNo(x.partial)&&x.sites.length>0&&x.sites.length<=8);
+  const point=p=>pair(p)&&p[0]<x.width&&p[1]<x.height;
+  for(const a of x.sites){
+    record(a,['at','center','box','extent','area','unique','equals','peers','prominence']);
+    valid(point(a.at)&&point(a.center)&&table(a.box,4,nat)&&pair(a.extent)&&nat(a.area)&&
+      yesNo(a.unique)&&nat(a.equals)&&nat(a.peers)&&nat(a.prominence));
+    const [l,t,r,b]=a.box;
+    valid(l<=a.at[0]&&a.at[0]<=r&&r<x.width&&t<=a.at[1]&&a.at[1]<=b&&b<x.height&&
+      a.extent[0]===r-l+1&&a.extent[1]===b-t+1);
+  }
+  valid((x.previous===null||point(x.previous))&&(x.location===null||point(x.location))&&
+    (x.extent===null||pair(x.extent))&&
+    (x.vector===null||Array.isArray(x.vector)&&x.vector.length===2&&
+      [0,1].includes(x.vector[0])&&sign(x.vector[1])));
+  valid([null,'stationary','local-rewrite','shift','elsewhere'].includes(x.observed)&&
+    ['find-response','check-axis','other-effect','compare-peer','compare-opposite','neutral'].includes(x.question));
+}
+const checks=Object.freeze({response,contact,exchange,match,reserve,commitment,mobility,constraint,expression});
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 export function distinct(rows){
   const pairs=rows.map(t=>[canonical(t),t]);

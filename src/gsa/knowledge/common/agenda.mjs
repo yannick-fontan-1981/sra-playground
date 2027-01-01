@@ -11,6 +11,10 @@ function describe(view,remaining){
     if(!missing.length)return;
     goals.push({effect,missing,test,signal,assumption,...extra});
   }
+  if(view.relation==='response'&&view.sites.length){
+    pose('distinguish',['response'],view.question,'localized-change',
+      view.observed?'reusable-consequence':'public-operation-has-an-effect');
+  }
   if(view.relation==='contact'){
     const {places,at,visited,residue,outlets,association}=view;
     // A singled-out receiving site suggests arrival. It neither states a
@@ -153,6 +157,8 @@ function describe(view,remaining){
   return goals;
 }
 function information(x,g){
+  if(g.effect==='distinguish')return {needs:x.question,by:'before-repeating-an-unexplained-operation',
+    rivals:['local-rewrite','shift','stationary','elsewhere'],previous:x.observed};
   if(g.effect==='complete')return {
     needs:g.spans?'which-features-extrapolate':g.fixed?'which-rule-is-changeable':'which-properties-are-preserved',
     by:'before-a-substitution',
@@ -219,7 +225,7 @@ function information(x,g){
   if(g.effect==='conform')return {needs:'extent-of-change',by:'before-next-restoration'};
   return {needs:g.test,by:'next-observation'};
 }
-const affects={complete:'consistency-of-representations',align:'allocate-mobile-means','use-available':'keep-future-use','resolve-hold':'identify-release',
+const affects={distinguish:'which-effect-to-project',complete:'consistency-of-representations',align:'allocate-mobile-means','use-available':'keep-future-use','resolve-hold':'identify-release',
   reclaim:'avoid-exhaustion',settle:'protect-accessible-units',occupy:'where-to-approach',fill:'which-binding-remains-compatible',
   check:'whether-to-test-completion',conform:'which-discrepancy-to-remove'};
 
@@ -243,7 +249,7 @@ export function agenda({frame,menu,remaining},facts,{episode=0,tick=0,without=[]
         forecasts:[g.signal],counterexamples:['missing-credit','unexpected-effect']
       },{premises:[ref],status:'assumed',until:tick});
       const end=book.put('goal','end/'+id,{
-        result:g,evidence:[ref],completion:g.test,rivals,signal:g.sample!=null||g.activate||g.identity||g.discriminate?'public-response':'public-credit'
+        result:g,evidence:[ref],completion:g.test,rivals,signal:g.effect==='distinguish'||g.sample!=null||g.activate||g.identity||g.discriminate?'public-response':'public-credit'
       },{premises:[claim.id],status:'assumed'});
       const due=book.put('obligation','due/'+id,{
         condition:g.missing,mode:'establish',beneficiary:end.id,due:remaining,

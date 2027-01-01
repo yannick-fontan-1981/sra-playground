@@ -1,6 +1,7 @@
 // One comparison for every requested effect. No historical score,
 // proposer order, vote count or chosen command is an input.
 import {canonical} from './knowledge.mjs';
+import {validates} from './contrast-inquiry.mjs';
 
 export const criteria=Object.freeze(['confirmed','open-ends','convention','time-to-fork',
   'information','keeps-commitment','recovery','shortness','exposure']);
@@ -66,8 +67,9 @@ function verify(p,input,requests){
   for(const id of p.scope){
     const r=requests.find(t=>t.id===id);
     const b=p.basis.filter(t=>t.id===id);
-    if(!b.length||!b.some(t=>demandEnd(p,t)))return 'incomplete-outcome';
+    if(r.relation.relation!=='response'&&(!b.length||!b.some(t=>demandEnd(p,t))))return 'incomplete-outcome';
     const x=r.relation;
+    if(x.relation==='response'&&(!validates(p,x)||r.law.effect!=='distinguish'))return 'unbound-contrast';
     if(p.variants){
       const compatible=p.variants.filter(v=>v.id===id);
       if(!compatible.length||!compatible.every(v=>{
