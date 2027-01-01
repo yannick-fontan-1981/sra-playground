@@ -21578,3 +21578,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U786a · Ce que le modèle peut léguer après son abstention
 
 [Hypothèse et protocole](U786-protocole.md). Préserver une attribution d'effet déjà vérifiée et retrouvée dans le présent sans transmettre de programme. Lecture passive depuis une abstention, puis confrontation des décisions et des retours avec U784. Contrôle U785r poursuivi en parallèle sur son propre gel.
+
+### U786b · Quatre occasions de transmettre une loi
+
+[Contrôle passif](U786-sortie.md). Réexécution des 40 départs depuis l'ouverture, mêmes commandes, preuves et retours. Quatre attributions disponibles sur 31 arrêts, toutes à une frontière de niveau. Aucune action du destinataire dans ce contrôle.
