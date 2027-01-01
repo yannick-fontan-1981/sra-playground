@@ -21888,3 +21888,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U856b — Trajets et obligations dans le temps](U856-resultats.md) · [LS20 niveau 6](distillation/LS20-L6.md). 28 797 gestes rejoués. K instruit à 16/40, 130/270 et 4 379 gestes, contre 15/40, 119/270 et 4 087 pour le témoin. Une progression par rapport à U855b sur LS20, interaction +1, aucune perte. Mobilisation locale, aucun nouveau transfert indépendant.
 
 - [U857a — Visibilité et transmission interne](U857-protocole.md). Séparation du cours explicite H et des liaisons apprises par K pendant sa propre partie. 78 tests, gel des cinq conditions sur A+B et de 25 contrôles sur six ouvertures.
+
+- U857ar · Correction du seul libellé `cancelapart` et ajout d’une vérification de la syntaxe des noms. Le banc exige des minuscules et la série ciblée initiale a été refusée avant son premier geste. Toutes les conditions sont relancées sur le même gel corrigé, sans changement du lecteur ni du cours.

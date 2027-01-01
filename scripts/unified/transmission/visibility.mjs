@@ -25,7 +25,7 @@ export const contrast={
   supply:test({routeSupply:true}),last:test({noFinishBudget:true}),
   solid:test({solidEdge:true}),range:test({noRangeRepair:true}),
   separate:test({separateGeometry:true}),cancel:test({cancelOnDiscovery:true}),
-  cancelApart:test({separateGeometry:true,cancelOnDiscovery:true}),
+  cancelapart:test({separateGeometry:true,cancelOnDiscovery:true}),
   ignored:test({ignoreNewArea:true}),direct:test({direct:true}),
   reverse:test({reverse:true}),flat:test({flat:true}),
   first:test({first:true}),late:test({late:true})

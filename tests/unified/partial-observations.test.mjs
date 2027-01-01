@@ -14,6 +14,7 @@ import {visibility,contrast} from '../../scripts/unified/transmission/visibility
 const budget=()=>measure(initialEffort());
 const gen=()=>generation(budget(),'test');
 test('the portable declaration has no entry for a learned role, patch or target',()=>{
+  assert(Object.keys(contrast).every(k=>/^[a-z]+$/.test(k)));
   assert.equal(visibility.length,13);
   const t=structuredClone(visibility);
   const view=t.find(t=>t.proposition.kind==='visibility');
