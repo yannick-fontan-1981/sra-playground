@@ -76,7 +76,8 @@ function sample(kind,i,key){
       linked.push(8*k+site);
       if(kind==='loop'){
         marks[8*k+site]=[axis];
-        marks[8*k+target]=[axis.map(t=>-t)];
+        // A zero component stays +0 across the JSON worker/replay boundary.
+        marks[8*k+target]=[axis.map(t=>t===0?0:-t)];
       }else{
         const second=pick(ring.filter(d=>!same(d,axis)&&to(site,d)>=0));
         marks[8*k+site]=[axis,second];

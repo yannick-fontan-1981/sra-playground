@@ -21490,3 +21490,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U775a · Contrôle sur des structures distinctes du développement
 
 [Protocole de tirage](U775-protocole.md). Six familles, toutes à trois sources, avec propagation multiple ou réciproque, redéfinition de la propriété pertinente, fausse analogie et buts concurrents. Même pilote et mêmes traitements que pour U774, empreintes contrôlées avant toute génération. Aucun état hérité d’un épisode.
+
+### U775b · Nouvelle structure et limites de transfert
+
+[Contrôles, coûts et contre-exemples](U775-resultats.md). Les deux apparences sont requises. La construction différée apporte 20 gains sans perte, de 44 à 64 sur 240. Les bases complètes passent de 20 à 29 sur 120. Le calcul direct reproduit les décisions. Ignorer les signes apporte 19 gains mais 12 pertes. Contact seul, 14 gains et 12 pertes. Aucun effet indépendant du silence sur le score. 8 091 gestes rejoués. C exposé désormais, sans réemploi en qualification.
