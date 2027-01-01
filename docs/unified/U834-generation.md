@@ -28,3 +28,4 @@ Les 40 départs de développement restent seuls autorisés. Aucun tirage de conf
 ## Remises
 
 - [G0, première matrice et journal des 40 ouvertures](U834-matrice.md). Les 20 silences de B sont traités séparément. Relecture contrôlée de 3 695 consultations et de 20 premières images natives, sans nouvelle action. Quatre tests sur les diagnostics et la conservation des budgets. Empreinte du journal `aff8c38284417ce4cf0a4e7124d24902d812bc6162ae3f60b29f6779f1f4adba`. Les coûts internes de génération restent à instrumenter avant d’attribuer un bénéfice à leur réduction.
+- [G2, U833b](U833-resultats.md). 15/40, 112/270, 3 878 gestes. Trois crédits de développement après une seule première rupture réparée. Le modèle trouve le moyen dans une méthode programmée. L’invention de la méthode reste ouverte. Aucune perte du candidat. Le contrôle de SS07 retrouve la même perte de niveau avant et après l’extension en interdisant le placement du dispositif.

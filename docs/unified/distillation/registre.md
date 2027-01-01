@@ -92,6 +92,8 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 
 [U832](../U832-resultats.md). Le modèle garde les 15 succès de [K10](K10.md). Le bras élargi K10e modifie une réussite, [SS03](SS03.md#u832). Les 14 autres renvoient aux trajectoires antérieures. Aucune promotion.
 
+[U833](../U833-resultats.md). Les 15 jeux terminés de [K10](K10.md) conservent leur trajectoire, avec leurs deux verdicts. Sur SS10, trois crédits de développement supplémentaires. Le spécialiste de [SS07](SS07.md) reste disponible et le retrait du placement du moyen lui coûte un niveau dans K avec ou sans préparation de l’entrée.
+
 | Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |
 |---|---|---:|---|---:|---|---|---|---|---|
 | [AMZE](../U769-attribution.md#amze) | [H U722b](../evidence/U722b-intact.json.gz) | 6 | H | 34 | — | cours conditionnel | Dépendance sur source, parent à tester | Réemploi à tester | Vérifier la validité du prochain pas et la ressource à préserver, y compris quand le plus court trajet la consomme |
