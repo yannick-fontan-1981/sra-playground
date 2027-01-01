@@ -21360,3 +21360,7 @@ La vérification du format de sélection refuse les majuscules avant tout dépar
 ### U759c · Relais compatible sur les ouvertures de développement
 
 [Deux séries F de 40 départs](U759-relais.md), toutes deux à 270/270 et 40/40 en 7 081 gestes, trois de plus que H. K termine six jeux en 483 gestes et 38 crédits. Après 34 abstentions initiales, le pilote historique prend en charge 6 598 gestes et 232 crédits. Aucune transmission et aucune reprise en cours de parcours. Aucun gain externe.
+
+### U760b · Un contre-exemple réparé et son coût
+
+[6 400 épisodes C et 400 parcours K](U760-detour.md). Sur U758 exposé, la recherche du détour et la comparaison de la suite non établie obtiennent 125, 125, 125, 126 sur 160. Le cas ayant motivé la correction est le seul à exiger les deux. Direct égal. Sur A+B, aucune commande changée face à U759 et cinq recherches de plus. K 6/40 et 38/270. Aucun effet indépendant démontré. Le jury reste fermé.

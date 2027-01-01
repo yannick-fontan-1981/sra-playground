@@ -41,7 +41,11 @@ export function witnesses(result,settings){
   return {local,covered};
 }
 export function results(batch){
-  const report=examine(batch,{source,names,policies,previous,control:'base'});
+  return verifyStudy(batch,{source,names,policies,previous,control:'base',factors:['local','cover']});
+}
+export function verifyStudy(batch,config){
+  const report=examine(batch,config);
+  const {policies,control,factors}=config;
   for(const [arm,groups]of Object.entries(report.data))for(const [name,metrics]of Object.entries(groups)){
     // Not all simulations are graph searches. Do not let the absence of a
     // graph counter on allocations turn the total into NaN (JSON null).
@@ -59,8 +63,11 @@ export function results(batch){
   const joint=[];
   for(const t of report.audit){
     const rows=Object.fromEntries(batch.items.filter(r=>r.origin.code===t.code).map(r=>[r.arm,r.result]));
-    const {model:m,base:b,local:l,cover:c}=rows;
-    t.simple=m.hash===rows.simple.hash;t.first=m.hash===rows.first.hash;
+    const m=rows.model,b=rows[control];
+    if(rows.simple)t.simple=m.hash===rows.simple.hash;
+    if(rows.first)t.first=m.hash===rows.first.hash;
+    if(!factors)continue;
+    const [l,c]=factors.map(n=>rows[n]);
     if(m.hash!==b.hash||m.hash!==c.hash||m.hash!==l.hash)
       joint.push({code:t.code,levels:[b,l,c,m].map(r=>r.won),steps:[b,l,c,m].map(r=>r.steps.length),
         interaction:m.won-l.won-c.won+b.won,exclusive:Math.max(0,m.won-Math.max(b.won,l.won,c.won))});

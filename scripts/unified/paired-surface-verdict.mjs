@@ -101,10 +101,14 @@ function effects(runs,keys,predicate){
   return flips;
 }
 export function examine(raw){
-  assert.equal(sha(raw),'521b0cb7ea53131c3b26200076d9c2bd78c4d98b0cbf5469c098b98f4884cd4e');
+  return verifySurface(raw,{seal:'521b0cb7ea53131c3b26200076d9c2bd78c4d98b0cbf5469c098b98f4884cd4e',
+    source,graph,roster,settings,list,seed:source,pairs:[['single','position'],['position','without'],['watch','without']]});
+}
+export function verifySurface(raw,{seal,source,graph,roster,settings,list,seed,pairs}){
+  assert.equal(sha(raw),seal);
   assert.equal(raw.source,source);
   assert.equal(sha(raw.settings),roster);assert.equal(sha(settings),roster);
-  assert.deepEqual(raw.bases,draw(source));
+  assert.deepEqual(raw.bases,draw(seed));
   const series=tasks(raw.bases),{runs}=raw,summary={},versus={},evidence={},results={};
   assert.equal(series.length,320);
   assert.deepEqual(Object.keys(runs).sort(),list.toSorted());
@@ -132,7 +136,6 @@ export function examine(raw){
       tooLong:count(kept,t=>t.reachable&&!t.within),impossible:count(kept,t=>!t.reachable)}];
   }));
   const direct=runs.model.rows.every((r,i)=>r.hash===runs.direct.rows[i].hash);
-  const pairs=[['single','position'],['position','without'],['watch','without']];
   return {source,graph,roster,seal:sha(raw),node:raw.node,elapsed:raw.elapsed,
     summary,versus,results,evidence,slices,labels,direct,
     extra:pairs.map(([a,b])=>({a,b,comparison:diff(runs[a].rows,runs[b].rows)})),
