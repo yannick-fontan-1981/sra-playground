@@ -21716,3 +21716,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 **U810b** · [Retour dans le relais](U810-resultats.md). 80 départs et 14 073 gestes. Les 494 gestes de SS03 reviennent tous à K. F11 termine les 40 parties, 92 crédits de K et 178 de H en 7 195 gestes. Reprise tardive 38 parties et 258 crédits, mêmes pertes qu'en U807. Neuf tests, aucune promotion.
 
 **U811a** · [Valeur inconnue et correspondance à réviser](U811-protocole.md). Un capteur commun de supports, une relation dans l'arbre et trois besoins possibles. Quatre tests. Gel de la lecture passive de H sur A+B sans autorité d'action.
+
+**U811b** · [Mesure passive des expressions](U811-resultats.md). H rejoué, 7 075 observations ordinaires. 24 besoins sur SERI, 154 sur TR87 et six non anticipés sur SB26. 525 lectures interrompues sur neuf parties. Aucune action attribuée à ce lecteur. Cinq tests.
