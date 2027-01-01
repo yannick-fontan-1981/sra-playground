@@ -102,7 +102,7 @@ function evaluate(p,requests,plan,policy){
   const linked=new Set(applicable.filter(t=>!p.scope.includes(t.id)&&
     m?.affects?.includes(t.id)&&t.measure?.affected?.includes(m.signal)).map(t=>t.law.test));
   const valuation=m&&m.after>0&&m.after<m.before&&m.signal!==m.alternative?
-    Math.max(1+linked.size,earlier):earlier;
+    Math.max(1+linked.size,earlier,m.separated??0):earlier;
   const keep=!!plan?.steps?.length&&same(p.steps[0],plan.steps[0]);
   const interruption=Number(!!plan?.steps?.length&&!keep);
   const switches=Number(p.sideEffects.includes('revisit'));

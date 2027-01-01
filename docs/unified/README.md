@@ -21792,3 +21792,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U831a** · [Questionner la composition d'un groupe](U831-protocole.md). Le modèle construit des hypothèses de participation et compare les tests depuis la forme et les obligations. Calculs de révision partagés sans sélection historique. Premier changement de geste, aucun gain sur les deux diagnostics, onze bras prévus sur A+B.
 
 **U831b** · [Composition et rôle des participants](U831-resultats.md). 440 parcours, 40 362 gestes. Les onze bras restent à 15/40 et 109/270 sans perte. Trois parcours modifiés, quatre mesures et un remplacement justifié, aucune victoire attribuable. Dépense de calcul en hausse. Seuls A+B ont été rejoués.
+
+- [U832a — Expérience conditionnelle sur les effets de contact](U832-protocole.md). Départager les lois d’un porteur reconnu. Cinq tests ciblés, dix bras prévus sur A+B avec retrait du lien au premier contrôle.

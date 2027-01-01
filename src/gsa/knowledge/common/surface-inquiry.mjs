@@ -17,6 +17,7 @@ import {capabilities} from './capability-recall.mjs';
 import {realize} from './surface-program.mjs';
 import {resemblance,forecastMembership,readMembership} from './membership-evidence.mjs';
 import {considerPopulation} from './membership-projects.mjs';
+import {contacts,experimentalAccess} from './contact-diagnostic.mjs';
 
 function mark(x){
   const {pool,state}=x.report;
@@ -50,7 +51,8 @@ export function withEvidence({surface={},...settings}={},additional){
     'withoutCause','withoutAssembly','traceOnly',
     'marginal','uncut','localGate','omitMarginal',
     'membership','withoutAlias','aliasOnly','keepClaimants','withoutRebinding',
-    'noReclassification','singleControl','flatControl','concurrentControl']);
+    'noReclassification','singleControl','flatControl','concurrentControl',
+    'discriminate','unlinkContact','ignoreResources','broadContrast','openContrast','myopic','ignoreReduction','observeContrast']);
   if(Object.values(surface).some(v=>typeof v!=='boolean')||surface.pooled&&surface.depleted)
     throw Error('Unknown mobility control');
   if(surface.disabled)return combine(settings,undefined,additional);
@@ -59,6 +61,7 @@ export function withEvidence({surface={},...settings}={},additional){
   const memory=controls.retain?capabilities(controls):undefined;
   function assess(x,cost){
     const r=x.report;
+    if(controls.discriminate)contacts(r,cost);
     if(controls.activateCuts)noteActivation(x,r);
     if(controls.risk&&r.state.threats.length&&r.pool.conditions.some(c=>c.gates.length&&
       c.plates.some(p=>!r.pool.encountered.includes(p)))){
@@ -114,6 +117,7 @@ export function withEvidence({surface={},...settings}={},additional){
       if(reading)t.reading=reading;
       if(!t.stop&&x.report){mark(x);assess(x,cost)}
       if(t.actual)t.outcome=key(t.actual);
+      if(controls.discriminate&&t.left!=null)t.reduced=t.left<t.prior;
       if(!t.obscured?.some(q=>q.used))surfaces?.observe(x,ticket,t,cost);
       memory?.after(x,ticket,t,cost);
       experience?.observe(x,before,after,ticket,t,cost);
@@ -122,7 +126,8 @@ export function withEvidence({surface={},...settings}={},additional){
     project(items,context){
       if(controls.passive)return {offers:[],lack:'measurement-only'};
       const config=experience?.preferred()?{...controls,decomposeFirst:true}:controls;
-      const r=controls.membership?considerPopulation(items,context,config,realize):realize(items,context,config);
+      const produce=controls.discriminate?(rs,c,o)=>experimentalAccess(rs,c,o,realize):realize;
+      const r=controls.membership?considerPopulation(items,context,config,produce):produce(items,context,config);
       if(current?.compound&&current.m.version===0)r.attempts[0].compound=current.compound;
       if(controls.noRight)for(const p of r.offers)p.measureOnly=true;
       return r;

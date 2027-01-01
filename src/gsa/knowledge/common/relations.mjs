@@ -201,10 +201,16 @@ function match(x){
 // Shared supports and locally interchangeable recipients. Only measured
 // state, geometry and live one-step hypotheses. No plan, score or ranking.
 function pooled(x){
-  record(x,['relation','places','marks','state','laws','pool'],['appearance']);
+  record(x,['relation','places','marks','state','laws','pool'],['appearance','neighbours']);
   const {places,marks,state:s,laws,pool:g}=x,n=places.length;
   const site=k=>nat(k)&&k<n;
   record(g,['w','walls','water','gates','conditions','reflectors','simultaneous','disproved'],['encountered','interference','tested']);
+  if(x.neighbours!==undefined){
+    const visible=new Set([...s.agents,...s.crates,...s.mirrors,...s.threats]);
+    valid(table(x.neighbours,s.agents.length,(row,i)=>ids(row,n)&&row.every(v=>
+      visible.has(v)&&Math.abs(v%g.w-s.agents[i]%g.w)+
+        Math.abs(Math.floor(v/g.w)-Math.floor(s.agents[i]/g.w))===1)));
+  }
   if(x.appearance!==undefined){
     const a=x.appearance;
     record(a,['pairs','readings']);

@@ -101,6 +101,11 @@ function describe(view,remaining){
           {identity:{site,peers,transfer}});
       }
     }
+    if(pending.length&&remaining>1&&view.neighbours?.[s.turn]?.length&&view.laws[s.turn].length>1){
+      const holder=s.agents[s.turn];
+      pose('align',[holder],'compare-contact','motion-under-contact','local-effect/'+holder,
+        {discriminate:{holder,near:view.neighbours[s.turn],count:view.laws[s.turn].length}});
+    }
     if(pending.length&&remaining>1)for(const due of untested(view))
       pose('align',due.missing,'observe-combined-effect','joint-activation',
         'response-to-conjunction/'+due.gates.join('-'),{activate:due});
@@ -184,6 +189,10 @@ function information(x,g){
       ...a.local&&{previouslyOccupied:a.local},...a.origin&&{priorAvailability:a.origin},observations:a.observed,confirmed:a.confirmations,also:g.contacts?'response-of-another-site':null};
   }
   if(g.contacts)return {needs:'response-of-another-site',by:'before-arrival'};
+  if(g.effect==='align'&&g.discriminate)return {
+    needs:'joint-effect-of-an-active-body',by:'before-planning-with-an-unmeasured-contact',
+    affected:g.discriminate.near,alternatives:g.discriminate.count,
+    rivals:['no-contact','relative-displacement','permutation','obstruction']};
   if(g.effect==='align'&&g.identity)return {
     needs:'which-bodies-can-act',by:'before-projecting-on-a-disputed-population',
     rivals:['retains-control','receives-control','confounded-change'],
@@ -234,7 +243,7 @@ export function agenda({frame,menu,remaining},facts,{episode=0,tick=0,without=[]
         forecasts:[g.signal],counterexamples:['missing-credit','unexpected-effect']
       },{premises:[ref],status:'assumed',until:tick});
       const end=book.put('goal','end/'+id,{
-        result:g,evidence:[ref],completion:g.test,rivals,signal:g.sample!=null||g.activate||g.identity?'public-response':'public-credit'
+        result:g,evidence:[ref],completion:g.test,rivals,signal:g.sample!=null||g.activate||g.identity||g.discriminate?'public-response':'public-credit'
       },{premises:[claim.id],status:'assumed'});
       const due=book.put('obligation','due/'+id,{
         condition:g.missing,mode:'establish',beneficiary:end.id,due:remaining,

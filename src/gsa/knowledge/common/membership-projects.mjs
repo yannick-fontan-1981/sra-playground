@@ -25,7 +25,8 @@ export function probes(items,ctx,settings){
   for(const [i,t]of tasks.entries()){
     const site=sites[i];
     if(worst[i]>=count||!cost.open())continue;
-    const affects=items.filter(k=>k!==t&&k.measure?.affected?.includes(site)).map(r=>r.id);
+    const affects=items.filter(k=>k!==t&&(!settings.unlinkContact||!k.law.discriminate)&&
+      k.measure?.affected?.includes(site)).map(r=>r.id);
     const measurement={signal:site,alternative:from,before:count,after:worst[i],
       affects:settings.flatControl?[]:affects};
     const basis=[{id:t.id,remaining:[site],sites:[site],class:unseen,readings:table[i]}];

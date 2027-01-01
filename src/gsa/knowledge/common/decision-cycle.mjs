@@ -131,6 +131,7 @@ export function decisionCycle(settings,project,capture,extensions){
       const source=requests.find(t=>t.ref===selected.ref)?.relation.relation;
       const support=receipts.find(t=>t.key===source);
       if(!support)lack='no-testable-effect';
+      if(selected.furtherTest&&support)support.test=true;
       if(selected.exercise&&selected.steps.length===1){
         if(!budget.investigations)lack='measurement-limit';
         if(support)support.test=true;
@@ -223,6 +224,15 @@ export function decisionCycle(settings,project,capture,extensions){
         const next=e.tree.after.find(t=>t.reading===key)?.then;
         if(next)previous={steps:[next.command]};
       }
+    }
+    if(aligned&&observed&&!denied&&!credit&&selected.experiment){
+      const entry=reads.find(r=>r.relation===premise?.relation&&r.status==='confirmed');
+      const next=selected.experiment.filter(t=>t.observation===entry?.outcome);
+      // Only the branch grounded by the public response remains funded.
+      // Revalidate the residual laws and predictions in the new frame.
+      if(next.length===1&&entry.left===next[0].laws.length&&entry.left<entry.prior&&
+        cost.assess(0,selected.experiment.length+entry.left))
+        previous={steps:[],experiment:next[0]};
     }
     const review={credit,reads,continued:!!previous,actual:command,...premise&&{outcome}};
     if(applied.prospect)review.induction=timed('revision',()=>roles.after(applied.prospect,review));
