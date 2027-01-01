@@ -95,8 +95,7 @@ export function maintain(g,x,need,ctx,ledger,settings){
     const previous=required.filter(o=>held(state,o)),wanted=required.filter(o=>!held(state,o));
     if(!wanted.length)break;
     if(cost.budget.walks<2||cost.available<7)return;
-    const part=meter(cost,true);
-    if(!part.open())return;
+    const preferred=settings.decomposeFirst&&settings.supplyAccess&&wanted.length===1;
     const now={...x,state},note={kept:previous.map(o=>o.plates),missing:wanted.map(o=>o.plates)};
     const improved=z=>previous.every(o=>held(z,o))&&wanted.some(o=>held(z,o));
     // A stage is a search hypothesis, not a new law of the world.
@@ -104,11 +103,18 @@ export function maintain(g,x,need,ctx,ledger,settings){
     // a second search. It may require restoration further down the path.
     const backup=settings.interim&&!settings.temporary?
       {accept:z=>required.every(o=>!closed(z,o.gate))}:undefined;
-    let stable=explore(g,now,actorLaws,{...ctx,remaining:ctx.remaining-legs.length},part,
-      settings,()=>0,improved,settings.mixActors?undefined:'single',backup);
-    debit(ledger,part,note);
+    function ordinary(){
+      const part=meter(cost,true);
+      if(!part.open())return;
+      const placement=explore(g,now,actorLaws,{...ctx,remaining:ctx.remaining-legs.length},part,
+        settings,()=>0,improved,settings.mixActors?undefined:'single',backup);
+      debit(ledger,part,note);
+      return placement;
+    }
+    let stable=preferred?undefined:ordinary();
+    if(preferred)Object.assign(note,{priority:'decomposed',expanded:0,transitions:0,cut:null});
     if(settings.supplyAccess&&!stable&&(!backup?.first||settings.refuseInterim)&&
-      cost.budget.walks>=2&&cost.available>=7&&part.stats.cut){
+      cost.budget.walks>=2&&cost.available>=7&&(preferred||note.cut)){
       const attempt=meter(cost,true),proof={};
       const rank=approaches(g,now,wanted,attempt,settings,proof);
       if(rank&&attempt.open()){
@@ -142,6 +148,10 @@ export function maintain(g,x,need,ctx,ledger,settings){
           }
         }
       }
+    }
+    if(preferred&&!stable&&cost.budget.walks>=2&&cost.available>=7){
+      note.recovered=true;
+      stable=ordinary();
     }
     const t=stable??(!settings.refuseInterim&&backup?.first);
     if(backup?.first)note.provisional={length:backup.first.legs.length,used:!!t&&!stable};

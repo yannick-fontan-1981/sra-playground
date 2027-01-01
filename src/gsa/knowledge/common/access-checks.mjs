@@ -30,8 +30,8 @@ export function materialUse(g,rows){
   return {candidates,live:first&&!valid.some(t=>t.before!==first.before||t.after!==first.after)?first:null};
 }
 
-export function passageUse(g,rows,sites,i){
-  const meets=s=>sites.every(x=>s.crates.includes(x));
+export function passageUse(g,rows,sites,i,actor=false){
+  const meets=s=>sites.every(x=>s.crates.includes(x)||actor&&s.agents.includes(x));
   const filled=rows.map(t=>meets(t.b));
   const changes=[];
   const before=g.m.cells[i].code;

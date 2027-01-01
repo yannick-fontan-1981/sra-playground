@@ -1,5 +1,6 @@
 // Extension of the common autonomous emitter, fed only the public screen,
 // menu and remaining gestures. No contact or goal is nominated by a host.
+import {induction} from './service-history.mjs';
 import {availableMotion} from './motion-message.mjs';
 import {record} from '../atlas/catalogue.mjs';
 import {combine} from './constraint-inquiry.mjs';
@@ -33,11 +34,14 @@ export function createInquiry({surface={},...settings}={}){
     'supplyAccess','ignoreLoad','ignoreStance','simpleApproach',
     'provision','broadStock','permanentLoad','noRenewal','noReservation','noOutlook',
     'reverseNeeds','omitSide','omitSupport','omitArrival','independentStores',
-    'jointSupply','firstMatch','sharedMarks','lendHolders','omitEntry','noDryAssignment','omitTurns']);
+    'jointSupply','firstMatch','sharedMarks','lendHolders','omitEntry','noDryAssignment','omitTurns',
+    'learnOrder','forcedOrder','observeOrder','exactGeometry','flatStudy','forgetStudy',
+    'onlyCargo','priorEvidence','ignorePayment','ignorePassage','plainOrder']);
   if(Object.values(surface).some(v=>typeof v!=='boolean')||surface.pooled&&surface.depleted)
     throw Error('Unknown mobility control');
   if(surface.disabled)return combine(settings);
   const controls=Object.freeze({...surface,direct:!!settings.direct});
+  const experience=controls.learnOrder?induction(controls):undefined;
   const memory=controls.retain?capabilities(controls):undefined;
   function assess(x,cost){
     const r=x.report;
@@ -64,6 +68,7 @@ export function createInquiry({surface={},...settings}={}){
         mark(x);
         assess(x,cost);
         memory?.before(x,cost);
+        experience?.begin(x,cost);
       }
     },
     forecast(x,scene,command,cost){
@@ -85,31 +90,39 @@ export function createInquiry({surface={},...settings}={}){
       if(t.actual)t.outcome=key(t.actual);
       if(!t.obscured?.some(q=>q.used))surfaces?.observe(x,ticket,t,cost);
       memory?.after(x,ticket,t,cost);
+      experience?.observe(x,before,after,ticket,t,cost);
       return t;
     },
     project(items,context){
       if(controls.passive)return {offers:[],lack:'measurement-only'};
-      const r=realize(items,context,controls);
+      const r=realize(items,context,experience?.preferred()?{...controls,decomposeFirst:true}:controls);
       if(controls.noRight)for(const p of r.offers)p.measureOnly=true;
       return r;
     }
   });
-  if(!memory&&!surfaces)return model;
+  if(!memory&&!surfaces&&!experience)return model;
   return Object.freeze({...model,
     consider(input){
       const response=model.consider(input);
+      experience?.choice(response?.proof);
       applied=current?.focus;
       assignment=current?.m.version===0?current?.material:undefined;
       return response;
     },
+    commit(input){
+      const transfer=model.commit(input);
+      experience?.commit(transfer.aligned);
+      return transfer;
+    },
     receive(out){
       const feedback=model.receive(out);
+      experience?.feedback(feedback);
       if(out.credit){memory?.credit();surfaces?.credit()}
       return feedback;
     },
     boundary(change){
       model.boundary(change);
-      memory?.boundary();surfaces?.boundary();
+      memory?.boundary();surfaces?.boundary();experience?.boundary();
       current=applied=assignment=undefined;
     },
     transferable(){
@@ -118,8 +131,8 @@ export function createInquiry({surface={},...settings}={}){
       return availableMotion(current,applied);
     },
     trace(){
-      const observation=model.trace();
-      return observation&&(applied||assignment)?{...observation,
+      const observation=model.trace(),study=experience?.receipt();
+      return observation&&(applied||assignment||study)?{...observation,...study&&{study},
         ...applied&&{recall:structuredClone(applied)},
         ...assignment&&{material:structuredClone(assignment)}}:observation;
     }
