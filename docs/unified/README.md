@@ -21462,3 +21462,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U772a · Conserver les causes dont les conséquences sont encore indiscernables
 
 [Protocole](U772-protocole.md). Une observation ne peut retirer une hypothèse qu'à l'endroit où les prévisions se distinguent. Le calcul de l'effet observable et le choix des causes retenues sont testés séparément. Sur données de développement, la correction rétablit le choix court de FT09. Comparaison de 14 conditions, sans modification du défaut. Le contrôle de relais U771 suit son gel propre en parallèle.
+
+### U771c · Relais et responsabilités après l’induction relative
+
+[80 départs avec relais](U771-relais.md) · [Journal des réussites](distillation/registre.md). Les deux versions de F atteignent 40/40 et 270/270 en 7 096 gestes. K prend entièrement en charge 8 jeux et 52 niveaux contre 7 et 46. Sur FT09, changement d’auteur dès l’ouverture et première différence de commande au geste 50. Les 32 autres jeux sont confiés à H dès le départ. Les calculs de suivi des gestes tiers augmentent, sans preuve de reprise après un acte de K.

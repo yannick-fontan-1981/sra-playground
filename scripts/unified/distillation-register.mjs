@@ -12,7 +12,8 @@ export const target='docs/unified/distillation/registre.md';
 export const versions=[
   ['H','U722b-intact'],['R','U723b-coexistence','relay'],
   ['K','U761b-native','model'],['F','U761c-relay','model'],
-  ['K2','U764b-native','model'],['K3','U771b-native','model']
+  ['K2','U764b-native','model'],['K3','U771b-native','model'],
+  ['F3','U771c-relay','model']
 ];
 const particular={
   FT09:{up:'Induction et limite du témoin sans voisin',down:'Réemploi local sur cinq niveaux',
@@ -75,10 +76,14 @@ export function rows(){
       // where a new causal test on that capability calls for its own row.
       if(mode==='K2'&&code!=='DIM6'&&trajectory(k)===trajectory(t))continue;
       if(mode==='K3'&&trajectory(history[i-1].get(code))===trajectory(t))continue;
-      const solo=mode.startsWith('K'),help=mode==='F';
+      const solo=mode.startsWith('K'),help=mode.startsWith('F');
+      if(mode==='F3'&&f.modelCredits===t.modelCredits&&
+         digest(f.decisions)===digest(t.decisions)&&trajectory(f)===trajectory(t))continue;
       const sameAs=readers.findIndex(v=>trajectory(v)===trajectory(t));
       const agency=help?t.modelCredits+' K + '+t.delegatedCredits+' H':mode;
-      const proof=help&&t.modelCredits===levels&&trajectory(k)===trajectory(t);
+      const actor=help?readers[versions.findIndex(([x])=>x==='K'+mode.slice(1))]:null;
+      const proof=help&&t.modelCredits===levels&&actor?.finished&&
+        t.decisions.every(d=>d==='model')&&trajectory(actor)===trajectory(t);
       const uses=solo||proof;
       entries.push({code,mode,tag,levels,agency,cost:t.steps.length,success:true,
         trajectory:sameAs<i?versions[sameAs][0]:null,
@@ -94,10 +99,11 @@ export function render(records){
   const ref=versions.map(([mode,t])=>'['+mode+'](../evidence/'+t+'.json.gz)').join(' · ');
   const lines=['# Distillation des réussites autorisées','',
     '[Consigne](../GSA-distillation-bidirectionnelle.md) · [Unification](../GSA-unification-modelisation-raisonnement-decision.md) · [Filiation](../GSA-filiation-specialisation-apprentissage-continu.md) · [Registre U](../README.md)','',
-    'Les '+new Set(records.map(t=>t.code)).size+' jeux ouverts terminés apparaissent une fois par version de référence victorieuse. H désigne le pilote intact, R la coexistence, K la reconstruction isolée et F le relais. K2 reprend seulement les différences et la contre-épreuve de durée sur DIM6. K3 indique les parcours différents de U764b après la reconstruction des contraintes de référence. Une même trajectoire peut avoir plusieurs auteurs. Le nombre de lignes ne mesure ni des jeux nouveaux ni la couverture des gestes HID. Les résultats du jury restent entièrement agrégés.','',
+    'Les '+new Set(records.map(t=>t.code)).size+' jeux ouverts terminés apparaissent une fois par version de référence victorieuse. H désigne le pilote intact, R la coexistence, K la reconstruction isolée et F le relais. K2 reprend seulement les différences et la contre-épreuve de durée sur DIM6. K3 indique les parcours différents de U764b après la reconstruction des contraintes de référence. F3 précise les changements de parcours ou de responsabilité par rapport à F. Une même trajectoire peut avoir plusieurs auteurs. Le nombre de lignes ne mesure ni des jeux nouveaux ni la couverture des gestes HID. Les résultats du jury restent entièrement agrégés.','',
     'Preuves des versions relevées dans cette édition, '+ref+'. Une fiche liée détaille les hypothèses, les retraits, les coûts et les autres versions significatives. « Absence de preuve » concerne la vérification dans ce sens pour ce registre. Les essais historiques restent acquis.','',
     'Pour clore toute réussite, documenter la montée et la descente séparément, même quand une preuve manque. Conserver le spécialiste et comparer au parent antérieur, à un retrait et à un calcul simple. Un gain sur la source ne suffit pas à établir un transfert.','',
     '[Retraits U768](../U768-distillation.md) · [Journal des 777 gestes](gestes.md). La reconstruction reproduit U764b. Les fiches K ne sont attribuées au relais que pour des gestes tous émis par K et identiques. Elles ne qualifient jamais H ou R par simple égalité de parcours.','',
+    '[Relais U771c](../U771-relais.md) · [75 décisions supplémentaires de K](FT09-gestes.md). F3 reproduit K3 sur les huit jeux où K3 a agi. Sur les 32 autres, H intervient dès le premier geste. F3 compte 40 réussites en tout, dont huit par K.','',
     '[Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.','',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];
