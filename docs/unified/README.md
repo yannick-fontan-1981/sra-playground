@@ -21614,3 +21614,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U789a · Un retour uniquement sur les décisions communes
 
 [Protocole et arrêt au premier désaccord](U789-protocole.md). Refaire les quatre reprises U786 en laissant le spécialiste indépendant reconstruire l'expérience du préfixe choisi par K. À la moindre divergence, détruire l'état avant tout retour. En cas d'accord complet, retenir ou effacer la connaissance avant la décision suivante. Le coût du spécialiste reste imputé.
+
+### U789b · Mémoire conservée après accord intégral
+
+[SS02 et les trois contre-épreuves](U789-resultats.md). K gagne les deux premiers niveaux. À la cession, garder l'expérience reconstruite par H sur les 51 décisions communes apporte cinq niveaux contre l'oubli. La première différence de commande arrive au geste 96. Le parcours de H seul est retrouvé. 28/32 et 23/32 sur ces quatre départs. Aucun ajout au bilan à quarante.
