@@ -47,7 +47,7 @@ export function examine(x,g,agenda,cost,ledger,settings){
   const s=x.state;
   if(!ledger.pay(10*g.count))return;
   const stock=accountFor(g,s),walk=expenditure(g,s);
-  const requests=agenda.map(task=>{
+  const requests=agenda.filter(t=>!t.law.activate).map(task=>{
     const sites=destinations(x,task);
     const routes=sites.map(p=>walk.to(p));
     const distance=routes.some(t=>!t)?Infinity:Math.max(...routes.map(t=>t.count));
@@ -63,7 +63,15 @@ export function examine(x,g,agenda,cost,ledger,settings){
     if(bound!=null)end.distance=bound;
   }
   const short=end.distance>s.crates.length;
-  const active=!settings.noSampling&&(short||x.pool.interference)&&alternative.length?alternative[0]:end;
+  const eligible=!settings.noSampling&&alternative.length>0;
+  const unsupported=end.distance>0&&!stock.available.length;
+  // No local supply is a reason to test, not a proof that distant
+  // material cannot move. The competing search keeps its rights.
+  const seek=settings.preferSample||settings.checkMissing&&unsupported;
+  const active=eligible&&(short||x.pool.interference||seek)?alternative[0]:end;
+  if(eligible&&(settings.checkMissing||settings.reconsider||settings.preferSample))
+    ledger.stats.investigation={unsupported,local:stock.available.length,
+      reachable:alternative[0].distance,offered:active!==end};
   const barriers=[...new Set(active.routes.flatMap(t=>t?.charges.length?[t.charges[0]]:[]))];
   const inventory=settings.pooled?s.crates.length:stock.available.length;
   const pressure=active.distance>inventory;
@@ -78,13 +86,14 @@ export function examine(x,g,agenda,cost,ledger,settings){
   const target=targets[0]?.site;
   const match=!settings.noSupport&&target!=null&&
     specialize(x,g,s,stock,target,cost,ledger,settings);
-  return {task:active.task,sites:active.sites,match,stock,walk,demand};
+  return {task:active.task,sites:active.sites,match,stock,walk,demand,
+    further:settings.reconsider&&eligible&&active===end?alternative[0]:null};
 }
 
 // These distances serve only to rank a physical search. Treating a closed
 // gate as traversable can never authorize a step. A diagonal may couple
 // two sites at equal radius. Recheck visibility and occupancy in advance.
-function estimates(g,s,sites,exchange,ledger){
+export function estimates(g,s,sites,exchange,ledger,span=false){
   const links=new Map(),add=(from,to)=>{
     if(!links.has(from))links.set(from,[]);
     links.get(from).push(to);
@@ -104,7 +113,7 @@ function estimates(g,s,sites,exchange,ledger){
     const scores=new Int32Array(g.count).fill(-1),queue=[t];
     scores[t]=0;
     const visit=(p,n)=>{
-      if(p<0||g.wall[p]||scores[p]>=0||wet(g,s,p))return;
+      if(p<0||g.wall[p]||scores[p]>=0||!span&&wet(g,s,p))return;
       scores[p]=n;
       queue.push(p);
     };

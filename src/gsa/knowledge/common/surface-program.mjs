@@ -1,9 +1,10 @@
+import {towards,exercised,marginal} from './activation.mjs';
 import {bridge} from './crossing-realization.mjs';
 import {maintain} from './access-cuts.mjs';
 import {regions} from './regional-access.mjs';
 import {geometry} from './surface-facts.mjs';
-import {examine} from './motion-bounds.mjs';
-import {checkRoute,meter,search} from './surface-search.mjs';
+import {reaches,examine} from './motion-bounds.mjs';
+import {checkRoute,meter,search,explore} from './surface-search.mjs';
 
 // Reserve one fair search share for a possible combined project. Do
 // not spend the remaining walks or use the untested contact as a success.
@@ -42,7 +43,7 @@ export function fields(size,pool){
   return h;
 }
 export function surfaceGraph(x,memo,ledger,settings){
-  const {encountered,interference,...shape}=x.pool;
+  const {encountered,interference,tested,...shape}=x.pool;
   const {walls,water}=shape;
   const encoded=()=>JSON.stringify([x.places.length,shape]);
   const signature=settings.arrays?fields(x.places.length,shape):encoded();
@@ -57,6 +58,42 @@ export function surfaceGraph(x,memo,ledger,settings){
   if(!ledger.pay(7*x.places.length))return;
   memo.ground={signature,g:geometry(x),...settings.arrays&&{walls:walls.slice(),water:water.slice()}};
   return memo.ground.g;
+}
+
+// When a complete realization failed inside a fair share, ask what
+// exercising a still unmeasured bottleneck would change. There is no
+// claim that supplementary effects actually exist or will be useful.
+function activate(g,x,need,items,ctx,settings,stats){
+  if(need.task.law.sample!=null||ctx.cost.budget.walks<2||
+    !ctx.cost.budget.investigations||ctx.remaining<2)return;
+  const all=items.map(t=>t.law.activate).filter(Boolean);
+  if(!all.length)return;
+  const part=meter(ctx.cost,true);
+  let due=all.filter(a=>stats.services?.obligations.some(o=>
+    !o.open&&a.gates.some(p=>o.sites.includes(p))));
+  if(!due.length&&settings.marginal){
+    const awarded=marginal(g,x.state,need,all,part,settings);
+    stats.influence=part.stats.marginal;
+    if(awarded&&!settings.omitMarginal)due=awarded;
+  }
+  if(part.stats.cut)stats.influenceCut=part.stats.cut;
+  if(!due.length)return;
+  const plates=[...new Set(due.flatMap(c=>c.plates))];
+  const sites=[...new Set(due.flatMap(c=>c.gates))];
+  if(!part.open())return;
+  const rank=towards(g,plates,need.sites,part,settings);
+  const partial={accept:z=>due.every(c=>exercised(g,z,c))};
+  const met=z=>reaches(z,need.sites)||settings.earlyMilestone&&partial.accept(z);
+  const full=rank&&explore(g,x,x.laws,ctx,part,settings,rank,met,null,partial);
+  const candidate=full??partial.first;
+  const achieved=candidate&&reaches(candidate.state,need.sites);
+  const valid=achieved||!settings.noMilestone&&candidate&&candidate.legs.length<ctx.remaining;
+  stats.activation={plates,sites,length:candidate?.legs.length??0,
+    complete:!!achieved,firstSeen:partial.first?.legs.length??null,
+    allowed:!!valid,...part.stats};
+  stats.expanded+=part.stats.expanded;
+  stats.transitions+=part.stats.transitions;
+  if(valid)return candidate.legs;
 }
 
 export function realize(items,ctx,settings){
@@ -85,8 +122,17 @@ export function realize(items,ctx,settings){
     const prepared=settings.services&&maintain(g,x,need,ctx,ledger,settings);
     const sequence=prepared||(settings.split&&regions(g,x,need,ctx,ledger,settings));
     const supply=sequence||settings.transport&&bridge(g,x,need,ctx,ledger,settings);
-    const legs=supply||search(g,x,need,ctx,ledger,settings);
+    const stage=supply||settings.activateCuts&&!stats.cut&&activate(g,x,need,items,ctx,settings,stats);
+    const legs=stage||search(g,x,need,ctx,ledger,settings);
     if(legs)offer=checkRoute(g,x,legs,items,ctx,ledger,settings);
+    if(!legs&&!stats.cut&&need.further&&cost.budget.walks&&cost.budget.investigations){
+      const {task,sites}=need.further;
+      const request={task,sites,demand:{barriers:[]}};
+      const test=search(g,x,request,ctx,ledger,settings);
+      const candidate=test&&checkRoute(g,x,test,items,ctx,ledger,settings);
+      stats.investigation.reopened={sites,steps:test?.length??0,offered:!!candidate};
+      if(!settings.observeMissing)offer=candidate;
+    }
   }
   if(offer&&cost.available>=4&&cost.open())
     result.offers.push({...offer,revalidated:stats.resumed});

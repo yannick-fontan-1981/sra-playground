@@ -1,5 +1,6 @@
 // Extension of the common autonomous emitter, fed only the public screen,
 // menu and remaining gestures. No contact or goal is nominated by a host.
+import {noteActivation} from './contact-status.mjs';
 import {induction} from './service-history.mjs';
 import {availableMotion} from './motion-message.mjs';
 import {record} from '../atlas/catalogue.mjs';
@@ -36,7 +37,10 @@ export function createInquiry({surface={},...settings}={}){
     'reverseNeeds','omitSide','omitSupport','omitArrival','independentStores',
     'jointSupply','firstMatch','sharedMarks','lendHolders','omitEntry','noDryAssignment','omitTurns',
     'learnOrder','forcedOrder','observeOrder','exactGeometry','flatStudy','forgetStudy',
-    'onlyCargo','priorEvidence','ignorePayment','ignorePassage','plainOrder']);
+    'onlyCargo','priorEvidence','ignorePayment','ignorePassage','plainOrder',
+    'checkMissing','reconsider','preferSample','observeMissing',
+    'activateCuts','noMilestone','omitOccupancy','omitApproach','transientHolders','earlyMilestone',
+    'marginal','uncut','localGate','omitMarginal']);
   if(Object.values(surface).some(v=>typeof v!=='boolean')||surface.pooled&&surface.depleted)
     throw Error('Unknown mobility control');
   if(surface.disabled)return combine(settings);
@@ -45,6 +49,7 @@ export function createInquiry({surface={},...settings}={}){
   const memory=controls.retain?capabilities(controls):undefined;
   function assess(x,cost){
     const r=x.report;
+    if(controls.activateCuts)noteActivation(x,r);
     if(controls.risk&&r.state.threats.length&&r.pool.conditions.some(c=>c.gates.length&&
       c.plates.some(p=>!r.pool.encountered.includes(p)))){
       const stamp=JSON.stringify([r.pool.w,r.places.length,r.state.threats,r.pool.walls,r.marks]);

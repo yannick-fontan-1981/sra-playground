@@ -1,5 +1,6 @@
 // No question is accepted from a host. Build the competing ends before
 // mobilising an operator. These are hypotheses of meaning, not rewards.
+import {untested} from './contact-status.mjs';
 import {occupies} from './means.mjs';
 import {knowledge} from './knowledge.mjs';
 import {packet,distinct} from './relations.mjs';
@@ -84,6 +85,9 @@ function describe(view,remaining){
           'interrupted-route':'previously-unpaired-contact',
           (view.pool.interference?'additional-consequence/':'unresolved-trigger/')+i,{sample:i});
     }
+    if(pending.length&&remaining>1)for(const due of untested(view))
+      pose('align',due.missing,'observe-combined-effect','joint-activation',
+        'response-to-conjunction/'+due.gates.join('-'),{activate:due});
     if(new Set(marks.map(t=>t.role)).size>1)
       pose('align',pending,'joint-occupancy','simultaneous-alignment','concurrent-marks',{members:identities});
   }
@@ -136,6 +140,10 @@ function information(x,g){
       ...a.local&&{previouslyOccupied:a.local},...a.origin&&{priorAvailability:a.origin},observations:a.observed,confirmed:a.confirmations,also:g.contacts?'response-of-another-site':null};
   }
   if(g.contacts)return {needs:'response-of-another-site',by:'before-arrival'};
+  if(g.effect==='align'&&g.activate)return {
+    needs:'scope-of-consequence',by:'before-committing-to-unavailable-access',
+    rivals:['expected-release','no-release','additional-effect','displacement'],
+    affected:g.activate.gates,requires:g.activate.plates};
   if(g.effect==='align'&&g.sample!=null)return {
     needs:x.pool?.interference?'effect-on-blocking-condition':'effect-without-known-receiver',
     by:'before-spending-last-accessible-unit',
@@ -178,7 +186,7 @@ export function agenda({frame,menu,remaining},facts,{episode=0,tick=0,without=[]
         forecasts:[g.signal],counterexamples:['missing-credit','unexpected-effect']
       },{premises:[ref],status:'assumed',until:tick});
       const end=book.put('goal','end/'+id,{
-        result:g,evidence:[ref],completion:g.test,rivals,signal:g.sample!=null?'public-response':'public-credit'
+        result:g,evidence:[ref],completion:g.test,rivals,signal:g.sample!=null||g.activate?'public-response':'public-credit'
       },{premises:[claim.id],status:'assumed'});
       const due=book.put('obligation','due/'+id,{
         condition:g.missing,mode:'establish',beneficiary:end.id,due:remaining,

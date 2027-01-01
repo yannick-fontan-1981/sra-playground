@@ -21694,3 +21694,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U805a · Gel de confirmation en C](U805-protocole.md). Deux structures réservées, une association de signes exclue de toute acquisition, 384 bases à trois lois et deux présentations. Critère principal de quatre crédits face à deux témoins, avant tirage.
 
 [U805b · Transfert confirmé dans deux familles synthétiques](U805-resultats.md). Sur 384 bases, 159 réalisables sous les deux conventions. 144 réussites sous les deux apparences et les deux lois, contre 139 par accord immédiat et 89 sans apprentissage. Cinq gains sans perte face à l'accord. Sur des lois hors vocabulaire, 23 gains et 27 pertes contre M0. 781 697 gestes rejoués. Aucune attribution native.
+
+[U806a · Question intermédiaire et coût des accès](U806-protocole.md). Deux interventions de K, 18 bras sur les 40 parties de développement. Gel séparé du pilote intact et du jury.

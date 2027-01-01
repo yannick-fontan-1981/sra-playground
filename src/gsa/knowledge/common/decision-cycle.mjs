@@ -131,6 +131,10 @@ export function decisionCycle(settings,project,capture,extensions){
       const source=requests.find(t=>t.ref===selected.ref)?.relation.relation;
       const support=receipts.find(t=>t.key===source);
       if(!support)lack='no-testable-effect';
+      if(selected.exercise&&selected.steps.length===1){
+        if(!budget.investigations)lack='measurement-limit';
+        if(support)support.test=true;
+      }
       if(support?.test&&(!budget.probes||source==='contact'&&!budget.investigations&&!cache.invested))
         lack='measurement-limit';
       // Cost-matched experimental withdrawal after the normal projection,
@@ -173,10 +177,12 @@ export function decisionCycle(settings,project,capture,extensions){
     const investigate=turn.receipts.some(t=>t.test);
     if(investigate){
       const open=turn.receipts.some(t=>t.test&&t.key==='contact')&&!cache.invested;
-      if(!budget.probes||open&&!budget.investigations)turn.receipts=[];
+      const trial=aligned&&turn.selected?.exercise&&turn.selected.steps.length===1;
+      if(!budget.probes||(open||trial)&&!budget.investigations)turn.receipts=[];
       else{
         budget.probes--;
-        if(open){budget.investigations--;cache.invested=true}
+        if(open||trial)budget.investigations--;
+        if(open)cache.invested=true;
       }
     }
     const forecasts=turn.receipts.map(t=>copy(t.view));

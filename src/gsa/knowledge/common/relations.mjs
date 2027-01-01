@@ -172,7 +172,7 @@ function pooled(x){
   record(x,['relation','places','marks','state','laws','pool']);
   const {places,marks,state:s,laws,pool:g}=x,n=places.length;
   const site=k=>nat(k)&&k<n;
-  record(g,['w','walls','water','gates','conditions','reflectors','simultaneous','disproved'],['encountered','interference']);
+  record(g,['w','walls','water','gates','conditions','reflectors','simultaneous','disproved'],['encountered','interference','tested']);
   if(g.interference!==undefined)valid(g.interference===true&&s.threats?.length>0);
   if(g.encountered!==undefined)valid(ids(g.encountered,n));
   record(s,['turn','agents','crates','threats','bridges','mirrors'],['covered']);
@@ -191,6 +191,7 @@ function pooled(x){
     record(t,['plates','gates','op']);
     return ids(t.plates,n)&&ids(t.gates,n)&&t.gates.every(i=>g.gates.some(u=>u.i===i))&&typeof t.op==='string';
   }));
+  if(g.tested!==undefined)valid(ids(g.tested,n)&&g.tested.every(i=>g.gates.some(t=>t.i===i)));
   valid(yesNo(g.simultaneous)&&array(g.disproved,t=>typeof t==='string')&&table(g.reflectors,s.mirrors.length,t=>{
     record(t,['incline'],['directions']);
     return sign(t.incline)&&(t.directions==null||ids(t.directions,5));

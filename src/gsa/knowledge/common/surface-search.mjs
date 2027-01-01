@@ -1,6 +1,7 @@
 // An effect narrows the local domain of the actor who produced it.
 // Other actors retain their alternatives. A route is consistent only
 // if all of its steps have a single joint realization of their laws.
+import {exercised} from './activation.mjs';
 import {advance,command,controls,key} from './surface-facts.mjs';
 import {destinations,reaches,ranker} from './motion-bounds.mjs';
 import {frontier} from './proximity.mjs';
@@ -132,21 +133,30 @@ export function checkRoute(g,x,legs,items,ctx,ledger,settings){
     }
     done.push(satisfied(s,x.marks));
   }
-  const valid=items.filter(t=>reaches(s,destinations(x,t)));
+  const valid=items.filter(t=>t.law.activate?
+    settings.activateCuts&&!settings.noMilestone&&legs.length<ctx.remaining&&
+    exercised(g,s,t.law.activate):reaches(s,destinations(x,t)));
   if(!valid.length)return;
-  const satisfiedGoals=valid.filter(t=>t.law.sample==null);
+  const satisfiedGoals=valid.filter(t=>t.law.sample==null&&!t.law.activate);
   // A projected experiment is useful even if the tester moves on to
   // a final mark. This asserts contact only, never a particular response.
   const active=satisfiedGoals.length?[...satisfiedGoals,...visits.keys()]:valid;
   if(satisfiedGoals.length)for(const [t,n]of visits)
     info.push({test:'unresolved-trigger',site:t.law.sample,in:n});
+  const intermediate=!satisfiedGoals.length&&active.filter(t=>t.law.activate);
+  const exercise=intermediate?.length?intermediate.map(t=>t.law.activate):null;
+  if(exercise){
+    if(!ctx.cost.budget.investigations||!ctx.cost.budget.probes)return;
+    for(const due of exercise)info.push({test:'combined-effect',sites:due.gates,in:steps.length});
+  }
   ledger.stats.constraints+=legs.length;
   const basis=active.map(t=>({id:t.id,remaining:t.law.missing,
-    sites:t.law.sample==null?done.at(-1):[t.law.sample],end:s.agents,
+    sites:t.law.activate?.plates??(t.law.sample==null?done.at(-1):[t.law.sample]),end:s.agents,
     ...visits.has(t)&&{contact:visits.get(t)}}));
   const plan={basis,scope:active.map(t=>t.id),steps,legs,done,info,exposure:info.length,earliest:1,
     ending:s,sideEffects:info.length?['uncertain-motion']:[],
-    constraint:satisfiedGoals.length?'joint-access':'unexplained-contact'};
+    ...exercise&&{exercise},
+    constraint:satisfiedGoals.length?'joint-access':exercise?'test-activation':'unexplained-contact'};
   if(!settings.withoutForecast)plan.premise={relation:x.relation,exact:{outcome:legs[0].after},contains:{}};
   return plan;
 }
