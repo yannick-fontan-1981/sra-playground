@@ -11,7 +11,7 @@ import {accountFor,transact} from './supply.mjs';
 const positions=a=>Array.from(a.keys()).filter(i=>a[i]);
 const valid=(g,s)=>g.reflectors.length===s.mirrors.length&&
   !g.conditions.some(c=>c.pair||c.participants||typeof c.op!=='string');
-function describe(m){
+export function describe(m){
   const {g,state}=m;
   if(!valid(g,state))return;
   const pool={w:g.w,walls:positions(g.wall),water:positions(g.water),

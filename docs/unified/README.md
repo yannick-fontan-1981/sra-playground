@@ -21502,3 +21502,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U776b–d · Effets concurrents après impasse
 
 [Contrôles et limites](U776-resultats.md). 149/224 contre 138 et 78/240 contre 64, sans perte sur C de développement. Les 25 gains portent sur des paires dont un seul membre permet une résolution dans le délai. La vérification de la prémisse élue économise 24 puis 25 recherches à score égal. En A+B, K inchangé à huit jeux et 52 niveaux, 448 arêtes de plus. Aucune réouverture activée en natif. Pas de promotion.
+
+### U777a · Contrat du terrain partagé
+
+[Étape préalable à la reprise de SS07](U777-protocole.md). Reconstruire les transformations locales de U762 depuis l’assertion du modèle. Comparer les prévisions et les retours sur dix parcours ouverts, puis éprouver la disponibilité et le devenir des charges. Cinq tests de la représentation dont 2 187 dispositions finies et sept contrôles existants. Aucun droit de choix ajouté au lecteur passif.
