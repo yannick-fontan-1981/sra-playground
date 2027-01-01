@@ -21582,3 +21582,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U786b · Quatre occasions de transmettre une loi
 
 [Contrôle passif](U786-sortie.md). Réexécution des 40 départs depuis l'ouverture, mêmes commandes, preuves et retours. Quatre attributions disponibles sur 31 arrêts, toutes à une frontière de niveau. Aucune action du destinataire dans ce contrôle.
+
+### U785b · Régression du relais confirmée
+
+[80 parcours complets et attribution](U785-resultats.md). F5p 35/40 et 252/270, F5 35/40 et 248/270, contre 40/40 et 270/270 avec H ou F3. K gagne trois niveaux seul. Après reprise, un niveau supplémentaire sur SS07 et cinq perdus sur SS08. Contrôler séparément les effets de la mémoire et de la cession tardive. Aucune promotion.
