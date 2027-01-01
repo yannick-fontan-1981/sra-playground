@@ -21756,3 +21756,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U821a et U822a** · [De la possibilité au besoin de mesure](U821-protocole.md). Geler la reconstruction d'une correspondance encore inaccessible, le choix d'un support à éprouver et les retraits. U821 sur C déjà exposé. U822 sur les quarante seuls départs autorisés, sans mémoire entre jeux.
 
 **U821b** · [Cibler l'enquête](U821-resultats.md). Sur C exposé, 160/160 contre 140 avec la fenêtre seule et 73 avec la seule imagination. Les quinze complémentarités nécessaires sont compensées par quinze redondances. Même trajectoire en associant le ciblage à un simple réessai. Aucune qualification native.
+
+**U823a** · [Réserve de structures et de lois nouvelles](U823-protocole.md). Gel du générateur, des critères et des treize conditions avant tirage synthétique. Programme de décision inchangé depuis U821a. Comparaisons par base, par loi et par paire de vues.

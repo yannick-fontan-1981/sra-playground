@@ -28,7 +28,8 @@ export function verifyRun(spec,view,r){
   const s=JSON.parse(JSON.stringify(spec));
   const fixed=s.modifies==='examples',n=fixed?s.edges.length*2:s.output.length;
   const pick=i=>fixed?s.edges[Math.floor(i/2)][1+i%2]:s.output;
-  let held,active=s.active??0;
+  let held,times=0,active=s.active??0;
+  const size=s.cycle??3;
   const quiet=[];
   for(const [i,d]of r.actions.entries()){
     assert(!verified(s));
@@ -37,22 +38,26 @@ export function verifyRun(spec,view,r){
       const prior=active;
       const positive=(physical===4)!==!!s.reverse;
       active=(active+n+(positive?1:-1))%n;
-      held=null;
+      held=null;times=0;
       if(prior===active)quiet.push(i+1);
       continue;
     }
     const row=pick(active),j=fixed?0:active;
-    const dormant=s.control==='lag'||s.control==='mixed'&&active%2===1||
-      s.control==='value'&&row[j]===1;
-    if(s.control==='frozen'||dormant&&held!==d){
+    const wait=s.control==='lag'||s.control==='mixed'&&active%2===1||
+      ['value','tide'].includes(s.control)&&row[j]===1||
+      s.control==='compound'&&(row[j]%2!==active%2);
+    const duration=s.control==='long'?3:wait?2:1;
+    times=held===d?times+1:1;
+    if(s.control==='frozen'||times<duration){
       quiet.push(i+1);held=d;continue;
     }
-    held=null;
+    held=null;times=0;
     const initial=row.join('');
     for(let k=0;k<row.length;k++)if(fixed||k===active){
-      const sign=s.control==='same'||physical===1?1:-1;
-      const v=row[k]+sign;
-      if(s.control!=='halt'||v>=0&&v<=2)row[k]=v<0?2:v===3?0:v;
+      const backwards=(s.control==='opposed'||s.control==='compound')&&active%2!==0;
+      const adding=(s.control==='same'||physical===1)!==backwards;
+      const v=row[k]+(adding?1:-1);
+      if(!['halt','tide'].includes(s.control)||v>=0&&v<size)row[k]=(v+size)%size;
     }
     if(row.join('')===initial)quiet.push(i+1);
   }

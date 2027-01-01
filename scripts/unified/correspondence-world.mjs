@@ -14,7 +14,7 @@ export function start({edges,input,output,active=0,modifies='output',cycle=3,rev
   size=5,control='inverse',shift=0}){
   assert(edges.length>=2&&edges.length<=6);
   assert([5,7].includes(size)&&Number.isInteger(cycle)&&cycle>=2&&cycle<=glyphs.length);
-  assert(['inverse','same','halt','lag','frozen','mixed','value'].includes(control));
+  assert(['inverse','same','halt','lag','frozen','mixed','value','tide','opposed','compound','long'].includes(control));
   const pairs=edges.map(([k,x,y])=>[word(k,x),word(k+1,y)]);
   const end=1+Math.max(...edges.map(t=>t[0]));
   assert(end<identity.length&&new Set(edges.map(t=>t[0])).size===end);
@@ -73,11 +73,16 @@ export function change(s,d,view){
   const order=view===views[0]?[1,2,3,4]:[3,4,1,2];
   const op=order[d-1];
   const slot=s.sites[s.active];
+  const initial=s.cells[slot.i].letters[slot.slots[0]];
   const delayed=s.control==='lag'||s.control==='mixed'&&s.active%2===1||
-    s.control==='value'&&s.cells[slot.i].letters[slot.slots[0]]===1;
-  if(delayed&&op<=2&&s.pending!==op){
-    s.pending=op;
-    return;
+    (s.control==='value'||s.control==='tide')&&initial===1||
+    s.control==='compound'&&(initial+s.active)%2===1;
+  if(op<=2){
+    if(s.control==='long'&&s.pending!==op+2){
+      s.pending=s.pending===op?op+2:op;
+      return;
+    }
+    if(delayed&&s.pending!==op){s.pending=op;return}
   }
   s.pending=0;
   if(s.control==='frozen'&&op<=2)return;
@@ -86,8 +91,9 @@ export function change(s,d,view){
     s.active=delta(s.active+sign,s.sites.length);
   }else{
     const {i,slots}=s.sites[s.active],w=s.cells[i];
-    const sign=op===1||s.control==='same'?1:-1;
-    for(const j of slots)w.letters[j]=s.control==='halt'?Math.max(0,Math.min(s.cycle-1,w.letters[j]+sign)):
+    const flip=['opposed','compound'].includes(s.control)&&s.active%2===1;
+    const sign=(op===1||s.control==='same'?1:-1)*(flip?-1:1);
+    for(const j of slots)w.letters[j]=s.control==='halt'||s.control==='tide'?Math.max(0,Math.min(s.cycle-1,w.letters[j]+sign)):
       delta(w.letters[j]+sign,s.cycle);
   }
 }
