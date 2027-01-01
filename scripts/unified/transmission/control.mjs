@@ -9,7 +9,7 @@ import {save} from '../harness.mjs';
 export async function run(url,arms,codes){
   const names=Object.keys(arms);
   assert.deepEqual(names,process.argv[3].split(','));
-  const room=await isolate();
+  const room=await isolate(Object.values(arms).some(a=>a.lessons));
   const {manifest}=room;
   await runAdmissions(url,names,(arm,code)=>trial(code,room,arms[arm]),
     {arms,room:manifest.seal},process.argv.slice(2),codes);

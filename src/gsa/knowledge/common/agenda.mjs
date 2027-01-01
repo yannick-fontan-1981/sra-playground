@@ -141,6 +141,12 @@ function describe(view,remaining){
       }
     }
   }
+  if(view.relation==='registration'){
+    const missing=view.requirements.flatMap((v,i)=>v!=null&&v!==view.readings[i]?[i]:[]);
+    if(missing.length||view.maintain)
+      pose('conform',missing.length?missing:['preserve'],'compare-with-public-reference',
+        'reduce-observed-discrepancy',missing.length?'restore-agreement':'preserve-agreement');
+  }
   if(view.relation==='constraint'){
     const missing=view.permitted.flatMap((t,i)=>t&&!t.includes(view.values[i])?[i]:[]);
     pose('conform',missing,'effect-and-reference','agreement-after-contact','compatible-readings');
@@ -219,6 +225,10 @@ function information(x,g){
     needs:'how-to-realize-correspondences',by:'before-consuming-available-support',
     rivals:['independent-occupancy','maintained-dependency','reusable-support'],
     affected:g.missing.map(i=>x.marks[i]),present:g.members.filter(i=>!g.missing.includes(i))};
+  if(g.effect==='conform'&&x.relation==='registration')return {
+    needs:'where-change-controls-disagreement',by:'before-losing-reference',
+    affected:g.missing,readings:x.readings,requirements:x.requirements,
+    rivals:['unrelated-representations','competing-change','independent-controls']};
   if(g.effect==='conform'&&x.relation==='constraint')return {
     needs:'which-interventions-preserve-agreement',by:'before-reusing-an-uncertain-effect',
     unknown:x.footprints.flatMap((t,i)=>t.length>1?[i]:[]),

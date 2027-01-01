@@ -21870,3 +21870,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U851b — Identité du témoin isolé](U851-resultats.md). Les 4 112 décisions ou abstentions correspondent aux 40 parcours U849b, budgets et prévisions compris. 4 087 commandes rejouées sans accès de l’élève au professeur. 119 niveaux avant instruction.
 
 - [U852a — Projections de H et langage de transmission](U852-preuves.md). 780 gestes H, 103 gestes K et les retraits historiques des trois sources vérifiés. Huit propositions déclaratives, deux sens concurrents d’un effet collectif. Conversion explicite avant mise à l’épreuve.
+
+- [U853a — Mesures relatives, contribution et choix](U853-protocole.md). Gel après développement sur CATR. 54 tests préalables. Cinq conditions générales et vingt conditions ciblées. Épreuve de décision et de renoncement, sans promotion.

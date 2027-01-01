@@ -101,7 +101,7 @@ export function recognize(frame,menu,cost,{reverseSensors=false,correspondence,o
   return {scene,available,missing,...formation&&{formation}};
 }
 function relation(key,v,scene){
-  if(key==='response'||key==='reserve'||key==='commitment'||key==='mobility'||key==='constraint'||key==='expression')return v.report;
+  if(key==='registration'||key==='response'||key==='reserve'||key==='commitment'||key==='mobility'||key==='constraint'||key==='expression')return v.report;
   if(key==='contact'){
     const {points,edges,goals}=v.field;
     const a=v.dependency;

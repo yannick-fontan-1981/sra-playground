@@ -19,13 +19,16 @@ export function checkSource(path,src){
   // There is one digest in canonical.ts. No calls to external services,
   // file system, dynamic loader, environment, generated code or clocks
   // other than the elapsed-time measurements of the reader are needed.
+  src=src.replace(/^\s*\/\/.*$/gm,'');
   if(path==='src/logos-engine/canonical.ts')src=src.replace('globalThis.crypto.subtle.digest','digest');
   assert(!/(?:\bprocess\b|\bglobalThis\b|\b(?:fetch|eval|require|import|Function)\s*\(|import\.meta|\b(?:WebSocket|XMLHttpRequest|Deno|Bun)\b|['"\x60]node:)/.test(src),path);
 }
-export async function sources(){
+const extendedGraph='cb6216dde3ed90a7b32f9322ed4974997053a5b39fce60df6147604333de4afa';
+const extra=['lesson-contract','admitted-relations','relative-fields','signed-constraints','reflected-influence'];
+export async function sources(extended=false){
   const {receipt}=await detached('term-inquiry');
   const graph=hash(JSON.stringify(receipt));
-  assert.equal(graph,initialGraph);
+  assert.equal(graph,extendedGraph);
   const files=new Map([[entry,read(entry)],[channel,read(channel)]]);
   for(const [path,part] of Object.entries(receipt)){
     const full='src/'+path;
@@ -37,6 +40,10 @@ export async function sources(){
     }
     assert.equal(hash(source),part.hash,path);
     files.set(full,source);
+  }
+  if(extended)for(const stem of extra){
+    const path='src/gsa/knowledge/common/'+stem+'.mjs';
+    assert(!files.has(path));files.set(path,read(path));
   }
   for(const [path,src]of files){
     if(path!==entry)checkSource(path,src);
@@ -60,8 +67,8 @@ export function inspect(dir,listing){
   }).sort();
   assert.deepEqual(actual,listing);
 }
-export async function isolate(){
-  const start=performance.now(),{files,graph,receipt}=await sources();
+export async function isolate(extended=false){
+  const start=performance.now(),{files,graph,receipt}=await sources(extended);
   const listing=[...files].map(([p,v])=>[p,hash(v)]).sort();
   const seal=hash(JSON.stringify(listing));
   const root=resolve(realpathSync('../u-lab'),'distillation');
@@ -85,7 +92,12 @@ export async function isolate(){
   const bytes=[...files.values()].reduce((s,v)=>s+Buffer.byteLength(v),0);
   return {dir,entry,manifest:{seal,listing,graph,receipt,bytes},ms:performance.now()-start};
 }
-export async function start(bundle){
+export async function start(bundle,course){
   inspect(bundle.dir,bundle.manifest.listing);
-  return launch(bundle,{settings:policies.model});
+  const payload={settings:policies.model};
+  if(course&&Object.keys(course).length){
+    assert.deepEqual(Object.keys(course).sort(),['controls','lessons']);
+    payload.course=course;
+  }
+  return launch(bundle,payload);
 }

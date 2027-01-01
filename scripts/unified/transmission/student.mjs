@@ -37,9 +37,10 @@ const timed=(method,payload)=>{
   const start=performance.now();
   try{return model[method](payload)}finally{times[method]=performance.now()-start}
 };
-function start({settings}){
+let admission;
+function start({settings,course}){
   requireTrue(sealed(settings)===retained);
-  model=createInquiry(settings);
+  model=createInquiry(course?{...settings,registration:admission(course)}:settings);
   channel=new PublicLearner({
     consider(x){
       times={consider:0,commit:0,receive:0};
@@ -60,7 +61,9 @@ function start({settings}){
 function handle(message){
   requireTrue(!ended);
   if(!channel){
-    exact(message,'start');exact(message.start,'settings');
+    exact(message,'start');
+    exact(message.start,message.start.course?'course settings':'settings');
+    if(message.start.course)exact(message.start.course,'controls lessons');
     return start(message.start);
   }
   if(message.end===true){
@@ -90,6 +93,8 @@ function handle(message){
 }
 for await(const line of createInterface({input:process.stdin,crlfDelay:Infinity})){
   const x=JSON.parse(line);
+  if(!channel&&x.start?.course)
+    ({admission}=await import('../../../src/gsa/knowledge/common/admitted-relations.mjs'));
   const startTime=performance.now(),cpu=process.cpuUsage();
   const result=handle(x);
   const spent=process.cpuUsage(cpu);

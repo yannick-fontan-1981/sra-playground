@@ -341,7 +341,13 @@ function response(x){
   valid([null,'stationary','local-rewrite','shift','elsewhere'].includes(x.observed)&&
     ['find-response','check-axis','other-effect','compare-peer','compare-opposite','neutral'].includes(x.question));
 }
-const checks=Object.freeze({response,contact,exchange,match,reserve,commitment,mobility,constraint,expression});
+function registration(x){
+  record(x,['relation','readings','requirements','witnesses','maintain']);
+  valid(array(x.readings,Number.isSafeInteger)&&x.readings.length>0);
+  valid(table(x.requirements,x.readings.length,v=>v===null||Number.isSafeInteger(v)));
+  valid(sites(x.witnesses)&&yesNo(x.maintain));
+}
+const checks=Object.freeze({registration,response,contact,exchange,match,reserve,commitment,mobility,constraint,expression});
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 export function distinct(rows){
   const pairs=rows.map(t=>[canonical(t),t]);

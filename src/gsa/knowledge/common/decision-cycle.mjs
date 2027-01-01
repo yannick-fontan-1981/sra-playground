@@ -98,13 +98,17 @@ function reject(causes,limits,fallback){
   return causes[0]?.cause??causes[0]?.reason??fallback;
 }
 
-export function decisionCycle(settings,project,capture,extensions){
+export function decisionCycle({registration,...settings},project,capture,extensions){
   const options=parameters(settings);
   const roles=extensions?.roles;
   if(options.opportunity)extensions={extend(){},...extensions,
     measurements:{...extensions?.measurements,response:[
       (x,...a)=>x.law?predictUse(x,...a):predictLocal(x,...a),
       (x,...a)=>x.law?readEffect(x,...a):examineLocal(x,...a)]}};
+  // Optional relational measurements live in the ordinary model. The
+  // examiner cannot pass a need, rule selection or action to this cycle.
+  if(registration)extensions={...extensions,measurements:{...extensions.measurements,
+    registration:[registration.project,registration.check]}};
   let scope=0,clock=0,budget,state,previous,expected,cache,turn,last;
   let inherited,relation;
   function boundary(change){
@@ -112,6 +116,7 @@ export function decisionCycle(settings,project,capture,extensions){
     if(turn?.command)throw Error('Missing result');
     if(!change||!budget){budget=initialEffort();scope++}
     roles?.reset(change);
+    registration?.reset();
     clock=0;
     state=previous=turn=expected=undefined;
     cache={};
@@ -128,7 +133,7 @@ export function decisionCycle(settings,project,capture,extensions){
     let formation;
     roles?.prepare();
     if(expected&&(expected.remaining!==input.remaining||expected.hash!==screen([input.frame,input.menu]))){
-      previous=state=undefined;cache={};inherited=relation=undefined;
+      previous=state=undefined;cache={};inherited=relation=undefined;registration?.reset();
     }
     if(!state)state=timed('perception',()=>{
       const measured=recognize(input.frame,input.menu,cost,options,capture&&((key,x)=>capture(cache,key,x)),roles?.consult,relation);
@@ -149,17 +154,33 @@ export function decisionCycle(settings,project,capture,extensions){
         if(inherited&&cost.assess(0,1))x.inherited=inherited;
       }
     }
+    let acquisition;
+    if(registration){
+      usage.registration=0;
+      acquisition=timed('registration',()=>registration.observe(state,input.menu,cost));
+    }
     const facts=timed('perception',()=>publish(state,options));
     const a=timed('intention',()=>agenda(input,facts,{tick:clock,episode:scope,without:options.without}));
     const {book,unknown}=a;
     const requests=a.requests.map(r=>resolve(book,r)).filter(Boolean);
     const local=state.available.has('response');
-    const built=timed(local?'generation':'projection',()=>(local?state.available.get('response').law?useEffect:distinguish:project)(requests,{
+    const relevant=requests.filter(r=>r.relation.relation==='registration');
+    const ordinary=relevant.length?requests.filter(r=>r.relation.relation!=='registration'):requests;
+    const offerReference=()=>timed('registration',()=>registration.prepare(relevant,state,
+      {menu:input.menu,remaining:input.remaining,cost,previous},acquisition));
+    // Compare both accounts, with a paid alternative in either order.
+    // A missing obligation never receives a reservation.
+    const earlier=relevant.length&&!registration.late;
+    const alternative=earlier&&offerReference();
+    const built=timed(local?'generation':'projection',()=>(local?state.available.get('response').law?useEffect:distinguish:project)(ordinary,{
       menu:input.menu,remaining:input.remaining,cost,previous,memo:cache,policy:options.policy,
       ...options.measureMethods&&{methods:f=>timed('methods',f)}
     },state));
-    if(local&&options.opportunity?.reason&&!options.opportunity.suppressStatus)
-      timed('generation',()=>studyRoles(built,state,input.remaining,cost));
+    if(local&&options.opportunity?.reason&&!options.opportunity.suppressStatus){
+      if(alternative&&!registration.unreserved&&cost.available<=1)acquisition.reserved='compare';
+      else timed('generation',()=>studyRoles(built,state,input.remaining,cost));
+    }
+    if(relevant.length)registration.contribute(earlier?alternative:offerReference(),built);
     const {offers,attempts,refusals,eligible}=built;
     if(options.reverseOptions)offers.reverse();
     const decision=timed('comparison',()=>compare({
@@ -209,7 +230,7 @@ export function decisionCycle(settings,project,capture,extensions){
         scope,at:clock,remaining:input.remaining,inputs:facts.map(x=>x.relation),missing:state.missing,
         ...roles?.query()&&{roles:roles.query()},...recognition&&{recognition},
         ...options.opportunity&&state.contrasts&&!local&&{preparation:state.contrasts},
-        unknown,requests:demands(book,requests),eligible,plans:offers.length,
+        ...acquisition&&{acquisition},unknown,requests:demands(book,requests),eligible,plans:offers.length,
         candidates:offers.map((p,i)=>({index:i,first:p.steps[0],under:p.scope,span:p.shared??p.earliest,
           length:p.steps.length,measure:p.info,continued:!!p.revalidated})),
         attempts,refusals,decision,command,lack,forecasts,project:selected,cost:cost.report()
@@ -238,7 +259,8 @@ export function decisionCycle(settings,project,capture,extensions){
     if(investigate){
       const open=turn.receipts.some(t=>t.test&&t.key==='contact')&&!cache.invested;
       const trial=aligned&&turn.selected?.exercise&&turn.selected.steps.length===1||
-        turn.receipts.some(t=>t.test&&t.key==='response'&&(!t.application||t.inquiry));
+        turn.receipts.some(t=>t.test&&(t.key==='response'&&(!t.application||t.inquiry)||
+          t.key==='registration'&&t.inquiry));
       if(!budget.probes||(open||trial)&&!budget.investigations)turn.receipts=[];
       else{
         budget.probes--;
