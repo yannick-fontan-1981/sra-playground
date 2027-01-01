@@ -21474,3 +21474,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U773a · Éprouver les deux sens de la convention sur des mondes C
 
 [Protocole avant tirage](U773-protocole.md). Sept familles et 112 bases avec deux lois d’apparence initiale identique et deux rendus chacune. M0 gelé à la version détachée de U772a. Mesurer les 20 conditions sans héritage entre épisodes. Distinguer ce qui est possible physiquement, identifiable par un préfixe commun et effectivement réalisé. Aucune ouverture native supplémentaire.
+
+### U773b · Transfert en C et effets du choix tardif
+
+[8 960 épisodes](U773-resultats.md) · [Fiche mise à jour](distillation/FT09.md). Le modèle complet réussit 101 couples sur 224 sous les deux rendus, le calcul direct aussi. Prévoir un effet vide mesurable en donne 103, deux gains sans perte. La conservation des lois indiscernables aide le premier projet de cinq cas et lui en coûte deux. Une question posée trop tard ne laisse plus le temps de corriger le plan. Dans 21 des 25 écarts entre apparences, la liaison s’arrête au budget d’hypothèses. Les cas deviennent du développement. Aucune réussite du jury ni acquisition durable ne découle de ces chiffres.

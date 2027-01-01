@@ -16,8 +16,8 @@ export const versions=[
   ['F3','U771c-relay','model'],['K4t','U772b-native','first']
 ];
 const particular={
-  FT09:{up:'Induction et limite du témoin sans voisin',down:'Réemploi local sur cinq niveaux',
-    method:'Apprendre une relation puis combiner les effets',next:'Éprouver l’ambiguïté sur des mondes C',page:'FT09.md'},
+  FT09:{up:'Loi relative et limite du témoin sans voisin',down:'Réemploi local et transfert partiel en C',
+    method:'Apprendre une relation puis combiner les effets',next:'Retarder les affectations dominées',page:'FT09.md'},
   AMZE:{up:'Restriction confirmée sur source',down:'Reconstruction et contraste avec ZIPP',
     method:'Arrivée et effet du départ',next:'Retarder la disparition de la trace',page:'AMZE.md'},
   CAVA:{up:'Portée locale et retour sous hypothèse',down:'Source et C avec perte en sens unique',
@@ -97,7 +97,7 @@ export function rows(){
         next:card&&!uses?'Isoler le mécanisme de '+mode:current.next,page:current.page,
         ...mode==='H'&&entry(code,pairs),
         ...mode==='K4t'&&{method:'Conserver les effets indiscernables',up:'Retrait causal sur projet court',
-          down:'Révision confirmée sur source seulement',next:'Changer la loi sans changer l’image initiale'}});
+          down:'En C, cinq gains et deux pertes',next:'Mesurer la marge après le test'}});
     }
   }
   return entries;
@@ -112,6 +112,7 @@ export function render(records){
     '[Retraits U768](../U768-distillation.md) · [Journal des 777 gestes](gestes.md). La reconstruction reproduit U764b. Les fiches K ne sont attribuées au relais que pour des gestes tous émis par K et identiques. Elles ne qualifient jamais H ou R par simple égalité de parcours.','',
     '[Relais U771c](../U771-relais.md) · [75 décisions supplémentaires de K](FT09-gestes.md). F3 reproduit K3 sur les huit jeux où K3 a agi. Sur les 32 autres, H intervient dès le premier geste. F3 compte 40 réussites en tout, dont huit par K.','',
     '[Révision U772](../U772-revision.md) · [Vérification du projet choisi](FT09-revision.md). K avec classement complet reste à 8 jeux et 52 niveaux. Le témoin court passe de 5 à 6 jeux sans les cumuler avec K.','',
+    '[Contrastes de U773](../U773-resultats.md). En C, la conservation ajoute trois réussites nettes au témoin court. Prévoir un effet vide en donne deux de plus au modèle complet. Aucune de ces unités ne compte comme un jeu natif.','',
     '[Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.','',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];

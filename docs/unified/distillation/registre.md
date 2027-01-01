@@ -14,6 +14,8 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 
 [Révision U772](../U772-revision.md) · [Vérification du projet choisi](FT09-revision.md). K avec classement complet reste à 8 jeux et 52 niveaux. Le témoin court passe de 5 à 6 jeux sans les cumuler avec K.
 
+[Contrastes de U773](../U773-resultats.md). En C, la conservation ajoute trois réussites nettes au témoin court. Prévoir un effet vide en donne deux de plus au modèle complet. Aucune de ces unités ne compte comme un jeu natif.
+
 [Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.
 
 | Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |
@@ -50,9 +52,9 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 | FITE | [F U761c](../evidence/U761c-relay.json.gz) | 6 | 0 K + 6 H | 49 | H | Attribution à instruire | Absence de preuve | Absence de preuve | Identifier la compétence décisive de H |
 | [FT09](../U769-attribution.md#ft09) | [H U722b](../evidence/U722b-intact.json.gz) | 6 | H | 75 | — | contraintes de correspondance à isoler | Hypothèse, secours à distinguer | Réemploi à tester | Dissocier une valeur absolue d’une relation à un exemple et isoler le secours |
 | [FT09](FT09.md) | [F U761c](../evidence/U761c-relay.json.gz) | 6 | 0 K + 6 H | 75 | H | Attribution à isoler | Absence de preuve | Absence de preuve | Isoler le mécanisme de F |
-| [FT09](FT09.md) | [K3 U771b](../evidence/U771b-native.json.gz) | 6 | K3 | 75 | — | Apprendre une relation puis combiner les effets | Induction et limite du témoin sans voisin | Réemploi local sur cinq niveaux | Éprouver l’ambiguïté sur des mondes C |
-| [FT09](FT09.md) | [F3 U771c](../evidence/U771c-relay.json.gz) | 6 | 6 K + 0 H | 75 | K3 | Apprendre une relation puis combiner les effets | Induction et limite du témoin sans voisin | Réemploi local sur cinq niveaux | Éprouver l’ambiguïté sur des mondes C |
-| [FT09](FT09.md) | [K4t U772b](../evidence/U772b-native.json.gz) | 6 | K4t | 75 | — | Conserver les effets indiscernables | Retrait causal sur projet court | Révision confirmée sur source seulement | Changer la loi sans changer l’image initiale |
+| [FT09](FT09.md) | [K3 U771b](../evidence/U771b-native.json.gz) | 6 | K3 | 75 | — | Apprendre une relation puis combiner les effets | Loi relative et limite du témoin sans voisin | Réemploi local et transfert partiel en C | Retarder les affectations dominées |
+| [FT09](FT09.md) | [F3 U771c](../evidence/U771c-relay.json.gz) | 6 | 6 K + 0 H | 75 | K3 | Apprendre une relation puis combiner les effets | Loi relative et limite du témoin sans voisin | Réemploi local et transfert partiel en C | Retarder les affectations dominées |
+| [FT09](FT09.md) | [K4t U772b](../evidence/U772b-native.json.gz) | 6 | K4t | 75 | — | Conserver les effets indiscernables | Retrait causal sur projet court | En C, cinq gains et deux pertes | Mesurer la marge après le test |
 | [HOLE](../U769-attribution.md#hole) | [H U722b](../evidence/U722b-intact.json.gz) | 6 | H | 71 | — | séparation topologique | Dépendance sur source, parent à tester | Réemploi à tester | Opposer une frontière nécessaire à deux régions seulement contiguës |
 | HOLE | [F U761c](../evidence/U761c-relay.json.gz) | 6 | 0 K + 6 H | 71 | H | Attribution à instruire | Absence de preuve | Absence de preuve | Identifier la compétence décisive de H |
 | [LOGI](../U769-attribution.md#logi) | [H U722b](../evidence/U722b-intact.json.gz) | 6 | H | 16 | — | cours conditionnel à isoler | Hypothèse, secours à distinguer | Réemploi à tester | Vérifier la validité du prochain pas et la ressource à préserver, y compris quand le plus court trajet la consomme |
