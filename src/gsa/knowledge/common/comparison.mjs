@@ -144,7 +144,7 @@ export function rank(gains,priority,cost){
   if(!cost.q)return direct(gains,priority);
   return cost.q.ask(m,{[m+'#priority']:priority,[m+'#gains']:gains},'preserve-feasible-outcomes').value;
 }
-export function compare({requests,offers,input,cost,previous,policy='protect'}){
+export function compare({requests,offers,input,cost,previous,policy='protect',invertInfluence=false}){
   const rows=[],rejected=[];
   for(const [index,p] of offers.entries()){
     const checks=p.evidence?.paths.reduce((n,t)=>n+2*t.commands.length,0)??0;
@@ -204,6 +204,10 @@ export function compare({requests,offers,input,cost,previous,policy='protect'}){
     }
   }
   const ties=indices.map(i=>rows[i].index);
+  if(invertInfluence&&ties.length>1&&outcome.index===ties[0]&&
+     ties.every(j=>offers[j].uses?.operation)){
+    outcome=rows[indices.at(-1)];
+  }
   const answer={rows,rejected,...issue&&{issue},order:order.map(i=>labels[i]),ties,
     preferred:top.index,...blocked?{lack:'ambiguous-without-witness'}:{chosen:outcome.index}};
   for(const other of rows){

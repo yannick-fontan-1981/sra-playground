@@ -4,6 +4,7 @@
 import {scan} from '../../factors/scene.mjs';
 import {exploreSpace,offers} from '../atlas/address-space.mjs';
 import {begin} from '../atlas/address-intent.mjs';
+import {reserveFor} from './operation-recall.mjs';
 import {discover} from '../atlas/address-conditions.mjs';
 import {inspectFields} from '../atlas/coherent-field.mjs';
 import {emphasis,observeExpressions,opposite,sequences,gauges} from '../atlas/correspondence-facts.mjs';
@@ -80,17 +81,23 @@ function repetitions(scene,cost,capture,consult,correspondence={}){
     ...formation&&{formation}};
 }
 const sensors=Object.freeze({contact:incidence,exchange:substitution,match:repetitions});
-export function recognize(frame,menu,cost,{reverseSensors=false,correspondence}={},capture,consult){
+export function recognize(frame,menu,cost,{reverseSensors=false,correspondence,opportunity}={},capture,consult,memory){
   const scene=scan(frame),missing={},available=new Map();
   if(!menu.includes(6))return {scene,available,missing:{address:'no-public-address'}};
+  const pending=opportunity?.reserveForRecall&&reserveFor(memory,scene,cost);
   const fields=Object.entries(sensors);
   let formation;
   for(const [k,read] of reverseSensors?fields.toReversed():fields){
+    if(k==='match'&&(pending?.reserve||opportunity?.alwaysReserve)){
+      missing[k]='investigation-deferred';
+      continue;
+    }
     const {value,lack,formation:seen}=read(scene,cost,capture,consult,correspondence);
     if(seen)formation=seen;
     if(value)available.set(k,value);
     else missing[k]=lack;
   }
+  if(pending)formation={...formation,prior:pending};
   return {scene,available,missing,...formation&&{formation}};
 }
 function relation(key,v,scene){

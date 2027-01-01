@@ -1,13 +1,14 @@
 // A repeated address can be a controller while the state that matters
 // lives at other addresses. Infer both populations from interventions.
 import {key,contains,at,vector} from '../../factors/scene.mjs';
+import {recall} from './operation-recall.mjs';
 import {generation} from './generation.mjs';
 import {coincide} from './effect-observation.mjs';
 import {compileQuestion} from './question-methods.mjs';
 
 const order=(a,b)=>a.p[1]-b.p[1]||a.p[0]-b.p[0];
 export const changedCells=(left,right)=>left.flatMap((c,i)=>c!==right[i]?[i]:[]);
-function repeated(shape,sites,views,g){
+function repeated(shape,sites,views,g,prior){
   if(!g.spend('inspected',sites.length*views.length*4))return;
   const tones=[];
   for(const view of views){
@@ -19,11 +20,11 @@ function repeated(shape,sites,views,g){
     }
     tones.push(values);
   }
-  const alphabet=[...new Set(tones.flat())];
-  if(alphabet.length!==2)return;
+  const alphabet=prior??[...new Set(tones.flat())];
+  if(alphabet.length!==2||prior&&tones.some(row=>row.some(v=>!prior.includes(v))))return;
   const track=tones.map(row=>row.map(v=>alphabet.indexOf(v)));
   const changes=track.slice(1).map((v,i)=>changedCells(track[i],v));
-  if(changes.every(s=>!s.length))return;
+  if(!prior&&changes.every(s=>!s.length))return;
   return {sites,tones,alphabet,track,changes};
 }
 
@@ -72,7 +73,7 @@ const justify=compileQuestion([
   ['action-relation','complete-finite-law']
 ]);
 
-export function discover(views,commands,cost,options={}){
+export function discover(views,commands,cost,options={},memory){
   const g=generation(cost,'associate-operations'),first=views[0];
   const proof={work:g.stats,families:0,variable:0,controls:0,outlets:0,collapsed:0};
   const stop=reason=>({proof:{...proof,stop:reason}});
@@ -111,15 +112,24 @@ export function discover(views,commands,cost,options={}){
     alternatives.set(id,{t,aliases:[]});
   }
   proof.outlets=alternatives.size;
-  if(!alternatives.size||g.stats.cuts.length)return stop(g.stats.cuts.length?'capacity':'no-remote-effect');
+  if(g.stats.cuts.length)return stop('capacity');
   if(alternatives.size>1)return stop('rival-readouts');
-  const [{t:other,aliases}]=alternatives.values();
+  let [match]=alternatives.values();
+  if(!match&&memory&&options.recall){
+    const candidate=recall(memory,src,families,views,g,cost,options,repeated,covers);
+    proof.recall=candidate.proof;
+    if(candidate.t)match=candidate;
+  }
+  if(!match)return stop('no-remote-effect');
+  const {t:other,aliases}=match;
   const facts=['multiple-addresses','separate-replies','other-region','common-representation','measured-difference'];
   const q={known:facts,relation:'action-relation',subject:src.addresses.map(key).join(';'),remaining:1};
-  const a=justify(q,cost,{join:!options.onceOnly,reverse:options.reversed,
-    flat:options.byScan,equipped:options.byClosure},1);
-  proof.relation={question:q,way:a.way??null,path:a.path??[],work:a.work,...a.proof&&{composition:a.proof.work}};
-  if(!a.permission)return stop('missing-relation');
+  if(!proof.recall){
+    const a=justify(q,cost,{join:!options.onceOnly,reverse:options.reversed,
+      flat:options.byScan,equipped:options.byClosure},1);
+    proof.relation={question:q,way:a.way??null,path:a.path??[],work:a.work,...a.proof&&{composition:a.proof.work}};
+    if(!a.permission)return stop('missing-relation');
+  }
   const effects=src.indices.map((i,j)=>({index:i,changes:other.changes[j],input:src.cluster.track[j],
     output:other.track[j],reply:other.track[j+1]}));
   const blocked=other.track.slice(1).filter(v=>v.every(x=>x===v[0])).map(t=>t[0]);
@@ -149,7 +159,7 @@ export function comparePopulations(x,before,after,c,cost,out){
   if(!x.firstScreen)return;
   const {before:start,c:first}=x.firstScreen;
   delete x.firstScreen;
-  const {model,proof}=discover([start,before,after],[first,c],cost,x.options);
+  const {model,proof}=discover([start,before,after],[first,c],cost,x.options,x.recollection);
   out.revision.population=proof;
   if(!model)return;
   x.law={mode:'operation',matrix:model};

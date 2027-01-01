@@ -89,6 +89,7 @@ export function predictUse(x,scene,command,cost){
   if(a.operation)return {command,prediction:a,test:a.probe,application:true,inquiry:a.inquiry,
     view:{change:r.signal,from:a.from,at:a.destination,operated:a.operation.index,
       input:a.operation.input,readouts:a.operation.output,provisional:a.operation.intended,
+      ...a.repair&&{restore:a.repair},...a.contrast&&{challenge:a.contrast},...a.continuation&&{continuation:a.continuation},
       within:1,alternative:a.alternative,probe:a.probe,inquiry:a.inquiry,
       ifRejected:'withdraw-context-independence'}};
   return {command,prediction:a,test:a.probe,application:true,inquiry:a.inquiry,

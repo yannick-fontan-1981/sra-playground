@@ -1,6 +1,7 @@
 // Provisional effects live on an observed population, independently of
 // its placement, palette and number of members. Agreement of the remote
 // readings is only one possible objective. A silent completion refutes it.
+import {contrasts,repeatQuestion} from './conditional-influence.mjs';
 import {coincide} from './effect-observation.mjs';
 import {changedCells,populationReport} from './response-populations.mjs';
 
@@ -47,6 +48,19 @@ export function inspectOperation(x,after,{command,prediction:a},cost,g){
     next:accepted?'reassess-reachable-alignments':'restrict-to-observed-context'};
   if(!accepted)m.failures++;
   const status=accepted?'confirmed':'contradicted';
+  if(discovered&&a.continuation&&a.inquiry)m.test=a.continuation;
+  delete m.repair;
+  if(!accepted&&a.contrast&&x.options.repair){
+    const risk=a.contrast.goal;
+    const loss=delta.filter(i=>m.signals[i]===risk);
+    if(loss.length){
+      m.repair={index,input:m.inputs,output:m.signals,changes:delta,loss};
+      revision.lost=loss;
+    }
+  }
+  if(a.repair)revision.restored=accepted;
+  if(!accepted&&x.options.withdrawAfterDenial)
+    return {status,actual,revision,stop:'suspend-after-counterexample'};
   m.effects.push({index,changes:delta,input:m.inputs,output:m.signals,reply:output});
   m.inputs=input;m.signals=output;m.aliases=updated;
   if(uniform(output)&&!m.rejected.includes(output[0])){
@@ -114,28 +128,40 @@ export function operations(x,r,menu,remaining,cost,result,g,trace){
   const here=signature(m.inputs,m.signals);
   const unseen=laws.flatMap((h,i)=>!h.samples?[i]:[]);
   trace.effectSet={observed:laws.map(h=>h.samples),unseen,rejected:m.rejected.slice()};
-  const plans=x.options.noAlignment?[]:
+  const repair=m.repair;
+  const plans=repair||x.options.noAlignment?[]:
     simulate(m,g,laws,cost,x.options.myopic?1:remaining,trace);
   if(!plans||g.stats.cuts.length)return reject('incalculable-influence');
   const uncertain=!plans.length;
-  if(uncertain){
+  if(repair&&cost.budget.probes&&remaining&&g.spend('comparisons',fields(m)*2))
+    plans.push({path:[repair.index]});
+  else if(uncertain&&!unseen.length&&x.options.context)
+    plans.push(...contrasts(m,laws,cost,x.options,g,trace,remaining));
+  if(uncertain&&x.options.independentTrials&&!cost.budget.investigations)
+    return reject('independent-trial-unfunded');
+  if(uncertain&&!plans.length){
     if(!cost.budget.probes||!cost.budget.investigations)return reject('measurement-limit');
     if(x.options.noPopulationProbe||!unseen.length)return reject('no-new-intervention');
     for(const index of unseen)plans.push({path:[index]});
   }
-  for(const {path,output}of plans){
+  for(const {path,output,contrast}of plans){
     if(cost.available<=1||!g.spend('formed',path.length+fields(m)*2,1))break;
-    const index=path[0],h=laws[index],changes=h.local.get(here)??h.default??null;
+    const index=path[0],h=laws[index],changes=repair?.changes??h.local.get(here)??h.default??null;
     const steps=path.map(i=>({d:6,p:m.addresses[i]}));
     const operation={index,changes,input:toggle(m.inputs,[index]),output:changes?toggle(m.signals,changes):null,
       intended:output?.[0]??null,path};
-    const a={mode:'operation',operation,probe:uncertain,inquiry:uncertain,
+    const continuation=uncertain&&!contrast&&!repair&&x.options.context&&m.rejected.length===1&&
+      repeatQuestion(m.rejected,m.outputs.centers.length);
+    const a={mode:'operation',operation,probe:uncertain,inquiry:uncertain&&(!contrast&&!repair||!!x.options.independentTrials),
+      ...repair&&{repair},
+      ...contrast&&{contrast},...continuation&&{continuation},
       from:m.addresses[index],destination:m.outputs.centers,after:1,
       alternative:['address-only','context-dependent','changed-representation']};
-    const signal=uncertain?'measure-other-control':'apply-influence';
+    const signal=repair?'restore-measured-context':contrast?'retest-in-other-context':uncertain?'measure-other-control':'apply-influence';
     result.offers.push({ref:r.ref,scope:[r.id],effect:r.law.effect,steps,
       basis:[{id:r.id,observed:m.effects.length,signal,from:a.from,to:a.destination,
-        suppliedBy:'paired-interventions'}],done:[[]],earliest:1,exposure:uncertain?1:0,
+        suppliedBy:'paired-interventions'}],done:[[]],earliest:1,exposure:contrast&&!x.options.noNovelty?
+        2*m.inputs.length+1-contrast.novelty-contrast.context:uncertain?1:0,
       sideEffects:['nonlinear-response','goal-hypothetical'],info:[],uses:a});
     x.projections.push({command:steps[0],prediction:a,signal});
     g.held(laws.length+m.effects.length+x.projections.length+plans.length);
@@ -151,6 +177,21 @@ export function verifyOperation(p,w){
      p.steps[k].d===6&&coincide(p.steps[k].p,w.addresses[i])))return false;
   if(!coincide(a.from,w.addresses[v.index])||!same(v.input,toggle(w.inputs,[v.index]))||
      a.destination.length!==w.readouts.length||!w.readouts.every((t,i)=>coincide(a.destination[i],t)))return false;
+  if(a.repair){
+    const t=w.history.at(-1);
+    return a.probe&&v.path.length===1&&v.index===t.index&&v.intended===null&&
+      same(t.reply,w.states)&&same(v.changes,t.changes)&&same(v.input,t.input)&&same(v.output,t.output)&&
+      w.rejected.length===1&&t.changes.some(j=>t.output[j]!==w.rejected[0]);
+  }
+  if(a.contrast){
+    const prior=w.history.filter(e=>e.index===v.index);
+    if(!a.probe||!prior.length||!Array.isArray(v.changes)||!Array.isArray(v.output)||
+       !prior.every(e=>same(e.changes,v.changes))||!same(v.output,toggle(w.states,v.changes)))return false;
+    const {goal,open}=a.contrast;
+    return v.path.length===1&&v.intended===null&&w.rejected.length===1&&goal===1-w.rejected[0]&&
+      same(open,w.states.flatMap((v,i)=>v===goal?[]:[i]))&&open.length>0&&open.length<w.states.length&&
+      !w.history.some(e=>same(e.input,v.input))&&v.changes.every(j=>w.states[j]!==goal);
+  }
   if(a.probe)return a.inquiry&&v.changes===null&&v.output===null&&v.path.length===1&&
     v.intended===null&&!w.history.some(e=>e.index===v.index);
   if(a.inquiry||!Array.isArray(v.changes)||!Array.isArray(v.output)||

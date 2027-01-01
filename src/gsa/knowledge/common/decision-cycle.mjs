@@ -1,6 +1,7 @@
 // Opt-in, single-emitter experiment. Inputs end at the public interface.
 // The link at construction time distinguishes external and internal projects.
 import {record} from '../atlas/catalogue.mjs';
+import {rememberRelation} from './operation-recall.mjs';
 import {initialEffort} from '../atlas/projects.mjs';
 import {measure} from '../atlas/address-effort.mjs';
 import {canonical,immutable} from './knowledge.mjs';
@@ -37,7 +38,10 @@ function parameters(input){
       'validity','shortReview','localClosure','reverseReview','flatReview','worldwide',
       'keepUnion','keepRefusal','cutReview','strictBoundary','noMargin',
       'populations','onceOnly','byClosure','byScan','reversed','noAlignment','noPopulationProbe','cutPopulation',
-      'cutApplication','myopic']);
+      'cutApplication','myopic','recall','cutRecallLink','shortRecall','directRecall',
+      'flatRecall','reverseRecall','invertTies','reserveForRecall','alwaysReserve',
+      'context','shortContrast','noNovelty','cutContrast','withdrawAfterDenial','repair','cutRepair',
+      'independentTrials','keepStructure']);
     if(!Object.values(input.opportunity).every(t=>typeof t==='boolean'))throw Error('Invalid inquiry control');
   }
   if(input.correspondence!==undefined){
@@ -102,9 +106,9 @@ export function decisionCycle(settings,project,capture,extensions){
       (x,...a)=>x.law?predictUse(x,...a):predictLocal(x,...a),
       (x,...a)=>x.law?readEffect(x,...a):examineLocal(x,...a)]}};
   let scope=0,clock=0,budget,state,previous,expected,cache,turn,last;
-  let inherited;
+  let inherited,relation;
   function boundary(change){
-    if(change)inherited=undefined;
+    if(change)inherited=relation=undefined;
     if(turn?.command)throw Error('Missing result');
     if(!change||!budget){budget=initialEffort();scope++}
     roles?.reset(change);
@@ -124,10 +128,10 @@ export function decisionCycle(settings,project,capture,extensions){
     let formation;
     roles?.prepare();
     if(expected&&(expected.remaining!==input.remaining||expected.hash!==screen([input.frame,input.menu]))){
-      previous=state=undefined;cache={};inherited=undefined;
+      previous=state=undefined;cache={};inherited=relation=undefined;
     }
     if(!state)state=timed('perception',()=>{
-      const measured=recognize(input.frame,input.menu,cost,options,capture&&((key,x)=>capture(cache,key,x)),roles?.consult);
+      const measured=recognize(input.frame,input.menu,cost,options,capture&&((key,x)=>capture(cache,key,x)),roles?.consult,relation);
       // Audit a fresh observation once. Do not expose its provenance to
       // the planner, the extensions, or even the decision's consumer.
       if(measured.formation){formation=measured.formation;delete measured.formation}
@@ -138,6 +142,7 @@ export function decisionCycle(settings,project,capture,extensions){
       usage.generation=0;
       if(!previous)timed('generation',()=>admit(state,input,cost,options.opportunity));
       const x=state.available.get('response');
+      if(x&&relation&&options.opportunity.recall)x.recollection=relation;
       if(x&&options.opportunity.reason){
         x.remaining=input.remaining;
         delete x.inherited;
@@ -158,7 +163,7 @@ export function decisionCycle(settings,project,capture,extensions){
     const {offers,attempts,refusals,eligible}=built;
     if(options.reverseOptions)offers.reverse();
     const decision=timed('comparison',()=>compare({
-      requests,offers,input,cost,previous,policy:options.policy
+      requests,offers,input,cost,previous,policy:options.policy,invertInfluence:options.opportunity?.invertTies
     }));
     const selected=offers[decision.chosen];
     let lack=decision.lack;
@@ -181,6 +186,8 @@ export function decisionCycle(settings,project,capture,extensions){
       // Cost-matched experimental withdrawal after the normal projection,
       // comparison and forecast. Keep the recorded counterfactual choice.
       if(!lack&&(selected.measureOnly||selected.assembled&&options.denyAssembly||
+        local&&selected.uses?.repair&&options.opportunity.cutRepair||
+        local&&selected.uses?.contrast&&options.opportunity.cutContrast||
         local&&selected.uses?.operation&&(options.opportunity.cutPopulation||
           options.opportunity.cutApplication&&!selected.uses.probe)||
         local&&selected.uses?.coupled&&(
@@ -252,7 +259,17 @@ export function decisionCycle(settings,project,capture,extensions){
     const {book,command,applied,timed,cost,aligned,input,selected}=turn;
     const evidence=credit&&options.opportunity?.reason&&state.available.get('response')?.law;
     const reads=timed('revision',()=>revise(state,turn.receipts,response,cost,extensions));
-    if(credit)inherited=undefined;
+    if(credit){
+      inherited=relation=undefined;
+      if(aligned&&options.opportunity?.recall&&selected?.uses?.operation){
+        const retained=timed('revision',()=>rememberRelation(state.available.get('response')?.law?.matrix,selected,cost,options.opportunity));
+        if(retained){
+          if(!options.opportunity.cutRecallLink)relation=retained;
+          const carrier=reads.find(t=>t.relation==='response');
+          if(carrier)carrier.retention={...retained,kept:!!relation};
+        }
+      }
+    }
     if(evidence&&!options.opportunity.forget&&cost.assess(0,2)){
       const confirmed=evidence.confirmed??0;
       inherited=confirmed?{mode:evidence.mode,confirmed,examples:evidence.transmission?.matches??0}:undefined;

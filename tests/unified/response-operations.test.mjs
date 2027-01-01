@@ -115,3 +115,91 @@ test('Movements of unrelated marks and unpaid search are not reusable',()=>{
   }
   assert.ok(!trial({},false,false,meter({edges:5})).model);
 });
+
+import {rememberRelation,reserveFor} from '../../src/gsa/knowledge/common/operation-recall.mjs';
+
+const carried=()=>rememberRelation(trial().model,{uses:{operation:{intended:0}}},meter());
+function reopen(extra={},prior=carried()){
+  const views=inputs.map(row=>picture(row,[1,1]));
+  const commands=[0,1].map(i=>({d:6,p:[6+i*9,5]}));
+  const options={recall:true,context:true,repair:true,...extra};
+  const {proof,model}=discover(views,commands,meter(),options,prior);
+  const x={options,law:{mode:'operation',matrix:model}};
+  if(model)populationReport(x,views.at(-1),commands.at(-1));
+  return {proof,model,x,scene:views.at(-1)};
+}
+test('The memory carries only class properties and rates no previous command',()=>{
+  const snapshot=carried();
+  assert.deepEqual(Object.keys(snapshot).sort(),['control','disputed','formation','indicator','origin']);
+  for(const role of [snapshot.control,snapshot.indicator])
+    assert.deepEqual(Object.keys(role).sort(),['alphabet','shape']);
+  const {scene}=reopen();
+  assert.ok(reserveFor(snapshot,scene,meter()).reserve);
+  assert.ok(!reserveFor(snapshot,scene,meter({edges:0})));
+  const bad=structuredClone(snapshot);
+  bad.indicator.alphabet=[2,3];
+  assert.ok(!reserveFor(bad,scene,meter()).reserve);
+  assert.ok(!reopen({},bad).model);
+  assert.ok(!reopen({recall:false}).model);
+  assert.ok(!reopen({shortRecall:true}).model);
+});
+test('The association can reopen even with fewer readouts, with no copied influence',()=>{
+  for(const options of [{},{reverseRecall:true},{directRecall:true}]){
+    const {proof,model}=reopen(options);
+    assert.equal(proof.recipients.length,2);
+    assert.equal(proof.sources.length,3);
+    assert.deepEqual(model.effects.map(t=>t.changes),[[],[]]);
+    assert.ok(proof.recall.path.includes('reopen-effect'));
+  }
+});
+test('A local retest obeys a preceding question and costs a probe even on failure',()=>{
+  const {x,scene,model}=reopen();
+  const first=issue(x).offers[0];
+  assert.ok(first.uses.inquiry&&first.uses.probe&&first.uses.continuation);
+  const start=intervene(x,scene,[1,1,1],[1,0]);
+  assert.equal(start.status,'confirmed');
+  const m=meter({investigations:0});
+  const second=issue(x,4,m).offers[0];
+  assert.ok(second.uses.probe&&!second.uses.inquiry);
+  assert.deepEqual(first.uses.continuation,second.uses.contrast.question);
+  assert.ok(validUse(second,x.report,requests[0]));
+  assert.equal(issue(x,4,meter({probes:0})).offers.length,0);
+  x.options.independentTrials=true;
+  assert.equal(issue(x,4,meter({investigations:0})).offers.length,0);
+  x.options.independentTrials=false;
+  x.options.shortContrast=true;
+  assert.equal(issue(x).offers.length,0);
+  x.options.shortContrast=false;
+  delete model.test;
+  assert.equal(issue(x).offers.length,0);
+});
+
+test('Only a measured loss authorizes a repair, which may itself be disproved',()=>{
+  for(const actual of [[1,0],[1,1]]){
+    const {x,scene,model}=reopen();
+    intervene(x,scene,[1,1,1],[1,0]);
+    const p=issue(x).offers[0];
+    const lost=intervene(x,picture(model.inputs,model.signals),p.uses.operation.input,[1,1]);
+    assert.equal(lost.status,'contradicted');
+    assert.equal(lost.revision.lost.length,1);
+    const again=issue(x).offers[0];
+    assert.deepEqual(again.steps,p.steps);
+    assert.deepEqual(again.uses.repair.input,[1,1,1]);
+    assert.ok(validUse(again,x.report,requests[0]));
+    assert.ok(!rememberRelation(model,p,meter()));
+    assert.ok(rememberRelation(model,p,meter(),{keepStructure:true}).disputed);
+    const checked=intervene(x,picture(model.inputs,model.signals),[1,1,1],actual);
+    assert.equal(checked.revision.restored,actual[1]===0);
+    assert.ok(!model.repair);
+  }
+});
+test('A contradicted test that also satisfies the other condition calls for no repair',()=>{
+  const {x,scene,model}=reopen();
+  intervene(x,scene,[1,1,1],[1,0]);
+  const p=issue(x).offers[0];
+  const t=intervene(x,picture(model.inputs,model.signals),p.uses.operation.input,[0,0]);
+  assert.equal(t.status,'contradicted');
+  assert.ok(!model.repair);
+  assert.equal(model.rejected.length,2);
+  assert.equal(issue(x).offers.length,0);
+});
