@@ -7,10 +7,16 @@ export const version=1;
 export const blank=()=>({version,revision:0,events:0,unbound:0,receipts:[],law:null});
 const has=(facts,key)=>facts[key]===1||facts[key]===0;
 const code=(facts,keys)=>keys.map(k=>facts[k]??'-').join('');
-const partitions=Array.from({length:1<<vocabulary.length},(_,mask)=>
-  vocabulary.filter((_,j)=>mask&(1<<j))).sort((a,b)=>a.length-b.length);
+export function contrasts(variables=vocabulary,rate=false){
+  if(variables.length>4||new Set(variables).size!==variables.length)
+    throw Error('Unsupported number of variables');
+  const partitions=Array.from({length:1<<variables.length},(_,mask)=>
+    variables.filter((_,j)=>mask&(1<<j))).sort((a,b)=>a.length-b.length);
+  return {variables,partitions,rate};
+}
+const usual=contrasts();
 
-function fit(rows,keys,work){
+function fit(rows,keys,work,rate){
   if(!work.spend('inspected',rows.length*(keys.length+1)))return;
   const groups=new Map();
   for(const r of rows){
@@ -28,7 +34,10 @@ function fit(rows,keys,work){
     const minus=(ny+1)/(nf+ny+2),plus=(py+1)/(pf+py+2);
     const seen=nf+ny+pf+py;
     const sign=py+ny===0||plus===minus?0:plus>minus?1:-1;
-    const mistakes=sign===0?seen:sign===1?pf+ny:nf+py;
+    // In a reliability study the two actions can both fail or both
+    // succeed. Estimate each outcome separately in that case.
+    const mistakes=rate?Math.min(nf,ny)+Math.min(pf,py):
+      sign===0?seen:sign===1?pf+ny:nf+py;
     const trials=sign===1?py+pf:ny+nf;
     const contrary=sign===1?ny:py;
     error+=mistakes;
@@ -43,33 +52,34 @@ function fit(rows,keys,work){
 function identity(law){
   return law&&[law.keys.join('/'),...law.entries.map(e=>e.bits+'='+e.sign)].join('|');
 }
-function hypotheses(state,work){
+function hypotheses(state,work,{partitions,rate}){
   let best;
   for(const keys of partitions){
     if(!work.spend('formed',1,1))return;
-    const p=fit(state.receipts,keys,work);
+    const p=fit(state.receipts,keys,work,rate);
     if(!p)return;
     if(!best||p.score<best.score)best=p;
   }
   return best;
 }
-export function updateContinuity(state,facts,preserve,credit,cost){
+export function updateContinuity(state,facts,preserve,credit,cost,scheme=usual){
+  const {variables}=scheme;
   const work=generation(cost,'maintain-validity');
   const previous=identity(state.law);
   if(typeof credit!=='boolean'||typeof preserve!=='boolean')throw Error('Unobserved treatment');
-  if(!work.spend('inspected',vocabulary.length*(1+state.receipts.length)))
+  if(!work.spend('inspected',variables.length*(1+state.receipts.length)))
     return {status:'unpaid',work:work.stats};
-  if(!vocabulary.every(k=>has(facts,k))){
+  if(!variables.every(k=>has(facts,k))){
     state.unbound++;
     return {status:'uncertain-context',work:work.stats};
   }
-  const clean=Object.fromEntries(vocabulary.map(k=>[k,facts[k]]));
-  const bits=code(clean,vocabulary);
-  let row=state.receipts.find(v=>code(v.facts,vocabulary)===bits);
+  const clean=Object.fromEntries(variables.map(k=>[k,facts[k]]));
+  const bits=code(clean,variables);
+  let row=state.receipts.find(v=>code(v.facts,variables)===bits);
   if(!row){row={facts:clean,counts:[0,0,0,0]};state.receipts.push(row)}
   row.counts[Number(preserve)*2+Number(credit)]++;
   state.events++;
-  const next=hypotheses(state,work);
+  const next=hypotheses(state,work,scheme);
   if(!next)return {status:'unrevised',work:work.stats};
   const change=identity(next)!==previous;
   if(change){state.revision++;if(previous)work.spend('invalidations')}

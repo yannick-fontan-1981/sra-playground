@@ -37,7 +37,7 @@ function pairOfBits(x,y){
   if(!x||!y)return;
   return [Number(x.color!==y.color),Number(x.area!==y.area),Number(!coincide(x.v,y.v))];
 }
-export function readContinuity({before,frame,command},cost){
+export function readContinuity({before,frame,command},cost,positions=false){
   const g=generation(cost,'public-continuity');
   const fail=stop=>({work:g.stats,stop});
   if(!command?.p||!before?.length||before.length!==frame.length||
@@ -76,5 +76,9 @@ export function readContinuity({before,frame,command},cost){
   }
   const evidence={role,from:[a.p,b.p],now:[u.p,v.p],facts,absent:[!L,!R],
     claims:[{preserve:true,at:v.point},{preserve:false,at:u.point}]};
+  if(positions){
+    if(!g.spend('links',now.length))return fail('capacity');
+    evidence.markers=now.map((item,i)=>item?item.v.map((v,j)=>evidence.now[i][j]+v):null);
+  }
   return {work:g.stats,evidence};
 }

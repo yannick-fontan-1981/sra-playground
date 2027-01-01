@@ -8,11 +8,12 @@ import {createInterface} from 'node:readline';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 
-const entry='scripts/unified/continuity/worker.mjs';
+const worker=survey=>survey?'scripts/unified/continuity/acquire.mjs':'scripts/unified/continuity/worker.mjs';
 const allowed=/^(src\/gsa\/knowledge\/(atlas|common)\/|src\/gsa\/(world-schema|factors\/scene)\.mjs$|src\/logos-engine\/(v6-native-observer|canonical|bounded-weak-cache)\.ts$)/;
 const local=p=>p.replaceAll(sep,'/');
 const hash=x=>createHash('sha256').update(x).digest('hex');
-export function closure(){
+export function closure(survey=false){
+  const entry=worker(survey);
   const files=new Map();
   function visit(p){
     if(files.has(p))return;
@@ -28,8 +29,8 @@ export function closure(){
   visit(entry);
   return files;
 }
-export function isolate(){
-  const start=performance.now(),files=closure();
+export function isolate(survey=false){
+  const start=performance.now(),files=closure(survey);
   const listing=[...files].map(([p,v])=>[p,hash(v)]).sort();
   const seal=hash(JSON.stringify(listing));
   const root=realpathSync('../u-lab');
@@ -51,11 +52,11 @@ export function isolate(){
     return [local(relative(dir,p)),hash(readFileSync(p))];
   }).sort();
   assert.deepEqual(actual,listing);
-  return {dir,manifest:{seal,listing},ms:performance.now()-start};
+  return {dir,entry:worker(survey),manifest:{seal,listing},ms:performance.now()-start};
 }
 export async function launch(bundle,params){
   const start=performance.now();
-  const child=spawn(process.execPath,['--permission','--allow-fs-read='+bundle.dir,entry],
+  const child=spawn(process.execPath,['--permission','--allow-fs-read='+bundle.dir,bundle.entry],
     {cwd:bundle.dir,stdio:['pipe','pipe','pipe'],windowsHide:true,
       env:{...process.env.SystemRoot&&{SystemRoot:process.env.SystemRoot}}});
   const ended=once(child,'close');

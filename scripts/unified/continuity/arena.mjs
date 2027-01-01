@@ -20,7 +20,7 @@ function draw(t,expose,prior){
     const p=flip?[63-x,y]:[x,y];
     return turn?[p[1],p[0]]:p;
   };
-  const boxes=[];
+  const boxes=[],markers=[];
   function paint(x,y,w,h,c){
     const corners=[];
     for(let i=0;i<w;i++)for(let j=0;j<h;j++){
@@ -40,10 +40,10 @@ function draw(t,expose,prior){
     const side=i&&face?-1:1;
     const a=x+Math.floor((width-1)/2),b=y+Math.floor((h-1)/2);
     const color=!prior&&active[i]?7+i:i&&!repeated?6:5;
-    paint(a,b+side*(width+1),1,1,color);
+    markers.push(paint(a,b+side*(width+1),1,1,color)[0]);
   }
   for(const [x,y,i] of noise)paint(x,y,1,1,!prior&&i%2?10:9);
-  return {frame:f,boxes};
+  return {frame:f,boxes,markers};
 }
 function geometry(entry,view){
   const rng=random(entry.seed+238*view),x=10+rng(7),y=19+rng(6);
@@ -86,5 +86,5 @@ export function scene(entry,view){
     finished=true;
     return {end:true,credit,observed:true};
   };
-  return {input,submit,target,boxes:s.boxes};
+  return {input,submit,target,boxes:s.boxes,markers:s.markers};
 }

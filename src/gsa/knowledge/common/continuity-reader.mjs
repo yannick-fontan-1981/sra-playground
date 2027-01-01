@@ -6,7 +6,7 @@ import {readContinuity} from './continuity-sensor.mjs';
 import {blank,compactContinuity,updateContinuity,vocabulary} from './continuity-memory.mjs';
 import {specialize,buildInquiry} from './continuity-inquiry.mjs';
 
-const initial=()=>({search:60000,walks:8,edges:300000,investigations:4,probes:12,tests:12288});
+import {initialEffort as initial} from './continuity-budget.mjs';
 const expose=x=>JSON.stringify(x);
 function sample(state,facts,cost){
   if(!cost.assess(0,state.receipts.length*vocabulary.length))return;

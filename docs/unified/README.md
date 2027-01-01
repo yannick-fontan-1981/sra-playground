@@ -21848,3 +21848,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U846a — Validité d’une relation](U846-protocole.md). Comparaison préparée sur les seuls 40 départs admis. Une forme dont la frontière disparaît peut rester identifiable par le mouvement de son empreinte. Un changement de la zone d’intervention peut rouvrir un essai, sous contrôle de sa portée. Treize conditions, 136 tests. Les vingt diagnostics de départ sont déjà connus.
 
 - [U846b — Révisions et contre-épreuves](U846-resultats.md). 520 parcours, 52 761 commandes. Les 40 suites du témoin U842 combiné sont maintenues, 15 jeux et 117 niveaux. Le masque évite une perte sur LS19 et borner l’indice de changement évite une perte sur LS20. Le témoin antérieur conservait ces niveaux. Aucune reprise positive native ni nouvelle admission.
+
+- [U847a — Choisir une expérience et estimer sa valeur](U847-protocole.md). Gel C avant tirage. Les deux possibilités d’observation et les deux contacts ont des retours distincts. Comparaison de 28 lecteurs après reprise sans traces, dans les deux ordres et après retraits. Seuls les cas de mise au point ont été lus.
