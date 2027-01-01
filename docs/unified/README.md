@@ -21650,3 +21650,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U791a, reconstruire le côté de l’opérateur](U791-protocole.md). K tient compte d’une charge pouvant entraver son propre placement. Gel de neuf bras sur A+B et du contrôle des coûts, sans modification du pilote par défaut.
 
 [U791b, rôle du côté de l’opérateur](U791-resultats.md). K seul gagne un niveau sur les 40 départs ouverts, 79 sur 270 en 2 312 gestes, neuf jeux. SS02 passe de deux à trois par interaction des deux contraintes. Identité des choix avec le direct et la permutation. Aucun gain indépendant.
+
+[U792a, disponibilité et continuation](U792-protocole.md). Onze bras pour distinguer les moyens accessibles maintenant, l’entrave que l’on peut déplacer et le renouvellement prévu des réserves. Gel sur les seuls départs A+B.

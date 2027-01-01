@@ -1,6 +1,7 @@
 // A required placement needs a delivery position AND a way of reaching
 // the operator side. A load in a narrow dry passage can make that access
 // depend on a different load. This ranking never prunes a real transition.
+import {provisioning} from './approach-reserves.mjs';
 import {contactPlaces} from '../atlas/backward-supply.mjs';
 import {range} from './material-roles.mjs';
 import {wet} from './surface-facts.mjs';
@@ -91,13 +92,15 @@ export function approaches(g,x,wanted,ledger,options,proof){
   const {blocked,narrow,mutable}=domain;
   const progress=new Map(),costs=new Map(),fronts=new WeakMap();
   const book=proof.examined={regions:0,shifts:0,assessments:0};
+  const forecast=options.provision&&targets.length>1?provisioning(g,blocked,targets,ledger,options,book):null;
   // A table is reused only for the same physical support and obstruction
   // set. It is discarded on return from the attempted placement.
   return s=>{
     if(!ledger.pay(1+targets.length+s.crates.length))return far;
     const unheld=targets.filter(p=>!s.crates.includes(p));
     if(!unheld.length)return 0;
-    const holds=options.ignoreLoad?[]:s.crates.filter(i=>narrow[i]&&!targets.includes(i));
+    const holds=options.ignoreLoad?[]:s.crates.filter(i=>narrow[i]&&!targets.includes(i)&&
+      (!forecast||options.permanentLoad||x.state.crates.includes(i)));
     const ground=s.bridges.join(','),layout=ground+'/'+holds.join(',');
     const actor=s.agents[s.turn];
     if(!progress.has(layout))progress.set(layout,new Map());
@@ -112,10 +115,12 @@ export function approaches(g,x,wanted,ledger,options,proof){
       work.push({p,depth,n:depth[actor]});
     }
     const nearest=Math.min(...work.map(t=>t.n));
-    const volume=work.reduce((sum,t)=>sum+Math.min(t.n,g.count),unheld.length);
+    const terms=forecast?.(s,ground,work.map(t=>t.n===far?{...t,n:Infinity}:t));
+    if(forecast&&!terms)return far;
+    const due=terms?.focus??work.filter(t=>t.n===nearest);
+    const volume=work.reduce((sum,t)=>sum+Math.min(t.n,g.count),unheld.length+(terms?.deferred??0));
     let price=0,approach=far;
-    for(const {p,depth,n}of work){
-      if(n!==nearest)continue;
+    for(const {p,depth,n}of due){
       let goals;
       if(!n)goals=[p];
       else{
@@ -135,7 +140,7 @@ export function approaches(g,x,wanted,ledger,options,proof){
       }
       const {depth:dist,sides}=costs.get(key);
       let best=g.count,gap=far;
-      for(const i of s.crates)if(!targets.includes(i)&&dist[i]<=best){
+      for(const i of s.crates)if(!targets.includes(i)&&(!terms||terms.accessible(i))&&dist[i]<=best){
         if(dist[i]<best){best=dist[i];gap=far}
         for(const j of sides.get(i)??[])gap=Math.min(gap,range(g,actor,j));
       }
