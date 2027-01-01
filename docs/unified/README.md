@@ -21750,3 +21750,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U815b** · [F12 et responsabilité des choix](U815-resultats.md). 200 parcours, 35 538 commandes. 40/40, 270/270, 104 niveaux décidés par K10 et 166 par H en 7 190 gestes. Sur SERI, auteur différent et même trajectoire. Sur TR87, premier geste différent au 26ᵉ. Sans protection initiale, pertes sur SS06 et SS08. Aucun nouveau crédit indépendant.
 
 **U820a** · [Délai et refus](U820-protocole.md). Comparer l'apprentissage des réponses au premier et au second geste, le réessai systématique et les retraits sur les seules structures exposées. Conditions expérimentales hors défaut.
+
+**U820b** · [Deux instants et une décision](U820-resultats.md). Sur C exposé, 140/160 contre 138 au réessai et 133 à la fenêtre locale. Les 376 prévisions supplémentaires par rapport à une règle commune donnent 302 bonnes réponses supplémentaires mais ne changent aucune commande. Les vingt cas restants épuisent leur budget de mesures.
