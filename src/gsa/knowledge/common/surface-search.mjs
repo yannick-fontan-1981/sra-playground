@@ -90,7 +90,9 @@ export function explore(g,x,live,ctx,ledger,settings,h,met,controller){
     const dirs=controls(ctx.menu,g,row.s);
     for(const op of dirs){
       if(op===5&&settings.noExchange)continue;
-      if(controller!=null&&(row.s.turn===controller?op<0:op!==-1-controller))continue;
+      if(controller==='single'){
+        if(op<0&&row.cost)continue;
+      }else if(controller!=null&&(row.s.turn===controller?op<0:op!==-1-controller))continue;
       const cont=next(g,row.s,op,live,row.ids,ledger);
       if(ledger.stats.cut)return;
       for(const t of cont){

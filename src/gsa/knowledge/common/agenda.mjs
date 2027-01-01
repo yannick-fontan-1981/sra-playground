@@ -75,11 +75,14 @@ function describe(view,remaining){
     // Keep this as an experimental end with its own criterion. Reaching
     // this point is never evidence that the actual goal is satisfied.
     if(pending.length&&view.pool?.encountered){
-      const unseen=view.pool.conditions.filter(c=>!c.gates.length).flatMap(c=>c.plates)
+      // A known connection does not exclude additional consequences
+      // concealed by a movable obstacle on the only remaining passage.
+      const unseen=view.pool.conditions.filter(c=>!c.gates.length||view.pool.interference).flatMap(c=>c.plates)
         .filter(i=>!view.pool.encountered.includes(i));
       for(const i of new Set(unseen))
-        pose('align',[i],'observe-remote-change','previously-unpaired-contact',
-          'unresolved-trigger/'+i,{sample:i});
+        pose('align',[i],'observe-remote-change',view.pool.interference?
+          'interrupted-route':'previously-unpaired-contact',
+          (view.pool.interference?'additional-consequence/':'unresolved-trigger/')+i,{sample:i});
     }
     if(new Set(marks.map(t=>t.role)).size>1)
       pose('align',pending,'joint-occupancy','simultaneous-alignment','concurrent-marks',{members:identities});
@@ -134,7 +137,8 @@ function information(x,g){
   }
   if(g.contacts)return {needs:'response-of-another-site',by:'before-arrival'};
   if(g.effect==='align'&&g.sample!=null)return {
-    needs:'effect-without-known-receiver',by:'before-spending-last-accessible-unit',
+    needs:x.pool?.interference?'effect-on-blocking-condition':'effect-without-known-receiver',
+    by:'before-spending-last-accessible-unit',
     rivals:['no-change','revealed-passage','hidden-condition','unexpected-loss'],affected:[g.sample]};
   if(g.effect==='align')return {
     needs:'how-to-realize-correspondences',by:'before-consuming-available-support',

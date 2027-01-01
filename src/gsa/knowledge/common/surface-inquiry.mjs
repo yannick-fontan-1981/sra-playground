@@ -3,7 +3,8 @@
 import {record} from '../atlas/catalogue.mjs';
 import {combine} from './constraint-inquiry.mjs';
 import {surfaceMeasures} from './reachable.mjs';
-import {key} from './surface-facts.mjs';
+import {interference} from './access-cuts.mjs';
+import {geometry,key} from './surface-facts.mjs';
 import {inspectWindow} from './evidence-window.mjs';
 import {capabilities} from './capability-recall.mjs';
 import {realize} from './surface-program.mjs';
@@ -21,12 +22,26 @@ export function createInquiry({surface={},...settings}={}){
   record(surface,[],['disabled','passive','noSampling','pooled','depleted','unbound',
     'withoutForecast','noExchange','noContinuation','noSupport','single','noRight',
     'watch','lateOnly','noReturn','continuous','parallel','noJoint','withhold','retain','forget','withoutUse','twice','rotate','distinct',
-    'split','inverted','jointEstimate','noProvision','abandonEarlier','payOnly']);
+    'split','inverted','jointEstimate','noProvision','abandonEarlier','payOnly','risk','services','temporary',
+    'mixActors','withoutCut','observeOnly','defer']);
   if(Object.values(surface).some(v=>typeof v!=='boolean')||surface.pooled&&surface.depleted)
     throw Error('Unknown mobility control');
   if(surface.disabled)return combine(settings);
   const controls=Object.freeze({...surface,direct:!!settings.direct});
   const memory=controls.retain?capabilities(controls):undefined;
+  function assess(x,cost){
+    const r=x.report;
+    if(controls.risk&&r.state.threats.length&&r.pool.conditions.some(c=>c.gates.length&&
+      c.plates.some(p=>!r.pool.encountered.includes(p)))){
+      const stamp=JSON.stringify([r.pool.w,r.places.length,r.state.threats,r.pool.walls,r.marks]);
+      if(!cost.assess(0,r.pool.walls.length+r.state.threats.length+3*(r.state.agents.length+r.marks.length)))return;
+      if(x.interruption?.stamp!==stamp&&cost.assess(0,r.places.length*12)){
+        const blocked=interference(geometry(r),r.state,r.marks.map(t=>t.site));
+        x.interruption={stamp,blocked};
+      }
+      if(x.interruption?.stamp===stamp&&x.interruption.blocked(r.state.agents))r.pool.interference=true;
+    }
+  }
   let current,applied;
   const model=combine(settings,{
     measure(v,menu,cost,lack){
@@ -35,6 +50,7 @@ export function createInquiry({surface={},...settings}={}){
       current=x;
       if(x?.report?.pool){
         mark(x);
+        assess(x,cost);
         memory?.before(x,cost);
       }
     },
@@ -46,7 +62,7 @@ export function createInquiry({surface={},...settings}={}){
     inspect(x,before,after,ticket,cost){
       const t=surfaceMeasures.inspect(x,before,after,ticket,cost,
         controls.watch?((v,r,c)=>inspectWindow(v,r,c,controls)):undefined);
-      if(!t.stop&&x.report)mark(x);
+      if(!t.stop&&x.report){mark(x);assess(x,cost)}
       if(t.actual)t.outcome=key(t.actual);
       memory?.after(x,ticket,t,cost);
       return t;

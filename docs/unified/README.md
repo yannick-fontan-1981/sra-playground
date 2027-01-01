@@ -21542,3 +21542,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U781b · Conservation du résultat d'autrui
 
 [Preuves et limites](U781-resultats.md). K 8/40 et 70/270. À partir du geste 217 de SS07, un programme de 15 puis 48 gestes est contrôlé sur la trajectoire effective. Sans maintien du premier résultat, le second porteur défait le travail du précédent. Deux crédits supplémentaires sur le cas de développement, aucune autre variation de score contre U780.
+
+### U782a · Besoin de maintien et hypothèse d'un effet supplémentaire
+
+[Protocole](U782-protocole.md). Tester si la présence des acteurs suffit à expliquer une ouverture après leur départ. Quand un danger paraît couper tous les accès, remettre en jeu les conséquences des contacts, même ceux déjà reliés. Contrôle sur les seules parties A+B.

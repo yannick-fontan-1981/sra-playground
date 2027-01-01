@@ -63,7 +63,7 @@ export function examine(x,g,agenda,cost,ledger,settings){
     if(bound!=null)end.distance=bound;
   }
   const short=end.distance>s.crates.length;
-  const active=!settings.noSampling&&short&&alternative.length?alternative[0]:end;
+  const active=!settings.noSampling&&(short||x.pool.interference)&&alternative.length?alternative[0]:end;
   const barriers=[...new Set(active.routes.flatMap(t=>t?.charges.length?[t.charges[0]]:[]))];
   const inventory=settings.pooled?s.crates.length:stock.available.length;
   const pressure=active.distance>inventory;
@@ -73,6 +73,7 @@ export function examine(x,g,agenda,cost,ledger,settings){
   const demand={ends:end.sites,required:Number.isFinite(end.distance)?end.distance:null,
     mode:'walking',otherMechanism:short,inventory,balance:stock.balance,pressure,
     alternatives:alternative.map(v=>v.sites[0]),sites:active.sites,barriers:targets};
+  if(x.pool.interference)demand.interference=true;
   ledger.stats.demand=demand;
   const target=targets[0]?.site;
   const match=!settings.noSupport&&target!=null&&

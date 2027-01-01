@@ -1,3 +1,4 @@
+import {maintain} from './access-cuts.mjs';
 import {regions} from './regional-access.mjs';
 import {geometry} from './surface-facts.mjs';
 import {examine} from './motion-bounds.mjs';
@@ -24,7 +25,7 @@ function compete(g,x,items,ctx,settings,stats){
 export function realize(items,ctx,settings){
   const x=items[0].relation,{previous,cost,memo}=ctx;
   const ledger=meter(cost),{stats}=ledger;
-  const {encountered,...shape}=x.pool;
+  const {encountered,interference,...shape}=x.pool;
   const signature=JSON.stringify([x.places.length,shape]);
   const result={offers:[],attempts:[stats]};
   if(!ledger.pay(signature.length))return result;
@@ -42,11 +43,16 @@ export function realize(items,ctx,settings){
   if(!offer&&!stats.cut){
     const need=examine(x,g,items,cost,ledger,settings);
     if(!need)return {...result,lack:'unknown-demand'};
-    if(settings.parallel&&need.task.law.sample!=null){
+    const investigate=need.task.law.sample!=null;
+    // A fixed hazard already defeats every relaxed walking assignment.
+    // Keep the experiment and defer the alternative until the next reading.
+    if(settings.defer&&need.demand.interference&&investigate)stats.deferred='incompatible-walking';
+    if(settings.parallel&&investigate&&!stats.deferred){
       const alternative=compete(g,x,items,ctx,settings,stats);
       if(alternative)result.offers.push(alternative);
     }
-    const sequence=settings.split&&regions(g,x,need,ctx,ledger,settings);
+    const prepared=settings.services&&maintain(g,x,need,ctx,ledger,settings);
+    const sequence=prepared||(settings.split&&regions(g,x,need,ctx,ledger,settings));
     const legs=sequence||search(g,x,need,ctx,ledger,settings);
     if(legs)offer=checkRoute(g,x,legs,items,ctx,ledger,settings);
   }

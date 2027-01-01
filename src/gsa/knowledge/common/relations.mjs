@@ -172,7 +172,8 @@ function pooled(x){
   record(x,['relation','places','marks','state','laws','pool']);
   const {places,marks,state:s,laws,pool:g}=x,n=places.length;
   const site=k=>nat(k)&&k<n;
-  record(g,['w','walls','water','gates','conditions','reflectors','simultaneous','disproved'],['encountered']);
+  record(g,['w','walls','water','gates','conditions','reflectors','simultaneous','disproved'],['encountered','interference']);
+  if(g.interference!==undefined)valid(g.interference===true&&s.threats?.length>0);
   if(g.encountered!==undefined)valid(ids(g.encountered,n));
   record(s,['turn','agents','crates','threats','bridges','mirrors'],['covered']);
   valid(sites(places)&&nat(g.w)&&g.w>0&&n%g.w===0&&ids(g.walls,n)&&ids(g.water,n));
