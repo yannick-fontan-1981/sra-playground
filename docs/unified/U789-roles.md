@@ -18,3 +18,32 @@ Les empreintes et les champs présents avant et après coupure sont enregistrés
 node --test tests/unified/common-matched-state.test.mjs tests/unified/common-matched-relay.test.mjs
 node scripts/unified/matched-placement.mjs ../u-lab/U789-roles all,none,carry,rest,destination,placement,motion,floorless,unrestricted 4
 ```
+
+## U789f · Ce que le spécialiste doit conserver
+
+Même préfixe et même révision remise à un pour les neuf cas. [Preuve](evidence/U789f-roles.json.gz) sur le gel `cc513712f7f296496bcd4263b93c54ca90857890`.
+
+| Mémoire rendue à H | Premier écart de question avec l’effacement | Premier geste différent | Niveaux | Gestes |
+|---|---:|---:|---:|---:|
+| Tout | 52 | 96 | 8 | 444 |
+| Rien | — | — | 3 | 190 |
+| Continuité seule | 52 | 52 | 8 | 444 |
+| Tout sauf la continuité | 52 | — | 3 | 190 |
+| Sortie seule | — | — | 3 | 190 |
+| Placement sans la sortie | 95 | 96 | 8 | 444 |
+| Sortie et mouvement | — | — | 3 | 190 |
+| Continuité sans les listes de sols usuels | 95 | 96 | 8 | 444 |
+| Continuité sans les conditions du placement | — | — | 3 | 190 |
+
+Le placement seul conserve le contact, la marque, les positions relatives, le pas de la grille, l’épisode, son sol et ses conditions. Au geste 95, le niveau 4 débute par la même commande 1 malgré une question différente. Au geste 96, H maintient 1 au lieu de jouer 2 et retrouve le parcours avec mémoire complète. Greffer toute la continuité dans une instance vierge change le choix dès le geste 52, comme dans [U789d](U789-composantes.md).
+
+**Vers le parent.** Le gain de cinq niveaux suit la relation conditionnelle, avec les mêmes 51 premiers gestes choisis séparément par H et K. Les interactions sur les crédits sont nulles pour continuité × reste et sortie × placement. La continuité sans condition contient toujours la sortie. Départager matière transformée en sol et passage rendu praticable demande un contrôle de plus.
+
+**Vers le descendant.** H réutilise ce qu’il a lui-même appris. Pour établir une reconstruction, il faut produire cette relation avec les seuls retours de K, puis la soumettre à une situation différente et à une exception.
+
+Préparation en 3,4 à 5,7 s. Processus du spécialiste de 19,7 à 106,1 s CPU sur des parcours de longueurs différentes, pic de 1 618 732 Kio. Neuf rejeux, 2 726 commandes, environ 146 s à quatre travailleurs. Développement A+B, aucun crédit indépendant supplémentaire.
+
+```sh
+node scripts/unified/matched-placement-verdict.mjs
+node --test tests/unified/common-matched-placement.test.mjs
+```
