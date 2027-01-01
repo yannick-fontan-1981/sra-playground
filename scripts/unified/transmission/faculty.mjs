@@ -14,10 +14,10 @@ import {asset as isolated} from './audit.mjs';
 
 export const path='docs/unified/evidence/U852a-instructor.json.gz';
 export const roster=['LS20','LS19','CATR'];
-export function originals(root){
+export function originals(root,selected=roster){
   const data=read('docs/unified/evidence/U722b-intact.json.gz');
   const dir=nativeDir(root);
-  return roster.map(code=>{
+  return selected.map(code=>{
     openCode(code);
     const r=data.run.records.find(t=>t.code===code);
     assert.deepEqual(decisionSeal(dir,r),data.seals.find(t=>t.code===code));
@@ -31,8 +31,8 @@ function claims(list){
     wrong:a.filter(t=>t.matched===false).length,unknown:a.filter(t=>t.matched==null).length});
   return {purpose:count(facts.filter(t=>t.intended)),other:count(facts.filter(t=>!t.intended))};
 }
-export function auditSources(sources){
-  assert.deepEqual(sources.map(t=>t.code),roster);
+export function auditSources(sources,selected=roster){
+  assert.deepEqual(sources.map(t=>t.code),selected);
   const {refs,pairs}=verdict();
   const {seals}=read('docs/unified/evidence/U722b-intact.json.gz');
   const {rows}=read('docs/unified/evidence/U769a-sources.json.gz');
@@ -83,10 +83,10 @@ export function auditSources(sources){
   });
 }
 
-export async function physical(){
+export async function physical(selected=roster){
   const {refs}=verdict();
   const control=read(isolated).items;
-  for(const code of roster){
+  for(const code of selected){
     openCode(code);
     for(const r of [refs.get(code).r,control.find(t=>t.origin.code===code).result]){
       const p=await replay(r);

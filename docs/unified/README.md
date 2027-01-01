@@ -21892,3 +21892,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - U857ar · Correction du seul libellé `cancelapart` et ajout d’une vérification de la syntaxe des noms. Le banc exige des minuscules et la série ciblée initiale a été refusée avant son premier geste. Toutes les conditions sont relancées sur le même gel corrigé, sans changement du lecteur ni du cours.
 
 - [U857b — Préserver une fonction sous visibilité partielle](U857-resultats.md) · [LS20 niveau 7 et bilan](distillation/LS20-L7.md). 32 920 gestes vérifiés. K instruit à 17/40, 131/270 en 4 442 gestes, témoin à 15/40, 119/270 en 4 087. LS20 7/7 en 388 gestes avec réemploi local. Deux interactions de +1 sur le même crédit. Aucune perte, enseignement explicite, aucun gain indépendant revendiqué.
+
+- [U858a — Dépendances et raccordements révisables](U858-protocole.md). Dossier H séparé de trois admissions, deux propositions explicites, 85 tests. Gel des comparaisons sur A+B et de dix-neuf contrôles sur six cas.

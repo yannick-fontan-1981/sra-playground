@@ -2,6 +2,20 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  coupling:{
+    need:'find-remote-influence',roles:['address','intermediate','receiver'],
+    indices:{clues:['separate-banks','compatible-endpoints'],against:'separated-readings'},
+    choices:['realign','fixed'],
+    prediction:{predict:'linked-changes',rival:'direct-response'},
+    exceptions:['interrupted-link','independent-indicator'],parent:'functional-composition'
+  },
+  dependence:{
+    need:'revise-contribution',roles:['other-causes','input','measured-output'],
+    indices:{clues:['changing-context','comparable-readouts'],against:'order-dependence'},
+    choices:['exchangeable','ordered'],
+    prediction:{predict:'same-at-equal-count',rival:'tuple-specific'},
+    exceptions:['different-symbol','same-causes-different-effect'],parent:'controlled-comparison'
+  },
   visibility:{
     need:'recover-under-missing-evidence',roles:['frame','visible-part','unseen-part'],
     indices:{clues:['changed-visibility','stable-overlap'],against:'dislocated-pattern'},

@@ -27,7 +27,8 @@ const extendedGraph='58dd13aedd3e644f99962556d97442ee85c24b8f0d71fb86be4a0efc682
 const extra=['lesson-contract','admitted-relations','relative-fields','signed-constraints','reflected-influence',
   'scaled-observations','episodic-stock','conditional-traversal','carried-discrepancy','reconsider-motion',
   'extended-lessons','separable-attributes','secondary-travel','symbol-neighbors',
-  'temporal-discrepancy','temporal-path','temporal-means','recurring-site','carry-affordance','aperture','recover-view','situated-travel'];
+  'temporal-discrepancy','temporal-path','temporal-means','recurring-site','carry-affordance','aperture','recover-view','situated-travel',
+  'relay-fields','conditional-rows','conditional-fields','contextual-influence'];
 export async function sources(extended=false){
   const {receipt}=await detached('term-inquiry');
   const graph=hash(JSON.stringify(receipt));
