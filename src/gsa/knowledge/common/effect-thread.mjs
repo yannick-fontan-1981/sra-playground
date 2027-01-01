@@ -1,6 +1,8 @@
 // A measured change can ground an action beyond its original experiment.
 // Only facts from the prefix survive. No destination, direction of travel
 // or choice of operator is published by the measurement.
+import {layerMotion} from './overlap-motion.mjs';
+import {confirmLayers} from './transfer-review.mjs';
 import {inferRole} from './carried-role.mjs';
 import {restoreQuestion} from './role-expectations.mjs';
 import {move,vector,midpoint} from '../../factors/scene.mjs';
@@ -49,6 +51,7 @@ function update(x,after,ref){
     observed:h.mode==='move'?'shift':'local-rewrite',previous:h.from,
     location:ref.at,extent:t.extent,vector:null,question:'reuse-measured-change',partial:false,
     witness:{mode:h.mode,frame:h.box,scale:h.pitch,material:h.floor,parts:h.parts,
+      ...h.layers&&{other:h.layers.front.at},
       observations:h.observations,failures:h.failures,sites:h.seen,...h.transmission&&{continuity:{
         examples:h.transmission.matches,attempts:h.transmission.opportunities,substitute:!!h.borrowed}}}};
 }
@@ -65,7 +68,17 @@ export function bindEffect(x,before,after,c,sites,cost){
   if(!base||!g.spend('formed',1,1))return {work:g.stats};
   const pitch=touch?0:Math.max(...m.delta.map(Math.abs));
   const t=feature(after.label(m.point));
-  if(!touch&&!base.uniform)return {work:g.stats,refused:'mixed-source'};
+  if(!touch&&!base.uniform){
+    const layers=x.options.layers&&layerMotion(before,after,cue,m.delta,g,x.options);
+    if(!layers)return {work:g.stats,refused:'mixed-source'};
+    const ref=layers.rear;
+    x.law={mode:'move',pitch,floor:null,parts:2,box:ref.box,mark:ref,
+      focus:ref,from:layers.observation.rear[0],observations:1,failures:0,
+      seen:layers.observation.rear,layers};
+    x.generated=g.stats;
+    update(x,after,ref);
+    return {work:g.stats,witness:x.report.witness,layers:layers.observation};
+  }
   const frame=translate(box,m.delta);
   const h=x.law={mode:touch?'touch':'move',pitch,floor:base.uniform?base.tones[0]:null,
     parts:group.length,box:frame,template:frame,mark:t,from:cue.at,focus:t,origin:c.p??midpoint(box),
@@ -149,5 +162,10 @@ function reportHit(x,before,after,a,c,cost){
 }
 export function readEffect(x,before,after,t,cost){
   if(before.w!==after.w||before.h!==after.h)return {status:'unmeasured',stop:'changed-frame'};
+  if(x.law.layers){
+    const out=confirmLayers(x.law,after,t.prediction,cost);
+    if(out.status==='confirmed')update(x,after,x.law.focus);
+    return out;
+  }
   return reportHit(x,before,after,t.prediction,t.command,cost);
 }

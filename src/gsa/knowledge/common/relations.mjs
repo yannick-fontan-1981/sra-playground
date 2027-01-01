@@ -304,7 +304,8 @@ function response(x){
       [0,1].includes(x.vector[0])&&sign(x.vector[1])));
   if(x.witness){
     const w=x.witness;
-    record(w,['mode','frame','scale','material','parts','observations','failures','sites'],['continuity']);
+    record(w,['mode','frame','scale','material','parts','observations','failures','sites'],['continuity','other']);
+    if(w.other)valid(w.mode==='move'&&point(w.other));
     if(w.continuity){
       const c=w.continuity;
       record(c,['examples','attempts','substitute']);

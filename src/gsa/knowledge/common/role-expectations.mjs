@@ -95,7 +95,7 @@ export function formation(scene,list,remaining,cost,options,h){
 
 export function studyRoles(built,state,remaining,cost){
   const source=state.available.get('response'),opts=source?.options;
-  if(!opts?.reason||source.law?.mode==='touch'||built.offers.length<2)return;
+  if(!opts?.reason||source.law?.layers||source.law?.mode==='touch'||built.offers.length<2)return;
   const routes=!!source.law;
   if(routes&&source.law.route?.commands.length)return;
   const list=[];

@@ -1,5 +1,6 @@
 import {at,unit,move,sameCommand,contains} from '../../factors/scene.mjs';
 import {coincide} from './effect-observation.mjs';
+import {layeredOffers} from './transfer-review.mjs';
 import {approach} from './effect-itinerary.mjs';
 import {generation} from './generation.mjs';
 
@@ -12,6 +13,7 @@ export function useEffect(requests,{menu,remaining,cost},state){
   const result={offers,refusals,eligible:requests.length,attempts:[trace]};
   x.projections=[];
   if(!remaining||!requests.length)return result;
+  if(h.layers)return layeredOffers(x,requests[0],menu,remaining,cost);
   const touch=h.mode==='touch';
   let contacts;
   if(touch){
@@ -59,6 +61,11 @@ export function validUse(p,x,r){
      p.basis[0].observed!==w.observations)return false;
   if(a.mode==='touch')return c.d===6&&p.steps.length===1&&
     (!a.relative||contains(w.frame,c.p))&&coincide(a.destination,x.location);
+  if(a.coupled)return w.other&&coincide(w.other,a.coupled.original[1])&&
+    coincide(x.location,a.coupled.original[0])&&coincide(a.expected,a.coupled.predicted[0])&&
+    (c.d===7?a.observation==='recover-state'&&p.steps.length>1:
+      move(c.d)&&coincide(at(a.from,unit[c.d],w.scale),a.expected))&&
+    p.steps.slice(1).every(t=>move(t.d));
   if(!p.steps.every(t=>move(t.d))||!a.expected||!w.scale)return false;
   return coincide(at(a.from,unit[c.d],w.scale),a.expected)&&
     p.steps.length===a.rest.commands.length+1&&p.steps.slice(1).every((t,i)=>t.d===a.rest.commands[i])&&
@@ -71,6 +78,6 @@ export function predictUse(x,scene,command,cost){
   if(!r)return;
   const a=r.prediction;
   return {command,prediction:a,test:a.probe,application:true,inquiry:a.inquiry,
-    view:{change:r.signal,from:a.from,at:a.expected,within:1,alternative:a.alternative,
+    view:{change:r.signal,...a.coupled&&{other:a.coupled.predicted[1]},from:a.from,at:a.expected,within:1,alternative:a.alternative,
       target:a.destination,probe:a.probe,inquiry:a.inquiry,ifRejected:'mark-edge-or-revoke-continuity'}};
 }

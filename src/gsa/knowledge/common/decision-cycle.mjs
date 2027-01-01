@@ -32,7 +32,8 @@ function parameters(input){
       'persist','repeatOrigin','reticle','keepDirection','ignoreUse','inherit','loose','focus','single',
       'ignoreReassignment','overprobe','withoutResumption','insistent',
       'reason','expect','join','reverse','flat','equipped','watch','constant','forget',
-      'sticky','cutChoice','cutRecall','cutAssembly','suppressStatus','suppressTransfer','largest','fresh','decompose']);
+      'sticky','cutChoice','cutRecall','cutAssembly','suppressStatus','suppressTransfer','largest','fresh','decompose',
+      'layers','noReturn','rigidMotion','oneSurface','anyFill','noCache','billEvery','cutReturn','cutContact']);
     if(!Object.values(input.opportunity).every(t=>typeof t==='boolean'))throw Error('Invalid inquiry control');
   }
   if(input.correspondence!==undefined){
@@ -176,6 +177,9 @@ export function decisionCycle(settings,project,capture,extensions){
       // Cost-matched experimental withdrawal after the normal projection,
       // comparison and forecast. Keep the recorded counterfactual choice.
       if(!lack&&(selected.measureOnly||selected.assembled&&options.denyAssembly||
+        local&&selected.uses?.coupled&&(
+          options.opportunity.cutReturn&&selected.uses.observation==='recover-state'||
+          options.opportunity.cutContact&&selected.uses.observation==='carry-through-contact')||
         local&&options.opportunity.cutChoice&&decision.issue?.changed||
         local&&selected.uses&&(options.opportunity.ignoreUse||
           options.opportunity.ignoreReassignment&&state.available.get('response').law.borrowed)||
