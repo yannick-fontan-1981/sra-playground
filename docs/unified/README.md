@@ -21774,3 +21774,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U826a** · [Lecture des groupes sur A+B](U826-protocole.md). Sept bras de recherche seuls, U822 à reproduire, 40 départs de développement inchangés. Aucune autorité supplémentaire.
 
 **U826b** · [Déduction de maille sur A+B](U826-resultats.md). 15/40 et 109/270 en K, 40 trajectoires inchangées, 227 arêtes en plus sur treize consultations sans décision modifiée. 280 parcours, 25 670 gestes. Les deux sens de distillation renvoient aux succès antérieurs.
+
+**U827a** · [Priorité aux explications capables d'améliorer le choix](U827-protocole.md). Élimination par prix et qualité de preuve après corroboration. Huit bras sur C exposé, aucun nouveau droit.

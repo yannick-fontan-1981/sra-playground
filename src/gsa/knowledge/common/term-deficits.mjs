@@ -2,9 +2,9 @@
 // A hypothetical completion may nominate an investigation, but cannot
 // enter the command forecast, the witness cache or the learned effects.
 import {projectTerms} from './term-relations.mjs';
+import {competition,cheaper as before} from './competitive-evidence.mjs';
 
 const key=JSON.stringify;
-const before=(a,b)=>a.some((v,i)=>v<b[i]&&a.slice(0,i).every((w,j)=>b[j]===w));
 function visible(request,values,domains,all,unknown,bill,pool){
   const {words}=request.relation;
   const expanded=domains.slice(),extras=new Map(),current=new Map();
@@ -41,15 +41,11 @@ function compute({request,values,domains,all,unknown,bill,options,excluded,inves
   const {expanded,extras,current}=trial;
   const result={provisional:[...extras.values()].reduce((s,t)=>s+t.size,0),consistent:0};
   if(!extras.size)return result;
-  const {rows}=projectTerms(request,values,expanded,bill,options,excluded);
-  if(bill.used.cut)return;
-  result.consistent=rows.length;
-  let best;
-  for(const row of rows){
+  function priceTarget(target){
     const sites=[],support=[],newChannels=new Set();
     let cost=0;
     for(const [i,{word}]of all.entries()){
-      const goal=row.target[word];
+      const goal=target[word];
       if(!bill.charge(0,goal.length))return;
       const k=key(goal),fragment=extras.get(i)?.get(k);
       if(fragment){
@@ -63,8 +59,43 @@ function compute({request,values,domains,all,unknown,bill,options,excluded,inves
         cost+=v;
       }
     }
+    return {sites,support,price:[newChannels.size,sites.length,cost]};
+  }
+  // A price describes a possible question. Only a corroborated
+  // derivation may set a bound. Counts after pruning are lower bounds.
+  const contest=options.boundQuestions&&competition({first:options.firstDeficit,
+    preferEvidence:!options.noConverse});
+  const estimates=contest&&new WeakMap();
+  let dropped=0,oneWay=0;
+  const screen=contest?{
+    offer(target,mayReverse){
+      const entry=priceTarget(target);
+      if(!entry)return;
+      const canStrengthen=()=>{
+        if(!options.checkReverse||mayReverse())return true;
+        oneWay++;
+        return false;
+      };
+      if(entry.sites.length&&!contest.worth(entry.price,canStrengthen)){
+        dropped++;
+        return;
+      }
+      estimates.set(target,entry);
+      return {confirmed(reversible){
+        if(entry.sites.length)contest.accept(entry.price,reversible);
+      }};
+    }
+  }:undefined;
+  const {rows}=projectTerms(request,values,expanded,bill,options,excluded,undefined,screen);
+  if(bill.used.cut)return;
+  if(screen)Object.assign(result,{dominated:dropped,oneWay});
+  result.consistent=rows.length;
+  let best;
+  for(const row of rows){
+    const entry=screen?estimates.get(row.target):priceTarget(row.target);
+    if(!entry)return;
+    const {sites,support,price}=entry;
     if(!sites.length)continue;
-    const price=[newChannels.size,sites.length,cost];
     if(!best||!options.firstDeficit&&before(price,best.price))
       best={sites,support,price,trace:row.trace};
   }

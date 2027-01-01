@@ -124,7 +124,7 @@ function selectBindings(inverse,rows,bill,options){
   if(!inverse&&rows.length>1)return [];
   return rows;
 }
-export function projectTerms(request,values,domains,bill,options={},excluded=new Set(),witness){
+export function projectTerms(request,values,domains,bill,options={},excluded=new Set(),witness,screen){
   const {relation:x,law:{free,fixed}}=request;
   const [from,to]=!fixed&&x.focus.word===free[0]?[free[1],free[0]]:free;
   const routes=paths(x.links,x.words,x.words[from].kind,x.words[to].kind,options.oneHop?1:4);
@@ -167,17 +167,31 @@ export function projectTerms(request,values,domains,bill,options={},excluded=new
       if(seen.has(key)||excluded.has(key))return;
       if(!bill.charge(0,x.links.length))return;
       if(fixed&&!functional(route,target))return;
+      // Only a single route can safely use a route-specific negative
+      // fact before evaluation. Another route may read the same target
+      // differently and the first verified derivation owns that target.
+      let back,invertible;
+      const mayReverse=()=>{
+        if(routes.length!==1)return true;
+        if(!bill.charge(0,x.links.length))return true;
+        back=converse(route);
+        invertible=functional(back,target);
+        return invertible;
+      };
+      const ticket=screen?.offer(target,mayReverse);
+      if(screen&&!ticket)return;
       let reversible=false;
       if(fixed){
         const read=i=>target[i];
         bill.used.rechecked++;
         if(!corroborated(bill.parse(read(from),route,read),read(to)))return;
-        const back=converse(route);
-        reversible=functional(back,target)&&corroborated(bill.parse(read(to),back,read),read(from));
+        back??=converse(route);
+        reversible=(invertible??functional(back,target))&&corroborated(bill.parse(read(to),back,read),read(from));
       }
       seen.add(key);
       length=route.length;
       accepted.push({target,trace,reversible});
+      ticket?.confirmed(reversible);
     };
     if(fixed)assignments(route,from,to,domains,bill,(a,v)=>check(a.map(t=>t.word),v));
     else for(const t of infer(route,values,from,to,bill))check(t.values,t.trace);
