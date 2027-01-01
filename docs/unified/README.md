@@ -21328,3 +21328,7 @@ La vérification du format de sélection refuse les majuscules avant tout dépar
 ### U757a · Le lieu visé peut différer du lieu atteint
 
 [Essai K](../../scripts/unified/destination-trials.mjs) sur A+B. Une coïncidence d'apparence propose une arrivée concurrente avant le geste. Après le retour, seule une localisation appuyée par le déplacement de matière peut changer l'ancrage. La simulation combine adresse de commande, lieu prédit, obligation à satisfaire et réexamen de la suite. La réciprocité est une hypothèse révocable. Une seule direction peut être démentie. Développement CAVA à 4/6 contre 3/6 en retenant seulement le sens observé, en suivant seulement la position ou en retirant à la prévision son influence. Direct identique. Contrôler les effets au-delà de ce seul diagnostic et les fausses réciprocités avant toute conclusion.
+
+### U757b · Un sens de passage conjecturé puis vérifié
+
+[480 parcours et 5 210 gestes sur A+B](U757-destination.md). K seul 5/40 et 36/270 en 453 gestes, +1 niveau sur CAVA exposé et aucune perte. Le modèle prévoit deux positions dès le geste 40, construit la liaison inverse au 42, change le geste 43, vérifie le retour au 44 et finit le niveau au 51. Position seule et sens observé seul restent à 3/6 contre 4/6. Direct à parité. Aucune qualification externe.
