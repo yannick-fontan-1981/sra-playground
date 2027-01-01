@@ -21486,3 +21486,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U774b–d · Distinguer score, activation et coût
 
 [Mesures et reproduction](U774-resultats.md) · [Registre](distillation/registre.md). Sur C exposé, 138/224 couples sous les deux apparences contre 101, 37 gains et aucune perte. Une interaction positive entre économie de branches et prévision du silence. Quatre écarts entre apparences persistent. Le contrôle du rendu retrouve 142 sur 224 dans les trois conditions. A+B, 320 parcours, K inchangé à 8 jeux et 52 niveaux. Douze gestes de FT09 changent du fait de l’effet silencieux. Le calcul différé seul ne change aucune action en natif. Le témoin groupé atteint 140/224 en C exposé. Vérifier l’extension sans sélection sur C inédit.
+
+### U775a · Contrôle sur des structures distinctes du développement
+
+[Protocole de tirage](U775-protocole.md). Six familles, toutes à trois sources, avec propagation multiple ou réciproque, redéfinition de la propriété pertinente, fausse analogie et buts concurrents. Même pilote et mêmes traitements que pour U774, empreintes contrôlées avant toute génération. Aucun état hérité d’un épisode.
