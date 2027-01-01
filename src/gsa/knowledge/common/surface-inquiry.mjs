@@ -15,6 +15,8 @@ import {inspectSupport} from './covered-support.mjs';
 import {supportHistory} from './support-history.mjs';
 import {capabilities} from './capability-recall.mjs';
 import {realize} from './surface-program.mjs';
+import {resemblance,forecastMembership,readMembership} from './membership-evidence.mjs';
+import {considerPopulation} from './membership-projects.mjs';
 
 function mark(x){
   const {pool,state}=x.report;
@@ -46,7 +48,9 @@ export function withEvidence({surface={},...settings}={},additional){
     'compound','noBinding','observeCompound',
     'indirect','afterOrdinary','noPreparation','noDiscovery','withoutSwitch','withoutTrain',
     'withoutCause','withoutAssembly','traceOnly',
-    'marginal','uncut','localGate','omitMarginal']);
+    'marginal','uncut','localGate','omitMarginal',
+    'membership','withoutAlias','aliasOnly','keepClaimants','withoutRebinding',
+    'noReclassification','singleControl','flatControl','concurrentControl']);
   if(Object.values(surface).some(v=>typeof v!=='boolean')||surface.pooled&&surface.depleted)
     throw Error('Unknown mobility control');
   if(surface.disabled)return combine(settings,undefined,additional);
@@ -76,6 +80,7 @@ export function withEvidence({surface={},...settings}={},additional){
       current=x;
       if(x?.report?.pool){
         if(controls.compound)compound(x,menu,cost,controls);
+        if(controls.membership)resemblance(x,menu,cost,controls);
         surfaces?.apply(x,cost);
         mark(x);
         assess(x,cost);
@@ -84,12 +89,21 @@ export function withEvidence({surface={},...settings}={},additional){
       }
     },
     forecast(x,scene,command,cost){
+      if(controls.membership&&x.report.appearance){
+        const recipient=forecastMembership(x,command,cost,controls);
+        if(recipient)return recipient;
+      }
       const prediction=surfaceMeasures.forecast(x,scene,command,cost);
       if(prediction&&controls.materials)alternatives(x.m.g,prediction.view,cost);
       if(prediction?.view.ways.length>1)prediction.test=true;
       return prediction;
     },
-    inspect(x,before,after,ticket,cost){
+    inspect(x,before,after,ticket,cost,ordinary,menu){
+      if(ticket.view.change==='control-recipient'){
+        const t=readMembership(x,before,after,ticket,cost,menu,controls);
+        if(!t.stop){mark(x);assess(x,cost)}
+        return t;
+      }
       let reading;
       const examine=(v,r,c)=>{
         if(controls.materials)reading=distinguish(v.m.g,r,ticket.view,c,controls);
@@ -107,7 +121,8 @@ export function withEvidence({surface={},...settings}={},additional){
     },
     project(items,context){
       if(controls.passive)return {offers:[],lack:'measurement-only'};
-      const r=realize(items,context,experience?.preferred()?{...controls,decomposeFirst:true}:controls);
+      const config=experience?.preferred()?{...controls,decomposeFirst:true}:controls;
+      const r=controls.membership?considerPopulation(items,context,config,realize):realize(items,context,config);
       if(current?.compound&&current.m.version===0)r.attempts[0].compound=current.compound;
       if(controls.noRight)for(const p of r.offers)p.measureOnly=true;
       return r;

@@ -201,10 +201,21 @@ function match(x){
 // Shared supports and locally interchangeable recipients. Only measured
 // state, geometry and live one-step hypotheses. No plan, score or ranking.
 function pooled(x){
-  record(x,['relation','places','marks','state','laws','pool']);
+  record(x,['relation','places','marks','state','laws','pool'],['appearance']);
   const {places,marks,state:s,laws,pool:g}=x,n=places.length;
   const site=k=>nat(k)&&k<n;
   record(g,['w','walls','water','gates','conditions','reflectors','simultaneous','disproved'],['encountered','interference','tested']);
+  if(x.appearance!==undefined){
+    const a=x.appearance;
+    record(a,['pairs','readings']);
+    valid(array(a.pairs,t=>pair(t)&&t[0]<t[1]&&site(t[1]))&&a.pairs.length>0&&a.pairs.length<=56);
+    valid(new Set(a.pairs.map(canonical)).size===a.pairs.length);
+    const marked=new Set(a.pairs.flat());
+    valid(array(a.readings,t=>{
+      record(t,['site','from','active']);
+      return marked.has(t.site)&&site(t.from)&&t.site!==t.from&&[t.site,t.from].includes(t.active);
+    })&&new Set(a.readings.map(t=>t.site)).size===a.readings.length);
+  }
   if(g.interference!==undefined)valid(g.interference===true&&s.threats?.length>0);
   if(g.encountered!==undefined)valid(ids(g.encountered,n));
   record(s,['turn','agents','crates','threats','bridges','mirrors'],['covered']);
@@ -282,7 +293,11 @@ export function packet(input){
     if(x.relation==='contact')x.links=x.links.map(distinct);
     if(x.relation==='mobility'){
       x.marks=distinct(x.marks);
-      if(x.pool){x.laws=x.laws.map(distinct);continue}
+      if(x.pool){
+        x.laws=x.laws.map(distinct);
+        if(x.appearance)x.appearance.pairs=distinct(x.appearance.pairs);
+        continue;
+      }
       x.supports=x.supports.map(distinct);
       x.ties=distinct(x.ties.map(t=>({...t,receivers:distinct(t.receivers)})));
     }

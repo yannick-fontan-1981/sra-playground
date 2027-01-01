@@ -58,7 +58,7 @@ const markings=[
   [name(factors,'notation'),[[4,59],[89]]],
   [name(factors,'ribbons'),[[2,3],[5,12]]]
 ];
-const denied=['coexistence','learner','reading-order','field-reader',
+const denied=['role-experiment','coexistence','learner','reading-order','field-reader',
   'placement-reader','complementary-roles','address-restoration','address-recovery',
   'address-discharge','address-analogy','address-cooperation','inventory-reader','indicator-reader','indicator-hedge'].map(t=>name(atlas,t));
 const digest=t=>createHash('sha256').update(t).digest('hex');

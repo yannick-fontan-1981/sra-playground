@@ -21788,3 +21788,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U829b** · [Question, objectif et commande](U829-resultats.md). En C exposé, enlever la préférence de réciprocité pendant l'enquête seule donne 197/200 au lieu de 181, pendant le choix de cible seul 181. Travail des possibilités apparié, 176 contre 163. Une régression sous borne et délai, direct équivalent et réessai simple parfois supérieur. 7 920 épisodes revérifiés, 3 200 relevés d'objectifs, aucun résultat natif supplémentaire.
 
 **U830** · [Premiers niveaux réellement manqués](U830-ouvertures.md). Rejeu des 1 377 gestes de dix parcours de développement. Deux pertes avec épuisement des recherches de chemin, trois avec épuisement des arêtes. Deux réponses opposées à la même hypothèse de participation. Attribution à éprouver avant toute conclusion.
+
+**U831a** · [Questionner la composition d'un groupe](U831-protocole.md). Le modèle construit des hypothèses de participation et compare les tests depuis la forme et les obligations. Calculs de révision partagés sans sélection historique. Premier changement de geste, aucun gain sur les deux diagnostics, onze bras prévus sur A+B.

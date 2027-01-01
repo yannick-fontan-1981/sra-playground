@@ -85,6 +85,22 @@ function describe(view,remaining){
           'interrupted-route':'previously-unpaired-contact',
           (view.pool.interference?'additional-consequence/':'unresolved-trigger/')+i,{sample:i});
     }
+    // The assignment of recipients is itself a premise. A shared visible
+    // form may bind a movable participant or an environmental condition.
+    // Keep these possibilities open until a discriminating observation.
+    if(view.appearance&&pending.length&&remaining>1){
+      const {pairs,readings}=view.appearance;
+      const observed=new Set(readings.map(r=>r.site));
+      for(const site of new Set(pairs.flat())){
+        if(observed.has(site)||site===s.agents[s.turn])continue;
+        const peers=pairs.filter(p=>p.includes(site)).flat().filter(u=>u!==site);
+        const unresolved=peers.some(p=>!observed.has(p));
+        const transfer=readings.some(t=>t.active===t.site&&peers.includes(t.site));
+        if(s.agents.includes(site)&&!unresolved&&!transfer)continue;
+        pose('align',[site],'observe-control','recipient-of-control','membership/'+site,
+          {identity:{site,peers,transfer}});
+      }
+    }
     if(pending.length&&remaining>1)for(const due of untested(view))
       pose('align',due.missing,'observe-combined-effect','joint-activation',
         'response-to-conjunction/'+due.gates.join('-'),{activate:due});
@@ -168,6 +184,10 @@ function information(x,g){
       ...a.local&&{previouslyOccupied:a.local},...a.origin&&{priorAvailability:a.origin},observations:a.observed,confirmed:a.confirmations,also:g.contacts?'response-of-another-site':null};
   }
   if(g.contacts)return {needs:'response-of-another-site',by:'before-arrival'};
+  if(g.effect==='align'&&g.identity)return {
+    needs:'which-bodies-can-act',by:'before-projecting-on-a-disputed-population',
+    rivals:['retains-control','receives-control','confounded-change'],
+    affected:g.missing,alternatives:g.identity.peers};
   if(g.effect==='align'&&g.activate)return {
     needs:'scope-of-consequence',by:'before-committing-to-unavailable-access',
     rivals:['expected-release','no-release','additional-effect','displacement'],
@@ -214,7 +234,7 @@ export function agenda({frame,menu,remaining},facts,{episode=0,tick=0,without=[]
         forecasts:[g.signal],counterexamples:['missing-credit','unexpected-effect']
       },{premises:[ref],status:'assumed',until:tick});
       const end=book.put('goal','end/'+id,{
-        result:g,evidence:[ref],completion:g.test,rivals,signal:g.sample!=null||g.activate?'public-response':'public-credit'
+        result:g,evidence:[ref],completion:g.test,rivals,signal:g.sample!=null||g.activate||g.identity?'public-response':'public-credit'
       },{premises:[claim.id],status:'assumed'});
       const due=book.put('obligation','due/'+id,{
         condition:g.missing,mode:'establish',beneficiary:end.id,due:remaining,

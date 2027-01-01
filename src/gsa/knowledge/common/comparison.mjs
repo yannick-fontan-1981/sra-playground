@@ -97,8 +97,12 @@ function evaluate(p,requests,plan,policy){
   // The action list can be a single command although the obligation
   // continues. Use only a prospective difference before its resolution.
   const m=p.measurement;
+  // Value an observation by the distinct pending questions it can
+  // also change. Verify references in this reading and count each once.
+  const linked=new Set(applicable.filter(t=>!p.scope.includes(t.id)&&
+    m?.affects?.includes(t.id)&&t.measure?.affected?.includes(m.signal)).map(t=>t.law.test));
   const valuation=m&&m.after>0&&m.after<m.before&&m.signal!==m.alternative?
-    Math.max(1,earlier):earlier;
+    Math.max(1+linked.size,earlier):earlier;
   const keep=!!plan?.steps?.length&&same(p.steps[0],plan.steps[0]);
   const interruption=Number(!!plan?.steps?.length&&!keep);
   const switches=Number(p.sideEffects.includes('revisit'));
