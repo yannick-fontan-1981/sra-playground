@@ -21458,3 +21458,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U771b · Première reconstruction native des contraintes relatives
 
 [Comparaison des 800 essais](U771-resultats.md) · [Fiche FT09](distillation/FT09.md) · [75 gestes](distillation/FT09-gestes.md). K isolé passe de 7 à 8 jeux et de 46 à 52 niveaux sur les 40 départs A+B. Les 39 autres parcours sont identiques. L’oubli laisse un niveau, le premier programme court cinq et le calcul direct six sur FT09. La vérification des suites et l’admission d’une comparaison finançable ont une interaction de +1 niveau. La révision après un geste peu informatif reste à contrôler. Aucun nouveau jeu du jury attribué. Lancement distinct du relais sans mémoire transmise.
+
+### U772a · Conserver les causes dont les conséquences sont encore indiscernables
+
+[Protocole](U772-protocole.md). Une observation ne peut retirer une hypothèse qu'à l'endroit où les prévisions se distinguent. Le calcul de l'effet observable et le choix des causes retenues sont testés séparément. Sur données de développement, la correction rétablit le choix court de FT09. Comparaison de 14 conditions, sans modification du défaut. Le contrôle de relais U771 suit son gel propre en parallèle.

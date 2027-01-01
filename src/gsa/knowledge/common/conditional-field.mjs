@@ -21,10 +21,22 @@ export function prepare(s,menu,cost,saved,options={}){
 export function candidate(v,i){
   const {x,options,live}=v;
   const t=x.signals[i],other=t.linked;
-  const names=live.get(key(t))??(options.local||!other.length?['contact']:['both','contact','remote']);
-  return names.flatMap(label=>{
+  const contextual=options.contrast&&t.shape.length>0;
+  const names=live.get(key(t))??(options.local||!other.length&&!contextual?['contact']:['both','contact','remote']);
+  const projections=names.flatMap(label=>{
     const parts=label==='both'?[i,...other]:label==='contact'?[i]:other;
-    return parts.length?[{label,parts:parts.toSorted((a,b)=>a-b)}]:[];
+    // A known remote-only law can become a no-op at a boundary.
+    // Keep the column, so a missing effect is not an invalid record.
+    return parts.length||options.silent||contextual&&names.length===1?
+      [{label,parts:parts.toSorted((a,b)=>a-b)}]:[];
+  });
+  if(!contextual)return projections;
+  // Project the competing laws in THIS context before grouping them.
+  // One visible outcome is one test, even if several causes predict it.
+  return [...Map.groupBy(projections,t=>t.parts.join(',')).values()].map(cases=>{
+    const labels=cases.map(t=>t.label);
+    const label=labels.includes('contact')?'contact':labels[0];
+    return {label,parts:cases[0].parts,labels};
   });
 }
 export const advance=(domain,value,way)=>domain[(domain.indexOf(value)+domain.length+way)%domain.length];
@@ -40,12 +52,13 @@ export function anticipate(v,command,cost){
   if(i<0||!cost.assess(0,4*x.boxes.length))return;
   const scopes=candidate(v,i),cases=scopes.length*order.length;
   if(!cases||!cost.assess(1,cases*values.length*3))return;
-  const variants=scopes.flatMap(({label,parts})=>order.map(dir=>{
+  if(v.options.contrast&&!cost.assess(0,scopes.reduce((s,p)=>s+(p.labels?.length??1)*(p.parts.length+1),0)))return;
+  const variants=scopes.flatMap(({label,parts,labels})=>order.map(dir=>{
     const expected=nextValues(values,parts,x.domain,dir);
-    return {label,parts,dir,expected,pending:defects(model.targets,expected)};
+    return {label,parts,...labels&&{labels},dir,expected,pending:defects(model.targets,expected)};
   }));
   const view={change:'conditional-repair',where:i,possible:variants.map(t=>({
-    extent:t.label,order:t.dir,sites:t.parts,next:t.parts.map(j=>t.expected[j]),left:t.pending.length}))};
+    extent:t.label,...t.labels&&{compatible:t.labels},order:t.dir,sites:t.parts,next:t.parts.map(j=>t.expected[j]),left:t.pending.length}))};
   return {i,view,variants};
 }
 export function receive(v,frame,t,cost){
@@ -68,12 +81,16 @@ export function receive(v,frame,t,cost){
   v.seen++;
   const beforeOrder=v.order.length;
   v.order=[...new Set(matches.map(a=>a.dir))];
-  const labels=[...new Set(matches.map(a=>a.label))];
+  const visible=[...new Set(matches.map(a=>a.label))];
+  const compatible=[...new Set(matches.flatMap(a=>a.labels??[a.label]))];
+  const labels=v.options.discard?visible:compatible;
   live.set(key(x.signals[t.i]),labels);
   if(helped.length)checks.verified++;
   return {...result,extent:labels,order:v.order,
+    ...compatible.length>visible.length&&{indistinguishable:compatible,
+      narrowedDespiteTie:labels.length<compatible.length},
     ...matches.length<t.variants.length&&{revision:v.order.length<beforeOrder?
-      (labels.length*beforeOrder<t.variants.length?'scope-and-order':'effect-order'):'effect-scope'}};
+      (visible.length*beforeOrder<t.variants.length?'scope-and-order':'effect-order'):'effect-scope'}};
 }
 export function finish(v,t){
   v.checks.credit=true;

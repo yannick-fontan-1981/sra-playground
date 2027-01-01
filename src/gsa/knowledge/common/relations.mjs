@@ -136,7 +136,7 @@ function constraint(x){
   valid(n<=128&&sites(x.places)&&array(d,nat)&&d.length>=2&&d.length<=16&&new Set(d).size===d.length);
   valid(table(x.values,n,v=>d.includes(v)));
   valid(table(x.permitted,n,t=>t===null||array(t,v=>d.includes(v))&&t.length>0));
-  valid(table(x.footprints,n,t=>array(t,s=>ids(s,n)&&s.length)&&t.length>0&&t.length<=3));
+  valid(table(x.footprints,n,t=>array(t,s=>ids(s,n))&&t.length>0&&t.length<=3));
   valid(array(x.orders,sign)&&x.orders.length>0&&x.orders.length<=2);
   x.orders=distinct(x.orders);
   x.permitted=x.permitted.map(t=>t&&distinct(t));
