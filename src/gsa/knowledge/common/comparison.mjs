@@ -186,14 +186,30 @@ export function compare({requests,offers,input,cost,previous,policy='protect'}){
     const control=direct(neutral,order);
     if(offers[outcome.index].measurement?.defer)outcome=rows[control[0]];
   }
+  let issue;
+  if(offers[outcome.index].contested){
+    // A convention can only rerank existing feasible alternatives.
+    // Keep the full unmodified answer if no alternative is available.
+    const group=rows.filter(t=>!offers[t.index].contested);
+    if(group.length&&cost.assess(0,group.length*order.length)){
+      const former=outcome;
+      const alt=group[direct(group.map(t=>t.gains),order)[0]];
+      const q=offers[former.index].contested;
+      const changed=!same(offers[former.index].steps[0],offers[alt.index].steps[0]);
+      issue={from:former.index,to:alt.index,changed,question:q.issue,
+        alternative:q.alternative,prior:offers[former.index].steps[0],proposed:offers[alt.index].steps[0]};
+      if(changed&&!q.defer)outcome=alt;
+    }
+  }
   const ties=indices.map(i=>rows[i].index);
-  const answer={rows,rejected,order:order.map(i=>labels[i]),ties,
+  const answer={rows,rejected,...issue&&{issue},order:order.map(i=>labels[i]),ties,
     preferred:top.index,...blocked?{lack:'ambiguous-without-witness'}:{chosen:outcome.index}};
   for(const other of rows){
     delete other.stamp;
     if(other.index===outcome.index)continue;
     const decisive=order.find(i=>other.gains[i]!==outcome.gains[i]);
-    rejected.push({index:other.index,reason:policy==='unlinked'||offers[other.index].watch||offers[other.index].measurement?.defer?'right-removed':
+    rejected.push({index:other.index,reason:issue?.changed&&other.index===issue.from?'competing-role':
+        policy==='unlinked'||offers[other.index].watch||offers[other.index].measurement?.defer?'right-removed':
       decisive==null?'stable-tie':labels[decisive]});
   }
   return answer;

@@ -15,6 +15,7 @@ import {distinguish,predictLocal} from './contrast-inquiry.mjs';
 import {examineLocal} from './response-return.mjs';
 import {useEffect,predictUse} from './effect-uses.mjs';
 import {readEffect} from './effect-thread.mjs';
+import {studyRoles} from './role-expectations.mjs';
 
 const same=(x,y)=>canonical(x)===canonical(y);
 const copy=x=>structuredClone(x);
@@ -29,7 +30,9 @@ function parameters(input){
   if(input.opportunity!==undefined){
     record(input.opportunity,[],['simple','one','blind','noRight','stopAfterObservation',
       'persist','repeatOrigin','reticle','keepDirection','ignoreUse','inherit','loose','focus','single',
-      'ignoreReassignment','overprobe','withoutResumption','insistent']);
+      'ignoreReassignment','overprobe','withoutResumption','insistent',
+      'reason','expect','join','reverse','flat','equipped','watch','constant','forget',
+      'sticky','cutChoice','cutRecall','cutAssembly','suppressStatus','suppressTransfer','largest','fresh','decompose']);
     if(!Object.values(input.opportunity).every(t=>typeof t==='boolean'))throw Error('Invalid inquiry control');
   }
   if(input.correspondence!==undefined){
@@ -94,7 +97,9 @@ export function decisionCycle(settings,project,capture,extensions){
       (x,...a)=>x.law?predictUse(x,...a):predictLocal(x,...a),
       (x,...a)=>x.law?readEffect(x,...a):examineLocal(x,...a)]}};
   let scope=0,clock=0,budget,state,previous,expected,cache,turn,last;
+  let inherited;
   function boundary(change){
+    if(change)inherited=undefined;
     if(turn?.command)throw Error('Missing result');
     if(!change||!budget){budget=initialEffort();scope++}
     roles?.reset(change);
@@ -114,7 +119,7 @@ export function decisionCycle(settings,project,capture,extensions){
     let formation;
     roles?.prepare();
     if(expected&&(expected.remaining!==input.remaining||expected.hash!==screen([input.frame,input.menu]))){
-      previous=state=undefined;cache={};
+      previous=state=undefined;cache={};inherited=undefined;
     }
     if(!state)state=timed('perception',()=>{
       const measured=recognize(input.frame,input.menu,cost,options,capture&&((key,x)=>capture(cache,key,x)),roles?.consult);
@@ -127,6 +132,12 @@ export function decisionCycle(settings,project,capture,extensions){
     if(options.opportunity){
       usage.generation=0;
       if(!previous)timed('generation',()=>admit(state,input,cost,options.opportunity));
+      const x=state.available.get('response');
+      if(x&&options.opportunity.reason){
+        x.remaining=input.remaining;
+        delete x.inherited;
+        if(inherited&&cost.assess(0,1))x.inherited=inherited;
+      }
     }
     const facts=timed('perception',()=>publish(state,options));
     const a=timed('intention',()=>agenda(input,facts,{tick:clock,episode:scope,without:options.without}));
@@ -137,6 +148,8 @@ export function decisionCycle(settings,project,capture,extensions){
       menu:input.menu,remaining:input.remaining,cost,previous,memo:cache,policy:options.policy,
       ...options.measureMethods&&{methods:f=>timed('methods',f)}
     },state));
+    if(local&&options.opportunity?.reason&&!options.opportunity.suppressStatus)
+      timed('generation',()=>studyRoles(built,state,input.remaining,cost));
     const {offers,attempts,refusals,eligible}=built;
     if(options.reverseOptions)offers.reverse();
     const decision=timed('comparison',()=>compare({
@@ -163,6 +176,7 @@ export function decisionCycle(settings,project,capture,extensions){
       // Cost-matched experimental withdrawal after the normal projection,
       // comparison and forecast. Keep the recorded counterfactual choice.
       if(!lack&&(selected.measureOnly||selected.assembled&&options.denyAssembly||
+        local&&options.opportunity.cutChoice&&decision.issue?.changed||
         local&&selected.uses&&(options.opportunity.ignoreUse||
           options.opportunity.ignoreReassignment&&state.available.get('response').law.borrowed)||
         local&&(options.opportunity.noRight||
@@ -226,7 +240,13 @@ export function decisionCycle(settings,project,capture,extensions){
     if(typeof credit!=='boolean')throw Error('Missing credit');
     record(response,credit?['credit']:['credit','frame','menu']);
     const {book,command,applied,timed,cost,aligned,input,selected}=turn;
+    const evidence=credit&&options.opportunity?.reason&&state.available.get('response')?.law;
     const reads=timed('revision',()=>revise(state,turn.receipts,response,cost,extensions));
+    if(credit)inherited=undefined;
+    if(evidence&&!options.opportunity.forget&&cost.assess(0,2)){
+      const confirmed=evidence.confirmed??0;
+      inherited=confirmed?{mode:evidence.mode,confirmed,examples:evidence.transmission?.matches??0}:undefined;
+    }
     const premise=aligned&&selected?.premise;
     const outcome=premise&&timed('revision',()=>comparePremise(premise,reads,cost));
     const observed=premise?outcome==='confirmed':reads.some(t=>t.status==='confirmed');

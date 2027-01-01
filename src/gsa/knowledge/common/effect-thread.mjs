@@ -2,6 +2,7 @@
 // Only facts from the prefix survive. No destination, direction of travel
 // or choice of operator is published by the measurement.
 import {inferRole} from './carried-role.mjs';
+import {restoreQuestion} from './role-expectations.mjs';
 import {move,vector,midpoint} from '../../factors/scene.mjs';
 import {generation} from './generation.mjs';
 import {feature,contour,relocate,coincide,parallel,footprint,aperture,translate} from './effect-observation.mjs';
@@ -82,15 +83,26 @@ function reportHit(x,before,after,a,c,cost){
     destination:a.destination,scope:'within-current-scene'}};
   const unknown=stop=>({...out,status:'unmeasured',stop});
   if(!g.spend('inspected',h.seen.length+h.blocked.length+h.visits.length+1))return unknown('capacity');
-  const m=relocate(h.mark,after,g);
+  const look=relocate(h.mark,after,g);
+  let m=look;
+  if(look&&h.borrowed&&x.options.fresh){
+    const active=relocate(h.mark,before,g);
+    out.revision.revival={last:h.mark.at,new:look.to,current:active?.to??null};
+    if(!active||!coincide(active.to,h.mark.at))m=null;
+  }
   if(h.mode==='touch'&&x.options.inherit){
-    const item=inferRole(h,before,after,m,g,x.options.loose);
+    const item=inferRole(h,before,after,m,g,x.options.loose,
+      x.options.reason&&!x.options.suppressTransfer?row=>restoreQuestion(x,row,cost,x.remaining-1):undefined);
     out.revision.continuity=item;
+    if(item.proposal&&item.inference?.emphasis&&
+        (x.options.watch||x.options.cutRecall||x.options.cutAssembly&&item.inference?.answer?.way==='joined'))
+      return unknown('role-influence-withheld');
     if(item.proposal){
       const {site,focus}=item.proposal;
       const start=h.focus.at,prior=!!h.borrowed;
       h.from=start;
       h.observations++;
+      if(prior&&x.options.reason)h.confirmed=(h.confirmed??0)+1;
       h.borrowed=true;
       h.box=focus.box;
       h.focus=focus;

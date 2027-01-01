@@ -40,7 +40,7 @@ export function candidates(h,before,after,frame,g){
   g.held(groups.size+out.length);
   return out;
 }
-export function inferRole(h,before,after,marker,g,loose){
+export function inferRole(h,before,after,marker,g,loose,check){
   // A recurring marked location may be filled from another location.
   // Once the surround is lost, only a unique measured source justifies
   // proposing it in place of the original surround.
@@ -51,11 +51,18 @@ export function inferRole(h,before,after,marker,g,loose){
   const permission=loose||rule.matches>1;
   const row={before:{...rule},marked:!!band,options:offers.map(t=>[t.from,t.site,t.parts]),
     eligible:permission,alternative:'independent-substitution'};
+  if(check&&!permission&&!band&&offers.length===1){
+    const reply=check(row);
+    if(reply){
+      row.inference=reply;
+      if(reply.emphasis)row.eligible=true;
+    }
+  }
   if(band){
     rule.opportunities++;
     if(offers.length===1)rule.matches++;
     else rule.losses++;
-  }else if(permission&&offers.length===1&&g.spend('formed',1,1)){
+  }else if(row.eligible&&offers.length===1&&g.spend('formed',1,1)){
     row.proposal=offers[0];rule.uses++;
   }else row.suspended=offers.length!==1?'unresolved-identity':'insufficient-history';
   row.after={...rule};
