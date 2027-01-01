@@ -5,6 +5,7 @@ import {combine} from './constraint-inquiry.mjs';
 import {surfaceMeasures} from './reachable.mjs';
 import {key} from './surface-facts.mjs';
 import {inspectWindow} from './evidence-window.mjs';
+import {capabilities} from './capability-recall.mjs';
 import {realize} from './surface-program.mjs';
 
 function mark(x){
@@ -19,16 +20,22 @@ function mark(x){
 export function createInquiry({surface={},...settings}={}){
   record(surface,[],['disabled','passive','noSampling','pooled','depleted','unbound',
     'withoutForecast','noExchange','noContinuation','noSupport','single','noRight',
-    'watch','lateOnly','noReturn','continuous','parallel','noJoint','withhold']);
+    'watch','lateOnly','noReturn','continuous','parallel','noJoint','withhold','retain','forget','withoutUse','twice','rotate','distinct']);
   if(Object.values(surface).some(v=>typeof v!=='boolean')||surface.pooled&&surface.depleted)
     throw Error('Unknown mobility control');
   if(surface.disabled)return combine(settings);
   const controls=Object.freeze({...surface,direct:!!settings.direct});
-  return combine(settings,{
-    measure(v,...args){
-      surfaceMeasures.measure(v,...args);
+  const memory=controls.retain?capabilities(controls):undefined;
+  let current,applied;
+  const model=combine(settings,{
+    measure(v,menu,cost,lack){
+      surfaceMeasures.measure(v,menu,cost,lack);
       const x=v.available.get('mobility');
-      if(x?.report?.pool)mark(x);
+      current=x;
+      if(x?.report?.pool){
+        mark(x);
+        memory?.before(x,cost);
+      }
     },
     forecast(...args){
       const prediction=surfaceMeasures.forecast(...args);
@@ -40,6 +47,7 @@ export function createInquiry({surface={},...settings}={}){
         controls.watch?((v,r,c)=>inspectWindow(v,r,c,controls)):undefined);
       if(!t.stop&&x.report)mark(x);
       if(t.actual)t.outcome=key(t.actual);
+      memory?.after(x,ticket,t,cost);
       return t;
     },
     project(items,context){
@@ -47,6 +55,28 @@ export function createInquiry({surface={},...settings}={}){
       const r=realize(items,context,controls);
       if(controls.noRight)for(const p of r.offers)p.measureOnly=true;
       return r;
+    }
+  });
+  if(!memory)return model;
+  return Object.freeze({...model,
+    consider(input){
+      const response=model.consider(input);
+      applied=current?.focus;
+      return response;
+    },
+    receive(out){
+      const feedback=model.receive(out);
+      if(out.credit)memory.credit();
+      return feedback;
+    },
+    boundary(change){
+      model.boundary(change);
+      memory.boundary();
+      current=applied=undefined;
+    },
+    trace(){
+      const observation=model.trace();
+      return observation&&applied?{...observation,recall:structuredClone(applied)}:observation;
     }
   });
 }

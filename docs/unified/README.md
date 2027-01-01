@@ -21526,3 +21526,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U779b · Deux effets indépendants dans K
 
 [Résultats et correction de la lecture SS05](U779-resultats.md). K 8/40 et 64/270, quatre crédits de plus sur A et aucun changement de score dans B. La comparaison du trajet aide sur SS05. Sur SS07, protéger le jugement pendant une superposition garde le projet. Le témoin de relecture continue obtient aussi quatre niveaux.
+
+### U780a · Réutiliser une loi et éprouver l’affectation distincte
+
+[Protocole](U780-protocole.md). Deux questions séparées dans le même modèle. Le porteur qui a expliqué une observation conserve-t-il cette capacité après crédit ? La même origine a-t-elle été comptée plusieurs fois pour atteindre des marques distinctes ? Contrôles de mémoire dans une seule partie, sans apprentissage entre jeux.

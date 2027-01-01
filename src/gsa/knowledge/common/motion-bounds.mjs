@@ -9,6 +9,40 @@ export function destinations(x,task){
   return task.law.sample!=null?[task.law.sample]:task.law.members.map(i=>x.marks[i].site);
 }
 export const reaches=(s,sites)=>sites.every(i=>s.agents.includes(i));
+// Minimum possible worst individual expense under distinct occupancy.
+// For every subset of k goals, k different origins must be able to
+// reach at least one of them. The k-th cheapest such origin is a lower
+// bound. The maximum over all subsets is attained (Hall's condition).
+// Permanent support can be reused, so never sum the individual costs.
+export function distinctExpense(rows){
+  const n=rows.length,m=rows[0]?.length;
+  if(!n||m<n||m>8||rows.some(t=>t.length!==m))throw Error('Invalid allocation');
+  let witness;
+  for(let mask=1;mask<1<<n;mask++){
+    const selected=rows.flatMap((_,i)=>mask&(1<<i)?[i]:[]);
+    const values=Array.from({length:m},(_,i)=>Math.min(...selected.map(k=>rows[k][i])));
+    const distance=values.slice().sort((a,b)=>a-b)[selected.length-1];
+    if(!witness||distance>witness.distance)
+      witness={distance,selected,cheaper:values.flatMap((v,i)=>v<distance?[i]:[])};
+  }
+  return witness;
+}
+
+function shortage(g,s,end,ledger){
+  const n=end.sites.length,m=s.agents.length;
+  if(n<2||m<n||m>8||end.distance>s.crates.length)return;
+  // The query is bounded by the number of origins in the assertion.
+  const tariff=m*(5*g.count+n)+(1<<n)*m*(m+n);
+  if(!ledger.pay(tariff))return;
+  const distances=s.agents.map(p=>expenditure(g,s,[p]));
+  const rows=end.sites.map(t=>distances.map(d=>d.to(t)?.count??Infinity));
+  const {distance,selected,cheaper}=distinctExpense(rows);
+  ledger.stats.distinct={previous:end.distance,
+    counts:rows.map(r=>r.map(t=>Number.isFinite(t)?t:null)),selected,cheaper,
+    minimum:Number.isFinite(distance)?distance:null};
+  return distance;
+}
+
 export function examine(x,g,agenda,cost,ledger,settings){
   const s=x.state;
   if(!ledger.pay(10*g.count))return;
@@ -23,6 +57,11 @@ export function examine(x,g,agenda,cost,ledger,settings){
   if(!end||end.sites.length>s.agents.length)return;
   const alternative=requests.filter(t=>t!==end&&t.distance<=stock.available.length)
     .sort((a,b)=>a.distance-b.distance||a.routes[0].steps-b.routes[0].steps);
+  if(settings.distinct&&!settings.noSampling&&alternative.length){
+    const bound=shortage(g,s,end,ledger);
+    if(ledger.stats.cut)return;
+    if(bound!=null)end.distance=bound;
+  }
   const short=end.distance>s.crates.length;
   const active=!settings.noSampling&&short&&alternative.length?alternative[0]:end;
   const barriers=[...new Set(active.routes.flatMap(t=>t?.charges.length?[t.charges[0]]:[]))];
