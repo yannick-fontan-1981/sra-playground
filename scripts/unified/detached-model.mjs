@@ -64,10 +64,11 @@ const denied=['role-experiment','coexistence','learner','reading-order','field-r
 const digest=t=>createHash('sha256').update(t).digest('hex');
 const loaded=new Map();
 export async function detached(entry='model'){
-  assert(['model','inquiry','inherited','acquisition','episode','conditioned','mobile','reachable','incidence','constraint-inquiry','surface-inquiry','symbol-observations','expression-inquiry','term-inquiry'].includes(entry));
+  assert(['model','inquiry','inherited','acquisition','episode','conditioned','mobile','reachable','incidence','constraint-inquiry','surface-inquiry','symbol-observations','expression-inquiry','term-inquiry','free-inquiry'].includes(entry));
   if(loaded.has(entry))return loaded.get(entry);
   const privateGraph=entry==='model'?graphSuffix:'?'+entry+'-without-proposals';
-  const terms=entry==='term-inquiry';
+  const free=entry==='free-inquiry';
+  const terms=entry==='term-inquiry'||free;
   const expressions=terms||entry==='expression-inquiry';
   const terrain=entry==='surface-inquiry'||expressions;
   // Preserve measurement, transduction and physical hypotheses. No
@@ -116,6 +117,26 @@ export async function detached(entry='model'){
       assert(!['supplied','inspect-schedules','legacy-schedules'].some(s=>path===name(common,s)),path);
       assert(/^(?:gsa|logos-engine)\//.test(path)&&/\.(?:mjs|ts)$/.test(path),path);
       const source=readFileSync(fileURLToPath(url),'utf8').replaceAll('\r\n','\n');
+      if(free){
+        // Removed at linkage, before any opportunity to act. Retain the
+        // ordinary geometry of a transfer with an already available input.
+        let cut;
+        if(path===name(common,'prepared-input'))
+          cut="export function prepareInput(){throw Error('No supplied method')}";
+        if(path===name(common,'prescribed-effects'))
+          cut="export function prescribed(){throw Error('No supplied link')}";
+        if(path===name(common,'crossing-realization')){
+          const start=source.indexOf('        if(!destination.has(i)&&!destination.has(k))continue;');
+          const end=source.indexOf('      }\n    }\n  }\n  return best;',start);
+          assert(start>=0&&end>start&&source.slice(start,end).includes('preparation.walk.to'));
+          cut=source.slice(0,start)+"        throw Error('Missing binding');\n"+source.slice(end);
+          assert(!cut.includes('preparation.walk'));
+        }
+        if(cut){
+          records.set(path,{hash:digest(cut),from:digest(source),removed:'supplied-connection'});
+          return {format:'module',source:cut,shortCircuit:true};
+        }
+      }
       const protection=path===name(atlas,'protect-schedule');
       if(protection)assert(entry==='inherited','historical protection in strict control');
       const parts=protection?[[1,37],[39,41]]:fragments.get(path);
@@ -130,7 +151,7 @@ export async function detached(entry='model'){
     }
   });
   try{
-    const module=await import('../../src/gsa/knowledge/common/'+entry+'.mjs'+privateGraph);
+    const module=await import('../../src/gsa/knowledge/common/'+(free?'term-inquiry':entry)+'.mjs'+privateGraph);
     const createCommon=entry==='model'?module.createCommon:module.createInquiry;
     for(const path of fragments.keys())assert(records.has(path),path);
     const receipt=Object.fromEntries([...records].sort(([a],[b])=>a<b?-1:a>b?1:0));

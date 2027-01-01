@@ -3,6 +3,8 @@ import {indirect} from './secondary-motion.mjs';
 import {towards,exercised,marginal} from './activation.mjs';
 import {bridge} from './crossing-realization.mjs';
 import {prepareInput} from './prepared-input.mjs';
+import {generate} from './generated-effects.mjs';
+import {prescribed} from './prescribed-effects.mjs';
 import {maintain} from './access-cuts.mjs';
 import {regions} from './regional-access.mjs';
 import {geometry} from './surface-facts.mjs';
@@ -128,10 +130,13 @@ export function realize(items,ctx,settings){
     const prepared=other||!settings.afterOrdinary&&settings.services&&maintain(g,x,need,ctx,ledger,settings);
     const sequence=prepared||(settings.split&&regions(g,x,need,ctx,ledger,settings));
     const supply=sequence||settings.transport&&bridge(g,x,need,ctx,ledger,settings);
-    const entry=supply||settings.prepareInput&&prepareInput(g,x,need,ctx,ledger,settings);
+    const derived=!supply&&settings.methods&&generate(g,x,need,ctx,ledger,settings,
+      settings.givenLink?prescribed:null);
+    const entry=supply||derived||settings.prepareInput&&prepareInput(g,x,need,ctx,ledger,settings);
     const stage=entry||settings.activateCuts&&!stats.cut&&activate(g,x,need,items,ctx,settings,stats);
     const legs=stage||search(g,x,need,ctx,ledger,settings);
     if(legs)offer=checkRoute(g,x,legs,items,ctx,ledger,settings);
+    if(derived&&offer)offer.assembled=true;
     if(!legs&&!stats.cut&&need.further&&cost.budget.walks&&cost.budget.investigations){
       const {task,sites}=need.further;
       const request={task,sites,demand:{barriers:[]}};

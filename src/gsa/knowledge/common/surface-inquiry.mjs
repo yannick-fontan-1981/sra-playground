@@ -52,10 +52,13 @@ export function withEvidence({surface={},...settings}={},additional){
     'marginal','uncut','localGate','omitMarginal',
     'membership','withoutAlias','aliasOnly','keepClaimants','withoutRebinding',
     'noReclassification','singleControl','flatControl','concurrentControl',
+    'methods','givenLink','givenOrder','detachLink','hideStock','hideDoubt','hideRoles','hideTime',
+    'systematic','unprotected','cheapProof','reverseProviders','matchTypesOnly',
     'prepareInput','flatService','sumService','withoutInputLink','immediateOnly','retainInput','certainOnly','serialService','freeAssignment',
     'discriminate','unlinkContact','ignoreResources','broadContrast','openContrast','myopic','ignoreReduction','observeContrast']);
   if(Object.values(surface).some(v=>typeof v!=='boolean')||surface.pooled&&surface.depleted)
     throw Error('Unknown mobility control');
+  if(surface.methods&&surface.prepareInput)throw Error('Choose a single composition source');
   if(surface.disabled)return combine(settings,undefined,additional);
   const controls=Object.freeze({...surface,direct:!!settings.direct});
   const experience=controls.learnOrder?induction(controls):undefined;

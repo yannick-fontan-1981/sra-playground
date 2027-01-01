@@ -18,7 +18,7 @@ const same=(x,y)=>canonical(x)===canonical(y);
 const copy=x=>structuredClone(x);
 const screen=x=>JSON.stringify(x);
 const aspects=['perception','intention','projection','comparison','verification','revision','record'];
-const flags=['direct','reverseSensors','invert','repeat','reverseOptions'];
+const flags=['direct','reverseSensors','invert','repeat','reverseOptions','measureMethods','denyAssembly'];
 const policies=['protect','first','early','information','unlinked','uncued'];
 const withdrawals=['arrival','persistent-mark','associated-release','repeat-visible-content',
   'agreement-after-contact','all-places-occupied'];
@@ -98,6 +98,7 @@ export function decisionCycle(settings,project,capture,extensions){
   }
   function begin(input){
     const usage=Object.fromEntries(aspects.map(t=>[t,0]));
+    if(options.measureMethods)usage.methods=0;
     const timed=(key,fn)=>{
       const t=performance.now();
       try{return fn()}finally{usage[key]+=performance.now()-t}
@@ -127,7 +128,8 @@ export function decisionCycle(settings,project,capture,extensions){
     const requests=a.requests.map(r=>resolve(book,r)).filter(Boolean);
     const local=state.available.has('response');
     const built=timed(local?'generation':'projection',()=>(local?distinguish:project)(requests,{
-      menu:input.menu,remaining:input.remaining,cost,previous,memo:cache,policy:options.policy
+      menu:input.menu,remaining:input.remaining,cost,previous,memo:cache,policy:options.policy,
+      ...options.measureMethods&&{methods:f=>timed('methods',f)}
     },state));
     const {offers,attempts,refusals,eligible}=built;
     if(options.reverseOptions)offers.reverse();
@@ -154,7 +156,7 @@ export function decisionCycle(settings,project,capture,extensions){
         lack='measurement-limit';
       // Cost-matched experimental withdrawal after the normal projection,
       // comparison and forecast. Keep the recorded counterfactual choice.
-      if(!lack&&(selected.measureOnly||local&&(options.opportunity.noRight||
+      if(!lack&&(selected.measureOnly||selected.assembled&&options.denyAssembly||local&&(options.opportunity.noRight||
         options.opportunity.stopAfterObservation&&state.available.get('response').history)))
         lack='choice-right-withheld';
       if(lack)command=undefined;
