@@ -79,3 +79,7 @@ La prochaine bénéficiaire envisagée est la révision de liaisons d’un effet
 ## U866b · Classement des comparaisons et choix d’exemples
 
 [Apprentissage de la portée](../U866-resultats.md). Le classifieur agit sur les égalités qu’il observe au retour, en coopération avec la préparation d’une expérience. Le rapprochement est fourni. Les 560 épisodes comparés ne se réduisent pas aux 448 cas exposés de U863. La révision devient causale dans la sélection d’une représentation, 204 épisodes au seuil contre zéro sans réception utilisée. Le calcul direct à hypothèses égales donne toutefois le même choix pour moins de travail. N3 V1 en C, bénéfice distinct du classifieur général non démontré dans cette épreuve. Rétention et reconnaissance sans rapprochement fourni restent ouvertes.
+
+### Lier une distinction à sa lecture · U867
+
+[U867](../U867-resultats.md) retient un prérequis de lecture acquis par contraste. Le classifieur de comparaison de U866 est inchangé. L’enquête modifie une voie de lecture sur 141 des 224 demandes du troisième support et gagne 50 acquisitions complètes dans le régime compatible. L’élève a induit une relation ordinale, la correspondance des rôles lui a été fournie. V2 en C pour cette relation auxiliaire, pas de progression attribuée au seul classifieur. La sélection de la représentation sans alignement fourni reste à vérifier.

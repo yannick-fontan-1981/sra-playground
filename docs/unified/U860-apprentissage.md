@@ -51,3 +51,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 - [U866b — Préparer le choix entre ses propres méthodes](U866-resultats.md). N3 V1 en C, liaison fournie. Seize réponses tenues à part, 204/560 épisodes au seuil contre 118 en immédiat, 146 sans priorité, 232 en privilégiant la distinction des hypothèses. Interaction −8 à une lecture, +23 à quatre. Courbe, prix et contre-exemples vérifiés. Aucune mémoire native ni attribution au jury.
 
 - [U867a — Induire puis relire la condition de lisibilité d’une mesure](U867-protocole.md). Gel de quatre cohortes, deux ordres, un support hors formation, dix-huit conditions et des inversions, en C isolé. Correspondance des grandeurs fournie, liaisons à inférer. Douze tests de préparation et d’acquisition réussis.
+
+- [U867b — La condition apprise prépare les mesures après redémarrage](U867-resultats.md). En C, 65/224 contre 15 sur le support réservé à l’application. Formule commune produite par deux apprentissages redondants, 55 pertes sur portée inversée et 38 récupérations par suspension. V2 pour la condition dans cette famille, coût et limites documentés. Aucun changement du pilote.
