@@ -21626,3 +21626,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U789d · Le premier geste et la réussite ne dépendent pas des mêmes éléments
 
 [Résultat des dix comparaisons](U789-composantes.md). 3 170 gestes revérifiés. Deux parcours de 444 gestes gagnent, l'un changeant la commande 52, l'autre la 96. Les inférences seules, les récompenses par type d'action et les compteurs n'expliquent pas cinq niveaux de différence. Rechercher l'acquis dans la mémoire des autres groupes.
+
+### U789e · Enquête sur le contenu fonctionnel du souvenir
+
+[Neuf états avant le même choix](U789-roles.md). Éprouver la continuité des rôles, l'ancrage de la sortie, le mouvement, la distribution des autres objets et la mémoire des conditions. Tous les essais restent sur l'unique suite commune de développement.

@@ -31,6 +31,7 @@ const digest=t=>createHash('sha256').update(JSON.stringify(t)).digest('hex');
 const message=async()=>(await once(process,'message'))[0];
 process.send({ready:true});
 const {examples,handoff,contrast,motion}=await message();
+let globalCues;
 const control=contrast&&(await import('./continuation-cuts.mjs')).controls(contrast,policy);
 const fresh=()=>agent(configuration(policy),structuredClone(examples));
 let a=fresh(),revision=0,reading,owed,board;
@@ -56,6 +57,13 @@ if(motion){
   received=receiveMotion(a,motion);
 }
 function cut(which){
+  if(which?.mode==='state'){
+    assert(!owed&&handoff&&!handoff.allow&&!handoff.values.length&&!motion&&!contrast);
+    const {describeCarry,carry}=globalCues;
+    const before=describeCarry(a,digest);
+    a=carry(a,fresh,which);
+    return {before,after:describeCarry(a,digest)};
+  }
   assert(!owed);
   if(which==='retain')return;
   if(which==='dropFrame'){a.frame=undefined;return}
@@ -136,12 +144,13 @@ for(;;){
     break;
   }
   if(m.type==='enter'){
-    cut(m.intervention);
+    if(m.intervention?.mode==='state')globalCues??=await import('./matched-state.mjs');
+    const examined=cut(m.intervention);
     if(m.clock!==undefined){assert(Number.isSafeInteger(m.clock)&&m.clock>=0);revision=m.clock}
     const change=control?.enter(a,fresh);
     a.boundary();
     reading=await observe(m.board);
-    reply={entered:true,...change&&{cut:change}};
+    reply={entered:true,...change&&{cut:change},...examined&&{examined}};
   }else if(m.type==='decision')reply=await decide(m.left);
   else{
     assert.equal(m.type,'return');assert(owed);

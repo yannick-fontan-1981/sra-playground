@@ -32,7 +32,7 @@ export async function delegated(examples,values,budgets,start,advance,allow,moti
   const handoff={allow,values},agent=prefix?.agent??await isolate(examples,handoff,undefined,motion);
   const offset=start.levelsCompleted,steps=[],notes=[];
   const counters=prefix?.complete?0:offset;
-  let current=start,limit=budgets[0],enter=true,stats;
+  let current=start,limit=budgets[0],enter=true,stats,examined;
   try{
     while(current.state!=='WIN'&&limit>0){
       if(enter){
@@ -40,7 +40,9 @@ export async function delegated(examples,values,budgets,start,advance,allow,moti
         const board=publicBoard(current,counters,true);
         const intervention=first?prefix.intervention:'retain';
         const change=first&&!prefix.complete?{clock:0}:{};
-        assert((await agent.send({type:'enter',intervention,board,...change})).entered);
+        const started=await agent.send({type:'enter',intervention,board,...change});
+        assert(started.entered);
+        if(started.examined){assert(first&&!examined);examined=started.examined}
         enter=false;
       }
       const decision=await agent.send({type:'decision',left:limit});
@@ -65,7 +67,7 @@ export async function delegated(examples,values,budgets,start,advance,allow,moti
   }finally{agent.close()}
   return {authority:'historical',won:current.levelsCompleted-offset,steps,notes,stats,
     questions:digest(notes.map(t=>t.question)),decisions:digest(notes),
-    memoryDigest:digest(examples),donors:examples.length,input:digest(values),allow};
+    memoryDigest:digest(examples),donors:examples.length,input:digest(values),allow,...examined&&{examined}};
 }
 export async function examine(arm,code){
   assert(Object.hasOwn(experiments,arm));
