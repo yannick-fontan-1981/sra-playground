@@ -21680,3 +21680,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U799 · Apprendre quand un remplaçant suffit](U799-continuite.md) prolonge U798 en C construit. Un redémarrage, trois explications concurrentes, un retrait qui inverse la première décision à calcul égal, puis une enquête plus coûteuse sous deux lois. 12 parcours et 44 commandes rejoués. Le bénéfice sur des situations distinctes reste à mesurer après gel.
 
 [U800a · Protocole avant tirage](U800-protocole.md) gèle le test de U799 sur trois acquisitions successives et une quatrième famille sans source. Deux ordres et quatre conventions, 640 bases et 128 contre-épreuves corrélées. Une réussite exige les deux présentations. Aucun résultat à ce stade, aucune entrée native.
+
+[U800b · Conditions temporelles apprises et réutilisées](U800-resultats.md). En C symbolique, 105/160 au lieu de 70 sur la famille tenue à part, 378/640 au lieu de 262 sur l’ensemble. Chaque gain disparaît avec le retrait à calcul égal. 14 gains et cinq pertes lors des 128 inversions indécelables. 931 244 commandes rejouées. L'enquête ne gagne rien de plus. Aucun changement de score natif ou de pilote.

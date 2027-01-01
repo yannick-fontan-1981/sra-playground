@@ -90,3 +90,9 @@ Les comparaisons partent du premier niveau. Les témoins H et R restent des aute
 | Sans autorité de classement | 8 | 294 | — | — | — |
 | Pilote intact H | 8 | 279 | 32 | A4 | A1 |
 | Coexistence R | 8 | 277 | 69 | A4 | A2 |
+
+## Du porteur individuel à la fonction disponible
+
+**Vers le parent.** [U798](../U798-intervalles.md) distingue deux durées dans les gestes de cette version. Un remplacement au 140 conserve la fonction pour le 147. Le manque au 279 et le retour au 280 précèdent l'usage au 283. La continuité obligatoire pour toute utilisation serait trop forte. Le titulaire initial et la fonction sont donc deux objets d’hypothèse distincts.
+
+**Vers le descendant.** [U799](../U799-continuite.md) et [U800](../U800-resultats.md) fournissent aux descendants synthétiques cette distinction comme vocabulaire initial. Ils apprennent eux-mêmes quand conserver le même titulaire, le remplacer ou attendre sa réapparition. Sur la quatrième famille, la base 0/h.121 exige la conservation et change le premier geste. Les hypothèses apprises proviennent exclusivement de C. Une inversion non signalée entraîne cinq pertes sur 128. Le retour de cet apprentissage en prise de décision sur DIM6 reste à vérifier avec la seule histoire locale.

@@ -62,6 +62,8 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 
 [Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.
 
+[U798 à U800, durée et substitution](../U800-resultats.md). Les trajectoires de DIM6, SS02 et SS07 distinguent présence, continuité et identité. La relation est éprouvée séparément en C, sans expérience native transmise. Sur la famille exclue de l’apprentissage, 35 gains sur 160 bases. Sur les 128 inversions de loi, cinq pertes. Aucun nouveau jeu natif attribué.
+
 | Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |
 |---|---|---:|---|---:|---|---|---|---|---|
 | [AMZE](../U769-attribution.md#amze) | [H U722b](../evidence/U722b-intact.json.gz) | 6 | H | 34 | — | cours conditionnel | Dépendance sur source, parent à tester | Réemploi à tester | Vérifier la validité du prochain pas et la ressource à préserver, y compris quand le plus court trajet la consomme |
