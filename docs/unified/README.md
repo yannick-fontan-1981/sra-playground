@@ -21530,3 +21530,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U780a · Réutiliser une loi et éprouver l’affectation distincte
 
 [Protocole](U780-protocole.md). Deux questions séparées dans le même modèle. Le porteur qui a expliqué une observation conserve-t-il cette capacité après crédit ? La même origine a-t-elle été comptée plusieurs fois pour atteindre des marques distinctes ? Contrôles de mémoire dans une seule partie, sans apprentissage entre jeux.
+
+### U780b · Transmettre une loi de déplacement
+
+[Résultats et coûts](U780-resultats.md) · [Fiche SS05](distillation/SS05.md). K 8/40 et 68/270 après 520 essais et 19 283 gestes. Quatre crédits de plus en réutilisant la loi liée au participant. Retirer le droit de l'appliquer supprime ces quatre crédits. La contrainte de multiplicité change le choix sur SS07 sans nouveau crédit. Aucun gain externe.
