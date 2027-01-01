@@ -90,6 +90,8 @@ export function episode(spec,view,factory,options,{remaining=budget}={}){
       if(f?.partial)assert(costs[i].spent.probes>0);
     }
     return {d:p.command?.d,before:t?.kind,first:t?.tested?.at(-1)?.length,
+      ...t?.conjecture&&{hypothesis:t.conjecture,need:t.goal,at:t.holder,
+        possible:t.open,charge:costs[i].spent,installed:!!t.trace},
       planned:p.project?.constraint,pre:f?.change,partial:f?.partial,inverse:f?.inverse,
       latency:f?.window,timing:a?.timing,status:a?.status,revision:a?.revision,end:a?.stop,lack:p.lack};
   });

@@ -84,7 +84,8 @@ function observe(x,scene,t,cost,menu,options,beforeScene){
 export function createInquiry({terms={},responseWindow,...settings}={}){
   if(responseWindow!==undefined)trialWindow(responseWindow);
   record(terms,[],['disabled','noRight','literal','rigid','noInverse','noLearning',
-    'noDiscovery','forget','cacheOnly','firstBinding','rebuild','discardCheck','oneHop','noConverse']);
+    'noDiscovery','forget','cacheOnly','firstBinding','rebuild','discardCheck','oneHop','noConverse',
+    'deficits','firstDeficit','anySource','observeDeficit','rebuildQuestion']);
   if(Object.values(terms).some(t=>typeof t!=='boolean'))throw Error('Invalid term study');
   if(terms.disabled)return withControls(settings);
   const options=Object.freeze({...terms});

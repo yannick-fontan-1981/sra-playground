@@ -1,5 +1,6 @@
 // Resolve a need by revising the consequence or its premises, depending
 // on which support is controlled. Candidate operations come from the menu.
+import {missingEvidence} from './term-deficits.mjs';
 import {allowance,projectTerms} from './term-relations.mjs';
 import {equal,reading,sites,position,orders,advance,controls,closure} from './term-effects.mjs';
 
@@ -72,12 +73,19 @@ function ground(r,bill,state,options){
       if(!choice||!options.firstBinding&&fee<price){choice={...row,changes,edits:fee};price=fee}
     }
     state.witness=fixed&&choice?{target:choice.target,trace:choice.trace,reversible:choice.reversible}:undefined;
-    const need=choice?.changes??unknown;
+    let conjecture;
+    if(fixed&&!choice&&options.deficits){
+      conjecture=missingEvidence({request:r,values,domains,all,unknown,bill,options,
+        excluded:state.excluded,investigated:state.investigated},state);
+      if(bill.used.cut)return;
+    }
+    const desired=options.observeDeficit?undefined:conjecture?.question?.sites;
+    const need=choice?.changes??desired??unknown;
     if(!need.length)return {lack:'unchanged-equation',tested};
     const active=need.includes(at);
     if(active&&!spaces.has(at)&&!reach(at,values,width))return;
     return {tested,all,at,kind,width,values,move,edit,spaces,unknown,choice,need,active,
-      wanted:choice&&term(choice.target,at)};
+      conjecture,wanted:choice&&term(choice.target,at)};
   }
   return {lack:'no-compatible-equation',tested};
 }
@@ -127,6 +135,7 @@ export function proposeTerms(requests,{cost,menu,remaining},options,current){
     return {offers,attempts,lack:bill.used.cut??data?.lack??'unreadable-terms'};
   }
   const {choice,need,all,at,active,kind,width,unknown}=data;
+  if(data.conjecture)evidence.conjecture=data.conjecture;
   const routes=active?changes(data,options):movements(data,state.orders[0],x.axes[0],bill);
   Object.assign(evidence,{width,inherited:state.inherited,evidence:state.evidence,
     holder:at,carriers:all,goal:need,open:unknown,coverage:state.orders.length,

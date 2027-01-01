@@ -21752,3 +21752,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U820a** · [Délai et refus](U820-protocole.md). Comparer l'apprentissage des réponses au premier et au second geste, le réessai systématique et les retraits sur les seules structures exposées. Conditions expérimentales hors défaut.
 
 **U820b** · [Deux instants et une décision](U820-resultats.md). Sur C exposé, 140/160 contre 138 au réessai et 133 à la fenêtre locale. Les 376 prévisions supplémentaires par rapport à une règle commune donnent 302 bonnes réponses supplémentaires mais ne changent aucune commande. Les vingt cas restants épuisent leur budget de mesures.
+
+**U821a et U822a** · [De la possibilité au besoin de mesure](U821-protocole.md). Geler la reconstruction d'une correspondance encore inaccessible, le choix d'un support à éprouver et les retraits. U821 sur C déjà exposé. U822 sur les quarante seuls départs autorisés, sans mémoire entre jeux.
