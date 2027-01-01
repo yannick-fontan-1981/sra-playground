@@ -21442,3 +21442,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U769b · Attribuer les victoires de H avant remontée
 
 [Résultats et 40 fiches](U769-attribution.md) · [Registre](distillation/registre.md). Les 40 témoins retrouvent U722b geste pour geste. Sur les 67 paires fixées avant essai, 39 retraits font perdre des niveaux sur 31 jeux, 22 conservent la victoire et six n'éliminent pas la nomination tardive. Le raisonnement relatif change le score de huit jeux sur onze. L'exploration préserve un niveau sur LS19 mais coûte 18 gestes sur LS20. Ce sont des dépendances de H, sans conclusion de transfert. Les retraits ne sont pas cumulables. 18 368 commandes rejouées en développement A+B. Aucun accès supplémentaire ni activation.
+
+### U770a · Distinguer une valeur de sa relation à une référence
+
+[Essai passif](U770-observation.md). Depuis la régularité par classes, construire une correspondance conditionnelle avec deux échelles, éprouver le retrait de chaque origine et réutiliser la convention en mémoire locale après crédit. Onze conditions sur les gestes fixes de H. Les commandes sont inaccessibles pendant l’induction et le retour est masqué pendant la prédiction. Le calcul direct conserve les mêmes hypothèses. Aucun choix ni crédit revendiqué, aucun changement du pilote.
