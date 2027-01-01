@@ -21538,3 +21538,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U781a · Répartir les obligations en conservant leurs effets
 
 [Protocole et contrôles](U781-protocole.md). L'estimation des moyens disponibles devient propre au porteur et à sa région. Les effets de chaque action restent communs. Vérifier si la prise en compte des réalisations antérieures change le trajet, le coût et les crédits.
+
+### U781b · Conservation du résultat d'autrui
+
+[Preuves et limites](U781-resultats.md). K 8/40 et 70/270. À partir du geste 217 de SS07, un programme de 15 puis 48 gestes est contrôlé sur la trajectoire effective. Sans maintien du premier résultat, le second porteur défait le travail du précédent. Deux crédits supplémentaires sur le cas de développement, aucune autre variation de score contre U780.

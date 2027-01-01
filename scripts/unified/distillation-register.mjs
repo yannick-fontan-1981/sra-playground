@@ -67,8 +67,8 @@ const historicalCards={
     down:'Six crédits dans K, dont quatre dépendent de la lecture de la loi antérieure',
     method:'Effet collectif selon la distance',next:'Préserver la portée valide en cas de nouvelle géométrie'},
   SS07:{page:'SS07.md#ss07',up:'Disponibilité régionale confirmée sur trajectoires',
-    down:'Quatre crédits reconstruits, dont deux après lecture différée',method:'Mouvement relatif et renouvellement',
-    next:'Retirer les liaisons de rôle et de renouvellement'}
+    down:'Six crédits reconstruits dont deux après décomposition régionale',method:'Mouvement relatif et renouvellement',
+    next:'Contrôler le maintien d’un accès pendant un passage conjoint'}
 };
 export function rows(){
   const history=versions.map(readVersion);
@@ -133,6 +133,7 @@ export function render(records){
     '[U778, choix depuis la pénurie](../U778-resultats.md). K progresse de 52 à 60 niveaux. Les huit victoires de K4 gardent leurs parcours. SS02, SS04, SS07, SS08 et SS09 progressent sans être terminés par K.','',
     '[U779, lecture et comparaison](../U779-resultats.md). K 8/40, 64/270. Deux crédits de plus sur SS05 et deux sur SS07. Les huit jeux terminés conservent les mêmes trajectoires.','',
     '[U780, conservation des rôles](../U780-resultats.md). K 8/40 et 68/270. [SS05](SS05.md) atteint six crédits. SS07 change son choix et conserve quatre crédits. Les succès complets de K gardent leur trajectoire.','',
+    '[U781, engagements partagés](../U781-resultats.md). K 8/40 et 70/270. Deux niveaux de plus sur SS07. Le maintien du résultat déjà produit est testé par retrait.','',
     '[Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.','',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];

@@ -30,6 +30,8 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 
 [U780, conservation des rôles](../U780-resultats.md). K 8/40 et 68/270. [SS05](SS05.md) atteint six crédits. SS07 change son choix et conserve quatre crédits. Les succès complets de K gardent leur trajectoire.
 
+[U781, engagements partagés](../U781-resultats.md). K 8/40 et 70/270. Deux niveaux de plus sur SS07. Le maintien du résultat déjà produit est testé par retrait.
+
 [Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.
 
 | Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |
@@ -111,8 +113,8 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 | [SS05](SS05.md#ss05) | [F U761c](../evidence/U761c-relay.json.gz) | 8 | 0 K + 8 H | 379 | H | Effet collectif selon la distance | Portée de déplacement testée contre oubli et contrôle local | Six crédits dans K, dont quatre dépendent de la lecture de la loi antérieure | Préserver la portée valide en cas de nouvelle géométrie |
 | [SS06](../U769-attribution.md#ss06) | [H U722b](../evidence/U722b-intact.json.gz) | 8 | H | 346 | — | mouvement relatif | Dépendance sur source, parent à tester | Réemploi à tester | Chercher si la fonction exige le même porteur ou seulement une position relative préservée |
 | SS06 | [F U761c](../evidence/U761c-relay.json.gz) | 8 | 0 K + 8 H | 346 | H | Attribution à instruire | Absence de preuve | Absence de preuve | Identifier la compétence décisive de H |
-| [SS07](SS07.md#ss07) | [H U722b](../evidence/U722b-intact.json.gz) | 8 | H | 569 | — | Mouvement relatif et renouvellement | Disponibilité régionale confirmée sur trajectoires | Quatre crédits reconstruits, dont deux après lecture différée | Retirer les liaisons de rôle et de renouvellement |
-| [SS07](SS07.md#ss07) | [F U761c](../evidence/U761c-relay.json.gz) | 8 | 0 K + 8 H | 569 | H | Mouvement relatif et renouvellement | Disponibilité régionale confirmée sur trajectoires | Quatre crédits reconstruits, dont deux après lecture différée | Retirer les liaisons de rôle et de renouvellement |
+| [SS07](SS07.md#ss07) | [H U722b](../evidence/U722b-intact.json.gz) | 8 | H | 569 | — | Mouvement relatif et renouvellement | Disponibilité régionale confirmée sur trajectoires | Six crédits reconstruits dont deux après décomposition régionale | Contrôler le maintien d’un accès pendant un passage conjoint |
+| [SS07](SS07.md#ss07) | [F U761c](../evidence/U761c-relay.json.gz) | 8 | 0 K + 8 H | 569 | H | Mouvement relatif et renouvellement | Disponibilité régionale confirmée sur trajectoires | Six crédits reconstruits dont deux après décomposition régionale | Contrôler le maintien d’un accès pendant un passage conjoint |
 | [SS08](../U769-attribution.md#ss08) | [H U722b](../evidence/U722b-intact.json.gz) | 8 | H | 279 | — | mouvement relatif | Dépendance sur source, parent à tester | Réemploi à tester | Chercher si la fonction exige le même porteur ou seulement une position relative préservée |
 | SS08 | [F U761c](../evidence/U761c-relay.json.gz) | 8 | 0 K + 8 H | 279 | H | Attribution à instruire | Absence de preuve | Absence de preuve | Identifier la compétence décisive de H |
 | [SS09](../U769-attribution.md#ss09) | [H U722b](../evidence/U722b-intact.json.gz) | 8 | H | 393 | — | mouvement relatif, sonde de déplacement | Dépendance sur source, parent à tester | Réemploi à tester | Chercher si la fonction exige le même porteur ou seulement une position relative préservée |
