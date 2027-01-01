@@ -21566,3 +21566,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U784b · Un neuvième jeu pour le décideur commun
 
 [Résultats sur 800 parcours](U784-resultats.md) · [Distillation de SS07](distillation/SS07.md). K passe à 9/40 et 78/270. La mémoire du matériau et la réalisation d'un moyen interagissent sur SS07. La tarification de la comparaison du terrain contribue au résultat et suffit à deux niveaux sur SS08. Aucune perte face à U783 dans K. Développement, sans nouvelle victoire du pilote historique ni preuve indépendante.
+
+### U785a · Mesurer la reprise effective
+
+[Protocole avant les parcours](U785-protocole.md). Une abstention peut désormais suivre des crédits et des gestes engagés par K. Comparer les deux versions aux références H et F, préfixe et budget contrôlés, sans transmission de savoir ni reprise du départ.
