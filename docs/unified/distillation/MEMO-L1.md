@@ -35,3 +35,7 @@ Le programme efficace est conservé à `573fd5672b3d8a342704c226d60fe62b88ef8079
 L’expérience T fait disparaître une apparence et déplace un autre élément. Le lecteur apprend une condition reliant les changements au choix d’une adresse. Le programme donne le sens opérationnel de l’acceptation et du rejet du lien. Après redémarrage sur mouvement relatif avec indice masqué, T atteint 16/16 dans l’orientation compatible, contre 8 si la règle est limitée à la substitution. Il tombe à 0/16 dans l’orientation adverse, contre 8 sous restriction. T a été formé séparément. Il n’entre pas dans le cumul XY. Ni sa nécessité pour celui-ci, ni le transfert de l’intégralité de la séquence native de porteurs ne sont établis.
 
 [U845b](../U845-resultats.md) vérifie les commandes après redémarrage sur des analogues synthétiques. Aucun exemple natif de cette fiche n’alimente la formation. La persistance de la spécialité native reste ouverte.
+
+### Validité en situation
+
+[U846b](../U846-resultats.md) · Le contrôle des parties mobiles et des refus spatiaux n’apporte aucune preuve supplémentaire pour un porteur substitué. Le maintien des commandes natives et les deux continuations synthétiques contradictoires sont revérifiés. Le test du nouveau porteur reste risqué.
