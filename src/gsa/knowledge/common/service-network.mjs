@@ -147,7 +147,8 @@ export function plan(board,horizon,terms,meter,options={},rejected=[]){
         if(!tester(terms,properties,options)||rejected.includes(signature(properties)))continue;
         const ops=route(n,move.id);
         if(options.visit){
-          options.visit({ops,properties,at:n.state},options.edge?key(n):undefined);
+          if(options.visit({ops,properties,at:n.state},options.edge?key(n):undefined)===true)
+            return {terminal,merged,splits,cut,saturated:true};
           continue;
         }
         if(revision){
@@ -214,10 +215,38 @@ function reassess(options,receipts,terms,board,store,meter,budget,rejected){
   return {policy,revision,recovery,applied:!options.shadow};
 }
 
+// Validate the projected rejection branch from the actual live state.
+// Recompute each effect, including the holder set and the exact release.
+// If any premise is absent, allow a fresh search with the remaining cost.
+export function validateFollow(board,{follow,canReset,left,state,span,rejected},meter){
+  if(!follow?.ops?.length||follow.ops.length+Number(follow.restart)>left)return;
+  if(follow.restart){
+    if(!canReset)return;
+    state=board.start;
+    span=observe(null,holds(board,state));
+  }
+  for(const [i,k]of follow.ops.entries()){
+    if(!meter.pay('edges'))return;
+    const op=board.operations[k];
+    if(!op||!enabled(state,op))return;
+    const next=run(state,op);
+    if(op.read){
+      if(i!==follow.ops.length-1||!has(next,board.goal))return;
+      const properties=describe(span);
+      const signal=signature(properties);
+      meter.used.tests+=predicates.length;
+      if(!properties.available||follow.signal!==signal||rejected.includes(signal))return;
+      return {ops:[...follow.ops],properties,at:state,restart:follow.restart};
+    }
+    state=next;
+    span=observe(span,holds(board,state));
+  }
+}
+
 // Enumerate the cheapest accessible path for each history summary
 // on both roots. Removal of either right happens only after this scan.
 function seekRecourse({store,options,board,state,span,prefix,left,receipts,rejected,
-  meter,canReset,request}){
+  meter,canReset,request,prepared}){
   const {recourse}=options;
   const scope=recourse.reuse===false?'reset':recourse.reuse==='only'?'local':'both';
   const mode=recourse.simple?'simple':recourse.open?'explore':'ordinary';
@@ -231,6 +260,20 @@ function seekRecourse({store,options,board,state,span,prefix,left,receipts,rejec
   meter.used.tests+=revision.work.terms;
   meter.used.comparisons+=siblings.length;
   if(!meter.book(revision.work.examined)||revision.cut)return {stop:'capacity'};
+  if(prepared){
+    const proposal=validateFollow(board,{follow:prepared,canReset,left,state,span,rejected},meter);
+    if(proposal){
+      const {restart,properties}=proposal;
+      const compatible=testWindow(terms,properties);
+      const score=support(revision,properties);
+      meter.used.tests+=terms.length+revision.siblings.reduce((n,h)=>n+h.length,0);
+      const backed=!!score.priority;
+      const old=revision.active&&compatible;
+      const forecast={source:compatible,backed,tentative:!old,
+        predicted:!!(old||backed||!revision.active&&properties.available),rivals:[]};
+      return {proposal,restart,forecast,analysis:{revision,validated:true}};
+    }
+  }
   const offers=[],scans=[];
   const rules=revision.siblings;
   const price=condition.length+rules.reduce((n,r)=>n+r.length,0);
@@ -288,7 +331,9 @@ export function undertake(view,store,options={}){
         throw Error('Continuation rights must agree with the preview');
       const scan=(visit,edge)=>plan(board,budget,['available'],meter,
         {visit,edge,representation:'full',direct:options.direct});
+      if(options.economy&&options.preview!=='defer')throw Error('Unproved shortcut for policy');
       const preview=evaluate({scan,meter,limit:budget,reset:view.reset&&!options.noRestart,
+        economy:!!options.economy,
         primary:clause(terms),siblings:store.relatives(board.structure).map(clause),encode:signature});
       const chosen=preview.options?.[options.preview];
       if(preview.ready&&!chosen)throw Error('Unknown comparison policy');
@@ -305,7 +350,9 @@ export function undertake(view,store,options={}){
     }
     if(restart&&options.recourse){
       const result=seekRecourse({store,options,board,state,span:accumulated,prefix,left,
-        receipts,rejected,meter,canReset:view.reset&&!options.noRestart,request});
+        receipts,rejected,meter,canReset:view.reset&&!options.noRestart,request,
+        prepared:options.continueProof&&receipts.length===1?
+          proposals[0].preview?.options?.[options.preview]?.follow:undefined});
       const {proposal,forecast,analysis}=result;
       proposals.push({budget:left-Number(!!result.restart),restart:!!result.restart,terms,
         learned:request.learned,scope:board.structure,keys:board.keys,

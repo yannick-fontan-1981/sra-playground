@@ -49,18 +49,45 @@ function grade(first,second){
     cheapest:[1]
   }};
 }
-export function evaluate({scan,meter,limit,reset,primary,siblings,encode}){
+// A first route endorsed by every possible reading attains the upper
+// bound of the protected, two-attempt objective. No rejected branch has
+// to be computed unless that common prediction is later contradicted.
+function shortcut(mode,candidate,measured,count){
+  return {ready:true,shortcut:mode,measured,count,options:{defer:{candidate}}};
+}
+export function evaluate({scan,meter,limit,reset,primary,siblings,encode,economy=false}){
   const frontier=createRecourseGraph();
   const classes=new Map(),offers=[];
+  const rules=[primary,...siblings];
+  let unanimous;
   const measured=scan((candidate,node)=>{
     const k=encode(candidate.properties);
-    if(!classes.has(k))classes.set(k,candidate);
+    if(!classes.has(k)){
+      classes.set(k,candidate);
+      if(economy&&rules.every(t=>{
+        meter.used.tests+=t.length;
+        return testTerms(t,candidate.properties)===true;
+      })){
+        unanimous=candidate;
+        return true;
+      }
+    }
     frontier.add(node,k,candidate.ops.at(-1));
     offers.push({candidate,node,k});
   },frontier.edge);
+  if(unanimous&&!measured.cut)return shortcut('unanimous',unanimous,measured,null);
   if(measured.cut||measured.reason||!offers.length)return {measured,ready:false};
   const matrix=columns(classes,primary,siblings,meter);
   if(!meter.book(classes.size)||!meter.book(matrix.count))return {measured,ready:false};
+  if(economy){
+    const possible=Array.from({length:matrix.count},(_,i)=>[...matrix.rows.values()].some(row=>row[i]));
+    meter.used.comparisons+=possible.length*classes.size;
+    for(const [id,candidate]of classes){
+      const row=matrix.rows.get(id);
+      meter.used.comparisons+=possible.length;
+      if(possible.every((v,i)=>!v||row[i]))return shortcut('attainable',candidate,measured,matrix.count);
+    }
+  }
   const {complete,table,expanded,arcs}=frontier.distances(meter);
   if(!complete)return {measured,ready:false};
   const options={},alternatives=new Map();
