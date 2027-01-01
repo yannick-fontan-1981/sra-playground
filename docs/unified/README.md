@@ -21830,3 +21830,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U840a — Valeur d’un calcul supplémentaire](U840-protocole.md). M5 sans R, projection des conditions simultanées avant simulation, face à la disponibilité d’une seule prémisse, au calcul complet et au même contrôle privé du droit de suspension. Même population que U837.
 
 - [U841a — Quand changer de question](U841-protocole.md). Croisement prospectif local M × R sur G3, comparaison à la convention fixe et à la lecture directe. Vérifier le coût et le risque de prendre des commandes pour un indicateur ou une réapparition pour une continuité. Cohortes inchangées.
+
+- [U839b — Transformer l’effet en moyen](U839-resultats.md). G3 sans R, trois premiers crédits de développement sur LS19, LS20 et MEMO, 15/40, 115/270, 4 025 gestes. Aucun gain du seuil d’antécédents sur la règle permissive. [U840b — Anticiper une composition inutile](U840-resultats.md). M seul, 15/40, 112/270 comme U837, 39,7 % de préparation en moins et 0,24 % de transitions totales en moins. Les deux études restent distinctes.

@@ -48,3 +48,7 @@ Le [mandat M1–M9](GSA-metaconnaissance-affinites-intellectuelles.md) précise 
 ### U838b · Deux observations locales
 
 [Matrice des 20 départs](U838-matrice.md). Relecture rétrospective de 40 commandes inchangées. Cinq prévisions utilisent une mesure antérieure, trois concordent, deux échouent. Un interdit fondé sur la matière aurait écarté un déplacement observé. [M seul](U837-resultats.md) conserve 112 niveaux. Aucun bénéfice du couplage n’est encore établi.
+
+## Reprise d’un effet et suite
+
+[U839b, premier réemploi G3](U839-resultats.md) mesure trois premiers crédits sur vingt départs jusque-là sans possibilité d’action. Les trois fiches partielles y distinguent les retraits et les vérifications encore ouvertes. [U841a](U841-protocole.md) isole la contribution de la production de questions et de leur résolution.

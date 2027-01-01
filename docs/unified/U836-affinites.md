@@ -49,3 +49,7 @@ Une mémoire exécutable ne reçoit pas les verdicts privés de l'examinateur. E
 ### U838b · Deux observations locales
 
 [Matrice des 20 départs](U838-matrice.md). Relecture rétrospective de 40 commandes inchangées. Cinq prévisions utilisent une mesure antérieure, trois concordent, deux échouent. Un interdit fondé sur la matière aurait écarté un déplacement observé. [M seul](U837-resultats.md) conserve 112 niveaux. Aucun bénéfice du couplage n’est encore établi.
+
+## Suspension et articulation avec les attentes
+
+[U840b](U840-resultats.md) contrôle M5 indépendamment de R et du réemploi G3. Onze suspensions utiles au calcul. Se contenter d’une seule prémisse peut coûter trois crédits liés. [U841a](U841-protocole.md) reprend la composition sur des besoins formés en situation en présence ou en l’absence des attentes nouvelles.
