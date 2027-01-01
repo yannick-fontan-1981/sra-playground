@@ -10,10 +10,12 @@ export function steering(project){
 }
 
 export function accept(e,rule){
-  if(!['single','near','independent','joint','guarded','late'].includes(rule))
+  if(!['single','near','independent','joint','guarded','immediate','either','late'].includes(rule))
     throw new TypeError('Unknown steering rule');
   const allow=rule==='late'||rule==='single'&&e.solo===true||
     rule==='near'&&e.solo===true&&e.immediate||
+    rule==='immediate'&&e.immediate||
+    rule==='either'&&(e.solo===true||e.immediate)||
     rule==='independent'&&e.independent===true||
     rule==='joint'&&e.independent===true&&e.immediate;
   return {...e,defer:e.contingent&&!allow};

@@ -21734,3 +21734,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole.md#reprise-intégrale-u814a3). Une enquête sans cible liée signale désormais explicitement cette absence au registre. La collecte interrompue reste exclue.
 
 **U814b** · [Composer et corriger une correspondance](U814-resultats.md) · [TR87 dans les deux sens](distillation/TR87.md). K10 atteint 15/40 et 109/270 sur A+B, +1 jeu et +6 niveaux sans perte face à K9i. 680 départs, 61 391 commandes, 41 tests. TR87 en 149, trois niveaux sans composition, quatre sans transmission, cinq sans reprise et six avec cache seul. Gain limité au développement.
+
+**U815a** · [Responsabilité du modèle quand une information est immédiatement disponible](U815-protocole.md). Gel de cinq règles prospectives sur A+B. Appariement des auteurs et de leurs parcours avec F11. Dix tests du relais et du banc passés. Aucune nouvelle ouverture.

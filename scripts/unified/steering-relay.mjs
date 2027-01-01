@@ -17,7 +17,8 @@ export const settings={arms,prefix:'U806b',clock:'restart',policy:plan.model,
   pledge:'no-transfer',authority:'one-initial-assessment-then-latch-on-first-decline'};
 // The caller fixes the isolated version before any opening. The
 // reference remains closed until the post-replay checks in rescue.
-export function steeringTrial(menu,policy,archivePath){
+export function steeringTrial(menu,policy,archivePath,entry='surface-inquiry'){
+  assert(['surface-inquiry','term-inquiry'].includes(entry));
   let archive;
   return async function execute(arm,code){
     assert(menu.includes(arm));
@@ -25,7 +26,7 @@ export function steeringTrial(menu,policy,archivePath){
       acquire:snapshot,
       enter:project=>accept(steering(project),arm),
       module:async()=>{
-        const {createCommon,receipt}=await detached('surface-inquiry');
+        const {createCommon,receipt}=await detached(entry);
         return {receipt,createCommon:()=>createCommon(policy)};
       },
       resume:(...args)=>delegated(...args,false),
