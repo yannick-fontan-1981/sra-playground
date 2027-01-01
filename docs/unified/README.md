@@ -21778,3 +21778,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U827a** · [Priorité aux explications capables d'améliorer le choix](U827-protocole.md). Élimination par prix et qualité de preuve après corroboration. Huit bras sur C exposé, aucun nouveau droit.
 
 **U826c** · [Correction des unités de mesure](U826-resultats.md). Les 3 561 retours avec image portent 3 569 prévisions visuelles, 3 535 confirmées, 27 contredites et 7 non mesurables. Contrôle par geste et par prévision. Archive et score inchangés.
+
+**U827b** · [Prix et justification](U827-resultats.md). Les deux bornes conservent les 4 732 gestes communs et passent de 163 à 181 couples sur 200. Un témoin sans préférence pour la réversibilité en obtient 197. Les 16 gains propres à ce témoin viennent des relations convergentes. C exposé uniquement.
