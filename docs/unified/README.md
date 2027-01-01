@@ -21786,3 +21786,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U829a** · [Rôle de la réciprocité](U829-protocole.md). Séparer le choix d'une expérience du choix d'un objectif atteignable, avec et sans élimination par coût. Dix bras en C exposé.
 
 **U829b** · [Question, objectif et commande](U829-resultats.md). En C exposé, enlever la préférence de réciprocité pendant l'enquête seule donne 197/200 au lieu de 181, pendant le choix de cible seul 181. Travail des possibilités apparié, 176 contre 163. Une régression sous borne et délai, direct équivalent et réessai simple parfois supérieur. 7 920 épisodes revérifiés, 3 200 relevés d'objectifs, aucun résultat natif supplémentaire.
+
+**U830** · [Premiers niveaux réellement manqués](U830-ouvertures.md). Rejeu des 1 377 gestes de dix parcours de développement. Deux pertes avec épuisement des recherches de chemin, trois avec épuisement des arêtes. Deux réponses opposées à la même hypothèse de participation. Attribution à éprouver avant toute conclusion.
