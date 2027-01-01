@@ -60,9 +60,9 @@ function cut(which){
   if(which?.mode==='state'){
     assert(!owed&&handoff&&!handoff.allow&&!handoff.values.length&&!motion&&!contrast);
     const {describeCarry,carry}=globalCues;
-    const before=describeCarry(a,digest);
+    const before=describeCarry(a,digest,which);
     a=carry(a,fresh,which);
-    return {before,after:describeCarry(a,digest)};
+    return {before,after:describeCarry(a,digest,which)};
   }
   assert(!owed);
   if(which==='retain')return;

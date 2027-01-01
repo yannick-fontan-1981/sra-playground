@@ -21632,3 +21632,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [Neuf états avant le même choix](U789-roles.md). Éprouver la continuité des rôles, l'ancrage de la sortie, le mouvement, la distribution des autres objets et la mémoire des conditions. Tous les essais restent sur l'unique suite commune de développement.
 
 [U789f, greffe de la continuité](U789-roles.md). SS02, 8/8 par placement conditionnel, 3/8 par sortie et mouvement, 3/8 après effacement des conditions. Neuf essais, 2 726 gestes. [Registre](distillation/registre.md) actualisé. H a refait les calculs. La transmission issue de K reste à établir.
+
+[U789g, conditions du placement](U789-conditions.md). Gel du croisement passage × transformation × sol antérieur, sur la reprise concordante seule. Le contrôle d’absence précède toute interprétation.
