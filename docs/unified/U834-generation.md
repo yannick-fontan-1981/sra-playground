@@ -25,3 +25,6 @@ La nouvelle directive complète les mandats précédents. Les versions reçues s
 - G8. Sur A+B, comparer le modèle libre et la relève à H et F12. Mesurer le véritable auteur, les pertes, l’usage du temps et le solde au changement de main.
 
 Les 40 départs de développement restent seuls autorisés. Aucun tirage de confirmation, aucune nouvelle transformation native ni examen de D. Les 900 formes, U447z, le pilote par défaut et le site sont inchangés. Une récupération après une rupture de A n’est pas une victoire hors développement.
+## Remises
+
+- [G0, première matrice et journal des 40 ouvertures](U834-matrice.md). Les 20 silences de B sont traités séparément. Relecture contrôlée de 3 695 consultations et de 20 premières images natives, sans nouvelle action. Quatre tests sur les diagnostics et la conservation des budgets. Empreinte du journal `aff8c38284417ce4cf0a4e7124d24902d812bc6162ae3f60b29f6779f1f4adba`. Les coûts internes de génération restent à instrumenter avant d’attribuer un bénéfice à leur réduction.

@@ -21804,3 +21804,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - U833a2. Corriger trois libellés pour respecter les minuscules du lanceur. U833a s’est arrêté avant le premier départ. Paramètres et source du moteur identiques, sept contrôles ciblés vérifiés.
 
 - [U834a, mandat G0–G8 et reprises](U834-generation.md). Distinguer le moyen produit, le raisonnement qui le rend accessible et l’apprentissage de la recherche. Ouvrir en parallèle les 20 silences B sur les seules données de développement et conserver la campagne U833.
+
+- [U834b, G0 — Première matrice des 20 silences de B](U834-matrice.md). 3 695 décisions K10 lues, les 20 premiers écrans silencieux rechargés à empreinte identique. Les 20 s’arrêtent avant la publication d’une relation, sans coupure de calcul déclarée. Quatre tests ciblés, journal en lecture seule.
