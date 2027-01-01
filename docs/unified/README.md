@@ -21668,3 +21668,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U795a, induire une priorité de recherche](U795-protocole.md). Distinguer coupure suivie de réussite, anticipation, classement permanent et mémoire de disposition. Quatorze bras en développement sur A+B, sans changement du pilote.
 
 [U795b, même parcours et moindre recherche](U795-resultats.md). Quatorze bras, 38 024 gestes vérifiés. K reste à 10/40 et 84/270. La priorité admise au 98ᵉ geste de SS02 économise 37 620 développements face à l’observation seule. Le classement fixe l’emporte en développements. [Verdicts des deux sens](distillation/SS02.md).
+
+[U796a, première décision du relais](U796-protocole.md). Tester si une occasion de mesure immédiate sur un trajet sans autre mobile projeté autorise K à rester responsable. Cinq bras depuis le premier geste, avec H compté séparément.
