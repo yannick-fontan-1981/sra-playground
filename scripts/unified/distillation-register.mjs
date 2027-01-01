@@ -335,6 +335,7 @@ export function render(records){
     '[U832](../U832-resultats.md). Le modèle garde les 15 succès de [K10](K10.md). Le bras élargi K10e modifie une réussite, [SS03](SS03.md#u832). Les 14 autres renvoient aux trajectoires antérieures. Aucune promotion.', '',
     '[U833](../U833-resultats.md). Les 15 jeux terminés de [K10](K10.md) conservent leur trajectoire, avec leurs deux verdicts. Sur SS10, trois crédits de développement supplémentaires. Le spécialiste de [SS07](SS07.md) reste disponible et le retrait du placement du moyen lui coûte un niveau dans K avec ou sans préparation de l’entrée.', '',
     '[U835](../U835-resultats.md). Les 15 parcours complets de K10 sont inchangés, comme leurs deux verdicts de distillation. La mesure locale après une première lecture vide change six suivis sur les vingt cas concernés sans aucun crédit. Aucun nouveau descendant acquis.', '',
+    '[U837](../U837-resultats.md). M autonome, 15 fins identiques à K10. Pour le seul succès dont le contrôle impatient change le trajet, on retrouve exactement [SS03 de K10e](SS03.md#u832). Les pertes de SS05 et SS07 sous retrait sont documentées, sans effacer les compétences antérieures. Sur SS10, trois crédits partiels, aucun apprentissage inter-épisodes ni nouvelle convention établie.', '',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];
   for(const t of records){

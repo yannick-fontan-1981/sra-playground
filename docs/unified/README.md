@@ -21818,3 +21818,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U837a — Préconditions, liaison et ordre](U837-protocole.md). Gel indépendant M sur 40 départs, 17 bras. Garder le contre-exemple des quatre crédits évincés sans protection, payer la génération et examiner le premier choix utile.
 
 - [U838a — Référentiels, conventions et intentions](U838-coherences.md). [Mandat R1–R12](GSA-referentiels-coherence-conventions-intentions.md) rattaché à [G0–G8](U834-generation.md) et [M1–M9](U836-affinites.md). M poursuit son expérience sans R. Les 20 ouvertures G3 servent d’abord à une enquête passive.
+
+- [U837b — Composer sans raccordement ni ordre fournis](U837-resultats.md). 680 parcours et 64 636 commandes. Sur A+B, M seul conserve 15/40 et 112/270 en 3 877 gestes. Une précondition construite rétablit le trajet de SS10. La jointure exacte à plat et le direct l’égalent. Sans garde, cinq pertes sur trois jeux. Les deux sens de distillation restent suivis au [registre](distillation/registre.md).

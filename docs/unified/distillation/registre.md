@@ -96,6 +96,8 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 
 [U835](../U835-resultats.md). Les 15 parcours complets de K10 sont inchangés, comme leurs deux verdicts de distillation. La mesure locale après une première lecture vide change six suivis sur les vingt cas concernés sans aucun crédit. Aucun nouveau descendant acquis.
 
+[U837](../U837-resultats.md). M autonome, 15 fins identiques à K10. Pour le seul succès dont le contrôle impatient change le trajet, on retrouve exactement [SS03 de K10e](SS03.md#u832). Les pertes de SS05 et SS07 sous retrait sont documentées, sans effacer les compétences antérieures. Sur SS10, trois crédits partiels, aucun apprentissage inter-épisodes ni nouvelle convention établie.
+
 | Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |
 |---|---|---:|---|---:|---|---|---|---|---|
 | [AMZE](../U769-attribution.md#amze) | [H U722b](../evidence/U722b-intact.json.gz) | 6 | H | 34 | — | cours conditionnel | Dépendance sur source, parent à tester | Réemploi à tester | Vérifier la validité du prochain pas et la ressource à préserver, y compris quand le plus court trajet la consomme |

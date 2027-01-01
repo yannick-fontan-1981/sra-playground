@@ -41,3 +41,7 @@ Une mémoire exécutable ne reçoit pas les verdicts privés de l'examinateur. E
 ### U838a · Les attentes avant le choix
 
 [Mandat R1–R12](GSA-referentiels-coherence-conventions-intentions.md) et [carte d’intégration](U838-coherences.md). R formule une question réfutable, M recherche les moyens, G encadre le coût et K conserve la décision. [U837](U837-protocole.md) demeure le témoin autonome de M sans R.
+
+### U837b · Composition sans enchaînement fourni
+
+[Mesure et retraits](U837-resultats.md). Sur 40 départs, M compose un trajet décisif pour le premier des trois crédits de SS10. Il conserve 15 jeux et 112 niveaux en 3 877 gestes. Même parcours avec une jointure exacte à plat. Le déclenchement excessif coûte un niveau, le retrait de la protection en coûte cinq. L’étape suivante porte sur le prix d’un calcul inutile, la première relation encore inconnue et les questions de G3. Aucun résultat de R n’entre dans cette comparaison.
