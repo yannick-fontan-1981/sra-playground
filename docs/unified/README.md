@@ -21702,3 +21702,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U807a · Mobilité et responsabilité](U807-protocole.md). Six règles de cession de la décision, même K7 et même recours. Comparaison à F9 et à H à partir des 40 ouvertures de développement.
 
 [U808a · Découvrir une cause de déplacement et la réemployer](U808-protocole.md). Comparaison de la reconnaissance, de la préparation et de la réutilisation d’une fermeture après diagnostic sur SS03 exposé. 23 bras dans K, sans changer le relais en cours.
+
+**U809a** · [Transmettre un effet à distance](U809-protocole.md). Gel en C de 96 bases sur quatre familles pour éprouver les constructions de U808 hors du diagnostic de SS03. Neuf calculs, deux vues et trois conditions par base. Cinq tests passés. Aucune extension des données natives.
