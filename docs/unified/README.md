@@ -21940,3 +21940,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U867b — La condition apprise prépare les mesures après redémarrage](U867-resultats.md). En C, 65/224 contre 15 sur le support réservé à l’application. Formule commune produite par deux apprentissages redondants, 55 pertes sur portée inversée et 38 récupérations par suspension. V2 pour la condition dans cette famille, coût et limites documentés. Aucun changement du pilote.
 
 - [U868a — Reconstruire une affectation par essais successifs](U868-protocole.md). Deux hypothèses explicites dérivées de l’examen de H, retour commun sur la préparation de mesure. Gel de 40 départs × 5 conditions et quatre départs × 21 témoins, tarification des sondes contrôlée séparément. Aucun essai réservé.
+
+- [U868b — 21/40 et 153/270 pour K instruit](U868-resultats.md), [fiche MIND](distillation/MIND.md). Six crédits de développement ajoutés, les 39 autres trajectoires restent identiques. 25 272 gestes rejoués. Une expérience préparée et une seconde lecture regroupée suffisent chacune sous conditions. H absent des décisions, pas de gain aveugle.
