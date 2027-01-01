@@ -11,9 +11,10 @@ export const code='7cf2292f65c80db1b02213e38a8455b18abc522f';
 const count=(a,f)=>a.filter(f).length;
 const group=(a,f)=>Object.fromEntries(Object.entries(Object.groupBy(a,f)).map(([k,t])=>[k,t.length]));
 const dist=a=>a.length?[.5,.95,1].map(p=>a.toSorted((x,y)=>x-y)[Math.ceil(p*a.length)-1]):[];
-export function verify(item,h){
+export const verify=(item,h)=>verifySource(item,h,code);
+function verifySource(item,h,revision){
   const {source,origin,result:r}=item;
-  assert.equal(source,code);
+  assert.equal(source,revision);
   assert.equal(item.seal,digest(r));
   assert.deepEqual(origin,openCode(r.code));
   assert(Object.values(r.tests).every(Boolean));
@@ -78,15 +79,16 @@ export function describe(rows){
       workerCPU:sum(rows,t=>t.cpuUs)/1000,memory:Math.max(...rows.map(t=>t.peakKiB))},
     peak:Math.max(...games.map(t=>t.data.peak)),cuts:sum(events,t=>t.cuts??0)};
 }
-export function examine({index,items}){
+export const examine=batch=>examineShadow(batch,code);
+export function examineShadow({index,items},revision){
   const h=read('docs/unified/evidence/U722b-intact.json.gz');
-  assert.equal(index.source,code);assert.equal(items.length,registry.length);
+  assert.equal(index.source,revision);assert.equal(items.length,registry.length);
   assert.deepEqual(index.arms,['watch']);
   assert.equal(new Set(items.map(t=>t.result.linkage)).size,1);
   for(const [i,t]of items.entries()){
     assert.equal(index.receipts[i],t.seal);
     assert.deepEqual(t.origin,registry[i]);
-    verify(t,h);
+    verifySource(t,h,revision);
   }
   return Object.fromEntries(['A','B','combined'].map(k=>[k,describe(items.filter(t=>k==='combined'||t.origin.population===k))]));
 }
