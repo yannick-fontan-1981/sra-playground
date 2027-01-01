@@ -2,6 +2,20 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  succession:{
+    need:'bind-action-to-an-ordered-correspondence',roles:['position','sign','command','progress'],
+    indices:{clues:['ordered-sites','active-border'],against:'changed-alphabet'},
+    choices:['ordered'],
+    prediction:{predict:'moving-boundary',rival:'no-progress'},
+    exceptions:['conflicting-binding','missing-indicator'],parent:'conditional-effect'
+  },
+  synchrony:{
+    need:'meet-several-ordered-demands',roles:['position','source','completion','overlap'],
+    indices:{clues:['finite-alphabet','discrete-control'],against:'independent-interfaces'},
+    choices:['common'],
+    prediction:{predict:'joint-progress-or-interruption',rival:'independent-progress'},
+    exceptions:['unexplained-rollback','lost-completion'],parent:'synchronization'
+  },
   projection:{
     need:'satisfy-shared-totals',roles:['site','quantity','alternative','contribution'],
     indices:{clues:['crossed-tallies','shared-contribution'],against:'inconsistent-totals'},
