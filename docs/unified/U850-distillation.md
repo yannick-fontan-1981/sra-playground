@@ -43,3 +43,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 - [U854b — Retour sous condition et maintien](U854-resultats.md). En 23 148 gestes nativement vérifiés, K instruit atteint 16 jeux et 126 niveaux contre 15 et 119, aucune perte. Une nouvelle complémentarité de +1 sur LS20 L2 par rapport à U853. Aucune preuve hors développement.
 
 - [U855b — Substitution et mouvement secondaire](U855-resultats.md). Cours explicite, 26 089 gestes rejoués. K instruit 16/40 et 129/270 contre 15/40 et 119/270, sans perte. LS20 5/7 et trois nouvelles fiches. Premier écart puis deux niveaux supplémentaires après U854b. Aucun gain indépendant.
+
+- [U856b — Trajets et obligations dans le temps](U856-resultats.md) · [LS20 niveau 6](distillation/LS20-L6.md). 28 797 gestes rejoués. K instruit à 16/40, 130/270 et 4 379 gestes, contre 15/40, 119/270 et 4 087 pour le témoin. Une progression par rapport à U855b sur LS20, interaction +1, aucune perte. Mobilisation locale, aucun nouveau transfert indépendant.
