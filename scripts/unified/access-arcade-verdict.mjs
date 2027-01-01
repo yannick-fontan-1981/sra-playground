@@ -29,7 +29,7 @@ const plus=(target,val)=>{
   return target;
 };
 
-export function verified(entry,task,duplicate){
+export function verified(entry,task,duplicate,physics={exact,apparatus}){
   const {first,events,steps,result,stopped,initial,hash,times}=entry;
   const {spec,index,family,law,view}=task;
   assert.deepEqual([entry.index,entry.family,entry.law,entry.view],[index,family,law,view]);
@@ -39,9 +39,9 @@ export function verified(entry,task,duplicate){
   assert.equal(steps.length+Number(stopped==='abstain'),events.length);
   assert.equal(events.length,times.length);
   assert.equal(events.length,duplicate.times.length);
-  const independent=exact(spec);
+  const independent=physics.exact(spec);
   assert.deepEqual(result,independent.check(steps));
-  const w=apparatus(spec),amounts=empty();
+  const w=physics.apparatus(spec),amounts=empty();
   assert.equal(first,sha(w.observation()));
   for(const [j,e]of events.entries()){
     assert.equal(e.view,sha(w.observation()));

@@ -56,9 +56,10 @@ export const arms={
 };
 export const armNames=Object.keys(arms);
 
-export async function run(spec,worker){
+const ordinary={apparatus,exact};
+export async function run(spec,worker,physics=ordinary){
   const {next}=worker;
-  const s=apparatus(spec),steps=[],events=[],times=[];
+  const s=physics.apparatus(spec),steps=[],events=[],times=[];
   const cold=await next('begin');
   let state=s.observation(),stopped;
   const first=sha(state);
@@ -78,17 +79,17 @@ export async function run(spec,worker){
   }
   const end=await next('end');
   const result=s.report();
-  assert.deepEqual(result,exact(spec).check(steps));
+  assert.deepEqual(result,physics.exact(spec).check(steps));
   const hash=sha({first,events,steps,result,stopped,initial:cold.stamp});
   return {first,events,steps,result,stopped,hash,initial:cold.stamp,load:cold.ms,times,end};
 }
-async function repeat(name,series,old,policies){
+async function repeat(name,series,old,policies,physics){
   const worker=await launch();
   try{
     assert.equal(await worker.next('bind',policies[name]),sha(policies[name]));
     const rows=[];
     for(const [j,{spec,index,family,law,view}]of series.entries()){
-      const row=await run(spec,worker);
+      const row=await run(spec,worker,physics);
       if(old){
         assert.equal(row.hash,old.rows[j].hash);
         rows.push({hash:row.hash,load:row.load,times:row.times,end:row.end});
@@ -97,16 +98,16 @@ async function repeat(name,series,old,policies){
     return {start:worker.open,rows};
   }finally{await worker.stop()}
 }
-export async function study(bases,names=armNames,workers=3,policies=arms){
-  const series=tasks(bases);
+export async function study(bases,names=armNames,workers=3,policies=arms,physics=ordinary){
+  const series=(physics.tasks??tasks)(bases);
   const runs={},start=performance.now();
   const queue=names.slice();
   await Promise.all(Array.from({length:workers},async()=>{
     for(;;){
       const name=queue.shift();
       if(!name)return;
-      const first=await repeat(name,series,null,policies);
-      const replay=await repeat(name,series,first,policies);
+      const first=await repeat(name,series,null,policies,physics);
+      const replay=await repeat(name,series,first,policies,physics);
       assert.deepEqual(first.start.receipt,replay.start.receipt);
       runs[name]={...first,replay};
       const rows=first.rows;

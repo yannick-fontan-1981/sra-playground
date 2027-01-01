@@ -21332,3 +21332,7 @@ La vérification du format de sélection refuse les majuscules avant tout dépar
 ### U757b · Un sens de passage conjecturé puis vérifié
 
 [480 parcours et 5 210 gestes sur A+B](U757-destination.md). K seul 5/40 et 36/270 en 453 gestes, +1 niveau sur CAVA exposé et aucune perte. Le modèle prévoit deux positions dès le geste 40, construit la liaison inverse au 42, change le geste 43, vérifie le retour au 44 et finit le niveau au 51. Position seule et sens observé seul restent à 3/6 contre 4/6. Direct à parité. Aucune qualification externe.
+
+### U758a · Contrôle de la réciprocité sur des géométries inédites en C
+
+[Préenregistrement](U758-protocole.md). 40 géométries, 4 lois sous la même image, 2 présentations, 8 conditions. Critère principal, réussite des deux présentations. Graphe identique à U757a, analyse séparée des échecs d'identification, désaccords et coûts. Aucun accès natif supplémentaire.

@@ -30,7 +30,7 @@ export function center(s,p){
   return twist([s.x+p[0]*8,s.y+p[1]*8],s.motion);
 }
 
-function frame(s,a){
+export function frame(s,a){
   const [voidInk,base,cue,player,exit,lhs,rhs,accent,trim]=s.inks;
   const arr=Array.from({length:64},()=>Array(64).fill(voidInk));
   const live=neighbors(s,a.at).filter(p=>allowed(s,a,p));

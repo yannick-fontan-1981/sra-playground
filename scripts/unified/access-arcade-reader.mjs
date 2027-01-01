@@ -35,6 +35,8 @@ const ops={
     assert.deepEqual(choice?.command,proof.command);
     const primary=proof.requests.find(t=>t.rel==='contact');
     const reading=primary?.information,entry=reading?.priorAvailability;
+    const remote=proof.forecasts.find(t=>t.parallel)?.parallel;
+    const project=proof.project;
     before={
       command:choice?.command??null,lack:proof.lack??null,branches:proof.cost.branches,
       newAccess:proof.project?.access?.status??null,attempts:proof.attempts.length,
@@ -44,6 +46,7 @@ const ops={
       withheld:entry?.considered.filter(t=>!t.available.length).length??0,
       named:proof.eligible,possible:proof.candidates.length,choice:proof.decision.chosen??null,
       multi:new Set(proof.candidates.map(t=>sha(t.first))).size>1,
+      ...remote&&{remote},...project?.positions&&{travel:{routes:project.redirects,commands:project.legs,landings:project.positions}},
       forecast:sha(proof.forecasts),view:sha(observation),prior:sha(clean(proof))};
     ready=false;
     if(!choice){
@@ -70,6 +73,7 @@ const ops={
     const c=r.cost;
     assert(c.branches<=32);
     const result={measured:sha(clean(r)),movement:o?.status??null,
+      ...o?.parallel&&{landing:o.parallel},...o?.at!=null&&options.access.distributed&&{reached:o.at},
       seen:o?.access??null,recovered:o?.continuity??null,stop:o?.stop??null,
       spent:c.spent,cuts:c.cuts,branches:c.branches,ms};
     before=null;
