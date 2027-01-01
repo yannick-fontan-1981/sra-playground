@@ -21672,3 +21672,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U796a, première décision du relais](U796-protocole.md). Tester si une occasion de mesure immédiate sur un trajet sans autre mobile projeté autorise K à rester responsable. Cinq bras depuis le premier geste, avec H compté séparément.
 
 [U797, les prévisions des dix jeux terminés par K](U797-bilan.md). [Accès par jeu et niveau](distillation/parcours.md). 1 921 gestes, 1 844 accords locaux, neuf démentis et 68 crédits sans image. La remise à jour de la fiche FT09, la relecture des appuis et les quatre conséquences non prévues de SS07 restent distinctes de l’attribution causale. U796 en parallèle.
+
+[U798, exiger une fonction, un contact ou une identité](U798-intervalles.md). Le même calcul reconnaît le changement en cours de service au geste 140 de DIM6, l’interruption autorisée au 279, l’activation transitoire de SS02 et la lecture masquée de SS07. Examen sur preuves, aucun droit d’action. Contrôle préalable au transfert en C.
