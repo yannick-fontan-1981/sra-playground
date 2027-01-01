@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import {digest} from './harness.mjs';
-import {rescue} from './rescue.mjs';
+import {observationSeal,rescue} from './rescue.mjs';
 import {runAdmissions} from './open-batches.mjs';
 import {isolate,publicBoard} from './handover-probe.mjs';
 import {creditEvidence,createAssociations} from '../../src/gsa/knowledge/common/role-evidence.mjs';
@@ -49,7 +49,8 @@ export async function delegated(examples,values,budgets,start,advance,allow){
       current=await advance(q);
       const board=publicBoard(current,offset,false);
       assert((await agent.send({type:'return',request:q,board})).observed);
-      steps.push({level:before.level-offset,action:q.type==='action'?q.actionId:q.type,...q.data&&{point:q.data}});
+      steps.push({level:before.level-offset,action:q.type==='action'?q.actionId:q.type,
+        ...q.data&&{point:q.data},after:observationSeal(board,offset)});
       limit--;
       if(current.levelsCompleted>before.levelsCompleted){
         enter=true;limit=budgets[current.levelsCompleted-offset]??0;

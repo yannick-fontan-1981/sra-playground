@@ -17,3 +17,14 @@ Distinguer l'auteur du premier geste, les crédits de chacun, la première diver
 ```sh
 node scripts/unified/realization-relay.mjs ../u-lab/U785-live model,prior 4
 ```
+
+## Correction du reçu public
+
+Au premier passage, la vérification se bloque quand un préfixe existe et qu'il n'a encore donné aucun crédit. Dans le cas d'une reprise expérimentale, chaque commande et son retour sont vérifiés par le rejeu, mais le reçu temporaire du délégué omettait l'empreinte comparée au retour de l'hôte. La comparaison exigeait cette empreinte uniquement avant le premier crédit. L'assertion empêchait la validation de l'archive. Les résultats partiels, dont 3/8 sur SS02 et 6/8 sur SS04 dans les deux bras, ne sont pas cumulés avec la nouvelle série.
+
+U785r conserve cette égalité stricte et étend la comparaison aux reprises tardives. Le compteur relatif du délégué est ramené au compteur public pour former cette empreinte, hors pilote et après le retour. Les mêmes commandes, droits et plafonds restent imposés. Seules les deux conditions comparées du gel de référence restent en mémoire de l'examinateur après le premier rejeu, pour limiter son coût. Une nouvelle série complète est lancée dans un autre répertoire. Quatre contrôles ciblés passent.
+
+```sh
+node --test tests/unified/common-receiving-seal.test.mjs tests/unified/common-constraint-relay.test.mjs
+node scripts/unified/realization-relay.mjs ../u-lab/U785-repeat model,prior 4
+```

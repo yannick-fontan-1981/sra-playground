@@ -17,7 +17,7 @@ export const settings={pairs,clock:'restart',authority:'latch-on-first-decline',
 
 let references;
 function reference(code,arm){
-  references??=read(live).items;
+  references??=read(live).items.filter(t=>arms.includes(t.arm));
   const item=references.find(t=>t.arm===arm&&t.origin.code===code);
   assert.equal(item.seal,digest(item.result));
   return item.result;

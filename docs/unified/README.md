@@ -21570,3 +21570,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U785a · Mesurer la reprise effective
 
 [Protocole avant les parcours](U785-protocole.md). Une abstention peut désormais suivre des crédits et des gestes engagés par K. Comparer les deux versions aux références H et F, préfixe et budget contrôlés, sans transmission de savoir ni reprise du départ.
+
+### U785r · Conserver le reçu avant le premier crédit
+
+[Correction de mesure](U785-protocole.md#correction-du-reçu-public). Le délégué omettait l'empreinte d'observation comparée par le contrôleur en cas de reprise avant tout crédit. Le contrôle s'arrête alors à juste titre. Nouveau gel du banc, mêmes politiques et budgets, conservation du contrôle d'égalité. Les régressions déjà constatées sur SS02 et SS04 restent au bilan.

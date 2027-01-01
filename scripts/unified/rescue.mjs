@@ -18,6 +18,16 @@ import {detached} from './detached-model.mjs';
 
 const visible=({frame,level,levelsCompleted,state,availableActionIds})=>
   ({frame,level,levelsCompleted,state,availableActionIds});
+// A delegate's clock starts at one. Rebase only public counters when
+// comparing the observation actually delivered to its process.
+export function observationSeal(board,offset=0){
+  assert(Number.isSafeInteger(offset)&&offset>=0);
+  const view=visible(board);
+  assert(view.level>=1&&view.levelsCompleted>=0);
+  view.level+=offset;
+  view.levelsCompleted+=offset;
+  return digest(view);
+}
 const encode=x=>JSON.parse(JSON.stringify(x));
 const ordinary=c=>({type:'action',actionId:c.d,...c.p&&{data:{x:c.p[0],y:c.p[1]}}});
 const decode=q=>({d:q.actionId,...q.data&&{p:[q.data.x,q.data.y]}});
@@ -213,7 +223,7 @@ export async function rescue(code,transfer){
       assert.equal(t.action,u.action);
       assert.deepEqual(t.point,u.point);
       assert.equal(t.level+hand.won,u.level);
-      if(!hand.won)assert.equal(t.after,u.after);
+      if(!hand.won||transfer&&n)assert.equal(t.after,u.after);
     }
     delete history.steps;
   }
