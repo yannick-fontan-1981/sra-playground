@@ -18,7 +18,7 @@ export const versions=[
 ];
 const particular={
   FT09:{up:'Loi relative et limite du témoin sans voisin',down:'Réemploi local et transfert partiel en C',
-    method:'Apprendre une relation puis combiner les effets',next:'Éprouver des lois concurrentes après impasse',page:'FT09.md'},
+    method:'Apprendre une relation puis combiner les effets',next:'Départager deux fins réalisables',page:'FT09.md'},
   AMZE:{up:'Restriction confirmée sur source',down:'Reconstruction et contraste avec ZIPP',
     method:'Arrivée et effet du départ',next:'Retarder la disparition de la trace',page:'AMZE.md'},
   CAVA:{up:'Portée locale et retour sous hypothèse',down:'Source et C avec perte en sens unique',
@@ -119,6 +119,7 @@ export function render(records){
     '[Contrastes de U773](../U773-resultats.md). En C, la conservation ajoute trois réussites nettes au témoin court. Prévoir un effet vide en donne deux de plus au modèle complet. Aucune de ces unités ne compte comme un jeu natif.','',
     '[Construction différée U774](../U774-resultats.md). K4 retrouve sur FT09 le parcours du témoin K4t. Sur A+B la construction différée seule ne change aucune commande.','',
     '[Contrôle U775 sur C inédit](../U775-resultats.md). La construction différée passe de 44 à 64 couples sur 240, sans perte. Le contact seul et le retrait du signe montrent des gains et des pertes.','',
+    '[Réouverture U776](../U776-resultats.md). Sur les deux archives C de développement, 11 et 14 gains sans perte. Les lois jumelles des gains étaient inabordables. Le pilote isolé réinstrumenté reproduit K4 en natif.','',
     '[Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.','',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];

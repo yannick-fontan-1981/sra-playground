@@ -20,6 +20,8 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 
 [Contrôle U775 sur C inédit](../U775-resultats.md). La construction différée passe de 44 à 64 couples sur 240, sans perte. Le contact seul et le retrait du signe montrent des gains et des pertes.
 
+[Réouverture U776](../U776-resultats.md). Sur les deux archives C de développement, 11 et 14 gains sans perte. Les lois jumelles des gains étaient inabordables. Le pilote isolé réinstrumenté reproduit K4 en natif.
+
 [Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.
 
 | Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |
@@ -56,10 +58,10 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 | FITE | [F U761c](../evidence/U761c-relay.json.gz) | 6 | 0 K + 6 H | 49 | H | Attribution à instruire | Absence de preuve | Absence de preuve | Identifier la compétence décisive de H |
 | [FT09](../U769-attribution.md#ft09) | [H U722b](../evidence/U722b-intact.json.gz) | 6 | H | 75 | — | contraintes de correspondance à isoler | Hypothèse, secours à distinguer | Réemploi à tester | Dissocier une valeur absolue d’une relation à un exemple et isoler le secours |
 | [FT09](FT09.md) | [F U761c](../evidence/U761c-relay.json.gz) | 6 | 0 K + 6 H | 75 | H | Attribution à isoler | Absence de preuve | Absence de preuve | Isoler le mécanisme de F |
-| [FT09](FT09.md) | [K3 U771b](../evidence/U771b-native.json.gz) | 6 | K3 | 75 | — | Apprendre une relation puis combiner les effets | Loi relative et limite du témoin sans voisin | Réemploi local et transfert partiel en C | Éprouver des lois concurrentes après impasse |
-| [FT09](FT09.md) | [F3 U771c](../evidence/U771c-relay.json.gz) | 6 | 6 K + 0 H | 75 | K3 | Apprendre une relation puis combiner les effets | Loi relative et limite du témoin sans voisin | Réemploi local et transfert partiel en C | Éprouver des lois concurrentes après impasse |
+| [FT09](FT09.md) | [K3 U771b](../evidence/U771b-native.json.gz) | 6 | K3 | 75 | — | Apprendre une relation puis combiner les effets | Loi relative et limite du témoin sans voisin | Réemploi local et transfert partiel en C | Départager deux fins réalisables |
+| [FT09](FT09.md) | [F3 U771c](../evidence/U771c-relay.json.gz) | 6 | 6 K + 0 H | 75 | K3 | Apprendre une relation puis combiner les effets | Loi relative et limite du témoin sans voisin | Réemploi local et transfert partiel en C | Départager deux fins réalisables |
 | [FT09](FT09.md) | [K4t U772b](../evidence/U772b-native.json.gz) | 6 | K4t | 75 | — | Conserver les effets indiscernables | Retrait causal sur projet court | En C, cinq gains et deux pertes | Mesurer la marge après le test |
-| [FT09](FT09.md) | [K4 U774d](../evidence/U774d-native.json.gz) | 6 | K4 | 75 | K4t | Inclure un effet vide mesurable | Portée locale et causes compatibles | Nouvelle suite sur la source, gain en C exposé | Éprouver des lois concurrentes après impasse |
+| [FT09](FT09.md) | [K4 U774d](../evidence/U774d-native.json.gz) | 6 | K4 | 75 | K4t | Inclure un effet vide mesurable | Portée locale et causes compatibles | Nouvelle suite sur la source, gain en C exposé | Départager deux fins réalisables |
 | [HOLE](../U769-attribution.md#hole) | [H U722b](../evidence/U722b-intact.json.gz) | 6 | H | 71 | — | séparation topologique | Dépendance sur source, parent à tester | Réemploi à tester | Opposer une frontière nécessaire à deux régions seulement contiguës |
 | HOLE | [F U761c](../evidence/U761c-relay.json.gz) | 6 | 0 K + 6 H | 71 | H | Attribution à instruire | Absence de preuve | Absence de preuve | Identifier la compétence décisive de H |
 | [LOGI](../U769-attribution.md#logi) | [H U722b](../evidence/U722b-intact.json.gz) | 6 | H | 16 | — | cours conditionnel à isoler | Hypothèse, secours à distinguer | Réemploi à tester | Vérifier la validité du prochain pas et la ressource à préserver, y compris quand le plus court trajet la consomme |

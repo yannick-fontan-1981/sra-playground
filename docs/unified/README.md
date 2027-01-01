@@ -21498,3 +21498,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U776a · La fin d’un calcul ne réfute pas ses hypothèses
 
 [Protocole et retraits](U776-protocole.md). Deux interventions indépendantes, ouvrir les restrictions d’un effet sans solution et vérifier la prémisse du projet choisi. Le capteur conserve sa première lecture comme témoin. 297 tests précédents et six nouveaux. Deux archives synthétiques de développement et 40 ouvertures autorisées. Aucun développement issu du jury.
+
+### U776b–d · Effets concurrents après impasse
+
+[Contrôles et limites](U776-resultats.md). 149/224 contre 138 et 78/240 contre 64, sans perte sur C de développement. Les 25 gains portent sur des paires dont un seul membre permet une résolution dans le délai. La vérification de la prémisse élue économise 24 puis 25 recherches à score égal. En A+B, K inchangé à huit jeux et 52 niveaux, 448 arêtes de plus. Aucune réouverture activée en natif. Pas de promotion.
