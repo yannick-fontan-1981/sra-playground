@@ -21610,3 +21610,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U787b · Compatibilité rétablie en cédant avant tout geste
 
 [Résultats de la série lancée avant U788](U787-resultats.md). Les 120 parties sont rejouées et 390 tests passent. Le relais ciblé atteint 40/40 et 270/270 dont 60 crédits de K et 210 de H en 7 100 gestes. Sept cessions évitent les cinq pertes du relais U785. Le témoin prudent obtient autant de niveaux avec 44 crédits de K. Les neuf succès autonomes de K subsistent dans le bras ciblé. Contrôle de développement uniquement.
+
+### U789a · Un retour uniquement sur les décisions communes
+
+[Protocole et arrêt au premier désaccord](U789-protocole.md). Refaire les quatre reprises U786 en laissant le spécialiste indépendant reconstruire l'expérience du préfixe choisi par K. À la moindre divergence, détruire l'état avant tout retour. En cas d'accord complet, retenir ou effacer la connaissance avant la décision suivante. Le coût du spécialiste reste imputé.

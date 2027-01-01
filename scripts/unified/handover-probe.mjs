@@ -56,7 +56,7 @@ export async function isolate(examples,handoff,contrast,motion){
   const start=await send({examples,handoff,...contrast&&{contrast},...motion&&{motion}});
   assert(start.initialized);
   if(handoff)assert.equal(start.received,handoff.allow?handoff.values.length:0);
-  return {send,async finish(){const stats=await send({type:'finish'});assert.equal((await done)[0],0);return stats},
+  return {send,async finish(discard=false){const stats=await send({type:'finish',...discard&&{discard:true}});assert.equal((await done)[0],0);return stats},
     close(){if(child.exitCode===null&&child.signalCode===null)child.kill()}};
 }
 export const profiles={

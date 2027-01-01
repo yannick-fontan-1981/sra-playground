@@ -181,6 +181,12 @@ export async function rescue(code,transfer){
     }
     current=await device.send(q);
     const credit=current.levelsCompleted>before.levelsCompleted;
+    if(!hand&&transfer?.capture){
+      const snapshot=(x,film)=>({...visible(x),levelCount:x.levelCount,canUndo:!!x.canUndo,
+        ...film&&x.frames?.length>1&&{frames:x.frames}});
+      transfer.capture(structuredClone({before:snapshot(before,false),request:q,
+        left:budgets[before.level-1]-cost.at(-1),after:snapshot(current,true)}));
+    }
     if(host)assert(!credit);
     else stream.receive({credit,frame:current.frame,menu:current.availableActionIds});
     waiting=false;

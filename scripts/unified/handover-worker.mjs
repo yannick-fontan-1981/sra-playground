@@ -128,9 +128,11 @@ for(;;){
   const m=await message(),start=performance.now();
   let reply;
   if(m.type==='finish'){
-    assert(!owed);
+    // The examiner can destroy this entire state when the chosen
+    // proposal does not match the prefix. No return is then consumed.
+    assert(m.discard?!!owed:!owed);
     process.send({time,modules:[...modules].sort(),peakKiB:process.resourceUsage().maxRSS,
-      cpu:process.cpuUsage(),...received&&{received}});
+      cpu:process.cpuUsage(),...received&&{received},...m.discard&&{discarded:true}});
     break;
   }
   if(m.type==='enter'){

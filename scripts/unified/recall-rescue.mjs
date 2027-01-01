@@ -27,15 +27,20 @@ function acquire(){
     claims(){return memory.claims()}
   };
 }
-export async function delegated(examples,values,budgets,start,advance,allow,motion){
-  const handoff={allow,values},agent=await isolate(examples,handoff,undefined,motion);
+export async function delegated(examples,values,budgets,start,advance,allow,motion,prefix){
+  if(prefix)assert(!motion&&!allow);
+  const handoff={allow,values},agent=prefix?.agent??await isolate(examples,handoff,undefined,motion);
   const offset=start.levelsCompleted,steps=[],notes=[];
+  const counters=prefix?.complete?0:offset;
   let current=start,limit=budgets[0],enter=true,stats;
   try{
     while(current.state!=='WIN'&&limit>0){
       if(enter){
-        const board=publicBoard(current,offset,true);
-        assert((await agent.send({type:'enter',intervention:'retain',board})).entered);
+        const first=prefix&&!steps.length;
+        const board=publicBoard(current,counters,true);
+        const intervention=first?prefix.intervention:'retain';
+        const change=first&&!prefix.complete?{clock:0}:{};
+        assert((await agent.send({type:'enter',intervention,board,...change})).entered);
         enter=false;
       }
       const decision=await agent.send({type:'decision',left:limit});
@@ -47,10 +52,10 @@ export async function delegated(examples,values,budgets,start,advance,allow,moti
         assert(current.availableActionIds.includes(q.actionId));
       }else assert(q.type==='undo'?current.canUndo:q.type==='reset');
       current=await advance(q);
-      const board=publicBoard(current,offset,false);
+      const board=publicBoard(current,counters,false);
       assert((await agent.send({type:'return',request:q,board})).observed);
       steps.push({level:before.level-offset,action:q.type==='action'?q.actionId:q.type,
-        ...q.data&&{point:q.data},after:observationSeal(board,offset)});
+        ...q.data&&{point:q.data},after:observationSeal(board,counters)});
       limit--;
       if(current.levelsCompleted>before.levelsCompleted){
         enter=true;limit=budgets[current.levelsCompleted-offset]??0;
