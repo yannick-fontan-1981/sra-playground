@@ -21348,3 +21348,7 @@ La vérification du format de sélection refuse les majuscules avant tout dépar
 ### U759a · Ne transmettre que la propriété réellement observée
 
 [Essai K](../../scripts/unified/scope-trials.mjs) sur les 40 départs A+B autorisés. Une destination auparavant offerte, occupée puis indisponible reçoit une restriction locale. Une marque masquée par l'arrivée d'un mobile reste une hypothèse de simulation tant que l'occupant reste en place. Elle ne justifie aucune nouvelle arrivée immédiate. Comparer leur croisement à U757, à l'abandon des inférences sur le groupe, au premier projet et au direct. Premier constat sur CAVA en développement, 4, 5, 4 puis 6 crédits selon les deux interventions. Le témoin plus simple sans inférence collective obtient aussi 6, dans les mêmes 86 gestes. Les autres départs, les limites d'attribution et le relais restent à contrôler. Aucune extension des droits.
+
+### U759b · CAVA terminé par K sans secours
+
+[560 parcours de développement, 6 309 commandes](U759-portee.md). K seul atteint 6/40 et 38/270 en 483 gestes. CAVA 4 → 6, les 39 autres trajectoires inchangées. Même préfixe de 54 gestes avant la correction de portée, mêmes treize gestes du dernier niveau avant la poursuite sous occultation. Le modèle prévoit puis vérifie le retour. Interaction +1 en niveaux successifs. Le témoin sans propagation des pertes obtient les mêmes trajectoires, ainsi que le direct. Aucune nouvelle victoire indépendante. Contrôler le relais et les risques d'un retour non établi.

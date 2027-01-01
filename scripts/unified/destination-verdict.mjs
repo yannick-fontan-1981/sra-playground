@@ -80,7 +80,8 @@ export function evidence(result,settings){
   }
   return {tests,plans,continued};
 }
-export function examine(batch){
+export function examine(batch,config={source,names,policies,previous,control:'without'}){
+  const {source,names,policies,previous,control}=config;
   const table=confirm(batch,{source,names,arms:policies,exact:false});
   const prior=read(previous).items.filter(t=>t.arm==='model');
   const details={},differences={};
@@ -94,7 +95,7 @@ export function examine(batch){
       if(u.plans.length||u.tests.length)rows[r.code]=u;
       const diff=divergence(r,old);
       if(diff)d[r.code]=diff;
-      if(arm==='without')assert.equal(r.hash,old.hash);
+      if(arm===control)assert.equal(r.hash,old.hash);
       if(arm==='flat'){
         const master=batch.items.find(t=>t.origin.code===r.code&&t.arm==='model');
         table.audit.find(t=>t.code===r.code).flat=master.result.hash===r.hash;
