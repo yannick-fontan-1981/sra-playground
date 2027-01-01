@@ -58,11 +58,16 @@ const denied=['coexistence','learner','reading-order','field-reader',
 const digest=t=>createHash('sha256').update(t).digest('hex');
 const loaded=new Map();
 export async function detached(entry='model'){
-  assert(['model','inquiry','inherited','acquisition','episode','conditioned','mobile','reachable','incidence'].includes(entry));
+  assert(['model','inquiry','inherited','acquisition','episode','conditioned','mobile','reachable','incidence','constraint-inquiry'].includes(entry));
   if(loaded.has(entry))return loaded.get(entry);
   const privateGraph=entry==='model'?graphSuffix:'?'+entry+'-without-proposals';
-  const physical=entry==='mobile'||entry==='reachable';
-  const fragments=physical?new Map([...pureParts,...measurements,...(entry==='reachable'?localFacts:[])]):
+  const condition=entry==='constraint-inquiry';
+  const physical=entry==='mobile'||entry==='reachable'||condition;
+  const referenceFacts=[
+    [name(factors,'insets'),[[9,12],[19,78],[146,168]]],
+    [name(factors,'symbols'),[[5,21]]]
+  ];
+  const fragments=physical?new Map([...pureParts,...measurements,...(entry==='reachable'?localFacts:[]),...(condition?referenceFacts:[])]):
     entry==='incidence'?new Map([...pureParts,[name(common,'means'),[[3,6]]]]):pureParts;
   const records=new Map();
   const hooks=registerHooks({

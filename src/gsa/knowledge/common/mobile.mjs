@@ -107,23 +107,24 @@ function inspect(x,before,after,{op,ways},cost){
 }
 
 export const createInquiry=options=>movementInquiry(options);
-export function movementInquiry({movement={},...other}={},shared){
+export function movementInquiry({movement={},...other}={},shared,extension){
   record(movement,[],['noDiagram','noContact','fixed','joint','staticHolder','actorsOnly',
     'cargoOnly','noTies','withoutSupport','temporal','personal','instant','qualify','exposure','track','inclusive','observe','disabled','independent','recover','guided','finalSupport','repair']);
   if(Object.values(movement).some(v=>typeof v!=='boolean'))throw Error('Invalid physical control');
   if(movement.personal&&movement.instant)throw Error('Conflicting service hypotheses');
-  if(movement.disabled)return conditioned(other);
+  if(movement.disabled)return conditioned(other,extension);
   return conditioned(other,{
     activate(v,menu,cost){
       const {x,lack}=surface(v.scene,menu,cost,movement);
       if(x)v.available.set('mobility',x);
       else if(shared)shared.measure(v,menu,cost,lack);
       else v.missing.mobility=lack;
+      extension?.activate(v,menu,cost);
     },
-    measurements:{mobility:shared?[
+    measurements:{...extension?.measurements,mobility:shared?[
       (x,...args)=>x.report.pool?shared.forecast(x,...args):forecast(x,...args),
       (x,...args)=>x.report.pool?shared.inspect(x,...args):inspect(x,...args)
     ]:[forecast,inspect]},
-    effects:{align:(items,context)=>items[0].relation.pool?shared.project(items,context):assemble(items,context,{...movement,direct:!!other.direct})}
+    effects:{...extension?.effects,align:(items,context)=>items[0].relation.pool?shared.project(items,context):assemble(items,context,{...movement,direct:!!other.direct})}
   });
 }

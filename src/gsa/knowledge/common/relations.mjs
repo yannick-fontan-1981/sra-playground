@@ -127,6 +127,21 @@ function commitment(x){
     valid(ids([t.index],n)&&yesNo(t.signal));
   }
 }
+// Membership constraints allow several answers at the same place. Every
+// footprint is a simultaneous effect of a possible contact. No sequence,
+// preferred operation, outcome label or donor identity may cross here.
+function constraint(x){
+  record(x,['relation','places','values','vocabulary','permitted','footprints','orders']);
+  const n=x.places.length,d=x.vocabulary;
+  valid(n<=128&&sites(x.places)&&array(d,nat)&&d.length>=2&&d.length<=16&&new Set(d).size===d.length);
+  valid(table(x.values,n,v=>d.includes(v)));
+  valid(table(x.permitted,n,t=>t===null||array(t,v=>d.includes(v))&&t.length>0));
+  valid(table(x.footprints,n,t=>array(t,s=>ids(s,n)&&s.length)&&t.length>0&&t.length<=3));
+  valid(array(x.orders,sign)&&x.orders.length>0&&x.orders.length<=2);
+  x.orders=distinct(x.orders);
+  x.permitted=x.permitted.map(t=>t&&distinct(t));
+  x.footprints=x.footprints.map(masks=>distinct(masks.map(t=>t.toSorted((a,b)=>a-b))));
+}
 function match(x){
   record(x,['relation','places','values','alternatives','scopes'],['incidence']);
   const n=x.places.length;
@@ -212,7 +227,7 @@ function sameBag(a,b){
   const sorted=x=>x.toSorted((a,b)=>a-b);
   return canonical(sorted(a))===canonical(sorted(b));
 }
-const checks=Object.freeze({contact,exchange,match,reserve,commitment,mobility});
+const checks=Object.freeze({contact,exchange,match,reserve,commitment,mobility,constraint});
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 export function distinct(rows){
   const pairs=rows.map(t=>[canonical(t),t]);

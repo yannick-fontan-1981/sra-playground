@@ -74,6 +74,10 @@ function describe(view,remaining){
     if(new Set(marks.map(t=>t.role)).size>1)
       pose('align',pending,'joint-occupancy','simultaneous-alignment','concurrent-marks',{members:identities});
   }
+  if(view.relation==='constraint'){
+    const missing=view.permitted.flatMap((t,i)=>t&&!t.includes(view.values[i])?[i]:[]);
+    pose('conform',missing,'effect-and-reference','agreement-after-contact','compatible-readings');
+  }
   if(view.relation==='match'){
     for(const [i,target] of view.alternatives.entries()){
       const differences=view.values.flatMap((v,j)=>v===target[j]?[]:[j]);
@@ -123,6 +127,10 @@ function information(x,g){
     needs:'how-to-realize-correspondences',by:'before-consuming-available-support',
     rivals:['independent-occupancy','maintained-dependency','reusable-support'],
     affected:g.missing.map(i=>x.marks[i]),present:g.members.filter(i=>!g.missing.includes(i))};
+  if(g.effect==='conform'&&x.relation==='constraint')return {
+    needs:'which-interventions-preserve-agreement',by:'before-reusing-an-uncertain-effect',
+    unknown:x.footprints.flatMap((t,i)=>t.length>1?[i]:[]),
+    directions:x.orders,affected:g.missing};
   if(g.effect==='conform'&&x.incidence)return {
     needs:'admissible-intermediate-occupancy',by:'before-risking-a-service',
     sites:x.incidence.guards,alternatives:x.incidence.live,affected:g.missing};

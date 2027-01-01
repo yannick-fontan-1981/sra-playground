@@ -161,19 +161,25 @@ function fill(rs,{cost,menu,remaining}){
 
 // A local point, a class and the entire pattern are competing effect
 // domains. The most expensive successful case is independent local repair.
-function conform(rs,{remaining,cost}){
+function conform(rs,{remaining,cost,affordable=false}){
   const x=rs[0].relation;
   const alternatives=rs.filter(r=>r.law.missing.length<=remaining);
   const n=x.values.length;
   const candidates=unique(alternatives.flatMap(r=>r.law.missing));
-  if(!cost.assess(x.scopes.length*alternatives.length,n*alternatives.length+
+  // Compare the fixed admission charge and the cheapest admissible
+  // projection with the remaining account *before* spending either.
+  const width=x.scopes.length*alternatives.length;
+  const minimum=6;
+  if(affordable&&candidates.length&&cost.available<width+minimum)
+    return {offers:[],cut:'unfunded-comparison',eligible:candidates.length};
+  if(!cost.assess(width,n*alternatives.length+
     candidates.length*candidates.length*alternatives.length*x.scopes.length))
     return {offers:[],cut:'pattern-comparison'};
   const offers=[];
   for(const i of candidates){
     const compatible=alternatives.filter(t=>t.law.missing.includes(i));
     for(const label of unique(compatible.map(t=>t.law.target[i]))){
-      if(cost.available<6||!cost.open())return {offers,cut:'projection-width',eligible:candidates.length};
+      if(cost.available<minimum||!cost.open())return {offers,cut:'projection-width',eligible:candidates.length};
       const live=compatible.filter(t=>t.law.target[i]===label);
       const basis=live.map(t=>({id:t.id,remaining:t.law.missing,sites:[i,...difference(t.law.missing,[i])]}));
       const sites=basis[0].sites;

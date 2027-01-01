@@ -132,6 +132,9 @@ export function decisionCycle(settings,project,capture,extensions){
       if(!support)lack='no-testable-effect';
       if(support?.test&&(!budget.probes||source==='contact'&&!budget.investigations&&!cache.invested))
         lack='measurement-limit';
+      // Cost-matched experimental withdrawal after the normal projection,
+      // comparison and forecast. Keep the recorded counterfactual choice.
+      if(!lack&&selected.measureOnly)lack='choice-right-withheld';
       if(lack)command=undefined;
     }
     const forecasts=receipts.map(t=>t.view);

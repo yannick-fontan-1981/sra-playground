@@ -35,6 +35,7 @@ export function interpretation(x,saved,cost,options={}){
   const fresh=!!local.targets;
   if(!fresh&&(!memory.targets||!['no-transportable-relation'].includes(local.reason)))
     return {log,reason:local.reason};
+  if(!fresh&&options.unlinked)return {log,reason:'inheritance-withheld'};
   const {targets,rules}=fresh?local:memory;
   const pending=defects(targets,x.values);
   const revised=!!(fresh&&memory.targets&&!same(memory.targets,targets));
