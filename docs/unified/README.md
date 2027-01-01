@@ -21638,3 +21638,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U789h, synergie sur SS02](U789-conditions.md). Reprise de H avec conservation simultanée du passage et du changement de matière, 8/8 contre 3/8 pour chacun des effets isolés et pour leur absence. Interaction +5 avec et sans liste des sols. Huit essais, 2 028 gestes. Aucune lecture réservée.
 
 [U790a, extraction passive des conditions](U790-protocole.md). Le modèle commun doit pouvoir émettre les relations constatées sur ses propres gestes sans réexécuter le spécialiste. Gel de l’identité sur les 40 départs de développement.
+
+[U790af, limite de vocabulaire](U790-protocole.md). Le premier passage 59d43b555 s’arrête au contrôle de réception. Une lecture de mobilité avec rôles de porteurs et de charges emploie un autre format. Refus explicite de toute inférence si l’inventaire des matières n’a pas été mesuré. Gel du nouvel essai intégral dans un dossier vierge.

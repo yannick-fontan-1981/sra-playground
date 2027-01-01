@@ -14,6 +14,7 @@ const occupied=(s,i)=>s.agents.includes(i)||s.crates.includes(i);
 const asSet=(a,b)=>a.length===b.length&&a.every(i=>b.includes(i));
 const uniform=(x,y)=>equal(x.agents,y.agents)&&asSet(x.crates,y.crates)&&asSet(x.bridges,y.bridges);
 const fields=s=>[s.agents,s.crates,s.bridges,s.threats,s.mirrors];
+const measured=s=>s&&fields(s).every(Array.isArray);
 const safe=(s,n)=>s.agents.length===1&&!s.mirrors.length&&!s.threats.length&&
   fields(s).every(v=>v.every(i=>Number.isSafeInteger(i)&&i>=0&&i<n));
 const only=items=>items.length===1?items[0]:undefined;
@@ -176,7 +177,9 @@ export function acquireAccess(){
     if(missing)return;
     const r=only(record.review.reads.filter(t=>t.relation==='mobility'));
     const f=only(record.applied.forecasts.filter(t=>t.from?.agents));
-    if(!f||!r?.actual||r.status!=='confirmed'||r.obscured?.some(t=>t.used)||
+    if(r?.actual&&f&&(!measured(r.actual)||!measured(f.from)||!f.ways?.every(t=>measured(t.state))))
+      missing='different-representation';
+    else if(!f||!r?.actual||r.status!=='confirmed'||r.obscured?.some(t=>t.used)||
       !f.ways.some(t=>uniform(t.state,r.actual)))missing='unmeasured';
     else if(history.length>=160)missing='window';
     if(missing){history=[];opening=undefined;return}

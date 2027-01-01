@@ -50,3 +50,11 @@ test('credit cannot reveal the last frame, the model abstains when no budget rem
   const frame=image(2),x=explain({frame,menu:[1,2,3,4]},[{a:state(0,[1]),after:frame}],cost);
   assert.equal(x.why,'budget');assert.equal(x.spent.edges,0);
 });
+test('a different mobility vocabulary is an abstention, never an empty inventory',()=>{
+  const v=acquireAccess(),s={agents:[0,1],boxes:[2]},frame=image(1);
+  v.observe({frame},{frame},{review:{reads:[{relation:'mobility',status:'confirmed',actual:s}]},
+    applied:{forecasts:[{from:s,ways:[{state:s}]}]}});
+  const r=v.observe({frame},{credit:true},{review:{}});
+  assert.equal(r.why,'different-representation');assert.equal(r.retained,false);
+  assert.equal(v.release(motion),null);
+});
