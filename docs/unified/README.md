@@ -21598,3 +21598,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U787a · Prise en charge initiale et continuité
 
 [Protocole du relais](U787-protocole.md). Sur les ouvertures connues, le critère distingue une tâche tributaire d'un effet encore incertain et une enquête ayant pour but le contact. Dans l'essai de mise au point, SS03 est confié à H au premier geste, qui retrouve ses huit niveaux en 475 commandes. Mesurer séparément les performances autonomes que cette prudence fait abandonner.
+
+### U788a · Épreuve C de la composition de SS07
+
+[Protocole avant tirage](U788-protocole.md). La disponibilité du passage et le déplacement du moyen sont testés séparément et ensemble. Cent vingt bases symboliques, deux orientations, deux plafonds, huit politiques, moteur de contrôle indépendant. Les rôles et les lois de contact sont fournis. Les essais préalables restent distincts des tirages.
