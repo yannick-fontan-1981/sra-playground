@@ -2,7 +2,7 @@
 
 [Consigne permanente](../GSA-distillation-bidirectionnelle.md) · [Unification P2 à P7](../GSA-unification-modelisation-raisonnement-decision.md) · [Filiation F6](../GSA-filiation-specialisation-apprentissage-continu.md) · [Registre](registre.md)
 
-**Victoire acquise en développement** depuis les pixels de la première image. **Montée vers le parent en hypothèse**, avec un effet local démontré. **Descente confirmée sur la source**, avec un algorithme de composition fourni. Adaptation à une autre situation et acquisition durable encore à contrôler. Aucun apport du jury.
+**Victoire acquise en développement** depuis les pixels de la première image. **Montée restreinte** à la portée réelle du service et des conditions d'entrée. **Descente confirmée sur la source et dans une épreuve C** avec un mécanisme fourni. Les comparaisons ne démontrent ni supériorité générale ni acquisition durable. Aucun apport du jury.
 
 ## Patrimoine conservé
 
@@ -26,7 +26,7 @@ Gel de K `ed786bd9bebca74aabef0b4f46c0eb323abf594a`, contrôles [isolés](../evi
 - **Expérience et révision.** Au premier geste du cinquième niveau, le modèle prévoit le changement de porteur cinq gestes plus tard en comptant le premier, puis le passage au douzième geste. Changement constaté au 140, continuité des positions observées et passage au 147. Deux autres changements mesurés ne servent à aucun passage ultérieur prévu. L'exigence d'identité coupe ce constructeur avant le geste 136, après 135 gestes identiques. La nécessité physique du remplacement dans toutes les solutions n'est pas établie.
 - **Exception.** La dernière image de crédit ne renseigne pas la présence de l'appui. Aux refus 259 et 289 le modèle révise le support sous la destination et conserve l'intention. Réparation et capacité terminale produisent ensemble le huitième crédit. Retirer l'une ou l'autre laisse sept crédits. La combinaison du dernier niveau est un résultat distinct du remplacement au cinquième.
 
-## Ce qui redescend et test suivant
+## Ce qui redescend et prédiction initiale
 
 Le calcul U761b retrouve l'obligation de tenue et lie les rôles à la disposition courante. Il recompose le projet sans invoquer le planificateur historique. Il s'appuie encore sur des capteurs spécialisés et une recherche écrite à l'avance. Le calcul direct et la première suite complète retrouvent tous ses choix. Ce résultat ne prouve ni l'apprentissage automatique d'un parent ni la supériorité d'un mécanisme d'arbitrage. Aucun état natif ne quitte l'épisode.
 
@@ -36,4 +36,10 @@ Prévoir en C un témoin à porteur fixe, un témoin permissif, le parent enrich
 
 ## U764b · Restriction du parent sur la source
 
-La simple présence d'un occupant sur le lieu contrôlé ne suffit pas à déclencher une obligation permanente. [L'essai de durée](../U764-duree.md) retrouve, dès la première image du dernier niveau, une charge sur un récepteur dont l'appui est libre. Le modèle conserve la condition d'entrée et écarte provisoirement celle de repos. L'appui est libéré pour déplacer une autre charge, puis repris. L'identité du porteur est indispensable dans certains modèles concurrents, échoue ici au cinquième niveau, et sa pertinence ailleurs reste à mesurer. Bilan inchangé en résolution et en gestes. Le geste 233 reste non mesuré dans le bilan des appuis des charges.
+La simple présence d'un occupant sur le lieu contrôlé ne suffit pas à déclencher une obligation permanente. [L'essai de durée](../U764-duree.md) retrouve, dès la première image du dernier niveau, une charge sur un récepteur dont l'appui est libre. Le modèle conserve la condition d'entrée et écarte provisoirement celle de repos. L'appui est libéré pour déplacer une autre charge, puis repris. L'identité du porteur est indispensable dans certains modèles concurrents, échoue ici au cinquième niveau, et sa pertinence ailleurs fait l’objet de U765. Bilan inchangé en résolution et en gestes. Le geste 233 reste non mesuré dans le bilan des appuis des charges.
+
+## U765b · Descente dans un autre système d'actions
+
+[Épreuve gelée](../U765-protocole.md) et [bilan détaillé](../U765-transfert.md). Le parent produit des projets d'échanges et de rotations. Un refus de vider une place, puis une substitution immédiate acceptée, distinguent la fonction du titulaire sur Z/22/1 et conduisent au crédit en quatre gestes. Le témoin ponctuel échoue. Sur Z/21/2 le remplacement est refusé et le même individu doit rester. Sur X/23/1 deux fonctions simultanées ont des durées différentes. Le retrait de la révision élimine le crédit sur les deux apparences.
+
+**Portée.** 250 des 256 couples réalisables gagnés sur les deux images, contre 240 sans maintien intermédiaire, 248 sans révision, 249 avec la suite individuelle et 251 sans l'obligation personnelle. Le direct donne les mêmes commandes. Le besoin apparaît dans le modèle mais le sens des opérations et l'algorithme de construction sont fournis. Le programme du jeu source est inaccessible, les mémoires sont neuves. L'aptitude à fabriquer ce parent spontanément et à le réemployer après redémarrage demeure ouverte. Prochain contrôle, réduire le coût d'association des scénarios avant le premier geste et répéter sur une autre série.

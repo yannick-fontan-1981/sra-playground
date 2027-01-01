@@ -13,8 +13,8 @@ export const versions=[
   ['K2','U764b-native','model']
 ];
 const particular={
-  DIM6:{up:'Maintien permanent réfuté sur la source',down:'Confirmée sur la source, transfert à tester',
-    method:'Changer le porteur avant un usage',next:'Opposer vacance et identité',page:'DIM6.md'}
+  DIM6:{up:'Portée restreinte sur la source',down:'Confirmée sur source et C, calcul fourni',
+    method:'Distinguer fonction et titulaire',next:'Préserver le choix sous 32 branches',page:'DIM6.md'}
 };
 function readVersion([mode,tag,arm]){
   const batch=read('docs/unified/evidence/'+tag+'.json.gz');
