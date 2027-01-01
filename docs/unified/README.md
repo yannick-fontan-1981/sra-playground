@@ -21724,3 +21724,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 **U812b** · [K9, contraintes simultanées](U812-resultats.md). A+B 13/40 et 102/270. [SERI](distillation/SERI.md) passe de zéro à six en 24 gestes, [SS07](distillation/SS07.md#u812) perd le dernier niveau par le seul coût de la nouvelle lecture. 38 parcours inchangés. 640 départs, 56 127 gestes et 24 tests. Calcul direct à parité. Régression conservée, développement uniquement.
 
 **U813a** · [Conditions nécessaires et coût de la perception](U813-protocole.md). Gel des deux critères, des sept bras actifs et de la comparaison passive avec U811. Objectif de conservation sur le développement. 28 tests.
+
+**U813b** · [Deux filtres pour préserver les deux lectures](U813-resultats.md). K9i 14/40 et 103/270. SS07 revient à 8 avec interaction +1. SERI conserve ses six crédits. 280 départs, 24 620 gestes, 213 lectures et 184 besoins passifs préservés. Coupures passives de 525 à 30, CPU actif en hausse. Aucun gain indépendant ni promotion.

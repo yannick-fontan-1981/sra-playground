@@ -20,7 +20,7 @@ export const versions=[
   ['F7m','U789b-matched','keep'],['F7r','U789f-roles','carry'],['F8','U790d-live','joint'],
   ['K6','U794b-native','model'],['F9','U796b-initiative','joint'],['K7','U806b-native','model'],
   ['F10','U807b-steering','single'],['K8','U808b-native','model'],['F11','U810b-relay','single'],
-  ['K9','U812b-native','model']
+  ['K9','U812b-native','model'],['K9i','U813b-native','model']
 ];
 const particular={
   SS07:{up:'Continuité, dépendance du contrôle et limite du chemin à pied',
@@ -161,6 +161,7 @@ export function rows(){
       const [mode,tag]=versions[i];
       // Identical repetitions are covered by the prior entry except
       // where a new causal test on that capability calls for its own row.
+      if(mode==='K9i'&&code!=='SS07'&&trajectory(readers[i-1])===trajectory(t))continue;
       if(mode==='K2'&&code!=='DIM6'&&trajectory(k)===trajectory(t))continue;
       if(mode==='K3'&&trajectory(history[i-1].get(code))===trajectory(t))continue;
       if(mode==='K4'&&trajectory(history[versions.findIndex(([x])=>x==='K3')].get(code))===trajectory(t))continue;
@@ -215,6 +216,10 @@ export function rows(){
           up:'Principe transmis dans les 96 bases U809 avec limites de transfert',
           down:'Les huit crédits de K8 sont reproduits sans reprise de H. Changement d’auteur au geste 275',
           next:'Éprouver une autre forme de continuité à perception incertaine'},
+        ...mode==='K9i'&&code==='SS07'&&{page:'SS07.md#u813',method:'Filtrer les lectures par leurs conditions nécessaires',
+          up:'Le coût du lecteur potentiel interfère sans proposition. Les deux conditions sont conjointement nécessaires',
+          down:'Reprise du geste 567. Huit crédits et parcours K8 rétablis, SERI conservé',
+          next:'Distinguer arrêt précoce, perte de mesure et absence de la relation sur de nouveaux supports'},
         ...mode==='K9'&&code==='SERI'&&{page:'SERI.md',method:'Croiser les propriétés qui prédisent une valeur absente',
           up:'Contrainte simultanée remontée vers le modèle commun. Une seule règle conserve un niveau',
           down:'Reconstruction sur source sans la réponse historique, 24 choix identiques à H',
@@ -294,6 +299,7 @@ export function render(records){
     '[U809, propagation sur des géométries nouvelles](../U809-resultats.md). Sur la loi favorable, 37/96 bases dans les deux vues, contre 7 pour le parent. Transfert de planification en C avec lois fournies. Aucun transfert perceptif ou apprentissage entre parties établi.', '',
     '[U810, K8 en relais](../U810-resultats.md). Les 40 parties sont conservées avec 92 crédits de K, 178 de H. Changement de responsabilité sur SS03.', '',
     '[U812, K9 et propriétés de forme](../U812-resultats.md). [SERI](SERI.md) est reconstruit en 24 gestes. [SS07](SS07.md) perd le dernier niveau par épuisement. 13 parties et 102 crédits, développement seulement.', '',
+    '[U813, K9i et coût de la perception](../U813-resultats.md). [SS07](SS07.md#u813) retrouve son huitième crédit. [SERI](SERI.md) reste identique à K9. 14 parties et 103 crédits sans recul face à K8.', '',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];
   for(const t of records){

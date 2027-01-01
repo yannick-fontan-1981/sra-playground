@@ -21,3 +21,6 @@ Le parent regroupe les contraintes identiques et conserve leur force maximale. U
 ## Test suivant
 
 Dans une autre famille C, imposer plusieurs propriétés d'un objet à réaliser avec une autre action. Prédire un bénéfice du croisement seulement si les propriétés sont simultanément nécessaires. Prévoir une apparence identique où l'une est décorative, et un contexte où aucune réalisation ne convient. Comparer l'ancien parent, les contraintes simultanées, la règle la plus forte et la perte du lien à coût contrôlé. Mesurer la révision après démenti.
+## Conservation en U813
+
+[La détection moins coûteuse](../U813-resultats.md) maintient les deux interprétations à l'ouverture, les six niveaux, les 24 commandes et leurs retours, tout en supprimant la régression constatée sur SS07. Le nouvel index teste la disponibilité de la lecture. Il ne constitue pas un transfert du raisonnement sur la valeur à retrouver.
