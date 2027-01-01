@@ -21522,3 +21522,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U779a · Comparer deux usages possibles d’un même geste
 
 [Protocole](U779-protocole.md). Comparaison du projet final avec une enquête séparée. Relecture d’un indice temporairement masqué. Sur SS05, le trajet complet a révélé un récepteur sous une charge sans toucher le déclencheur. La prévision de l’occasion d’apprendre reste à vérifier.
+
+### U779b · Deux effets indépendants dans K
+
+[Résultats et correction de la lecture SS05](U779-resultats.md). K 8/40 et 64/270, quatre crédits de plus sur A et aucun changement de score dans B. La comparaison du trajet aide sur SS05. Sur SS07, protéger le jugement pendant une superposition garde le projet. Le témoin de relecture continue obtient aussi quatre niveaux.

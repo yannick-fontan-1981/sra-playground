@@ -64,8 +64,8 @@ const trajectory=t=>digest(t.steps.map(s=>[s.level,s.action,s.point?.x??null,s.p
 const pending='Absence de preuve';
 const historicalCards={
   SS07:{page:'SS07.md#ss07',up:'Disponibilité régionale confirmée sur trajectoires',
-    down:'Deux crédits reconstruits, dont un requiert enquête et rôles',method:'Mouvement relatif et renouvellement',
-    next:'Séparer lecture masquée et renouvellement du stock'}
+    down:'Quatre crédits reconstruits, dont deux après lecture différée',method:'Mouvement relatif et renouvellement',
+    next:'Retirer les liaisons de rôle et de renouvellement'}
 };
 export function rows(){
   const history=versions.map(readVersion);
@@ -128,6 +128,7 @@ export function render(records){
     '[Réouverture U776](../U776-resultats.md). Sur les deux archives C de développement, 11 et 14 gains sans perte. Les lois jumelles des gains étaient inabordables. Le pilote isolé réinstrumenté reproduit K4 en natif.','',
     '[Première fiche SS07](SS07.md) · [Test de la dynamique U777](../U777-resultats.md). Projections conservées, 110 erreurs communes observables, reprise des charges vérifiée séparément de la décision.','',
     '[U778, choix depuis la pénurie](../U778-resultats.md). K progresse de 52 à 60 niveaux. Les huit victoires de K4 gardent leurs parcours. SS02, SS04, SS07, SS08 et SS09 progressent sans être terminés par K.','',
+    '[U779, lecture et comparaison](../U779-resultats.md). K 8/40, 64/270. Deux crédits de plus sur SS05 et deux sur SS07. Les huit jeux terminés conservent les mêmes trajectoires.','',
     '[Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.','',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];
