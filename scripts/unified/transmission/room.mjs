@@ -23,9 +23,10 @@ export function checkSource(path,src){
   if(path==='src/logos-engine/canonical.ts')src=src.replace('globalThis.crypto.subtle.digest','digest');
   assert(!/(?:\bprocess\b|\bglobalThis\b|\b(?:fetch|eval|require|import|Function)\s*\(|import\.meta|\b(?:WebSocket|XMLHttpRequest|Deno|Bun)\b|['"\x60]node:)/.test(src),path);
 }
-const extendedGraph='cb6216dde3ed90a7b32f9322ed4974997053a5b39fce60df6147604333de4afa';
+const extendedGraph='765e0a7c33a11654d58a232790a0e6884a50db60b5d2cecb5b98d062f2f0ff62';
 const extra=['lesson-contract','admitted-relations','relative-fields','signed-constraints','reflected-influence',
-  'scaled-observations','episodic-stock','conditional-traversal','carried-discrepancy'];
+  'scaled-observations','episodic-stock','conditional-traversal','carried-discrepancy','reconsider-motion',
+  'extended-lessons','separable-attributes','secondary-travel','symbol-neighbors'];
 export async function sources(extended=false){
   const {receipt}=await detached('term-inquiry');
   const graph=hash(JSON.stringify(receipt));

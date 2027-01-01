@@ -24,7 +24,12 @@ export function lattice(scene,h,target,menu,g,frame){
     // An observed reference can overhang its site. Its own outline
     // in the approach square is not a second intervention.
     const distinct=!start&&!end&&intrusion;
-    sites.set(index,{index,p,token:distinct?values.join(','):null,distinct,neighbors:[]});
+    const inset=distinct&&values.every((v,i)=>{
+      const w=r-l+1,u=i%w,z=Math.floor(i/w);
+      return v===h.floor||u>0&&u<r-l&&z>0&&z<b-t;
+    });
+    sites.set(index,{index,p,token:distinct?values.join(','):null,distinct,
+      box:[l,t,r,b],inset,open:start||end||inset||scene.rows[y][x]===h.floor,neighbors:[]});
   }
   const valid=menu.filter(move);
   for(const u of sites.values()){

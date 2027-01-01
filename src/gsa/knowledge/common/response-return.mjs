@@ -42,7 +42,7 @@ function interpret(h,after,local,point){
   return 'no-identifiable-delay';
 }
 
-export function examineLocal(x,before,after,{command:c,prediction:a},cost,ordinary,menu){
+export function examineLocal(x,before,after,{command:c,prediction:a},cost,ordinary,menu,reconsider){
   if(before.w!==after.w||before.h!==after.h)return stop('changed-coordinates');
   // Price the full image comparison, even if a target could settle early.
   if(!cost.assess(0,before.w*before.h*2+a.sites.length+2))return stop('incomplete-observation');
@@ -66,12 +66,19 @@ export function examineLocal(x,before,after,{command:c,prediction:a},cost,ordina
   const found=bindEffect(x,before,after,c,sites,cost);
   if(found)out.revision.transfer=found;
   if(found?.witness){out.revision.next=x.report.question;return out}
+  if(outcome==='elsewhere'&&reconsider){
+    const other=reconsider(x,before,after,c,cost);
+    if(other)out.revision.reopened=other;
+    if(other?.witness&&!other.withheld){out.revision.next=x.report.question;return out}
+  }
   if(x.options.populations&&comparePopulations(x,before,after,c,cost,out))return out;
-  if(x.history||x.options.one||x.options.simple)return {...out,stop:'limit-of-local-interpretation'};
+  const extend=out.revision.reopened?.unsettled&&!x.history?.motion;
+  if((x.history&&!extend)||x.options.one||x.options.simple)return {...out,stop:'limit-of-local-interpretation'};
   const i=move(c.d)?Number(unit[c.d][1]!==0):null;
   x.history={point,extent:ref.extent,click:c.d===6,axis:i===null?null:[i,unit[c.d][i]],
     ...local,at:local.motion?.to??null,value:pixel(before,point),outcome,
-    mode:x.options.blind?'neutral':next};
+    mode:x.options.blind?'neutral':extend?'check-axis':next};
+  if(extend)out.revision.next=x.history.mode;
   readSites(x,after,menu,cost);
   out.revision.eligible=x.report.sites.length;
   if(!x.report.sites.length)out.stop='lost-witness';

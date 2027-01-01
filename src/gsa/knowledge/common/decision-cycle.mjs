@@ -104,7 +104,7 @@ export function decisionCycle({registration,...settings},project,capture,extensi
   if(options.opportunity)extensions={extend(){},...extensions,
     measurements:{...extensions?.measurements,response:[
       (x,...a)=>x.law?predictUse(x,...a):predictLocal(x,...a),
-      (x,...a)=>x.law?readEffect(x,...a):examineLocal(x,...a)]}};
+      (x,...a)=>x.law?readEffect(x,...a):examineLocal(x,...a,registration?.reconsider)]}};
   // Optional relational measurements live in the ordinary model. The
   // examiner cannot pass a need, rule selection or action to this cycle.
   if(registration)extensions={...extensions,measurements:{...extensions.measurements,

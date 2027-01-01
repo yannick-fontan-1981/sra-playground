@@ -82,7 +82,13 @@ export function impressions(scene,g){
     if(t)unique.set(uid(t),t);
   }
   for(const c of isolated(scene,g))if(!unique.has(uid(c)))unique.set(uid(c),c);
-  return [...unique.values()];
+  const all=[...unique.values()];
+  if(!g.spend('comparisons',all.length*all.length))return [];
+  // Some strokes also bound a region. A frame surrounding the full
+  // inscription has more support than an inverse over just its interior.
+  return all.filter(c=>!all.some(t=>t!==c&&t.field&&t.box.every((v,i)=>v===c.box[i])&&
+    t.field.every((v,i)=>i<2?v<t.box[i]:v>t.box[i])&&
+    c.field?.every((v,i)=>v===c.box[i])));
 }
 
 export function compareImpressions(scene,body,g){

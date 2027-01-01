@@ -1,0 +1,37 @@
+// Second edition. Keep the first vocabulary and its exact validator
+// available for the original courses and their historical byte counts.
+import {clauses as initial} from './lesson-contract.mjs';
+const supplementary={
+  continuation:{
+    need:'explain-extra-displacement',roles:['entry','oriented-boundary','extent'],
+    indices:{clues:['transverse-residual','free-run'],against:'opposed-landing'},
+    choices:['free-space','constant','none'],
+    prediction:{predict:'displaced-endpoint',rival:'single-increment'},
+    exceptions:['boundary-without-extension','different-direction'],parent:'conditional-effect'
+  }
+};
+const key=d=>d.proposition.kind+'/'+d.proposition.proposal;
+function make([kind,proposal]){
+  if(!Object.hasOwn(supplementary,kind))return initial([[kind,proposal]])[0];
+  const {need,roles,indices,choices,prediction,exceptions,parent}=supplementary[kind];
+  if(!choices.includes(proposal))throw Error('Unknown projection');
+  return structuredClone({need,roles,indices,proposition:{kind,proposal},
+    temporal:{from:'local-binding',through:'consistent-return',expire:'boundary-or-contradiction'},
+    prediction,cost:{charge:'before-simulation',risk:'refusal',reserve:'verification',
+      stop:'unaffordable-or-ambiguous'},exceptions,parent,origin:'explicit',status:'hypothesis'});
+}
+export function clauses(pairs){
+  const out=pairs.map(make).sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:0);
+  if(new Set(out.map(key)).size!==out.length)throw Error('Repeated claim');
+  return out;
+}
+export function validateLessons(payload){
+  if(!Array.isArray(payload))throw Error('Invalid course');
+  const data=clauses(payload.map(t=>[t?.proposition?.kind,t?.proposition?.proposal]));
+  if(JSON.stringify(payload)!==JSON.stringify(data))throw Error('Noncanonical or extraneous lesson data');
+  return data;
+}
+export function permits(payload){
+  const s=new Set(validateLessons(payload).map(key));
+  return (kind,value)=>s.has(kind+'/'+value);
+}
