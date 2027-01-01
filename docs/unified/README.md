@@ -21864,3 +21864,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U850b — Les 270 niveaux et les familles d’intervention](U850-inventaire.md). HK0, rapprochement des 7 078 gestes de H et des 4 078 de K. Au repère U848b, 118 crédits, 24 essais arrêtés, un niveau vu sans geste, 127 non atteints. 39 retraits coûteux dans H et huit retraits plus courts à score égal. Le recensement ne vaut pas acquisition.
 
 - [U849b — Reprise et restauration](U849-resultats.md) · [LOGI L2](distillation/LOGI-L2.md). 15 jeux, 119 niveaux, 4 087 gestes en développement. Un crédit de plus, aucun niveau perdu. Le report aveugle en perd douze. 880 parcours, 89 646 commandes et 22 conditions. Témoin contemporain pour HK.
+
+- [U851a — Cloisonnement du témoin HK](U851-cloisonnement.md). Quatre tests d’isolement et d’autorité. Un processus neuf par départ, reconstruction du graphe de 255 modules et engagement du geste avant retour. Gel du contrôle contemporain avant transmission.
