@@ -96,16 +96,24 @@ export function maintain(g,x,need,ctx,ledger,settings){
     if(!part.open())return;
     const now={...x,state},note={kept:previous.map(o=>o.plates),missing:wanted.map(o=>o.plates)};
     const improved=z=>previous.every(o=>held(z,o))&&wanted.some(o=>held(z,o));
-    const t=explore(g,now,actorLaws,{...ctx,remaining:ctx.remaining-legs.length},part,
-      settings,()=>0,improved,settings.mixActors?undefined:'single');
+    // A stage is a search hypothesis, not a new law of the world.
+    // Keep the earliest instant of joint availability without charging
+    // a second search. It may require restoration further down the path.
+    const backup=settings.interim&&!settings.temporary?
+      {accept:z=>required.every(o=>!closed(z,o.gate))}:undefined;
+    const stable=explore(g,now,actorLaws,{...ctx,remaining:ctx.remaining-legs.length},part,
+      settings,()=>0,improved,settings.mixActors?undefined:'single',backup);
+    const t=stable??(!settings.refuseInterim&&backup?.first);
+    if(backup?.first)note.provisional={length:backup.first.legs.length,used:!!t&&!stable};
     debit(ledger,part,note);
     stages.push(note);
     if(!t)return;
-    const gained=wanted.filter(o=>held(t.state,o));
+    const gained=stable?wanted.filter(o=>held(t.state,o)):wanted;
     Object.assign(note,{length:t.legs.length,actor:t.state.turn,gained:gained.map(o=>o.plates),
       after:t.state});
     state=t.state;
     legs.push(...t.legs);
+    if(!stable)break;
   }
   if(!legs.length||!cost.budget.walks||cost.available<6)return;
   if(!reaches(state,sites)){

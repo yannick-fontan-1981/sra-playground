@@ -21550,3 +21550,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U782b · Mesurer puis maintenir
 
 [Résultats des 560 parcours](U782-resultats.md). K isolé 8/40 et 74/270, quatre niveaux de plus. Sur SS07, expérience et substitution contribuent ensemble à un niveau. Sur SS04 un porteur temporaire permet de faire mieux. À score égal de 74, les profils diffèrent. Aucun gain indépendant.
+
+### U783a · Remplacement différé et transformation du terrain
+
+[Protocole](U783-protocole.md). Conserver la première ouverture disponible, vérifier un remplacement plus tardif. Opposer deux lectures du matériau, l'une locale à partir d'un changement de bordure, l'autre issue d'une consommation observée dans la même partie.

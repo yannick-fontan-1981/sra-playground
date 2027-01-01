@@ -77,7 +77,7 @@ export function search(g,x,need,ctx,ledger,settings){
 
 // Only the order of exploration and the admissible control set change
 // between the joint search and its conditional subproblems.
-export function explore(g,x,live,ctx,ledger,settings,h,met,controller){
+export function explore(g,x,live,ctx,ledger,settings,h,met,controller,provisional){
   const root={s:x.state,ids:possible(live),cost:0,tests:0};
   const todo=frontier(),done=new Map();
   todo.add(root,0);
@@ -85,6 +85,8 @@ export function explore(g,x,live,ctx,ledger,settings,h,met,controller){
   for(let row;(row=todo.remove());){
     if(row.cost>done.get(stamp(row.s,row.ids)))continue;
     if(met(row.s))return {legs:unfold(row),state:row.s};
+    if(provisional&&!provisional.first&&row.cost&&provisional.accept(row.s))
+      provisional.first={legs:unfold(row),state:row.s};
     if(row.cost>=ctx.remaining)continue;
     if(!ledger.expand())return;
     const dirs=controls(ctx.menu,g,row.s);

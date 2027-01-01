@@ -5,7 +5,9 @@ import {combine} from './constraint-inquiry.mjs';
 import {surfaceMeasures} from './reachable.mjs';
 import {interference} from './access-cuts.mjs';
 import {geometry,key} from './surface-facts.mjs';
+import {alternatives,distinguish} from './material-reading.mjs';
 import {inspectWindow} from './evidence-window.mjs';
+import {supportHistory} from './support-history.mjs';
 import {capabilities} from './capability-recall.mjs';
 import {realize} from './surface-program.mjs';
 
@@ -23,7 +25,8 @@ export function createInquiry({surface={},...settings}={}){
     'withoutForecast','noExchange','noContinuation','noSupport','single','noRight',
     'watch','lateOnly','noReturn','continuous','parallel','noJoint','withhold','retain','forget','withoutUse','twice','rotate','distinct',
     'split','inverted','jointEstimate','noProvision','abandonEarlier','payOnly','risk','services','temporary',
-    'mixActors','withoutCut','observeOnly','defer']);
+    'mixActors','withoutCut','observeOnly','defer','materials','refuseReading',
+    'substrates','refuseMaterial','corroborate','localOnly','interim','refuseInterim']);
   if(Object.values(surface).some(v=>typeof v!=='boolean')||surface.pooled&&surface.depleted)
     throw Error('Unknown mobility control');
   if(surface.disabled)return combine(settings);
@@ -42,28 +45,37 @@ export function createInquiry({surface={},...settings}={}){
       if(x.interruption?.stamp===stamp&&x.interruption.blocked(r.state.agents))r.pool.interference=true;
     }
   }
-  let current,applied;
+  const surfaces=controls.substrates?supportHistory(controls):undefined;
+  let current,applied,assignment;
   const model=combine(settings,{
     measure(v,menu,cost,lack){
       surfaceMeasures.measure(v,menu,cost,lack);
       const x=v.available.get('mobility');
       current=x;
       if(x?.report?.pool){
+        surfaces?.apply(x,cost);
         mark(x);
         assess(x,cost);
         memory?.before(x,cost);
       }
     },
-    forecast(...args){
-      const prediction=surfaceMeasures.forecast(...args);
+    forecast(x,scene,command,cost){
+      const prediction=surfaceMeasures.forecast(x,scene,command,cost);
+      if(prediction&&controls.materials)alternatives(x.m.g,prediction.view,cost);
       if(prediction?.view.ways.length>1)prediction.test=true;
       return prediction;
     },
     inspect(x,before,after,ticket,cost){
-      const t=surfaceMeasures.inspect(x,before,after,ticket,cost,
-        controls.watch?((v,r,c)=>inspectWindow(v,r,c,controls)):undefined);
+      let reading;
+      const examine=(v,r,c)=>{
+        if(controls.materials)reading=distinguish(v.m.g,r,ticket.view,c,controls);
+        if(controls.watch)return inspectWindow(v,r,c,controls);
+      };
+      const t=surfaceMeasures.inspect(x,before,after,ticket,cost,examine);
+      if(reading)t.reading=reading;
       if(!t.stop&&x.report){mark(x);assess(x,cost)}
       if(t.actual)t.outcome=key(t.actual);
+      surfaces?.observe(x,ticket,t,cost);
       memory?.after(x,ticket,t,cost);
       return t;
     },
@@ -74,26 +86,29 @@ export function createInquiry({surface={},...settings}={}){
       return r;
     }
   });
-  if(!memory)return model;
+  if(!memory&&!surfaces)return model;
   return Object.freeze({...model,
     consider(input){
       const response=model.consider(input);
       applied=current?.focus;
+      assignment=current?.m.version===0?current?.material:undefined;
       return response;
     },
     receive(out){
       const feedback=model.receive(out);
-      if(out.credit)memory.credit();
+      if(out.credit){memory?.credit();surfaces?.credit()}
       return feedback;
     },
     boundary(change){
       model.boundary(change);
-      memory.boundary();
-      current=applied=undefined;
+      memory?.boundary();surfaces?.boundary();
+      current=applied=assignment=undefined;
     },
     trace(){
       const observation=model.trace();
-      return observation&&applied?{...observation,recall:structuredClone(applied)}:observation;
+      return observation&&(applied||assignment)?{...observation,
+        ...applied&&{recall:structuredClone(applied)},
+        ...assignment&&{material:structuredClone(assignment)}}:observation;
     }
   });
 }
