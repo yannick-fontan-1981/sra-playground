@@ -62,7 +62,8 @@ export async function detached(entry='model'){
   if(loaded.has(entry))return loaded.get(entry);
   const privateGraph=entry==='model'?graphSuffix:'?'+entry+'-without-proposals';
   const terrain=entry==='surface-inquiry';
-  const positions=terrain?[[name(atlas,'backward-supply'),[[6,17]]]]:[];
+  const positions=terrain?[[name(atlas,'backward-supply'),[[6,17]]],
+    [name(factors,'permutation'),[[36,66]]]]:[];
   const condition=entry==='constraint-inquiry'||terrain;
   const physical=entry==='mobile'||entry==='reachable'||condition;
   const referenceFacts=[

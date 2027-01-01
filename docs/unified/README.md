@@ -21654,3 +21654,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U792a, disponibilité et continuation](U792-protocole.md). Onze bras pour distinguer les moyens accessibles maintenant, l’entrave que l’on peut déplacer et le renouvellement prévu des réserves. Gel sur les seuls départs A+B.
 
 [U792b, quelles réserves comptent vraiment](U792-resultats.md). K 9/40, 80/270 en 2 398 gestes. Un crédit sur SS02 exige à la fois disponibilité présente et révision du rôle d’entrave. La marge future économise cinq développements sans effet sur les gestes. Aucune perte sur A+B.
+
+[U793a, créer le support manquant avant livraison](U793-protocole.md). K construit des obligations de transformation à partir des conditions de contact et de la destination. Refaire l’attribution avec des ressources exclusives et la simuler. Dix bras sur A+B.

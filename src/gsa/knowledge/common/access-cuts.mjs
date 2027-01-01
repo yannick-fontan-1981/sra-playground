@@ -2,6 +2,7 @@
 // a changed hazard or a newly observed passage can defeat the premise.
 // Keeping a condition true is a means. Only the projected global
 // arrangement authorizes an end, even after several local successes.
+import {prerequisitesFor} from './approach-prerequisites.mjs';
 import {approaches} from './approach-supply.mjs';
 import {closed} from '../../factors/processes.mjs';
 import {explore,meter} from './surface-search.mjs';
@@ -117,6 +118,17 @@ export function maintain(g,x,need,ctx,ledger,settings){
         debit(ledger,attempt,proof);
         proof.found=!!stable;
         note.approach=proof;
+        if(settings.reverseNeeds&&!stable&&cost.budget.walks>=2&&cost.available>=7){
+          const budget=meter(cost,true),record={};
+          const path=prerequisitesFor(g,now,wanted,sites,proof.binding.polarity,settings,budget,record);
+          if(path&&budget.open()){
+            stable=explore(g,now,actorLaws,{...ctx,remaining:ctx.remaining-legs.length},budget,
+              settings,path.rank,z=>improved(z)&&path.met(z),'single');
+          }
+          debit(ledger,budget,record);
+          record.found=!!stable;
+          note.dependencies=record;
+        }
       }
     }
     const t=stable??(!settings.refuseInterim&&backup?.first);
