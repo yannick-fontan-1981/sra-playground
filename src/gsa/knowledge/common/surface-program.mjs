@@ -1,3 +1,4 @@
+import {regions} from './regional-access.mjs';
 import {geometry} from './surface-facts.mjs';
 import {examine} from './motion-bounds.mjs';
 import {checkRoute,meter,search} from './surface-search.mjs';
@@ -45,7 +46,8 @@ export function realize(items,ctx,settings){
       const alternative=compete(g,x,items,ctx,settings,stats);
       if(alternative)result.offers.push(alternative);
     }
-    const legs=search(g,x,need,ctx,ledger,settings);
+    const sequence=settings.split&&regions(g,x,need,ctx,ledger,settings);
+    const legs=sequence||search(g,x,need,ctx,ledger,settings);
     if(legs)offer=checkRoute(g,x,legs,items,ctx,ledger,settings);
   }
   if(offer&&cost.available>=4&&cost.open())

@@ -71,18 +71,26 @@ export function search(g,x,need,ctx,ledger,settings){
   const live=need.match?.live??x.laws;
   const h=ranker(g,x,need,ctx,ledger,settings);
   if(!h)return;
+  const found=explore(g,x,live,ctx,ledger,settings,h,s=>reaches(s,need.sites));
+  return found?.legs;
+}
+
+// Only the order of exploration and the admissible control set change
+// between the joint search and its conditional subproblems.
+export function explore(g,x,live,ctx,ledger,settings,h,met,controller){
   const root={s:x.state,ids:possible(live),cost:0,tests:0};
   const todo=frontier(),done=new Map();
   todo.add(root,0);
   done.set(stamp(root.s,root.ids),0);
   for(let row;(row=todo.remove());){
     if(row.cost>done.get(stamp(row.s,row.ids)))continue;
-    if(reaches(row.s,need.sites))return unfold(row);
+    if(met(row.s))return {legs:unfold(row),state:row.s};
     if(row.cost>=ctx.remaining)continue;
     if(!ledger.expand())return;
     const dirs=controls(ctx.menu,g,row.s);
     for(const op of dirs){
       if(op===5&&settings.noExchange)continue;
+      if(controller!=null&&(row.s.turn===controller?op<0:op!==-1-controller))continue;
       const cont=next(g,row.s,op,live,row.ids,ledger);
       if(ledger.stats.cut)return;
       for(const t of cont){

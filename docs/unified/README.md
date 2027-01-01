@@ -21534,3 +21534,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U780b · Transmettre une loi de déplacement
 
 [Résultats et coûts](U780-resultats.md) · [Fiche SS05](distillation/SS05.md). K 8/40 et 68/270 après 520 essais et 19 283 gestes. Quatre crédits de plus en réutilisant la loi liée au participant. Retirer le droit de l'appliquer supprime ces quatre crédits. La contrainte de multiplicité change le choix sur SS07 sans nouveau crédit. Aucun gain externe.
+
+### U781a · Répartir les obligations en conservant leurs effets
+
+[Protocole et contrôles](U781-protocole.md). L'estimation des moyens disponibles devient propre au porteur et à sa région. Les effets de chaque action restent communs. Vérifier si la prise en compte des réalisations antérieures change le trajet, le coût et les crédits.

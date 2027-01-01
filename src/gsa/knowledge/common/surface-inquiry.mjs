@@ -20,7 +20,8 @@ function mark(x){
 export function createInquiry({surface={},...settings}={}){
   record(surface,[],['disabled','passive','noSampling','pooled','depleted','unbound',
     'withoutForecast','noExchange','noContinuation','noSupport','single','noRight',
-    'watch','lateOnly','noReturn','continuous','parallel','noJoint','withhold','retain','forget','withoutUse','twice','rotate','distinct']);
+    'watch','lateOnly','noReturn','continuous','parallel','noJoint','withhold','retain','forget','withoutUse','twice','rotate','distinct',
+    'split','inverted','jointEstimate','noProvision','abandonEarlier','payOnly']);
   if(Object.values(surface).some(v=>typeof v!=='boolean')||surface.pooled&&surface.depleted)
     throw Error('Unknown mobility control');
   if(surface.disabled)return combine(settings);
