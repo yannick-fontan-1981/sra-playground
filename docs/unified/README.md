@@ -21744,3 +21744,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U818** · [Réviser la portée du refus](U818-retour.md). Sur 13 constructions exposées dont 11 solubles, huit succès du contrôle et onze avec l'estimation locale du délai. Même score avec un nouvel essai systématique, deux gestes supplémentaires sur les deux vues. Coût sur contrôle inerte. 51 tests, activation expérimentale en C uniquement.
 
 **U819a** · [Gel du contrôle de composition et des délais en C](U819-protocole.md). 32 tirages, chacun sous six lois et deux vues, plus quatre contrôles de concurrence. 11 conditions dont le spécialiste, la répétition simple et le direct. 14 tests avant tirage, aucune source native.
+
+**U819b** · [Effets inconnus en C](U819-resultats.md). 32 structures solubles sous les cinq lois actives. K10 et le spécialiste 0/32 robustes et 53/160 couples gagnés. Délai local 19/32 et 133/160. Réessai simple 20/32 et 138/160. Deux gains et sept pertes du candidat face au réessai. Les 4 312 épisodes sont reproduits avec traces identiques. Aucun essai du jury.
