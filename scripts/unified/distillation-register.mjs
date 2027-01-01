@@ -19,7 +19,8 @@ export const versions=[
   ['F6g','U787b-commitment','guarded'],['F6c','U787b-commitment','cautious'],
   ['F7m','U789b-matched','keep'],['F7r','U789f-roles','carry'],['F8','U790d-live','joint'],
   ['K6','U794b-native','model'],['F9','U796b-initiative','joint'],['K7','U806b-native','model'],
-  ['F10','U807b-steering','single'],['K8','U808b-native','model'],['F11','U810b-relay','single']
+  ['F10','U807b-steering','single'],['K8','U808b-native','model'],['F11','U810b-relay','single'],
+  ['K9','U812b-native','model']
 ];
 const particular={
   SS07:{up:'Continuité, dépendance du contrôle et limite du chemin à pied',
@@ -110,6 +111,10 @@ const steeringCard={
   next:'K8 les obtient en U808 et les conserve en U810. Tester des prémisses non données'
 };
 const historicalCards={
+  SERI:{page:'SERI.md',method:'Extrapoler une valeur à partir des propriétés mesurées',
+    up:'Retirer la relation historique fait perdre les six niveaux, U769',
+    down:'Reconstruction sur source par K9, U812',
+    next:'Vérifier le transfert de la combinaison conditionnelle sur une autre situation'},
   SS03:{page:'SS03.md',method:'Dépôt indirect par fermeture et propagation',
     up:'Hypothèse issue de la simulation de la suite historique sur un départ exposé',
     down:'K8 retrouve le dépôt sans la suite historique, U808',
@@ -159,7 +164,7 @@ export function rows(){
       if(mode==='K2'&&code!=='DIM6'&&trajectory(k)===trajectory(t))continue;
       if(mode==='K3'&&trajectory(history[i-1].get(code))===trajectory(t))continue;
       if(mode==='K4'&&trajectory(history[versions.findIndex(([x])=>x==='K3')].get(code))===trajectory(t))continue;
-      if(['K5','K6','K7','K8'].includes(mode)&&versions.slice(0,i).some(([name],j)=>
+      if(['K5','K6','K7','K8','K9'].includes(mode)&&versions.slice(0,i).some(([name],j)=>
         name.startsWith('K')&&name!=='K4t'&&readers[j]?.finished&&trajectory(readers[j])===trajectory(t)))continue;
       const solo=mode.startsWith('K'),help=mode.startsWith('F');
       if((mode==='F5'||mode==='F5p')&&versions.slice(0,i).some(([name],j)=>
@@ -210,6 +215,10 @@ export function rows(){
           up:'Principe transmis dans les 96 bases U809 avec limites de transfert',
           down:'Les huit crédits de K8 sont reproduits sans reprise de H. Changement d’auteur au geste 275',
           next:'Éprouver une autre forme de continuité à perception incertaine'},
+        ...mode==='K9'&&code==='SERI'&&{page:'SERI.md',method:'Croiser les propriétés qui prédisent une valeur absente',
+          up:'Contrainte simultanée remontée vers le modèle commun. Une seule règle conserve un niveau',
+          down:'Reconstruction sur source sans la réponse historique, 24 choix identiques à H',
+          next:'Éprouver une relation inédite et protéger les budgets des lecteurs concurrents'},
         ...mode==='K8'&&code==='SS03'&&{page:'SS03.md',method:'Réutiliser la fermeture comme moyen de maintien à distance',
           up:'Lecture de marques et restauration conjointement décisives sur la source, programmation des opérateurs',
           down:'Huit crédits reconstruits depuis les observations. 494 gestes dont une prévision de 152',
@@ -284,6 +293,7 @@ export function render(records){
     '[U808, effet secondaire au service d’une destination](../U808-resultats.md). K seul retrouve les deux derniers niveaux de [SS03](SS03.md), 13 jeux et 97 niveaux. Aucun autre parcours modifié. Pas de gain externe.', '',
     '[U809, propagation sur des géométries nouvelles](../U809-resultats.md). Sur la loi favorable, 37/96 bases dans les deux vues, contre 7 pour le parent. Transfert de planification en C avec lois fournies. Aucun transfert perceptif ou apprentissage entre parties établi.', '',
     '[U810, K8 en relais](../U810-resultats.md). Les 40 parties sont conservées avec 92 crédits de K, 178 de H. Changement de responsabilité sur SS03.', '',
+    '[U812, K9 et propriétés de forme](../U812-resultats.md). [SERI](SERI.md) est reconstruit en 24 gestes. [SS07](SS07.md) perd le dernier niveau par épuisement. 13 parties et 102 crédits, développement seulement.', '',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];
   for(const t of records){

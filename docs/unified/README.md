@@ -21720,3 +21720,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 **U811b** · [Mesure passive des expressions](U811-resultats.md). H rejoué, 7 075 observations ordinaires. 24 besoins sur SERI, 154 sur TR87 et six non anticipés sur SB26. 525 lectures interrompues sur neuf parties. Aucune action attribuée à ce lecteur. Cinq tests.
 
 **U812a** · [Restriction de possibilités par mesures simultanées](U812-protocole.md). Gel de 16 conditions sur les 40 départs A+B. Le moteur commun recherche une valeur absente, avec ou sans lecture concurrente. Développement uniquement.
+
+**U812b** · [K9, contraintes simultanées](U812-resultats.md). A+B 13/40 et 102/270. [SERI](distillation/SERI.md) passe de zéro à six en 24 gestes, [SS07](distillation/SS07.md#u812) perd le dernier niveau par le seul coût de la nouvelle lecture. 38 parcours inchangés. 640 départs, 56 127 gestes et 24 tests. Calcul direct à parité. Régression conservée, développement uniquement.
