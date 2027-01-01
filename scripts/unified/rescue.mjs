@@ -1,5 +1,6 @@
 // F. A serial handover, never a vote. K cannot consult the historical
-// process. Instantiate the latter only after K has publicly declined.
+// process. By default K must decline. One optional experiment assesses
+// initial responsibility before any action, preserving the actual offer.
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import {PublicLearner} from '../../src/gsa/factors/public-learner.mjs';
@@ -35,9 +36,9 @@ export const rescuePolicy='experimental-rescue-'+intact;
 const params={authority:'latch-on-first-decline',intact};
 let manifest;
 
-function follower(factory,learner){
+function follower(factory,learner,enter){
   const k=factory(),events=[];
-  let current,frame,wall=0,initiative=true;
+  let current,frame,wall=0,initiative=true,admission,admissionMs;
   function call(key,input){
     const start=performance.now(),value=k[key](input);
     wall+=performance.now()-start;
@@ -62,6 +63,17 @@ function follower(factory,learner){
     consider(x){
       if(learner?.after)frame=x.frame;
       const r=call('consider',x),p=k.trace().proof;
+      const opening=enter&&admission===undefined;
+      if(opening){
+        const start=performance.now();
+        admission=enter(r?p.project:undefined);
+        admissionMs=performance.now()-start;
+        wall+=admissionMs;
+        if(admission.defer){
+          assert(r&&p.command&&initiative&&!events.length);
+          initiative=false;
+        }
+      }
       if(!r&&initiative){
         // Record only what is available at the actual transfer, before
         // the first command of the next controller or any later frame.
@@ -72,14 +84,14 @@ function follower(factory,learner){
         }
         initiative=false;
       }
-      current={before:digest(p),...r?{command:r.command}:{lack:p.lack}};
+      current={before:digest(p),...r?{command:r.command}:{lack:p.lack},...opening&&{admission}};
       return r;
     },
     commit(x){return call('commit',x)},
     receive(x){const r=call('receive',x);close();return r},
     boundary(x){close();return k.boundary(x)}
   };
-  return {watcher,done(){close();return {wall,events}}};
+  return {watcher,admission:()=>admission,done(){close();return {wall,events,...enter&&{admissionMs}}}};
 }
 
 export function tailBudget(budgets,won,steps){
@@ -142,7 +154,7 @@ export async function rescue(code,transfer){
   const {seed}=baseline.find(t=>t.code===code);
   const {createCommon,receipt}=await (transfer?.module??detached)();
   const knowledge=transfer?.acquire();
-  const first=follower(createCommon,knowledge),stream=new PublicLearner(first.watcher),device=dispatcher(seed);
+  const first=follower(createCommon,knowledge,transfer?.enter),stream=new PublicLearner(first.watcher),device=dispatcher(seed);
   const steps=[],cost=[0],decisions=[];
   let current,waiting=false,hand,history,opening,firstOffer,held;
   const eligible=()=>current.state==='NOT_FINISHED'&&!!current.availableActionIds.length&&
@@ -189,7 +201,7 @@ export async function rescue(code,transfer){
     while(eligible()){
       const choice=examine();
       if(!steps.length)firstOffer=!!choice;
-      if(choice){await advance(ordinary(choice.command));continue}
+      if(choice&&!first.admission()?.defer){await advance(ordinary(choice.command));continue}
       hand={at:steps.length+1,won:current.levelsCompleted,used:cost.at(-1),
         received:digest(visible(current)),remaining:tailBudget(budgets,current.levelsCompleted,cost.at(-1))};
       held=knowledge?.release();
@@ -205,7 +217,7 @@ export async function rescue(code,transfer){
     opening,won:current.levelsCompleted,finished:current.state==='WIN',state:current.state,
     steps,cost,hash:digest(steps)});
   const second=transfer?.acquire();
-  const seen=first.done(),other=follower(createCommon,second);
+  const seen=first.done(),other=follower(createCommon,second,transfer?.enter);
   const proof=await playback(row,other.watcher,'watch');
   const independent=other.done();
   assert.deepEqual(seen.events,independent.events);
@@ -240,17 +252,25 @@ export async function rescue(code,transfer){
   }
   const k=transfer?.reference?transfer.reference(code):read('docs/unified/evidence/U729b-reconstructed.json.gz').items
     .find(t=>t.arm==='model'&&t.origin.code===code).result;
-  assert.equal(k.steps.length,n);
-  assert.equal(k.won,hand?.won??row.won);
+  const yielded=first.admission()?.defer;
+  if(yielded){
+    assert(transfer?.enter&&firstOffer&&hand.at===1&&n===0&&k.steps.length>0);
+    assert.equal(hand.won,0);assert.equal(hand.used,0);
+    assert.equal(seen.events[0].before,digest(k.events[0].proof));
+    assert.deepEqual(seen.events[0].command,k.events[0].proof.command);
+  }else{
+    assert.equal(k.steps.length,n);
+    assert.equal(k.won,hand?.won??row.won);
+  }
   if(transfer?.reference){
     assert.equal(digest(receipt),k.linkage);
     // This host also seals animations between the end-of-step images.
-    assert.deepEqual(row.steps.slice(0,n).map(({film,images,...step})=>step),k.steps);
+    if(!yielded)assert.deepEqual(row.steps.slice(0,n).map(({film,images,...step})=>step),k.steps);
   }
-  for(const [j,t]of k.events.entries())assert.equal(seen.events[j].before,digest(t.proof));
+  if(!yielded)for(const [j,t]of k.events.entries())assert.equal(seen.events[j].before,digest(t.proof));
   return {...row,proof,elapsedMs,hand,history,firstOffer,decisions,linkage:digest(receipt),counts:stream.counts,
     ...knowledge&&{retention:{held,claims:knowledge.claims()}},
-    modelSteps:n,delegated:steps.length-n,modelCredits:k.won,delegatedCredits:row.won-k.won,...seen};
+    modelSteps:n,delegated:steps.length-n,modelCredits:yielded?0:k.won,delegatedCredits:yielded?row.won:row.won-k.won,...seen};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)
   await runAdmissions(import.meta.url,['rescue'],(_,code)=>rescue(code),params);

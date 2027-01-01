@@ -21594,3 +21594,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U786d · Attribution sur les quatre transmissions admissibles
 
 [Les seize parcours et la fiche de SS09](U786-resultats.md). Sur 5 306 gestes, trois correspondances liées et deux décisions changées, 23/32 avec comme sans le message. Le témoin de poussée restitue les gestes du modèle y compris les deux économisés. 378 tests communs réussis. Aucun gain de niveau ni de transfert autonome démontré.
+
+### U787a · Prise en charge initiale et continuité
+
+[Protocole du relais](U787-protocole.md). Sur les ouvertures connues, le critère distingue une tâche tributaire d'un effet encore incertain et une enquête ayant pour but le contact. Dans l'essai de mise au point, SS03 est confié à H au premier geste, qui retrouve ses huit niveaux en 475 commandes. Mesurer séparément les performances autonomes que cette prudence fait abandonner.
