@@ -28,4 +28,6 @@ Les 25 jeux encore ouverts se répartissent ainsi au gel U848b.
 
 ## Registre des preuves
 
-La première passe passive a réconcilié les 270 résultats de H avec les 118 crédits de K et les 152 niveaux restants. Il reste à documenter les 270 lignes, les limites des préfixes communs et les attributions par mécanisme. Le statut initial des nouvelles leçons est V0 au plus. La réutilisation dans une partie, la persistance après redémarrage, l’enrichissement d’un parent et la rétention cumulée seront qualifiés séparément.
+[U850b, inventaire par niveau et mécanisme](U850-inventaire.md) · [preuve](evidence/U850b-inventory.json.gz). Les 270 niveaux de H se répartissent pour K en 118 crédits, 24 essais non aboutis, un niveau atteint sans geste et 127 jamais rencontrés. Les séquences communes s’arrêtent à la première divergence. Le premier test par impasse est une hypothèse de développement. Les niveaux inaccessibles ne reçoivent aucun diagnostic de comportement de K.
+
+La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scripts/unified/teacher-inventory.mjs`. Empreinte `f94074cbecbaf20fb1239c79e0900c68425405716f5dc838ecb64ce2876152a5`. Le statut initial des nouvelles leçons est V0 au plus. La réutilisation dans une partie, la persistance après redémarrage, l’enrichissement d’un parent et la rétention cumulée seront qualifiés séparément.

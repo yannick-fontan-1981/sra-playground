@@ -21860,3 +21860,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U849a — Portée temporelle d’une influence](U849-protocole.md). G3, M et R. Rappel des classes après crédit, recherche de contextes concurrents et réparation d’une condition perdue. Vingt-deux bras de développement sur A+B, dont inversion du départage, facturation séparée et report systématique d’une enquête. 147 tests réussis. Aucun droit supplémentaire.
 
 - [U850a — Index HK, distillation de H vers K](U850-distillation.md) et [mandat scellé](GSA-distillation-systematique-H-vers-K.md). Complément transversal à G, M et R. Les 25 parties inachevées de U848b se répartissent en 9 partielles et 16 sans premier crédit. LS20 et CATR retenus avant toute intervention. Inventaire hors décision, U849 préservé.
+
+- [U850b — Les 270 niveaux et les familles d’intervention](U850-inventaire.md). HK0, rapprochement des 7 078 gestes de H et des 4 078 de K. Au repère U848b, 118 crédits, 24 essais arrêtés, un niveau vu sans geste, 127 non atteints. 39 retraits coûteux dans H et huit retraits plus courts à score égal. Le recensement ne vaut pas acquisition.
