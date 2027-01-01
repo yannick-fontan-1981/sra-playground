@@ -9,10 +9,11 @@ import {read,digest} from './harness.mjs';
 export const target='docs/unified/distillation/registre.md';
 export const versions=[
   ['H','U722b-intact'],['R','U723b-coexistence','relay'],
-  ['K','U761b-native','model'],['F','U761c-relay','model']
+  ['K','U761b-native','model'],['F','U761c-relay','model'],
+  ['K2','U764b-native','model']
 ];
 const particular={
-  DIM6:{up:'Hypothèse de continuité fonctionnelle',down:'Confirmée sur la source, transfert à tester',
+  DIM6:{up:'Maintien permanent réfuté sur la source',down:'Confirmée sur la source, transfert à tester',
     method:'Changer le porteur avant un usage',next:'Opposer vacance et identité',page:'DIM6.md'}
 };
 function readVersion([mode,tag,arm]){
@@ -53,7 +54,10 @@ export function rows(){
       assert(t.opening===h.opening&&t.seed===h.seed);
       if(!t.finished)continue;
       const [mode,tag]=versions[i];
-      const solo=mode==='K',help=mode==='F';
+      // Identical repetitions are covered by the prior entry except
+      // where a new causal test on that capability calls for its own row.
+      if(mode==='K2'&&code!=='DIM6'&&trajectory(k)===trajectory(t))continue;
+      const solo=mode==='K'||mode==='K2',help=mode==='F';
       const sameAs=readers.findIndex(v=>trajectory(v)===trajectory(t));
       const agency=help?t.modelCredits+' K + '+t.delegatedCredits+' H':mode;
       const proof=help&&t.modelCredits===levels&&trajectory(k)===trajectory(t);
@@ -70,7 +74,7 @@ export function render(records){
   const ref=versions.map(([mode,t])=>'['+mode+'](../evidence/'+t+'.json.gz)').join(' · ');
   const lines=['# Distillation des réussites autorisées','',
     '[Consigne](../GSA-distillation-bidirectionnelle.md) · [Unification](../GSA-unification-modelisation-raisonnement-decision.md) · [Filiation](../GSA-filiation-specialisation-apprentissage-continu.md) · [Registre U](../README.md)','',
-    'Les '+new Set(records.map(t=>t.code)).size+' jeux ouverts terminés apparaissent une fois par version de référence victorieuse. H désigne le pilote intact, R la coexistence, K la reconstruction isolée et F le relais. Une même trajectoire peut avoir plusieurs auteurs. Le nombre de lignes ne mesure ni des jeux nouveaux ni la couverture des gestes HID. Les résultats du jury restent entièrement agrégés.','',
+    'Les '+new Set(records.map(t=>t.code)).size+' jeux ouverts terminés apparaissent une fois par version de référence victorieuse. H désigne le pilote intact, R la coexistence, K la reconstruction isolée et F le relais. K2 reprend seulement les différences et la contre-épreuve de durée sur DIM6. Une même trajectoire peut avoir plusieurs auteurs. Le nombre de lignes ne mesure ni des jeux nouveaux ni la couverture des gestes HID. Les résultats du jury restent entièrement agrégés.','',
     'Preuves des versions relevées dans cette édition, '+ref+'. Une fiche liée détaille les hypothèses, les retraits, les coûts et les autres versions significatives. « Absence de preuve » concerne la vérification dans ce sens pour ce registre. Les essais historiques restent acquis.','',
     'Pour clore toute réussite, documenter la montée et la descente séparément, même quand une preuve manque. Conserver le spécialiste et comparer au parent antérieur, à un retrait et à un calcul simple. Un gain sur la source ne suffit pas à établir un transfert.','',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',

@@ -14,6 +14,7 @@
 | [K, U760b](../U760-detour.md) | 0 | 0 | Pas d'opérateur reconnu à la première image |
 | [K, U761b](../U761-porteur.md) | 8 | 294 | Recomposition dans l'agenda commun, pas de plan ni d'action historique |
 | [F, U761c](../U761-relais.md) | 8 | 294 | Zéro geste de secours, 15 gestes de plus que H |
+| [K2, U764b](../U764-duree.md) | 8 | 294 | Révision de la durée sur un démenti observé avant le choix |
 
 Gel de K `ed786bd9bebca74aabef0b4f46c0eb323abf594a`, contrôles [isolés](../evidence/U761b-native.json.gz) au commit `003c42cbaec42072a6d1ab55684a958d3edb4ca8` et [en relais](../evidence/U761c-relay.json.gz) au commit `10e2ca433d34627e6e5679cfe408e7efa48fb32a`. Le spécialiste reste disponible, aucune substitution par défaut.
 
@@ -32,3 +33,7 @@ Le calcul U761b retrouve l'obligation de tenue et lie les rôles à la dispositi
 **Prédiction à contrôler hors de cette disposition.** Si le service est exigé pendant un intervalle et qu'un relais simultané est admis, un autre occupant peut libérer l'ancien porteur pour une obligation incompatible. Le vérificateur qui fige l'identité doit manquer cette solution. Si l'engagement est personnel, si un instant de vacance invalide le service, ou si l'ancien porteur doit rester disponible ailleurs, la même analogie doit être rejetée ou suspendue. En l'absence d'indice discriminant chercher un essai commun sûr ou s'abstenir.
 
 Prévoir en C un témoin à porteur fixe, un témoin permissif, le parent enrichi avec retrait unitaire de la durée ou de l'identité, un calcul direct et des cibles sans exemple ni cache source. Rebrancher le parent obtenu sur les départs ouverts, vérifier les trajectoires et conserver les contre-exemples. La permanence de nouvelles connaissances ne sera revendiquée qu'après rechargement et nouvel épisode.
+
+## U764b · Restriction du parent sur la source
+
+La simple présence d'un occupant sur le lieu contrôlé ne suffit pas à déclencher une obligation permanente. [L'essai de durée](../U764-duree.md) retrouve, dès la première image du dernier niveau, une charge sur un récepteur dont l'appui est libre. Le modèle conserve la condition d'entrée et écarte provisoirement celle de repos. L'appui est libéré pour déplacer une autre charge, puis repris. L'identité du porteur est indispensable dans certains modèles concurrents, échoue ici au cinquième niveau, et sa pertinence ailleurs reste à mesurer. Bilan inchangé en résolution et en gestes. Le geste 233 reste non mesuré dans le bilan des appuis des charges.

@@ -27,7 +27,10 @@ function checkUse(events,i,t){
   if(!turn||turn.proof.scope!==events[i].proof.scope)return;
   const f=forecast(turn.proof),r=readPosition(turn.review);
   if(!f||!r?.actual)return;
-  if(f.from.turn!==t.layer||r.actual.agents[t.layer]!==t.to)return;
+  if(f.from.turn!==t.layer)return;
+  if(t.cargo){
+    if(f.from.boxes[t.layer].includes(t.to)||!r.actual.boxes[t.layer].includes(t.to))return;
+  }else if(r.actual.agents[t.layer]!==t.to)return;
   if(!same(t.available,support(f.from,t.site)))return;
   if(t.kind==='surface')assert.equal(t.site,t.to);
   return {at:i+t.in,latent:!!r.latent.length};
