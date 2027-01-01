@@ -62,6 +62,11 @@ function readVersion([mode,tag,arm]){
 // commands and their returns, not that policy-specific identifier.
 const trajectory=t=>digest(t.steps.map(s=>[s.level,s.action,s.point?.x??null,s.point?.y??null,s.changed,s.after]));
 const pending='Absence de preuve';
+const historicalCards={
+  SS07:{page:'SS07.md#ss07',up:'Disponibilité régionale confirmée sur trajectoires',
+    down:'Prévisions reconstruites, choix autonome à tester',method:'Mouvement relatif et renouvellement',
+    next:'Faire décider depuis le stock accessible et réviser les seuls faits démentis'}
+};
 export function rows(){
   const history=versions.map(readVersion);
   const {pairs}=verdict();
@@ -98,6 +103,7 @@ export function rows(){
         method:card&&!uses?'Attribution à isoler':current.method,
         next:card&&!uses?'Isoler le mécanisme de '+mode:current.next,page:current.page,
         ...mode==='H'&&entry(code,pairs),
+        ...(mode==='H'||help&&t.delegatedCredits===levels&&trajectory(h)===trajectory(t))&&historicalCards[code],
         ...mode==='K4'&&{method:'Inclure un effet vide mesurable',up:'Portée locale et causes compatibles',
           down:'Nouvelle suite sur la source, gain en C exposé'},
         ...mode==='K4t'&&{method:'Conserver les effets indiscernables',up:'Retrait causal sur projet court',
@@ -120,6 +126,7 @@ export function render(records){
     '[Construction différée U774](../U774-resultats.md). K4 retrouve sur FT09 le parcours du témoin K4t. Sur A+B la construction différée seule ne change aucune commande.','',
     '[Contrôle U775 sur C inédit](../U775-resultats.md). La construction différée passe de 44 à 64 couples sur 240, sans perte. Le contact seul et le retrait du signe montrent des gains et des pertes.','',
     '[Réouverture U776](../U776-resultats.md). Sur les deux archives C de développement, 11 et 14 gains sans perte. Les lois jumelles des gains étaient inabordables. Le pilote isolé réinstrumenté reproduit K4 en natif.','',
+    '[Première fiche SS07](SS07.md) · [Test de la dynamique U777](../U777-resultats.md). Projections conservées, 110 erreurs communes observables, reprise des charges vérifiée séparément de la décision.','',
     '[Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.','',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];

@@ -21506,3 +21506,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U777a · Contrat du terrain partagé
 
 [Étape préalable à la reprise de SS07](U777-protocole.md). Reconstruire les transformations locales de U762 depuis l’assertion du modèle. Comparer les prévisions et les retours sur dix parcours ouverts, puis éprouver la disponibilité et le devenir des charges. Cinq tests de la représentation dont 2 187 dispositions finies et sept contrôles existants. Aucun droit de choix ajouté au lecteur passif.
+
+### U777b–c · Une fonction peut survivre au démenti d’une autre
+
+[Mesures et contrôles](U777-resultats.md) · [SS07](distillation/SS07.md). 3 743 ensembles d’effets locaux reconstruits à l’identique, 3 559 compatibles sur 3 669 retours lisibles. Solde régional vérifié sur 65 conversions, contre 54 et 48 par comptage. Suivi de neuf unités jusqu’à une autre conversion contre sept avec exigence de confirmation globale. La restriction aux seuls faits inchangés suffit ici. SS08 interrompt la continuité. Aucun geste autonome supplémentaire à ce stade.

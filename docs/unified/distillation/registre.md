@@ -22,6 +22,8 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 
 [Réouverture U776](../U776-resultats.md). Sur les deux archives C de développement, 11 et 14 gains sans perte. Les lois jumelles des gains étaient inabordables. Le pilote isolé réinstrumenté reproduit K4 en natif.
 
+[Première fiche SS07](SS07.md) · [Test de la dynamique U777](../U777-resultats.md). Projections conservées, 110 erreurs communes observables, reprise des charges vérifiée séparément de la décision.
+
 [Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.
 
 | Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |
@@ -103,8 +105,8 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 | SS05 | [F U761c](../evidence/U761c-relay.json.gz) | 8 | 0 K + 8 H | 379 | H | Attribution à instruire | Absence de preuve | Absence de preuve | Décomposer le projet R |
 | [SS06](../U769-attribution.md#ss06) | [H U722b](../evidence/U722b-intact.json.gz) | 8 | H | 346 | — | mouvement relatif | Dépendance sur source, parent à tester | Réemploi à tester | Chercher si la fonction exige le même porteur ou seulement une position relative préservée |
 | SS06 | [F U761c](../evidence/U761c-relay.json.gz) | 8 | 0 K + 8 H | 346 | H | Attribution à instruire | Absence de preuve | Absence de preuve | Identifier la compétence décisive de H |
-| [SS07](../U769-attribution.md#ss07) | [H U722b](../evidence/U722b-intact.json.gz) | 8 | H | 569 | — | mouvement relatif | Dépendance sur source, parent à tester | Réemploi à tester | Chercher si la fonction exige le même porteur ou seulement une position relative préservée |
-| SS07 | [F U761c](../evidence/U761c-relay.json.gz) | 8 | 0 K + 8 H | 569 | H | Attribution à instruire | Absence de preuve | Absence de preuve | Identifier la compétence décisive de H |
+| [SS07](SS07.md#ss07) | [H U722b](../evidence/U722b-intact.json.gz) | 8 | H | 569 | — | Mouvement relatif et renouvellement | Disponibilité régionale confirmée sur trajectoires | Prévisions reconstruites, choix autonome à tester | Faire décider depuis le stock accessible et réviser les seuls faits démentis |
+| [SS07](SS07.md#ss07) | [F U761c](../evidence/U761c-relay.json.gz) | 8 | 0 K + 8 H | 569 | H | Mouvement relatif et renouvellement | Disponibilité régionale confirmée sur trajectoires | Prévisions reconstruites, choix autonome à tester | Faire décider depuis le stock accessible et réviser les seuls faits démentis |
 | [SS08](../U769-attribution.md#ss08) | [H U722b](../evidence/U722b-intact.json.gz) | 8 | H | 279 | — | mouvement relatif | Dépendance sur source, parent à tester | Réemploi à tester | Chercher si la fonction exige le même porteur ou seulement une position relative préservée |
 | SS08 | [F U761c](../evidence/U761c-relay.json.gz) | 8 | 0 K + 8 H | 279 | H | Attribution à instruire | Absence de preuve | Absence de preuve | Identifier la compétence décisive de H |
 | [SS09](../U769-attribution.md#ss09) | [H U722b](../evidence/U722b-intact.json.gz) | 8 | H | 393 | — | mouvement relatif, sonde de déplacement | Dépendance sur source, parent à tester | Réemploi à tester | Chercher si la fonction exige le même porteur ou seulement une position relative préservée |
