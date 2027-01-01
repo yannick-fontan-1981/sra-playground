@@ -21482,3 +21482,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U774a · Différer les conséquences dominées
 
 [Protocole](U774-protocole.md). Les hypothèses d’association restent évaluées sur les observations. Lorsque le score est indépendant de la réalisation, essayer le meilleur rang cohérent et préserver toutes les égalités. Contrôles à charge égale du silence, de la construction exhaustive et du direct sur C exposé puis A+B. Mesurer séparément l’effet du pas et du motif en C, sans nouvelle vue native.
+
+### U774b–d · Distinguer score, activation et coût
+
+[Mesures et reproduction](U774-resultats.md) · [Registre](distillation/registre.md). Sur C exposé, 138/224 couples sous les deux apparences contre 101, 37 gains et aucune perte. Une interaction positive entre économie de branches et prévision du silence. Quatre écarts entre apparences persistent. Le contrôle du rendu retrouve 142 sur 224 dans les trois conditions. A+B, 320 parcours, K inchangé à 8 jeux et 52 niveaux. Douze gestes de FT09 changent du fait de l’effet silencieux. Le calcul différé seul ne change aucune action en natif. Le témoin groupé atteint 140/224 en C exposé. Vérifier l’extension sans sélection sur C inédit.

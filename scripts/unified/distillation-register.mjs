@@ -13,11 +13,12 @@ export const versions=[
   ['H','U722b-intact'],['R','U723b-coexistence','relay'],
   ['K','U761b-native','model'],['F','U761c-relay','model'],
   ['K2','U764b-native','model'],['K3','U771b-native','model'],
-  ['F3','U771c-relay','model'],['K4t','U772b-native','first']
+  ['F3','U771c-relay','model'],['K4t','U772b-native','first'],
+  ['K4','U774d-native','model']
 ];
 const particular={
   FT09:{up:'Loi relative et limite du témoin sans voisin',down:'Réemploi local et transfert partiel en C',
-    method:'Apprendre une relation puis combiner les effets',next:'Retarder les affectations dominées',page:'FT09.md'},
+    method:'Apprendre une relation puis combiner les effets',next:'Éprouver le calcul différé en C inédit',page:'FT09.md'},
   AMZE:{up:'Restriction confirmée sur source',down:'Reconstruction et contraste avec ZIPP',
     method:'Arrivée et effet du départ',next:'Retarder la disparition de la trace',page:'AMZE.md'},
   CAVA:{up:'Portée locale et retour sous hypothèse',down:'Source et C avec perte en sens unique',
@@ -81,6 +82,7 @@ export function rows(){
       // where a new causal test on that capability calls for its own row.
       if(mode==='K2'&&code!=='DIM6'&&trajectory(k)===trajectory(t))continue;
       if(mode==='K3'&&trajectory(history[i-1].get(code))===trajectory(t))continue;
+      if(mode==='K4'&&trajectory(history[versions.findIndex(([x])=>x==='K3')].get(code))===trajectory(t))continue;
       const solo=mode.startsWith('K'),help=mode.startsWith('F');
       if(mode==='F3'&&f.modelCredits===t.modelCredits&&
          digest(f.decisions)===digest(t.decisions)&&trajectory(f)===trajectory(t))continue;
@@ -96,6 +98,8 @@ export function rows(){
         method:card&&!uses?'Attribution à isoler':current.method,
         next:card&&!uses?'Isoler le mécanisme de '+mode:current.next,page:current.page,
         ...mode==='H'&&entry(code,pairs),
+        ...mode==='K4'&&{method:'Inclure un effet vide mesurable',up:'Portée locale et causes compatibles',
+          down:'Nouvelle suite sur la source, gain en C exposé'},
         ...mode==='K4t'&&{method:'Conserver les effets indiscernables',up:'Retrait causal sur projet court',
           down:'En C, cinq gains et deux pertes',next:'Mesurer la marge après le test'}});
     }
@@ -106,13 +110,14 @@ export function render(records){
   const ref=versions.map(([mode,t])=>'['+mode+'](../evidence/'+t+'.json.gz)').join(' · ');
   const lines=['# Distillation des réussites autorisées','',
     '[Consigne](../GSA-distillation-bidirectionnelle.md) · [Unification](../GSA-unification-modelisation-raisonnement-decision.md) · [Filiation](../GSA-filiation-specialisation-apprentissage-continu.md) · [Registre U](../README.md)','',
-    'Les '+new Set(records.map(t=>t.code)).size+' jeux ouverts terminés apparaissent une fois par version de référence victorieuse. H désigne le pilote intact, R la coexistence, K la reconstruction isolée et F le relais. K2 reprend seulement les différences et la contre-épreuve de durée sur DIM6. K3 indique les parcours différents de U764b après la reconstruction des contraintes de référence. F3 précise les changements de parcours ou de responsabilité par rapport à F. K4t est un témoin de projet court, limité aux gains attribués à la révision dans ce témoin. Une même trajectoire peut avoir plusieurs auteurs. Le nombre de lignes ne mesure ni des jeux nouveaux ni la couverture des gestes HID. Les résultats du jury restent entièrement agrégés.','',
+    'Les '+new Set(records.map(t=>t.code)).size+' jeux ouverts terminés apparaissent une fois par version de référence victorieuse. H désigne le pilote intact, R la coexistence, K la reconstruction isolée et F le relais. K2 reprend seulement les différences et la contre-épreuve de durée sur DIM6. K3 indique les parcours différents de U764b après la reconstruction des contraintes de référence. F3 précise les changements de parcours ou de responsabilité par rapport à F. K4t est un témoin de projet court, limité aux gains attribués à la révision dans ce témoin. K4 signale les parcours du modèle complet U774d différents de K3. Une même trajectoire peut avoir plusieurs auteurs. Le nombre de lignes ne mesure ni des jeux nouveaux ni la couverture des gestes HID. Les résultats du jury restent entièrement agrégés.','',
     'Preuves des versions relevées dans cette édition, '+ref+'. Une fiche liée détaille les hypothèses, les retraits, les coûts et les autres versions significatives. « Absence de preuve » concerne la vérification dans ce sens pour ce registre. Les essais historiques restent acquis.','',
     'Pour clore toute réussite, documenter la montée et la descente séparément, même quand une preuve manque. Conserver le spécialiste et comparer au parent antérieur, à un retrait et à un calcul simple. Un gain sur la source ne suffit pas à établir un transfert.','',
     '[Retraits U768](../U768-distillation.md) · [Journal des 777 gestes](gestes.md). La reconstruction reproduit U764b. Les fiches K ne sont attribuées au relais que pour des gestes tous émis par K et identiques. Elles ne qualifient jamais H ou R par simple égalité de parcours.','',
     '[Relais U771c](../U771-relais.md) · [75 décisions supplémentaires de K](FT09-gestes.md). F3 reproduit K3 sur les huit jeux où K3 a agi. Sur les 32 autres, H intervient dès le premier geste. F3 compte 40 réussites en tout, dont huit par K.','',
     '[Révision U772](../U772-revision.md) · [Vérification du projet choisi](FT09-revision.md). K avec classement complet reste à 8 jeux et 52 niveaux. Le témoin court passe de 5 à 6 jeux sans les cumuler avec K.','',
     '[Contrastes de U773](../U773-resultats.md). En C, la conservation ajoute trois réussites nettes au témoin court. Prévoir un effet vide en donne deux de plus au modèle complet. Aucune de ces unités ne compte comme un jeu natif.','',
+    '[Construction différée U774](../U774-resultats.md). K4 retrouve sur FT09 le parcours du témoin K4t. Sur A+B la construction différée seule ne change aucune commande.','',
     '[Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.','',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];
