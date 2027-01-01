@@ -1,0 +1,44 @@
+# HOLE · Maintenir un réglage et préparer une expérience discriminante
+
+[Registre](registre.md) · [Trois niveaux](../GSA-trois-niveaux-enrichissement-intellectuel.md) · [Preuves et contrôles](../U864-resultats.md) · [Programme U864a](https://github.com/yannick-fontan-1981/sra-playground/commit/00e1b0c3ee774042658137062177b0b4bb696bb9)
+
+## Origine
+
+En développement natif autorisé, H obtient six niveaux en 71 commandes. L’examinateur a retrouvé l’affectation comme compétence nécessaire dans le spécialiste, par retrait. Le retrait de l’itinéraire seul conserve les six niveaux. Les [mesures de H](../evidence/U864a-coupling.json.gz) restent à l’extérieur. K sans le cours s’arrête en deux gestes sans crédit. Le premier manque est la formation d’une question de classement à partir de plusieurs objets contenus dans un autre. Vient ensuite la distinction entre régler et appliquer.
+
+| Objet | Fourni au moteur | Produit par K | Portée |
+|---|---|---|---|
+| Perception | Segmentation, notion d’enveloppe, hypothèse d’effacement | Groupes, contenu, encadrements d’exemples et support implicite au sixième départ | Image courante |
+| Critère et propriétés | Conformité à des exemples, mesures de taille, aspect, contenu et motifs | Choix du nombre de parties et six correspondances différentes | Niveau |
+| Hypothèses | Réglage maintenu, loi individuelle, collective ou conditionnelle | Identification du rôle des marques, distinction des obligations | Niveau |
+| Ordre | Préférence pour une intervention informative si le projet prudent est trop long | Régions 14 et 15, réglages associés, ordre des quatre premières commandes | Projet |
+| Retour | Comparaison des valeurs de chaque témoin avec les projections | Réfutation de deux lois et nouvelle suite | Jusqu’au crédit |
+| Mémoire | Les vingt leçons stables et le code reviennent au départ | Aucune table de réponse transportée | Pas de mémoire entre parties |
+
+## N1 · Éprouvé, V1 en développement
+
+Le premier clic vise un réglage. Son retour montre la marque attendue et aucune modification des sites. Le second change le site visé. Sur les six niveaux, les exemples visibles donnent successivement deux, trois, quatre, cinq, six puis cinq correspondances. Le dernier niveau demande une nouvelle hypothèse de cadre. Le projet prudent dépasse 33 commandes. La préparation choisie a trois prévisions observables. Le [retrait à calcul égal](../U864-resultats.md#contrastes-et-interactions) situe au geste 53 l’influence de cette préparation. Au geste 56, la prévision principale est démentie et les valeurs des 25 témoins concordent avec la concurrente sélective. Après révision, le modèle prédit aussi l’application conjointe du geste 71.
+
+K termine en **5 + 6 + 10 + 10 + 21 + 25 = 77**. Le maintien du réglage ou la description des parties seuls ne débloquent pas le premier départ. Les quatre interventions « priorité et loi », « priorité seule », « loi seule », « aucune » produisent 6, 5, 5, 5 crédits. Une seule situation exige ici la préparation étudiée. La conservation de H reste justifiée. Les six gestes supplémentaires de K excluent un bénéfice de longueur face au spécialiste complet. Aucun essai indépendant.
+
+## N2 · Deux sens à distinguer
+
+**Descente acquise dans le code, V1.** Le [classifieur partagé](../../../src/gsa/knowledge/common/descriptive-classes.mjs) quitte la description de suites de CATL pour des relations entre contenant et contenu. La propriété présentée change, de même que le rôle de la réponse qui devient un réglage à appliquer. Retirer le classement fait perdre les six crédits dans les deux tâches. Retirer les propriétés de contenu tout en conservant les dimensions arrête l’élève au premier niveau sur HOLE. Ce branchement explicite a été réalisé par le développeur. Ni les noms de couleurs ni les tables de CATL n’entrent dans la nouvelle décision.
+
+**Montée de la préparation, V0 pour le parent à éprouver.** Un projet ordinaire peut être trop coûteux et les effets immédiats peu informatifs. Une première opération peut créer une circonstance dans laquelle une seconde sépare les prévisions qui mènent à des suites incompatibles. Enlever la couleur, le groupe spatial, le nombre de sites et les clics. Conserver le coût avant la mesure, la possibilité d’obtenir le retour à temps, le risque de détruire une option et le besoin d’une autre décision après le résultat. Le contre-exemple attendu est un enjeu déjà tranché, une mesure qui arrive trop tard ou une création de contexte qui consomme la dernière possibilité d’agir.
+
+**Épreuve ouverte hors source.** Construire dans C, sans trace native, une autre famille où les interventions portent sur des rôles qui semblent équivalents. Tester la préparation, son influence retirée à dépense égale, l’observation ordinaire, la règle immédiate, les cas dangereux et les paires impossibles à départager. La simple transposition écrite ne clôt pas la redescente.
+
+## N3 · Préparation entre raisonnements, V0
+
+La difficulté est la suivante. Deux opérations intellectuelles peuvent fournir les mêmes réponses sur toutes les lectures initiales alors que leurs conditions de validité divergent. La correspondance est proposée par le développeur. Le programme doit repérer une demande encore indécise, construire une circonstance qui révèle le coût ou la validité de l’une des voies et reconsidérer son choix. Le calcul direct à mêmes hypothèses et la comparaison de structure constituent des témoins. La vérification externe n’est accessible qu’à l’examinateur.
+
+| Effet | État au gel | Preuve attendue |
+|---|---|---|
+| Validité de la conclusion | Non éprouvé | Égalité contre structure, ou preuve locale contre engagement durable |
+| Voie et choix intellectuel | Non éprouvé | Premier essai choisi et prévision antérieure, retrait de l’influence et renversement |
+| Décision et résultat | Non éprouvé | Retrait de la voie et des deux droits ensemble, réussite et dommage |
+| Apprentissage suivant | Non éprouvé | Courbe à budgets fixés, seuil stable, échecs inclus |
+| Rétention et révision | Non éprouvé | États ordonnés et inversés, correction, transfert sans sources en processus neuf |
+
+Le [premier résultat réflexif de CATL](../U863-apprendre-verification.md) appartient au classement des occasions de contrôle. Il ne vaut pas essai de la préparation elle-même. Ces deux questions restent ouvertes indépendamment de l’avancement natif.
