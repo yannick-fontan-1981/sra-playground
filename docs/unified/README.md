@@ -21900,3 +21900,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U859a — Réserver le retour et évaluer le geste partagé](U859-protocole.md). Même cours, même budget. Comparaison sur 40 et onze bras sur six cas. Le passif U858b avait perdu deux crédits.
 
 - [U859b — Reprise des vérifications après action](U859-resultats.md). Sur LOGI, le passif retrouve deux crédits, interaction +1, et la trajectoire témoin. 23 892 gestes vérifiés. Élève actif à 18/40 et 135/270 sans changement des 40 parcours. Aucune acquisition durable revendiquée.
+
+- [U860a — Apprentissage autonome après distillation, mandat et jalons](U860-apprentissage.md) · [Mandat](GSA-distillation-apprentissage-autonome.md) · [Photographie immuable U858b](GSA-capital-intellectuel-U858b.md). Recompte hors décision, suivi séparé des relations fournies, déduites, employées et retenues. L’épreuve des équivalences sera isolée en C, sans enrichissement croisé des parties natives.

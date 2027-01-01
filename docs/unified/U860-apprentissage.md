@@ -1,0 +1,21 @@
+# U860 · Apprentissage autonome et capital intellectuel
+
+[Registre U](README.md) · [HK](U850-distillation.md) · [G](U834-generation.md) · [M](U836-affinites.md) · [R](U838-coherences.md) · [Fiches par jeu](distillation/registre.md)
+
+## Repères conservés
+
+| Original reçu | Octets | SHA256 | Objet Git |
+|---|---:|---|---|
+| [Mandat en onze sections](GSA-distillation-apprentissage-autonome.md) | 31036 | `87668003CBCD72C41991E6A78185680FB41EC6D6B649B3FC93C22EA683626319` | `dd59331035140d547ca909f40cc6a0eeabf84ed2` |
+| [Photographie de U858b](GSA-capital-intellectuel-U858b.md) | 6802 | `C5E677D034BEF9B3F32204E521C7D6AFF9035C563FD9DF0A6B451BA3F4ABAE82` | `09817a7b418199da9a31f332afaf42b0632d4ade` |
+
+Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’enseignement explicite et ses limites. [U859b](U859-resultats.md) fournit le contrôle contemporain de la réception des observations. Les deux questions sont le progrès de résolution à budget constant et le progrès d’acquisition à programme constant. Une restauration du cours fourni reproduit son chargement. Le niveau de preuve V2 requiert une connaissance produite par le programme puis utilisée après redémarrage.
+
+## Ordre des vérifications
+
+1. Reconstituer depuis les gels l’offre, les emplois, les retraits, les coûts et les lacunes observables. Conserver l’unité sémantique, la version et la preuve séparées.
+2. Avant tout exemple de la nouvelle expérience C, figer programme, générateur, observations, budgets, contrôles, mesures et procédure de tirage. Examiner si les effets autorisent l’échange de deux rôles, y compris lorsque l’ordre, la portée ou le délai l’interdisent. [LOGI](distillation/LOGI.md) est l’inspiration de développement. Aucune trace native ne fournit l’apprentissage.
+3. Séparer la prévision de la décision, refaire la décision sans le droit d’exploiter le souvenir, inverser les formations, puis mesurer rétention, transfert hors source, coûts et dommages. Poursuivre les lignées d’agrégation et de renouvellement.
+4. En parallèle, préserver la classification en cours et qualifier les conversions HK. G suscite les expériences, M compose et débite les calculs, R éprouve leurs conditions de validité. Sur A+B les mémoires restent limitées à la partie. C est isolé. Aucun accès aux confirmations, à D ou à une mémoire de jury. H, F12, U447z et le défaut restent intacts.
+
+## Journal de preuves
