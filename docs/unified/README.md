@@ -21816,3 +21816,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U835b — Première relation sans premier crédit](U835-resultats.md) et [U836b — Carte des capacités](U836-carte.md). 360 parcours, 0 perte, six deuxièmes gestes changés. 18 formes observées dans les réponses de l'atlas, 900 vérifiées sur leurs propres essais.
 
 - [U837a — Préconditions, liaison et ordre](U837-protocole.md). Gel indépendant M sur 40 départs, 17 bras. Garder le contre-exemple des quatre crédits évincés sans protection, payer la génération et examiner le premier choix utile.
+
+- [U838a — Référentiels, conventions et intentions](U838-coherences.md). [Mandat R1–R12](GSA-referentiels-coherence-conventions-intentions.md) rattaché à [G0–G8](U834-generation.md) et [M1–M9](U836-affinites.md). M poursuit son expérience sans R. Les 20 ouvertures G3 servent d’abord à une enquête passive.

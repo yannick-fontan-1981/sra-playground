@@ -36,3 +36,7 @@ Le [mandat M1–M9](GSA-metaconnaissance-affinites-intellectuelles.md) précise 
 
 - [G3, U835b](U835-resultats.md). 20/20 premiers gestes, 13/40 prévisions concordantes et 0/20 premier crédit parmi les silences, 15/40 et 112/270 sur les 40 départs, en 3 918 gestes. Six suivis changés et une prévision de moins que le contrôle. Préserver les parcours complets.
 - [M1–M2, U836b](U836-carte.md). [900 formes](U836-formes.md), 18 mobilisées, diagnostic de l'ambiguïté sur les 48 hypothèses de correspondance. Éprouver ensuite la liaison sans ordre fourni.
+
+### U838a · Les attentes avant le choix
+
+[Mandat R1–R12](GSA-referentiels-coherence-conventions-intentions.md) et [carte d’intégration](U838-coherences.md). R formule une question réfutable, M recherche les moyens, G encadre le coût et K conserve la décision. [U837](U837-protocole.md) demeure le témoin autonome de M sans R.
