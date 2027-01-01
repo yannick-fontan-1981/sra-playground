@@ -21622,3 +21622,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U789c · Séparation des apprentissages du spécialiste
 
 [Essai factoriel et deux contrôles de compteurs](U789-retraits.md). Uniquement sur l'accord complet mesuré par U789b, les dix conditions sont définies avant le calcul. Les autres suites restent exclues de cette attribution.
+
+### U789d · Le premier geste et la réussite ne dépendent pas des mêmes éléments
+
+[Résultat des dix comparaisons](U789-composantes.md). 3 170 gestes revérifiés. Deux parcours de 444 gestes gagnent, l'un changeant la commande 52, l'autre la 96. Les inférences seules, les récompenses par type d'action et les compteurs n'expliquent pas cinq niveaux de différence. Rechercher l'acquis dans la mémoire des autres groupes.
