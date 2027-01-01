@@ -21764,3 +21764,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U824a** · [Compatibilité par blocs](U824-protocole.md). Corriger la soumission des grandes matrices en débitant chaque bloc à l'avance, sans lever les bornes. Même tirage que U823, résultat de développement séparé.
 
 **U822b** · [La question a-t-elle été ouverte en natif ?](U822-resultats.md). 480 parcours et 43 969 gestes. 15/40 et 109/270, choix conservés. La nouvelle déduction reste inutilisée en condition entière. Seize besoins sous privation de mémoire, vingt gestes supplémentaires à privation égale et aucun crédit de plus.
+
+**U823b et U824b** · [Première réserve de structures](U823-resultats.md) et [contrats de calcul](U824-resultats.md). 21/40 robustes, 123/200 couples contre 10 et 118 au seul traitement du délai. 31 gains et 26 pertes. 184 exceptions sur trois témoins corrigées sans effet sur les choix du candidat. Chaque campagne de 9 464 épisodes est reproduite. Aucun accès au jury.
