@@ -21726,3 +21726,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 **U813a** · [Conditions nécessaires et coût de la perception](U813-protocole.md). Gel des deux critères, des sept bras actifs et de la comparaison passive avec U811. Objectif de conservation sur le développement. 28 tests.
 
 **U813b** · [Deux filtres pour préserver les deux lectures](U813-resultats.md). K9i 14/40 et 103/270. SS07 revient à 8 avec interaction +1. SERI conserve ses six crédits. 280 départs, 24 620 gestes, 213 lectures et 184 besoins passifs préservés. Coupures passives de 525 à 30, CPU actif en hausse. Aucun gain indépendant ni promotion.
+
+**U814a** · [Contrôle d'une conséquence et de ses prémisses](U814-protocole.md). Gel des 17 conditions sur A+B. La modélisation déduit la partie modifiable, apprend des substitutions et reprend une réalisation sous conditions. 36 tests et contre-exemple de cible périmée. Aucun changement de l'édition par défaut.

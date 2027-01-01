@@ -64,17 +64,22 @@ const denied=['coexistence','learner','reading-order','field-reader',
 const digest=t=>createHash('sha256').update(t).digest('hex');
 const loaded=new Map();
 export async function detached(entry='model'){
-  assert(['model','inquiry','inherited','acquisition','episode','conditioned','mobile','reachable','incidence','constraint-inquiry','surface-inquiry','symbol-observations','expression-inquiry'].includes(entry));
+  assert(['model','inquiry','inherited','acquisition','episode','conditioned','mobile','reachable','incidence','constraint-inquiry','surface-inquiry','symbol-observations','expression-inquiry','term-inquiry'].includes(entry));
   if(loaded.has(entry))return loaded.get(entry);
   const privateGraph=entry==='model'?graphSuffix:'?'+entry+'-without-proposals';
-  const expressions=entry==='expression-inquiry';
+  const terms=entry==='term-inquiry';
+  const expressions=terms||entry==='expression-inquiry';
   const terrain=entry==='surface-inquiry'||expressions;
   // Preserve measurement, transduction and physical hypotheses. No
   // suggested answer, historical priority or previous action generator.
   const symbols=expressions?[...markings,
     [name(factors,'phrases'),[[3,4],[8,8],[11,89],[94,103],[120,143]]],
     [name(factors,'interventions'),[[134,138]]],
-    [name(factors,'equations'),[[1,1],[3,57]]]
+    [name(factors,'equations'),[[1,1],[3,57]]],
+    // Domain propagation and enumeration only. Retain no historical
+    // solution, preference, destination, steering, change or trial.
+    ...terms?[[name(factors,'synthesis'),[[9,29]]],
+      [name(factors,'operators'),[[4,4],[7,11],[17,48]]]]:[]
   ]:[];
   const positions=terrain?[[name(atlas,'backward-supply'),[[6,17]]],
     [name(factors,'permutation'),[[36,66]]]]:[];
@@ -101,7 +106,7 @@ export async function detached(entry='model'){
       assert(url.startsWith(root.href));
       const path=url.slice(root.href.length,-privateGraph.length);
       assert(!denied.includes(path),path);
-      if(expressions)assert(!['missing','reconstruction','synthesis','operators','credence','series-study','table-trials']
+      if(expressions)assert(!['missing','reconstruction',...terms?[]:['synthesis','operators'],'credence','series-study','table-trials']
         .some(k=>path===name(factors,k)),path);
       if(observing)assert(!['missing','reconstruction','equations','phrases','synthesis','operators','laws'].some(k=>path===name(factors,k)),path);
       if(physical)assert(!['learner','effect-access','mobile-support','rival-support','layered-plans','projects-solver','causal-order','turnstile','supports','staging'].some(s=>path===name(atlas,s)),path);

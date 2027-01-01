@@ -73,7 +73,8 @@ export function propose(requests,context,options,x){
     ...options.noRight&&{measureOnly:true}});
   return {offers,attempts};
 }
-export function createInquiry({expression={},...settings}={}){
+export function createInquiry(options){return withControls(options)}
+export function withControls({expression={},...settings}={},controls){
   record(expression,[],['disabled','whole','noPaint','noCounting','noAngular','noPairs','commonContext',
     'flatEvidence','firstAvailable','noRight','onlyUnexplained','ungated','oneRule','indexed','openLattice','openBridge']);
   if(Object.values(expression).some(t=>typeof t!=='boolean'))throw Error('Unknown evidence control');
@@ -92,9 +93,13 @@ export function createInquiry({expression={},...settings}={}){
       const result=observeMarks(state.scene,menu,cost);
       if(!result.report){state.missing.expression=result.lack;return}
       current={report:result.report};
+      if(controls&&current.report.focus)controls.open(current);
       state.available.set('expression',current);
     },
-    measurements:{expression:[forecast,examine]},
-    effects:{complete:(r,c)=>propose(r,c,options,current)}
+    measurements:{expression:[
+      (x,...args)=>x.terms?controls.forecast(x,...args):forecast(x,...args),
+      (x,...args)=>x.terms?controls.examine(x,...args):examine(x,...args)
+    ]},
+    effects:{complete:(r,c)=>current?.terms?controls.build(r,c,current):propose(r,c,options,current)}
   });
 }
