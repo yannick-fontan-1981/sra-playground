@@ -52,7 +52,9 @@ export function strata(rows,g){
 // a learned label, the consumer, or a different batch of observations.
 export function certify(rows,g){
   const blocks=strata(rows,g);
-  if(!blocks)return;
+  if(blocks)return verifyBlocks(rows,blocks,g);
+}
+function verifyBlocks(rows,blocks,g){
   const support=[];
   for(const block of blocks){
     if(block.length===1){
@@ -65,4 +67,19 @@ export function certify(rows,g){
     if(!proved)return {state:'unknown',support};
   }
   return {state:'established',support};
+}
+
+// Only facts preceding the test. Equal counts may lead to opposite
+// outcomes. Moving the verification into this step would leak the label.
+export function description({raw,calibration,n,w},g){
+  const rows=raw.histories,blocks=strata(rows,g);
+  if(!blocks||!g.spend('inspected',blocks.length+6))return;
+  const fields={symbols:calibration.total,anchored:calibration.fixed.length,
+    groups:blocks.length,largest:Math.max(...blocks.map(x=>x.length)),width:w,objects:n};
+  let tested=false;
+  return {fields,verify(){
+    if(tested)throw Error('Repeated question without new information');
+    tested=true;
+    return verifyBlocks(rows,blocks,g);
+  }};
 }

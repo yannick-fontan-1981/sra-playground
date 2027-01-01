@@ -4,7 +4,8 @@ import {generation} from './generation.mjs';
 import {resolveEffects} from './effect-methods.mjs';
 import {canonical} from './knowledge.mjs';
 import {connects,kindKey,disputePort,tracePort} from './effect-properties.mjs';
-import {priorSupport,certify} from './observation-support.mjs';
+import {priorSupport,certify,description} from './observation-support.mjs';
+import {forecastOpportunity} from './conditional-distinction.mjs';
 import {comparable} from './aligned-readings.mjs';
 
 const want=port=>({role:'establish',type:'assertion',port});
@@ -164,10 +165,64 @@ export function prepareHistory(index,past,meaning,cost,options={}){
   if(!context)return stop('unchecked-support');
   const {scope,flags,calibration,raw}=context,goal=want({...tracePort,meaning});
   Object.assign(report,{scope,flags,calibration,goal});
-  if(meaning==='identical'&&flags['fixed-signs']!=='established'&&options.checkBlocks){
-    report.revalidation=certify(raw.histories,meter);
-    if(!report.revalidation)return stop('unpaid-check');
-    flags['fixed-by-stratum']=report.revalidation.state;
+  if(meaning==='identical'&&flags['fixed-signs']!=='established'){
+    let check=options.checkBlocks,study;
+    if(options.reflect){
+      const review=considerConversion(index,context,cost,goal,options,meter);
+      report.reflection=review.summary;
+      study=review.study;
+      check=review.summary.test;
+    }
+    if(check){
+      report.revalidation=study?study.verify():certify(raw.histories,meter);
+      if(!report.revalidation)return stop('unpaid-check');
+      flags['fixed-by-stratum']=report.revalidation.state;
+    }
   }
   return prepare(index,context,cost,options,goal,meter,report,keep,1,true);
+}
+
+// Only the priority of a test may depend on a learned distinction.
+// Retain reception and an opportunity for the ordinary calculator.
+function considerConversion(index,context,cost,goal,options,g){
+  const {n,w}=context;
+  const none=(reason)=>({summary:{test:false,reason}});
+  if(!cost.q||cost.available<10||cost.budget.tests<10||
+      cost.budget.edges<800+6*n*w+3*n*n)return none('ordinary-reserve');
+  const live=index.candidates(goal.port);
+  let ordinary=false,possible=false;
+  for(const a of live){
+    if(!g.spend('inspected',1+a.requires.length))return none('unpriced-alternative');
+    if(a.effect.phase!==goal.port.phase||a.effect.select!==goal.port.select)continue;
+    const f=index.inspect(a.id);
+    if(options.without?.includes(a.id)||!cost.q.lookup(f.output.role+':'+f.output.type,
+      f.inputs.map(t=>t.role+':'+t.type),true))continue;
+    if(a.effect.meaning===goal.port.meaning)ordinary=true;
+    else if(connects(a.effect,goal.port,{...context.flags,'fixed-by-stratum':'established'}).valid)
+      possible=true;
+  }
+  if(!possible)return none('no-alternative');
+  if(ordinary&&options.reflect==='economical')return none('complete-path-already-available');
+  const study=description(context,g);
+  if(!study)return none('description-limit');
+  const {fields}=study;
+  const forecast=forecastOpportunity(options.experience,fields,g);
+  if(!g.spend('constraints',4,1))return none('choice-limit');
+  // "open" means an attempted proof remained inconclusive, not false.
+  const available=forecast?.positive===1;
+  const risky=forecast?.open!==0;
+  let test=available;
+  switch(options.reflect){
+    case 'withheld':test=false;break;
+    case 'inverse':test=forecast?.positive===0;break;
+    case 'conservative':test=available&&!risky;break;
+    case 'sample':test=true;break;
+    case 'economical':case 'available':break;
+    default:throw Error('Unknown study mode');
+  }
+  const preChoice={branches:cost.available,tests:cost.budget.tests,edges:cost.budget.edges};
+  const summary={ordinary,possible,fields,forecast:forecast??null,preChoice,test,
+    reason:'missing-premise',expected:'identity-on-aligned-support',
+    rival:'renamed-only',risk:'insufficient-local-proof'};
+  return {study,summary};
 }

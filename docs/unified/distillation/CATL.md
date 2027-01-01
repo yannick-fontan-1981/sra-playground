@@ -67,3 +67,7 @@ Sur cette première décision, U859 clique en (14,11), avec 13 118 transitions
 | Révision et rétention | Non éprouvées | En C isolé, réouverture après redémarrage et retrait des exemples, interférence et restauration |
 
 La prochaine bénéficiaire envisagée est la révision de liaisons d’un effet partagé, comme pour [LOGI](LOGI.md). Si deux prémisses ne sont interchangeables que pour un seul effet, une conclusion portant sur tout le groupe doit empêcher la substitution. Le diagnostic sur les observations exposées précède une éventuelle épreuve isolée. Aucune réponse de cette fiche n’entre dans le lecteur.
+
+## Évolution du verdict réflexif, U863b
+
+[Retrait du classifieur et de son autorité](../U863-apprendre-verification.md) · [Seuils de comparaison et contre-exemple](../U863-portee.md). Les verdicts de N1 et N2 natifs ne changent pas. N3 passe de V0 à **V1 sur la sélection d’une vérification**, dans un laboratoire exposé, sous correspondance fournie. Le programme apprend deux prédicats à partir de 48 contrôles de ses propres opérations. Sur 420 occasions, 233 contrôles sont choisis et 211 apportent une preuve. Sans influence ou en retirant le classifieur commun on perd ces 211 choix. Le gain de réponses exige la privation du comparateur littéral. L’économie nette est réfutée sur cette grille, puisque tout vérifier sans classer coûte moins. Aucun geste natif changé, aucune analogie découverte sans aide, aucune rétention ni accélération de l’apprentissage suivant établie. La preuve et le geste restent deux effets séparés.
