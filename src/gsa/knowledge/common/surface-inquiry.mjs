@@ -7,6 +7,7 @@ import {interference} from './access-cuts.mjs';
 import {geometry,key} from './surface-facts.mjs';
 import {alternatives,distinguish} from './material-reading.mjs';
 import {inspectWindow} from './evidence-window.mjs';
+import {inspectSupport} from './covered-support.mjs';
 import {supportHistory} from './support-history.mjs';
 import {capabilities} from './capability-recall.mjs';
 import {realize} from './surface-program.mjs';
@@ -26,7 +27,8 @@ export function createInquiry({surface={},...settings}={}){
     'watch','lateOnly','noReturn','continuous','parallel','noJoint','withhold','retain','forget','withoutUse','twice','rotate','distinct',
     'split','inverted','jointEstimate','noProvision','abandonEarlier','payOnly','risk','services','temporary',
     'mixActors','withoutCut','observeOnly','defer','materials','refuseReading',
-    'substrates','refuseMaterial','corroborate','localOnly','interim','refuseInterim']);
+    'substrates','refuseMaterial','corroborate','localOnly','interim','refuseInterim','transport','arrays','fixedOptics',
+    'ignoreCrossing','separateControl','atOnce','observeTransport','oldTariff','covers','noCarry']);
   if(Object.values(surface).some(v=>typeof v!=='boolean')||surface.pooled&&surface.depleted)
     throw Error('Unknown mobility control');
   if(surface.disabled)return combine(settings);
@@ -71,11 +73,12 @@ export function createInquiry({surface={},...settings}={}){
         if(controls.materials)reading=distinguish(v.m.g,r,ticket.view,c,controls);
         if(controls.watch)return inspectWindow(v,r,c,controls);
       };
-      const t=surfaceMeasures.inspect(x,before,after,ticket,cost,examine);
+      const t=surfaceMeasures.inspect(x,before,after,ticket,cost,examine,
+        controls.covers?((...args)=>inspectSupport(...args,controls)):undefined);
       if(reading)t.reading=reading;
       if(!t.stop&&x.report){mark(x);assess(x,cost)}
       if(t.actual)t.outcome=key(t.actual);
-      surfaces?.observe(x,ticket,t,cost);
+      if(!t.obscured?.some(q=>q.used))surfaces?.observe(x,ticket,t,cost);
       memory?.after(x,ticket,t,cost);
       return t;
     },

@@ -84,7 +84,7 @@ export function capabilities(options={}){
     if(measurement.actual&&ticket.op>0&&ticket.op<=4&&local&&unique(signs)&&
       cost.assess(0,ticket.projections.length+local.length+signs.length)){
       const actual=key(measurement.actual);
-      const narrow=measurement.status==='confirmed'&&measurement.prior>1&&
+      const narrow=!measurement.obscured?.some(q=>q.used)&&measurement.status==='confirmed'&&measurement.prior>1&&
         measurement.left===1&&local.length===1&&view.ways.length>1;
       const law=local.length===1?canonical(local[0]):null;
       const retained=law!=null&&view.ways.some(t=>key(t.state)===actual&&t.models.some(i=>
