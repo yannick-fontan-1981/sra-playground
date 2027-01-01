@@ -2,6 +2,8 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
+[G0–G8 · Générer les possibilités d’action et de raisonnement sous budget borné](U834-generation.md). Le [mandat](GSA-generation-autonome-sous-budget.md) prolonge l’[unification](GSA-unification-modelisation-raisonnement-decision.md), la [filiation](GSA-filiation-specialisation-apprentissage-continu.md) et la [distillation dans les deux sens](GSA-distillation-bidirectionnelle.md). Deux preuves distinctes sont recherchées, la création du moyen et celle de la manière de le découvrir.
+
 <!-- unified-progress -->
 <a id="avancement"></a>
 ## Avancement du chantier par archétypes
@@ -21800,3 +21802,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U833a — Rendre disponible l’entrée d’un moyen indirect](U833-protocole.md). Enquête et composition à départager sur 40 départs, 18 bras. Les premiers essais de développement donnent trois niveaux supplémentaires sur SS10, à reproduire.
 
 - U833a2. Corriger trois libellés pour respecter les minuscules du lanceur. U833a s’est arrêté avant le premier départ. Paramètres et source du moteur identiques, sept contrôles ciblés vérifiés.
+
+- [U834a, mandat G0–G8 et reprises](U834-generation.md). Distinguer le moyen produit, le raisonnement qui le rend accessible et l’apprentissage de la recherche. Ouvrir en parallèle les 20 silences B sur les seules données de développement et conserver la campagne U833.
