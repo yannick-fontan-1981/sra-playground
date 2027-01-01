@@ -21,7 +21,7 @@ const particular={
   SS07:{up:'Continuité, dépendance du contrôle et limite du chemin à pied',
     down:'Huit niveaux par K, déplacement du moyen et maintien vérifié',
     method:'Relier deux régions et stabiliser leur accès',
-    next:'Tester en C un autre moyen et une analogie trompeuse',page:'SS07.md'},
+    next:'U788, gain à budget réduit. Apprendre à réfuter une position irréalisable',page:'SS07.md'},
   FT09:{up:'Loi relative et limite du témoin sans voisin',down:'Réemploi local et transfert partiel en C',
     method:'Apprendre une relation puis combiner les effets',next:'Départager deux fins réalisables',page:'FT09.md'},
   AMZE:{up:'Restriction confirmée sur source',down:'Reconstruction et contraste avec ZIPP',
@@ -168,6 +168,7 @@ export function render(records){
     '[U784, construire un moyen et son accès](../U784-resultats.md). K termine [SS07](SS07.md), déjà réussi par H. Les deux sens portent sur une source travaillée.','',
     '[U786, reprise de SS09 avec la loi acquise](../U786-resultats.md#ss09). 8 niveaux en 426 gestes contre 428 sans usage de la loi. Une poussée supposée suffit à produire les mêmes gestes. Distinguer la preuve de la liaison et la nécessité de l’apprentissage.','',
     '[U785, compatibilité des reprises](../U785-resultats.md). F5 gagne 35 parties et 248 niveaux contre 35 et 252 en F5p. Le refus de candidature et les pertes sont détaillés séparément des victoires.','',
+    '[U788, passage dans C](../U788-resultats.md). Avec les rôles de mouvement fournis, 84/120 contre 83 sous plafond réduit et 84 de part et d’autre au plafond ordinaire. Les impossibilités coûtent davantage.','',
     '[Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.','',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];

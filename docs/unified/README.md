@@ -21602,3 +21602,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U788a · Épreuve C de la composition de SS07
 
 [Protocole avant tirage](U788-protocole.md). La disponibilité du passage et le déplacement du moyen sont testés séparément et ensemble. Cent vingt bases symboliques, deux orientations, deux plafonds, huit politiques, moteur de contrôle indépendant. Les rôles et les lois de contact sont fournis. Les essais préalables restent distincts des tirages.
+
+### U788b · Un gain et une limite sur les structures nouvelles
+
+[Passages en C](U788-resultats.md). Sur 120 bases dont 84 réalisables, une de plus au budget réduit et zéro au budget ordinaire. À ce dernier plafond, 28 167 développements contre 69 055. Sur les seuls moyens immobilisés, 4 344 contre 2 287. Les 45 236 gestes proposés ont été rejoués. Ni gain indépendant natif ni acquisition de la loi de mouvement.

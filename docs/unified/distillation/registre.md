@@ -42,6 +42,8 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 
 [U785, compatibilité des reprises](../U785-resultats.md). F5 gagne 35 parties et 248 niveaux contre 35 et 252 en F5p. Le refus de candidature et les pertes sont détaillés séparément des victoires.
 
+[U788, passage dans C](../U788-resultats.md). Avec les rôles de mouvement fournis, 84/120 contre 83 sous plafond réduit et 84 de part et d’autre au plafond ordinaire. Les impossibilités coûtent davantage.
+
 [Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.
 
 | Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |
@@ -126,8 +128,8 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 | SS06 | [F U761c](../evidence/U761c-relay.json.gz) | 8 | 0 K + 8 H | 346 | H | Attribution à instruire | Absence de preuve | Absence de preuve | Identifier la compétence décisive de H |
 | [SS07](SS07.md#ss07) | [H U722b](../evidence/U722b-intact.json.gz) | 8 | H | 569 | — | Mouvement relatif et renouvellement | Disponibilité régionale confirmée sur trajectoires | K reconstruit les huit niveaux depuis le besoin, avec lois fournies | Transposer la dépendance à une autre opération sans trajectoire source |
 | [SS07](SS07.md#ss07) | [F U761c](../evidence/U761c-relay.json.gz) | 8 | 0 K + 8 H | 569 | H | Mouvement relatif et renouvellement | Disponibilité régionale confirmée sur trajectoires | K reconstruit les huit niveaux depuis le besoin, avec lois fournies | Transposer la dépendance à une autre opération sans trajectoire source |
-| [SS07](SS07.md) | [K5 U784b](../evidence/U784b-native.json.gz) | 8 | K5 | 567 | — | Relier deux régions et stabiliser leur accès | Continuité, dépendance du contrôle et limite du chemin à pied | Huit niveaux par K, déplacement du moyen et maintien vérifié | Tester en C un autre moyen et une analogie trompeuse |
-| [SS07](SS07.md) | [F5 U785b](../evidence/U785b-relay.json.gz) | 8 | 8 K + 0 H | 567 | K5 | Relier deux régions et stabiliser leur accès | Continuité, dépendance du contrôle et limite du chemin à pied | Huit niveaux par K, déplacement du moyen et maintien vérifié | Tester en C un autre moyen et une analogie trompeuse |
+| [SS07](SS07.md) | [K5 U784b](../evidence/U784b-native.json.gz) | 8 | K5 | 567 | — | Relier deux régions et stabiliser leur accès | Continuité, dépendance du contrôle et limite du chemin à pied | Huit niveaux par K, déplacement du moyen et maintien vérifié | U788, gain à budget réduit. Apprendre à réfuter une position irréalisable |
+| [SS07](SS07.md) | [F5 U785b](../evidence/U785b-relay.json.gz) | 8 | 8 K + 0 H | 567 | K5 | Relier deux régions et stabiliser leur accès | Continuité, dépendance du contrôle et limite du chemin à pied | Huit niveaux par K, déplacement du moyen et maintien vérifié | U788, gain à budget réduit. Apprendre à réfuter une position irréalisable |
 | [SS08](../U769-attribution.md#ss08) | [H U722b](../evidence/U722b-intact.json.gz) | 8 | H | 279 | — | mouvement relatif | Dépendance sur source, parent à tester | Réemploi à tester | Chercher si la fonction exige le même porteur ou seulement une position relative préservée |
 | SS08 | [F U761c](../evidence/U761c-relay.json.gz) | 8 | 0 K + 8 H | 279 | H | Attribution à instruire | Absence de preuve | Absence de preuve | Identifier la compétence décisive de H |
 | [SS08](../U785-resultats.md#ss08) | [F5p U785b](../evidence/U785b-relay.json.gz) | 8 | 1 K + 7 H | 299 | — | Conserver une possibilité de révision | Hypothèse de réserve de temps pour le successeur | Reprise précoce complète, perte de cinq crédits en reprise tardive | Séparer temps, état et mémoire au transfert |
