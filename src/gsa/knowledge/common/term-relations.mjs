@@ -148,7 +148,7 @@ export function projectTerms(request,values,domains,bill,options={},excluded=new
       const live=bill.parse(read(from),route,read);
       bill.used.rechecked++;
       if(!corroborated(live,read(to)))continue;
-      if(witness.reversible&&!options.noConverse){
+      if(witness.reversible&&(!options.noConverse||options.payConverse)){
         const back=converse(route);
         if(!functional(back,target)||!corroborated(bill.parse(read(to),back,read),read(from)))continue;
       }
@@ -198,6 +198,11 @@ export function projectTerms(request,values,domains,bill,options={},excluded=new
     if(bill.used.cut)break;
   }
   if(!fixed&&accepted.length>1)ambiguous=true;
+  // Matched-computation control. Pay for the same restriction on the
+  // same unpruned set, but let forward consistency alone decide.
+  if(!bill.used.cut&&fixed&&options.noConverse&&options.payConverse)
+    selectBindings(true,accepted,bill,{...options,noConverse:false});
   const rows=bill.used.cut?[]:selectBindings(fixed,accepted,bill,options);
-  return {rows,ambiguous,admissible:accepted.length,routes:routes.length,length};
+  return {rows,ambiguous,admissible:accepted.length,routes:routes.length,length,
+    ...options.payConverse&&fixed&&{valued:accepted,eligible:new Set(rows)}};
 }

@@ -11,7 +11,7 @@ import {verifyRun} from './correspondence-judge.mjs';
 import {detached} from './detached-model.mjs';
 import {digest,read,save} from './harness.mjs';
 
-export function publicCampaign({arms,design,conditions,original}){
+export function publicCampaign({arms,design,conditions,original,audit=false}){
   const names=Object.keys(arms);
   const menu=digest({arms,budget,views});
   const git=(...args)=>execFileSync('git',args,{encoding:'utf8',windowsHide:true}).trim();
@@ -44,7 +44,7 @@ export function publicCampaign({arms,design,conditions,original}){
         const results={};
         for(let shift=0;shift<names.length;shift++){
           const key=names[(index+c+j+shift)%names.length];
-          const trial=episode(instance,view,arms[key]?factory:null,arms[key],{isolateRows:!!original});
+          const trial=episode(instance,view,arms[key]?factory:null,arms[key],{isolateRows:!!original,audit});
           replay(instance,view,trial);
           verifyRun(instance,view,trial);
           if(trial.credit)assert(best.cut||best.steps<=trial.actions.length);

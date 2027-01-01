@@ -30,7 +30,7 @@ function specialist(){
   };
 }
 const round=t=>Math.round(t*1000)/1000;
-export function episode(spec,view,factory,options,{remaining=budget,isolateRows=false}={}){
+export function episode(spec,view,factory,options,{remaining=budget,isolateRows=false,audit=false}={}){
   assert(views.includes(view));
   const w=start(spec);
   assert(!solved(w),'nontrivial task');
@@ -108,7 +108,12 @@ export function episode(spec,view,factory,options,{remaining=budget,isolateRows=
   });
   const spent=costs.length?Object.fromEntries(Object.keys(costs[0].spent).map(k=>[k,sum(costs.map(t=>t.spent),k)])):
     {search:0,walks:0,edges:0,investigations:0,probes:0,tests:0};
-  return {...base,trace:digest(events),detail,spent,
+  const traceCosts=audit&&costs.map(({spent,branches},i)=>({spent,branches,
+    purpose:detail[i].hypothesis?'inquiry':'selection',
+    effort:events[i].proof.attempts.find(t=>t.terms)?.terms?.effort,
+    grounding:events[i].proof.attempts.find(t=>t.terms)?.terms?.grounding,
+    retained:events[i].proof.attempts.find(t=>t.terms)?.terms?.tested?.at(-1)?.retained}));
+  return {...base,trace:digest(events),detail,spent,...traceCosts&&{work:traceCosts},
     branches:Math.max(0,...costs.map(t=>t.branches)),stop:failed?'exception':credit?'credit':events.at(-1).proof.lack??'limit',
     ...failed&&{failed},actor:times.map(t=>round(t.consider+t.commit+t.receive))
       .concat(failed?[elapsed.at(-1)]:[])};

@@ -57,25 +57,28 @@ function ground(r,bill,state,options){
       if(!space)return;
       domains[v.word]=space.active;
     }
-    const result=projectTerms(r,values,domains,bill,options,state.excluded,state.witness);
+    const targetRule=options.directTargets?{...options,noConverse:true}:options;
+    const result=projectTerms(r,values,domains,bill,targetRule,state.excluded,state.witness);
     const {length,ambiguous,admissible,routes,rows}=result;
     tested.push({width,length,ambiguous,admissible,routes,retained:rows.length,resumed:result.resumed,cached:result.cached});
     if(bill.used.cut||ambiguous)return {lack:bill.used.cut??'competing-consequences',tested};
     if(!rows.length&&(!fixed||!unknown.length))continue;
     state.width=width;
     let choice,price=Infinity;
-    for(const row of rows){
+    for(const row of result.valued??rows){
       const changes=all.flatMap((_,i)=>equal(term(row.target,i),term(values,i))?[]:[i]);
       let fee=0;
       if(fixed)for(const i of changes)
         fee+=spaces.get(i).active.find(t=>equal(t.word,term(row.target,i))).cost;
       if(!bill.charge(0,all.length))return;
+      if(result.eligible&&!result.eligible.has(row))continue;
       if(!choice||!options.firstBinding&&fee<price){choice={...row,changes,edits:fee};price=fee}
     }
     state.witness=fixed&&choice?{target:choice.target,trace:choice.trace,reversible:choice.reversible}:undefined;
     let conjecture;
     if(fixed&&!choice&&options.deficits){
-      conjecture=missingEvidence({request:r,values,domains,all,unknown,bill,options,
+      const questionRule=options.directQuestions?{...options,noConverse:true}:options;
+      conjecture=missingEvidence({request:r,values,domains,all,unknown,bill,options:questionRule,
         excluded:state.excluded,investigated:state.investigated},state);
       if(bill.used.cut)return;
     }
@@ -129,6 +132,7 @@ export function proposeTerms(requests,{cost,menu,remaining},options,current){
   if(!x.focus||!r.law.free)return {offers,lack:'no-controlled-term'};
   const data=ground(r,bill,state,options);
   const evidence={kind:r.law.assumption,effort:bill.used,tested:data?.tested};
+  if(options.payConverse)evidence.grounding={...bill.used};
   if(current.partition)evidence.partition=current.partition;
   attempts.push({terms:evidence});
   if(!data||data.lack||bill.used.cut){

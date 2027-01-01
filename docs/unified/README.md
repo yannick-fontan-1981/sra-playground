@@ -21782,3 +21782,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U827b** · [Prix et justification](U827-resultats.md). Les deux bornes conservent les 4 732 gestes communs et passent de 163 à 181 couples sur 200. Un témoin sans préférence pour la réversibilité en obtient 197. Les 16 gains propres à ce témoin viennent des relations convergentes. C exposé uniquement.
 
 **U828 · P7 et F7** · [Synthèse, limites et reprise](U828-synthese.md) · [31 bras, 40 départs et privation séparée](U828-tableaux.md). H 40 jeux et 270 crédits. K10 seul 15 et 109. Face à R, 32 niveaux gagnés et 18 perdus. À la première divergence des cinq reculs, une seule commande candidate. F12 complet, 104 crédits de K et 166 de H. Aucune candidature.
+
+**U829a** · [Rôle de la réciprocité](U829-protocole.md). Séparer le choix d'une expérience du choix d'un objectif atteignable, avec et sans élimination par coût. Dix bras en C exposé.

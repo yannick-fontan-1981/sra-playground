@@ -86,14 +86,15 @@ function compute({request,values,domains,all,unknown,bill,options,excluded,inves
       }};
     }
   }:undefined;
-  const {rows}=projectTerms(request,values,expanded,bill,options,excluded,undefined,screen);
+  const {rows,valued,eligible}=projectTerms(request,values,expanded,bill,options,excluded,undefined,screen);
   if(bill.used.cut)return;
   if(screen)Object.assign(result,{dominated:dropped,oneWay});
   result.consistent=rows.length;
   let best;
-  for(const row of rows){
+  for(const row of valued??rows){
     const entry=screen?estimates.get(row.target):priceTarget(row.target);
     if(!entry)return;
+    if(eligible&&!eligible.has(row))continue;
     const {sites,support,price}=entry;
     if(!sites.length)continue;
     if(!best||!options.firstDeficit&&before(price,best.price))

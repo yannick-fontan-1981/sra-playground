@@ -87,7 +87,7 @@ export function createInquiry({terms={},responseWindow,...settings}={}){
   record(terms,[],['disabled','noRight','literal','rigid','noInverse','noLearning',
     'noDiscovery','forget','cacheOnly','firstBinding','rebuild','discardCheck','oneHop','noConverse',
     'deficits','firstDeficit','anySource','observeDeficit','rebuildQuestion','inferUnit','singleUnit',
-    'boundQuestions','checkReverse']);
+    'boundQuestions','checkReverse','directQuestions','directTargets','payConverse']);
   if(Object.values(terms).some(t=>typeof t!=='boolean'))throw Error('Invalid term study');
   if(terms.disabled)return withControls(settings);
   const options=Object.freeze({...terms});
