@@ -21678,3 +21678,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U796b, relais F9 et retraits terminés](U796-resultats.md). 40/40 et 270/270, dont dix jeux entiers par K, 68 crédits K et 202 H. Le changement d’autorité sur SS02 coûte 58 gestes. Les deux conditions récupèrent 17 niveaux face à la cession tardive, avec sept niveaux de recouvrement. [Registre révisé](distillation/registre.md).
 
 [U799 · Apprendre quand un remplaçant suffit](U799-continuite.md) prolonge U798 en C construit. Un redémarrage, trois explications concurrentes, un retrait qui inverse la première décision à calcul égal, puis une enquête plus coûteuse sous deux lois. 12 parcours et 44 commandes rejoués. Le bénéfice sur des situations distinctes reste à mesurer après gel.
+
+[U800a · Protocole avant tirage](U800-protocole.md) gèle le test de U799 sur trois acquisitions successives et une quatrième famille sans source. Deux ordres et quatre conventions, 640 bases et 128 contre-épreuves corrélées. Une réussite exige les deux présentations. Aucun résultat à ce stade, aucune entrée native.

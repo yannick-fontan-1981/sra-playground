@@ -39,7 +39,7 @@ const run=(state,move)=>(state&~move.remove)|move.add;
 // Work backwards from the announced target to a conditional operation.
 // The topology is abstracted from the operator pre/postconditions,
 // independently of colours, socket numbers and button positions.
-export function derive(view,meter,{unbind=false}={}){
+export function derive(view,meter,{unbind=false,unlinked=false}={}){
   const {count,moves,initial,target,signals}=view;
   if(!Number.isSafeInteger(count)||count<1||count>30||!Array.isArray(moves))throw RangeError('Invalid board size');
   if(!Array.isArray(signals)||!meter.book(moves.length)||!meter.book(signals.length))return;
@@ -63,7 +63,7 @@ export function derive(view,meter,{unbind=false}={}){
   if(required.size!==1)return;
   const [use]=required;
   if(!(use.add&goal&~start)||operations.some(op=>op!==use&&(op.read||op.add&use.add&goal)))return;
-  const possible=signals.filter(x=>x.pin===use.read.pin);
+  const possible=signals.filter(x=>unlinked||x.pin===use.read.pin);
   if(possible.length!==1)return;
   const service=possible[0];
   const keys=relationKeys(service.pattern,use.read.pattern);
