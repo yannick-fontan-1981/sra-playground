@@ -209,7 +209,7 @@ export function rows(){
         ...mode==='K8'&&code==='SS03'&&{page:'SS03.md',method:'Réutiliser la fermeture comme moyen de maintien à distance',
           up:'Lecture de marques et restauration conjointement décisives sur la source, programmation des opérateurs',
           down:'Huit crédits reconstruits depuis les observations. 494 gestes dont une prévision de 152',
-          next:'Éprouver sur un autre assemblage et sur une loi défavorable, U809'},
+          next:'U809, +30 bases sur 96 contre le parent et trois pertes face à la méthode locale. Expliquer les pertes'},
         ...mode==='K6'&&{method:'Réserver les porteurs et produire leurs propres conditions d’accès',
           up:'Rendre les deux côtés de l’intervention atteignables, pénurie prédite avant le premier geste',
           down:'Reconstruction autonome sur source, 8/8 en 502 gestes contre 444 pour H',
@@ -278,6 +278,7 @@ export function render(records){
     '[U806, organiser un essai de portée collective](../U806-resultats.md). K retrouve deux réussites de H, SS04 et SS05. Le gain de onze niveaux est mesuré sur le développement. Le témoin examinant toutes les conditions égale le résultat.', '',
     '[U807, effets secondaires et initiative](../U807-resultats.md). Le relais reconstruit douze parties seul et passe la main pour 180 crédits. SS03 comprend six crédits de K et deux crédits du spécialiste.', '',
     '[U808, effet secondaire au service d’une destination](../U808-resultats.md). K seul retrouve les deux derniers niveaux de [SS03](SS03.md), 13 jeux et 97 niveaux. Aucun autre parcours modifié. Pas de gain externe.', '',
+    '[U809, propagation sur des géométries nouvelles](../U809-resultats.md). Sur la loi favorable, 37/96 bases dans les deux vues, contre 7 pour le parent. Transfert de planification en C avec lois fournies. Aucun transfert perceptif ou apprentissage entre parties établi.', '',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];
   for(const t of records){
