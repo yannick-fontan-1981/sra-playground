@@ -21,15 +21,16 @@ export function implication(terms,measurements){
   return {sufficient:label(sufficient,forCause),necessary:label(necessary,forEffect),unknown};
 }
 
-export function reopen(terms,measurements,{siblings=[],vary=[],limit=32}={}){
+export function reopen(terms,measurements,{siblings=[],vary=[],limit=32,compare=false}={}){
   if(!Number.isInteger(limit)||limit<1||limit>32)throw RangeError('Invalid hypothesis budget');
   const before=implication(terms,measurements);
   const work={terms:terms.length*measurements.length,examined:0};
-  if(before.sufficient!=='refuted')return {before,active:true,work};
+  const active=before.sufficient!=='refuted';
+  if(active&&!compare)return {before,active,work};
   // First try a different binding hypothesis: would a neighbouring
   // restriction explain the negative results? Then consider minimal
   // previously untested distinctions. Do not infer a positive example.
-  const out={before,active:false,work,siblings:[],novel:[],cut:false};
+  const out={before,active,work,siblings:[],novel:[],cut:false};
   const candidates=unique(siblings.map(unique));
   const keys=new Set(candidates.map(t=>JSON.stringify(t)));
   function consider(rule,where){

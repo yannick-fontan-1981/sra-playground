@@ -17,7 +17,7 @@ export const policies={
   siblingDirect:{rethink:'transfer',direct:true}
 };
 export const target='docs/unified/evidence/U801-revision.json.gz';
-function material(id){
+export function material(id){
   const run=loadRun(rootPath,id,0);
   const bundle=draw(manifest(rootPath).seed,id);
   assert.equal(worldSignature(bundle),run.bundle);

@@ -3,6 +3,7 @@
 import {observe,describe,residual,predicates} from './service-interval.mjs';
 import {relationKeys,relevant,testWindow} from './temporal-induction.mjs';
 import {reopen,support} from './reopen-condition.mjs';
+import {compareRoutes} from './continuation-options.mjs';
 
 const has=(bits,set)=>(bits&set)===set;
 const one=i=>1<<i;
@@ -113,7 +114,8 @@ const tester=(terms,x,options)=>options.direct?
 
 export function plan(board,horizon,terms,meter,options={},rejected=[]){
   if(!board||horizon<1||!meter.pay('searches'))return {reason:'capacity'};
-  const first={state:board.start,span:observe(null,holds(board,board.start)),depth:0};
+  const first=options.held?{state:options.held.state,span:options.held.span,depth:0}:
+    {state:board.start,span:observe(null,holds(board,board.start)),depth:0};
   const rivals=options.compare??[];
   const revision=options.revision;
   if(revision&&!rejected.length)throw Error('No measured contradiction');
@@ -137,12 +139,16 @@ export function plan(board,horizon,terms,meter,options={},rejected=[]){
         // A check is a hypothesis about a release, never a free probe.
         if(!has(state,board.goal))continue;
         terminal++;
-        const samples=options.direct?trace(board,n):undefined;
+        const samples=options.direct?(options.held?.prefix??[]).concat(trace(board,n)):undefined;
         if(samples)meter.used.comparisons+=samples.length;
         const properties=samples?directly(samples):describe(n.span);
         meter.used.tests+=terms.length;
         if(!tester(terms,properties,options)||rejected.includes(signature(properties)))continue;
         const ops=route(n,move.id);
+        if(options.visit){
+          options.visit({ops,properties,at:n.state});
+          continue;
+        }
         if(revision){
           const vote=support(revision,properties);
           const weight=v=>v.reduce((total,h)=>total+h.length,0);
@@ -177,6 +183,7 @@ export function plan(board,horizon,terms,meter,options={},rejected=[]){
       meter.used.peakQueue=Math.max(meter.used.peakQueue,todo.length-j-1);
     }
   }
+  if(options.visit)return {cut,terminal,merged,splits};
   if(choice)return {...choice,cut,terminal,merged,splits};
   return {reason:cut?'capacity':'no-admissible-continuation',terminal,merged,splits};
 }
@@ -202,6 +209,56 @@ function reassess(options,receipts,terms,board,store,meter,budget,rejected){
   return {policy,revision,recovery,applied:!options.shadow};
 }
 
+// Enumerate the cheapest accessible path for each history summary
+// on both roots. Removal of either right happens only after this scan.
+function seekRecourse({store,options,board,state,span,prefix,left,receipts,rejected,
+  meter,canReset,request}){
+  const {recourse}=options;
+  const scope=recourse.reuse===false?'reset':recourse.reuse==='only'?'local':'both';
+  const mode=recourse.simple?'simple':recourse.open?'explore':'ordinary';
+  const terms=options.fixed??request.terms;
+  const condition=clause(terms);
+  const measurements=receipts.map(r=>({facts:r.features,observed:r.success}));
+  const siblings=store.relatives(board.structure).map(clause);
+  const revision=reopen(condition,measurements,{
+    siblings,compare:true,limit:options.cap?.branches
+  });
+  meter.used.tests+=revision.work.terms;
+  meter.used.comparisons+=siblings.length;
+  if(!meter.book(revision.work.examined)||revision.cut)return {stop:'capacity'};
+  const offers=[],scans=[];
+  const rules=revision.siblings;
+  const price=condition.length+rules.reduce((n,r)=>n+r.length,0);
+  for(const restart of [true,false]){
+    if(restart&&!canReset)continue;
+    const seen=new Set();
+    const visit=candidate=>{
+      const code=signature(candidate.properties);
+      if(seen.has(code)||!meter.book(offers.length+1))return;
+      seen.add(code);
+      meter.used.tests+=price;
+      offers.push({restart,...candidate});
+    };
+    const remaining=left-Number(restart);
+    const search=plan(board,remaining,['available'],meter,{direct:options.direct,visit,
+      held:restart?null:{state,span,prefix}},rejected);
+    scans.push({restart,remaining,...search});
+  }
+  const truncated=scans.some(t=>t.cut||t.reason==='capacity')||meter.used.limits>0;
+  const choice=compareRoutes(offers,condition,measurements,revision,{truncated});
+  const selected=choice.result[scope][mode];
+  const c=choice.options[selected],proposal=c?.route;
+  const analysis={revision,scans,choice,selected,scope,mode,truncated};
+  if(!proposal)return {stop:truncated?'capacity':'no-admissible-continuation',analysis};
+  const {restart}=proposal;
+  const current=choice.result[scope];
+  const old=choice.active&&c.compatible;
+  const backed=current.candidate===selected&&!!c.backing.priority;
+  const forecast={source:c.compatible,backed,tentative:!old,
+    predicted:!!(old||backed||!choice.active&&proposal.properties.available),rivals:[]};
+  return {proposal,forecast,analysis,restart};
+}
+
 // A conditional obligation is a hypothesis on the interval before the
 // last public operation. No simulated terminal event can teach a lesson.
 export function undertake(view,store,options={}){
@@ -211,6 +268,7 @@ export function undertake(view,store,options={}){
   if(!Number.isSafeInteger(horizon)||horizon<1||horizon>64)throw TypeError('Invalid horizon');
   let state=board?.start,left=horizon,previousMark=horizon,route,offset=0,command,stop,segment;
   let accumulated=board?observe(null,holds(board,state)):null;
+  const prefix=[];
   const proposals=[],receipts=[],rejected=[];
   if(!board)stop=meter.used.limits?'capacity':'missing-roles';
   function prepare(restart){
@@ -220,6 +278,20 @@ export function undertake(view,store,options={}){
     if(!meter.book(request.cost)){stop='capacity';return}
     meter.used.comparisons+=request.cost;
     const terms=options.fixed??request.terms;
+    if(restart&&options.recourse){
+      const result=seekRecourse({store,options,board,state,span:accumulated,prefix,left,
+        receipts,rejected,meter,canReset:view.reset&&!options.noRestart,request});
+      const {proposal,forecast,analysis}=result;
+      proposals.push({budget:left-Number(!!result.restart),restart:!!result.restart,terms,
+        learned:request.learned,scope:board.structure,keys:board.keys,
+        recourse:analysis,forecast:forecast??null,inferred:proposal??null,
+        applied:!!proposal,charge:{...meter.used}});
+      if(result.stop){stop=result.stop;return}
+      route=proposal;
+      offset=0;
+      segment=result.restart?'reset':'follow';
+      return;
+    }
     const cold=plan(board,budget,['available'],meter,options,rejected);
     const compare=options.challenge?request.alternatives:[];
     const inherited=terms.length===1?cold:plan(board,budget,terms,meter,{...options,compare},rejected);
@@ -263,6 +335,7 @@ export function undertake(view,store,options={}){
       if(status!=='ready'||actual!==board.start)throw Error('Reset did not restore the opening');
       state=actual;
       accumulated=observe(null,holds(board,state));
+      prefix.length=0;
       segment='follow';
       return;
     }
@@ -284,11 +357,12 @@ export function undertake(view,store,options={}){
       previousMark=left;
       if(success){stop='credit';return}
       rejected.push(signature(props));
-      if(options.noRestart||!view.reset||left<=1){stop='denied';return}
+      if(left<=1||!options.recourse&&(options.noRestart||!view.reset)){stop='denied';return}
       route=undefined;
       return;
     }
     if(status!=='ready'||actual!==expected){stop='transition-mismatch';return}
+    if(options.recourse&&options.direct)prefix.push(holds(board,state));
     state=actual;
     accumulated=observe(accumulated,holds(board,state));
     offset++;
