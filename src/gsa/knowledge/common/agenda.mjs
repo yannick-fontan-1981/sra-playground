@@ -143,7 +143,10 @@ function describe(view,remaining){
   }
   if(view.relation==='registration'){
     const missing=view.requirements.flatMap((v,i)=>v!=null&&v!==view.readings[i]?[i]:[]);
-    if(missing.length&&view.variation)
+    if(view.visibility&&view.visibility.required.length)
+      pose('distinguish',['unresolved-effect'],'check-effect-or-exposure',
+        'unresolved-relation','contextual-evidence');
+    else if(missing.length&&view.variation)
       pose('distinguish',['change-scope'],'compare-another-variation',
         'new-pattern-same-attribute','repeatable-partial-edit');
     else if(missing.length||view.maintain)
@@ -170,6 +173,10 @@ function describe(view,remaining){
 function information(x,g){
   if(g.effect==='apply-change')return {needs:'continuity-at-new-position',by:'before-contact',
     rivals:['substitution','position-specific-control','incidental-motion'],previous:x.location};
+  if(g.effect==='distinguish'&&x.relation==='registration'&&x.visibility)return {
+    needs:x.visibility.absent.length?'recover-missing-means':'verify-contextual-change',
+    by:'before-losing-reachability',visibility:x.visibility,requirements:x.requirements,
+    rivals:['permanent-absence','obscured','changed-operation']};
   if(g.effect==='distinguish'&&x.relation==='registration')return {
     needs:'which-part-can-vary-again',by:'before-losing-local-contact',
     variation:x.variation,requirements:x.requirements,

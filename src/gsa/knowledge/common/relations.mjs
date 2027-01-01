@@ -342,7 +342,13 @@ function response(x){
     ['find-response','check-axis','other-effect','compare-peer','compare-opposite','neutral'].includes(x.question));
 }
 function registration(x){
-  record(x,['relation','readings','requirements','witnesses','maintain'],['variation']);
+  record(x,['relation','readings','requirements','witnesses','maintain'],['variation','visibility']);
+  if(x.visibility){
+    record(x.visibility,['reveal','lose','common','visible','required','absent']);
+    const v=x.visibility;
+    valid(nat(v.reveal)&&nat(v.lose)&&nat(v.common)&&yesNo(v.visible)&&
+      array(v.required,s=>typeof s==='string')&&array(v.absent,s=>v.required.includes(s)));
+  }
   if(x.variation){
     record(x.variation,['observed','preserved','changed']);
     valid(nat(x.variation.observed)&&x.variation.observed>0&&

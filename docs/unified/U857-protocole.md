@@ -1,0 +1,25 @@
+# U857a · Une fonction manquante dans une scène partiellement visible
+
+[Registre HK](U850-distillation.md) · [Gel précédent](U856-resultats.md) · [Mandat](GSA-distillation-systematique-H-vers-K.md)
+
+## Distinguer deux apprentissages
+
+L’[examen de H](../../scripts/unified/transmission/transfer-visibility.mjs) vérifie les [prévisions de nouvelle zone](../../src/gsa/factors/agent.mjs) et les [hypothèses d’occultation et d’obsolescence](../../src/gsa/factors/service-study.mjs) dans les dossiers scellés U852a. Sur LS20 il trouve 12 confirmations locales et 9 démentis des premières, sur LS19 18 et 4. Il y a respectivement 65 et 31 occasions de comparer les hypothèses sur une référence déjà observée. Ce nombre ne mesure ni les inspections exécutées ni leur réussite.
+
+**Ce qui est enseigné explicitement** est la possibilité de cumuler des observations partielles sur un recouvrement stable et de réexaminer une disparition. Le développeur a fourni la méthode, les conditions de construction du cadre et les types de révision. Le [cours](instruction/visibility.json) totalise treize déclarations, 8 396 octets en JSON compact. [Reçu de l’examinateur](evidence/U857a-visibility.json.gz), 2 514 ms et 3 406 ms CPU avec les vérifications des archives antérieures, hors chargement. Aucune position, commande, carte, image du professeur, période ou association de signe n’est inscrite dans ce cours.
+
+**Ce que K peut conserver de sa propre partie** provient uniquement de ses opérations observées avant le crédit. L’[abstraction](../../src/gsa/knowledge/common/carry-affordance.mjs) conserve des propriétés du porteur et des échelles, des signatures visuelles liées à des effets et un éventuel mode de déplacement secondaire. La décision ayant précédé le crédit doit avoir fait l’objet d’une prévision de K. Le stockage est local au processus, à la frontière suivante, sans trajectoire ni coordonnées des objets, objectif, horloge ou phase. Une interruption, une rupture publique ou la fin de partie ne donne aucun droit de le restaurer. Un changement de porteur ou de géométrie invalide la liaison. Le prix de l’abstraction est débité à l’épisode source. Cette méthode de transmission interne est ajoutée au noyau expérimenté. Elle n’est pas une induction des leçons de H.
+
+## Épreuve de développement
+
+- **G** explore une vue mobile, cherche des passages déjà fondés et des renouvellements. Le modèle peut garder une recherche pour une obligation encore sans suite. [Trajet](../../src/gsa/knowledge/common/situated-travel.mjs).
+- **M** réancre les fonctions d’après les signes retrouvés. La localisation du fournisseur peut manquer. Le lecteur peut conserver un ancien chemin si sa destination rétablit une ressource tout en rapprochant le fournisseur découvert. [Besoins](../../src/gsa/knowledge/common/recover-view.mjs).
+- **R** distingue la perte de visibilité, le démenti d’une présence et l’effet d’un cadre débordant. La portée d’un déplacement peut être réexaminée quand la destination initialement invisible est découverte. L’erreur initiale reste consignée. [Lecture](../../src/gsa/knowledge/common/aperture.mjs).
+
+Le premier trajet complet en mise au point sur LS20 fait 414 gestes. Corriger la portée d’un déplacement a ensuite fait perdre le dernier crédit en détournant K du bon chemin. Avec le partage du terrain et une vérification de l’utilité du trajet engagé, la mise au point atteint 388 gestes. Ces observations sont exposées. Il s’agit de mesurer la contribution de ces mécanismes sur un gel commun et le maintien des autres réussites, sans revendication d’épreuve indépendante. Les règles locales de proximité, de nouveauté, de protection et de priorité en cas de recharge demeurent programmées.
+
+## Contrôles fixés
+
+Les [bras et leurs options](../../scripts/unified/transmission/visibility.mjs) sont définis avant les essais comparés. Sur A+B, sans enseignement, actif, calcul sans autorité, mobilisation sans liaison, redémarrage. Sur les six témoins, comparer au cours U856, à une déclaration concurrente et au retrait de mémoire. À échelle conservée, croiser les rôles et le déplacement. Refaire sans l’échelle ou sans la succession des encres. Croiser aussi le partage des supports et le maintien conditionnel du trajet. Tester l’oubli en sortie de champ, le trajet purement local, la phase non projetée, la recherche vers une recharge, la réservation de la dernière recherche, l’opacité du cadre, la portée non corrigée et le retrait de la mesure d’exposition. Conserver le direct, la permutation, le catalogue plat, les retraits de jointure et la consultation tardive.
+
+Sur chaque partie, le processus isolé part de l’ouverture autorisée, sous le même plafond et sans H. Contrôle de chaque prévision horodatée par engagement avant action puis rejeu natif. Les 78 tests ciblés incluent le changement d’échelle, l’expiration, la concurrence d’un obstacle réel, la réfutation d’une présence et l’absence d’une fonction. C reste séparé, D fermé. H, U447z, le défaut et le site sont inchangés.

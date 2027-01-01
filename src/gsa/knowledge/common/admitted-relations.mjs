@@ -11,6 +11,8 @@ import * as facets from './separable-attributes.mjs';
 
 import {reconsider} from './reconsider-motion.mjs';
 
+import * as aperture from './recover-view.mjs';
+import {intraRun} from './carry-affordance.mjs';
 import * as meeting from './temporal-discrepancy.mjs';
 
 const implications=[
@@ -39,11 +41,17 @@ const synchronization=compileQuestion([
   ['test-access','action','accessible-intervention','recurrence'],
   ['change-disagreement','current-reference','test-access','pursuit']
 ]);
+const recovery=compileQuestion([
+  ['anchor','moving-entity','stable-anchor','equivalence'],
+  ['other-view','visibility','changing-window'],
+  ['edits','recurrence','action','unresolved-attribute'],
+  ['change-disagreement','anchor','other-view','edits']
+]);
 const flags=['passive','unlinked','flat','reverse','direct','first','frozen','ignoreConflict',
   'enumerate','systematic','disable','late','unreserved','ignoreStock','freshInvestigation','noMovement',
   'noRefocus','looseRefocus','observeRefocus','noRevision','noAffinity','invertMotion','unitary','speculative','noFactoring','noCross','noOrder','ignoreOrbit',
-  'noTime','uniformTime','noSettlement','nearest','noOcclusion','tickOnRefusal','keepTransient','noFutureReserve','noVariation','noResourceGuide'];
-const domain={incidence,carried,facets,meeting};
+  'noTime','uniformTime','noSettlement','nearest','noOcclusion','tickOnRefusal','keepTransient','noFutureReserve','noVariation','noResourceGuide','noCarry','noPriorRole','noPriorDisplacement','noPriorOrder','localOnly','noClock','routeSupply','noFinishBudget','solidEdge','noRangeRepair','separateGeometry','cancelOnDiscovery','eraseView','noSchema','ignoreNewArea'];
+const domain={incidence,carried,facets,meeting,aperture};
 export function admission({lessons,controls}){
   if(!controls||Object.keys(controls).some(t=>!flags.includes(t)||controls[t]!==true))
     throw Error('Invalid study controls');
@@ -52,7 +60,23 @@ export function admission({lessons,controls}){
   if(options.disable)return;
   const known=[...new Set(validated.map(t=>t.proposition.kind))];
   let current,initial,tried=false,sampled=false;
-  function reset(){current=initial=undefined;tried=sampled=false}
+  const experience=allows('visibility','accumulate')&&!options.noCarry?intraRun():null;
+  function reset(revoked){
+    experience?.boundary(revoked);
+    current=initial=undefined;tried=sampled=false;
+  }
+  function share(x,h,cost){
+    if(x.mode!=='aperture'||!h||!allows('visibility','accumulate')||options.passive||options.unlinked||options.separateGeometry)return;
+    const g=generation(cost,'visible-support');
+    if(!g.spend('links',x.sites.size))return;
+    const accessible=new Set(),transient=new Set();
+    for(const [id,u]of x.sites)if(u.open){
+      accessible.add(id);
+      if(u.token&&x.labels.get(u.token)?.mobile)transient.add(id);
+    }
+    h.occupancy={accessible,transient};
+    return {work:g.stats,known:accessible.size,moving:transient.size};
+  }
   function observe(state,menu,cost){
     const {available,scene}=state;
     if(!tried){
@@ -72,6 +96,16 @@ export function admission({lessons,controls}){
       sampled=true;
       const g=generation(cost,'observe-inscription');
       current=carried.perceive(scene,menu,g,h,!options.noTime);
+      if(!current&&known.includes('visibility')){
+        const prior=experience?.lookup(h,g);
+        current=aperture.perceive(scene,initial,h,menu,prior,g,options);
+        if(current){
+          initial=undefined;
+          available.set('registration',current);
+          const shared=share(current,h,cost);
+          return {sense:g.stats,features:current.features,aperture:current.support,prior:!!prior,...shared&&{shared}};
+        }
+      }
       if(!current)return {sense:g.stats,stop:'no-comparable-reading'};
       const facetsSeen=!options.noFactoring&&facets.factor(current,h,scene,g);
       const recurring=current.alternatives&&meeting.begin(current,scene,initial,g,options);
@@ -86,7 +120,8 @@ export function admission({lessons,controls}){
     if(!available.has('registration')){current=undefined;return}
     delete current.projection;
     const stable=meeting.occupancy(current,h,cost,options,allows);
-    return {continuing:true,...stable&&{stable}};
+    const shared=share(current,h,cost);
+    return {continuing:true,...stable&&{stable},...shared&&{shared}};
   }
   function prepare(requests,state,ctx,record){
     const x=state.available.get('registration');
@@ -101,7 +136,7 @@ export function admission({lessons,controls}){
     const subject=r.ref;
     const facts=[...x.features,...known];
     const request={relation:'change-disagreement',subject,known:facts,remaining};
-    const consult=x.mode==='meeting'?synchronization:x.mode==='carried'?passage:x.mode==='facets'?decomposition:answer;
+    const consult=x.mode==='aperture'?recovery:x.mode==='meeting'?synchronization:x.mode==='carried'?passage:x.mode==='facets'?decomposition:answer;
     const proof=consult(request,cost,{join:!options.first,equipped:options.direct,reverse:options.reverse,flat:options.flat},4);
     record.consultation={request,proof};
     if(!proof.permission){record.stop='no-connected-means';return}
@@ -118,7 +153,7 @@ export function admission({lessons,controls}){
     }else if(options.passive)offer.measureOnly=true;
     built.offers.push(offer);
   }
-  return {reset,observe,prepare,contribute,late:!!options.late,unreserved:!!options.unreserved,
+  return {reset,observe,prepare,contribute,settle:experience?.settle,late:!!options.late,unreserved:!!options.unreserved,
     reconsider:(...args)=>reconsider(...args,options),
     project:(x,...args)=>domain[x.mode].anticipate(x,...args),
     check:(x,before,after,t,cost)=>domain[x.mode].reflect(x,before,after,t,cost,options)

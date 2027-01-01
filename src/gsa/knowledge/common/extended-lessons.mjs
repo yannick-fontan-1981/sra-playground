@@ -2,6 +2,13 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  visibility:{
+    need:'recover-under-missing-evidence',roles:['frame','visible-part','unseen-part'],
+    indices:{clues:['changed-visibility','stable-overlap'],against:'dislocated-pattern'},
+    choices:['accumulate','immediate','erase'],
+    prediction:{predict:'reappearance-in-context',rival:'changed-situation'},
+    exceptions:['incompatible-overlap','obsolete-cue'],parent:'conditional-permanence'
+  },
   encounter:{
     need:'arrange-coincidence',roles:['participants','relative-clock','position'],
     indices:{clues:['recurring-state','accessible-intersection'],against:'unstable-order'},

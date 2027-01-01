@@ -4,7 +4,7 @@
 import {unit,key,at,vector,move} from '../../factors/scene.mjs';
 import {coincide} from './effect-observation.mjs';
 
-function marks(scene,t,g,actor){
+export function marks(scene,t,g,actor){
   if(!g.spend('inspected',4))return;
   const markers=[];
   for(const [d,v]of unit.entries()){

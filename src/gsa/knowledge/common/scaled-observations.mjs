@@ -7,7 +7,7 @@ const gcd=(a,b)=>b?gcd(b,a%b):a;
 const uid=t=>t.box.join('/')+'@'+t.empty;
 const contains=(a,b)=>a[0]<=b[2]&&a[1]<=b[3]&&a[2]>=b[0]&&a[3]>=b[1];
 const measure=(s,g,n)=>g.spend('inspected',n);
-function crop(s,box,empty,g,field){
+export function crop(s,box,empty,g,field){
   const [l,t,r,b]=box;
   if(!measure(s,g,2*(r-l+1)*(b-t+1)))return;
   let xmin=r,xmax=l,ymin=b,ymax=t;

@@ -116,7 +116,7 @@ export function decisionCycle({registration,...settings},project,capture,extensi
     if(turn?.command)throw Error('Missing result');
     if(!change||!budget){budget=initialEffort();scope++}
     roles?.reset(change);
-    registration?.reset();
+    registration?.reset(!!change);
     clock=0;
     state=previous=turn=expected=undefined;
     cache={};
@@ -133,7 +133,7 @@ export function decisionCycle({registration,...settings},project,capture,extensi
     let formation;
     roles?.prepare();
     if(expected&&(expected.remaining!==input.remaining||expected.hash!==screen([input.frame,input.menu]))){
-      previous=state=undefined;cache={};inherited=relation=undefined;registration?.reset();
+      previous=state=undefined;cache={};inherited=relation=undefined;registration?.reset(true);
     }
     if(!state)state=timed('perception',()=>{
       const measured=recognize(input.frame,input.menu,cost,options,capture&&((key,x)=>capture(cache,key,x)),roles?.consult,relation);
@@ -281,6 +281,16 @@ export function decisionCycle({registration,...settings},project,capture,extensi
     const {book,command,applied,timed,cost,aligned,input,selected}=turn;
     const evidence=credit&&options.opportunity?.reason&&state.available.get('response')?.law;
     const reads=timed('revision',()=>revise(state,turn.receipts,response,cost,extensions));
+    const qualified=aligned&&credit&&selected?.effect==='conform'&&
+      turn.receipts.some(t=>t.key==='registration'&&t.owned)&&
+      state.available.get('registration');
+    if(qualified&&registration?.settle){
+      const evidence=reads.find(t=>t.relation==='registration');
+      if(evidence){
+        const detail=timed('registration',()=>registration.settle(qualified,cost));
+        if(detail)evidence.succession=detail;
+      }
+    }
     if(credit){
       inherited=relation=undefined;
       if(aligned&&options.opportunity?.recall&&selected?.uses?.operation){

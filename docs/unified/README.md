@@ -21886,3 +21886,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U856a — Rencontres conditionnelles](U856-protocole.md). Cours de douze déclarations, deux conversions explicites. Reconstituer la cadence et les obligations restantes, interroger un effet partiellement compris. Gel sur 40 et six départs autorisés, 71 tests.
 
 - [U856b — Trajets et obligations dans le temps](U856-resultats.md) · [LS20 niveau 6](distillation/LS20-L6.md). 28 797 gestes rejoués. K instruit à 16/40, 130/270 et 4 379 gestes, contre 15/40, 119/270 et 4 087 pour le témoin. Une progression par rapport à U855b sur LS20, interaction +1, aucune perte. Mobilisation locale, aucun nouveau transfert indépendant.
+
+- [U857a — Visibilité et transmission interne](U857-protocole.md). Séparation du cours explicite H et des liaisons apprises par K pendant sa propre partie. 78 tests, gel des cinq conditions sur A+B et de 25 contrôles sur six ouvertures.
