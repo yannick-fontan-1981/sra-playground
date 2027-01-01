@@ -67,20 +67,22 @@ function forecast({m},scene,command,cost){
   const views=[...ways.values()];
   return {ticket,view:{change:'pooled-contact',from:s,ways:views}};
 }
-function inspect(x,before,after,{ticket,view},cost){
+function inspect(x,before,after,{ticket,view},cost,beforeFit){
   const {m}=x,{g}=m;
   if(!cost.assess(0,g.count+ticket.projections.length))return {status:'unmeasured',stop:'measurement-budget'};
   const reply=m.read(after,ticket.op<0?before.rows:undefined);
   if(!reply)return {status:'unmeasured',stop:'unreadable-participants'};
   const actual=reply.state;
   const same=view.ways.find(t=>identify(t.state)===identify(actual));
+  const settle=beforeFit?.(x,reply,cost);
   const result=m.receive(ticket,reply);
+  const overlay=settle?.();
   const law=result.revealed?'exposed-condition':result.revised?'revised-condition':
     result.left<result.prior?'fewer-couplings':result.status==='reopened'?'reopened-law':undefined;
   const supported=same?.trade&&cost.assess(0,5*g.count)?accountFor(g,actual):undefined;
   x.report=describe(m);
   const stop=!x.report?'lost-role':undefined;
-  return {actual,status:same?'confirmed':'contradicted',prior:result.prior,left:result.left,
+  return {actual,...overlay&&{overlay},status:same?'confirmed':'contradicted',prior:result.prior,left:result.left,
     ...law&&{revision:law},...stop&&{stop},...supported&&{balance:supported.balance}};
 }
 export const surfaceMeasures=Object.freeze({measure,forecast,inspect});

@@ -21518,3 +21518,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U778b · Huit crédits de plus dans K et une interférence
 
 [Résultats appariés](U778-resultats.md) · [SS07](distillation/SS07.md). Seize conditions, 640 parcours et 18 284 gestes contrôlés sur A+B. K atteint 8/40 et 60/270, contre 8 et 52. L’enquête et l’attribution donnent ensemble un niveau exclusif sur SS07. L’enquête coûte deux crédits contre la cible directe sur SS05. Direct équivalent. Aucun gain associé au renouvellement, aucun droit de promotion.
+
+### U779a · Comparer deux usages possibles d’un même geste
+
+[Protocole](U779-protocole.md). Comparaison du projet final avec une enquête séparée. Relecture d’un indice temporairement masqué. Sur SS05, le trajet complet a révélé un récepteur sous une charge sans toucher le déclencheur. La prévision de l’occasion d’apprendre reste à vérifier.

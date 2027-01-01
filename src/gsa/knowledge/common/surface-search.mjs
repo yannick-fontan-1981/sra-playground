@@ -6,16 +6,21 @@ import {destinations,reaches,ranker} from './motion-bounds.mjs';
 import {frontier} from './proximity.mjs';
 import {satisfied} from './means.mjs';
 
-export function meter(cost){
+export function meter(cost,slice=false){
+  const {edges,search,walks}=cost.budget;
+  const floor=(amount)=>slice?amount-Math.floor(amount/Math.max(walks,1)):0;
+  const margin=floor(edges),safety=floor(search);
   const stats={expanded:0,transitions:0,constraints:0,resumed:false};
   const fail=t=>{stats.cut??=t;return false};
-  const pay=n=>!stats.cut&&(cost.assess(0,n)||fail('surface-budget'));
+  const pay=n=>!stats.cut&&(slice&&cost.budget.edges-n<margin?
+    fail('limited-edges'):cost.assess(0,n)||fail('surface-budget'));
   const open=()=>{
     if(!cost.budget.walks||cost.available<5||!cost.open())return fail('search-budget');
     cost.budget.walks--;
     return true;
   };
   const expand=()=>{
+    if(slice&&cost.budget.search<=safety)return fail('limited-expansions');
     if(!cost.budget.search)return fail('development-budget');
     cost.budget.search--;
     stats.expanded++;
@@ -98,7 +103,9 @@ export function search(g,x,need,ctx,ledger,settings){
 // A previous scenario can fail even when its first command still exists.
 export function checkRoute(g,x,legs,items,ctx,ledger,settings){
   if(!legs.length||legs.length>ctx.remaining)return;
-  const done=[],steps=[],info=[];
+  const done=[],steps=[],info=[],visits=new Map();
+  const checks=settings.parallel&&!settings.noJoint?
+    items.filter(t=>t.law.sample!=null):[];
   let s=x.state,ids=possible(x.laws);
   for(const {op,after}of legs){
     if(!controls(ctx.menu,g,s).includes(op)||(op===5&&settings.noExchange))return;
@@ -107,15 +114,24 @@ export function checkRoute(g,x,legs,items,ctx,ledger,settings){
     if(result.test)info.push({test:'participant-effect',in:steps.length+1});
     steps.push(command(x,s,op));
     s=result.s;ids=result.ids;
+    if(checks.length){
+      if(!ledger.pay(checks.length*s.agents.length))return;
+      for(const t of checks)if(!visits.has(t)&&s.agents.includes(t.law.sample))visits.set(t,steps.length);
+    }
     done.push(satisfied(s,x.marks));
   }
   const valid=items.filter(t=>reaches(s,destinations(x,t)));
   if(!valid.length)return;
   const satisfiedGoals=valid.filter(t=>t.law.sample==null);
-  const active=satisfiedGoals.length?satisfiedGoals:valid;
+  // A projected experiment is useful even if the tester moves on to
+  // a final mark. This asserts contact only, never a particular response.
+  const active=satisfiedGoals.length?[...satisfiedGoals,...visits.keys()]:valid;
+  if(satisfiedGoals.length)for(const [t,n]of visits)
+    info.push({test:'unresolved-trigger',site:t.law.sample,in:n});
   ledger.stats.constraints+=legs.length;
   const basis=active.map(t=>({id:t.id,remaining:t.law.missing,
-    sites:t.law.sample==null?done.at(-1):[t.law.sample],end:s.agents}));
+    sites:t.law.sample==null?done.at(-1):[t.law.sample],end:s.agents,
+    ...visits.has(t)&&{contact:visits.get(t)}}));
   const plan={basis,scope:active.map(t=>t.id),steps,legs,done,info,exposure:info.length,earliest:1,
     ending:s,sideEffects:info.length?['uncertain-motion']:[],
     constraint:satisfiedGoals.length?'joint-access':'unexplained-contact'};

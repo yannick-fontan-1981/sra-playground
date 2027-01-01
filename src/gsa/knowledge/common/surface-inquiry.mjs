@@ -4,6 +4,7 @@ import {record} from '../atlas/catalogue.mjs';
 import {combine} from './constraint-inquiry.mjs';
 import {surfaceMeasures} from './reachable.mjs';
 import {key} from './surface-facts.mjs';
+import {inspectWindow} from './evidence-window.mjs';
 import {realize} from './surface-program.mjs';
 
 function mark(x){
@@ -17,7 +18,8 @@ function mark(x){
 
 export function createInquiry({surface={},...settings}={}){
   record(surface,[],['disabled','passive','noSampling','pooled','depleted','unbound',
-    'withoutForecast','noExchange','noContinuation','noSupport','single','noRight']);
+    'withoutForecast','noExchange','noContinuation','noSupport','single','noRight',
+    'watch','lateOnly','noReturn','continuous','parallel','noJoint','withhold']);
   if(Object.values(surface).some(v=>typeof v!=='boolean')||surface.pooled&&surface.depleted)
     throw Error('Unknown mobility control');
   if(surface.disabled)return combine(settings);
@@ -33,8 +35,9 @@ export function createInquiry({surface={},...settings}={}){
       if(prediction?.view.ways.length>1)prediction.test=true;
       return prediction;
     },
-    inspect(x,...args){
-      const t=surfaceMeasures.inspect(x,...args);
+    inspect(x,before,after,ticket,cost){
+      const t=surfaceMeasures.inspect(x,before,after,ticket,cost,
+        controls.watch?((v,r,c)=>inspectWindow(v,r,c,controls)):undefined);
       if(!t.stop&&x.report)mark(x);
       if(t.actual)t.outcome=key(t.actual);
       return t;
