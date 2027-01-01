@@ -2,6 +2,7 @@
 // proposer order, vote count or chosen command is an input.
 import {canonical} from './knowledge.mjs';
 import {validates} from './contrast-inquiry.mjs';
+import {validUse} from './effect-uses.mjs';
 
 export const criteria=Object.freeze(['confirmed','open-ends','convention','time-to-fork',
   'information','keeps-commitment','recovery','shortness','exposure']);
@@ -69,7 +70,7 @@ function verify(p,input,requests){
     const b=p.basis.filter(t=>t.id===id);
     if(r.relation.relation!=='response'&&(!b.length||!b.some(t=>demandEnd(p,t))))return 'incomplete-outcome';
     const x=r.relation;
-    if(x.relation==='response'&&(!validates(p,x)||r.law.effect!=='distinguish'))return 'unbound-contrast';
+    if(x.relation==='response'&&(x.witness?!validUse(p,x,r):!validates(p,x)||r.law.effect!=='distinguish'))return 'unbound-contrast';
     if(p.variants){
       const compatible=p.variants.filter(v=>v.id===id);
       if(!compatible.length||!compatible.every(v=>{

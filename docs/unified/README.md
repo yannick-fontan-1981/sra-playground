@@ -21822,3 +21822,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U837b — Composer sans raccordement ni ordre fournis](U837-resultats.md). 680 parcours et 64 636 commandes. Sur A+B, M seul conserve 15/40 et 112/270 en 3 877 gestes. Une précondition construite rétablit le trajet de SS10. La jointure exacte à plat et le direct l’égalent. Sans garde, cinq pertes sur trois jeux. Les deux sens de distillation restent suivis au [registre](distillation/registre.md).
 
 - [U838b — Matrice passive de cohérence sur les vingt ouvertures G3](U838-matrice.md). Deux lectures par ouverture, 13 accords, 27 démentis. Cinq attentes réutilisent le premier effet. Trois concordent et deux échouent. Aucun geste modifié ni gain de progression. Le changement de sol ne suffit pas à exclure le déplacement.
+
+- [U839a — G3 du changement visible à l’application](U839-protocole.md). Gel séparé de M et des questions R. Premier réemploi d’une relation spatiale ou d’un rôle transféré, témoins de substitution immédiate, ablations à calcul conservé et confirmation sur A+B. Essais de développement uniquement.

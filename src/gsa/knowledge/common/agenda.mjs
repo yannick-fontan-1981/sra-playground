@@ -12,7 +12,9 @@ function describe(view,remaining){
     goals.push({effect,missing,test,signal,assumption,...extra});
   }
   if(view.relation==='response'&&view.sites.length){
-    pose('distinguish',['response'],view.question,'localized-change',
+    if(view.witness)pose('apply-change',['new-contact'],view.question,'measured-continuity',
+      view.witness.mode==='move'?'reachable-contact':'repeatable-address');
+    else pose('distinguish',['response'],view.question,'localized-change',
       view.observed?'reusable-consequence':'public-operation-has-an-effect');
   }
   if(view.relation==='contact'){
@@ -157,6 +159,8 @@ function describe(view,remaining){
   return goals;
 }
 function information(x,g){
+  if(g.effect==='apply-change')return {needs:'continuity-at-new-position',by:'before-contact',
+    rivals:['substitution','position-specific-control','incidental-motion'],previous:x.location};
   if(g.effect==='distinguish')return {needs:x.question,by:'before-repeating-an-unexplained-operation',
     rivals:['local-rewrite','shift','stationary','elsewhere'],previous:x.observed};
   if(g.effect==='complete')return {
@@ -225,7 +229,7 @@ function information(x,g){
   if(g.effect==='conform')return {needs:'extent-of-change',by:'before-next-restoration'};
   return {needs:g.test,by:'next-observation'};
 }
-const affects={distinguish:'which-effect-to-project',complete:'consistency-of-representations',align:'allocate-mobile-means','use-available':'keep-future-use','resolve-hold':'identify-release',
+const affects={'apply-change':'where-to-interact',distinguish:'which-effect-to-project',complete:'consistency-of-representations',align:'allocate-mobile-means','use-available':'keep-future-use','resolve-hold':'identify-release',
   reclaim:'avoid-exhaustion',settle:'protect-accessible-units',occupy:'where-to-approach',fill:'which-binding-remains-compatible',
   check:'whether-to-test-completion',conform:'which-discrepancy-to-remove'};
 

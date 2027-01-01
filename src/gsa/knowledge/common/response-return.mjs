@@ -1,5 +1,6 @@
 import {move,unit} from '../../factors/scene.mjs';
 import {readSites} from './response-sites.mjs';
+import {bindEffect} from './effect-thread.mjs';
 
 const pixel=(s,p)=>s.rows[p[1]][p[0]];
 const stop=reason=>({status:'unmeasured',stop:reason});
@@ -61,6 +62,9 @@ export function examineLocal(x,before,after,{command:c,prediction:a},cost,ordina
   const next=a.follow[status==='confirmed'?'hit':'miss'];
   const out={status,actual,revision:{test:a.type,observed:outcome,
     uncertain:['delayed-response','side-effect','incidental-correlation'],next}};
+  const found=bindEffect(x,before,after,c,sites,cost);
+  if(found)out.revision.transfer=found;
+  if(found?.witness){out.revision.next=x.report.question;return out}
   if(x.history||x.options.one||x.options.simple)return {...out,stop:'limit-of-local-interpretation'};
   const i=move(c.d)?Number(unit[c.d][1]!==0):null;
   x.history={point,extent:ref.extent,click:c.d===6,axis:i===null?null:[i,unit[c.d][i]],

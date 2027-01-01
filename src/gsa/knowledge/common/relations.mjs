@@ -280,8 +280,14 @@ function sameBag(a,b){
   return canonical(sorted(a))===canonical(sorted(b));
 }
 // No diagnosis or operation chosen by a reader is a valid site.
+function watched(w,x,point){
+  const [l,t,r,b]=w.frame;
+  return nat(w.scale)&&(w.mode==='move')===(w.scale>0)&&point(x.location)&&
+    l<=x.location[0]&&x.location[0]<=r&&r<x.width&&t<=x.location[1]&&
+    x.location[1]<=b&&b<x.height&&x.sites.length===1&&x.sites[0].unique;
+}
 function response(x){
-  record(x,['relation','width','height','sites','observed','previous','vector','location','extent','question','partial']);
+  record(x,['relation','width','height','sites','observed','previous','vector','location','extent','question','partial'],['witness']);
   valid(nat(x.width)&&nat(x.height)&&yesNo(x.partial)&&x.sites.length>0&&x.sites.length<=8);
   const point=p=>pair(p)&&p[0]<x.width&&p[1]<x.height;
   for(const a of x.sites){
@@ -296,6 +302,20 @@ function response(x){
     (x.extent===null||pair(x.extent))&&
     (x.vector===null||Array.isArray(x.vector)&&x.vector.length===2&&
       [0,1].includes(x.vector[0])&&sign(x.vector[1])));
+  if(x.witness){
+    const w=x.witness;
+    record(w,['mode','frame','scale','material','parts','observations','failures','sites'],['continuity']);
+    if(w.continuity){
+      const c=w.continuity;
+      record(c,['examples','attempts','substitute']);
+      valid(nat(c.examples)&&nat(c.attempts)&&c.examples<=c.attempts&&yesNo(c.substitute));
+    }
+    valid(['move','touch'].includes(w.mode)&&table(w.frame,4,nat)&&watched(w,x,point)&&
+      (w.material===null||nat(w.material))&&nat(w.parts)&&w.parts>0&&
+      nat(w.observations)&&w.observations>0&&nat(w.failures)&&array(w.sites,point)&&
+      w.sites.length===w.observations+1&&x.question==='reuse-measured-change');
+    return;
+  }
   valid([null,'stationary','local-rewrite','shift','elsewhere'].includes(x.observed)&&
     ['find-response','check-axis','other-effect','compare-peer','compare-opposite','neutral'].includes(x.question));
 }

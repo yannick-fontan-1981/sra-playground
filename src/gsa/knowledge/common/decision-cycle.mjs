@@ -13,6 +13,8 @@ import {comparePremise} from './effect-revision.mjs';
 import {admit} from './response-sites.mjs';
 import {distinguish,predictLocal} from './contrast-inquiry.mjs';
 import {examineLocal} from './response-return.mjs';
+import {useEffect,predictUse} from './effect-uses.mjs';
+import {readEffect} from './effect-thread.mjs';
 
 const same=(x,y)=>canonical(x)===canonical(y);
 const copy=x=>structuredClone(x);
@@ -25,7 +27,9 @@ const withdrawals=['arrival','persistent-mark','associated-release','repeat-visi
 function parameters(input){
   record(input,[],[...flags,'without','policy','withdraw','correspondence','opportunity']);
   if(input.opportunity!==undefined){
-    record(input.opportunity,[],['simple','one','blind','noRight','stopAfterObservation']);
+    record(input.opportunity,[],['simple','one','blind','noRight','stopAfterObservation',
+      'persist','repeatOrigin','reticle','keepDirection','ignoreUse','inherit','loose','focus','single',
+      'ignoreReassignment','overprobe','withoutResumption','insistent']);
     if(!Object.values(input.opportunity).every(t=>typeof t==='boolean'))throw Error('Invalid inquiry control');
   }
   if(input.correspondence!==undefined){
@@ -86,7 +90,9 @@ export function decisionCycle(settings,project,capture,extensions){
   const options=parameters(settings);
   const roles=extensions?.roles;
   if(options.opportunity)extensions={extend(){},...extensions,
-    measurements:{...extensions?.measurements,response:[predictLocal,examineLocal]}};
+    measurements:{...extensions?.measurements,response:[
+      (x,...a)=>x.law?predictUse(x,...a):predictLocal(x,...a),
+      (x,...a)=>x.law?readEffect(x,...a):examineLocal(x,...a)]}};
   let scope=0,clock=0,budget,state,previous,expected,cache,turn,last;
   function boundary(change){
     if(turn?.command)throw Error('Missing result');
@@ -127,7 +133,7 @@ export function decisionCycle(settings,project,capture,extensions){
     const {book,unknown}=a;
     const requests=a.requests.map(r=>resolve(book,r)).filter(Boolean);
     const local=state.available.has('response');
-    const built=timed(local?'generation':'projection',()=>(local?distinguish:project)(requests,{
+    const built=timed(local?'generation':'projection',()=>(local?state.available.get('response').law?useEffect:distinguish:project)(requests,{
       menu:input.menu,remaining:input.remaining,cost,previous,memo:cache,policy:options.policy,
       ...options.measureMethods&&{methods:f=>timed('methods',f)}
     },state));
@@ -152,11 +158,14 @@ export function decisionCycle(settings,project,capture,extensions){
         if(!budget.investigations)lack='measurement-limit';
         if(support)support.test=true;
       }
-      if(support?.test&&(!budget.probes||source==='contact'&&!budget.investigations&&!cache.invested))
+      if(support?.test&&(!budget.probes||support.inquiry&&!budget.investigations||source==='contact'&&!budget.investigations&&!cache.invested))
         lack='measurement-limit';
       // Cost-matched experimental withdrawal after the normal projection,
       // comparison and forecast. Keep the recorded counterfactual choice.
-      if(!lack&&(selected.measureOnly||selected.assembled&&options.denyAssembly||local&&(options.opportunity.noRight||
+      if(!lack&&(selected.measureOnly||selected.assembled&&options.denyAssembly||
+        local&&selected.uses&&(options.opportunity.ignoreUse||
+          options.opportunity.ignoreReassignment&&state.available.get('response').law.borrowed)||
+        local&&(options.opportunity.noRight||
         options.opportunity.stopAfterObservation&&state.available.get('response').history)))
         lack='choice-right-withheld';
       if(lack)command=undefined;
@@ -198,7 +207,7 @@ export function decisionCycle(settings,project,capture,extensions){
     if(investigate){
       const open=turn.receipts.some(t=>t.test&&t.key==='contact')&&!cache.invested;
       const trial=aligned&&turn.selected?.exercise&&turn.selected.steps.length===1||
-        turn.receipts.some(t=>t.test&&t.key==='response');
+        turn.receipts.some(t=>t.test&&t.key==='response'&&(!t.application||t.inquiry));
       if(!budget.probes||(open||trial)&&!budget.investigations)turn.receipts=[];
       else{
         budget.probes--;
