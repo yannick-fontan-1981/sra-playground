@@ -52,7 +52,7 @@ export function withEvidence({surface={},...settings}={},additional){
     'marginal','uncut','localGate','omitMarginal',
     'membership','withoutAlias','aliasOnly','keepClaimants','withoutRebinding',
     'noReclassification','singleControl','flatControl','concurrentControl',
-    'methods','givenLink','givenOrder','detachLink','hideStock','hideDoubt','hideRoles','hideTime',
+    'probePotential','observePotential','partialPotential','methods','givenLink','givenOrder','detachLink','hideStock','hideDoubt','hideRoles','hideTime',
     'systematic','unprotected','cheapProof','reverseProviders','matchTypesOnly',
     'prepareInput','flatService','sumService','withoutInputLink','immediateOnly','retainInput','certainOnly','serialService','freeAssignment',
     'discriminate','unlinkContact','ignoreResources','broadContrast','openContrast','myopic','ignoreReduction','observeContrast']);

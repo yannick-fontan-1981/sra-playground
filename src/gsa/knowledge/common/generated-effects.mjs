@@ -42,6 +42,8 @@ export function generate(g,x,need,ctx,ledger,settings,supplied){
     return resolveEffects({goal,providers,evident:f=>supports(f,x.state),
       capacity:need.stock.available.length,remaining:ctx.remaining,cost,keep:6,
       reverse:settings.reverseProviders,loose:settings.hideRoles,
+      horizon:settings.probePotential?(settings.observePotential?'observe':
+        settings.partialPotential?'partial':'combined'):null,
       masked:settings.hideStock,greedy:settings.cheapProof});
   };
   const timed=ctx.methods??(fn=>fn());

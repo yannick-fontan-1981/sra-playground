@@ -21826,3 +21826,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U839a — G3 du changement visible à l’application](U839-protocole.md). Gel séparé de M et des questions R. Premier réemploi d’une relation spatiale ou d’un rôle transféré, témoins de substitution immédiate, ablations à calcul conservé et confirmation sur A+B. Essais de développement uniquement.
 
 - [U839a2 — Commande du banc G3](U839-protocole.md). Deux noms de conditions mis en minuscules. Le premier appel s’est arrêté avant tout départ. Moteur et paramètres inchangés.
+
+- [U840a — Valeur d’un calcul supplémentaire](U840-protocole.md). M5 sans R, projection des conditions simultanées avant simulation, face à la disponibilité d’une seule prémisse, au calcul complet et au même contrôle privé du droit de suspension. Même population que U837.

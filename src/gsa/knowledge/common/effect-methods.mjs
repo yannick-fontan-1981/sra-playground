@@ -2,6 +2,7 @@
 // observations. A supplier may describe one effect and its premises.
 // It cannot request another supplier, nominate an action, or see a plan.
 import {generation} from './generation.mjs';
+import {outlook} from './method-outlook.mjs';
 import {canonical} from './knowledge.mjs';
 
 const stamp=canonical;
@@ -13,7 +14,7 @@ const vectorOrder=(a,b)=>{
 const cmp=(a,b)=>vectorOrder(a.score,b.score)||textOrder(a.signature,b.signature);
 const width=32;
 export function resolveEffects({goal,providers,evident,capacity,remaining,cost,keep=0,
-    loose=false,greedy=false,reverse=false,masked=false}){
+    loose=false,greedy=false,reverse=false,masked=false,horizon=null}){
   const meter=generation(cost,'methods');
   const records=new Map(),pending=[],edges=[],trace=[];
   const proof={goal,queries:trace,work:meter.stats,ready:[],plans:0};
@@ -39,6 +40,7 @@ export function resolveEffects({goal,providers,evident,capacity,remaining,cost,k
   };
   const root=insert(goal,true);
   if(!root)return fail('unpriced-request');
+  const ask=horizon&&outlook(root,proof,meter,masked?Infinity:capacity,remaining,horizon);
   for(const item of pending){
     const fact=item.fact,entries=index.get(fact.type)??[];
     if(!meter.spend('links',entries.length))return fail('index-limit');
@@ -92,6 +94,11 @@ export function resolveEffects({goal,providers,evident,capacity,remaining,cost,k
       row.feasible++;
     }
     meter.held(edges.length+records.size+pending.length+local.length);
+    if(ask&&ask(item)){
+      meter.stats.frontier=edges.length;
+      proof.outlook.unread=pending.length-trace.length;
+      return fail('defer-to-local');
+    }
   }
   meter.stats.frontier=edges.length;
   // Relax only edges with all inputs established. Unseeded cycles stay
