@@ -21336,3 +21336,7 @@ La vérification du format de sélection refuse les majuscules avant tout dépar
 ### U758a · Contrôle de la réciprocité sur des géométries inédites en C
 
 [Préenregistrement](U758-protocole.md). 40 géométries, 4 lois sous la même image, 2 présentations, 8 conditions. Critère principal, réussite des deux présentations. Graphe identique à U757a, analyse séparée des échecs d'identification, désaccords et coûts. Aucun accès natif supplémentaire.
+
+### U758b · Un retour supposé peut coûter le détour
+
+[5 120 épisodes et 27 952 gestes en C](U758-sens.md). Sur 160 couples évalués sous deux apparences, retrait 84, position 108, sens observé 112, retour supposé 124. Ce dernier gagne treize et perd un couple face au sens observé. 30 retours vérifiés et 30 démentis. Le premier projet atteint les mêmes 124 en 104 gestes de moins. L'indexation et le classement n'expliquent aucun gain propre. Aucun essai réservé.
