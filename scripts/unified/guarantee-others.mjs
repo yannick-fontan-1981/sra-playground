@@ -16,10 +16,11 @@ export const policies={prior:{},model:{variation},direct:{direct:true,variation}
   unbudgeted:{variation:{...variation,reserve:false}},
   existing:{variation:{...variation,project:false}},passive:{variation:{...variation,showOnly:true}},
   simple:{policy:'first',variation},permuted:{invert:true,reverseOptions:true,reverseSensors:true,repeat:true,variation}};
-export const comparisons=family=>family==='placements'?['prior','model','direct','unbudgeted']:Object.keys(policies);
+export const comparisons=family=>family==='retained'?['prior','model','direct']:
+  family==='placements'?['prior','model','direct','unbudgeted']:Object.keys(policies);
 export function sources(family){
   if(family==='stock')return Array.from(stocks());
-  assert.equal(family,'placements');
+  assert(['placements','retained'].includes(family));
   return Array.from(placements());
 }
 function collect(t){
@@ -29,11 +30,17 @@ function collect(t){
     ...joint&&{joint},...details[0]?.transitions!=null&&{arcs:details[0].transitions},
     ms:+Object.values(used).reduce((s,v)=>s+v,0).toFixed(4)};
 }
+function configuration(family,name){
+  const settingsByFamily={...family==='stock'&&settings.model,...policies[name]};
+  if(family==='retained')
+    settingsByFamily.variation={...settingsByFamily.variation,obligations:true};
+  return settingsByFamily;
+}
 export async function session(family,name){
   assert(comparisons(family).includes(name));
   const sha=current(),tic=performance.now(),usage=process.cpuUsage();
   const {createCommon,receipt}=await detached('inquiry');
-  const config={...family==='stock'&&settings.model,...policies[name]};
+  const config=configuration(family,name);
   const samples=sources(family);
   const start=performance.now(),rows=[],tape=new Map();
   for(const [i,{create,...meta}]of samples.entries()){
@@ -50,7 +57,7 @@ export async function session(family,name){
 export function verifyRun(data){
   const {family,name,rows,config}=data;
   const worlds=sources(family),prefix=new Map();
-  assert.deepEqual(config,{...family==='stock'&&settings.model,...policies[name]});
+  assert.deepEqual(config,configuration(family,name));
   assert.equal(rows.length,worlds.length);
   for(const [i,r] of rows.entries()){
     const {create,...meta}=worlds[i];
