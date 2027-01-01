@@ -60,9 +60,10 @@ function incidence(scene,cost,capture,consult){
   discover(state,scene,cost,{});
   return {value:state};
 }
-function repetitions(scene,cost,capture){
+function repetitions(scene,cost,capture,consult,correspondence={}){
   if(cost.available<6)return {lack:'branch-limit'};
-  const r=inspectFields(scene,cost.budget,cost.q,{capacity:cost.available});
+  const {audit,...withdrawals}=correspondence;
+  const r=inspectFields(scene,cost.budget,cost.q,{...withdrawals,capacity:cost.available});
   const bill=(r.considered??0)+(r.guesses??0);
   if(!cost.assess(bill))return {lack:'branch-limit'};
   if(r.lack)return {lack:r.lack};
@@ -70,19 +71,27 @@ function repetitions(scene,cost,capture){
   // K receives target relations without the priorities or discrepancies.
   if(capture)capture('edits',r.alternatives);
   const alternatives=distinct(r.alternatives.map(t=>t.target));
-  return {value:{field:r.field,alternatives,scopes:['contact','same-reading','global','unchanged']}};
+  // Keep the experimenter's provenance separate from the field sent to
+  // the reasoner. It supplies no order, suggested role or click address.
+  const formation=audit&&{cells:r.field.sites.length,explanations:r.considered,
+    versions:r.alternatives.map(t=>({operation:t.operation,disagreement:t.discrepancies.length,
+      masked:t.excluded.length,weakest:Math.min(...t.strength)}))};
+  return {value:{field:r.field,alternatives,scopes:['contact','same-reading','global','unchanged']},
+    ...formation&&{formation}};
 }
 const sensors=Object.freeze({contact:incidence,exchange:substitution,match:repetitions});
-export function recognize(frame,menu,cost,{reverseSensors=false}={},capture,consult){
+export function recognize(frame,menu,cost,{reverseSensors=false,correspondence}={},capture,consult){
   const scene=scan(frame),missing={},available=new Map();
   if(!menu.includes(6))return {scene,available,missing:{address:'no-public-address'}};
   const fields=Object.entries(sensors);
+  let formation;
   for(const [k,read] of reverseSensors?fields.toReversed():fields){
-    const {value,lack}=read(scene,cost,capture,consult);
+    const {value,lack,formation:seen}=read(scene,cost,capture,consult,correspondence);
+    if(seen)formation=seen;
     if(value)available.set(k,value);
     else missing[k]=lack;
   }
-  return {scene,available,missing};
+  return {scene,available,missing,...formation&&{formation}};
 }
 function relation(key,v,scene){
   if(key==='reserve'||key==='commitment'||key==='mobility')return v.report;

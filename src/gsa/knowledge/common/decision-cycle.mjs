@@ -19,7 +19,12 @@ const policies=['protect','first','early','information','unlinked','uncued'];
 const withdrawals=['arrival','persistent-mark','associated-release','repeat-visible-content',
   'agreement-after-contact','all-places-occupied'];
 function parameters(input){
-  record(input,[],[...flags,'without','policy','withdraw']);
+  record(input,[],[...flags,'without','policy','withdraw','correspondence']);
+  if(input.correspondence!==undefined){
+    const field=input.correspondence;
+    record(field,[],['audit','noTranslation','noReflection','noComposition','noOcclusion']);
+    if(!Object.values(field).every(v=>typeof v==='boolean'))throw Error('Invalid correspondence control');
+  }
   const {policy='protect',without=[],withdraw=[]}=input;
   if(flags.some(k=>input[k]!=null&&typeof input[k]!=='boolean')||
     !policies.includes(policy)||!Array.isArray(without)||without.some(x=>!withdrawals.includes(x))||
@@ -89,12 +94,16 @@ export function decisionCycle(settings,project,capture,extensions){
     };
     const cost=measure(budget,options);
     const before={...budget};
+    let formation;
     roles?.prepare();
     if(expected&&(expected.remaining!==input.remaining||expected.hash!==screen([input.frame,input.menu]))){
       previous=state=undefined;cache={};
     }
     if(!state)state=timed('perception',()=>{
       const measured=recognize(input.frame,input.menu,cost,options,capture&&((key,x)=>capture(cache,key,x)),roles?.consult);
+      // Audit a fresh observation once. Do not expose its provenance to
+      // the planner, the extensions, or even the decision's consumer.
+      if(measured.formation){formation=measured.formation;delete measured.formation}
       extensions?.extend(measured,input.menu,cost);
       return measured;
     });
@@ -139,7 +148,7 @@ export function decisionCycle(settings,project,capture,extensions){
       }));
     });
     const choice=command?{command:copy(command),proof,terminal:!!selected.terminal}:undefined;
-    return {input,book,proof,before,cost,timed,usage,receipts,choice,selected};
+    return {input,book,proof,before,cost,timed,usage,receipts,choice,selected,formation};
   }
   function consider(value){
     const input=publicInput(value);
@@ -222,7 +231,10 @@ export function decisionCycle(settings,project,capture,extensions){
     return copy(out);
   }
   // One-way examiner access. These copies cannot participate in a choice.
-  const trace=()=>last&&copy({proof:last.proof,applied:last.applied,review:last.review,usage:last.usage,before:last.before});
+  const trace=()=>last&&copy({
+    proof:last.formation?{...last.proof,formation:last.formation}:last.proof,
+    applied:last.applied,review:last.review,usage:last.usage,before:last.before
+  });
   const snapshot=()=>last?.book.snapshot({all:true});
   boundary();
   return Object.freeze({consider,commit,receive,boundary,trace,snapshot});

@@ -21426,3 +21426,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U767b · Le prix d'une hypothèse de plus
 
 [Contre-épreuve C de DIM6](U767-contre-epreuve.md) · [Registre](distillation/registre.md). 23 040 épisodes et 46 213 commandes vérifiés. Sur les deux présentations, 211 couples réussis sur 228 compatibles avec les observations contre 198, treize gains sur deux structures sans perte face à U765. Plafond individuel 253. Dix succès dépendent de la présentation et sept manquent au plafond de calcul. L'hypothèse d'identité préserve un crédit mais en coûte huit face au retrait. Le direct reproduit les choix. Aucun effet natif établi. Aucune promotion.
+
+### U768a · Retrouver ce qui rend chaque reconstruction possible
+
+[Contrôles de distillation](../../scripts/unified/distillation-trials.mjs). Sur les seuls 40 départs autorisés, comparer K à U764b, au direct, aux calculs simples et à des retraits de conditions, de buts et de transformations de la perception. Le constat sur les correspondances est extrait à la lecture, soustrait avant la composition et accessible uniquement dans le compte rendu de l'examinateur. Exiger que son retrait restitue même les décisions et les prévisions intermédiaires. L'analyse porte sur les sept réussites de K, incluant la [fiche DIM6](distillation/DIM6.md) déjà ouverte. Aucun changement de H, de U447z ni des droits.
