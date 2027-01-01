@@ -45,3 +45,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 - [U865a — Expériences discriminantes hors affectation](U865-protocole.md). Une même procédure pour préparer et comparer plusieurs effets. Gel avant épreuve N2 en C et contrôle des 40 suites natives. N3 distinct. HK natif, sources de MIND et DICO vérifiées hors décision sur 146 commandes.
 
 - [U865b — Préparer le choix d’un remplaçant](U865-resultats.md). N2 de [HOLE](distillation/HOLE.md) V1 en C sous filiation fournie. 1 379/1 728 contre 1 178 en immédiat, 205 gains, quatre pertes, 1 580 actions supplémentaires. Les 40 suites de décisions et les 4 574 gestes de K restent identiques. N3, mémoire et transfert indépendant distincts.
+
+- [U866a — Préparer une épreuve entre ses propres méthodes](U866-protocole.md). Gel de dix conditions en C, rapprochement fourni de CATL et HOLE. Mesurer le nombre de lectures pour obtenir seize conclusions nouvelles stables. Aucun enseignement du jury ni changement de pilote.
