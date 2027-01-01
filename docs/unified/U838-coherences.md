@@ -23,3 +23,7 @@ Seuls A+B de développement déjà autorisés et C séparé sont concernés. D, 
 ### U838b · Deux observations locales
 
 [Matrice des 20 départs](U838-matrice.md). Relecture rétrospective de 40 commandes inchangées. Cinq prévisions utilisent une mesure antérieure, trois concordent, deux échouent. Un interdit fondé sur la matière aurait écarté un déplacement observé. [M seul](U837-resultats.md) conserve 112 niveaux. Aucun bénéfice du couplage n’est encore établi.
+
+## Croisement prospectif des commandes
+
+[U841b](U841-resultats.md) compare les 21 conditions, dont les quatre lectures du même problème. Le deuxième crédit de MEMO dépend de la mémoire dans cette réalisation. Le témoin fixe suffit également. Une préférence prématurée coûte huit gestes sur LS19. Les prochains essais doivent isoler en C une convention nuisible et sa révision après redémarrage.
