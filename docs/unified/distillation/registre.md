@@ -122,6 +122,7 @@ U839 et U841, [contrôle des deux premières dispositions](../evidence/U843a-pre
 | Fiche | Crédits dans K | Spécialité → parent | Parent → spécialité | Persistance |
 |---|---:|---|---|---|
 | [CATR](CATR.md) · [U853](../U853-resultats.md) | 6/6 | Contribution orientée, réécriture explicite et validation de deux échelles construites | Deux composantes nécessaires sur la source, mise en correspondance et décision autonomes | Leçon déclarée relue au redémarrage, aucune acquisition entre parties |
+| [LS20 L2](LS20-L2.md) · [U854](../U854-resultats.md) | 2/7 depuis le départ | Effet distant réitérable, comparaison entre échelles, dépense et renouvellement | Deux explications locales, nouvelle visite et plan de maintien vérifiés, retrait positif, refus sur LS19 | Relecture des déclarations après redémarrage, lois reconstruites dans le niveau |
 
 ### Autres résultats par version
 
