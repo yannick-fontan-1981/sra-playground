@@ -12,11 +12,11 @@ import {policies as before} from './indexed-projects.mjs';
 const use=(terms={},source=before.model)=>({...source,terms});
 export const policies=Object.freeze({
   model:use(),prior:use({disabled:true}),watch:use({noRight:true}),
-  literal:use({literal:true}),oneHop:use({oneHop:true}),rigid:use({rigid:true}),
-  noDiscovery:use({noDiscovery:true}),noLearning:use({noLearning:true}),
-  noInverse:use({noInverse:true}),forget:use({forget:true}),noConverse:use({noConverse:true}),
-  firstBinding:use({firstBinding:true}),rebuild:use({rebuild:true}),
-  discardCheck:use({discardCheck:true}),cacheOnly:use({cacheOnly:true}),
+  literal:use({literal:true}),onehop:use({oneHop:true}),rigid:use({rigid:true}),
+  nodiscovery:use({noDiscovery:true}),nolearning:use({noLearning:true}),
+  noinverse:use({noInverse:true}),forget:use({forget:true}),noconverse:use({noConverse:true}),
+  firstbinding:use({firstBinding:true}),rebuild:use({rebuild:true}),
+  discardcheck:use({discardCheck:true}),cacheonly:use({cacheOnly:true}),
   direct:use({},before.direct),permuted:use({},before.permuted)
 });
 export const names=Object.keys(policies);

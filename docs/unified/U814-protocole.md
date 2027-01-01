@@ -17,13 +17,13 @@ Seules des substitutions observées et la largeur de représentation peuvent êt
 Départs A+B autorisés et plafonds inchangés. Témoin K9i et 16 autres conditions, toutes depuis l'ouverture. Les retours terminaux sont séparés des prévisions de contenu. Ne pas compter une prédiction de changement comme la prédiction de la valeur obtenue.
 
 - `model`, `prior`, `watch`, `direct` et `permuted` contrôlent respectivement l'emploi, la version antérieure, le retrait du droit de proposer après calcul, les mêmes hypothèses sans requête à l'atlas et l'ordre de présentation.
-- `literal`, `oneHop`, `rigid` retirent les équivalences de forme, la composition de plusieurs types ou la modification des exemples. Risque prévu dès l'ouverture pour la première, à la chaîne de deux relations pour la deuxième, au premier contrôle des prémisses pour la troisième.
-- `noDiscovery`, `noLearning`, `noInverse` et `forget` retirent l'enquête sur l'effet inconnu, son acquisition, le pari d'inversion ou sa transmission après crédit.
-- `noConverse` enlève la préférence pour une lecture réciproque. `firstBinding` conserve la première affectation admissible au lieu de comparer le nombre d'éditions nécessaires.
-- `rebuild` repart de zéro après chaque geste. `discardCheck` paie également la vérification puis repart de zéro. `cacheOnly` reprend la cible encore accessible sans établir à nouveau l'accord des termes. Le gain de reprise ne pourra être attribué à la vérification si ce dernier témoin réussit également. Une cible périmée mais atteignable est aussi éprouvée en test construit.
+- `literal`, `onehop`, `rigid` retirent les équivalences de forme, la composition de plusieurs types ou la modification des exemples. Risque prévu dès l'ouverture pour la première, à la chaîne de deux relations pour la deuxième, au premier contrôle des prémisses pour la troisième.
+- `nodiscovery`, `nolearning`, `noinverse` et `forget` retirent l'enquête sur l'effet inconnu, son acquisition, le pari d'inversion ou sa transmission après crédit.
+- `noconverse` enlève la préférence pour une lecture réciproque. `firstbinding` conserve la première affectation admissible au lieu de comparer le nombre d'éditions nécessaires.
+- `rebuild` repart de zéro après chaque geste. `discardcheck` paie également la vérification puis repart de zéro. `cacheonly` reprend la cible encore accessible sans établir à nouveau l'accord des termes. Le gain de reprise ne pourra être attribué à la vérification si ce dernier témoin réussit également. Une cible périmée mais atteignable est aussi éprouvée en test construit.
 
 ```sh
-node scripts/unified/term-study.mjs ../u-lab/U814-matrix model,prior,watch,literal,oneHop,rigid,noDiscovery,noLearning,noInverse,forget,noConverse,firstBinding,rebuild,discardCheck,cacheOnly,direct,permuted 4
+node scripts/unified/term-study.mjs ../u-lab/U814-matrix model,prior,watch,literal,onehop,rigid,nodiscovery,nolearning,noinverse,forget,noconverse,firstbinding,rebuild,discardcheck,cacheonly,direct,permuted 4
 ```
 
 Les mises en correspondance et les états de recherche sont facturés, avec une borne locale par segmentation. Le débit est un indicateur de travail algorithmique. Comparer également CPU, latences, décisions et gestes natifs. Le budget au départ du niveau suivant est celui du protocole de jeu. Un succès de reconstruction dans cette campagne reste une preuve de développement.
