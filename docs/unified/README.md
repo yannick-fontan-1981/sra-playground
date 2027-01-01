@@ -21852,3 +21852,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U847a — Choisir une expérience et estimer sa valeur](U847-protocole.md). Gel C avant tirage. Les deux possibilités d’observation et les deux contacts ont des retours distincts. Comparaison de 28 lecteurs après reprise sans traces, dans les deux ordres et après retraits. Seuls les cas de mise au point ont été lus.
 
 - [U847b — Apprentissage du moyen de vérification](U847-resultats.md). Deux séries de 43 008 épisodes en C. Transfert de convention compatible 119/128, contre 80 sans lecture supplémentaire. Sur les six régimes 657/1 536, soit 79 pertes nettes face à l’engagement direct équipé de la même connaissance. La validité de l’enquête reste à estimer. Aucun transfert de mémoire en natif.
+
+- [U848a — Interventions et effets distants](U848-protocole.md). Sur G3, rattachement de deux populations via leurs changements, simulation de l’effet combiné ou invention d’une mesure manquante. LOGI a déjà servi. Treize bras sur A+B, deux formes de révocation et 142 tests réussis. Les hypothèses d’uniformité sont fournies.

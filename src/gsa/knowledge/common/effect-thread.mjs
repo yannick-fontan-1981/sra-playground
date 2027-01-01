@@ -4,6 +4,7 @@
 import {materialize,checkAssembly,narrow,rejectPassage,settlePassage} from './continuity-window.mjs';
 import {layerMotion} from './overlap-motion.mjs';
 import {confirmLayers} from './transfer-review.mjs';
+import {inspectOperation} from './response-operations.mjs';
 import {inferRole} from './carried-role.mjs';
 import {restoreQuestion} from './role-expectations.mjs';
 import {move,vector,midpoint} from '../../factors/scene.mjs';
@@ -179,6 +180,7 @@ function reportHit(x,before,after,a,c,cost){
 }
 export function readEffect(x,before,after,t,cost){
   if(before.w!==after.w||before.h!==after.h)return {status:'unmeasured',stop:'changed-frame'};
+  if(x.law.matrix)return inspectOperation(x,after,t,cost,generation(cost,'read-influence'));
   if(x.law.layers){
     const out=confirmLayers(x.law,after,t.prediction,cost);
     if(out.status==='confirmed')update(x,after,x.law.focus);

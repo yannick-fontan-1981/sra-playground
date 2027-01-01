@@ -1,3 +1,4 @@
+import {operations,verifyOperation} from './response-operations.mjs';
 import {projectAssembly} from './continuity-window.mjs';
 import {at,unit,move,sameCommand,contains} from '../../factors/scene.mjs';
 import {coincide} from './effect-observation.mjs';
@@ -14,6 +15,7 @@ export function useEffect(requests,{menu,remaining,cost},state){
   const result={offers,refusals,eligible:requests.length,attempts:[trace]};
   x.projections=[];
   if(!remaining||!requests.length)return result;
+  if(h.matrix)return operations(x,requests[0],menu,remaining,cost,result,g,trace);
   if(h.layers)return layeredOffers(x,requests[0],menu,remaining,cost);
   const touch=h.mode==='touch';
   let contacts;
@@ -61,9 +63,11 @@ export function useEffect(requests,{menu,remaining,cost},state){
 }
 export function validUse(p,x,r){
   const w=x.witness,a=p.uses,c=p.steps[0];
-  if(!a||!w||w.mode!==a.mode||!coincide(a.from,x.location)||
+  if(!a||!w||w.mode!==a.mode||
      p.effect!=='apply-change'||r.law.effect!==p.effect||!p.basis[0]||
      p.basis[0].observed!==w.observations)return false;
+  if(a.mode==='operation')return verifyOperation(p,w);
+  if(!coincide(a.from,x.location))return false;
   if(a.mode==='touch')return c.d===6&&p.steps.length===1&&
     (!a.relative||contains(w.frame,c.p))&&coincide(a.destination,x.location);
   if(a.coupled)return w.other&&coincide(w.other,a.coupled.original[1])&&
@@ -82,6 +86,11 @@ export function predictUse(x,scene,command,cost){
   const r=x.projections?.find(t=>sameCommand(command,t.command));
   if(!r)return;
   const a=r.prediction;
+  if(a.operation)return {command,prediction:a,test:a.probe,application:true,inquiry:a.inquiry,
+    view:{change:r.signal,from:a.from,at:a.destination,operated:a.operation.index,
+      input:a.operation.input,readouts:a.operation.output,provisional:a.operation.intended,
+      within:1,alternative:a.alternative,probe:a.probe,inquiry:a.inquiry,
+      ifRejected:'withdraw-context-independence'}};
   return {command,prediction:a,test:a.probe,application:true,inquiry:a.inquiry,
     view:{change:r.signal,...a.members&&{members:a.members},...a.renewal&&{renewal:a.renewal},
       ...a.coupled&&{other:a.coupled.predicted[1]},from:a.from,at:a.expected,within:1,alternative:a.alternative,

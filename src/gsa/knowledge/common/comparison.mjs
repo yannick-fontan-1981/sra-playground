@@ -148,7 +148,9 @@ export function compare({requests,offers,input,cost,previous,policy='protect'}){
   const rows=[],rejected=[];
   for(const [index,p] of offers.entries()){
     const checks=p.evidence?.paths.reduce((n,t)=>n+2*t.commands.length,0)??0;
-    if(!cost.assess(0,p.steps.length+p.basis.length*p.steps.length+checks))return {lack:'comparison-capacity',rows,rejected};
+    const recheck=p.uses?.operation?requests.find(r=>r.id===p.scope[0])?.relation.witness:null;
+    const work=recheck?p.steps.length*(recheck.observations+1)*(2+recheck.inputs.length+2*recheck.states.length):0;
+    if(!cost.assess(0,p.steps.length+p.basis.length*p.steps.length+checks+work))return {lack:'comparison-capacity',rows,rejected};
     const reason=verify(p,input,requests);
     if(reason){rejected.push({index,reason});continue}
     rows.push({index,length:shape(p),stamp:canonical(p.steps),

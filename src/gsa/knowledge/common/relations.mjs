@@ -304,6 +304,27 @@ function response(x){
       [0,1].includes(x.vector[0])&&sign(x.vector[1])));
   if(x.witness){
     const w=x.witness;
+    if(w.mode==='operation'){
+      record(w,['mode','addresses','inputs','readouts','states','observations','failures','history','rejected']);
+      const binary=v=>v===0||v===1;
+      valid(x.sites.length>=2&&x.location===null&&x.extent===null&&x.vector===null&&
+        table(w.addresses,x.sites.length,point)&&table(w.inputs,x.sites.length,binary)&&
+        array(w.readouts,point)&&w.readouts.length>=2&&w.readouts.length<=8&&
+        table(w.states,w.readouts.length,binary)&&nat(w.observations)&&w.observations>=2&&
+        nat(w.failures)&&w.failures<=w.observations&&x.question==='reuse-measured-change');
+      valid(array(w.rejected,binary)&&w.rejected.length<=2&&table(w.history,w.observations,e=>{
+        record(e,['index','input','output','changes','reply']);
+        return nat(e.index)&&e.index<w.inputs.length&&table(e.input,w.inputs.length,binary)&&
+          table(e.output,w.states.length,binary)&&table(e.reply,w.states.length,binary)&&
+          array(e.changes,n=>nat(n)&&n<w.states.length)&&
+          canonical(e.changes)===canonical(e.output.flatMap((v,j)=>e.reply[j]!==v?[j]:[]));
+      }));
+      valid(w.addresses.every(([x0,y0],i)=>{
+        const [l,t,r,b]=x.sites[i].box;
+        return x0>=l&&x0<=r&&y0>=t&&y0<=b;
+      }));
+      return;
+    }
     record(w,['mode','frame','scale','material','parts','observations','failures','sites'],['continuity','other']);
     if(w.other)valid(w.mode==='move'&&point(w.other));
     if(w.continuity){
