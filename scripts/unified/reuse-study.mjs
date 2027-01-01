@@ -9,10 +9,10 @@ const use=(changes={},prior=base.model)=>({...prior,
   opportunity:{persist:true,inherit:true,focus:true,...changes}});
 export const policies=Object.freeze({
   model:use(),prior:{...base.model,opportunity:{}},absent:base.model,
-  bothOff:use({inherit:false,focus:false}),ordinary:use({inherit:false}),
+  bothoff:use({inherit:false,focus:false}),ordinary:use({inherit:false}),
   uniform:use({focus:false}),loose:use({loose:true}),
   reticle:use({reticle:true}),fixed:use({repeatOrigin:true}),
-  single:use({single:true}),insistent:use({insistent:true}),noResume:use({withoutResumption:true}),
+  single:use({single:true}),insistent:use({insistent:true}),noresume:use({withoutResumption:true}),
   probes:use({overprobe:true}),withheld:use({ignoreUse:true}),masked:use({ignoreReassignment:true}),
   direct:use({},base.direct),permuted:use({},base.permuted)
 });

@@ -1,4 +1,4 @@
-# U839a · Du changement visible à la prochaine possibilité d’action
+# U839a2 · Du changement visible à la prochaine possibilité d’action
 
 [Mandat G](GSA-generation-autonome-sous-budget.md) · [Mesures G3](U835-resultats.md) · [M sans R](U837-resultats.md) · [Matrice passive](U838-matrice.md)
 
@@ -22,11 +22,11 @@ Les sondes initiales de U835 gardent leur coût. Une première application du mo
 | Conditions | Différence |
 |---|---|
 | model, prior, absent | Programme proposé, deux sondes historiques, ou attente d’un opérateur établi |
-| bothOff, ordinary, uniform, model | Croisement de la substitution et de la priorité au contenu central. Aucune, centre seul, substitution seule, les deux |
+| bothoff, ordinary, uniform, model | Croisement de la substitution et de la priorité au contenu central. Aucune, centre seul, substitution seule, les deux |
 | loose | Accepter une correspondance visuelle unique sans avoir constaté la relation auparavant |
 | reticle, fixed | Cliquer au centre actuel ou conserver le point initial au lieu de transférer la position relative |
 | single | Retirer les parties adjacentes du corps suivi |
-| insistent, noResume | Ignorer le refus d’une direction en un lieu, ou recalculer le trajet au lieu d’en vérifier le suffixe |
+| insistent, noresume | Ignorer le refus d’une direction en un lieu, ou recalculer le trajet au lieu d’en vérifier le suffixe |
 | probes | Facturer chaque emploi du moyen comme enquête et sonde |
 | withheld, masked | Calcul et prévision conservés. Interdire le premier emploi de la relation ou seulement celui d’un substitut |
 | direct, permuted | Même calcul sans consultation de l’atlas ou présentation permutée et répétée des faits |
@@ -35,9 +35,11 @@ Comparer les bilans et les premières divergences sur les 40 parcours, les retra
 
 ## Exécution
 
+La première commande U839a a été refusée avant tout départ, car les étiquettes du banc n’acceptent que des minuscules. U839a2 corrige uniquement la casse de deux étiquettes et de la commande. Les paramètres et le moteur restent identiques.
+
 Node 24, copie détachée propre du gel et dossier neuf. 106 tests ciblés passés. Aucun lancement D ou confirmation. H, U447z, le défaut, AC en pause et le site restent inchangés.
 
 ```sh
 node --test tests/unified/common-effect-reuse.test.mjs
-node scripts/unified/reuse-study.mjs ../u-lab/U839-matrix model,prior,absent,bothOff,ordinary,uniform,loose,reticle,fixed,single,insistent,noResume,probes,withheld,masked,direct,permuted 4
+node scripts/unified/reuse-study.mjs ../u-lab/U839-matrix model,prior,absent,bothoff,ordinary,uniform,loose,reticle,fixed,single,insistent,noresume,probes,withheld,masked,direct,permuted 4
 ```

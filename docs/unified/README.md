@@ -21824,3 +21824,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U838b — Matrice passive de cohérence sur les vingt ouvertures G3](U838-matrice.md). Deux lectures par ouverture, 13 accords, 27 démentis. Cinq attentes réutilisent le premier effet. Trois concordent et deux échouent. Aucun geste modifié ni gain de progression. Le changement de sol ne suffit pas à exclure le déplacement.
 
 - [U839a — G3 du changement visible à l’application](U839-protocole.md). Gel séparé de M et des questions R. Premier réemploi d’une relation spatiale ou d’un rôle transféré, témoins de substitution immédiate, ablations à calcul conservé et confirmation sur A+B. Essais de développement uniquement.
+
+- [U839a2 — Commande du banc G3](U839-protocole.md). Deux noms de conditions mis en minuscules. Le premier appel s’est arrêté avant tout départ. Moteur et paramètres inchangés.
