@@ -24,3 +24,7 @@ Dans une autre famille C, imposer plusieurs propriétés d'un objet à réaliser
 ## Conservation en U813
 
 [La détection moins coûteuse](../U813-resultats.md) maintient les deux interprétations à l'ouverture, les six niveaux, les 24 commandes et leurs retours, tout en supprimant la régression constatée sur SS07. Le nouvel index teste la disponibilité de la lecture. Il ne constitue pas un transfert du raisonnement sur la valeur à retrouver.
+
+## U815
+
+[Relais F12](../U815-resultats.md). Les six crédits de F11 provenaient de H. Dans F12 le modèle prend effectivement les 24 décisions et reproduit les 24 gestes et les retours de H. Son autonomie sur ce départ est vérifiée par les preuves d'avant choix et le retrait du droit de choisir dans l'étude isolée. Cette concordance n'augmente ni le score de la partie ni la preuve de transfert. L'évaluation sur une série aux propriétés nouvelles reste ouverte.

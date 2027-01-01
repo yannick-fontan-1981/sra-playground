@@ -25,7 +25,7 @@ export function verifySteering(r,arm,model,h,proofs,late){
   const a=r.events[0].admission;
   assert.equal(a.solo,solo);
   assert.deepEqual(Object.keys(a).sort(),['contingent','defer','immediate','independent','reason','solo','window']);
-  const role=arm==='single'||arm==='near'?(
+  const role=arm==='either'?(solo===true?'late':'immediate'):arm==='single'||arm==='near'?(
     solo===true&&(arm==='single'||q.info.some(t=>t.in===1))?'late':'guarded'):arm;
   verifyInitiative(r,role,model,h,proofs,late);
 }

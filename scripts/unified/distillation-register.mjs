@@ -20,7 +20,7 @@ export const versions=[
   ['F7m','U789b-matched','keep'],['F7r','U789f-roles','carry'],['F8','U790d-live','joint'],
   ['K6','U794b-native','model'],['F9','U796b-initiative','joint'],['K7','U806b-native','model'],
   ['F10','U807b-steering','single'],['K8','U808b-native','model'],['F11','U810b-relay','single'],
-  ['K9','U812b-native','model'],['K9i','U813b-native','model'],['K10','U814b-native','model']
+  ['K9','U812b-native','model'],['K9i','U813b-native','model'],['K10','U814b-native','model'],['F12','U815b-relay','either']
 ];
 const particular={
   SS07:{up:'Continuité, dépendance du contrôle et limite du chemin à pied',
@@ -114,7 +114,7 @@ const historicalCards={
   TR87:{page:'TR87.md',method:'Obtenir une valeur par composition puis ajuster les exemples',
     up:'La suppression de la complétion historique retire les six crédits, U769',
     down:'Reconstruction sans plan de H dans K10, U814',
-    next:'Explorer une autre correspondance dont les substitutions sont irréversibles'},
+    next:'U819 confronte la composition à des commandes avec butée. Vérifier le coût de l’enquête'},
   SERI:{page:'SERI.md',method:'Extrapoler une valeur à partir des propriétés mesurées',
     up:'Retirer la relation historique fait perdre les six niveaux, U769',
     down:'Reconstruction sur source par K9, U812',
@@ -184,8 +184,8 @@ export function rows(){
         assert(k6.finished&&trajectory(k6)===trajectory(t)&&t.modelCredits===levels&&
           t.decisions.every(x=>x==='model')&&t.events[0].admission.contingent);
       }
-      if(mode==='F10'||mode==='F11'){
-        const old=readers[versions.findIndex(([x])=>x===(mode==='F11'?'F10':'F9'))];
+      if(['F10','F11','F12'].includes(mode)){
+        const old=readers[versions.findIndex(([x])=>x===(mode==='F12'?'F11':mode==='F11'?'F10':'F9'))];
         if(old.finished&&trajectory(old)===trajectory(t)&&digest(old.decisions)===digest(t.decisions))continue;
         assert(!t.events[0].admission.defer&&t.modelSteps>0);
       }
@@ -197,7 +197,7 @@ export function rows(){
       }
       const sameAs=readers.findIndex(v=>v&&trajectory(v)===trajectory(t));
       const agency=help?t.modelCredits+' K + '+t.delegatedCredits+' H':mode;
-      const actor=help?readers[versions.findIndex(([x])=>x===(mode==='F9'?'K6':mode==='F10'?'K7':mode==='F11'?'K8':'K'+mode.slice(1)))]:null;
+      const actor=help?readers[versions.findIndex(([x])=>x===(mode==='F9'?'K6':mode==='F10'?'K7':mode==='F11'?'K8':mode==='F12'?'K10':'K'+mode.slice(1)))]:null;
       const proof=help&&t.modelCredits===levels&&actor?.finished&&
         t.decisions.every(d=>d==='model')&&trajectory(actor)===trajectory(t);
       const uses=solo||proof;
@@ -216,6 +216,14 @@ export function rows(){
           next:'Éprouver la récupérabilité du premier contact sur une situation nouvelle'},
         ...(mode==='K7'||mode==='F10'&&proof)&&practice[code],
         ...mode==='F10'&&!proof&&code==='SS03'&&steeringCard,
+        ...mode==='F12'&&proof&&code==='SERI'&&{page:'SERI.md#u815',method:'Arbitrer les propriétés qui désignent la valeur manquante',
+          up:'Les propriétés utiles ont été éprouvées en U812',
+          down:'Six crédits sous le contrôle complet de K10 dès le premier geste. Commandes inchangées par rapport à H',
+          next:'Éprouver le filtre sur une autre série à propriétés concurrentes'},
+        ...mode==='F12'&&proof&&code==='TR87'&&{page:'TR87.md#u815',method:'Admettre une expérience immédiatement lisible',
+          up:'U819, 133/160 en C avec révision locale, 9/160 sans composition. Réessai simple supérieur',
+          down:'Six crédits de K10 par le relais. Enlever le critère de mesure immédiate les attribue à H',
+          next:'Tester des lois dont la durée dépend de la valeur à modifier'},
         ...mode==='F11'&&proof&&code==='SS03'&&{page:'SS03.md',method:'Maintenir une occupation en revenant sur un effet secondaire',
           up:'Principe transmis dans les 96 bases U809 avec limites de transfert',
           down:'Les huit crédits de K8 sont reproduits sans reprise de H. Changement d’auteur au geste 275',
@@ -223,7 +231,7 @@ export function rows(){
         ...mode==='K10'&&code==='TR87'&&{page:'TR87.md',method:'Modifier les prémisses sous une correspondance composée',
           up:'Liaisons testées par retraits. La vérification seule ne surpasse pas la reprise par cache sur ce parcours',
           down:'Six crédits et 149 gestes. Sans transmission entre niveaux du même départ, quatre crédits',
-          next:'Transférer la liaison sur une autre structure et tester un refus en présence de plusieurs conséquences'},
+          next:'U819 confirme le transfert en C et quatre abstentions. Distinguer les causes du silence reste ouvert'},
         ...mode==='K9i'&&code==='SS07'&&{page:'SS07.md#u813',method:'Filtrer les lectures par leurs conditions nécessaires',
           up:'Le coût du lecteur potentiel interfère sans proposition. Les deux conditions sont conjointement nécessaires',
           down:'Reprise du geste 567. Huit crédits et parcours K8 rétablis, SERI conservé',
@@ -309,6 +317,7 @@ export function render(records){
     '[U812, K9 et propriétés de forme](../U812-resultats.md). [SERI](SERI.md) est reconstruit en 24 gestes. [SS07](SS07.md) perd le dernier niveau par épuisement. 13 parties et 102 crédits, développement seulement.', '',
     '[U813, K9i et coût de la perception](../U813-resultats.md). [SS07](SS07.md#u813) retrouve son huitième crédit. [SERI](SERI.md) reste identique à K9. 14 parties et 103 crédits sans recul face à K8.', '',
     '[U814, K10 et exemples révisables](../U814-resultats.md). [TR87](TR87.md) est reconstruit en 149 gestes. K10 ajoute les parcours victorieux inédits. 15 parties et 109 crédits en développement.', '',
+    '[U815, F12](../U815-resultats.md). SERI et TR87 passent de H à K dès le premier geste, sans perte de crédit. Les trajectoires et auteurs identiques à F11 renvoient aux lignes précédentes. [U819](../U819-resultats.md) mesure à part le transfert C des correspondances.', '',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];
   for(const t of records){

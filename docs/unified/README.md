@@ -21746,3 +21746,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U819a** · [Gel du contrôle de composition et des délais en C](U819-protocole.md). 32 tirages, chacun sous six lois et deux vues, plus quatre contrôles de concurrence. 11 conditions dont le spécialiste, la répétition simple et le direct. 14 tests avant tirage, aucune source native.
 
 **U819b** · [Effets inconnus en C](U819-resultats.md). 32 structures solubles sous les cinq lois actives. K10 et le spécialiste 0/32 robustes et 53/160 couples gagnés. Délai local 19/32 et 133/160. Réessai simple 20/32 et 138/160. Deux gains et sept pertes du candidat face au réessai. Les 4 312 épisodes sont reproduits avec traces identiques. Aucun essai du jury.
+
+**U815b** · [F12 et responsabilité des choix](U815-resultats.md). 200 parcours, 35 538 commandes. 40/40, 270/270, 104 niveaux décidés par K10 et 166 par H en 7 190 gestes. Sur SERI, auteur différent et même trajectoire. Sur TR87, premier geste différent au 26ᵉ. Sans protection initiale, pertes sur SS06 et SS08. Aucun nouveau crédit indépendant.
