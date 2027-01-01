@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {checksum} from './continuity-seals.mjs';
 
-function circuit(family,novel){
+export function circuit(family,novel){
   const start=new Set(['a']),moves=[],contacts=['a','b'];
   const offer=(requires,prevents,remove,add,read=false)=>{
     for(const group of [requires,prevents,remove,add])assert.equal(new Set(group).size,group.length);

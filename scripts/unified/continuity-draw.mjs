@@ -16,7 +16,7 @@ const classes={X:[0],Y:[1],Z:[2,3]};
 const curriculum=[[primers[0],primers[2],primers[3],primers[4]],
   practice,[primers[5],primers[6],'early','meet']];
 export const range=n=>Array.from({length:n},(_,i)=>i);
-function random(...prefix){
+export function random(...prefix){
   let index=0;
   const draw=n=>Math.floor(Number.parseInt(checksum([...prefix,index++]).slice(0,12),16)*n/2**48);
   function shuffle(items){
@@ -42,7 +42,7 @@ export function marks(mapping,context,noise){
   return bits;
 }
 export const answer=(mapping,context)=>mapping.laws[Math.min(context,2)];
-export function draw(seed,id){
+export function draw(seed,id,acquisitionOnly=false){
   assert.match(seed,/^[a-f0-9]{64}$/);
   const mapping=convention(seed,id);
   const r=random(seed,id,'conditions');
@@ -68,6 +68,7 @@ export function draw(seed,id){
       return r.shuffle(items);
     });
   }
+  if(acquisitionOnly===true)return {id,mapping,train};
   const hold=[],twins=[];
   for(const family of families){
     const extra=r.shuffle(probes);

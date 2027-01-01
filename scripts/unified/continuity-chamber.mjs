@@ -31,6 +31,9 @@ export function permit(history,law){
     case 'new-supply':return z.new;
     case 'recharge':return z.back&&!z.every;
     case 'sole':return !z.double&&z.every;
+    // Examiner only. Two disjoint alternatives, neither given to the actor.
+    case 'opposition':return z.back!==z.every;
+    case 'mismatch':return z.new!==z.touch;
     default:throw new TypeError('Missing test');
   }
 }

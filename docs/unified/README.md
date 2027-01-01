@@ -21690,3 +21690,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U803 · Prévoir une reprise avant d’agir](U803-anticipation.md) gagne 74 des 128 inversions exposées contre 61, dont 72 déjà obtenues en cherchant un accord immédiat. 110 reprises identiques aux projections, 378 bases régulières gagnées sur 640 avec un surcoût de 286 gestes. Retirer la protection du modèle dominant perd 27 bases régulières.
 
 [U804 · Réemploi et limite d'anticipation](U804-economie.md) retrouve les 13 687 gestes et les mêmes prévisions de U803 sur C exposé. 28,2 % de développements économisés et environ 5,5 % de temps gagné dans les appels sur ce relevé. Deux limites de calcul sur des cas irréalisables.
+
+[U805a · Gel de confirmation en C](U805-protocole.md). Deux structures réservées, une association de signes exclue de toute acquisition, 384 bases à trois lois et deux présentations. Critère principal de quatre crédits face à deux témoins, avant tirage.
