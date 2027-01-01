@@ -11,8 +11,8 @@ import {detached} from './detached-model.mjs';
 import {policies as before} from './provision-projects.mjs';
 const use=(source=before.model,flags={})=>({...source,surface:{...source.surface,reverseNeeds:true,...flags}});
 export const policies=Object.freeze({
-  model:use(),prior:before.model,noSide:use(before.model,{omitSide:true}),
-  noSupport:use(before.model,{omitSupport:true}),noExit:use(before.model,{omitArrival:true}),
+  model:use(),prior:before.model,noside:use(before.model,{omitSide:true}),
+  nosupport:use(before.model,{omitSupport:true}),noexit:use(before.model,{omitArrival:true}),
   neither:use(before.model,{omitArrival:true,omitSupport:true}),
   duplicate:use(before.model,{independentStores:true}),
   direct:use(before.direct),first:use(before.first),permuted:use(before.permuted)

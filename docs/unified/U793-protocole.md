@@ -17,9 +17,9 @@ Le premier essai depuis l’ouverture de SS02 a trouvé 118 commandes au cinqui�
 | Bras | Interprétation |
 |---|---|
 | model, prior | Nouvelles dépendances ou U792 |
-| noSide | L’opérateur n’a pas besoin de sol dans le calcul inverse |
-| noSupport | Omettre les demandes de transformation qui viennent des livraisons |
-| noExit | Omettre les demandes de transformation qui viennent de l’arrivée |
+| noside | L’opérateur n’a pas besoin de sol dans le calcul inverse |
+| nosupport | Omettre les demandes de transformation qui viennent des livraisons |
+| noexit | Omettre les demandes de transformation qui viennent de l’arrivée |
 | neither | Aucun de ces deux motifs |
 | duplicate | Laisser une charge assurer plusieurs usages simultanés dans l’estimation |
 | direct | Déplacements inverses écrits directement, même primitive d’affectation |
@@ -29,5 +29,5 @@ Mesurer l’interaction sur les crédits entre les demandes pour la livraison et
 
 ```sh
 node --test tests/unified/common-prerequisites.test.mjs
-node scripts/unified/prerequisite-projects.mjs ../u-lab/U793-matrix model,prior,noSide,noSupport,noExit,neither,duplicate,direct,first,permuted 4
+node scripts/unified/prerequisite-projects.mjs ../u-lab/U793-matrix model,prior,noside,nosupport,noexit,neither,duplicate,direct,first,permuted 4
 ```
