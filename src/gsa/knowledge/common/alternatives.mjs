@@ -35,7 +35,7 @@ function occupy(rs,context){
     const access=accessWitness(x,legs);
     if(access?.changes.length)info.push({test:'altered-availability',in:access.changes[0].in});
     offers.push({scope,...access&&{access},steps:legs.map(i=>touch(x.places[i])),legs,
-      ...x.redirects&&{positions,redirects:x.redirects},
+      ...x.redirects&&{positions,redirects:x.redirects},...x.covered!=null&&{covered:x.covered},
       done:positions.map(number),earliest:1,info,exposure:Number(risk),
       revalidated:!!previous?.legs&&canonical(previous.legs)===canonical(legs),
       basis:proved.map(r=>({id:r.id,remaining:r.law.missing,closedBy:positions.at(-1)})),

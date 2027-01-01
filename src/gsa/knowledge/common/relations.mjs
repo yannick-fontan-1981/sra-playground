@@ -15,12 +15,13 @@ const valid=x=>{if(!x)throw Error('Invalid public relation')};
 const sign=v=>v===1||v===-1;
 
 function contact(x){
-  record(x,['relation','places','at','links','open','outlets','visited','residue','association','effects','accepted'],['access','redirects']);
+  record(x,['relation','places','at','links','open','outlets','visited','residue','association','effects','accepted'],['access','redirects','covered']);
   const n=x.places.length;
   valid(sites(x.places)&&ids([x.at],n)&&ids(x.visited,n)&&x.visited.includes(x.at));
   valid(table(x.links,n,a=>ids(a,n))&&ids(x.open,n)&&x.open.every(i=>x.links[x.at].includes(i)));
   valid(ids(x.outlets,n)&&['possible','trail','restored'].includes(x.residue));
   valid(nat(x.effects)&&nat(x.accepted));
+  if(x.covered!=null)valid(x.covered===x.at&&x.redirects?.some(r=>r[0]===x.covered||r[1]===x.covered));
   if(x.redirects){
     const rules=x.redirects;
     valid(array(rules,t=>Array.isArray(t)&&t.length===3&&ids(t.slice(0,2),n)&&yesNo(t[2])));
@@ -28,7 +29,8 @@ function contact(x){
   }
   if(x.access){
     const a=x.access;
-    record(a,['bans','closed','opened','controls','observed','confirmations','status'],['origin']);
+    record(a,['bans','closed','opened','controls','observed','confirmations','status'],['origin','local']);
+    if(a.local)valid(ids(a.local,n)&&a.local.every(i=>x.visited.includes(i)&&a.observed.some(t=>t[1]===i)));
     if(a.origin){
       record(a.origin,['status','considered'],['reuse']);
       if(a.origin.reuse){

@@ -44,6 +44,7 @@ export function validPath(x,legs,law,remaining){
   if(!legs.length||legs.length>remaining||!x.open.includes(legs[0]))return false;
   const end=law.end??law.missing[0];
   const positions=arrivals(x,legs);
+  if(x.covered!=null&&positions[0]===x.covered)return false;
   if(positions.at(-1)!==end||positions.slice(0,-1).includes(end))return false;
   const seen=new Set(x.visited);
   let here=x.at,mode=0;
@@ -160,7 +161,7 @@ function joint(x,end,members,remaining,cost,stats){
     const to=landing(x,address);
     if(!expand(cost,1,stats,0))return;
     const mode=accessAfter(x.access,from.to??x.at,address,from.mode);
-    if(mode<0){
+    if(mode<0||!from.steps.length&&x.covered!=null&&x.covered===to){
       stats.refusals.unavailable=(stats.refusals.unavailable??0)+1;
       return;
     }

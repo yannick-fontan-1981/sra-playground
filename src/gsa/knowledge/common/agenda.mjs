@@ -92,12 +92,12 @@ function information(x,g){
     units:x.vector[0],partial:x.states.includes(1),before:'last-affordable-operation',
     revoked:x.rejected,contrast:'change-of-quantity'};
   if(g.once)return {needs:'residue-after-departure',by:'before-premature-arrival'};
-  if(x.access?.closed.length&&g.effect==='occupy'){
+  if((x.access?.closed.length||x.access?.local?.length)&&g.effect==='occupy'){
     const a=x.access;
     return {needs:'duration-of-missing-access',by:'before-reusing-a-missing-link',
       rivals:['only-this-source','until-a-change','spontaneous-change','misleading-appearance'],
       contrast:a.closed,opposite:a.opened,possibleCauses:a.controls,status:a.status,
-      ...a.origin&&{priorAvailability:a.origin},observations:a.observed,confirmed:a.confirmations,also:g.contacts?'response-of-another-site':null};
+      ...a.local&&{previouslyOccupied:a.local},...a.origin&&{priorAvailability:a.origin},observations:a.observed,confirmed:a.confirmations,also:g.contacts?'response-of-another-site':null};
   }
   if(g.contacts)return {needs:'response-of-another-site',by:'before-arrival'};
   if(g.effect==='conform')return {needs:'extent-of-change',by:'before-next-restoration'};

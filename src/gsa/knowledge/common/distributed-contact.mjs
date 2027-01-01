@@ -17,22 +17,23 @@ function sign(scene,field,i,cost){
   if(!body.length)return '';
   return canonical([u-x,v-y,body]);
 }
-export function peer(x,scene,target,cost){
+export function peer(x,scene,target,cost,covered){
+  const read=i=>covered?.at===i?covered.symbol:sign(scene,x.field,i,cost);
   const {field}=x;
-  const symbol=sign(scene,field,target,cost);
+  const symbol=read(target);
   if(symbol==null)return {status:'capacity'};
   if(!symbol)return {status:'unmarked'};
   let site;
   for(let k=0;k<field.points.length;k++){
     if(k===target)continue;
-    const other=sign(scene,field,k,cost);
+    const other=read(k);
     if(other==null)return {status:'capacity'};
     if(other!==symbol)continue;
     if(site!=null)return {status:'ambiguous'};
     site=k;
   }
   if(site==null)return {status:'no-correspondence'};
-  if(site===x.where)return {status:'already-there'};
+  if(site===x.where&&!covered)return {status:'already-there'};
   return {status:'candidate',site,symbol};
 }
 
@@ -86,22 +87,29 @@ export function resolveElsewhere(x,before,after,facts,rival,local,cost){
   const result={record:{...record,status,actual}};
   if(x.distributed.observe)return result;
   recordArrival(x,facts.target,actual,symbol);
+  if(x.distributed.cover)x.under={at:actual,symbol};
   if(atPeer)result.relocate={target:actual,claims:candidates,retained:receipt.retained};
   return result;
 }
 
-// A correspondence used for planning must still hold at both ends.
-// Losing the visible sign under the actor withholds, but does not
-// disprove, the relation. A future contradictory arrival does disprove it.
+// Keep separate an observation of the mark and an assumption of
+// continuity underneath the occupying body. Only future projections
+// can use the latter. Recheck before issuing the next gesture.
 export function renewRoutes(x,scene,cost){
   delete x.redirects;
+  delete x.covered;
+  if(x.under&&x.under.at!==x.where)delete x.under;
   if(!x.routes?.size)return;
   const active=[];
   for(const [address,v]of x.routes){
     const {site,symbol,observed}=v;
-    if(address===x.where||site===x.where)continue;
-    const other=peer(x,scene,address,cost);
-    if(other.site===site&&other.symbol===symbol)active.push([address,site,observed]);
+    const occupied=address===x.where||site===x.where;
+    if(occupied&&!x.under)continue;
+    const other=peer(x,scene,address,cost,occupied?x.under:undefined);
+    if(other.site===site&&other.symbol===symbol){
+      active.push([address,site,observed]);
+      if(occupied)x.covered=x.where;
+    }
   }
   if(active.length)x.redirects=active.sort((a,b)=>a[0]-b[0]);
 }

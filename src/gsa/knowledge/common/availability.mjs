@@ -155,6 +155,17 @@ export function reachableCauses(x,possibilities,cost,certificates){
     considered,...stats,...live.length===1&&{active:live[0]}};
 }
 
+// Missing now is a fact about one directed offer. Having seen this
+// site offered, occupied and subsequently vacated defeats extrapolation
+// from this absence to the entire class. A joint change can still have
+// independent evidence. Do not erase the actual missing edge.
+export function lossScope(memory,spent,missing,now,cost){
+  if(!cost.assess(0,missing.length+now.length))return;
+  const current=new Set(now);
+  const local=missing.filter(i=>spent.has(i)&&memory.has(i)&&!current.has(i));
+  for(const i of now)memory.add(i);
+  return local;
+}
 function refresh(x,scene,cost){
   const m=x.availability;
   if(!m)return;
@@ -167,9 +178,12 @@ function refresh(x,scene,cost){
   for(const j of waiting)m.absent.set(key(x.where,j),[x.where,j]);
   const samples=[...m.absent.values()];
   const missing=distinct(samples.map(t=>t[1]));
+  const local=m.offers&&lossScope(m.offers,x.spent,missing,now,cost);
+  // An unpriced extension is not evidence of a common state.
+  const eligibleMissing=local?minus(missing,local):m.offers?[]:missing;
   const observed=m.active;
   if(!observed&&!m.refuted){
-    const eligible=m.bindings.filter(a=>intersects(a.closed,missing)||m.anticipate);
+    const eligible=m.bindings.filter(a=>intersects(a.closed,eligibleMissing)||m.anticipate);
     if(eligible.length===1)m.active=eligible[0];
     else if(eligible.length>1&&m.feasible){
       const results=reachableCauses(x,eligible,cost,m.certificates);
@@ -188,7 +202,7 @@ function refresh(x,scene,cost){
   if(law){
     closed=law.closed;opened=law.opened;controls=law.controls;
   }else if(m.group&&!m.refuted){
-    const candidates=m.groups.filter(g=>intersects(g.sites,missing)&&!intersects(g.sites,now));
+    const candidates=m.groups.filter(g=>intersects(g.sites,eligibleMissing)&&!intersects(g.sites,now));
     closed=candidates.flatMap(t=>t.sites);
   }
   if(m.monitor||!samples.length&&!closed.length){delete x.access;return}
@@ -197,13 +211,13 @@ function refresh(x,scene,cost){
   // They cease to be applicable as soon as its observed state changes.
   const bans=samples.filter(t=>!closed.includes(t[1]));
   x.access={bans,closed,opened,controls,observed:samples,confirmations:m.confirmations,
-    ...m.origin&&{origin:m.origin},
+    ...m.origin&&{origin:m.origin},...local?.length&&{local},
     status:law?m.confirmations?'corroborated':'supposed':m.refuted?'revised':'local'};
 }
 
 export function install(x,scene,cost,options){
   const {field}=x;
-  if(options.distributed)x.distributed={bind:options.bind,inverse:options.inverse,observe:options.observe};
+  if(options.distributed)x.distributed={bind:options.bind,inverse:options.inverse,observe:options.observe,cover:options.cover};
   if(options.parts){
     x.parts=anchors(x,scene,cost);
     x.selective=options.selective;
@@ -211,7 +225,7 @@ export function install(x,scene,cost,options){
   if(field.condition.tone==null)return;
   const groups=families(field,cost);
   x.availability={groups,bindings:options.infer?bind(groups,cost):[],absent:new Map(),
-    confirmations:0,...options,...options.regions&&{certificates:new Map()}};
+    confirmations:0,...options,...options.scoped&&{offers:new Set()},...options.regions&&{certificates:new Map()}};
   refresh(x,scene,cost);
 }
 

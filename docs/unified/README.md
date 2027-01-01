@@ -21344,3 +21344,7 @@ La vérification du format de sélection refuse les majuscules avant tout dépar
 ### U756c · Fin du contrôle du relais lancé avant U757
 
 [160 parcours et 28 192 commandes rejouées](U756-apparence.md). Les propriétés associées aux crédits antérieurs changent le geste 49 de CAVA. Les attributs présents seuls ne le changent pas. Les quatre conditions conservent 39/40 et 267/270, trois niveaux perdus. K gagne 35 niveaux et le secours 232. Cette version antérieure à U757 reste écartée.
+
+### U759a · Ne transmettre que la propriété réellement observée
+
+[Essai K](../../scripts/unified/scope-trials.mjs) sur les 40 départs A+B autorisés. Une destination auparavant offerte, occupée puis indisponible reçoit une restriction locale. Une marque masquée par l'arrivée d'un mobile reste une hypothèse de simulation tant que l'occupant reste en place. Elle ne justifie aucune nouvelle arrivée immédiate. Comparer leur croisement à U757, à l'abandon des inférences sur le groupe, au premier projet et au direct. Premier constat sur CAVA en développement, 4, 5, 4 puis 6 crédits selon les deux interventions. Le témoin plus simple sans inférence collective obtient aussi 6, dans les mêmes 86 gestes. Les autres départs, les limites d'attribution et le relais restent à contrôler. Aucune extension des droits.
