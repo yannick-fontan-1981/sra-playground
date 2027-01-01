@@ -1,5 +1,6 @@
 // Extension of the common autonomous emitter, fed only the public screen,
 // menu and remaining gestures. No contact or goal is nominated by a host.
+import {availableMotion} from './motion-message.mjs';
 import {record} from '../atlas/catalogue.mjs';
 import {combine} from './constraint-inquiry.mjs';
 import {surfaceMeasures} from './reachable.mjs';
@@ -106,6 +107,11 @@ export function createInquiry({surface={},...settings}={}){
       model.boundary(change);
       memory?.boundary();surfaces?.boundary();
       current=applied=assignment=undefined;
+    },
+    transferable(){
+      const trace=model.trace();
+      if(!trace?.proof.lack||trace.proof.command||trace.applied||trace.review)return;
+      return availableMotion(current,applied);
     },
     trace(){
       const observation=model.trace();

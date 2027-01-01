@@ -21574,3 +21574,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U785r · Conserver le reçu avant le premier crédit
 
 [Correction de mesure](U785-protocole.md#correction-du-reçu-public). Le délégué omettait l'empreinte d'observation comparée par le contrôleur en cas de reprise avant tout crédit. Le contrôle s'arrête alors à juste titre. Nouveau gel du banc, mêmes politiques et budgets, conservation du contrôle d'égalité. Les régressions déjà constatées sur SS02 et SS04 restent au bilan.
+
+### U786a · Ce que le modèle peut léguer après son abstention
+
+[Hypothèse et protocole](U786-protocole.md). Préserver une attribution d'effet déjà vérifiée et retrouvée dans le présent sans transmettre de programme. Lecture passive depuis une abstention, puis confrontation des décisions et des retours avec U784. Contrôle U785r poursuivi en parallèle sur son propre gel.
