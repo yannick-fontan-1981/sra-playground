@@ -2,6 +2,7 @@
 // a changed hazard or a newly observed passage can defeat the premise.
 // Keeping a condition true is a means. Only the projected global
 // arrangement authorizes an end, even after several local successes.
+import {jointApproach} from './joint-approach.mjs';
 import {prerequisitesFor} from './approach-prerequisites.mjs';
 import {approaches} from './approach-supply.mjs';
 import {closed} from '../../factors/processes.mjs';
@@ -128,6 +129,17 @@ export function maintain(g,x,need,ctx,ledger,settings){
           debit(ledger,budget,record);
           record.found=!!stable;
           note.dependencies=record;
+          if(settings.jointSupply&&!stable&&cost.budget.walks>=2&&cost.available>=8){
+            const joint=meter(cost,true),info={};
+            const ranks=jointApproach(g,now,wanted,sites,proof.binding.polarity,settings,cost,joint,info);
+            if(ranks&&joint.open()){
+              stable=explore(g,now,actorLaws,{...ctx,remaining:ctx.remaining-legs.length},joint,
+                settings,ranks.rank,z=>improved(z)&&ranks.met(z),'single');
+            }
+            debit(ledger,joint,info);
+            info.found=!!stable;
+            note.joint=info;
+          }
         }
       }
     }

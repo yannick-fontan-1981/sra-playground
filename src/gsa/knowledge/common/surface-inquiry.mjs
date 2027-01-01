@@ -32,7 +32,8 @@ export function createInquiry({surface={},...settings}={}){
     'ignoreCrossing','separateControl','atOnce','observeTransport','oldTariff','covers','noCarry',
     'supplyAccess','ignoreLoad','ignoreStance','simpleApproach',
     'provision','broadStock','permanentLoad','noRenewal','noReservation','noOutlook',
-    'reverseNeeds','omitSide','omitSupport','omitArrival','independentStores']);
+    'reverseNeeds','omitSide','omitSupport','omitArrival','independentStores',
+    'jointSupply','firstMatch','sharedMarks','lendHolders','omitEntry','noDryAssignment','omitTurns']);
   if(Object.values(surface).some(v=>typeof v!=='boolean')||surface.pooled&&surface.depleted)
     throw Error('Unknown mobility control');
   if(surface.disabled)return combine(settings);

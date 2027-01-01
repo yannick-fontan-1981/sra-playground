@@ -21660,3 +21660,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U793aa](U793-protocole.md). Le premier appel du banc a refusé trois noms de bras avec majuscules avant toute exécution. Passage en minuscules, mêmes calculs et périmètre.
 
 [U793b, une obligation en fait naître trois](U793-resultats.md). K 9/40 et 81/270, cinq niveaux de SS02. La livraison et la marche finale génèrent trois besoins de transformation. 118 gestes, 117 confirmations intermédiaires puis crédit. Les deux sources sont conjointement nécessaires. Développement sans gain indépendant.
+
+[U794a, reconsidérer une répartition des moyens](U794-protocole.md). Réserver la place et son porteur, dériver les besoins de circulation, essayer une autre affectation en cas de pénurie. Douze bras sur les 40 ouvertures. Premier parcours complet de SS02 par K à vérifier.

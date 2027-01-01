@@ -25,10 +25,10 @@ function inverse(g,site,sign,d,direct){
 // prerequisite can be missed. Failure here never excludes a transition.
 export function prerequisites(g,s,end,denied,sign,settings,ledger){
   const todo=frontier(),seen=new Map();
-  const add=(at,side,via,length)=>{
+  const add=(at,side,via,length,reposition=0)=>{
     const cost=via.length*g.count+length;
     if(cost>=(seen.get(at)?.cost??Infinity))return;
-    const item={at,side,via,length,cost};
+    const item={at,side,via,length,cost,reposition};
     seen.set(at,item);
     todo.add(item,cost);
   };
@@ -45,13 +45,14 @@ export function prerequisites(g,s,end,denied,sign,settings,ledger){
       const required=sign&&!settings.omitSide?[link.from,link.actor,link.next]:[link.from];
       const via=[...new Set([...required.filter(p=>wet(g,s,p)),...row.via])];
       if(via.length>s.crates.length)continue;
-      add(link.from,link.actor,via,row.length+1);
+      const move=row.side==null?0:range(g,link.next,row.side);
+      add(link.from,link.actor,via,row.length+1,row.reposition+move);
     }
   }
   return seen;
 }
 
-function pair(state,goals,price,settings,ledger){
+export function pair(state,goals,price,settings,ledger){
   const stock=state.crates,n=stock.length;
   if(goals.length>n||!ledger.pay(n*n+n*n*n))return;
   const matrix=stock.map(p=>Array.from({length:n},(_,j)=>j>=goals.length?0:price(p,goals[j])));
@@ -98,6 +99,11 @@ export function prerequisitesFor(g,x,required,ends,sign,settings,ledger,proof){
     for(const p of extra)if(!add(p))return;
   }
   if(goals.length===plates.length)return;
+  return realization(g,goals,exit,graphs,settings,ledger,proof);
+}
+
+export function realization(g,goals,exit,graphs,settings,ledger,proof){
+  const link=(p,h)=>graphs.get(h).get(p),never=g.count*(g.count+1);
   proof.goals=goals;
   proof.priced=0;
   const memo=new Map();
@@ -107,6 +113,7 @@ export function prerequisitesFor(g,x,required,ends,sign,settings,ledger,proof){
       const route=link(p,h);
       if(!route)return never;
       const due=unused(route.via,z.bridges);
+      if(proof.placementOnly&&!settings.omitTurns)return route.length+route.reposition;
       return route.length+due.length+g.count*unused(due,goals).length;
     };
     const pairs=pair(z,left,price,settings,ledger);
@@ -119,6 +126,9 @@ export function prerequisitesFor(g,x,required,ends,sign,settings,ledger,proof){
       if(route?.side!=null)sides.push(route.side);
       cost+=Math.min(g.count,distance);
     }
+    // In the absence of irreversible conversions, an early delivery
+    // can block another. Value remaining interventions and side changes.
+    if(proof.placementOnly)return {cost,sides};
     const unmet=left.filter(p=>!z.crates.includes(p));
     return {cost:cost+Math.sqrt(g.count)*unmet.length,sides};
   }
