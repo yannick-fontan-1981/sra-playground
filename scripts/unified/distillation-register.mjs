@@ -319,6 +319,7 @@ export function render(records){
     '[U814, K10 et exemples révisables](../U814-resultats.md). [TR87](TR87.md) est reconstruit en 149 gestes. K10 ajoute les parcours victorieux inédits. 15 parties et 109 crédits en développement.', '',
     '[U815, F12](../U815-resultats.md). SERI et TR87 passent de H à K dès le premier geste, sans perte de crédit. Les trajectoires et auteurs identiques à F11 renvoient aux lignes précédentes. [U819](../U819-resultats.md) mesure à part le transfert C des correspondances.', '',
     '[U822](../U822-resultats.md). Les mêmes quinze parcours K10 sont rejoués à l’identique sur les quarante départs. Voir les lignes K antérieures et [les dossiers des quinze succès](K10.md). [TR87 sans la mémoire](TR87.md#u822) reste à quatre crédits. [U821](../U821-resultats.md) isole le transfert synthétique.', '',
+    '[U826](../U826-resultats.md). Les 15 succès de K10 conservent leurs commandes, leurs retours et les verdicts [dans les deux sens](K10.md). La nouvelle maille n’agit sur aucun départ natif. Elle reste à transférer après [U825](../U825-resultats.md).', '',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];
   for(const t of records){

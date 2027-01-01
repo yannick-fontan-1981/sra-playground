@@ -86,6 +86,8 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 
 [U822](../U822-resultats.md). Les mêmes quinze parcours K10 sont rejoués à l’identique sur les quarante départs. Voir les lignes K antérieures et [les dossiers des quinze succès](K10.md). [TR87 sans la mémoire](TR87.md#u822) reste à quatre crédits. [U821](../U821-resultats.md) isole le transfert synthétique.
 
+[U826](../U826-resultats.md). Les 15 succès de K10 conservent leurs commandes, leurs retours et les verdicts [dans les deux sens](K10.md). La nouvelle maille n’agit sur aucun départ natif. Elle reste à transférer après [U825](../U825-resultats.md).
+
 | Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |
 |---|---|---:|---|---:|---|---|---|---|---|
 | [AMZE](../U769-attribution.md#amze) | [H U722b](../evidence/U722b-intact.json.gz) | 6 | H | 34 | — | cours conditionnel | Dépendance sur source, parent à tester | Réemploi à tester | Vérifier la validité du prochain pas et la ressource à préserver, y compris quand le plus court trajet la consomme |

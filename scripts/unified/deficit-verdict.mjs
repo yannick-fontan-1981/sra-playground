@@ -55,20 +55,21 @@ function summed(items){
   for(const row of items)for(const [k,v]of Object.entries(row))totals[k]=(totals[k]??0)+v;
   return totals;
 }
-export function results(batch){
-  const report=outcomes(batch,{source,names,policies,previous,control:'prior',
-    factors:['timing','imagined']});
+export function results(batch,config={source,names,policies,previous,control:'prior',
+  factors:['timing','imagined']}){
+  const report=outcomes(batch,config);
+  const {policies:settings,names:keys}=config;
   const trials={},usage={},activity={};
   const historical=read('docs/unified/evidence/U722b-intact.json.gz').run.records;
   for(const {arm,result:r}of batch.items){
-    const rows=terms(r,policies[arm].terms);
-    const used=r.events.map(e=>trace(e,policies[arm])).filter(Boolean);
+    const rows=terms(r,settings[arm].terms);
+    const used=r.events.map(e=>trace(e,settings[arm])).filter(Boolean);
     assert.equal(used.length,rows.length);
     if(!rows.length)continue;
     const h=historical.find(t=>t.code===r.code);
     (trials[arm]??={})[r.code]={rows,activity:summed(used),historical:sameTrajectory(r.steps,h.steps)};
   }
-  for(const arm of names){
+  for(const arm of keys){
     const ts=Object.values(trials[arm]??{});
     usage[arm]=summarize(ts.flatMap(t=>t.rows));
     activity[arm]=summed(ts.map(t=>t.activity));

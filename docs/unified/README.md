@@ -21772,3 +21772,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U825b** · [Rétablir une unité absente](U825-resultats.md). Sur C exposé, 29/40 structures contre 21, 163/200 contre 123 et zéro perte face à U824. L'hypothèse à témoin isolé égale ce résultat. Un contrôle construit la départage. 728 trajectoires témoins reproduites.
 
 **U826a** · [Lecture des groupes sur A+B](U826-protocole.md). Sept bras de recherche seuls, U822 à reproduire, 40 départs de développement inchangés. Aucune autorité supplémentaire.
+
+**U826b** · [Déduction de maille sur A+B](U826-resultats.md). 15/40 et 109/270 en K, 40 trajectoires inchangées, 227 arêtes en plus sur treize consultations sans décision modifiée. 280 parcours, 25 670 gestes. Les deux sens de distillation renvoient aux succès antérieurs.
