@@ -1,0 +1,34 @@
+# U836 · Affinités intellectuelles dans G0–G8
+
+[Mandat M1–M9](GSA-metaconnaissance-affinites-intellectuelles.md) · [Registre U](README.md) · [G0–G8](U834-generation.md) · [Mandat de génération](GSA-generation-autonome-sous-budget.md) · [Unification](GSA-unification-modelisation-raisonnement-decision.md) · [Filiation](GSA-filiation-specialisation-apprentissage-continu.md) · [Distillation](GSA-distillation-bidirectionnelle.md) · [Registre par jeu](distillation/registre.md)
+
+Version reçue et lue intégralement. Copie exacte de 38 060 octets. Empreinte SHA-256 `216256AE5DBA0EC73AE5842CD762C79CDBD46236F75C456803B3E1DE1CAC3B77`, objet Git `71c1651c0b06a9f367a5ea10ce5557acdeebd896`. Les spécifications précédentes gardent leur contenu et leurs restrictions.
+
+## M1 · Ce que le code d'origine fournit déjà
+
+Le [témoin U833b](U833-resultats.md) contient une construction de moyen. Il révèle le site et l'opération qui manquent à un plan, avec un programme de recherche fourni. La colonne des raccourcis doit interdire une attribution abusive à la découverte.
+
+| Calcul | Entrées déjà disponibles ou hypothétiques | Sortie réelle | Indications qui restent programmées |
+|---|---|---|---|
+| [Reconnaître les participants](../../src/gsa/knowledge/common/agenda.mjs) | Marques et hypothèses de contrôle | Obligation d'attribution ou de contact | Le test de proximité et le choix de la famille de question sont fournis |
+| [Départager au contact](../../src/gsa/knowledge/common/contact-diagnostic.mjs) | Lois vivantes et issue de l'opération | Essai et éventuel second essai conditionnel | Nature du contraste et format du suivi fournis, lois triées par la réponse effective |
+| [Ancrer la demande](../../src/gsa/knowledge/common/surface-program.mjs) | Domaines, stock, effets recherchés et ancien projet | Revalidation ou travaux à lancer | Ordre explicite entre accès distant, maintien, accès indirect, régions, ressource, entrée à préparer, activation et recherche générale |
+| [Tester une incidence spatiale](../../src/gsa/knowledge/common/crossing-realization.mjs) | Géométrie, supports, dispositif et composante d'arrivée présumée | Appariement d'un emplacement et de deux positions | Symétrie fournie, rayon calculé, appel direct à la marche pour l'entrée, classement par nombre de supports puis déplacements et rayon |
+| [Projeter un effet isolé](../../src/gsa/knowledge/common/prepared-input.mjs) | Appariement, état allégé, lois physiques | Signe d'un transfert, disponibilité ultérieure hypothétique | Le dispositif, la commande physique de test, la simplification et la façon de lire le transfert sont fournis |
+| [Établir les préconditions](../../src/gsa/knowledge/common/prepared-input.mjs) | Résultat de la projection allégée | Opérations et dépendances | `obligations` code le lien entre accès et approche, puis la réunion de la présence et de l'alignement. Les poids de la fonction de coût et l'hypothèse de porteurs sont fournis |
+| [Calculer les ordres](../../src/gsa/knowledge/common/repeated-service.mjs) | Préconditions, ajouts, retraits, unités à servir | Distance inverse et ensemble des suites minimales | L'ordre local est calculé, les noms et les prédicats du problème à résoudre sont fournis par l'appelant |
+| [Chercher et vérifier](../../src/gsa/knowledge/common/surface-search.mjs) | Hypothèse physique, préférences, acteurs et effets | Trajectoire puis vérification des choix | Fonction de classement, coupe et simulateur fournis. Le chemin concret est calculé |
+| [Amorcer sans rôle](../../src/gsa/knowledge/common/contrast-inquiry.mjs) | Contrastes publics, menu, expérience précédente | Hypothèse prospective et commande de test | U835 programme le passage d'une observation à une famille de questions, calibre la saillance et la portée. Le résultat de l'essai ne démontre pas la découverte de cette méthode |
+
+Aucun de ces raccordements n'est encore retiré par ce document. Un retrait de l'opération physique ne constituera pas un retrait du lien. Ne pas compter l'unicité d'un producteur sous un type artificiellement contraint comme une inférence.
+
+## M2–M5 · Épreuves retenues
+
+- Relever, avant toute influence, les faits, interprétations, alternatives, bornes, contraintes et lacunes d'U833 et des [vingt silences de B](U834-matrice.md). Un fait brut, une borne et un geste disponible n'ont pas la même force. La [campagne G3](U835-protocole.md) est maintenue.
+- Partir des opérations minimales, associer des variables par leur portée et leur effet et interroger les producteurs sans priorité de module. Comparer types seuls, liaison donnée et ordre libre, ordre donné et liaison libre, retrait conjoint, décision sans influence et direct. Conserver un ordre inoffensif des identifiants locaux et le permuter. Rapporter le nombre d'alternatives avant et après examen.
+- SS10 est un diagnostic exposé. Ne transmettre aucune circonstance de son parcours. SS03 est le premier contre-témoin de surcoût, SS08 éprouve la conservation du rôle et SS07 isole l'hypothèse du dispositif immobile. Reprendre le projet validé lorsque la dépense facultative n'a pas de suite utile ou compromet la reprise.
+- Cartographier les 900 formes avec leurs métadonnées et distinguer la présence d'une opération, son invocation, la construction effective d'un lien, son usage pour décider et son attribution causale. Compter la préparation et la mesure passive séparément de la simulation.
+
+## M6–M9 · Preuves attendues
+
+Une mémoire exécutable ne reçoit pas les verdicts privés de l'examinateur. En C isolé, séparer enregistrement, rappel et droit d'influence sous programme inchangé. Retirer physiquement les exemples et les spécialistes sources avant redémarrage. Comparer aux méthodes simples, à la génération à froid, au cache et aux liens mélangés. Chercher le cas nuisible, l'exception, l'inversion d'ordre et la rétention. Les cas de transfert et les rendus répliqués ont des dénominateurs distincts. Une expérience native ne peut démarrer avec une mémoire de C. Conserver le témoin H et le contrôle du solde de relève F. Aucun droit sur les confirmations ni D.

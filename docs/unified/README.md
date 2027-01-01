@@ -21810,3 +21810,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U833b, G2 — L’entrée du moyen devient un sous-but](U833-resultats.md). 720 parcours A+B, 67 583 gestes. Le modèle isolé passe de 109 à 112 niveaux sur 270, 15 jeux conservés sur 40. Un seul premier déblocage sur SS10. Le témoin de SS07 isole la perte de la restriction commune. Aucune victoire indépendante.
 
 - [U835a — Entrer en relation avec une image encore inexpliquée](U835-protocole.md). G3, vingt silences, recours limité à deux mesures et confrontation sur les quarante départs, neuf bras. Distinction entre prévision, modification du test suivant et crédit.
+
+- [U836a — Métaconnaissance des affinités intellectuelles](U836-affinites.md). [Mandat M1–M9](GSA-metaconnaissance-affinites-intellectuelles.md) intégré à [G0–G8](U834-generation.md). Première carte des liens codés, méthodes et indications à retirer. Aucun acquis de mémoire attribué à la seule déclaration.
