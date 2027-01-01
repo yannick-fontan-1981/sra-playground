@@ -59,6 +59,21 @@ function describe(view,remaining){
       pose('reclaim',[view.last],'identical-positions-and-quantity','reopen-capacity','recover-one-expenditure');
     }
   }
+  if(view.relation==='mobility'){
+    const {marks,state:s}=view;
+    const pending=marks.flatMap(({role,layer,site},i)=>(role==='agent'?
+      s.agents[layer]===site:s.boxes[layer].includes(site))?[]:[i]);
+    // Preserve obligations already met. An apparently occupied goal
+    // cannot be spent as a free bearer without a restoration proof.
+    const identities=marks.map((_,i)=>i);
+    for(const role of ['agent','cargo']){
+      const members=identities.filter(i=>marks[i].role===role);
+      pose('align',pending.filter(i=>members.includes(i)),'contact-response',role+'-alignment',
+        role+'-marks',{members});
+    }
+    if(new Set(marks.map(t=>t.role)).size>1)
+      pose('align',pending,'joint-occupancy','simultaneous-alignment','concurrent-marks',{members:identities});
+  }
   if(view.relation==='match'){
     for(const [i,target] of view.alternatives.entries()){
       const differences=view.values.flatMap((v,j)=>v===target[j]?[]:[j]);
@@ -100,10 +115,14 @@ function information(x,g){
       ...a.local&&{previouslyOccupied:a.local},...a.origin&&{priorAvailability:a.origin},observations:a.observed,confirmed:a.confirmations,also:g.contacts?'response-of-another-site':null};
   }
   if(g.contacts)return {needs:'response-of-another-site',by:'before-arrival'};
+  if(g.effect==='align')return {
+    needs:'how-to-realize-correspondences',by:'before-consuming-available-support',
+    rivals:['independent-occupancy','maintained-dependency','reusable-support'],
+    affected:g.missing.map(i=>x.marks[i]),present:g.members.filter(i=>!g.missing.includes(i))};
   if(g.effect==='conform')return {needs:'extent-of-change',by:'before-next-restoration'};
   return {needs:g.test,by:'next-observation'};
 }
-const affects={'use-available':'keep-future-use','resolve-hold':'identify-release',
+const affects={align:'allocate-mobile-means','use-available':'keep-future-use','resolve-hold':'identify-release',
   reclaim:'avoid-exhaustion',settle:'protect-accessible-units',occupy:'where-to-approach',fill:'which-binding-remains-compatible',
   check:'whether-to-test-completion',conform:'which-discrepancy-to-remove'};
 

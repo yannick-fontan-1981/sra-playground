@@ -184,6 +184,14 @@ export function decisionCycle(settings,project,capture,extensions){
       expected={hash:screen([response.frame,response.menu]),remaining:input.remaining-1};
     }
     previous=undefined;
+    // A rejected command cannot resume automatically. Keep only the
+    // locally constructed residual intention for one revalidation after
+    // a measured disagreement. Never inherit a third-party command.
+    delete cache.disputed;
+    if(denied&&aligned&&!credit&&selected?.legs?.length){
+      const conflict=reads.find(t=>t.status==='contradicted'&&t.revision&&t.actual);
+      if(conflict)cache.disputed={constraint:selected.constraint,legs:selected.legs,revision:conflict};
+    }
     if(aligned&&observed&&!denied&&!credit&&selected.steps.length>1){
       const e=selected.evidence;
       if(!e)previous={steps:selected.steps.slice(1),legs:selected.legs?.slice(1)};

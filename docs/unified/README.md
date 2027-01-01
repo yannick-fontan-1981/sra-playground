@@ -21364,3 +21364,7 @@ La vérification du format de sélection refuse les majuscules avant tout dépar
 ### U760b · Un contre-exemple réparé et son coût
 
 [6 400 épisodes C et 400 parcours K](U760-detour.md). Sur U758 exposé, la recherche du détour et la comparaison de la suite non établie obtiennent 125, 125, 125, 126 sur 160. Le cas ayant motivé la correction est le seul à exiger les deux. Direct égal. Sur A+B, aucune commande changée face à U759 et cinq recherches de plus. K 6/40 et 38/270. Aucun effet indépendant démontré. Le jury reste fermé.
+
+### U761a · Quand le porteur est lui-même nécessaire à la fin
+
+[Contrôle K de développement](../../scripts/unified/mobile-trials.mjs). Capteurs de marques, observation des acteurs et dynamique à un pas conservés, tâches historiques supprimées du graphe de décision. Trois finalités concurrentes dans l'agenda. Les projets relient la tenue d'un passage, la capacité des porteurs et les obligations terminales. Une révision peut rétablir localement un prérequis et conserver une partie de l'intention précédente après simulation intégrale. Premier DIM6 exposé à 8/8 en 294 gestes, contre 7/8 pour la réparation isolée et le même 8/8 pour le calcul direct. Le constructeur ne soumet actuellement qu'un projet complet de déplacement à la comparaison finale. SS07 reste sans appariement perceptif. Geler 18 configurations sur les 40 départs, dont les quatre combinaisons réparation × obligations de fin, avant bilan. Aucune ouverture ni transmission entre jeux.

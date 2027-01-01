@@ -28,15 +28,23 @@ const pureParts=new Map([
   [name(factors,'site-roles'),[[4,4],[8,34]]],
   [name(factors,'references'),[[6,6],[10,87]]]
 ]);
+// Directional conversion retains visual measurements and the local step
+// relation. No historical task, ordering, plan, abandonment or command.
+const measurements=new Map([
+  [name(factors,'tiling'),[[4,54]]],
+  [name(atlas,'pledges'),[[109,176]]],
+  [name(atlas,'contact-observation'),[[4,73]]]
+]);
 const denied=['coexistence','learner','reading-order','field-reader',
   'placement-reader','complementary-roles','address-restoration','address-recovery',
   'address-discharge','address-analogy','address-cooperation','inventory-reader','indicator-reader','indicator-hedge'].map(t=>name(atlas,t));
 const digest=t=>createHash('sha256').update(t).digest('hex');
 const loaded=new Map();
 export async function detached(entry='model'){
-  assert(['model','inquiry','inherited','acquisition','episode','conditioned'].includes(entry));
+  assert(['model','inquiry','inherited','acquisition','episode','conditioned','mobile'].includes(entry));
   if(loaded.has(entry))return loaded.get(entry);
   const privateGraph=entry==='model'?graphSuffix:'?'+entry+'-without-proposals';
+  const fragments=entry==='mobile'?new Map([...pureParts,...measurements]):pureParts;
   const records=new Map();
   const hooks=registerHooks({
     resolve(specifier,options,next){
@@ -51,14 +59,15 @@ export async function detached(entry='model'){
       assert(url.startsWith(root.href));
       const path=url.slice(root.href.length,-privateGraph.length);
       assert(!denied.includes(path),path);
-      if(entry==='acquisition'||entry==='episode'||entry==='conditioned')assert(!['common-coverage','inherited','possibility-family','supplied']
+      if(entry==='mobile')assert(!['layered-plans','projects-solver','causal-order','turnstile','supports','staging'].some(s=>path===name(atlas,s)),path);
+      if(entry==='acquisition'||entry==='episode'||entry==='conditioned'||entry==='mobile')assert(!['common-coverage','inherited','possibility-family','supplied']
         .some(stem=>path===name(common,stem)),path);
       assert(!['supplied','inspect-schedules','legacy-schedules'].some(s=>path===name(common,s)),path);
       assert(/^(?:gsa|logos-engine)\//.test(path)&&/\.(?:mjs|ts)$/.test(path),path);
       const source=readFileSync(fileURLToPath(url),'utf8').replaceAll('\r\n','\n');
       const protection=path===name(atlas,'protect-schedule');
       if(protection)assert(entry==='inherited','historical protection in strict control');
-      const parts=protection?[[1,37],[39,41]]:pureParts.get(path);
+      const parts=protection?[[1,37],[39,41]]:fragments.get(path);
       const lines=source.split('\n');
       const kept=parts?parts.map(([a,b])=>lines.slice(a-1,b).join('\n')).join('\n'):source;
       if(protection)assert(!kept.includes('.rank')&&lines[37].includes('t.rank='));
@@ -72,7 +81,7 @@ export async function detached(entry='model'){
   try{
     const module=await import('../../src/gsa/knowledge/common/'+entry+'.mjs'+privateGraph);
     const createCommon=entry==='model'?module.createCommon:module.createInquiry;
-    for(const path of pureParts.keys())assert(records.has(path),path);
+    for(const path of fragments.keys())assert(records.has(path),path);
     const receipt=Object.fromEntries([...records].sort(([a],[b])=>a<b?-1:a>b?1:0));
     loaded.set(entry,{createCommon,receipt});
     return loaded.get(entry);

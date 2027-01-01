@@ -133,11 +133,36 @@ function match(x){
   valid(sites(x.places)&&table(x.values,n,nat)&&array(x.alternatives,t=>table(t,n,nat)));
   valid(array(x.scopes,s=>['contact','same-reading','global','unchanged'].includes(s)));
 }
+// An unordered set of correspondences and a local transition model.
+// Occupants can coincide. The order of the axes and actor indices has
+// semantic content. No task, ordering, winner or continuation is allowed.
+function mobility(x){
+  record(x,['relation','places','owners','step','ties','marks','state','laws','supports']);
+  const n=x.places.length;
+  const site=k=>nat(k)&&k<n;
+  const {agents,boxes,turn}=x.state;
+  record(x.state,['turn','agents','boxes']);
+  const count=agents.length,index=i=>nat(i)&&i<count;
+  valid(sites(x.places)&&index(turn)&&array(agents,site)&&table(boxes,count,t=>ids(t,n)));
+  valid(table(x.owners,n,k=>k===-1||index(k))&&table(x.step,5,a=>table(a,n,k=>k===-1||site(k))));
+  valid(table(x.laws,count,sign)&&table(x.supports,count,r=>array(r,p=>{
+    record(p,['role','layer']);
+    return ['agent','cargo'].includes(p.role)&&index(p.layer);
+  })));
+  for(const t of x.ties){
+    record(t,['site','receivers']);
+    valid(site(t.site)&&ids(t.receivers,n));
+  }
+  valid(array(x.marks,t=>{
+    record(t,['site','role','layer']);
+    return site(t.site)&&index(t.layer)&&['agent','cargo'].includes(t.role);
+  }));
+}
 function sameBag(a,b){
   const sorted=x=>x.toSorted((a,b)=>a-b);
   return canonical(sorted(a))===canonical(sorted(b));
 }
-const checks=Object.freeze({contact,exchange,match,reserve,commitment});
+const checks=Object.freeze({contact,exchange,match,reserve,commitment,mobility});
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 export function distinct(rows){
   const pairs=rows.map(t=>[canonical(t),t]);
@@ -155,6 +180,11 @@ export function packet(input){
     for(const k of ['open','outlets','visited','redirects','bindings','targets','changes','alternatives','scopes'])
       if(x[k])x[k]=distinct(x[k]);
     if(x.relation==='contact')x.links=x.links.map(distinct);
+    if(x.relation==='mobility'){
+      x.marks=distinct(x.marks);
+      x.supports=x.supports.map(distinct);
+      x.ties=distinct(x.ties.map(t=>({...t,receivers:distinct(t.receivers)})));
+    }
     if(x.access)for(const k of ['bans','closed','opened','controls','observed'])x.access[k]=distinct(x.access[k]);
     if(x.association)for(const k of ['members','touched'])x.association[k]=distinct(x.association[k]);
   }
