@@ -25,7 +25,7 @@ const active=t=>t.family!=='rival'&&main.includes(t.control);
 const safe=t=>t.family==='rival'||t.control==='frozen';
 const sum=(ts,f)=>ts.reduce((s,t)=>s+Number(f(t)),0);
 
-function checkRun(r,prior,k,head,cap,view,spec,best){
+export function checkRun(r,prior,k,head,cap,view,spec,best,policies=arms){
   assert.equal(r.initial,prior.initial);
   assert.equal(r.initial,head.initial);
   assert.equal(r.actions[0],prior.actions[0]);
@@ -36,11 +36,11 @@ function checkRun(r,prior,k,head,cap,view,spec,best){
     assert.equal(r.failed.at,r.actions.length+1);
   }else assert.notEqual(r.stop,'exception');
   if(r.credit)assert(best.cut||r.actions.length>=best.steps);
-  if(arms[k]){
+  if(policies[k]){
     assert(Number.isInteger(r.branches)&&r.branches<=32);
     for(const [name,n]of Object.entries(cap))assert(r.spent[name]>=0&&r.spent[name]<=n);
     assert.deepEqual(r.actions,r.detail.filter(t=>t.d).map(t=>t.d));
-    if(arms[k].terms)examine(r,arms[k].terms);
+    if(policies[k].terms)examine(r,policies[k].terms);
   }
   verifyRun(spec,view,r);
 }
@@ -84,14 +84,14 @@ export function verified(pack,mode){
   }
   return groups;
 }
-function counts(ts,a){
+export function counts(ts,a){
   const runs=ts.flatMap(t=>t.pair.map(x=>x[a]));
   return {pairs:ts.length,solved:sum(ts,t=>solved(t,a)),partial:sum(ts,t=>!solved(t,a)&&t.pair.some(x=>x[a].credit)),
     episodes:runs.length,exceptions:sum(runs,t=>!!t.failed),empty:sum(runs,t=>!t.actions.length&&!t.failed),
     steps:sum(runs,t=>t.actions.length),outcomes:by([...new Set(runs.map(r=>r.stop))].sort(),
       k=>sum(runs,t=>t.stop===k))};
 }
-function relief(ts){
+export function relief(ts){
   return {cells:ts.length,finite:sum(ts,t=>Number.isInteger(t.best.steps)&&t.best.steps<=budget),
     tooLong:sum(ts,t=>t.best.steps>budget),cut:sum(ts,t=>!!t.best.cut),
     impossible:sum(ts,t=>!!t.best.unreachable)};

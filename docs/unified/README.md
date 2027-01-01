@@ -21768,3 +21768,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U823b et U824b** · [Première réserve de structures](U823-resultats.md) et [contrats de calcul](U824-resultats.md). 21/40 robustes, 123/200 couples contre 10 et 118 au seul traitement du délai. 31 gains et 26 pertes. 184 exceptions sur trois témoins corrigées sans effet sur les choix du candidat. Chaque campagne de 9 464 épisodes est reproduite. Aucun accès au jury.
 
 **U825a** · [Déduire une maille invisible](U825-protocole.md). Six politiques sur C déjà exposé et un contrôle construit, sous le même plafond et avec une référence à témoin isolé. Aucun changement du défaut.
+
+**U825b** · [Rétablir une unité absente](U825-resultats.md). Sur C exposé, 29/40 structures contre 21, 163/200 contre 123 et zéro perte face à U824. L'hypothèse à témoin isolé égale ce résultat. Un contrôle construit la départage. 728 trajectoires témoins reproduites.
