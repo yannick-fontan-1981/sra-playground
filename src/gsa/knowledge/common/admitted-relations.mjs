@@ -54,11 +54,17 @@ const propagate=compileQuestion([
   ['recombine','dependence','repeated-addresses','intervention'],
   ['change-disagreement','possible-dependence','recombine']
 ]);
-const flags=['noSharedTest','noReceipt','noProofCheck','noReserve','noOther','lowFirst','noContours','noPropagation','orderedOnly','keepFit','noLearnedRows','independentQueries','useConjectures','passive','unlinked','flat','reverse','direct','first','frozen','ignoreConflict',
+import * as categories from './applied-classes.mjs';
+const inferLabel=compileQuestion([
+  ['separate','distinction','labelled-groups','descriptive-attributes'],
+  ['transfer','designation','comparable-query','labelled-groups'],
+  ['change-disagreement','separate','transfer']
+]);
+const flags=['neutralReadings','cutClassInfluence','noClassMeasure','atomic','noVariety','noFrequency','noOrder','noComparison','reestimate','noSharedTest','noReceipt','noProofCheck','noReserve','noOther','lowFirst','noContours','noPropagation','orderedOnly','keepFit','noLearnedRows','independentQueries','useConjectures','passive','unlinked','flat','reverse','direct','first','frozen','ignoreConflict',
   'enumerate','systematic','disable','late','unreserved','ignoreStock','freshInvestigation','noMovement',
   'noRefocus','looseRefocus','observeRefocus','noRevision','noAffinity','invertMotion','unitary','speculative','noFactoring','noCross','noOrder','ignoreOrbit',
   'noTime','uniformTime','noSettlement','nearest','noOcclusion','tickOnRefusal','keepTransient','noFutureReserve','noVariation','noResourceGuide','noCarry','noPriorRole','noPriorDisplacement','noPriorOrder','localOnly','noClock','routeSupply','noFinishBudget','solidEdge','noRangeRepair','separateGeometry','cancelOnDiscovery','eraseView','noSchema','ignoreNewArea'];
-const domain={relays,incidence,carried,facets,meeting,aperture};
+const domain={categories,relays,incidence,carried,facets,meeting,aperture};
 export function admission({lessons,controls}){
   if(!controls||Object.keys(controls).some(t=>!flags.includes(t)||controls[t]!==true))
     throw Error('Invalid study controls');
@@ -97,6 +103,8 @@ export function admission({lessons,controls}){
       const g=generation(cost,'observe-reference');
       current=incidence.perceive(scene,menu,g);
       if(!current&&known.includes('coupling'))current=relays.perceive(scene,menu,g,matrix,options,allows);
+      if(!current&&(known.includes('designation')||known.includes('distinction')))
+        current=categories.perceive(scene,menu,g);
       if(!current)return {sense:g.stats,stop:'no-grounded-comparison'};
       available.set('registration',current);
       return {sense:g.stats,features:current.features};
@@ -146,7 +154,7 @@ export function admission({lessons,controls}){
     const subject=r.ref;
     const facts=[...x.features,...known];
     const request={relation:'change-disagreement',subject,known:facts,remaining};
-    const consult=x.mode==='relays'?propagate:x.mode==='aperture'?recovery:x.mode==='meeting'?synchronization:x.mode==='carried'?passage:x.mode==='facets'?decomposition:answer;
+    const consult=x.mode==='categories'?inferLabel:x.mode==='relays'?propagate:x.mode==='aperture'?recovery:x.mode==='meeting'?synchronization:x.mode==='carried'?passage:x.mode==='facets'?decomposition:answer;
     const proof=consult(request,cost,{join:!options.first,equipped:options.direct,reverse:options.reverse,flat:options.flat},4);
     record.consultation={request,proof};
     if(!proof.permission){record.stop='no-connected-means';return}
@@ -184,7 +192,7 @@ export function admission({lessons,controls}){
     return !options.noSharedTest&&!options.noOther&&x?.mode==='relays'&&
       x.other&&!!state.available.get('response')?.law?.matrix;
   }
-  return {reset,observe,prepare,contribute,pending,offeredTest,settle:(x,c)=>x.mode==='relays'?matrix?.settle(x,c):experience?.settle(x,c),late:!!options.late,unreserved:!!options.unreserved,
+  return {reset,observe,prepare,contribute,pending,offeredTest,settle:(x,c)=>x.mode==='categories'?undefined:x.mode==='relays'?matrix?.settle(x,c):experience?.settle(x,c),late:!!options.late,unreserved:!!options.unreserved,
     reconsider:(...args)=>reconsider(...args,options),
     project:(x,...args)=>domain[x.mode].anticipate(x,...args),
     check:(x,before,after,t,cost)=>domain[x.mode].reflect(x,before,after,t,cost,options)

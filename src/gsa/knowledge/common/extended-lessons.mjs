@@ -2,6 +2,20 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  distinction:{
+    need:'separate-labelled-collections',roles:['examples','properties','partition'],
+    indices:{clues:['contrasting-labels','comparable-collections'],against:'indistinguishable-evidence'},
+    choices:['derive','nearest','literal'],
+    prediction:{predict:'label-on-omitted-sample',rival:'memorized-appearance'},
+    exceptions:['competing-partitions','unmeasured-attribute'],parent:'inductive-distinction'
+  },
+  designation:{
+    need:'apply-an-observed-class',roles:['sample','mark','response'],
+    indices:{clues:['shared-appearance','independent-question'],against:'display-only'},
+    choices:['correspond','invert'],
+    prediction:{predict:'another-query',rival:'edit-current-query'},
+    exceptions:['unchanged-question','contrary-response'],parent:'role-correspondence'
+  },
   coupling:{
     need:'find-remote-influence',roles:['address','intermediate','receiver'],
     indices:{clues:['separate-banks','compatible-endpoints'],against:'separated-readings'},

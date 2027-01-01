@@ -28,7 +28,8 @@ const extra=['lesson-contract','admitted-relations','relative-fields','signed-co
   'scaled-observations','episodic-stock','conditional-traversal','carried-discrepancy','reconsider-motion',
   'extended-lessons','separable-attributes','secondary-travel','symbol-neighbors',
   'temporal-discrepancy','temporal-path','temporal-means','recurring-site','carry-affordance','aperture','recover-view','situated-travel',
-  'relay-fields','conditional-rows','conditional-fields','contextual-influence'];
+  'relay-fields','conditional-rows','conditional-fields','contextual-influence',
+  'labelled-collections','descriptive-classes','applied-classes'];
 export async function sources(extended=false){
   const {receipt}=await detached('term-inquiry');
   const graph=hash(JSON.stringify(receipt));
