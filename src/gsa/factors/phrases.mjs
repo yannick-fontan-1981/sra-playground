@@ -37,7 +37,7 @@ function perimeter(p){
   return sites.map(x=>x.i);
 }
 const signature=p=>form({...p,tokens:p.tokens.map(x=>Number(!!x))});
-function measurements(xs,choices,options,emit,contacts){
+export function measurements(xs,choices,options,emit,contacts){
   const all=xs.filter(Boolean).concat(choices),observed=xs.filter(Boolean);
   const t=all[0],a=t.patch.a,b=t.patch.b;
   const layers=new Map(all.map(t=>[t,paint(t)]));

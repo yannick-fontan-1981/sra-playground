@@ -21718,3 +21718,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 **U811a** · [Valeur inconnue et correspondance à réviser](U811-protocole.md). Un capteur commun de supports, une relation dans l'arbre et trois besoins possibles. Quatre tests. Gel de la lecture passive de H sur A+B sans autorité d'action.
 
 **U811b** · [Mesure passive des expressions](U811-resultats.md). H rejoué, 7 075 observations ordinaires. 24 besoins sur SERI, 154 sur TR87 et six non anticipés sur SB26. 525 lectures interrompues sur neuf parties. Aucune action attribuée à ce lecteur. Cinq tests.
+
+**U812a** · [Restriction de possibilités par mesures simultanées](U812-protocole.md). Gel de 16 conditions sur les 40 départs A+B. Le moteur commun recherche une valeur absente, avec ou sans lecture concurrente. Développement uniquement.

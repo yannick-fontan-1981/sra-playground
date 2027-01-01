@@ -64,10 +64,18 @@ const denied=['coexistence','learner','reading-order','field-reader',
 const digest=t=>createHash('sha256').update(t).digest('hex');
 const loaded=new Map();
 export async function detached(entry='model'){
-  assert(['model','inquiry','inherited','acquisition','episode','conditioned','mobile','reachable','incidence','constraint-inquiry','surface-inquiry','symbol-observations'].includes(entry));
+  assert(['model','inquiry','inherited','acquisition','episode','conditioned','mobile','reachable','incidence','constraint-inquiry','surface-inquiry','symbol-observations','expression-inquiry'].includes(entry));
   if(loaded.has(entry))return loaded.get(entry);
   const privateGraph=entry==='model'?graphSuffix:'?'+entry+'-without-proposals';
-  const terrain=entry==='surface-inquiry';
+  const expressions=entry==='expression-inquiry';
+  const terrain=entry==='surface-inquiry'||expressions;
+  // Preserve measurement, transduction and physical hypotheses. No
+  // suggested answer, historical priority or previous action generator.
+  const symbols=expressions?[...markings,
+    [name(factors,'phrases'),[[3,4],[8,8],[11,89],[94,103],[120,143]]],
+    [name(factors,'interventions'),[[134,138]]],
+    [name(factors,'equations'),[[1,1],[3,57]]]
+  ]:[];
   const positions=terrain?[[name(atlas,'backward-supply'),[[6,17]]],
     [name(factors,'permutation'),[[36,66]]]]:[];
   const condition=entry==='constraint-inquiry'||terrain;
@@ -77,7 +85,7 @@ export async function detached(entry='model'){
     [name(factors,'symbols'),[[5,21]]]
   ];
   const observing=entry==='symbol-observations';
-  const fragments=observing?new Map([...markings,[name(factors,'orbits'),[[7,19]]]]):physical?new Map([...pureParts,...measurements,...positions,...(entry==='reachable'||terrain?localFacts:[]),...(condition?referenceFacts:[])]):
+  const fragments=observing?new Map([...markings,[name(factors,'orbits'),[[7,19]]]]):physical?new Map([...pureParts,...measurements,...positions,...symbols,...(entry==='reachable'||terrain?localFacts:[]),...(condition?referenceFacts:[])]):
     entry==='incidence'?new Map([...pureParts,[name(common,'means'),[[3,6]]]]):pureParts;
   const records=new Map();
   const hooks=registerHooks({
@@ -93,6 +101,8 @@ export async function detached(entry='model'){
       assert(url.startsWith(root.href));
       const path=url.slice(root.href.length,-privateGraph.length);
       assert(!denied.includes(path),path);
+      if(expressions)assert(!['missing','reconstruction','synthesis','operators','credence','series-study','table-trials']
+        .some(k=>path===name(factors,k)),path);
       if(observing)assert(!['missing','reconstruction','equations','phrases','synthesis','operators','laws'].some(k=>path===name(factors,k)),path);
       if(physical)assert(!['learner','effect-access','mobile-support','rival-support','layered-plans','projects-solver','causal-order','turnstile','supports','staging'].some(s=>path===name(atlas,s)),path);
       if(entry==='incidence')assert(!['occupation','mobile','reachable','proximity','continuity'].some(s=>path===name(common,s)),path);

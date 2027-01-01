@@ -25,7 +25,8 @@ function mark(x){
   pool.encountered=[...x.encountered].sort((a,b)=>a-b);
 }
 
-export function createInquiry({surface={},...settings}={}){
+export const createInquiry=settings=>withEvidence(settings);
+export function withEvidence({surface={},...settings}={},additional){
   record(surface,[],['disabled','passive','noSampling','pooled','depleted','unbound',
     'withoutForecast','noExchange','noContinuation','noSupport','single','noRight',
     'watch','lateOnly','noReturn','continuous','parallel','noJoint','withhold','retain','forget','withoutUse','twice','rotate','distinct',
@@ -48,7 +49,7 @@ export function createInquiry({surface={},...settings}={}){
     'marginal','uncut','localGate','omitMarginal']);
   if(Object.values(surface).some(v=>typeof v!=='boolean')||surface.pooled&&surface.depleted)
     throw Error('Unknown mobility control');
-  if(surface.disabled)return combine(settings);
+  if(surface.disabled)return combine(settings,undefined,additional);
   const controls=Object.freeze({...surface,direct:!!settings.direct});
   const experience=controls.learnOrder?induction(controls):undefined;
   const memory=controls.retain?capabilities(controls):undefined;
@@ -111,7 +112,7 @@ export function createInquiry({surface={},...settings}={}){
       if(controls.noRight)for(const p of r.offers)p.measureOnly=true;
       return r;
     }
-  });
+  },additional);
   if(!memory&&!surfaces&&!experience)return model;
   return Object.freeze({...model,
     consider(input){

@@ -11,7 +11,7 @@ export function facts(v){
     footprints:v.values.map((_,i)=>candidate(v,i).map(t=>t.parts))};
 }
 export const createInquiry=options=>combine(options);
-export function combine({reference={},...settings}={},shared){
+export function combine({reference={},...settings}={},shared,additional){
   record(reference,[],['cold','absolute','relative','local','noScale','noToken','pooled',
     'reverseMeaning','descent','rebuild','disabled','unreserved','unlinked','noRight','contrast','discard','silent','deferred','allGrades',
     'reopenEffects','inspectChoice','noSource','noOther','always','noAdoption']);
@@ -20,7 +20,7 @@ export function combine({reference={},...settings}={},shared){
     reference.reopenEffects&&!reference.silent||(reference.always||reference.noSource||reference.noOther||
       reference.noAdoption)&&!reference.reopenEffects||reference.noSource&&reference.noOther)
     throw Error('Unknown mechanism control');
-  if(reference.disabled)return movementInquiry(settings,shared);
+  if(reference.disabled)return movementInquiry(settings,shared,additional);
   const options=Object.freeze({...reference});
   let saved,v,expected,formation,inspected,ready=false;
   const layer={
@@ -52,6 +52,17 @@ export function combine({reference={},...settings}={},shared){
       return proposals;
     }}
   };
+  if(additional){
+    const prepare=layer.activate;
+    layer.activate=(state,menu,cost)=>{
+      prepare(state,menu,cost);
+      additional.activate(state,menu,cost);
+    };
+    for(const k of ['measurements','effects']){
+      if(Object.keys(additional[k]).some(id=>Object.hasOwn(layer[k],id)))throw Error('Duplicate operation');
+      Object.assign(layer[k],additional[k]);
+    }
+  }
   const model=movementInquiry(settings,shared,layer);
   let audit;
   return Object.freeze({...model,
