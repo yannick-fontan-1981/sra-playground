@@ -75,3 +75,7 @@ La prochaine bénéficiaire envisagée est la révision de liaisons d’un effet
 ## Redescente dans une autre spécialité, U864b
 
 [HOLE](HOLE.md) · [Mesure](../U864-resultats.md). Le classifieur est le même sur des suites décrites et sur des groupes d’objets imbriqués. La réponse devient un réglage à retenir puis appliquer. Retirer la distinction de classes ou l’association d’une marque de réponse fait perdre six niveaux dans chacune des deux spécialités. Conserver les dimensions et retirer les propriétés du contenu suffit à perdre les six sur HOLE. N2 gagne une seconde application native V1, avec un branchement et des propriétés proposés par le développeur. Le programme retrouve les correspondances dans chaque situation. Aucune source n’est rappelée entre parties et la découverte autonome du rapprochement reste ouverte.
+
+## U866b · Classement des comparaisons et choix d’exemples
+
+[Apprentissage de la portée](../U866-resultats.md). Le classifieur agit sur les égalités qu’il observe au retour, en coopération avec la préparation d’une expérience. Le rapprochement est fourni. Les 560 épisodes comparés ne se réduisent pas aux 448 cas exposés de U863. La révision devient causale dans la sélection d’une représentation, 204 épisodes au seuil contre zéro sans réception utilisée. Le calcul direct à hypothèses égales donne toutefois le même choix pour moins de travail. N3 V1 en C, bénéfice distinct du classifieur général non démontré dans cette épreuve. Rétention et reconnaissance sans rapprochement fourni restent ouvertes.
