@@ -170,5 +170,16 @@ export function compile(memory=empty,{direct=false,flat=false}={}){
     const alternatives=rules.filter(k=>k.startsWith('also/')).map(k=>['available',...k.slice(5).split('&')]);
     return {terms,alternatives,cost,learned:offers.length===1};
   }
-  return Object.freeze({seek});
+  function relatives(structure){
+    const source=groups.get(structure)??groups.get('*');
+    const alternatives=[];
+    for(const card of source?.cards??[]){
+      if(card.status!=='tested')continue;
+      const terms=card.operation.terms;
+      alternatives.push(terms.filter(t=>!t.startsWith('also/')));
+      for(const t of terms)if(t.startsWith('also/'))alternatives.push(['available',...t.slice(5).split('&')]);
+    }
+    return alternatives;
+  }
+  return Object.freeze({seek,relatives});
 }

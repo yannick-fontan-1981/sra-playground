@@ -31,7 +31,7 @@ process.on('message',message=>{
     only(memo,['revision','entries','effort']);
     options=message.options;
     only(options,['challenge','withdraw','representation','direct','flat','fixed','noRestart',
-      'cap','abstain','unbind','unlinked']);
+      'cap','abstain','unbind','unlinked','rethink','shadow']);
     store=compile(memo,options);
     const cost=process.cpuUsage(cpu);
     initialCpu=process.cpuUsage();

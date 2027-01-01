@@ -82,10 +82,22 @@ export function chamber(view,law){
 // A successful search never needs a reset, which restores the starting
 // state and spends one action. Histories are equivalent only at the same
 // public state with matching temporal summaries and surviving identities.
-export function optimum(view,law,limit=60000){
+export function optimum(view,law,limit=60000,prefix=[]){
   const sense=circuit(view);
   const first=sense(view.initial);
-  const nodes=[{state:view.initial,history:[first],ops:[]}],seen=new Set();
+  if(view.horizon<=prefix.length)return {count:0,edges:0,possible:false};
+  let initial=view.initial;
+  const sequence=[first];
+  // Optional diagnostic starting after an actual rejected use. The
+  // expiry date, first identity and gaps before that use must survive.
+  for(const k of prefix){
+    const op=view.moves[k];
+    assert(possible(initial,op));
+    if(op.read){assert(!permit(sequence,law));continue}
+    initial=progress(initial,op);
+    sequence.push(sense(initial));
+  }
+  const nodes=[{state:initial,history:sequence,ops:[]}],seen=new Set();
   let count=0,edges=0;
   for(let j=0;j<nodes.length;j++){
     const {state,history,ops}=nodes[j];
@@ -102,7 +114,7 @@ export function optimum(view,law,limit=60000){
       if(op.read){
         if(permit(history,law)&&view.target.every(x=>after.includes(x)))
           return {count,edges,possible:true,ops:[...ops,i]};
-      }else if(ops.length+1<view.horizon)
+      }else if(prefix.length+ops.length+1<view.horizon)
         nodes.push({state:after,ops:[...ops,i],history:[...history,sense(after)]});
     }
   }

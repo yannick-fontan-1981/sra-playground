@@ -21682,3 +21682,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U800a · Protocole avant tirage](U800-protocole.md) gèle le test de U799 sur trois acquisitions successives et une quatrième famille sans source. Deux ordres et quatre conventions, 640 bases et 128 contre-épreuves corrélées. Une réussite exige les deux présentations. Aucun résultat à ce stade, aucune entrée native.
 
 [U800b · Conditions temporelles apprises et réutilisées](U800-resultats.md). En C symbolique, 105/160 au lieu de 70 sur la famille tenue à part, 378/640 au lieu de 262 sur l’ensemble. Chaque gain disparaît avec le retrait à calcul égal. 14 gains et cinq pertes lors des 128 inversions indécelables. 931 244 commandes rejouées. L'enquête ne gagne rien de plus. Aucun changement de score natif ou de pilote.
+
+[U801 · Révision après refus](U801-revision.md) réexamine les situations C de U800. Réutiliser une autre restriction compatible avec le refus gagne quatre inversions, de 54 à 58 sur 128. Une suspension simple en gagne deux. Aucun changement sur les bases à convention stable. Trois autres reprises seraient possibles après le même premier essai.
