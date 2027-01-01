@@ -52,6 +52,7 @@ export function withEvidence({surface={},...settings}={},additional){
     'marginal','uncut','localGate','omitMarginal',
     'membership','withoutAlias','aliasOnly','keepClaimants','withoutRebinding',
     'noReclassification','singleControl','flatControl','concurrentControl',
+    'prepareInput','flatService','sumService','withoutInputLink','immediateOnly','retainInput','certainOnly','serialService','freeAssignment',
     'discriminate','unlinkContact','ignoreResources','broadContrast','openContrast','myopic','ignoreReduction','observeContrast']);
   if(Object.values(surface).some(v=>typeof v!=='boolean')||surface.pooled&&surface.depleted)
     throw Error('Unknown mobility control');

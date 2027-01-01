@@ -24,7 +24,7 @@ function land(g,s,origins,ledger,avoid=new Set()){
 // Consider placing an existing reflector in a position where a single
 // exchange would give access to the target component. Keep ignoring
 // moveable obstacles only in this inverse geometric calculation.
-export function landing(g,s,ends,ledger,settings={}){
+export function landing(g,s,ends,ledger,settings={},preparation){
   const destination=land(g,s,ends,ledger);
   if(!destination||!destination.size||s.agents.every(t=>destination.has(t)))return;
   const starts=land(g,s,s.agents,ledger);
@@ -37,18 +37,33 @@ export function landing(g,s,ends,ledger,settings={}){
     if(!take||!ledger.pay(take.size))return;
     for(const p of take){
       const steps=range(g,origin,p);
-      if(settings.fixedOptics&&steps||best&&steps>best.steps)continue;
+      if(settings.fixedOptics&&steps||!preparation&&best&&steps>best.steps)continue;
       let i=p,k=p;
       for(let radius=1;;radius++){
         if(!ledger.pay(2))return;
         i=g.step[dirs[0]][i];k=g.step[dirs[1]][k];
         if(i<0||k<0||g.wall[i]||g.wall[k])break;
-        const pair=take.has(i)&&destination.has(k)?[i,k]:
-          take.has(k)&&destination.has(i)?[k,i]:null;
-        if(!pair)continue;
-        const [from,to]=pair;
-        if(!best||steps<best.steps||steps===best.steps&&radius<best.radius)
-          best={mirror:j,origin,at:p,from,to,radius,steps};
+        if(!preparation){
+          const pair=take.has(i)&&destination.has(k)?[i,k]:
+            take.has(k)&&destination.has(i)?[k,i]:null;
+          if(!pair)continue;
+          const [from,to]=pair;
+          if(!best||steps<best.steps||steps===best.steps&&radius<best.radius)
+            best={mirror:j,origin,at:p,from,to,radius,steps};
+          continue;
+        }
+        if(!destination.has(i)&&!destination.has(k))continue;
+        const [from,to]=destination.has(k)?[i,k]:[k,i];
+        // An input may be made available by another service. A new
+        // landing in the departure component would explain no gap.
+        if(destination.has(from)||starts.has(to)||wet(g,s,from))continue;
+        if(!ledger.pay(g.count))return;
+        const approach=preparation.walk.to(from);
+        if(!approach||approach.count>preparation.limit)continue;
+        const units=approach.charges;
+        if(!best||units.length<best.units.length||
+           units.length===best.units.length&&(steps<best.steps||steps===best.steps&&radius<best.radius))
+          best={mirror:j,origin,at:p,from,to,radius,steps,units};
       }
     }
   }
