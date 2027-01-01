@@ -12,9 +12,9 @@ export function facts(v){
 }
 export function createInquiry({reference={},...settings}={}){
   record(reference,[],['cold','absolute','relative','local','noScale','noToken','pooled',
-    'reverseMeaning','descent','rebuild','disabled','unreserved','unlinked','noRight','contrast','discard','silent']);
+    'reverseMeaning','descent','rebuild','disabled','unreserved','unlinked','noRight','contrast','discard','silent','deferred','allGrades']);
   if(Object.values(reference).some(t=>typeof t!=='boolean')||reference.absolute&&reference.relative||
-    (reference.discard||reference.silent)&&!reference.contrast)
+    (reference.discard||reference.silent)&&!reference.contrast||reference.allGrades&&!reference.deferred)
     throw Error('Unknown mechanism control');
   if(reference.disabled)return movementInquiry(settings);
   const options=Object.freeze({...reference});

@@ -3,6 +3,7 @@
 // answer enters this induction. Distinct origins, not repeated pixels
 // from a single example, must support each equivalence class.
 import {directAccount} from '../atlas/direct.mjs';
+import {attainable} from './attainable.mjs';
 
 function stable(group,answer){
   const byOrigin=Map.groupBy(group,t=>t.origin);
@@ -60,7 +61,7 @@ export function formGroups(alignments,values,domain,cost,controls={}){
   const q=cost.q??directAccount({limit:cost.available});
   const query=q.lookup('majorityTable:rows',['examples:seq','outcomes:seq']);
   const log={aligned:0,considered:0,qualified:0,coherent:0,evidence:0};
-  const proposals=[];
+  const proposals=[],pending=[];
   if(!query)return {log,reason:'unavailable-comparison'};
   for(const {relation,rows}of alignments){
     const origins=new Set(rows.map(t=>t.origin)).size;
@@ -102,13 +103,26 @@ export function formGroups(alignments,values,domain,cost,controls={}){
       const fit=select(groups,terms,log,controls);
       if(!fit)continue;
       const law={relation,attribute,relative,...fit};
+      if(controls.deferred){pending.push({law,rows});continue}
       const targets=bind(rows,law,domain,values.length);
       if(targets)proposals.push({law,targets});
     }
   }
-  log.coherent=proposals.length;
-  if(proposals.length>cost.available-3||!cost.assess(proposals.length))
-    return {log,reason:'hypothesis-limit'};
+  if(controls.deferred){
+    const choice=attainable(pending,{cost,reserve:3,exhaustive:!!controls.allGrades,
+      grade:t=>t.law.gain,
+      charge:t=>values.length+t.law.pieces.length+t.rows.length*(1+domain.length),
+      realize:t=>bind(t.rows,t.law,domain,values.length)
+    });
+    log.activation=choice.stats;
+    if(choice.cut)return {log,reason:'hypothesis-limit'};
+    for(const {entry,value}of choice.admitted)proposals.push({law:entry.law,targets:value});
+    log.coherent=choice.stats.complete;
+  }else{
+    log.coherent=proposals.length;
+    if(proposals.length>cost.available-3||!cost.assess(proposals.length))
+      return {log,reason:'hypothesis-limit'};
+  }
   if(!proposals.length)return {log,reason:'no-transportable-relation'};
   const gain=Math.max(...proposals.map(t=>t.law.gain));
   const best=proposals.filter(t=>t.law.gain===gain);

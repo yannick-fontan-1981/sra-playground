@@ -21478,3 +21478,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U773b · Transfert en C et effets du choix tardif
 
 [8 960 épisodes](U773-resultats.md) · [Fiche mise à jour](distillation/FT09.md). Le modèle complet réussit 101 couples sur 224 sous les deux rendus, le calcul direct aussi. Prévoir un effet vide mesurable en donne 103, deux gains sans perte. La conservation des lois indiscernables aide le premier projet de cinq cas et lui en coûte deux. Une question posée trop tard ne laisse plus le temps de corriger le plan. Dans 21 des 25 écarts entre apparences, la liaison s’arrête au budget d’hypothèses. Les cas deviennent du développement. Aucune réussite du jury ni acquisition durable ne découle de ces chiffres.
+
+### U774a · Différer les conséquences dominées
+
+[Protocole](U774-protocole.md). Les hypothèses d’association restent évaluées sur les observations. Lorsque le score est indépendant de la réalisation, essayer le meilleur rang cohérent et préserver toutes les égalités. Contrôles à charge égale du silence, de la construction exhaustive et du direct sur C exposé puis A+B. Mesurer séparément l’effet du pas et du motif en C, sans nouvelle vue native.

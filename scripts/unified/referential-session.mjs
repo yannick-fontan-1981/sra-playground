@@ -26,7 +26,8 @@ function step(t,world,turn,positions,skin){
   const v={receipt:digest(t),needs:p.requests.length,plans:p.plans,selection:p.project?.constraint,
     forms:[...new Set(cost.calls.flatMap(c=>c.used??[]))].sort(),branches:cost.branches,cuts:cost.cuts,spent:cost.spent};
   if(h&&turn===0)v.condition={reason:h.reason,candidates:h.log?.qualified,coherent:h.log?.coherent,
-    defect:h.defects,relations:h.rules?.map(t=>[t.attribute,t.relative,t.relation,t.gain]),places:h.positions};
+    defect:h.defects,relations:h.rules?.map(t=>[t.attribute,t.relative,t.relation,t.gain]),places:h.positions,
+    ...h.log?.activation&&{activation:h.log.activation}};
   if(!a)return {...v,abstain:p.lack};
   v.command=a.actual;v.at=address(world,skin,v.command);
   const x=assess(t);

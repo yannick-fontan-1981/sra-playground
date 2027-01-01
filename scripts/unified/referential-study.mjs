@@ -21,18 +21,18 @@ export function current(){
 const order=Object.keys(policies);
 export const seal=rows=>digest(rows.flat(2).map(behavior));
 
-async function once(arm,sha,groups){
+async function once(settings,graph,sha,groups){
   assert.equal(current(),sha);
   const tic=performance.now(),cpu=process.cpuUsage();
   const {createCommon,receipt}=await detached('constraint-inquiry');
-  assert.equal(digest(receipt),frozen);
+  assert.equal(digest(receipt),graph);
   const load=performance.now()-tic;
   const rows=groups.map(({world,rules,skins})=>skins.map(skin=>
-    rules.map(rule=>session(createCommon,policies[arm],world,skin,rule))));
-  return {rows,signature:seal(rows),graph:frozen,stats:{
+    rules.map(rule=>session(createCommon,settings,world,skin,rule))));
+  return {rows,signature:seal(rows),graph,stats:{
     load,cpu:process.cpuUsage(cpu),elapsed:performance.now()-tic,peakKiB:process.resourceUsage().maxRSS}};
 }
-function run(arm,sha,groups){
+function run(arm,sha,groups,settings,graph){
   return new Promise((resolve,reject)=>{
     const sub=fork(fileURLToPath(import.meta.url),['--one',arm,sha],{serialization:'advanced',execArgv:[]});
     let found;
@@ -43,7 +43,7 @@ function run(arm,sha,groups){
       console.log(arm,found.rows.flat(2).filter(t=>t.won).length,found.signature.slice(0,12));
       resolve(found);
     });
-    sub.send(groups.map(({world,skins,rules})=>({world,skins,rules})));
+    sub.send({settings,graph,groups:groups.map(({world,skins,rules})=>({world,skins,rules}))});
   });
 }
 export function verify(data){
@@ -61,18 +61,22 @@ export function verify(data){
   }
   return data;
 }
+export async function compare(sha,groups,controls,graph){
+  const runs={},arms=Object.keys(controls);
+  for(let j=0;j<arms.length;j+=4){
+    const keys=arms.slice(j,j+4);
+    const done=await Promise.all(keys.map(k=>run(k,sha,groups,controls[k],graph)));
+    for(const [q,k]of keys.entries())runs[k]=done[q];
+  }
+  return runs;
+}
 export async function draw(path){
   assert(path?.endsWith('.json.gz')&&!existsSync(path));
   const sha=current(),tic=performance.now();
   const linkage=(await detached('constraint-inquiry')).receipt;
   assert.equal(digest(linkage),frozen);
   const groups=generate(sha);
-  const runs={};
-  for(let j=0;j<order.length;j+=4){
-    const keys=order.slice(j,j+4);
-    const done=await Promise.all(keys.map(k=>run(k,sha,groups)));
-    for(const [q,k]of keys.entries())runs[k]=done[q];
-  }
+  const runs=await compare(sha,groups,policies,frozen);
   const data={version:'references/v1',sha,policies,linkage,groups,runs,node:process.version,
     elapsed:performance.now()-tic};
   assert.equal(current(),sha);
@@ -82,8 +86,8 @@ export async function draw(path){
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [op,name,sha]=process.argv.slice(2);
   if(op==='--one'){
-    const groups=await new Promise(r=>process.once('message',r));
-    const answer=await once(name,sha,groups);
+    const {groups,settings,graph}=await new Promise(r=>process.once('message',r));
+    const answer=await once(settings,graph,sha,groups);
     process.send(answer,()=>process.disconnect());
   }else{
     const d=op==='--draw'?await draw(name):verify(read(op??archive));

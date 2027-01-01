@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {digest} from '../../scripts/unified/redistribution-trial.mjs';
 import {detached} from '../../scripts/unified/detached-model.mjs';
 import {policies,frozen} from '../../scripts/unified/referential-policies.mjs';
+import {archive,read} from '../../scripts/unified/referential-study.mjs';
 import {ceiling} from '../../scripts/unified/referential-limits.mjs';
 import {display,effects,apply,same} from '../../scripts/unified/referential-world.mjs';
 import {session,audit,behavior} from '../../scripts/unified/referential-session.mjs';
@@ -28,9 +29,16 @@ function check(arm,group=example()){
   return rows;
 }
 test('the isolated controller inherits the measurement graph but none of the previous traces',()=>{
-  assert.equal(digest(receipt),frozen);
-  assert.equal(Object.keys(receipt).length,149);
+  // The old graph is immutable. A later opt-in may add modules, but
+  // the original archived code and every measurement slice stay bound.
+  const old=read(archive);
+  assert.equal(digest(old.linkage),frozen);
+  assert.equal(Object.keys(old.linkage).length,149);
+  for(const [k,node]of Object.entries(old.linkage))if(node.parts)assert.deepEqual(receipt[k],node);
   assert.deepEqual(receipt['gsa/factors/insets.mjs'].parts,[[9,12],[19,78],[146,168]]);
+  const {world,skins:views,rules}=old.groups[0];
+  assert.deepEqual(behavior(session(createCommon,policies.model,world,views[0],rules[0])),
+    behavior(old.runs.model.rows[0][0][0]));
   const group=example();
   const rows=check('model',group);
   assert.deepEqual(rows.flat().map(t=>t.log.length),[4,5,4,5]);
