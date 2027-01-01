@@ -21798,3 +21798,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U832b — Enquête conditionnelle et refus utile](U832-resultats.md). 400 parcours A+B, 36 730 gestes. Les dix bras restent à 15/40 et 109/270. Cinq lois deviennent une sur SS10, le passage reste à préparer. Sur SS03, le trajet fournit la même réponse en un geste de moins.
 
 - [U833a — Rendre disponible l’entrée d’un moyen indirect](U833-protocole.md). Enquête et composition à départager sur 40 départs, 18 bras. Les premiers essais de développement donnent trois niveaux supplémentaires sur SS10, à reproduire.
+
+- U833a2. Corriger trois libellés pour respecter les minuscules du lanceur. U833a s’est arrêté avant le premier départ. Paramètres et source du moteur identiques, sept contrôles ciblés vérifiés.

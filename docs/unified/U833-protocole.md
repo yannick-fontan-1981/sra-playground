@@ -24,15 +24,15 @@ SS10 déjà exposé passe en mise au point de zéro à trois niveaux terminés. 
 |---|---|
 | population | U831, correction du groupe |
 | prior | U832, groupe et enquête conditionnelle |
-| withoutContact | Groupe et entrée préparée |
+| withoutcontact | Groupe et entrée préparée |
 | model | Groupe, enquête et entrée préparée |
-| withoutPopulation | Omettre les réattributions de contrôle, conserver les autres calculs |
+| withoutpopulation | Omettre les réattributions de contrôle, conserver les autres calculs |
 | myopic | Oublier la seconde mesure préparée |
 | unlinked | Retirer le lien au premier choix de contrôle |
 | certain | Refuser la composition en présence de lois concurrentes |
 | immediate | Calculer l’entrée possible puis refuser sa préparation |
 | fixed | Fixer l’orientation et la position courante du moyen |
-| flatRank | Même calcul, remplacer le guidage par le classement spatial historique |
+| flatrank | Même calcul, remplacer le guidage par le classement spatial historique |
 | sum | Additionner les distances et compter les déficits, sans graphe |
 | sever | Retirer uniquement la condition d’accès pour l’approche de l’entrée |
 | retain | Ne pas déclarer le départ comme consommation de la présence |
@@ -41,7 +41,7 @@ SS10 déjà exposé passe en mise au point de zéro à trois niveaux terminés. 
 | direct | Calculs locaux de même force à la place des requêtes d’atlas |
 | permuted | Présentation permutée |
 
-L’interaction en niveaux vaut `model − prior − withoutContact + population`. Le témoin direct partage l’algorithme de services répétés. Il n’en mesure pas la nécessité. Le témoin de somme et les retraits en testent différentes parties. Les variations de travail hors du point de divergence doivent être déclarées. Comparaison à plafonds identiques sur A+B, premier écran et rejeu des gestes, sans aide, avec et sans les proposants historiques disponibles dans le graphe des imports. Le pilote intact, U447z, les exclusions, la fermeture de D et le gel des 900 formes sont préservés.
+L’interaction en niveaux vaut `model − prior − withoutcontact + population`. Le témoin direct partage l’algorithme de services répétés. Il n’en mesure pas la nécessité. Le témoin de somme et les retraits en testent différentes parties. Les variations de travail hors du point de divergence doivent être déclarées. Comparaison à plafonds identiques sur A+B, premier écran et rejeu des gestes, sans aide, avec et sans les proposants historiques disponibles dans le graphe des imports. Le pilote intact, U447z, les exclusions, la fermeture de D et le gel des 900 formes sont préservés.
 
 ## Vérification
 
@@ -49,5 +49,5 @@ Révision détachée, Node 24. 82 tests réussis avant gel. Sept nouveaux contr�
 
 ```sh
 node --test --test-concurrency=2 tests/knowledge/atlas/role-experiment.test.mjs tests/knowledge/atlas/reopen-membership.test.mjs tests/knowledge/atlas/role-reception.test.mjs tests/knowledge/atlas/surface.test.mjs tests/unified/common-relations.test.mjs tests/unified/common-decision.test.mjs tests/unified/common-inquiry.test.mjs tests/unified/common-mobility.test.mjs tests/unified/common-surface-facts.test.mjs tests/unified/common-surface-program.test.mjs tests/unified/common-surface-lineage.test.mjs tests/unified/common-inquiry-record.test.mjs tests/unified/common-surface-verdict.test.mjs tests/unified/common-membership.test.mjs tests/unified/missing-opening.test.mjs tests/unified/membership-results.test.mjs tests/unified/common-contact-diagnostic.test.mjs tests/unified/contact-diagnostic-results.test.mjs tests/unified/common-prepared-input.test.mjs
-node scripts/unified/prepared-study.mjs ../u-lab/U833-matrix model,prior,population,withoutContact,withoutPopulation,myopic,unlinked,certain,immediate,fixed,flatRank,sum,sever,retain,free,serial,direct,permuted 4
+node scripts/unified/prepared-study.mjs ../u-lab/U833-matrix model,prior,population,withoutcontact,withoutpopulation,myopic,unlinked,certain,immediate,fixed,flatrank,sum,sever,retain,free,serial,direct,permuted 4
 ```

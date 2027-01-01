@@ -136,7 +136,7 @@ test('factorial controls preserve both ancestors and remove only the intended ri
   assert.equal(names.length,18);
   assert.equal(policies.population,before.prior);
   assert.equal(policies.prior,before.model);
-  assert.deepEqual(policies.withoutContact.surface,{...before.prior.surface,prepareInput:true});
+  assert.deepEqual(policies.withoutcontact.surface,{...before.prior.surface,prepareInput:true});
   assert.deepEqual(policies.model.surface,{...before.model.surface,prepareInput:true});
   assert.deepEqual(policies.sever.surface,{...policies.model.surface,withoutInputLink:true});
 });
