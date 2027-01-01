@@ -49,7 +49,7 @@ function outcome(t){
   if(t.revision)assert(Object.hasOwn(updates,t.revision));
   return x+(t.revision?' · '+updates[t.revision]:'');
 }
-function row(e,j){
+export function row(e,j){
   const p=e.proof;
   const sources=p.requests.filter(x=>p.project.scope.includes(x.id));
   const [k]=new Set(sources.map(x=>x.rel));

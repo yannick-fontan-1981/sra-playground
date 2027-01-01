@@ -31,16 +31,21 @@ export function changes(a,b){
   }
   return fields.join(' · ')||'stable';
 }
-function family(p){
+function intentions(p){
   const picked=p.decision.rows.find(t=>t.index===p.decision.chosen);
-  assert(picked&&picked.live.length===1);
-  const purpose=picked.live[0];
-  const demand=p.requests.find(t=>t.end===purpose);
-  assert(demand&&p.project.scope.includes(demand.id));
-  return {demand,purpose};
+  assert(picked&&picked.live.length&&picked.live.length===p.project.scope.length);
+  const demands=p.requests.filter(r=>p.project.scope.includes(r.id));
+  assert.equal(demands.length,picked.live.length);
+  assert.deepEqual(demands.map(r=>r.end).sort(),[...picked.live].sort());
+  return demands;
+}
+function family(p){
+  const entries=intentions(p);
+  assert.equal(entries.length,1);
+  return {demand:entries[0],purpose:entries[0].end};
 }
 function movement(p,f){
-  const {demand,purpose}=family(p),q=p.project;
+  const requests=intentions(p),demand=requests[0],purpose=demand.end,q=p.project;
   const nominal=q.premise.exact.outcome;
   assert.equal(nominal,q.legs[0].after);
   const planned=f.ways.filter(t=>identify(t.state)===nominal);
@@ -50,8 +55,14 @@ function movement(p,f){
   assert(condition);
   const test=purpose!=='agent-marks';
   const site=condition.sites[0];
-  const need=test?(purpose.startsWith('unresolved-trigger/')?'effet de ':'autre effet de ')+site:
-    'occuper '+sites(demand.information.affected.map(t=>t.site));
+  const need=requests.map(r=>{
+    const b=q.basis.find(t=>t.id===r.id);
+    assert(b&&r.rel==='mobility');
+    if(r.end==='agent-marks')return 'occuper '+sites(r.information.affected.map(t=>t.site));
+    if(r.test==='observe-combined-effect')return 'effet conjoint sur '+r.end.split('/').at(-1)+
+      ' avec '+sites(b.sites);
+    return (r.end.startsWith('unresolved-trigger/')?'effet de ':'autre effet de ')+b.sites[0];
+  }).join(' et ');
   const rivals=f.ways.filter(t=>t!==planned[0]);
   const laws=f.ways.flatMap(t=>t.models);
   assert.equal(laws.length,new Set(laws).size);

@@ -85,10 +85,10 @@ function renderPlan(t){
   return line([t.i+' ('+t.local+')',selected,c.op+alternatives,c.expected,words(c.rivals),y.observed,
     y.detail,mark+' · '+next,t.branches]);
 }
-function legend(r,rows){
+function legend(r,rows,ref){
   const m=measure(rows),moves=rows[0].c.kind==='movement';
   const s=['# '+r.code+' · Vérifier chaque prévision de K','',
-    '[Fiche]('+r.code+'.md) · [Synthèse](../U797-bilan.md) · [Archive](../evidence/U795b-native.json.gz)','',
+    ref??'[Fiche]('+r.code+'.md) · [Synthèse](../U797-bilan.md) · [Archive](../evidence/U795b-native.json.gz)','',
     r.won+' niveaux, '+m.steps+' commandes, '+m.initial+' débuts de projet et '+
     (m.steps-m.initial)+' poursuites après relecture. '+m.actions+' occasions avec des premiers gestes distincts au choix final. '+
     m.hypotheses+' commandes avec plusieurs prévisions d’effet. Ces deux nombres répondent à des questions différentes.','',
@@ -102,8 +102,8 @@ function legend(r,rows){
     'Le besoin est de rendre les lectures compatibles. Le projet donne le site d’intervention et la longueur restante. Après la portée prévue, + ou − indique le sens de variation. Viennent les sites qui devraient changer et le nombre de désaccords restants. Un même effet peut rester compatible avec plusieurs portées. L’action est un clic en pixels. Les autres clics sont les éventuels débuts de projets concurrents, distincts des autres effets prédits pour le clic choisi.','');
   return s;
 }
-export function page(r){
-  const {episodes,rows}=audit(r),body=legend(r,rows);
+export function page(r,ref){
+  const {episodes,rows}=audit(r),body=legend(r,rows,ref);
   for(const [j,episode]of episodes.entries()){
     const start=episode[0],n=measure(episode);
     body.push('## Niveau '+(j+1),'',
