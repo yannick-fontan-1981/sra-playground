@@ -3,6 +3,7 @@ import {existsSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {digest,read,save} from './harness.mjs';
 import {frozenBatch} from './open-batches.mjs';
+import {reviews} from './decision-account.mjs';
 import {reportCost} from './reconstruct.mjs';
 import {policies,names} from './native-unit.mjs';
 import {asset as previous,results} from './deficit-verdict.mjs';
@@ -66,6 +67,14 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
     const q=summary.data[arm].all,t=summary.cost[arm];
     console.log(arm,q.complete,q.won,q.steps,q.maxBranches,t.matchingRuns,t.accepted,t.used,t.extra,t.edges);
   }
+  const account=reviews(batch.items.filter(t=>t.arm==='model').flatMap(t=>t.result.events));
+  const expected=summary.data.model.all;
+  assert.equal(account.image.returns,expected.visual);
+  assert.equal(account.image.measured,expected.visuallyMeasured);
+  assert.equal(account.terminal.returns,expected.terminals);
+  for(const [k,n]of Object.entries(expected.reviews))
+    assert.equal(account.image[k]+account.terminal[k],n);
+  console.log('reviews',JSON.stringify(account));
   if(revisit){
     const {audit}=await import('./term-readings.mjs');
     const previousReadings=read('docs/unified/evidence/U822b-readings.json.gz');

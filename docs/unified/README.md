@@ -21776,3 +21776,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U826b** · [Déduction de maille sur A+B](U826-resultats.md). 15/40 et 109/270 en K, 40 trajectoires inchangées, 227 arêtes en plus sur treize consultations sans décision modifiée. 280 parcours, 25 670 gestes. Les deux sens de distillation renvoient aux succès antérieurs.
 
 **U827a** · [Priorité aux explications capables d'améliorer le choix](U827-protocole.md). Élimination par prix et qualité de preuve après corroboration. Huit bras sur C exposé, aucun nouveau droit.
+
+**U826c** · [Correction des unités de mesure](U826-resultats.md). Les 3 561 retours avec image portent 3 569 prévisions visuelles, 3 535 confirmées, 27 contredites et 7 non mesurables. Contrôle par geste et par prévision. Archive et score inchangés.

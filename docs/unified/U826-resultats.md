@@ -10,7 +10,9 @@
 | B | 10/30 | 64/190 | 1 233 | 1 253 | 45 547 | 3 426 975 | 29 |
 | A+B | 15/40 | 109/270 | 3 670 | 3 695 | 416 667 | 10 040 301 | 29 |
 
-Les consultations supplémentaires de géométrie coûtent 151 arêtes sur sept décisions de DIM6 et 76 sur six de SERI. Aucune ne donne une hypothèse utilisée. Les 3 695 consultations incluent 25 arrêts sans geste. Vingt ouvertures ne trouvent pas d'opérateur applicable. Cinq parcours s'interrompent à une limite de calcul. Sur les 3 670 gestes, 390 ont plusieurs propositions. Parmi les 3 562 retours visuellement mesurés, 3 561 concordent avec la prévision visuelle évaluée. La concordance avec le motif de décision est à examiner séparément. Aucun undo ou reset n'a été commandé.
+Les consultations supplémentaires de géométrie coûtent 151 arêtes sur sept décisions de DIM6 et 76 sur six de SERI. Aucune ne donne une hypothèse utilisée. Les 3 695 consultations incluent 25 arrêts sans geste. Vingt ouvertures ne trouvent pas d'opérateur applicable. Cinq parcours s'interrompent à une limite de calcul. Sur les 3 670 gestes, 390 ont plusieurs premières commandes possibles. La concordance avec le motif de décision est à examiner séparément. Aucun undo ou reset n'a été commandé.
+
+**Rectification U826c.** La première édition a pris le nombre de retours avec image pour le nombre de prévisions confirmées. Le [contrôle par retour et par prévision](../../scripts/unified/decision-account.mjs) distingue les deux. Les 3 561 retours avec image portent 3 569 prévisions, dont 3 535 confirmées, 27 contredites et 7 non mesurables. Huit images portent deux prévisions. Une image confirme un aspect et en dément un autre. Les 109 crédits terminaux donnent 20 confirmations et 89 conclusions non mesurables. Le décompte corrigé conserve l'archive, les scores, les gestes et toutes les mesures de coût.
 
 | Bras | Jeux | Niveaux | Gestes | Arêtes | p95 lecteur en ms |
 |---|---:|---:|---:|---:|---:|
