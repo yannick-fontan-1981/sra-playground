@@ -21618,3 +21618,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U789b · Mémoire conservée après accord intégral
 
 [SS02 et les trois contre-épreuves](U789-resultats.md). K gagne les deux premiers niveaux. À la cession, garder l'expérience reconstruite par H sur les 51 décisions communes apporte cinq niveaux contre l'oubli. La première différence de commande arrive au geste 96. Le parcours de H seul est retrouvé. 28/32 et 23/32 sur ces quatre départs. Aucun ajout au bilan à quarante.
+
+### U789c · Séparation des apprentissages du spécialiste
+
+[Essai factoriel et deux contrôles de compteurs](U789-retraits.md). Uniquement sur l'accord complet mesuré par U789b, les dix conditions sont définies avant le calcul. Les autres suites restent exclues de cette attribution.
