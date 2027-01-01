@@ -30,7 +30,8 @@ export function verifySteering(r,arm,model,h,proofs,late){
   verifyInitiative(r,role,model,h,proofs,late);
 }
 
-export function results({index,items}){
+export function compareRelays({index,items},suite){
+  const {source,settings,arms,prefix,previous,baseline,finish}=suite;
   assert.equal(index.source,source);
   assert.equal(index.policy,digest(settings));
   assert.deepEqual(index.arms,arms);
@@ -52,7 +53,7 @@ export function results({index,items}){
       assert.equal(v.seal,digest(v.result));
       return v.result;
     };
-    const model=original(k,'model'),prior=original(f,'joint'),hist=h.run.records.find(t=>t.code===code);
+    const model=original(k,'model'),prior=original(f,baseline(arm)),hist=h.run.records.find(t=>t.code===code);
     const late=original({items},'late');
     verifySteering(r,arm,model,hist,h.seals.find(t=>t.code===code),late);
     const {defer,...assessment}=r.events[0].admission;
@@ -69,19 +70,24 @@ export function results({index,items}){
   }
   for(const a of Object.values(audit)){
     assert.equal(Object.keys(a.arms).length,arms.length);
-    const {guarded,joint,independent,near,single,late}=a.arms;
-    assert.equal(late.defer,false);
-    assert.equal(single.defer,guarded.defer&&a.assessment.solo!==true);
-    if(!guarded.defer)assert(!joint.defer&&!near.defer&&!independent.defer&&!single.defer);
-    if(!joint.defer)assert(!near.defer&&!independent.defer);
-    if(!independent.defer||!near.defer)assert(!single.defer);
-    const interaction=read=>read(single)-read(near)-read(independent)+read(joint);
-    a.interaction={levels:interaction(x=>x.won),games:interaction(x=>Number(x.won===a.total)),
-      retained:interaction(x=>x.fromK),cost:interaction(x=>x.gestures)};
+    assert.equal(a.arms.late.defer,false);
+    finish(a);
   }
   const stats=Object.fromEntries(arms.map(arm=>[arm,Object.fromEntries(['A','B','all'].map(p=>
     [p,metrics(items.filter(t=>t.arm===arm&&(p==='all'||t.origin.population===p)),audit)]))]));
   return JSON.parse(JSON.stringify({audit,stats}));
+}
+export function results(batch){
+  return compareRelays(batch,{source,settings,arms,prefix,previous,baseline:()=>'joint',finish(a){
+      const {guarded,joint,independent,near,single}=a.arms;
+      assert.equal(single.defer,guarded.defer&&a.assessment.solo!==true);
+      if(!guarded.defer)assert(!joint.defer&&!near.defer&&!independent.defer&&!single.defer);
+      if(!joint.defer)assert(!near.defer&&!independent.defer);
+      if(!independent.defer||!near.defer)assert(!single.defer);
+      const interaction=read=>read(single)-read(near)-read(independent)+read(joint);
+      a.interaction={levels:interaction(x=>x.won),games:interaction(x=>Number(x.won===a.total)),
+        retained:interaction(x=>x.fromK),cost:interaction(x=>x.gestures)};
+  }});
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [out=asset,root]=process.argv.slice(2);
