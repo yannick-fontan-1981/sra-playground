@@ -19,3 +19,7 @@ Une attente doit prédire un fait local avant observation et pouvoir être fauss
 Les contrôles actifs partagent les plafonds de G. Les coûts de lecture passive sont isolés. Une corrélation de couleur, forme et géométrie issue du même contour reste une seule origine. On sépare prévision correcte, utilité pour décider et coût d’une fausse piste. Références externes [U833b](U833-resultats.md) et U835b. Pour chaque réussite, préciser ce qui remonte au parent et ce qui redescend vers un autre cas, y compris les conventions rejetées.
 
 Seuls A+B de développement déjà autorisés et C séparé sont concernés. D, confirmations et jury restent fermés. H, U447z, le défaut et le site restent intacts. AC demeure en pause. Aucune promotion.
+
+### U838b · Deux observations locales
+
+[Matrice des 20 départs](U838-matrice.md). Relecture rétrospective de 40 commandes inchangées. Cinq prévisions utilisent une mesure antérieure, trois concordent, deux échouent. Un interdit fondé sur la matière aurait écarté un déplacement observé. [M seul](U837-resultats.md) conserve 112 niveaux. Aucun bénéfice du couplage n’est encore établi.

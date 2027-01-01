@@ -44,3 +44,7 @@ Le [mandat M1–M9](GSA-metaconnaissance-affinites-intellectuelles.md) précise 
 ### U837b · Composition sans enchaînement fourni
 
 [Mesure et retraits](U837-resultats.md). Sur 40 départs, M compose un trajet décisif pour le premier des trois crédits de SS10. Il conserve 15 jeux et 112 niveaux en 3 877 gestes. Même parcours avec une jointure exacte à plat. Le déclenchement excessif coûte un niveau, le retrait de la protection en coûte cinq. L’étape suivante porte sur le prix d’un calcul inutile, la première relation encore inconnue et les questions de G3. Aucun résultat de R n’entre dans cette comparaison.
+
+### U838b · Deux observations locales
+
+[Matrice des 20 départs](U838-matrice.md). Relecture rétrospective de 40 commandes inchangées. Cinq prévisions utilisent une mesure antérieure, trois concordent, deux échouent. Un interdit fondé sur la matière aurait écarté un déplacement observé. [M seul](U837-resultats.md) conserve 112 niveaux. Aucun bénéfice du couplage n’est encore établi.
