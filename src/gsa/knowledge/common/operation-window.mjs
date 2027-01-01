@@ -1,8 +1,10 @@
 // Local records are conditional on an unchanged context and an input
 // value. A refusal on one port does not delete the whole relation.
 // Nothing here makes an unobserved transformation true.
+import {timingStudies,adaptiveResponse} from './response-strata.mjs';
 const key=(value,op)=>JSON.stringify([value,op]);
 export function trialWindow(mode){
+  if(timingStudies.includes(mode))return adaptiveResponse(mode);
   if(!['retain','exclude','repeat','infer','local'].includes(mode))throw TypeError('Unknown observation window');
   const suspended=new Map(),durations=new Map();
   let last;

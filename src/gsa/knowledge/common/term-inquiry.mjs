@@ -23,7 +23,10 @@ function forecast(x,command,cost,options){
   }
   if(!p.edit.includes(d))return;
   const f=forecastChange(s,d,all[at],values,kind,width,options);
-  if(s.window)f.window=s.window.next(at,f.before,d,[kind,width]);
+  if(s.window){
+    f.window=s.window.next(at,f.before,d,[kind,width],cost);
+    if(!f.window)return;
+  }
   const credit=!!choice&&need.length===1&&need.includes(at)&&equal(f.predictions,p.wanted);
   const change=credit?'credit':f.partial?'experiment-on-term':'alter-term';
   return {view:{change,at,kind,width,...f},d,test:f.partial};
@@ -61,7 +64,8 @@ function observe(x,scene,t,cost,menu,options,beforeScene){
       if(!cost.assess(0,scene.w*scene.h))return {status:'unmeasured',stop:'window-budget'};
       if(!same(beforeScene.rows,scene.rows)||!same(menu,s.menu))return {status:'contradicted',stop:'other-visible-change'};
     }
-    timing=s.window.settle(at,t.view.before,t.d,[kind,width],!!effect.changed.length);
+    timing=s.window.settle(at,t.view.before,t.d,[kind,width],!!effect.changed.length,cost);
+    if(!timing)return {status:'unmeasured',stop:'window-budget'};
     if(!effect.changed.length)return {status:'contradicted',revision:'stationary-effect',position:focus,timing};
   }
   if(focus!==at||!effect.changed.length)
