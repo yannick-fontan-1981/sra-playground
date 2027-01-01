@@ -129,6 +129,7 @@ export function proposeTerms(requests,{cost,menu,remaining},options,current){
   if(!x.focus||!r.law.free)return {offers,lack:'no-controlled-term'};
   const data=ground(r,bill,state,options);
   const evidence={kind:r.law.assumption,effort:bill.used,tested:data?.tested};
+  if(current.partition)evidence.partition=current.partition;
   attempts.push({terms:evidence});
   if(!data||data.lack||bill.used.cut){
     if(bill.used.cut)attempts[0].cut=bill.used.cut;

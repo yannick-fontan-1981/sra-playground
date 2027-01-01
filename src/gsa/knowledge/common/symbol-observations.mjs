@@ -1,6 +1,7 @@
 // Geometry only. Return all aligned carriers of a plausible reading.
 // Never call the historical generator of a question, answer or command.
 import {by,key,midpoint} from '../../factors/scene.mjs';
+import {proposedUnits} from './compound-unit.mjs';
 import {layouts} from '../../factors/lattice.mjs';
 import {framed} from '../../factors/ribbons.mjs';
 import {ink,bordered,divide,contacts,attention} from '../../factors/notation.mjs';
@@ -54,45 +55,69 @@ function windows(s,meter){
   return found;
 }
 
-function paired(s,meter){
+function paired(s,meter,options){
   const found=[];
   const frames=s.all.filter(t=>t.a>2&&t.b>2&&!t.rectangular&&bordered(s.rows,t.bbox,t.color));
   if(frames.length>128)return [];
+  function inspect(size,axis,proposal,peers=frames){
+    const bands=peers.map(t=>divide(s,t,size,axis)).filter(Boolean);
+    if(bands.length<4||bands.length>64)return;
+    const pairs=contacts(s,bands,axis);
+    for(const group of by(pairs,t=>t.t.kind).values()){
+      if(group.length<2)continue;
+      const used=new Set(group.flatMap(t=>[t.a,t.b]));
+      if(used.size!==group.length*2)continue;
+      const tones=new Set([...used].map(t=>t.kind));
+      const all=bands.filter(t=>tones.has(t.kind)).sort((a,b)=>
+        a.bbox[1-axis]-b.bbox[1-axis]||a.bbox[axis]-b.bbox[axis]);
+      if(all.length<=used.size)continue;
+      const focus=attention(s,{words:all,axis});
+      if(!focus)continue;
+      const links=group.map(t=>[all.indexOf(t.a),all.indexOf(t.b)]);
+      const reading=assemble(all,[axis],[],links,focus);
+      if(proposal)reading.partition=proposal;
+      found.push(reading);
+      if(found.length>1)return;
+    }
+  }
   for(const cluster of by(frames,t=>key([t.a,t.b])).values()){
     if(cluster.length<2)continue;
     const size=[cluster[0].a,cluster[0].b];
     for(const axis of [0,1]){
       if(!meter.assess(0,frames.length))return;
-      const bands=frames.map(t=>divide(s,t,size,axis)).filter(Boolean);
-      if(bands.length<4||bands.length>64)continue;
-      const pairs=contacts(s,bands,axis);
-      for(const group of by(pairs,t=>t.t.kind).values()){
-        if(group.length<2)continue;
-        const used=new Set(group.flatMap(t=>[t.a,t.b]));
-        if(used.size!==group.length*2)continue;
-        const tones=new Set([...used].map(t=>t.kind));
-        const all=bands.filter(t=>tones.has(t.kind)).sort((a,b)=>
-          a.bbox[1-axis]-b.bbox[1-axis]||a.bbox[axis]-b.bbox[axis]);
-        if(all.length<=used.size)continue;
-        const focus=attention(s,{words:all,axis});
-        if(!focus)continue;
-        const links=group.map(t=>[all.indexOf(t.a),all.indexOf(t.b)]);
-        found.push(assemble(all,[axis],[],links,focus));
-        if(found.length>1)return found;
-      }
+      inspect(size,axis);
+      if(found.length>1)return found;
     }
+  }
+  if(found.length||!options?.inferUnit)return found;
+  const proposed=proposedUnits(frames,meter,options);
+  if(!proposed)return;
+  for(const proof of proposed){
+    // Bill only compatible carriers. An alternative geometry that
+    // cannot fit four supports never needs to read their interiors.
+    if(!meter.assess(0,frames.length))return;
+    const [w,h]=proof.size;
+    const peers=frames.filter(t=>proof.axis?t.a===w&&t.b%h===0:t.b===h&&t.a%w===0);
+    if(peers.length<4)continue;
+    if(!meter.assess(1,s.objects.length+peers.reduce((n,t)=>n+t.a*t.b,0)))return;
+    inspect(proof.size,proof.axis,proof,peers);
+    if(found.length>1)break;
   }
   return found;
 }
 
-export function observeMarks(s,menu,meter){
+export function observeMarks(s,menu,meter,options){
   if(!meter.assess(0,s.w*s.h))return {lack:'sensor-budget'};
   const a=menu.includes(6)?windows(s,meter):[];
-  const b=[1,2,3,4].every(d=>menu.includes(d))?paired(s,meter):[];
+  const b=[1,2,3,4].every(d=>menu.includes(d))?paired(s,meter,options):[];
   if(!a||!b)return {lack:'sensor-budget'};
   const readings=[...a,...b];
   if(readings.length!==1)return {lack:readings.length?'multiple-arrangements':'no-arrangement'};
   const [report]=readings;
   if(!meter.assess(1,report.words.length))return {lack:'sensor-budget'};
+  if(report.partition){
+    const {partition,...expression}=report;
+    return {report:expression,partition};
+  }
   return {report};
 }

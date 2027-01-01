@@ -33,7 +33,7 @@ function forecast(x,command,cost,options){
 }
 function observe(x,scene,t,cost,menu,options,beforeScene){
   const s=x.terms,p=s.pending;
-  const next=observeMarks(scene,menu,cost).report;
+  const {report:next,partition}=observeMarks(scene,menu,cost,options);
   if(!next?.focus||!same(layout(next),layout(x.report)))
     return {status:'unmeasured',stop:'term-frame-changed'};
   const {width,all,at,kind,values,choice}=p;
@@ -45,6 +45,7 @@ function observe(x,scene,t,cost,menu,options,beforeScene){
   if(focus<0||!effect||effect.others.length)
     return {status:'contradicted',stop:'outside-supported-change',actual:effect?.others};
   x.report=next;
+  if(partition||x.partition)x.partition=partition;
   s.pending=undefined;
   if(t.possible){
     s.window?.interrupt();
@@ -85,12 +86,13 @@ export function createInquiry({terms={},responseWindow,...settings}={}){
   if(responseWindow!==undefined)trialWindow(responseWindow);
   record(terms,[],['disabled','noRight','literal','rigid','noInverse','noLearning',
     'noDiscovery','forget','cacheOnly','firstBinding','rebuild','discardCheck','oneHop','noConverse',
-    'deficits','firstDeficit','anySource','observeDeficit','rebuildQuestion']);
+    'deficits','firstDeficit','anySource','observeDeficit','rebuildQuestion','inferUnit','singleUnit']);
   if(Object.values(terms).some(t=>typeof t!=='boolean'))throw Error('Invalid term study');
   if(terms.disabled)return withControls(settings);
   const options=Object.freeze({...terms});
   let memory=emptyMemory(),present;
   const model=withControls(settings,{
+    reading:options,
     open(x){
       present=x.terms=begin(memory);
       if(responseWindow)present.window=trialWindow(responseWindow);

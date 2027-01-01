@@ -90,9 +90,10 @@ export function withControls({expression={},...settings}={},controls){
         const ticket=indexed(state.scene,menu,cost,options);
         if(!ticket.admit){state.missing.expression=ticket.reason;return}
       }
-      const result=observeMarks(state.scene,menu,cost);
+      const result=observeMarks(state.scene,menu,cost,controls?.reading);
       if(!result.report){state.missing.expression=result.lack;return}
       current={report:result.report};
+      if(result.partition)current.partition=result.partition;
       if(controls&&current.report.focus)controls.open(current);
       state.available.set('expression',current);
     },

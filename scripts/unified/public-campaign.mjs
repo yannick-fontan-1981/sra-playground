@@ -100,6 +100,19 @@ export function publicCampaign({arms,design,conditions,original}){
       const seed=randomBytes(32).toString('hex');
       save(origin(root),{source,node:process.version,seed,menu,detached:digest(receipt),worlds:design(seed)});
       console.log('sealed',source,seed);
+    }else if(action==='revisit'){
+      const source=tip();
+      assert(original&&!existsSync(root));
+      const used=read(from).plan;
+      assert.equal(used.seed,original.seed);
+      assert.equal(used.source,original.source);
+      assert.equal(used.node,process.version);
+      const worlds=design(used.seed);
+      assert.deepEqual(worlds.slice(0,used.worlds.length),used.worlds);
+      const {receipt}=await detached('term-inquiry');
+      save(origin(root),{source,node:process.version,mode:action,seed:used.seed,
+        menu,detached:digest(receipt),worlds,original:digest(used)});
+      console.log(action,source,worlds.length);
     }else if(action==='recover'||action==='retest'){
       assert(original&&!existsSync(root));
       const old=read(origin(from));
