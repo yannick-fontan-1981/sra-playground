@@ -21836,3 +21836,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U842a — Deux rôles dans un déplacement](U842-protocole.md). G3 poursuit sans R. Quand une place libérée est immédiatement reprise, vérifier si le contact conditionne la transmission et si une autre suite justifie un retour payant. Contrôle cumulé expérimental avec U841, aucun changement de droits.
 
 - [U841b — Premières attentes en décision](U841-resultats.md). 115, 115, 116 et 116 niveaux, interaction nulle. Au deuxième épisode de MEMO, réorientation du clic 11 et réutilisation du rôle au 13. La convention fixe suffit aussi et évite le détour de huit gestes de LS19. Aucune nouvelle fin ou preuve indépendante.
+
+- U843a · [LS19 L1](distillation/LS19-L1.md), [LS20 L1](distillation/LS20-L1.md) et [MEMO L1](distillation/MEMO-L1.md). Preuves natives dans les deux sens au [registre](distillation/registre.md), à vérifier par `node --max-old-space-size=9300 scripts/unified/first-credit.mjs`. Mêmes premiers parcours pour U839 et U841. Seul le dernier cas montre un souvenir actif au deuxième niveau. La persistance interparties en C fait l’objet d’une épreuve distincte.

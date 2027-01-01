@@ -100,6 +100,18 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 
 [U839](../U839-resultats.md) et [U840](../U840-resultats.md). Les quinze fins conservent leurs parcours. La reprise d’un effet apporte trois premiers crédits dans le développement, traités dans les deux sens sur [LS19, LS20 et MEMO](../U839-resultats.md#distillation-partielle). Le filtrage préalable des méthodes retrouve les gestes de U837, sans nouvelle acquisition durable.
 
+### Premiers niveaux en reconstruction autonome
+
+U839 et U841, [contrôle des deux premières dispositions](../evidence/U843a-premiers-niveaux.json). Les trois lignes ci-dessous suivent un crédit, indépendamment des fins du pilote historique. Les preuves C restent séparées des essais natifs.
+
+| Fiche et version | Crédit | Spécialité → parent | Parent → spécialité | Persistance native |
+|---|---|---|---|---|
+| [LS19 L1](LS19-L1.md) · U839 | 5 gestes | Déplacement commun mesuré | Réemploi sur LS20 à autre maille, retrait positif | Reconstruit après crédit |
+| [LS20 L1](LS20-L1.md) · U839 | 17 gestes | Interdit local et reprise de suite | Effet sur la suite de LS19 sans nouveau crédit | Reconstruit après crédit |
+| [MEMO L1](MEMO-L1.md) · U839, U841 | 10 gestes | Porteur substituable sous condition | Réemploi au niveau 2, convention fixe à égalité | Dans le départ uniquement |
+
+### Autres résultats par version
+
 | Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |
 |---|---|---:|---|---:|---|---|---|---|---|
 | [AMZE](../U769-attribution.md#amze) | [H U722b](../evidence/U722b-intact.json.gz) | 6 | H | 34 | — | cours conditionnel | Dépendance sur source, parent à tester | Réemploi à tester | Vérifier la validité du prochain pas et la ressource à préserver, y compris quand le plus court trajet la consomme |
