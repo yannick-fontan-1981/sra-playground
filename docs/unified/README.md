@@ -21738,3 +21738,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U815a** · [Responsabilité du modèle quand une information est immédiatement disponible](U815-protocole.md). Gel de cinq règles prospectives sur A+B. Appariement des auteurs et de leurs parcours avec F11. Dix tests du relais et du banc passés. Aucune nouvelle ouverture.
 
 **U816** · [Propositions et retours de K10](U816-bilan.md) · [Décisions détaillées des 15 jeux terminés](distillation/K10.md). 3 387 gestes, 104 niveaux, 572 gestes à plusieurs intentions, 389 arbitrages entre actions distinctes et 14 démentis. Les lectures et les révisions sont distinguées des gains causaux. 13 tests et reproduction de U797. Examen hors jeu en parallèle de U815.
+
+**U817** · [Premier contrôle C par les pixels](U817-diagnostic.md). 12 problèmes construits et exposés, 10 solubles. K10 en réussit 8 comme le spécialiste et le direct, contre un si la composition est retirée. La première absence d'effet retire toute la relation, même quand une solution existe. Cinq tests, aucun changement de politique.
