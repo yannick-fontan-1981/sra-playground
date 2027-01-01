@@ -2,6 +2,27 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  applicability:{
+    need:'distinguish-scopes-of-an-edit',roles:['support','intended-change','common-obligation'],
+    indices:{clues:['new-contact','same-observed-state'],against:'different-effect'},
+    choices:['conditional'],
+    prediction:{predict:'shared-compatible-change',rival:'undifferentiated-effect'},
+    exceptions:['uncontrolled-scope','carrier-lost'],parent:'conditional-influence'
+  },
+  scope:{
+    need:'relate-parts-and-wholes',roles:['support','examples','constituents'],
+    indices:{clues:['enclosure-pattern','comparable-query'],against:'unstable-parts'},
+    choices:['parts'],
+    prediction:{predict:'shared-organization',rival:'absolute-size'},
+    exceptions:['unobserved-part','same-tone-boundary'],parent:'containment'
+  },
+  binding:{
+    need:'locate-the-effect-of-a-choice',roles:['control','setting','recipient'],
+    indices:{clues:['selected-control','unused-correspondence'],against:'immediate-resolution'},
+    choices:['retained'],
+    prediction:{predict:'persistent-influence',rival:'immediate-response'},
+    exceptions:['implicit-expiry','coalescence'],parent:'mediated-change'
+  },
   distinction:{
     need:'separate-labelled-collections',roles:['examples','properties','partition'],
     indices:{clues:['contrasting-labels','comparable-collections'],against:'indistinguishable-evidence'},

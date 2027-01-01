@@ -7,9 +7,9 @@ import {generation} from './generation.mjs';
 const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
 const report=query=>({relation:'registration',readings:[0],requirements:[1],
   maintain:false,witnesses:query.points.map(p=>p.slice())});
-export function perceive(scene,menu,g){
+export function perceive(scene,menu,g,palettes=possibleLabels(scene,menu,g)){
   const readings=[];
-  for(const palette of possibleLabels(scene,menu,g)){
+  for(const palette of palettes){
     const r=annotated(scene,palette,g);
     if(r)readings.push(r);
     if(readings.length>1)return;

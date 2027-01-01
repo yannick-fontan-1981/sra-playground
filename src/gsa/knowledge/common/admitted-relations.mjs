@@ -60,11 +60,16 @@ const inferLabel=compileQuestion([
   ['transfer','designation','comparable-query','labelled-groups'],
   ['change-disagreement','separate','transfer']
 ]);
-const flags=['neutralReadings','cutClassInfluence','noClassMeasure','atomic','noVariety','noFrequency','noSequence','noFacetOrder','noComparison','reestimate','noSharedTest','noReceipt','noProofCheck','noReserve','noOther','lowFirst','noContours','noPropagation','orderedOnly','keepFit','noLearnedRows','independentQueries','useConjectures','passive','unlinked','flat','reverse','direct','first','frozen','ignoreConflict',
+import {possibleLabels} from './labelled-collections.mjs';
+import {perceive as illustrations} from './illustrated-parts.mjs';
+import * as surfaces from './staged-application.mjs';
+
+const flags=['withholdContrast','noContrast','noJointTests','noInclusion','noSpare','noUnion','noRoleCheck','noRelevance','noReopen',
+  'joinedOnly','onlyObjects','explicitOnly','neutralReadings','cutClassInfluence','noClassMeasure','atomic','noVariety','noFrequency','noSequence','noFacetOrder','noComparison','reestimate','noSharedTest','noReceipt','noProofCheck','noReserve','noOther','lowFirst','noContours','noPropagation','orderedOnly','keepFit','noLearnedRows','independentQueries','useConjectures','passive','unlinked','flat','reverse','direct','first','frozen','ignoreConflict',
   'enumerate','systematic','disable','late','unreserved','ignoreStock','freshInvestigation','noMovement',
   'noRefocus','looseRefocus','observeRefocus','noRevision','noAffinity','invertMotion','unitary','speculative','noFactoring','noCross','noOrder','ignoreOrbit',
   'noTime','uniformTime','noSettlement','nearest','noOcclusion','tickOnRefusal','keepTransient','noFutureReserve','noVariation','noResourceGuide','noCarry','noPriorRole','noPriorDisplacement','noPriorOrder','localOnly','noClock','routeSupply','noFinishBudget','solidEdge','noRangeRepair','separateGeometry','cancelOnDiscovery','eraseView','noSchema','ignoreNewArea'];
-const domain={categories,relays,incidence,carried,facets,meeting,aperture};
+const domain={surfaces,categories,relays,incidence,carried,facets,meeting,aperture};
 export function admission({lessons,controls}){
   if(!controls||Object.keys(controls).some(t=>!flags.includes(t)||controls[t]!==true))
     throw Error('Invalid study controls');
@@ -103,8 +108,15 @@ export function admission({lessons,controls}){
       const g=generation(cost,'observe-reference');
       current=incidence.perceive(scene,menu,g);
       if(!current&&known.includes('coupling'))current=relays.perceive(scene,menu,g,matrix,options,allows);
-      if(!current&&(known.includes('designation')||known.includes('distinction')))
-        current=categories.perceive(scene,menu,g);
+      if(!current){
+        const classify=known.includes('designation')||known.includes('distinction');
+        const staged=known.includes('scope')||known.includes('binding');
+        if(classify||staged){
+          const palettes=possibleLabels(scene,menu,g);
+          if(classify)current=categories.perceive(scene,menu,g,palettes);
+          if(!current&&staged)current=illustrations(scene,menu,g,options,palettes);
+        }
+      }
       if(!current)return {sense:g.stats,stop:'no-grounded-comparison'};
       available.set('registration',current);
       return {sense:g.stats,features:current.features};
@@ -137,6 +149,7 @@ export function admission({lessons,controls}){
     }
     if(!available.has('registration')){current=undefined;return}
     delete current.projection;
+    if(current.mode==='surfaces')return surfaces.reanchor(current,scene,menu,cost);
     const stable=meeting.occupancy(current,h,cost,options,allows);
     const shared=share(current,h,cost);
     return {continuing:true,...stable&&{stable},...shared&&{shared}};
@@ -154,7 +167,7 @@ export function admission({lessons,controls}){
     const subject=r.ref;
     const facts=[...x.features,...known];
     const request={relation:'change-disagreement',subject,known:facts,remaining};
-    const consult=x.mode==='categories'?inferLabel:x.mode==='relays'?propagate:x.mode==='aperture'?recovery:x.mode==='meeting'?synchronization:x.mode==='carried'?passage:x.mode==='facets'?decomposition:answer;
+    const consult=x.mode==='categories'||x.mode==='surfaces'?inferLabel:x.mode==='relays'?propagate:x.mode==='aperture'?recovery:x.mode==='meeting'?synchronization:x.mode==='carried'?passage:x.mode==='facets'?decomposition:answer;
     const proof=consult(request,cost,{join:!options.first,equipped:options.direct,reverse:options.reverse,flat:options.flat},4);
     record.consultation={request,proof};
     if(!proof.permission){record.stop='no-connected-means';return}

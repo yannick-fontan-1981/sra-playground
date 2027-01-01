@@ -75,3 +75,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 - [U863a — La portée du calcul demandé renverse la préférence](U863-portee.md). Sur 512 matrices exposées, 240 conversions sûres supplémentaires et 0 fausse admission. Avec le calcul littéral disponible, aucune réponse finale de plus et 16,4 % de transitions supplémentaires. Preuve fournie, classement réflexif à tester séparément.
 
 - [U863b — Apprendre quand vérifier ses propres compositions](U863-apprendre-verification.md). N3 V1 du classement sur cas exposés, correspondance fournie. Sur 420 occasions, 233 vérifications retrouvent les 211 preuves supplémentaires. Coût total supérieur à la vérification directe. Aucun transfert indépendant ni effet natif établi.
+
+- [U864a — Du classement à la préparation d’un effet de groupe](U864-protocole.md). HOLE en développement, 6/6 en 77 gestes de mise au point avec trois projections de portée, contre 5/6 au premier retrait d’influence. Vingt hypothèses enseignées au total. Gel des 40 départs et des retraits sur six cas.
