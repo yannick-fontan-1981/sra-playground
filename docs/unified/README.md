@@ -21698,3 +21698,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U806a · Question intermédiaire et coût des accès](U806-protocole.md). Deux interventions de K, 18 bras sur les 40 parties de développement. Gel séparé du pilote intact et du jury.
 
 [U806b · Les effets d'une expérience intermédiaire](U806-resultats.md). K seul passe de 10 à 12 jeux ouverts et de 84 à 95 niveaux, sans perte. Interaction de deux crédits sur SS05. Le choix systématique de toutes les conditions égale le score. 55 173 gestes contrôlés, aucun nouveau jeu du jury.
+
+[U807a · Mobilité et responsabilité](U807-protocole.md). Six règles de cession de la décision, même K7 et même recours. Comparaison à F9 et à H à partir des 40 ouvertures de développement.
