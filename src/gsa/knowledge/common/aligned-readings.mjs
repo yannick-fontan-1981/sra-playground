@@ -37,8 +37,7 @@ export function comparable({past,returns,deadline},meter){
   // A common column fixes its symbol under any admissible renaming.
   // Covering every symbol suffices. Failure of this test is inconclusive.
   if(!meter.spend('comparisons',n*(w+5)))return fail('calibration-limit');
-  const fixed=new Set();
-  for(let i=0;i<w;i++)if(rows.every(t=>t[i]===rows[0][i]))fixed.add(rows[0][i]);
+  const fixed=commonSymbols(rows);
   const choices=answer.every(a=>int(a.choice))?answer.map(a=>a.choice):null;
   const flags={
     'fixed-signs':fixed.size===symbols.size?known:'unknown',
@@ -50,4 +49,11 @@ export function comparable({past,returns,deadline},meter){
   const scope={frame:basis.frame,channel:basis.channel,roles,times:basis.times.slice(),
     follow:basis.follow.slice(),at:answer[0].at,op:answer[0].op,deadline};
   return {n,w,raw,scope,flags,calibration:{total:symbols.size,fixed:[...fixed].sort((a,b)=>a-b)}};
+}
+
+export function commonSymbols(rows){
+  const fixed=new Set();
+  for(let i=0;i<rows[0].length;i++)
+    if(rows.every(t=>t[i]===rows[0][i]))fixed.add(rows[0][i]);
+  return fixed;
 }

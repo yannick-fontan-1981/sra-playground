@@ -3,7 +3,8 @@
 import {generation} from './generation.mjs';
 import {resolveEffects} from './effect-methods.mjs';
 import {canonical} from './knowledge.mjs';
-import {connects,kindKey,disputePort} from './effect-properties.mjs';
+import {connects,kindKey,disputePort,tracePort} from './effect-properties.mjs';
+import {priorSupport,certify} from './observation-support.mjs';
 import {comparable} from './aligned-readings.mjs';
 
 const want=port=>({role:'establish',type:'assertion',port});
@@ -95,12 +96,18 @@ export function derive(index,panel,cost,options={}){
   const examined=[],steps=[],report={preparation:meter.stats,examined,steps};
   const stop=(reason,state='unknown')=>({...report,reason,state});
   if(context.reason)return stop(context.reason,context.condition);
-  const {raw,scope,flags,calibration}=context;
-  const goal=want(disputePort),refs=new Map();
+  const {scope,flags,calibration}=context;
+  const goal=want(disputePort);
   // The projected-last comparison is complete only inside a demand
   // restricted to pairs with equal histories.
   flags['identical-past-required']='established';
   Object.assign(report,{scope,flags,calibration,goal});
+  return prepare(index,context,cost,options,goal,meter,report,keep,3);
+}
+function prepare(index,context,cost,options,goal,meter,report,keep,reserve,predict=false){
+  const stop=(reason,state='unknown')=>({...report,reason,state});
+  const {examined,steps}=report,refs=new Map();
+  const {raw}=context;
   if(!cost.q)return stop('no-calculator');
   const ready=new Map();
   const canRead=id=>{
@@ -111,12 +118,12 @@ export function derive(index,panel,cost,options={}){
     }
     return ready.get(id);
   };
-  if(cost.budget.tests<=keep+3||cost.budget.edges<=32)return stop('verification-reserve');
+  if(cost.budget.tests<=keep+reserve||cost.budget.edges<=32)return stop('verification-reserve');
   // Preparation shares the account with execution and the next return.
   const shared={get available(){return Math.min(cost.available,cost.budget.tests)},
     assess:(n,e)=>cost.budget.edges-e>=32&&cost.assess(n,e)};
   const plan=resolveEffects({goal,providers:providers(index,context,options,examined,refs,canRead),
-    evident:f=>raw[rawPort(f.port.kind)]!=null,capacity:0,remaining:1,cost:shared,keep:keep+3});
+    evident:f=>raw[rawPort(f.port.kind)]!=null,capacity:0,remaining:1,cost:shared,keep:keep+reserve});
   report.proof=plan.proof;
   const selected=plan.selected;
   if(!selected)return stop(plan.proof.stop);
@@ -125,7 +132,42 @@ export function derive(index,panel,cost,options={}){
   const bill=selected.reduce((v,t)=>v+t.estimate,0);
   if(shared.available<keep+selected.length||cost.budget.edges<bill+32||
      !meter.spend('comparisons',bill,selected.length))return stop('verification-reserve');
-  const result=execute(index,context,selected,refs,cost,keep,steps);
-  if(result.reason)return stop(result.reason);
-  return {...report,state:'derived',value:result.value};
+  const perform=()=>{
+    const result=execute(index,context,selected,refs,cost,keep,steps);
+    if(result.reason)return stop(result.reason);
+    return {...report,state:'derived',value:result.value};
+  };
+  if(!predict)return perform();
+  const calls=cost.q.cost.branches,available=cost.available;
+  let used=false;
+  const expectation=selected.map(t=>({effect:t.effect.port,from:t.observation.effect,
+    conversion:t.observation.conversion,charge:t.estimate}));
+  const before=structuredClone({...report,expectation,bill,remaining:available});
+  return {state:'prepared',before,perform(){
+    if(used||calls!==cost.q.cost.branches||available!==cost.available)
+      throw Error('Stale calculation');
+    used=true;return perform();
+  }};
+}
+
+// A consumer asks for a property of the earlier trials. The decision
+// above is committed before calling the chosen calculator. Never accept
+// guards from outside. A recommendation can only purchase a local check.
+export function prepareHistory(index,past,meaning,cost,options={}){
+  const keep=2;
+  const meter=generation({get available(){return cost.available},
+    assess:(n,e)=>cost.budget.edges-e>=32&&cost.assess(n,e)},'history-request');
+  const report={preparation:meter.stats,examined:[],steps:[]};
+  const stop=reason=>({...report,reason,state:'unknown'});
+  if(!['identical','renamable'].includes(meaning))return stop('unspecified-demand');
+  const context=priorSupport(past,meter);
+  if(!context)return stop('unchecked-support');
+  const {scope,flags,calibration,raw}=context,goal=want({...tracePort,meaning});
+  Object.assign(report,{scope,flags,calibration,goal});
+  if(meaning==='identical'&&flags['fixed-signs']!=='established'&&options.checkBlocks){
+    report.revalidation=certify(raw.histories,meter);
+    if(!report.revalidation)return stop('unpaid-check');
+    flags['fixed-by-stratum']=report.revalidation.state;
+  }
+  return prepare(index,context,cost,options,goal,meter,report,keep,1,true);
 }

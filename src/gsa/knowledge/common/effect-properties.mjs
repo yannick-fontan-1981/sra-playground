@@ -48,8 +48,13 @@ export function connects(output,request,status){
   if(output.meaning!==request.meaning){
     if(output.meaning!=='renamable'||request.meaning!=='identical')
       return deny('different-invariant','preserve-required-observable');
-    checks.push('fixed-signs');
-    conversion='fixed-symbols';
+    if(status['fixed-signs']!=='established'&&status['fixed-by-stratum']==='established'){
+      checks.push('fixed-by-stratum');
+      conversion='within-stratum';
+    }else{
+      checks.push('fixed-signs');
+      conversion='fixed-symbols';
+    }
   }
   if(output.select!==request.select){
     if(output.select!=='same-input'||request.select!=='relevant')

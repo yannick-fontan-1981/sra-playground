@@ -33,3 +33,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 - [U862c — Isoler les deux sens de l’ordre et les dix-sept leçons](U862-retraits.md). Quatre conditions sur l’ordre, puis une privation à la fois, sur les mêmes six développements. Aucun changement de la politique active.
 
 - [U862d — Dix-sept retraits élémentaires et les deux usages de l’ordre](U862-contributions.md). Seize retraits changent les choix et les crédits sur six cas. L’inversion d’une intervention contribue à CATR et à LOGI. Ordre des signes et ordre temporel ont des effets séparés. 8 420 gestes contrôlés, aucun gain de score revendiqué.
+
+- [U863a — La portée du calcul demandé renverse la préférence](U863-portee.md). Sur 512 matrices exposées, 240 conversions sûres supplémentaires et 0 fausse admission. Avec le calcul littéral disponible, aucune réponse finale de plus et 16,4 % de transitions supplémentaires. Preuve fournie, classement réflexif à tester séparément.
