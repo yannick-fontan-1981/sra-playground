@@ -117,6 +117,12 @@ U839 et U841, [contrôle des deux premières dispositions](../evidence/U843a-pre
 
 [U845, restitution après redémarrage](../U845-resultats.md). Dans C, la confrontation de deux conventions change les conditions de transfert vers un quatrième type de déplacement. Les trois fiches isolent la part apportée par chaque analogue. Aucune mémoire des parties natives n’a été introduite ou sauvegardée dans ces essais.
 
+### Transmission de H vers K en développement
+
+| Fiche | Crédits dans K | Spécialité → parent | Parent → spécialité | Persistance |
+|---|---:|---|---|---|
+| [CATR](CATR.md) · [U853](../U853-resultats.md) | 6/6 | Contribution orientée, réécriture explicite et validation de deux échelles construites | Deux composantes nécessaires sur la source, mise en correspondance et décision autonomes | Leçon déclarée relue au redémarrage, aucune acquisition entre parties |
+
 ### Autres résultats par version
 
 | Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |

@@ -1,0 +1,55 @@
+// Status by admitted level. Downstream rows cannot inherit a direct
+// joint attribution merely because an earlier level opened the way.
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+import {read,save,digest,sum} from '../harness.mjs';
+import {registry} from '../discovery-roster.mjs';
+import {verify,asset} from './audit.mjs';
+
+export const inventory='docs/unified/evidence/U853b-levels.json.gz';
+export function progress(batch,model='active',base='empty'){
+  verify(batch);
+  const initial=read('docs/unified/evidence/U850b-inventory.json.gz');
+  const before=read(asset).items;
+  const table=[];
+  for(const {code}of registry){
+    const v=initial.all.find(t=>t.code===code);
+    const [old,k,trained]=[before.find(t=>t.origin.code===code).result,...[base,model].map(arm=>
+      batch.items.find(t=>t.origin.code===code&&t.arm===arm).result)];
+    const item=(t,i)=>{
+      const n=t.cost[i-1];
+      const status=i<=t.won?'credit':n>0?'attempt':n===0?'observed':'unseen';
+      if(n==null)return {status};
+      const start=t.cost.slice(0,i-1).reduce((s,v)=>s+v,0);
+      const events=t.events.slice(start,start+n+(status==='credit'?0:1));
+      const relevant=events.filter(e=>e.proof.acquisition?.need);
+      const used=relevant.filter(e=>e.proof.command&&e.proof.requests.some(r=>
+        r.rel==='registration'&&e.proof.project.scope.includes(r.id)));
+      return {status,n,need:relevant.length,used:used.length,
+        first:used.length?start+events.indexOf(used[0])+1:null,
+        credits:used.filter(e=>e.review?.credit).length,
+        measured:sum(used,e=>e.review.reads.filter(r=>r.relation==='registration'&&r.actual).length),
+        failure:status==='credit'?null:events.at(-1)?.proof.lack??t.stopped};
+    };
+    for(const h of v.stage){
+      const i=h.level;
+      const main=item(trained,i),paired=item(k,i);
+      table.push({code,official:v.official,group:v.population,family:v.family,level:i,
+        source:h.h.modes.map(t=>({relation:t.role,withdrawal:t.attribution??null})),
+        historical:h.k,prior:item(old,i),reference:paired,trained:main,
+        attribution:i<=k.won?i>trained.won?'lost':'preserved':i<=trained.won?
+          i===k.won+1?'first-addition':'later-enabled':main.status==='unseen'?'unseen':'open',
+        teaching:main.used?'explicit-use':main.need?'unrealized':'none'});
+    }
+  }
+  assert.equal(table.length,270);
+  const count=f=>Object.fromEntries([...Map.groupBy(table,f)].map(([k,v])=>[k,v.length]));
+  return {source:batch.index.source,model,base,attribution:count(t=>t.attribution),status:count(t=>t.trained.status),
+    teaching:count(t=>t.teaching),table};
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+  const x=progress(read('docs/unified/evidence/U853b-general.json.gz'));
+  if(process.argv[2]==='--write')save(inventory,x);
+  assert.equal(digest(x),digest(read(inventory)));
+  console.log(x.attribution,x.status,x.teaching,digest(x));
+}

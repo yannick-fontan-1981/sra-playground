@@ -349,6 +349,10 @@ export function render(records){
     '| [LOGI L2](LOGI-L2.md) · U849 | 8 gestes | Retester un lien sous une autre condition, restaurer un effet antérieur | Rappel des classes après crédit, retraits séparés et retour inverse | Dans le départ uniquement |', '',
     '[U844, contre-épreuves des trois premières fiches](../U844-contre-epreuves.md). Le suivi du premier point peut cacher une séparation du groupe, un refus peut expirer et une origine unique peut tromper. Les essais synthétiques sont isolés.', '',
     '[U845, restitution après redémarrage](../U845-resultats.md). Dans C, la confrontation de deux conventions change les conditions de transfert vers un quatrième type de déplacement. Les trois fiches isolent la part apportée par chaque analogue. Aucune mémoire des parties natives n’a été introduite ou sauvegardée dans ces essais.', '',
+    '### Transmission de H vers K en développement', '',
+    '| Fiche | Crédits dans K | Spécialité → parent | Parent → spécialité | Persistance |',
+    '|---|---:|---|---|---|',
+    '| [CATR](CATR.md) · [U853](../U853-resultats.md) | 6/6 | Contribution orientée, réécriture explicite et validation de deux échelles construites | Deux composantes nécessaires sur la source, mise en correspondance et décision autonomes | Leçon déclarée relue au redémarrage, aucune acquisition entre parties |', '',
     '### Autres résultats par version', '',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];

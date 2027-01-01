@@ -35,3 +35,7 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 ## HK1 à HK3
 
 [Témoin isolé](U851-resultats.md) et [calculs du professeur et propositions](U852-preuves.md). Les 40 parcours de K U849 sont reproduits dans une salle sans H. Les huit propositions sont fournies explicitement. L’extracteur vérifie les questions d’origine et les contrastes. Les effets sur K restent à mesurer.
+
+## HK4 et HK5
+
+[Première décision instruite](U853-resultats.md) · [270 niveaux](evidence/U853b-levels.json.gz) · [Fiche CATR](distillation/CATR.md). 16 jeux et 125 niveaux contre 15 et 119. Six niveaux en 33 gestes sans professeur. Aucun niveau perdu. Les deux familles de propositions se complètent sur la source. Le transfert éloigné et l’acquisition automatique restent ouverts. Les principes de modification d’attribut n’ont pas encore de consommateur dans ce gel.
