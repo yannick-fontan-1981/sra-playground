@@ -40,7 +40,7 @@ function times(numbers){
   const q=p=>v[Math.ceil(v.length*p)-1]??null;
   return {n:v.length,sum:sum(v),median:q(.5),p95:q(.95),max:q(1)};
 }
-function metrics(list,audit){
+export function metrics(list,audit){
   const rows=list.map(t=>t.result),events=rows.flatMap(t=>t.events);
   const diff=rows.map(r=>audit[r.code].arms[list[0].arm]);
   const bill=xs=>Object.fromEntries(Object.keys(events[0].bill).map(k=>[k,sum(xs,t=>t.bill[k])]));

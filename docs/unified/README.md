@@ -21704,3 +21704,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U808a · Découvrir une cause de déplacement et la réemployer](U808-protocole.md). Comparaison de la reconnaissance, de la préparation et de la réutilisation d’une fermeture après diagnostic sur SS03 exposé. 23 bras dans K, sans changer le relais en cours.
 
 **U809a** · [Transmettre un effet à distance](U809-protocole.md). Gel en C de 96 bases sur quatre familles pour éprouver les constructions de U808 hors du diagnostic de SS03. Neuf calculs, deux vues et trois conditions par base. Cinq tests passés. Aucune extension des données natives.
+
+**U807b** · [Relais et responsabilité du projet](U807-resultats.md). 240 parcours A+B, 42 627 gestes. F10 termine les 40 jeux et 270 niveaux en 7 178 gestes. K7 assure 90 crédits contre 68 dans F9. Sur SS04, interaction de huit crédits de responsabilité, aucun gain de résolution. La reprise tardive perd douze niveaux. Onze tests réussis. [Fiches de distillation](distillation/registre.md) actualisées, aucune promotion.
