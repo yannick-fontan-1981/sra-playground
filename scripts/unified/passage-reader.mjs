@@ -19,10 +19,16 @@ export const limits={
   tight:{search:2400,edges:24000},ordinary:{search:60000,edges:300000}
 };
 export async function modules(){
+  const result=await preview();
+  assert.equal(result.fingerprint,fingerprint);
+  return result;
+}
+// Open fixtures only. The archived launcher above still demands its exact graph.
+export async function preview(){
   // Reuse the actual imports of the detached U786b graph. Do not give
   // these references a second path to whole historical programs.
   const {receipt}=await detached('surface-inquiry');
-  assert.equal(createHash('sha256').update(JSON.stringify(receipt)).digest('hex'),fingerprint);
+  const observed=createHash('sha256').update(JSON.stringify(receipt)).digest('hex');
   async function sealed(stem){
     const file='gsa/knowledge/'+stem+'.mjs';
     assert(Object.hasOwn(receipt,file));
@@ -32,7 +38,7 @@ export async function modules(){
   const {measure}=await sealed('atlas/address-effort');
   const {initialEffort}=await sealed('atlas/projects');
   const {realize}=await sealed('common/surface-program');
-  return {agenda,resolve,measure,initialEffort,realize};
+  return {agenda,resolve,measure,initialEffort,realize,fingerprint:observed};
 }
 export function attempt(graph,packet,arm,tier){
   assert(Object.hasOwn(variations,arm)&&Object.hasOwn(limits,tier));

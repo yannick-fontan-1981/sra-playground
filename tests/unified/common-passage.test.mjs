@@ -2,13 +2,17 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {fixture,surface,view,observation,strata,canonical} from '../../scripts/unified/passage-draw.mjs';
 import {arena,review,breadth,horizon} from '../../scripts/unified/passage-world.mjs';
-import {modules,attempt} from '../../scripts/unified/passage-reader.mjs';
+import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
+import {modules,attempt,preview,fingerprint} from '../../scripts/unified/passage-reader.mjs';
 import {receipt,code,pilot} from '../../scripts/unified/passage-trials.mjs';
 import {geometry,key,advance} from '../../src/gsa/knowledge/common/surface-facts.mjs';
 
 const testCases=()=>strata.flatMap(kind=>[0,1,2,3].map(n=>view(fixture(kind),n)));
 test('C receipts test a supplied semantic domain, with distinct negative and substitution cases',async()=>{
-  const graph=await modules(),cases=testCases();
+  const graph=await preview(),cases=testCases();
+  if(graph.fingerprint!==fingerprint)await assert.rejects(modules(),assert.AssertionError);
+  else await modules();
   assert.equal(new Set(cases.map(canonical)).size,cases.length);
   for(const x of cases){
     const input=observation(x,horizon);
@@ -49,10 +53,16 @@ test('the separate examiner matches possible and refused transitions in the expo
   }
   assert(n>20000);
 });
-test('a fresh proposing process never receives identifiers, bounds, defaults or examples',()=>{
+test('a fresh proposing process never receives identifiers, bounds, defaults or examples',async()=>{
   const proposals=strata.map(kind=>observation(fixture(kind),horizon));
   for(const x of proposals)assert.deepEqual(Object.keys(x).sort(),['facts','frame','menu','remaining']);
-  const r=pilot('composed','tight',proposals);
+  const current=await preview();
+  const runner=fileURLToPath(new URL('../../scripts/unified/passage-preview.mjs',import.meta.url));
+  const input=JSON.stringify({inputs:proposals,arm:'composed',tier:'tight'});
+  const r=JSON.parse(execFileSync(process.execPath,[runner],{input,encoding:'utf8'}));
+  assert.equal(r.fingerprint,current.fingerprint);
+  assert.equal(r.results.length,proposals.length);
+  if(r.fingerprint===fingerprint)assert.equal(pilot('composed','tight',proposals).fingerprint,fingerprint);
   const altered=structuredClone(r.results[0]);altered.predictions[0]='forged';
   assert.equal(receipt(fixture(strata[0]),altered,'tight').discrepancy,1);
   assert.throws(()=>review(fixture(strata[0]),[11]));

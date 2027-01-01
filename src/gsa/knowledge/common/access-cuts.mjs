@@ -2,6 +2,7 @@
 // a changed hazard or a newly observed passage can defeat the premise.
 // Keeping a condition true is a means. Only the projected global
 // arrangement authorizes an end, even after several local successes.
+import {approaches} from './approach-supply.mjs';
 import {closed} from '../../factors/processes.mjs';
 import {explore,meter} from './surface-search.mjs';
 import {ranker,reaches} from './motion-bounds.mjs';
@@ -101,11 +102,25 @@ export function maintain(g,x,need,ctx,ledger,settings){
     // a second search. It may require restoration further down the path.
     const backup=settings.interim&&!settings.temporary?
       {accept:z=>required.every(o=>!closed(z,o.gate))}:undefined;
-    const stable=explore(g,now,actorLaws,{...ctx,remaining:ctx.remaining-legs.length},part,
+    let stable=explore(g,now,actorLaws,{...ctx,remaining:ctx.remaining-legs.length},part,
       settings,()=>0,improved,settings.mixActors?undefined:'single',backup);
+    debit(ledger,part,note);
+    if(settings.supplyAccess&&!stable&&(!backup?.first||settings.refuseInterim)&&
+      cost.budget.walks>=2&&cost.available>=7&&part.stats.cut){
+      const attempt=meter(cost,true),proof={};
+      const rank=approaches(g,now,wanted,attempt,settings,proof);
+      if(rank&&attempt.open()){
+        stable=explore(g,now,actorLaws,{...ctx,remaining:ctx.remaining-legs.length},attempt,
+          settings,rank,improved,settings.mixActors?undefined:'single');
+      }
+      if(proof.binding){
+        debit(ledger,attempt,proof);
+        proof.found=!!stable;
+        note.approach=proof;
+      }
+    }
     const t=stable??(!settings.refuseInterim&&backup?.first);
     if(backup?.first)note.provisional={length:backup.first.legs.length,used:!!t&&!stable};
-    debit(ledger,part,note);
     stages.push(note);
     if(!t)return;
     const gained=stable?wanted.filter(o=>held(t.state,o)):wanted;
