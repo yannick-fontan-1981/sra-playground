@@ -2,6 +2,7 @@
 // unknown relation. A display can acknowledge the position, acknowledge
 // the resource elsewhere, or have no such resource left. A silence is
 // not a negative reading.
+import {enumerateAllocations} from './finite-allocations.mjs';
 import {prepareContrast} from './prepared-contrast.mjs';
 
 const count=(m,v)=>(m.get(v)??0);
@@ -130,31 +131,9 @@ export function allocation({symbols,width,renewable,evidence},cost,g,options={},
   if(!b)return none('opposed-reports');
   const limits=symbols.map(v=>[v,count(b.least,v),count(b.most,v)]);
   const fields=b.fields.toSorted((x,y)=>x.permitted.length-y.permitted.length);
-  const used=new Map(),state=Array(width),possible=[];
   const left=new Set(evidence.map(t=>key(t.proposal)));
-  let incomplete=false;
-  const expand=i=>{
-    if(!step(2+symbols.length)){incomplete=true;return}
-    const deficit=symbols.reduce((n,v)=>n+Math.max(0,count(b.least,v)-count(used,v)),0);
-    if(deficit>width-i)return;
-    if(i===width){
-      if(!room(width*(1+evidence.length)))return void(incomplete=true);
-      if(left.has(key(state)))return;
-      if(possible.length===256)return void(incomplete=true);
-      possible.push(state.slice());
-      return;
-    }
-    const field=fields[i];
-    if(!room(3*field.permitted.length))return void(incomplete=true);
-    for(const v of field.permitted)if(count(used,v)<count(b.most,v)){
-      state[field.i]=v;
-      add(used,v);
-      expand(i+1);
-      add(used,v,-1);
-      if(incomplete)return;
-    }
-  };
-  expand(0);
+  const {possible,incomplete}=enumerateAllocations({fields,least:b.least,most:b.most,step,room,
+    retain:state=>room(width*(1+evidence.length))?!left.has(key(state)):undefined});
   stats.worlds=possible.length;
   if(incomplete)return none('incomplete-search');
   if(!possible.length)return none('no-compatible-assignment');

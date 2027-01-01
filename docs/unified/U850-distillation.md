@@ -97,3 +97,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 - [U868b — 21/40 et 153/270 pour K instruit](U868-resultats.md), [fiche MIND](distillation/MIND.md). Six crédits de développement ajoutés, les 39 autres trajectoires restent identiques. 25 272 gestes rejoués. Une expérience préparée et une seconde lecture regroupée suffisent chacune sous conditions. H absent des décisions, pas de gain aveugle.
 
 - [U869a — Mesurer la disponibilité d’une réponse](U869-reception.md), [fiche DICO](distillation/DICO.md). 212 gestes de cinq départs autorisés vérifiés. Au moins six erreurs sur 29 si l’on se fie à la seule différence stable exacte, au menu et à la commande dans DICO. Sur THER les 44 sites annoncés hors crédit changent. Prochain test du parent de quantité. Aucun changement du pilote.
+
+- [U870a — Portée des interventions et quantités partagées](U870-protocole.md). Même répartiteur pour demandes unitaires et contributions multiples. Cours de 24 hypothèses, contrôle de la direction inversée et de la sélection d’un premier test. Gel de développement A+B, 26 tests techniques passés.

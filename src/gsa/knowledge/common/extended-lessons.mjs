@@ -2,6 +2,20 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  projection:{
+    need:'satisfy-shared-totals',roles:['site','quantity','alternative','contribution'],
+    indices:{clues:['crossed-tallies','shared-contribution'],against:'inconsistent-totals'},
+    choices:['joint'],
+    prediction:{predict:'conserved-totals',rival:'independent-measures'},
+    exceptions:['contradiction','ambiguous-count'],parent:'completeness'
+  },
+  extent:{
+    need:'test-propagation-along-a-series',roles:['origin','intervention','domain','extent'],
+    indices:{clues:['ordered-sites','one-origin'],against:'multiple-origins'},
+    choices:['rooted'],
+    prediction:{predict:'contiguous-change',rival:'point-only'},
+    exceptions:['lost-membership','unexpected-influence'],parent:'conditional-influence'
+  },
   allocation:{
     need:'account-for-partial-conformity',roles:['claim','position','resource','witness'],
     indices:{clues:['separate-readout','common-slots'],against:'unlocalized-result'},
