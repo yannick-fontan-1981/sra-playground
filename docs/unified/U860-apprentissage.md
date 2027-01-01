@@ -19,3 +19,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 4. En parallèle, préserver la classification en cours et qualifier les conversions HK. G suscite les expériences, M compose et débite les calculs, R éprouve leurs conditions de validité. Sur A+B les mémoires restent limitées à la partie. C est isolé. Aucun accès aux confirmations, à D ou à une mémoire de jury. H, F12, U447z et le défaut restent intacts.
 
 ## Journal de preuves
+
+- [U860b — Capital vérifié sur les deux gels](U860-capital.md) · [Données recalculables](evidence/U860b-capital.json.gz). Les 422 liaisons abouties parmi 462 demandes locales suivent six graphes à producteur unique par étape. 373 projets retenus. Le retrait global restitue les 40 parcours de K vide. Effet propre des propositions et rétention autonome à éprouver séparément. L’enrichissement relationnel part des possibilités de composition, y compris pour les 882 formes sans emploi observé.
