@@ -21742,3 +21742,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U817** · [Premier contrôle C par les pixels](U817-diagnostic.md). 12 problèmes construits et exposés, 10 solubles. K10 en réussit 8 comme le spécialiste et le direct, contre un si la composition est retirée. La première absence d'effet retire toute la relation, même quand une solution existe. Cinq tests, aucun changement de politique.
 
 **U818** · [Réviser la portée du refus](U818-retour.md). Sur 13 constructions exposées dont 11 solubles, huit succès du contrôle et onze avec l'estimation locale du délai. Même score avec un nouvel essai systématique, deux gestes supplémentaires sur les deux vues. Coût sur contrôle inerte. 51 tests, activation expérimentale en C uniquement.
+
+**U819a** · [Gel du contrôle de composition et des délais en C](U819-protocole.md). 32 tirages, chacun sous six lois et deux vues, plus quatre contrôles de concurrence. 11 conditions dont le spécialiste, la répétition simple et le direct. 14 tests avant tirage, aucune source native.
