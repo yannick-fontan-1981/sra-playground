@@ -56,3 +56,7 @@ L’obstacle apparaît lorsque la première observation du niveau 6 laisse 52 po
 | Inversion, rétention | Tester un témoin devenu obsolète, une information masquée et une reprise hors source, en C isolé |
 
 **N3 V1 sous liaison fournie.** La préparation est utilisée et le chemin causal est observable. La comparaison au regroupement seul empêche d’attribuer la sixième réussite à la qualité de la sélection conjointe. La priorité suivante est de déterminer avant intervention quelle information le support peut réellement produire et quand il faut interrompre une composition.
+
+## Calcul partagé après U870
+
+Le même [répartiteur](../../../src/gsa/knowledge/common/finite-allocations.mjs) traite les quantités d’un symbole et les contributions multiples de [THER](THER.md). Les 92 gestes et les ensembles compatibles vérifiés par l’examinateur sont conservés. La comparaison [U870b](../U870-resultats.md) porte sur une factorisation réalisée par le développeur et deux instanciations locales. La règle n’a pas été extraite ni transmise par une mémoire autonome.

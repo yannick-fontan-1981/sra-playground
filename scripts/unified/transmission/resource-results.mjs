@@ -88,7 +88,7 @@ function census(symbols,free,n){
   for(let i=0;i<n;i++)words=words.flatMap(a=>symbols.filter(v=>free||!a.includes(v)).map(v=>[...a,v]));
   return words;
 }
-function auditResources(a){
+export function auditResources(a){
   assert.equal(a.hash,'093d40a3adcb2ede8d796958d83eb73788e8a02af4bbeae226aa9d09498ec06c');
   assert.deepEqual(a.cost,[8,12,15,15,18,24]);
   assert.deepEqual(a.proof.reached,[8,20,35,50,68,92]);
@@ -194,7 +194,7 @@ function targeted({groups}){
   assert.notEqual(r('pooled').hash,a.hash);
   assert(!r('pooled').events.some(t=>t.proof.acquisition?.search?.coupled));
 }
-function general({groups}){
+export function general({groups}){
   auditResources(by(groups,'active','MIND'));
   auditSurface(by(groups,'active','HOLE'));
   auditLocal(by(groups,'active','CATL'));

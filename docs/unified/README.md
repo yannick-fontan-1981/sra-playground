@@ -21946,3 +21946,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U869a — Mesurer la disponibilité d’une réponse](U869-reception.md), [fiche DICO](distillation/DICO.md). 212 gestes de cinq départs autorisés vérifiés. Au moins six erreurs sur 29 si l’on se fie à la seule différence stable exacte, au menu et à la commande dans DICO. Sur THER les 44 sites annoncés hors crédit changent. Prochain test du parent de quantité. Aucun changement du pilote.
 
 - [U870a — Portée des interventions et quantités partagées](U870-protocole.md). Même répartiteur pour demandes unitaires et contributions multiples. Cours de 24 hypothèses, contrôle de la direction inversée et de la sélection d’un premier test. Gel de développement A+B, 26 tests techniques passés.
+
+- [U870b — 22/40 et 159/270 pour K instruit](U870-resultats.md) · [Fiche THER](distillation/THER.md). Six crédits ajoutés, 39 autres parcours identiques. Le calcul partagé résiste à l’inversion de l’orientation initiale. Sept sondes contre dix à gestes constants. 23 785 gestes rejoués. Développement exposé uniquement.
