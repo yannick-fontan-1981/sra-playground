@@ -47,3 +47,7 @@ La simple présence d'un occupant sur le lieu contrôlé ne suffit pas à décle
 ## U766b · Réparer la composition à budget constant
 
 [Comparaison avec retraits](../U766-suite-commune.md). Le calcul commun vérifie si une même suite permet de satisfaire les obligations des différentes interprétations. Dans le cas contraire, il préserve le coût du choix conditionnel. Sur les 72 bases de U765 désormais examinées, 256/256 couples réalisables sous les deux apparences, contre 250. L'activation systématique sur les placements n'apporte rien et la protection du budget est nécessaire aux réserves. L'écart à la suite individuelle est de sept couples. Aucune mémoire durable introduite. À confirmer sur d'autres structures indépendantes de la mise au point.
+
+## U767b · Transfert partiel et coût de l'hypothèse d'identité
+
+[Nouvelle série C gelée](../U767-contre-epreuve.md). Les deux présentations réussissent ensemble sur 211 couples de lois contre 198 pour le parent antérieur, sur 228 compatibles avec les seules observations. Les treize gains sont limités à deux structures et la suite commune suffit à les retrouver. La possibilité d'un titulaire irremplaçable sauve une exécution et en coûte huit par dépassement du budget avant d'agir. Ne pas supprimer cette hypothèse. Il reste à vérifier si le modèle sait réduire le calcul en partageant les parties identiques des futurs possibles. Le parent est fourni et le résultat vaut sur un nouveau tirage de ce langage synthétique. Il ne démontre ni l'acquisition de la règle depuis DIM6 ni un gain natif indépendant.

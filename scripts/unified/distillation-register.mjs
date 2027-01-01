@@ -14,7 +14,7 @@ export const versions=[
 ];
 const particular={
   DIM6:{up:'Portée restreinte sur la source',down:'Confirmée sur source et C, calcul fourni',
-    method:'Distinguer fonction et titulaire',next:'Vérifier sur des structures inédites',page:'DIM6.md'}
+    method:'Distinguer fonction et titulaire',next:'Réduire le coût des choix concurrents',page:'DIM6.md'}
 };
 function readVersion([mode,tag,arm]){
   const batch=read('docs/unified/evidence/'+tag+'.json.gz');
