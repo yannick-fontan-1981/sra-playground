@@ -15,26 +15,31 @@ import {steering,accept} from '../../src/gsa/knowledge/common/steering.mjs';
 export const arms=['single','near','independent','joint','guarded','late'];
 export const settings={arms,prefix:'U806b',clock:'restart',policy:plan.model,
   pledge:'no-transfer',authority:'one-initial-assessment-then-latch-on-first-decline'};
-let archive;
-export async function execute(arm,code){
-  assert(arms.includes(arm));
-  return rescue(code,{
-    acquire:snapshot,
-    enter:project=>accept(steering(project),arm),
-    module:async()=>{
-      const {createCommon,receipt}=await detached('surface-inquiry');
-      return {receipt,createCommon:()=>createCommon(plan.model)};
-    },
-    resume:(...args)=>delegated(...args,false),
-    reference(key){
-      // Only the post-replay examiner may see the original trajectory.
-      archive??=read(earlier).items.filter(t=>t.arm==='model');
-      const item=archive.find(t=>t.origin.code===key);
-      assert.equal(item.seal,digest(item.result));
-      return item.result;
-    }
-  });
+// The caller fixes the isolated version before any opening. The
+// reference remains closed until the post-replay checks in rescue.
+export function steeringTrial(menu,policy,archivePath){
+  let archive;
+  return async function execute(arm,code){
+    assert(menu.includes(arm));
+    return rescue(code,{
+      acquire:snapshot,
+      enter:project=>accept(steering(project),arm),
+      module:async()=>{
+        const {createCommon,receipt}=await detached('surface-inquiry');
+        return {receipt,createCommon:()=>createCommon(policy)};
+      },
+      resume:(...args)=>delegated(...args,false),
+      reference(key){
+        // Only the post-replay examiner may see the original trajectory.
+        archive??=read(archivePath).items.filter(t=>t.arm==='model');
+        const item=archive.find(t=>t.origin.code===key);
+        assert.equal(item.seal,digest(item.result));
+        return item.result;
+      }
+    });
+  };
 }
+export const execute=steeringTrial(arms,plan.model,earlier);
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   assert.deepEqual(process.argv[3].split(','),arms);
   await runAdmissions(import.meta.url,arms,execute,settings);
