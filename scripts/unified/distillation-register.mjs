@@ -13,6 +13,18 @@ export const versions=[
   ['K2','U764b-native','model']
 ];
 const particular={
+  AMZE:{up:'Restriction confirmée sur source',down:'Reconstruction et contraste avec ZIPP',
+    method:'Arrivée et effet du départ',next:'Retarder la disparition de la trace',page:'AMZE.md'},
+  CAVA:{up:'Portée locale et retour sous hypothèse',down:'Source et C avec perte en sens unique',
+    method:'Préconditions et liaison occultée',next:'Distinguer retour et contournement',page:'CAVA.md'},
+  DNOI:{up:'Répétition et induction confirmées',down:'Source et réemploi sur deux tâches exposées',
+    method:'Induire par classes de position',next:'Varier la classe et le bruit',page:'DNOI.md'},
+  SB26:{up:'Affectation et validation confirmées',down:'Source et placement C, test natif superflu',
+    method:'Suite sous plusieurs lectures',next:'Isoler le coût du test tardif',page:'SB26.md'},
+  SYME:{up:'Composition confirmée dès le niveau 4',down:'Source et réemploi du mode sur cas exposés',
+    method:'Composer les symétries',next:'Retirer un seul générateur nécessaire',page:'SYME.md'},
+  ZIPP:{up:'Préserver la couverture dès le départ',down:'Source et abstention utile sur AMZE',
+    method:'Prévenir une impasse',next:'Contrôler la durée du marquage',page:'ZIPP.md'},
   DIM6:{up:'Portée restreinte sur la source',down:'Confirmée sur source et C, calcul fourni',
     method:'Distinguer fonction et titulaire',next:'Réduire le coût des choix concurrents',page:'DIM6.md'}
 };
@@ -64,8 +76,9 @@ export function rows(){
       const uses=solo||proof;
       entries.push({code,mode,tag,levels,agency,cost:t.steps.length,success:true,
         trajectory:sameAs<i?versions[sameAs][0]:null,
-        up:current.up,down:uses?current.down:pending,
-        method:current.method,next:current.next,page:current.page});
+        up:uses?current.up:pending,down:uses?current.down:pending,
+        method:card&&!uses?'Attribution à isoler':current.method,
+        next:card&&!uses?'Isoler le mécanisme de '+mode:current.next,page:current.page});
     }
   }
   return entries;
@@ -77,6 +90,7 @@ export function render(records){
     'Les '+new Set(records.map(t=>t.code)).size+' jeux ouverts terminés apparaissent une fois par version de référence victorieuse. H désigne le pilote intact, R la coexistence, K la reconstruction isolée et F le relais. K2 reprend seulement les différences et la contre-épreuve de durée sur DIM6. Une même trajectoire peut avoir plusieurs auteurs. Le nombre de lignes ne mesure ni des jeux nouveaux ni la couverture des gestes HID. Les résultats du jury restent entièrement agrégés.','',
     'Preuves des versions relevées dans cette édition, '+ref+'. Une fiche liée détaille les hypothèses, les retraits, les coûts et les autres versions significatives. « Absence de preuve » concerne la vérification dans ce sens pour ce registre. Les essais historiques restent acquis.','',
     'Pour clore toute réussite, documenter la montée et la descente séparément, même quand une preuve manque. Conserver le spécialiste et comparer au parent antérieur, à un retrait et à un calcul simple. Un gain sur la source ne suffit pas à établir un transfert.','',
+    '[Retraits U768](../U768-distillation.md) · [Journal des 777 gestes](gestes.md). La reconstruction reproduit U764b. Les fiches K ne sont attribuées au relais que pour des gestes tous émis par K et identiques. Elles ne qualifient jamais H ou R par simple égalité de parcours.','',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];
   for(const t of records){

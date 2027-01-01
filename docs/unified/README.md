@@ -21430,3 +21430,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U768a · Retrouver ce qui rend chaque reconstruction possible
 
 [Contrôles de distillation](../../scripts/unified/distillation-trials.mjs). Sur les seuls 40 départs autorisés, comparer K à U764b, au direct, aux calculs simples et à des retraits de conditions, de buts et de transformations de la perception. Le constat sur les correspondances est extrait à la lecture, soustrait avant la composition et accessible uniquement dans le compte rendu de l'examinateur. Exiger que son retrait restitue même les décisions et les prévisions intermédiaires. L'analyse porte sur les sept réussites de K, incluant la [fiche DIM6](distillation/DIM6.md) déjà ouverte. Aucun changement de H, de U447z ni des droits.
+
+### U768b · Sept fiches de reconstruction et une opération décisive dans trois jeux
+
+[Retraits et bilan](U768-distillation.md) · [Journal](distillation/gestes.md) · [Registre](distillation/registre.md). 880 parcours A+B, 15 320 gestes vérifiés. K à 7/40 et 46/270, 777 gestes dont 726 prévisions principales confirmées, cinq démenties et 46 crédits sans lecture intermédiaire. Supprimer le mode empêche de commencer DNOI et SYME et de reprendre DIM6 au geste 260. Retirer le classement coûte six niveaux de ZIPP et cinq de CAVA. Le premier projet suffit sur SB26, en un geste de moins. Le direct retrouve tous les choix. Sept fiches K, aucune attribution automatique à H ou R, aucune acquisition spontanée établie. U447z et jury intacts.

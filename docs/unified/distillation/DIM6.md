@@ -51,3 +51,42 @@ La simple présence d'un occupant sur le lieu contrôlé ne suffit pas à décle
 ## U767b · Transfert partiel et coût de l'hypothèse d'identité
 
 [Nouvelle série C gelée](../U767-contre-epreuve.md). Les deux présentations réussissent ensemble sur 211 couples de lois contre 198 pour le parent antérieur, sur 228 compatibles avec les seules observations. Les treize gains sont limités à deux structures et la suite commune suffit à les retrouver. La possibilité d'un titulaire irremplaçable sauve une exécution et en coûte huit par dépassement du budget avant d'agir. Ne pas supprimer cette hypothèse. Il reste à vérifier si le modèle sait réduire le calcul en partageant les parties identiques des futurs possibles. Le parent est fourni et le résultat vaut sur un nouveau tirage de ce langage synthétique. Il ne démontre ni l'acquisition de la règle depuis DIM6 ni un gain natif indépendant.
+
+## U768b · Une même induction pour deux familles de signes et un sol caché
+
+[Bilan U768](../U768-distillation.md) · [Gestes et retours](gestes.md#dim6) · [Résultats](../evidence/U768b-native.json.gz) · [Registre](registre.md)
+
+**Vers le parent.** Dans [DNOI](DNOI.md) et [SYME](SYME.md), le mode porte sur des groupes de sites associés par une transformation. Le [lecteur de mobilité](../../../src/gsa/knowledge/common/mobile.mjs) applique le même calcul aux témoins voisins d'un site dont le sol est masqué par une destination. Il faut un voisin dominant et un lien avec les supports indiqués par la légende. Le seuil ne suffit pas à imposer la conclusion. Le maintien sur place après tentative est une observation distincte.
+
+**Vers le descendant.** Avant le geste 259, les deux voisins disponibles indiquent la même couche, 4. L'hypothèse est enregistrée dans l'issue stationnaire avant le refus au site 62. Après retour, la révision autorise un nouveau choix en (59, 53) au geste 260. Retirer le mode préserve les 259 commandes, laisse le modèle sans cette hypothèse et arrête l'exécution. Avant le geste 289, les valeurs 1, 3, 3 suggèrent la couche 3 sous le site 30. Cette seconde révision ne peut pas être isolée par le même retrait depuis l'ouverture.
+
+**Limite.** Réutilisation effective d'une opération dans trois tâches exposées. L'appel au bon groupe de témoins demeure programmé dans chacun des deux lecteurs. Il reste à faire retrouver ce groupe par le modèle à partir du manque observé. Aucune mémoire de la solution d'une tâche n'est injectée dans l'autre.
+
+### Sur chaque niveau
+
+Le premier projet peut être révisé. « Choix » compte les gestes avec plusieurs offres comparées. Les démentis concernent uniquement la projection du projet retenu. Le dernier retour est un crédit, sans image de contrôle.
+
+| Niveau | Début | Horizon initial | Gestes | Choix | Démentis | Max. branches | Arêtes et contrôles |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 46 | 46 | 0 | 0 | 16 | 104940 |
+| 2 | 47 | 20 | 20 | 0 | 0 | 25 | 38778 |
+| 3 | 67 | 23 | 23 | 0 | 0 | 12 | 44852 |
+| 4 | 90 | 46 | 46 | 0 | 0 | 22 | 95221 |
+| 5 | 136 | 34 | 34 | 0 | 0 | 21 | 87375 |
+| 6 | 170 | 42 | 42 | 0 | 0 | 21 | 96785 |
+| 7 | 212 | 35 | 35 | 0 | 0 | 23 | 145059 |
+| 8 | 247 | 36 | 48 | 0 | 2 | 23 | 154392 |
+
+### Premier geste différent
+
+Les comparaisons partent du premier niveau. Les témoins H et R restent des auteurs distincts. Un tiret indique un parcours identique. Les commandes préalables et leurs retours correspondent avant la première divergence.
+
+| Condition | Niveaux | Gestes | Rang | K | Témoin |
+|---|---:|---:|---:|---|---|
+| Sans induction du mode | 7 | 259 | 260 | (59, 53) | arrêt |
+| K | 8 | 294 | — | — | — |
+| Direct | 8 | 294 | — | — | — |
+| Premier projet vérifié | 8 | 294 | — | — | — |
+| Sans autorité de classement | 8 | 294 | — | — | — |
+| Pilote intact H | 8 | 279 | 32 | A4 | A1 |
+| Coexistence R | 8 | 277 | 69 | A4 | A2 |
