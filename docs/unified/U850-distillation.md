@@ -41,3 +41,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 [Première décision instruite](U853-resultats.md) · [270 niveaux](evidence/U853b-levels.json.gz) · [Fiche CATR](distillation/CATR.md). 16 jeux et 125 niveaux contre 15 et 119. Six niveaux en 33 gestes sans professeur. Aucun niveau perdu. Les deux familles de propositions se complètent sur la source. Le transfert éloigné et l’acquisition automatique restent ouverts. Les principes de modification d’attribut n’ont pas encore de consommateur dans ce gel.
 
 - [U854b — Retour sous condition et maintien](U854-resultats.md). En 23 148 gestes nativement vérifiés, K instruit atteint 16 jeux et 126 niveaux contre 15 et 119, aucune perte. Une nouvelle complémentarité de +1 sur LS20 L2 par rapport à U853. Aucune preuve hors développement.
+
+- [U855b — Substitution et mouvement secondaire](U855-resultats.md). Cours explicite, 26 089 gestes rejoués. K instruit 16/40 et 129/270 contre 15/40 et 119/270, sans perte. LS20 5/7 et trois nouvelles fiches. Premier écart puis deux niveaux supplémentaires après U854b. Aucun gain indépendant.
