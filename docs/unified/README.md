@@ -21352,3 +21352,7 @@ La vérification du format de sélection refuse les majuscules avant tout dépar
 ### U759b · CAVA terminé par K sans secours
 
 [560 parcours de développement, 6 309 commandes](U759-portee.md). K seul atteint 6/40 et 38/270 en 483 gestes. CAVA 4 → 6, les 39 autres trajectoires inchangées. Même préfixe de 54 gestes avant la correction de portée, mêmes treize gestes du dernier niveau avant la poursuite sous occultation. Le modèle prévoit puis vérifie le retour. Interaction +1 en niveaux successifs. Le témoin sans propagation des pertes obtient les mêmes trajectoires, ainsi que le direct. Aucune nouvelle victoire indépendante. Contrôler le relais et les risques d'un retour non établi.
+
+### U760a · Protéger une suite conditionnelle
+
+[Étude](../../scripts/unified/reversible-study.mjs) de développement sur U758 déjà exposé et [essai K A+B](../../scripts/unified/contingency-trials.mjs). Un projet qui exige un retour conjecturé conserve une prémisse en suspens. Si toutes les solutions trouvées pour une obligation l'exigent, rechercher à budget constant un chemin qui évite la commande incertaine. Comparer par le critère utilisé pour la suite d'un placement. Dans le cas exposé 194, la question porte au quatrième geste sur quatre suites en cinq gestes et une suite en sept. Le premier geste peut rester identique malgré un changement de projet. Croiser la recherche et le critère, conserver les chiffres du témoin qui ne suppose jamais le retour, le direct et le premier projet. Pas de sélection sur un cas réservé.

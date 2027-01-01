@@ -47,6 +47,12 @@ const ops={
       named:proof.eligible,possible:proof.candidates.length,choice:proof.decision.chosen??null,
       multi:new Set(proof.candidates.map(t=>sha(t.first))).size>1,
       ...remote&&{remote},...project?.positions&&{travel:{routes:project.redirects,commands:project.legs,landings:project.positions}},
+      ...proof.decision.rows.some(t=>t.requires)&&project?.positions&&{uncertain:{
+        bounds:proof.decision.rows.map(t=>({index:t.index,first:proof.candidates[t.index].first,
+          conditions:t.requires?.[0]?.conditions??[],length:t.length})),
+        reasons:proof.decision.rejected.map(t=>[t.index,t.reason]),
+        chosen:project.depends??[]}},
+      ...proof.attempts.some(t=>t.bypass)&&{bypass:proof.attempts.filter(t=>t.bypass).map(t=>t.bypass)},
       forecast:sha(proof.forecasts),view:sha(observation),prior:sha(clean(proof))};
     ready=false;
     if(!choice){

@@ -189,7 +189,18 @@ function joint(x,end,members,remaining,cost,stats){
   return [...found.values()];
 }
 
-export function materialize(requests,remaining,cost,memo,previous){
+// A shorter route whose continuation requires an unmeasured effect
+// is only conditionally available. Look for another witness of the
+// SAME obligation, keeping all physical exclusions and actual costs.
+export function pendingLandings(x,legs){
+  if(!x.redirects)return [];
+  return x.redirects.flatMap(([address,to,seen])=>{
+    if(seen)return [];
+    const i=legs.indexOf(address);
+    return i<0?[]:[{address,to,in:i+1,condition:'unverified-landing'}];
+  });
+}
+export function materialize(requests,remaining,cost,memo,previous,contingencies){
   const out=[],attempts=[];
   for(const {law,relation:x,id}of requests){
     const end=law.end??law.missing[0];
@@ -203,6 +214,23 @@ export function materialize(requests,remaining,cost,memo,previous){
     }else if(law.once)paths=spanning(x,end,remaining,cost,stats);
     else if(law.contacts||x.access||x.redirects)paths=joint(x,end,law.contacts??[],remaining,cost,stats);
     else paths=approach(x,end,remaining,cost,memo,stats);
+    if(contingencies?.bypass&&!law.once&&paths.length&&x.redirects?.some(t=>!t[2])){
+      const effort=paths.reduce((n,legs)=>n+legs.length,0)*x.redirects.length;
+      if(!cost.assess(0,effort))stats.cut='unmeasured-check';
+      else if(paths.every(legs=>pendingLandings(x,legs).length)){
+        const exclude=new Set(x.redirects.filter(t=>!t[2]).map(t=>t[0]));
+        const keep=v=>!exclude.has(v);
+        // Do not delete a suspect effect and pretend an ordinary arrival
+        // there is guaranteed. Exclude its address throughout this trial.
+        if(!cost.assess(0,size(x)+x.open.length))stats.cut='bypass-check';
+        else{
+          const secure={...x,open:x.open.filter(keep),links:x.links.map(a=>a.filter(keep))};
+          const alternatives=secure.open.length?joint(secure,end,law.contacts??[],remaining,cost,stats):[];
+          stats.bypass={avoided:[...exclude],found:alternatives.length};
+          paths=paths.concat(alternatives);
+        }
+      }
+    }
     stats.possible=paths.length;
     for(const legs of paths){
       if(!validPath(x,legs,law,remaining))throw Error('Invalid composition');

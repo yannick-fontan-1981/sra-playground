@@ -2,7 +2,7 @@
 // Outcomes are admissible configurations. Every existing state, issued
 // command and projected prefix is checked again under the *same* reading.
 import {canonical} from './knowledge.mjs';
-import {materialize,validPath,accessWitness,arrivals} from './paths.mjs';
+import {pendingLandings,materialize,validPath,accessWitness,arrivals} from './paths.mjs';
 
 const touch=p=>({d:6,p});
 const difference=(a,b)=>a.filter(t=>!b.includes(t));
@@ -16,7 +16,7 @@ const unique=a=>[...new Set(a)];
 function occupy(rs,context){
   const {cost,memo,remaining,previous}=context;
   const x=rs[0].relation;
-  const {paths,attempts}=materialize(rs,remaining,cost,memo,previous?.legs);
+  const {paths,attempts}=materialize(rs,remaining,cost,memo,previous?.legs,context.contingencies);
   const offers=[];
   for(const legs of paths){
     if(!cost.assess(1,rs.length*legs.length))return {offers,attempts,cut:'path-validation'};
@@ -33,8 +33,13 @@ function occupy(rs,context){
     });
     const risk=x.visited.includes(positions[0]);
     const access=accessWitness(x,legs);
+    let depends;
+    if(context.contingencies?.protect&&x.redirects?.some(t=>!t[2])){
+      if(!cost.assess(0,x.redirects.length*legs.length))return {offers,attempts,cut:'landing-validation'};
+      depends=pendingLandings(x,legs);
+    }
     if(access?.changes.length)info.push({test:'altered-availability',in:access.changes[0].in});
-    offers.push({scope,...access&&{access},steps:legs.map(i=>touch(x.places[i])),legs,
+    offers.push({scope,...depends?.length&&{depends},...access&&{access},steps:legs.map(i=>touch(x.places[i])),legs,
       ...x.redirects&&{positions,redirects:x.redirects},...x.covered!=null&&{covered:x.covered},
       done:positions.map(number),earliest:1,info,exposure:Number(risk),
       revalidated:!!previous?.legs&&canonical(previous.legs)===canonical(legs),

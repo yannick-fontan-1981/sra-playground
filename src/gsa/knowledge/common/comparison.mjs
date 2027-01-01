@@ -104,6 +104,14 @@ function evaluate(p,requests,plan,policy){
   const switches=Number(p.sideEffects.includes('revisit'));
   const gains=[-lost.filter(t=>t.law.protect).length,-lost.length,Number(favoured),span,
     valuation,Number(keep),-interruption-switches,-shape(p),-p.exposure];
+  // The same criterion as for an allocation whose later readings
+  // have not been proved feasible. Preserve the alternatives and
+  // allow a conditional project when no safer witness is available.
+  if(p.depends?.length){
+    gains.push(-p.depends.length);
+    return {live,risk,sense,ambiguous,gains,span,keep,interruption,
+      requires:p.scope.map(id=>({id,conditions:p.depends}))};
+  }
   const unresolved=p.evidence?.tree.pending;
   if(unresolved){
     gains.push(-unresolved.length);
