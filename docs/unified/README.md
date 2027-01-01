@@ -21686,3 +21686,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U801 · Révision après refus](U801-revision.md) réexamine les situations C de U800. Réutiliser une autre restriction compatible avec le refus gagne quatre inversions, de 54 à 58 sur 128. Une suspension simple en gagne deux. Aucun changement sur les bases à convention stable. Trois autres reprises seraient possibles après le même premier essai.
 
 [U802 · Réparer en place ou recommencer](U802-reprises.md). Sur C exposé, deux reprises locales et une enquête malgré un refus prévu portent le score des inversions de 58 à 61 sur 128. Maximum accessible après ces premiers essais. 378/640 sur les bases régulières avec 31 gestes supplémentaires. Validations par retrait au premier choix modifié.
+
+[U803 · Prévoir une reprise avant d’agir](U803-anticipation.md) gagne 74 des 128 inversions exposées contre 61, dont 72 déjà obtenues en cherchant un accord immédiat. 110 reprises identiques aux projections, 378 bases régulières gagnées sur 640 avec un surcoût de 286 gestes. Retirer la protection du modèle dominant perd 27 bases régulières.

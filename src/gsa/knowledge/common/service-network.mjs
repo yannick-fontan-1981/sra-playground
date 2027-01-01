@@ -4,6 +4,7 @@ import {observe,describe,residual,predicates} from './service-interval.mjs';
 import {relationKeys,relevant,testWindow} from './temporal-induction.mjs';
 import {reopen,support} from './reopen-condition.mjs';
 import {compareRoutes} from './continuation-options.mjs';
+import {evaluate} from './credible-alternatives.mjs';
 
 const has=(bits,set)=>(bits&set)===set;
 const one=i=>1<<i;
@@ -146,7 +147,7 @@ export function plan(board,horizon,terms,meter,options={},rejected=[]){
         if(!tester(terms,properties,options)||rejected.includes(signature(properties)))continue;
         const ops=route(n,move.id);
         if(options.visit){
-          options.visit({ops,properties,at:n.state});
+          options.visit({ops,properties,at:n.state},options.edge?key(n):undefined);
           continue;
         }
         if(revision){
@@ -174,10 +175,14 @@ export function plan(board,horizon,terms,meter,options={},rejected=[]){
       if(n.depth+1>=last||state===n.state)continue;
       const next={previous:n,state,depth:n.depth+1,op:move.id,span:observe(n.span,holds(board,state))};
       const k=key(next);
-      if(visited.has(k)){merged++;continue}
+      if(visited.has(k)){
+        options.edge?.(key(n),k,move.id);
+        merged++;continue;
+      }
       const size=sizes.get(state)??0;
       if(!meter.book(size+1)){cut=true;continue}
       if(size)splits++;
+      options.edge?.(key(n),k,move.id);
       visited.add(k);sizes.set(state,size+1);
       todo.push(next);
       meter.used.peakQueue=Math.max(meter.used.peakQueue,todo.length-j-1);
@@ -278,6 +283,26 @@ export function undertake(view,store,options={}){
     if(!meter.book(request.cost)){stop='capacity';return}
     meter.used.comparisons+=request.cost;
     const terms=options.fixed??request.terms;
+    if(!restart&&options.preview){
+      if(!options.recourse?.open||options.recourse.reuse===false||options.recourse.simple)
+        throw Error('Continuation rights must agree with the preview');
+      const scan=(visit,edge)=>plan(board,budget,['available'],meter,
+        {visit,edge,representation:'full',direct:options.direct});
+      const preview=evaluate({scan,meter,limit:budget,reset:view.reset&&!options.noRestart,
+        primary:clause(terms),siblings:store.relatives(board.structure).map(clause),encode:signature});
+      const chosen=preview.options?.[options.preview];
+      if(preview.ready&&!chosen)throw Error('Unknown comparison policy');
+      const recommended=chosen?.candidate;
+      const forecast=recommended?{predicted:testWindow(terms,recommended.properties),rivals:[]}:null;
+      proposals.push({terms,learned:request.learned,scope:board.structure,keys:board.keys,
+        budget,restart:false,preview,forecast,inferred:recommended??null,
+        applied:!!recommended,charge:{...meter.used}});
+      if(!recommended){stop=meter.used.limits?'capacity':'no-admissible-continuation';return}
+      route=recommended;
+      offset=0;
+      segment='follow';
+      return;
+    }
     if(restart&&options.recourse){
       const result=seekRecourse({store,options,board,state,span:accumulated,prefix,left,
         receipts,rejected,meter,canReset:view.reset&&!options.noRestart,request});
