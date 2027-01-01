@@ -79,3 +79,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 - [U864a — Du classement à la préparation d’un effet de groupe](U864-protocole.md). HOLE en développement, 6/6 en 77 gestes de mise au point avec trois projections de portée, contre 5/6 au premier retrait d’influence. Vingt hypothèses enseignées au total. Gel des 40 départs et des retraits sur six cas.
 
 - [U864b — Préparer une observation discriminante](U864-resultats.md). K instruit isolé **20/40 et 147/270**, +1 jeu et +6 niveaux sur le gel précédent, 39 suites inchangées. [HOLE](distillation/HOLE.md) 6/6, 77 gestes. Retirer la priorité à mesure payée ou la loi conditionnelle ramène à 5/6. N1 V1, réemploi explicite du classement de CATL. La préparation hors source en N2 et son usage sur les raisonnements de GSA en N3 restent deux épreuves ouvertes. Aucun crédit indépendant.
+
+- [U865a — Expériences discriminantes hors affectation](U865-protocole.md). Une même procédure pour préparer et comparer plusieurs effets. Gel avant épreuve N2 en C et contrôle des 40 suites natives. N3 distinct. HK natif, sources de MIND et DICO vérifiées hors décision sur 146 commandes.

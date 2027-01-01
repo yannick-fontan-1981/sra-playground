@@ -2,6 +2,8 @@
 // that currently carries the same value. A joint effect can save work.
 // Conversely, joining two still incompatible duties can make a later
 // correction impossible. Plan on roles witnessed at the original sites.
+import {prepareContrast} from './prepared-contrast.mjs';
+
 function partition(values,neighbors,joint){
   const sets=[],seen=new Set();
   for(let i=0;i<values.length;i++){
@@ -134,38 +136,31 @@ export function projections({values,targets,neighbors},index,setting,laws,g){
 export function informativePrefix({values,targets,neighbors,active},laws,cost,g){
   if(laws.length<2||!cost.budget.investigations||!cost.budget.probes)return;
   const n=values.length;
-  let best;
-  const candidates=[],edges=neighbors.reduce((s,a)=>s+a.length,0);
+  const edges=neighbors.reduce((s,a)=>s+a.length,0);
   if(!g.spend('inspected',n+edges))return;
-  for(const [i,v]of targets.entries()){
-    if(v===values[i]||!neighbors[i].some(j=>values[j]===v))continue;
-    if(!cost.budget.search||cost.available<7)return;
-    if(!g.spend('links',4*n+2*edges,1))return;
-    cost.budget.search--;
-    const next=assign(values,[i],v);
-    const changed=partition(next,neighbors,true).find(b=>b.includes(i));
-    const effects=new Map();
-    for(const j of changed)if(targets[j]!==v){
-      const desired=targets[j],same=effects.get(desired)??[];
-      same.push(j);effects.set(desired,same);
-    }
-    // Every application with the same required setting in this group
-    // separates the same laws. Compare their sizes without a simulation
-    // for every permutation. The actual projected memberships are checked
-    // separately before any command can act as a test.
-    for(const [setting,parts]of effects){
+  return prepareContrast({
+    starts:targets.entries(),
+    project([i,v]){
+      if(v===values[i]||!neighbors[i].some(j=>values[j]===v))return null;
+      if(!cost.budget.search||cost.available<7)return;
+      if(!g.spend('links',4*n+2*edges,1))return;
+      cost.budget.search--;
+      const next=assign(values,[i],v);
+      const changed=partition(next,neighbors,true).find(b=>b.includes(i));
+      const effects=new Map();
+      for(const j of changed)if(targets[j]!==v){
+        const desired=targets[j],same=effects.get(desired)??[];
+        same.push(j);effects.set(desired,same);
+      }
+      return {i,v,changed,continuations:effects};
+    },
+    // Equivalent targets here give identical effect counts under each
+    // law. The full projected memberships are verified before acting.
+    forecast({i,v,changed},[setting,parts]){
       if(!g.spend('comparisons',laws.length+parts.length+4))return;
       const possibility=laws.map(t=>t==='connected'?changed.length:t==='individual'?1:parts.length);
-      const distinct=new Set(possibility).size;
-      const risk=changed.length-parts.length;
-      const prospect={first:i,second:parts[0],distinct,possibility,risk,
+      return {first:i,second:parts[0],possibility,risk:changed.length-parts.length,
         common:parts.length,switches:1+Number(active!==v),setting};
-      candidates.push(prospect);
-      if(distinct<2)continue;
-      if(!best||distinct>best.distinct||distinct===best.distinct&&(
-        prospect.common>best.common||prospect.common===best.common&&(
-          risk<best.risk||risk===best.risk&&prospect.switches<best.switches)))best=prospect;
     }
-  }
-  if(best)return {best,considered:candidates.length};
+  });
 }
