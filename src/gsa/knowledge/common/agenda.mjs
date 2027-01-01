@@ -143,7 +143,10 @@ function describe(view,remaining){
   }
   if(view.relation==='registration'){
     const missing=view.requirements.flatMap((v,i)=>v!=null&&v!==view.readings[i]?[i]:[]);
-    if(missing.length||view.maintain)
+    if(missing.length&&view.variation)
+      pose('distinguish',['change-scope'],'compare-another-variation',
+        'new-pattern-same-attribute','repeatable-partial-edit');
+    else if(missing.length||view.maintain)
       pose('conform',missing.length?missing:['preserve'],'compare-with-public-reference',
         'reduce-observed-discrepancy',missing.length?'restore-agreement':'preserve-agreement');
   }
@@ -167,6 +170,10 @@ function describe(view,remaining){
 function information(x,g){
   if(g.effect==='apply-change')return {needs:'continuity-at-new-position',by:'before-contact',
     rivals:['substitution','position-specific-control','incidental-motion'],previous:x.location};
+  if(g.effect==='distinguish'&&x.relation==='registration')return {
+    needs:'which-part-can-vary-again',by:'before-losing-local-contact',
+    variation:x.variation,requirements:x.requirements,
+    rivals:['fixed-output','local-cycle','loss-of-preserved-feature']};
   if(g.effect==='distinguish')return {needs:x.question,by:'before-repeating-an-unexplained-operation',
     rivals:['local-rewrite','shift','stationary','elsewhere'],previous:x.observed};
   if(g.effect==='complete')return {

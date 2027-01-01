@@ -11,6 +11,8 @@ import * as facets from './separable-attributes.mjs';
 
 import {reconsider} from './reconsider-motion.mjs';
 
+import * as meeting from './temporal-discrepancy.mjs';
+
 const implications=[
   ['linked-pairs','common-vocabulary','two-fields','correspondence'],
   ['basis','opposed-offsets','expression'],
@@ -31,10 +33,17 @@ const decomposition=compileQuestion([
   ['access-intervention','moving-entity','accessible-intervention','recurrence'],
   ['change-disagreement','compare-facets','access-intervention','hypothesize-facet']
 ]);
+const synchronization=compileQuestion([
+  ['pursuit','moving-entity','possible-coincidence','encounter'],
+  ['current-reference','collection','distinct-references','equivalence'],
+  ['test-access','action','accessible-intervention','recurrence'],
+  ['change-disagreement','current-reference','test-access','pursuit']
+]);
 const flags=['passive','unlinked','flat','reverse','direct','first','frozen','ignoreConflict',
   'enumerate','systematic','disable','late','unreserved','ignoreStock','freshInvestigation','noMovement',
-  'noRefocus','looseRefocus','observeRefocus','noRevision','noAffinity','invertMotion','unitary','speculative','noFactoring','noCross','noOrder','ignoreOrbit'];
-const domain={incidence,carried,facets};
+  'noRefocus','looseRefocus','observeRefocus','noRevision','noAffinity','invertMotion','unitary','speculative','noFactoring','noCross','noOrder','ignoreOrbit',
+  'noTime','uniformTime','noSettlement','nearest','noOcclusion','tickOnRefusal','keepTransient','noFutureReserve','noVariation','noResourceGuide'];
+const domain={incidence,carried,facets,meeting};
 export function admission({lessons,controls}){
   if(!controls||Object.keys(controls).some(t=>!flags.includes(t)||controls[t]!==true))
     throw Error('Invalid study controls');
@@ -42,8 +51,8 @@ export function admission({lessons,controls}){
   const validated=validateLessons(lessons),allows=permits(validated);
   if(options.disable)return;
   const known=[...new Set(validated.map(t=>t.proposition.kind))];
-  let current,tried=false,sampled=false;
-  function reset(){current=undefined;tried=sampled=false}
+  let current,initial,tried=false,sampled=false;
+  function reset(){current=initial=undefined;tried=sampled=false}
   function observe(state,menu,cost){
     const {available,scene}=state;
     if(!tried){
@@ -51,6 +60,7 @@ export function admission({lessons,controls}){
       // models have no grounded explanation. Do not select a game or level.
       if(!options.systematic&&!available.has('response'))return;
       tried=true;
+      initial=scene;
       const g=generation(cost,'observe-reference');
       current=incidence.perceive(scene,menu,g);
       if(!current)return {sense:g.stats,stop:'no-grounded-comparison'};
@@ -61,15 +71,22 @@ export function admission({lessons,controls}){
     if(!available.has('registration')&&!sampled&&!options.noMovement&&h?.mode==='move'){
       sampled=true;
       const g=generation(cost,'observe-inscription');
-      current=carried.perceive(scene,menu,g,h);
+      current=carried.perceive(scene,menu,g,h,!options.noTime);
       if(!current)return {sense:g.stats,stop:'no-comparable-reading'};
       const facetsSeen=!options.noFactoring&&facets.factor(current,h,scene,g);
+      const recurring=current.alternatives&&meeting.begin(current,scene,initial,g,options);
+      initial=undefined;
+      if(current.alternatives&&!recurring){
+        current=undefined;return {sense:g.stats,stop:'competing-references'};
+      }
       available.set('registration',current);
-      return {sense:g.stats,features:current.features,...facetsSeen&&{facets:facetsSeen}};
+      const stable=meeting.occupancy(current,h,cost,options,allows);
+      return {sense:g.stats,features:current.features,...stable&&{stable},...recurring&&{recurring},...facetsSeen&&{facets:facetsSeen}};
     }
     if(!available.has('registration')){current=undefined;return}
     delete current.projection;
-    return {continuing:true};
+    const stable=meeting.occupancy(current,h,cost,options,allows);
+    return {continuing:true,...stable&&{stable}};
   }
   function prepare(requests,state,ctx,record){
     const x=state.available.get('registration');
@@ -84,7 +101,7 @@ export function admission({lessons,controls}){
     const subject=r.ref;
     const facts=[...x.features,...known];
     const request={relation:'change-disagreement',subject,known:facts,remaining};
-    const consult=x.mode==='carried'?passage:x.mode==='facets'?decomposition:answer;
+    const consult=x.mode==='meeting'?synchronization:x.mode==='carried'?passage:x.mode==='facets'?decomposition:answer;
     const proof=consult(request,cost,{join:!options.first,equipped:options.direct,reverse:options.reverse,flat:options.flat},4);
     record.consultation={request,proof};
     if(!proof.permission){record.stop='no-connected-means';return}

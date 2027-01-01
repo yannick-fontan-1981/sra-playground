@@ -8,6 +8,14 @@ function outline(scene,box,h,g){
   const surface=footprint(scene,box,g);
   if(!surface)return;
   const floor=surface.tones.includes(h.floor);
+  // Do not spend a new pursuit on a projected arrival at a demonstrably
+  // transient occurrence. Geometric access remains provisional.
+  if(h.occupancy){
+    if(!g.spend('comparisons'))return;
+    const name=key(midpoint(box));
+    if(!h.occupancy.accessible.has(name))return;
+    if(h.occupancy.transient.has(name))return {ground:true,content:false,sameSurface:true,tones:surface.tones};
+  }
   return {ground:floor&&surface.uniform,content:!surface.uniform,
     sameSurface:floor,tones:surface.tones};
 }

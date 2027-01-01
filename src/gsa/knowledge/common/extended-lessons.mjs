@@ -2,6 +2,20 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  encounter:{
+    need:'arrange-coincidence',roles:['participants','relative-clock','position'],
+    indices:{clues:['recurring-state','accessible-intersection'],against:'unstable-order'},
+    choices:['project','stationary','lag'],
+    prediction:{predict:'shared-place-and-time',rival:'visit-without-effect'},
+    exceptions:['unmatched-position','incompatible-effect'],parent:'synchronization'
+  },
+  collection:{
+    need:'account-for-open-conditions',roles:['reference','completion','witness'],
+    indices:{clues:['peer-references','remaining-difference'],against:'simultaneous-dismissal'},
+    choices:['separate','unique'],
+    prediction:{predict:'observable-release',rival:'unresolved-contact'},
+    exceptions:['unchanged-on-departure','shared-revision'],parent:'completeness'
+  },
   continuation:{
     need:'explain-extra-displacement',roles:['entry','oriented-boundary','extent'],
     indices:{clues:['transverse-residual','free-run'],against:'opposed-landing'},

@@ -91,7 +91,7 @@ export function impressions(scene,g){
     c.field?.every((v,i)=>v===c.box[i])));
 }
 
-export function compareImpressions(scene,body,g){
+export function compareImpressions(scene,body,g,plural=false){
   const observations=impressions(scene,g);
   const options=[];
   const origin=midpoint(body.box),stride=body.pitch;
@@ -112,6 +112,12 @@ export function compareImpressions(scene,body,g){
   // Prefer the most informative complete patch at equal discrepancy.
   options.sort((a,b)=>a.density-b.density||b.example.values.length-a.example.values.length);
   if(options.length>1&&options[0].density===options[1].density&&
-    options[0].example.values.length===options[1].example.values.length)return;
+    options[0].example.values.length===options[1].example.values.length){
+    if(!plural)return;
+    const tied=options.filter(t=>t.example.values.length===options[0].example.values.length&&t.density===options[0].density);
+    if(tied.some(t=>t.reading!==options[0].reading)||
+      new Set(tied.map(t=>t.location.join(','))).size!==tied.length)return;
+    return {...tied[0],alternatives:tied};
+  }
   return options[0];
 }

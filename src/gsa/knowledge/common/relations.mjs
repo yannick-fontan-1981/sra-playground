@@ -342,7 +342,12 @@ function response(x){
     ['find-response','check-axis','other-effect','compare-peer','compare-opposite','neutral'].includes(x.question));
 }
 function registration(x){
-  record(x,['relation','readings','requirements','witnesses','maintain']);
+  record(x,['relation','readings','requirements','witnesses','maintain'],['variation']);
+  if(x.variation){
+    record(x.variation,['observed','preserved','changed']);
+    valid(nat(x.variation.observed)&&x.variation.observed>0&&
+      nat(x.variation.preserved)&&ids(x.variation.changed,x.readings.length)&&x.variation.changed.length>0);
+  }
   valid(array(x.readings,Number.isSafeInteger)&&x.readings.length>0);
   valid(table(x.requirements,x.readings.length,v=>v===null||Number.isSafeInteger(v)));
   valid(sites(x.witnesses)&&yesNo(x.maintain));

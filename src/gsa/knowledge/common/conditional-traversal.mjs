@@ -3,7 +3,7 @@
 import {key,unit,at,vector,move,midpoint,contains} from '../../factors/scene.mjs';
 import {translate,coincide} from './effect-observation.mjs';
 
-export function lattice(scene,h,target,menu,g,frame){
+export function lattice(scene,h,target,menu,g,frame,others=[]){
   const center=midpoint(h.box),stride=h.pitch;
   const min=center.map((v,i)=>v-stride*Math.floor(h.box[i]/stride));
   const max=[scene.w,scene.h].map((v,i)=>v-1-(h.box[i+2]-center[i]));
@@ -15,11 +15,12 @@ export function lattice(scene,h,target,menu,g,frame){
     let intrusion=false;
     for(let j=t;j<=b;j++)for(let i=l;i<=r;i++){
       const v=scene.rows[j][i];
-      if(v!==h.floor&&(!frame||!contains(frame,[i,j])))intrusion=true;
+      if(v!==h.floor&&(!frame||!contains(frame,[i,j]))&&
+        !others.some(t=>contains(t.example.field,[i,j])))intrusion=true;
       values.push(v);
     }
     const floor=values.filter(v=>v===h.floor).length;
-    const start=coincide(p,center),end=coincide(p,target);
+    const start=coincide(p,center),end=coincide(p,target)||others.some(t=>coincide(t.location,p));
     if(!start&&!end&&!floor)continue;
     // An observed reference can overhang its site. Its own outline
     // in the approach square is not a second intervention.

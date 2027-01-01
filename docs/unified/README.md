@@ -21882,3 +21882,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U855a — Effets séparables et déplacement supplémentaire](U855-protocole.md). Conversion de deux hypothèses supplémentaires dans un langage fermé, relecture au-delà du premier foyer, cycle déduit de contacts entre couleurs, maintien de la forme à orientation près. 64 tests. Gel des comparaisons de développement sur 40 et 6 départs.
 
 - [U855b — Substitution et mouvement secondaire](U855-resultats.md). Cours explicite, 26 089 gestes rejoués. K instruit 16/40 et 129/270 contre 15/40 et 119/270, sans perte. LS20 5/7 et trois nouvelles fiches. Premier écart puis deux niveaux supplémentaires après U854b. Aucun gain indépendant.
+
+- [U856a — Rencontres conditionnelles](U856-protocole.md). Cours de douze déclarations, deux conversions explicites. Reconstituer la cadence et les obligations restantes, interroger un effet partiellement compris. Gel sur 40 et six départs autorisés, 71 tests.

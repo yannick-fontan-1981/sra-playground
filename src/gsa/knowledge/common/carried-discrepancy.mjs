@@ -11,18 +11,18 @@ import {generation} from './generation.mjs';
 const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
 const apply=(map,v)=>map.map(i=>v[i]);
 const grounded=['moving-entity','comparable-extents'];
-export function perceive(scene,menu,g,h){
+export function perceive(scene,menu,g,h,plural=false){
   if(h.floor==null||!(h.pitch>0)||!h.focus||h.focus.copies!==1||
     !menu.some(move)||h.mode!=='move')return;
-  const pair=compareImpressions(scene,h,g);
+  const pair=compareImpressions(scene,h,g,plural);
   if(!pair)return;
   const {example,reading,location}=pair;
   const pose=midpoint(h.box),actor=h.focus.kind;
-  const sites=lattice(scene,h,location,menu,g,example.field);
+  const sites=lattice(scene,h,location,menu,g,example.field,pair.alternatives);
   if(!sites||coincide(location,pose))return;
   const report={relation:'registration',readings:reading.values,requirements:example.values,
     witnesses:[midpoint(example.box),midpoint(reading.box)],maintain:false};
-  return {mode:'carried',features:grounded.slice(),report,example,reading,location,
+  return {mode:'carried',alternatives:pair.alternatives,features:grounded.slice(),report,example,reading,location,
     sites,pose,pitch:h.pitch,actor,offset:vector(h.focus.at,pose),services:new Map(),
     stock:new Map(),spent:new Set(),blocked:new Set()};
 }
