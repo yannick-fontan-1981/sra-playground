@@ -6,6 +6,7 @@ import {canonical} from './knowledge.mjs';
 import {withEvidence} from './surface-inquiry.mjs';
 import {observeMarks} from './symbol-observations.mjs';
 import {extrapolate} from './series-evidence.mjs';
+import {indexed} from './symbol-index.mjs';
 
 // Reuse the existing scene index. Sliding a second detector over
 // every pixel is unnecessary when no repeated supports even exist.
@@ -74,7 +75,7 @@ export function propose(requests,context,options,x){
 }
 export function createInquiry({expression={},...settings}={}){
   record(expression,[],['disabled','whole','noPaint','noCounting','noAngular','noPairs','commonContext',
-    'flatEvidence','firstAvailable','noRight','onlyUnexplained','ungated','oneRule']);
+    'flatEvidence','firstAvailable','noRight','onlyUnexplained','ungated','oneRule','indexed','openLattice','openBridge']);
   if(Object.values(expression).some(t=>typeof t!=='boolean'))throw Error('Unknown evidence control');
   if(expression.disabled)return withEvidence(settings);
   const options=Object.freeze({...expression});
@@ -84,6 +85,10 @@ export function createInquiry({expression={},...settings}={}){
       current=undefined;
       if(options.onlyUnexplained&&state.available.size)return;
       if(!options.ungated&&!plausible(state.scene,menu))return;
+      if(options.indexed){
+        const ticket=indexed(state.scene,menu,cost,options);
+        if(!ticket.admit){state.missing.expression=ticket.reason;return}
+      }
       const result=observeMarks(state.scene,menu,cost);
       if(!result.report){state.missing.expression=result.lack;return}
       current={report:result.report};

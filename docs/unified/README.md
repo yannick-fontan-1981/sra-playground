@@ -21722,3 +21722,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 **U812a** · [Restriction de possibilités par mesures simultanées](U812-protocole.md). Gel de 16 conditions sur les 40 départs A+B. Le moteur commun recherche une valeur absente, avec ou sans lecture concurrente. Développement uniquement.
 
 **U812b** · [K9, contraintes simultanées](U812-resultats.md). A+B 13/40 et 102/270. [SERI](distillation/SERI.md) passe de zéro à six en 24 gestes, [SS07](distillation/SS07.md#u812) perd le dernier niveau par le seul coût de la nouvelle lecture. 38 parcours inchangés. 640 départs, 56 127 gestes et 24 tests. Calcul direct à parité. Régression conservée, développement uniquement.
+
+**U813a** · [Conditions nécessaires et coût de la perception](U813-protocole.md). Gel des deux critères, des sept bras actifs et de la comparaison passive avec U811. Objectif de conservation sur le développement. 28 tests.
