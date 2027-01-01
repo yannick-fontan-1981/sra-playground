@@ -20,14 +20,17 @@ export const policies=Object.freeze({
   direct:use({},'contrast',before.direct),permuted:use({},'contrast',before.permuted)
 });
 export const names=Object.keys(policies);
-export async function execute(arm,code){
-  assert(Object.hasOwn(policies,arm));
+export async function execute(arm,code,set=policies){
+  assert(Object.hasOwn(set,arm));
   const {createCommon,receipt}=await detached('term-inquiry');
-  return executeCycle(code,policies[arm],createCommon,createInquiry,digest(receipt));
+  return executeCycle(code,set[arm],createCommon,createInquiry,digest(receipt));
 }
-if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+export async function runStudy(url,set){
+  const names=Object.keys(set);
   const linkage=(await detached('term-inquiry')).receipt;
   assert.deepEqual(process.argv[3].split(','),names);
-  await runAdmissions(import.meta.url,names,execute,{arms:policies,linkage:digest(linkage)});
+  await runAdmissions(url,names,(arm,code)=>execute(arm,code,set),{arms:set,linkage:digest(linkage)});
   if(process.argv.length===5)save(process.argv[2]+'/linked.json.gz',linkage);
 }
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)
+  await runStudy(import.meta.url,policies);
