@@ -21670,3 +21670,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U795b, même parcours et moindre recherche](U795-resultats.md). Quatorze bras, 38 024 gestes vérifiés. K reste à 10/40 et 84/270. La priorité admise au 98ᵉ geste de SS02 économise 37 620 développements face à l’observation seule. Le classement fixe l’emporte en développements. [Verdicts des deux sens](distillation/SS02.md).
 
 [U796a, première décision du relais](U796-protocole.md). Tester si une occasion de mesure immédiate sur un trajet sans autre mobile projeté autorise K à rester responsable. Cinq bras depuis le premier geste, avec H compté séparément.
+
+[U797, les prévisions des dix jeux terminés par K](U797-bilan.md). [Accès par jeu et niveau](distillation/parcours.md). 1 921 gestes, 1 844 accords locaux, neuf démentis et 68 crédits sans image. La remise à jour de la fiche FT09, la relecture des appuis et les quatre conséquences non prévues de SS07 restent distinctes de l’attribution causale. U796 en parallèle.
