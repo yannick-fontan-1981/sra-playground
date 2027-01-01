@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {asset,results} from '../../scripts/unified/initiative-relay-verdict.mjs';
+import {read,digest} from '../../scripts/unified/harness.mjs';
+
+test('joint initiative keeps the isolated improvement without credit for historical responses',()=>{
+  const input=read(asset),report=results(input);
+  assert.equal(digest(report),digest(input.report));
+  assert.equal(input.items.length,200);
+  const {stats,audit}=report;
+  const now=stats.joint.all,previous=stats.guarded.all;
+  assert.deepEqual([now.full,now.won,now.onlyModel,now.modelCredits,now.rescueCredits],[40,270,10,68,202]);
+  assert.equal(now.gestures,7158);
+  assert.equal(previous.gestures,7100);
+  assert.equal(now.modelSteps,1926);
+  assert.equal(now.losses,0);
+  assert.equal(now.switches,1);
+  assert.equal(previous.onlyModel,9);
+  assert.equal(previous.modelCredits,60);
+  assert.deepEqual(Object.keys(audit).filter(k=>audit[k].arms.joint.authors.from!=null),['SS02']);
+  assert.equal(audit.SS02.arms.joint.authors.from,1);
+  assert.deepEqual(audit.SS02.arms.joint.authors.levels,[8,0]);
+  assert.deepEqual(audit.SS10.arms.joint.authors.levels,[0,8]);
+  assert.deepEqual(audit.SS10.arms.joint.authors.steps,[5,619]);
+  assert.equal(audit.SS03.arms.independent.gain,-8);
+  assert.equal(audit.SS05.arms.immediate.gain,-2);
+  assert.equal(audit.SS03.arms.joint.gain,0);
+  assert.equal(audit.SS05.arms.joint.gain,0);
+  assert.equal(stats.late.all.won,253);
+  assert.equal(stats.late.all.full,36);
+  assert.equal(stats.late.all.losses,17);
+  assert.equal(Object.values(audit).reduce((n,a)=>n+a.interaction,0),-7);
+  assert.equal(Object.values(audit).reduce((n,a)=>n+a.games,0),-2);
+  assert.deepEqual(Object.keys(audit).filter(c=>audit[c].interaction),['SS04','SS08']);
+});

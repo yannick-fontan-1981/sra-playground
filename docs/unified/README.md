@@ -21674,3 +21674,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U797, les prévisions des dix jeux terminés par K](U797-bilan.md). [Accès par jeu et niveau](distillation/parcours.md). 1 921 gestes, 1 844 accords locaux, neuf démentis et 68 crédits sans image. La remise à jour de la fiche FT09, la relecture des appuis et les quatre conséquences non prévues de SS07 restent distinctes de l’attribution causale. U796 en parallèle.
 
 [U798, exiger une fonction, un contact ou une identité](U798-intervalles.md). Le même calcul reconnaît le changement en cours de service au geste 140 de DIM6, l’interruption autorisée au 279, l’activation transitoire de SS02 et la lecture masquée de SS07. Examen sur preuves, aucun droit d’action. Contrôle préalable au transfert en C.
+
+[U796b, relais F9 et retraits terminés](U796-resultats.md). 40/40 et 270/270, dont dix jeux entiers par K, 68 crédits K et 202 H. Le changement d’autorité sur SS02 coûte 58 gestes. Les deux conditions récupèrent 17 niveaux face à la cession tardive, avec sept niveaux de recouvrement. [Registre révisé](distillation/registre.md).
