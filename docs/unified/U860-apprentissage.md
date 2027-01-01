@@ -69,3 +69,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 - [U872a — Épreuve N2 inspirée de LS19 et LS20](U872-protocole.md). Former depuis chaque faculté séparée, changer les rôles et le sens de l’action, vérifier si le modèle renonce quand il faut maintenir une identité ou interdire le surplus. C isolé, aucun transfert natif.
 
 - [U872b — Mobilité d’une condition apprise](U872-resultats.md). N2 des analogues de LS19 et LS20 en C après redémarrage. À deux contacts, 80/80 dans les deux sens contre 66 et 70 à froid. Sur les affectations 80 contre 73. Trente révocations, cinq pertes face au froid sur neuf régimes, quatre cohortes, 10 080 trajectoires rejouées. Parent et grammaire fournis, liaisons des propriétés retrouvées. Aucun transfert de mémoire au natif.
+
+- [U873a — Contrôle réflexif des affectations et des refus](U873-protocole.md). Deux types de justification produits par le calculateur partagé. Étude en C isolé du maintien, de la reprise et de l’apprentissage possible sur une tâche indépendante dans le budget restant. Douze tests réussis, critères gelés avant collecte.
