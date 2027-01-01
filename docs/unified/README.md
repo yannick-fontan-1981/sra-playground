@@ -21714,3 +21714,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 **U809b** · [Transfert du placement à distance en C](U809-resultats.md). Avec la loi favorable, 37/96 bases réussies dans les deux vues, +30 et aucune perte contre le parent, +14 et trois pertes contre une variante locale. Six réussites sur les 24 réserves. Ni lecture des pixels ni acquisition des lois testées ici. Les 5 184 projections ou abstentions et les 576 recherches témoins ont été reproduites. Aucun accès natif.
 
 **U810b** · [Retour dans le relais](U810-resultats.md). 80 départs et 14 073 gestes. Les 494 gestes de SS03 reviennent tous à K. F11 termine les 40 parties, 92 crédits de K et 178 de H en 7 195 gestes. Reprise tardive 38 parties et 258 crédits, mêmes pertes qu'en U807. Neuf tests, aucune promotion.
+
+**U811a** · [Valeur inconnue et correspondance à réviser](U811-protocole.md). Un capteur commun de supports, une relation dans l'arbre et trois besoins possibles. Quatre tests. Gel de la lecture passive de H sur A+B sans autorité d'action.

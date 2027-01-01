@@ -43,7 +43,7 @@ export function divide(s,t,size,axis){
   }
   return {index:t.i,bbox:t.bbox,kind:t.color,members};
 }
-function contacts(s,list,axis){
+export function contacts(s,list,axis){
   const map=new Map(list.map(t=>[t.index,t])),links=[];
   for(const t of s.objects){
     if(map.has(t.i))continue;

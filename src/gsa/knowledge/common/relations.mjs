@@ -14,6 +14,38 @@ const yesNo=v=>typeof v==='boolean';
 const valid=x=>{if(!x)throw Error('Invalid public relation')};
 const sign=v=>v===1||v===-1;
 
+function expression(x){
+  record(x,['relation','places','forms','words','lines','axes','links','focus']);
+  const n=x.words.length;
+  valid(sites(x.places)&&x.places.length===n&&n>=4&&n<=160);
+  valid(array(x.forms,f=>{
+    record(f,['patch','colors']);
+    const p=f.patch;
+    record(p,['a','b','tokens']);
+    return nat(p.a)&&nat(p.b)&&p.a*p.b>0&&p.a*p.b<=4096&&
+      array(f.colors,nat)&&new Set(f.colors).size===f.colors.length&&
+      table(p.tokens,p.a*p.b,t=>nat(t)&&t<=f.colors.length)&&p.tokens.some(Boolean);
+  })&&x.forms.length>0);
+  valid(array(x.words,(w)=>{
+    record(w,['kind','box','symbols']);
+    const [a,b,c,d]=w.box;
+    return nat(w.kind)&&table(w.box,4,nat)&&a<=c&&b<=d&&w.symbols.length>0&&
+      w.symbols.length<=128&&array(w.symbols,i=>i===null||nat(i)&&i<x.forms.length);
+  }));
+  valid(x.words.every(({box:[a,b,c,d]},i)=>x.places[i][0]===Math.floor((a+c)/2)&&
+    x.places[i][1]===Math.floor((b+d)/2)));
+  valid(table(x.axes,x.lines.length||1,t=>t===0||t===1)&&array(x.lines,l=>l.length>=4&&ids(l,n)));
+  valid(array(x.links,l=>pair(l)&&ids(l,n))&&ids(x.links.flat(),n));
+  if(x.lines.length){
+    valid(x.focus===null&&!x.links.length&&x.words.every(t=>t.symbols.length===1));
+  }else{
+    record(x.focus,['word','affected']);
+    valid(x.links.length>=2&&ids([x.focus.word],n)&&x.focus.affected.length&&
+      ids(x.focus.affected,x.words[x.focus.word].symbols.length)&&
+      x.words.every(t=>!t.symbols.includes(null)));
+  }
+}
+
 function contact(x){
   record(x,['relation','places','at','links','open','outlets','visited','residue','association','effects','accepted'],['access','redirects','covered']);
   const n=x.places.length;
@@ -230,7 +262,7 @@ function sameBag(a,b){
   const sorted=x=>x.toSorted((a,b)=>a-b);
   return canonical(sorted(a))===canonical(sorted(b));
 }
-const checks=Object.freeze({contact,exchange,match,reserve,commitment,mobility,constraint});
+const checks=Object.freeze({contact,exchange,match,reserve,commitment,mobility,constraint,expression});
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 export function distinct(rows){
   const pairs=rows.map(t=>[canonical(t),t]);

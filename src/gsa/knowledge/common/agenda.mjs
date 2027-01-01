@@ -91,6 +91,29 @@ function describe(view,remaining){
     if(new Set(marks.map(t=>t.role)).size>1)
       pose('align',pending,'joint-occupancy','simultaneous-alignment','concurrent-marks',{members:identities});
   }
+  if(view.relation==='expression'){
+    const {words,links,lines,focus}=view;
+    if(lines.length){
+      const cells=new Set(lines.flat());
+      const holes=[...cells].filter(i=>words[i].symbols.includes(null));
+      const external=words.flatMap((w,i)=>!cells.has(i)&&!w.symbols.includes(null)?[i]:[]);
+      const marked=holes.filter(i=>[...cells].every(j=>j===i||words[i].kind!==words[j].kind));
+      if(external.length>1)for(const i of marked.length?marked:holes){
+        const spans=lines.flatMap((l,j)=>l.includes(i)&&l.every(k=>k===i||!holes.includes(k))?[j]:[]);
+        if(spans.length)pose('complete',[i],'check-substitution','support-agreement',
+          'restore-gap/'+i,{spans,external,salient:marked.length===1});
+      }
+    }else if(focus){
+      const samples=new Set(links.flat());
+      const free=words.flatMap((_,i)=>samples.has(i)?[]:[i]);
+      if(free.length===2){
+        const fixed=samples.has(focus.word);
+        const missing=fixed?[...samples].sort((a,b)=>a-b):[focus.word];
+        pose('complete',missing,'check-substitution','support-agreement',
+          fixed?'revise-correspondence':'complete-consequence',{free,fixed});
+      }
+    }
+  }
   if(view.relation==='constraint'){
     const missing=view.permitted.flatMap((t,i)=>t&&!t.includes(view.values[i])?[i]:[]);
     pose('conform',missing,'effect-and-reference','agreement-after-contact','compatible-readings');
@@ -109,6 +132,11 @@ function describe(view,remaining){
   return goals;
 }
 function information(x,g){
+  if(g.effect==='complete')return {
+    needs:g.spans?'which-features-extrapolate':g.fixed?'which-rule-is-changeable':'which-properties-are-preserved',
+    by:'before-a-substitution',
+    rivals:g.spans?['whole-value','separable-attributes','incidental-correlation']:
+      ['fixed-appearance','common-transformation','changed-alphabet']};
   if(g.sense!=null&&g.effect!=='check'){
     if(x.syntax?.witness)return {reading:x.syntax.witness,early:x.syntax.witness,
       needs:'indicated-end',by:'before-incompatible-placement'};
@@ -162,7 +190,7 @@ function information(x,g){
   if(g.effect==='conform')return {needs:'extent-of-change',by:'before-next-restoration'};
   return {needs:g.test,by:'next-observation'};
 }
-const affects={align:'allocate-mobile-means','use-available':'keep-future-use','resolve-hold':'identify-release',
+const affects={complete:'consistency-of-representations',align:'allocate-mobile-means','use-available':'keep-future-use','resolve-hold':'identify-release',
   reclaim:'avoid-exhaustion',settle:'protect-accessible-units',occupy:'where-to-approach',fill:'which-binding-remains-compatible',
   check:'whether-to-test-completion',conform:'which-discrepancy-to-remove'};
 

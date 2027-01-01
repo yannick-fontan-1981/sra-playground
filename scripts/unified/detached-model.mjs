@@ -52,13 +52,19 @@ const localFacts=new Map([
   [name(factors,'facets'),[[3,5],[9,60],[111,113]]],
   [name(factors,'marks'),[[5,59],[107,123]]]
 ]);
+// Read borders, individual marks, geometric contacts and changes of
+// orientation. Exclude every historical question and completion routine.
+const markings=[
+  [name(factors,'notation'),[[4,59],[89]]],
+  [name(factors,'ribbons'),[[2,3],[5,12]]]
+];
 const denied=['coexistence','learner','reading-order','field-reader',
   'placement-reader','complementary-roles','address-restoration','address-recovery',
   'address-discharge','address-analogy','address-cooperation','inventory-reader','indicator-reader','indicator-hedge'].map(t=>name(atlas,t));
 const digest=t=>createHash('sha256').update(t).digest('hex');
 const loaded=new Map();
 export async function detached(entry='model'){
-  assert(['model','inquiry','inherited','acquisition','episode','conditioned','mobile','reachable','incidence','constraint-inquiry','surface-inquiry'].includes(entry));
+  assert(['model','inquiry','inherited','acquisition','episode','conditioned','mobile','reachable','incidence','constraint-inquiry','surface-inquiry','symbol-observations'].includes(entry));
   if(loaded.has(entry))return loaded.get(entry);
   const privateGraph=entry==='model'?graphSuffix:'?'+entry+'-without-proposals';
   const terrain=entry==='surface-inquiry';
@@ -70,7 +76,8 @@ export async function detached(entry='model'){
     [name(factors,'insets'),[[9,12],[19,78],[146,168]]],
     [name(factors,'symbols'),[[5,21]]]
   ];
-  const fragments=physical?new Map([...pureParts,...measurements,...positions,...(entry==='reachable'||terrain?localFacts:[]),...(condition?referenceFacts:[])]):
+  const observing=entry==='symbol-observations';
+  const fragments=observing?new Map([...markings,[name(factors,'orbits'),[[7,19]]]]):physical?new Map([...pureParts,...measurements,...positions,...(entry==='reachable'||terrain?localFacts:[]),...(condition?referenceFacts:[])]):
     entry==='incidence'?new Map([...pureParts,[name(common,'means'),[[3,6]]]]):pureParts;
   const records=new Map();
   const hooks=registerHooks({
@@ -86,6 +93,7 @@ export async function detached(entry='model'){
       assert(url.startsWith(root.href));
       const path=url.slice(root.href.length,-privateGraph.length);
       assert(!denied.includes(path),path);
+      if(observing)assert(!['missing','reconstruction','equations','phrases','synthesis','operators','laws'].some(k=>path===name(factors,k)),path);
       if(physical)assert(!['learner','effect-access','mobile-support','rival-support','layered-plans','projects-solver','causal-order','turnstile','supports','staging'].some(s=>path===name(atlas,s)),path);
       if(entry==='incidence')assert(!['occupation','mobile','reachable','proximity','continuity'].some(s=>path===name(common,s)),path);
       if(entry==='incidence'||entry==='acquisition'||entry==='episode'||entry==='conditioned'||physical)assert(!['common-coverage','inherited','possibility-family','supplied']
@@ -111,7 +119,7 @@ export async function detached(entry='model'){
     const createCommon=entry==='model'?module.createCommon:module.createInquiry;
     for(const path of fragments.keys())assert(records.has(path),path);
     const receipt=Object.fromEntries([...records].sort(([a],[b])=>a<b?-1:a>b?1:0));
-    loaded.set(entry,{createCommon,receipt});
+    loaded.set(entry,observing?{observeMarks:module.observeMarks,receipt}:{createCommon,receipt});
     return loaded.get(entry);
   }finally{hooks.deregister()}
 }
