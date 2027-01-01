@@ -1,0 +1,34 @@
+# DIM6 · Préserver une fonction quand son porteur change
+
+[Consigne permanente](../GSA-distillation-bidirectionnelle.md) · [Unification P2 à P7](../GSA-unification-modelisation-raisonnement-decision.md) · [Filiation F6](../GSA-filiation-specialisation-apprentissage-continu.md) · [Registre](registre.md)
+
+**Victoire acquise en développement** depuis les pixels de la première image. **Montée vers le parent en hypothèse**, avec un effet local démontré. **Descente confirmée sur la source**, avec un algorithme de composition fourni. Adaptation à une autre situation et acquisition durable encore à contrôler. Aucun apport du jury.
+
+## Patrimoine conservé
+
+| Version | Niveaux | Gestes | Ce que la comparaison permet d'affirmer |
+|---|---:|---:|---|
+| [H, U722b](../evidence/U722b-intact.json.gz) | 8 | 279 | Référence du pilote intact |
+| [R, U723b](../U727-registres.md) | 8 | 277 | Compétence spécialisée efficace conservée |
+| [AC11a](../../knowledge/atlas/AC11a.md) | 8 | 286 | Appariement, contacts et décomposition avec planificateur spécialisé |
+| [K, U760b](../U760-detour.md) | 0 | 0 | Pas d'opérateur reconnu à la première image |
+| [K, U761b](../U761-porteur.md) | 8 | 294 | Recomposition dans l'agenda commun, pas de plan ni d'action historique |
+| [F, U761c](../U761-relais.md) | 8 | 294 | Zéro geste de secours, 15 gestes de plus que H |
+
+Gel de K `ed786bd9bebca74aabef0b4f46c0eb323abf594a`, contrôles [isolés](../evidence/U761b-native.json.gz) au commit `003c42cbaec42072a6d1ab55684a958d3edb4ca8` et [en relais](../evidence/U761c-relay.json.gz) au commit `10e2ca433d34627e6e5679cfe408e7efa48fb32a`. Le spécialiste reste disponible, aucune substitution par défaut.
+
+## Ce qui remonte
+
+- **Perception fournie.** Le rapprochement des signes d'une illustration avec les occupants de la grille détermine des couches, des supports possibles et le sens des contacts. Cette lecture suppose des correspondances visuelles. Sans indication illustrée de support, la recherche atteint 6/8.
+- **Règle à extraire.** Une obligation associe bénéficiaire, service, site, intervalle, témoins compatibles et motif de libération. Avant, une place devait rester tenue. Le parent proposé sépare la satisfaction du service, l'identité éventuelle et la durée. Un maintien continu peut admettre un remplacement simultané, tout en interdisant une vacance même brève. Un contrôle nominatif exclut le remplacement. Une condition vérifiée seulement au passage tolère une interruption avant l'usage.
+- **Construction effective.** Deux services simultanés, un seul acteur et une charge interchangeable pour l'un des services. La première affectation construite place la charge sur le déclencheur et l'acteur comme sol. Une même ressource ne peut être à deux endroits. La présence demeure une hypothèse de suffisance tant qu'aucun franchissement ne l'éprouve.
+- **Expérience et révision.** Au premier geste du cinquième niveau, le modèle prévoit le changement de porteur cinq gestes plus tard en comptant le premier, puis le passage au douzième geste. Changement constaté au 140, continuité des positions observées et passage au 147. Deux autres changements mesurés ne servent à aucun passage ultérieur prévu. L'exigence d'identité coupe ce constructeur avant le geste 136, après 135 gestes identiques. La nécessité physique du remplacement dans toutes les solutions n'est pas établie.
+- **Exception.** La dernière image de crédit ne renseigne pas la présence de l'appui. Aux refus 259 et 289 le modèle révise le support sous la destination et conserve l'intention. Réparation et capacité terminale produisent ensemble le huitième crédit. Retirer l'une ou l'autre laisse sept crédits. La combinaison du dernier niveau est un résultat distinct du remplacement au cinquième.
+
+## Ce qui redescend et test suivant
+
+Le calcul U761b retrouve l'obligation de tenue et lie les rôles à la disposition courante. Il recompose le projet sans invoquer le planificateur historique. Il s'appuie encore sur des capteurs spécialisés et une recherche écrite à l'avance. Le calcul direct et la première suite complète retrouvent tous ses choix. Ce résultat ne prouve ni l'apprentissage automatique d'un parent ni la supériorité d'un mécanisme d'arbitrage. Aucun état natif ne quitte l'épisode.
+
+**Prédiction à contrôler hors de cette disposition.** Si le service est exigé pendant un intervalle et qu'un relais simultané est admis, un autre occupant peut libérer l'ancien porteur pour une obligation incompatible. Le vérificateur qui fige l'identité doit manquer cette solution. Si l'engagement est personnel, si un instant de vacance invalide le service, ou si l'ancien porteur doit rester disponible ailleurs, la même analogie doit être rejetée ou suspendue. En l'absence d'indice discriminant chercher un essai commun sûr ou s'abstenir.
+
+Prévoir en C un témoin à porteur fixe, un témoin permissif, le parent enrichi avec retrait unitaire de la durée ou de l'identité, un calcul direct et des cibles sans exemple ni cache source. Rebrancher le parent obtenu sur les départs ouverts, vérifier les trajectoires et conserver les contre-exemples. La permanence de nouvelles connaissances ne sera revendiquée qu'après rechargement et nouvel épisode.
