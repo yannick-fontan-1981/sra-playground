@@ -21562,3 +21562,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U784a · Composer le déplacement du moyen et la préservation de son accès
 
 [Protocole et vingt conditions](U784-protocole.md). Remonter de la région inaccessible vers la position d'un moyen de transfert. Tester les fonctions nécessaires à son accès, l'effet d'une occultation, les contrôles de coût et le retrait des liaisons.
+
+### U784b · Un neuvième jeu pour le décideur commun
+
+[Résultats sur 800 parcours](U784-resultats.md) · [Distillation de SS07](distillation/SS07.md). K passe à 9/40 et 78/270. La mémoire du matériau et la réalisation d'un moyen interagissent sur SS07. La tarification de la comparaison du terrain contribue au résultat et suffit à deux niveaux sur SS08. Aucune perte face à U783 dans K. Développement, sans nouvelle victoire du pilote historique ni preuve indépendante.

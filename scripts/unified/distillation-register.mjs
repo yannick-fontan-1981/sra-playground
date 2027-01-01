@@ -14,9 +14,13 @@ export const versions=[
   ['K','U761b-native','model'],['F','U761c-relay','model'],
   ['K2','U764b-native','model'],['K3','U771b-native','model'],
   ['F3','U771c-relay','model'],['K4t','U772b-native','first'],
-  ['K4','U774d-native','model']
+  ['K4','U774d-native','model'],['K5','U784b-native','model']
 ];
 const particular={
+  SS07:{up:'Continuité, dépendance du contrôle et limite du chemin à pied',
+    down:'Huit niveaux par K, déplacement du moyen et maintien vérifié',
+    method:'Relier deux régions et stabiliser leur accès',
+    next:'Tester en C un autre moyen et une analogie trompeuse',page:'SS07.md'},
   FT09:{up:'Loi relative et limite du témoin sans voisin',down:'Réemploi local et transfert partiel en C',
     method:'Apprendre une relation puis combiner les effets',next:'Départager deux fins réalisables',page:'FT09.md'},
   AMZE:{up:'Restriction confirmée sur source',down:'Reconstruction et contraste avec ZIPP',
@@ -70,8 +74,8 @@ const historicalCards={
     down:'Six crédits dans K, dont quatre dépendent de la lecture de la loi antérieure',
     method:'Effet collectif selon la distance',next:'Préserver la portée valide en cas de nouvelle géométrie'},
   SS07:{page:'SS07.md#ss07',up:'Disponibilité régionale confirmée sur trajectoires',
-    down:'Sept crédits, dont un exigeant un essai et la recherche d’un porteur',method:'Mouvement relatif et renouvellement',
-    next:'Vérifier la suite réelle après une relecture de la matière'}
+    down:'K reconstruit les huit niveaux depuis le besoin, avec lois fournies',method:'Mouvement relatif et renouvellement',
+    next:'Transposer la dépendance à une autre opération sans trajectoire source'}
 };
 export function rows(){
   const history=versions.map(readVersion);
@@ -94,6 +98,8 @@ export function rows(){
       if(mode==='K2'&&code!=='DIM6'&&trajectory(k)===trajectory(t))continue;
       if(mode==='K3'&&trajectory(history[i-1].get(code))===trajectory(t))continue;
       if(mode==='K4'&&trajectory(history[versions.findIndex(([x])=>x==='K3')].get(code))===trajectory(t))continue;
+      if(mode==='K5'&&versions.slice(0,i).some(([name],j)=>
+        name.startsWith('K')&&name!=='K4t'&&readers[j]?.finished&&trajectory(readers[j])===trajectory(t)))continue;
       const solo=mode.startsWith('K'),help=mode.startsWith('F');
       if(mode==='F3'&&f.modelCredits===t.modelCredits&&
          digest(f.decisions)===digest(t.decisions)&&trajectory(f)===trajectory(t))continue;
@@ -122,7 +128,7 @@ export function render(records){
   const ref=versions.map(([mode,t])=>'['+mode+'](../evidence/'+t+'.json.gz)').join(' · ');
   const lines=['# Distillation des réussites autorisées','',
     '[Consigne](../GSA-distillation-bidirectionnelle.md) · [Unification](../GSA-unification-modelisation-raisonnement-decision.md) · [Filiation](../GSA-filiation-specialisation-apprentissage-continu.md) · [Registre U](../README.md)','',
-    'Les '+new Set(records.map(t=>t.code)).size+' jeux ouverts terminés apparaissent une fois par version de référence victorieuse. H désigne le pilote intact, R la coexistence, K la reconstruction isolée et F le relais. K2 reprend seulement les différences et la contre-épreuve de durée sur DIM6. K3 indique les parcours différents de U764b après la reconstruction des contraintes de référence. F3 précise les changements de parcours ou de responsabilité par rapport à F. K4t est un témoin de projet court, limité aux gains attribués à la révision dans ce témoin. K4 signale les parcours du modèle complet U774d différents de K3. Une même trajectoire peut avoir plusieurs auteurs. Le nombre de lignes ne mesure ni des jeux nouveaux ni la couverture des gestes HID. Les résultats du jury restent entièrement agrégés.','',
+    'Les '+new Set(records.map(t=>t.code)).size+' jeux ouverts terminés apparaissent une fois par version de référence victorieuse. H désigne le pilote intact, R la coexistence, K la reconstruction isolée et F le relais. K2 reprend seulement les différences et la contre-épreuve de durée sur DIM6. K3 indique les parcours différents de U764b après la reconstruction des contraintes de référence. F3 précise les changements de parcours ou de responsabilité par rapport à F. K4t est un témoin de projet court, limité aux gains attribués à la révision dans ce témoin. K4 signale les parcours du modèle complet U774d différents de K3. K5 recense les trajectoires victorieuses de U784b absentes des versions complètes précédentes de K. Une même trajectoire peut avoir plusieurs auteurs. Le nombre de lignes ne mesure ni des jeux nouveaux ni la couverture des gestes HID. Les résultats du jury restent entièrement agrégés.','',
     'Preuves des versions relevées dans cette édition, '+ref+'. Une fiche liée détaille les hypothèses, les retraits, les coûts et les autres versions significatives. « Absence de preuve » concerne la vérification dans ce sens pour ce registre. Les essais historiques restent acquis.','',
     'Pour clore toute réussite, documenter la montée et la descente séparément, même quand une preuve manque. Conserver le spécialiste et comparer au parent antérieur, à un retrait et à un calcul simple. Un gain sur la source ne suffit pas à établir un transfert.','',
     '[Retraits U768](../U768-distillation.md) · [Journal des 777 gestes](gestes.md). La reconstruction reproduit U764b. Les fiches K ne sont attribuées au relais que pour des gestes tous émis par K et identiques. Elles ne qualifient jamais H ou R par simple égalité de parcours.','',
@@ -139,6 +145,7 @@ export function render(records){
     '[U781, engagements partagés](../U781-resultats.md). K 8/40 et 70/270. Deux niveaux de plus sur SS07. Le maintien du résultat déjà produit est testé par retrait.','',
     '[U782, maintenir un accès](../U782-resultats.md). K 8/40 et 74/270. [SS04](SS04.md) et [SS07](SS07.md) progressent. Le témoin temporaire gagne un crédit sur le premier et en perd un sur le second.','',
     '[U783, durée et lecture des matériaux](../U783-resultats.md). K 8/40 et 75/270. Six crédits sur SS04. Sur SS07 deux lectures aboutissent au même contact sans crédit de plus.','',
+    '[U784, construire un moyen et son accès](../U784-resultats.md). K termine [SS07](SS07.md), déjà réussi par H. Les deux sens portent sur une source travaillée.','',
     '[Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.','',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];
