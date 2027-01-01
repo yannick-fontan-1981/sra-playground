@@ -141,7 +141,7 @@ export function proposeTerms(requests,{cost,menu,remaining},options,current){
     const inquiry=probes&&!state.investigated.has(kind);
     const sites=[aim];
     const basis=[{id:r.id,remaining:sites,sites,theme,unresolved:need.slice(),focus:end,
-      refutable:!choice||operation!=='adjust',condition:choice?.target[aim]}];
+      refutable:!choice||operation!=='adjust',condition:choice?.target[aim]??null}];
     offers.push({steps,scope:[r.id],basis,earliest:1,done:steps.map((_,i)=>
       i+1===steps.length&&operation==='adjust'?[aim]:[]),
       exposure:Number(probes),info:probes?[{test:'measure-substitution',in:steps.length}]:[],

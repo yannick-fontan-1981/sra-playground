@@ -27,3 +27,10 @@ node scripts/unified/term-study.mjs ../u-lab/U814-matrix model,prior,watch,liter
 ```
 
 Les mises en correspondance et les états de recherche sont facturés, avec une borne locale par segmentation. Le débit est un indicateur de travail algorithmique. Comparer également CPU, latences, décisions et gestes natifs. Le budget au départ du niveau suivant est celui du protocole de jeu. Un succès de reconstruction dans cette campagne reste une preuve de développement.
+### Reprise intégrale U814a3
+
+La collecte initiale en `a79084442` est exclue. Sur le retrait de la transmission, le projet d'enquête sur une prémisse modifiable sans valeur cible fournissait une condition non sérialisable. Le registre l'a refusée. La cible demeure inconnue, désormais représentée explicitement par `null`. Le refus des valeurs non sérialisables est conservé. Un test sur une relation construite vérifie l'enquête et le passage au registre. Même protocole, mêmes 17 conditions et mêmes budgets dans un nouveau dossier, sans réemploi de décisions ou de coûts de la collecte interrompue.
+
+```sh
+node scripts/unified/term-study.mjs ../u-lab/U814r-matrix model,prior,watch,literal,onehop,rigid,nodiscovery,nolearning,noinverse,forget,noconverse,firstbinding,rebuild,discardcheck,cacheonly,direct,permuted 4
+```

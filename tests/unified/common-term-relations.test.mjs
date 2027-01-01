@@ -7,6 +7,8 @@ import {begin,emptyMemory,attribute,forecastChange,closure,sites,compareEffect,
   advance,orders,reading} from '../../src/gsa/knowledge/common/term-effects.mjs';
 import {detached} from '../../scripts/unified/detached-model.mjs';
 
+import {plain} from '../../src/gsa/knowledge/common/knowledge.mjs';
+import {proposeTerms} from '../../src/gsa/knowledge/common/term-projects.mjs';
 const account=(direct=false,override={})=>allowance(measure({...initialEffort(),...override},{direct}));
 const alternatives=(...words)=>words.map(word=>({word}));
 function request(kinds,links,free,fixed,word=free[1]){
@@ -94,6 +96,21 @@ test('focus motion generalizes to the other axis and wraps in the model',()=>{
   assert.equal(all.length,3);
   assert.equal(advance(a[0],2,2,1),0);
   assert.equal(advance(a[0],0,1,1),2);
+});
+test('a controllable premise without a known target still has a recordable exploration',()=>{
+  const q=request([1,2,1,2],[[0,1]],[2,3],true);
+  q.id='role';q.law.assumption='relation';
+  Object.assign(q.relation,{axes:[0],places:[[1,1],[2,1],[1,2],[2,2]],
+    focus:{word:0,affected:[0]},forms:[[1],[1,1],[1,1,1]].map(tokens=>({patch:{a:tokens.length,b:1,tokens}}))});
+  [0,1,0,2].forEach((n,i)=>q.relation.words[i].symbols=[n]);
+  const current={terms:begin(emptyMemory())};
+  const {offers}=proposeTerms([q],{cost:account().cost,menu:[1,2,3,4],remaining:10},{forget:true},current);
+  assert(offers.length>0);
+  for(const p of offers){
+    assert.equal(p.constraint,'term-examine');
+    assert.equal(p.basis[0].condition,null);
+    plain(p.basis);
+  }
 });
 test('the control graph exposes domain kernels without an answer or steering procedure',async()=>{
   const {createCommon,receipt}=await detached('term-inquiry');

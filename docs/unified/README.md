@@ -21730,3 +21730,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 **U814a** · [Contrôle d'une conséquence et de ses prémisses](U814-protocole.md). Gel des 17 conditions sur A+B. La modélisation déduit la partie modifiable, apprend des substitutions et reprend une réalisation sous conditions. 36 tests et contre-exemple de cible périmée. Aucun changement de l'édition par défaut.
 
 **U814a2** · Identifiants de conditions en minuscules. Le banc a rejeté les majuscules avant toute exécution. Même nombre, ordre, hypothèses et options que le gel U814a. [Commande corrigée](U814-protocole.md).
+
+U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole.md#reprise-intégrale-u814a3). Une enquête sans cible liée signale désormais explicitement cette absence au registre. La collecte interrompue reste exclue.
