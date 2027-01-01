@@ -21696,3 +21696,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U805b · Transfert confirmé dans deux familles synthétiques](U805-resultats.md). Sur 384 bases, 159 réalisables sous les deux conventions. 144 réussites sous les deux apparences et les deux lois, contre 139 par accord immédiat et 89 sans apprentissage. Cinq gains sans perte face à l'accord. Sur des lois hors vocabulaire, 23 gains et 27 pertes contre M0. 781 697 gestes rejoués. Aucune attribution native.
 
 [U806a · Question intermédiaire et coût des accès](U806-protocole.md). Deux interventions de K, 18 bras sur les 40 parties de développement. Gel séparé du pilote intact et du jury.
+
+[U806b · Les effets d'une expérience intermédiaire](U806-resultats.md). K seul passe de 10 à 12 jeux ouverts et de 84 à 95 niveaux, sans perte. Interaction de deux crédits sur SS05. Le choix systématique de toutes les conditions égale le score. 55 173 gestes contrôlés, aucun nouveau jeu du jury.
