@@ -21606,3 +21606,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U788b · Un gain et une limite sur les structures nouvelles
 
 [Passages en C](U788-resultats.md). Sur 120 bases dont 84 réalisables, une de plus au budget réduit et zéro au budget ordinaire. À ce dernier plafond, 28 167 développements contre 69 055. Sur les seuls moyens immobilisés, 4 344 contre 2 287. Les 45 236 gestes proposés ont été rejoués. Ni gain indépendant natif ni acquisition de la loi de mouvement.
+
+### U787b · Compatibilité rétablie en cédant avant tout geste
+
+[Résultats de la série lancée avant U788](U787-resultats.md). Les 120 parties sont rejouées et 390 tests passent. Le relais ciblé atteint 40/40 et 270/270 dont 60 crédits de K et 210 de H en 7 100 gestes. Sept cessions évitent les cinq pertes du relais U785. Le témoin prudent obtient autant de niveaux avec 44 crédits de K. Les neuf succès autonomes de K subsistent dans le bras ciblé. Contrôle de développement uniquement.
