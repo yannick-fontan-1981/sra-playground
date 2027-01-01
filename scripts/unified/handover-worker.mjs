@@ -9,15 +9,17 @@ import {algebraSource,modelSource} from './algebra-source.mjs';
 
 const policy=process.env.GSA_UNIFIED;
 assert(/^factored[a-z]+$/.test(policy)&&process.env.GSA_FOLD==='0'&&process.send);
+let receiveEvidence=false;
 const modules=new Set();
 registerHooks({load(url,context,next){
   if(/v6-native-runtime|[sg][is][ca]-action-loop|\/scripts\/hid|\/games\/|oracle|\/runtime\/|\/replay|an228c-native/i.test(url))
     throw Error('Unexpected dependency '+url);
   if(url.includes('/src/')){
     const path=url.split('/src/').at(-1);
-    // The only additional module is an import-free value validator. It
-    // runs for both arms of the experimental transfer, never in H.
-    assert(algebraSource(path)||modelSource(path,policy)||path==='gsa/knowledge/common/role-token.mjs',path);
+    // The experimental recipient can only add data validators, never
+    // a proposal source or a search procedure, to this module graph.
+    assert(algebraSource(path)||modelSource(path,policy)||path==='gsa/knowledge/common/role-token.mjs'||
+      receiveEvidence&&path==='gsa/knowledge/common/motion-message.mjs',path);
     modules.add(path);
   }
   return next(url,context);
@@ -28,7 +30,7 @@ const {configuration,agent}=await import('../../src/gsa/factors/agent.mjs');
 const digest=t=>createHash('sha256').update(JSON.stringify(t)).digest('hex');
 const message=async()=>(await once(process,'message'))[0];
 process.send({ready:true});
-const {examples,handoff,contrast}=await message();
+const {examples,handoff,contrast,motion}=await message();
 const control=contrast&&(await import('./continuation-cuts.mjs')).controls(contrast,policy);
 const fresh=()=>agent(configuration(policy),structuredClone(examples));
 let a=fresh(),revision=0,reading,owed,board;
@@ -45,6 +47,13 @@ if(handoff){
   }
   assert.equal(a.space.memory.landmarks.size,0);
   if(handoff.allow)a.space.memory.landmarks=inherited;
+}
+let received;
+if(motion){
+  assert(!contrast&&handoff&&!handoff.allow&&!handoff.values.length);
+  receiveEvidence=true;
+  const {receiveMotion}=await import('./motion-receiver.mjs');
+  received=receiveMotion(a,motion);
 }
 function cut(which){
   assert(!owed);
@@ -120,7 +129,8 @@ for(;;){
   let reply;
   if(m.type==='finish'){
     assert(!owed);
-    process.send({time,modules:[...modules].sort(),peakKiB:process.resourceUsage().maxRSS,cpu:process.cpuUsage()});
+    process.send({time,modules:[...modules].sort(),peakKiB:process.resourceUsage().maxRSS,
+      cpu:process.cpuUsage(),...received&&{received}});
     break;
   }
   if(m.type==='enter'){

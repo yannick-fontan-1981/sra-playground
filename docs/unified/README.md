@@ -21586,3 +21586,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U785b · Régression du relais confirmée
 
 [80 parcours complets et attribution](U785-resultats.md). F5p 35/40 et 252/270, F5 35/40 et 248/270, contre 40/40 et 270/270 avec H ou F3. K gagne trois niveaux seul. Après reprise, un niveau supplémentaire sur SS07 et cinq perdus sur SS08. Contrôler séparément les effets de la mémoire et de la cession tardive. Aucune promotion.
+
+### U786c · Activation du lien chez le destinataire expérimental
+
+[Diagnostic en quatre conditions](U786-reception.md). Vérifier si la liaison d'un participant à un effet observé dans la même partie est retrouvée et modifie la décision suivante. Le témoin simple fournit une poussée. La réception reste isolée du pilote de référence.

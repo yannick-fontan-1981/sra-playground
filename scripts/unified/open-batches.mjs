@@ -24,14 +24,23 @@ function checked(root,arm,code,source,policy){
   assert.equal(item.node,process.version);
   return item;
 }
-export async function runAdmissions(url,menu,run,parameters,argv=process.argv.slice(2)){
+// A diagnostic may keep a declared subset of the already open registry.
+// Selection never enlarges the registry and never changes an entry.
+function population(codes){
+  if(codes===undefined)return registry;
+  assert(Array.isArray(codes)&&codes.length>0);
+  const rows=registry.filter(t=>codes.includes(t.code));
+  assert.deepEqual(rows.map(t=>t.code),codes);
+  return rows;
+}
+export async function runAdmissions(url,menu,run,parameters,argv=process.argv.slice(2),codes){
   const [root,selection,n,index]=argv;
   assert(root&&selection&&/^[a-z,]+$/.test(selection));
   const arms=selection.split(','),count=Number(n);
   assert.equal(arms.length,new Set(arms).size);
   assert(arms.every(x=>menu.includes(x)));
   assert(Number.isInteger(count)&&count>0&&count<=6);
-  const plan=registry.flatMap(({code},i)=>arms.map((_,j)=>({code,arm:arms[(i+j)%arms.length]})));
+  const plan=population(codes).flatMap(({code},i)=>arms.map((_,j)=>({code,arm:arms[(i+j)%arms.length]})));
   const source=clean(),policy=digest(parameters);
   if(index===undefined){
     const start=performance.now();
@@ -64,14 +73,16 @@ export async function runAdmissions(url,menu,run,parameters,argv=process.argv.sl
     console.log(arm,code,result.won,result.steps?.length,Math.ceil(elapsedMs),peakKiB);
   }
 }
-export function frozenBatch(root,arms){
+export function frozenBatch(root,arms,codes){
+  const roster=population(codes);
   const index=read(join(root,'index-'+arms.join(',')+'.json.gz'));
   assert.deepEqual(index.arms,arms);
-  assert.equal(index.plan.length,registry.length*arms.length);
+  assert.equal(index.plan.length,roster.length*arms.length);
   assert.equal(index.receipts.length,index.plan.length);
   const keys=new Set();
   const items=index.plan.map(({arm,code},i)=>{
     assert(arms.includes(arm));openCode(code);
+    assert(roster.some(t=>t.code===code));
     const key=[arm,code].join('/');
     assert(!keys.has(key));keys.add(key);
     const t=checked(root,arm,code,index.source,index.policy);

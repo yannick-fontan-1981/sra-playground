@@ -27,8 +27,8 @@ function acquire(){
     claims(){return memory.claims()}
   };
 }
-export async function delegated(examples,values,budgets,start,advance,allow){
-  const handoff={allow,values},agent=await isolate(examples,handoff);
+export async function delegated(examples,values,budgets,start,advance,allow,motion){
+  const handoff={allow,values},agent=await isolate(examples,handoff,undefined,motion);
   const offset=start.levelsCompleted,steps=[],notes=[];
   let current=start,limit=budgets[0],enter=true,stats;
   try{
