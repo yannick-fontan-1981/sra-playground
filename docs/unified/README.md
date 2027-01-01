@@ -21418,3 +21418,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U766b · La vérification commune aide deux usages et coûte au troisième
 
 [Bilan, coûts et retraits](U766-suite-commune.md) · [Fiche DIM6](distillation/DIM6.md). Sur C exposé, 31 296 épisodes et 206 730 commandes vérifiés. 256/256 couples de redistribution réalisables gagnés sous les deux apparences en 2 125 gestes, contre 250/256 en 3 179. La preuve commune avec réservation suffit au même score. Les extrémités économisent encore onze gestes. En réserve, même 31/48 avec six gestes gagnants économisés, derrière le spécialiste à 32. Les quatre pertes du calcul sans protection sont localisées et récupérées. Placement avec obligations, mêmes 1 149/1 536 et 22 344 gestes avec ou sans les 2 400 preuves. Le direct reproduit les choix. Poursuite en C séparé, aucune activation native.
+
+### U767a · Éprouver la même modélisation sous concurrence des moyens
+
+[Protocole préenregistré](U767-protocole.md). Les 125 modules de U766a restent identiques, empreintes vérifiées avant tirage. 72 nouvelles bases C, passages en concurrence, cycles longs et compositions de plusieurs arités. Tous les cas de délais incompatibles doivent être conservés. Comparer les vingt conditions antérieures et la borne atteignable sans connaître la loi. Aucune ouverture native ni entrée du jury.
