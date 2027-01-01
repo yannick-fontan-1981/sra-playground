@@ -9,7 +9,7 @@ import {algebraSource,modelSource} from './algebra-source.mjs';
 
 const policy=process.env.GSA_UNIFIED;
 assert(/^factored[a-z]+$/.test(policy)&&process.env.GSA_FOLD==='0'&&process.send);
-let receiveEvidence=false;
+let receiveEvidence=false,receiveConditions=false;
 const modules=new Set();
 registerHooks({load(url,context,next){
   if(/v6-native-runtime|[sg][is][ca]-action-loop|\/scripts\/hid|\/games\/|oracle|\/runtime\/|\/replay|an228c-native/i.test(url))
@@ -19,7 +19,8 @@ registerHooks({load(url,context,next){
     // The experimental recipient can only add data validators, never
     // a proposal source or a search procedure, to this module graph.
     assert(algebraSource(path)||modelSource(path,policy)||path==='gsa/knowledge/common/role-token.mjs'||
-      receiveEvidence&&path==='gsa/knowledge/common/motion-message.mjs',path);
+      (receiveEvidence||receiveConditions)&&path==='gsa/knowledge/common/motion-message.mjs'||
+      receiveConditions&&path==='gsa/knowledge/common/access-message.mjs',path);
     modules.add(path);
   }
   return next(url,context);
@@ -30,7 +31,7 @@ const {configuration,agent}=await import('../../src/gsa/factors/agent.mjs');
 const digest=t=>createHash('sha256').update(JSON.stringify(t)).digest('hex');
 const message=async()=>(await once(process,'message'))[0];
 process.send({ready:true});
-const {examples,handoff,contrast,motion}=await message();
+const {examples,handoff,contrast,motion,access}=await message();
 let globalCues;
 const control=contrast&&(await import('./continuation-cuts.mjs')).controls(contrast,policy);
 const fresh=()=>agent(configuration(policy),structuredClone(examples));
@@ -49,7 +50,14 @@ if(handoff){
   assert.equal(a.space.memory.landmarks.size,0);
   if(handoff.allow)a.space.memory.landmarks=inherited;
 }
-let received;
+let received,recordUse,inspectEffect;
+if(access){
+  assert(!contrast&&!motion&&handoff&&!handoff.allow&&!handoff.values.length);
+  receiveConditions=true;
+  const {receiveAccess,observeUse}=await import('./access-receiver.mjs');
+  received=receiveAccess(a,access,digest);
+  recordUse=observeUse;
+}
 if(motion){
   assert(!contrast&&handoff&&!handoff.allow&&!handoff.values.length);
   receiveEvidence=true;
@@ -57,6 +65,7 @@ if(motion){
   received=receiveMotion(a,motion);
 }
 function cut(which){
+  if(receiveConditions)assert.equal(which,'retain');
   if(which?.mode==='state'){
     assert(!owed&&handoff&&!handoff.allow&&!handoff.values.length&&!motion&&!contrast);
     const {describeCarry,carry}=globalCues;
@@ -120,6 +129,7 @@ async function decide(left){
     request={type:'action',actionId,...actionId===6&&{data:c.data}};
   }
   owed={left,request};
+  inspectEffect=recordUse?.(received,vote.modeling?.question);
   return {request,...control&&{inspection:control.afterChoice(a)},strategy:vote.strategy,question:digest([vote.modeling?.question]),
     compass:a.frame??null,credits:a.credits.size,revision,
     premises:Object.keys(vote.modeling?.question??{}),
@@ -155,6 +165,11 @@ for(;;){
   else{
     assert.equal(m.type,'return');assert(owed);
     assert.deepEqual(owed.request,m.request);
+    if(inspectEffect){
+      const observed=owed.request.type==='action'&&board.levelsCompleted===m.board.levelsCompleted;
+      inspectEffect(board.frame,observed?m.board.frame:undefined);
+      inspectEffect=undefined;
+    }
     reading=await observe(m.board);
     await a.feedback({o:reading.o,rows:board.frame,inputs:[],left:owed.left-1,
       ...owed.request.type==='action'&&a.hostControls&&board.frames&&{film:board.frames}});

@@ -13,8 +13,8 @@ import {acquireAccess} from '../../src/gsa/knowledge/common/access-learning.mjs'
 
 export const settings=linkage=>({policies:plan,linkage,source:'measured-effects',trigger:'credit',
   horizon:160,release:'decline-with-motion',authority:'none'});
-export function annotate(k,audit){
-  const local=acquireAccess();
+export function annotate(k,audit,direct=false){
+  const local=acquireAccess(direct);
   let opening,at=0;
   return Object.freeze({...k,
     consider(input){

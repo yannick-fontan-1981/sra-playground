@@ -21642,3 +21642,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U790af, limite de vocabulaire](U790-protocole.md). Le premier passage 59d43b555 s’arrête au contrôle de réception. Une lecture de mobilité avec rôles de porteurs et de charges emploie un autre format. Refus explicite de toute inférence si l’inventaire des matières n’a pas été mesuré. Gel du nouvel essai intégral dans un dossier vierge.
 
 [U790b, disponibilité](U790-observation.md). A+B, 2 265 gestes de K identiques, 9/40 et 78/270. Une émission sur 31 arrêts. Les deux relations attendues ont été apprises par K sur SS02. Coût supplémentaire p95 11,30 ms au crédit, 0,36 ms le reste du temps de jeu. Reprise active à tester.
+
+[U790c, lecture des deux relations](U790-reception.md). Six bras sur la seule émission U790b. Greffe des rôles et des hypothèses tirés de K dans le spécialiste vierge. Prédictions locales mesurées sur les retours effectifs. Aucun parcours fourni.

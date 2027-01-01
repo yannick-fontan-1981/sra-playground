@@ -1,6 +1,7 @@
 // A credited episode can suggest a way to provide access. All observations
 // precede the credit. A transition with no return image has no visual effect.
 // The explanation never gets a game, a route, a target or a policy name.
+import {materialUse,passageUse} from './access-checks.mjs';
 import {scan} from '../../factors/scene.mjs';
 import {extract} from '../../factors/tiling.mjs';
 import {surveys,skeleton} from '../../factors/grounds.mjs';
@@ -103,7 +104,7 @@ function proof(x){
   return evidence;
 }
 
-export function explain(opening,history,limit){
+export function explain(opening,history,limit,direct=false){
   const {spend,spent}=costFor(limit);
   const stop=(why,extra={})=>({why,spent,...extra});
   if(!history.length||!history.some(t=>t.a.crates.length))return stop('no-contact');
@@ -134,14 +135,14 @@ export function explain(opening,history,limit){
   const label=sites=>signature(m,sites.map(i=>m.cells[i]));
   const actor=label(g.base.agents),cargo=label(g.base.crates);
   if(!actor||!cargo||actor===cargo||Number(actor.split('/')[0])!==g.tones[0])return stop('ambiguous-roles');
-  const material=conversion(g,history),marks=[];
+  const material=(direct?materialUse:conversion)(g,history),marks=[];
   for(const c of options){
     if(!history.some(t=>c.plates.every(x=>t.b.crates.includes(x))))continue;
     for(const p of c.linked){
       if(p.open)continue;
       const mark=label(c.plates);
       if(!mark||mark===actor||mark===cargo)continue;
-      const passage=access(g,history,c.plates,p.i);
+      const passage=(direct?passageUse:access)(g,history,c.plates,p.i);
       marks.push({mark,passage});
     }
   }
@@ -158,13 +159,13 @@ export function explain(opening,history,limit){
 // Compact public measurements only. Neither routes nor decisions from the
 // historical specialist can reach this extractor. Measurements are bounded
 // within a level and the entire buffer is destroyed at every boundary.
-export function acquireAccess(){
+export function acquireAccess(direct=false){
   let opening,history=[],missing,known,disputed=false;
   function clear(){opening=missing=undefined;history=[]}
   function observe(input,reply,record){
     if(reply.credit){
       const v=missing?{why:missing,spent:{branches:0,tests:0,edges:0}}:
-        explain(opening,history,record.review.cost);
+        explain(opening,history,record.review.cost,direct);
       const {candidate,warrant,...evidence}=v;
       if(candidate){
         const next={candidate,warrant};
