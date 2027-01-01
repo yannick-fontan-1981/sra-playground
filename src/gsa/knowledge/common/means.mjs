@@ -1,6 +1,7 @@
 // Derive conditions on resources, not orders. A condition is necessary
 // only within the current description of the permitted surface.
 export function occupies(s,{role,layer,site}){
+  if(layer===null)return (role==='agent'?s.agents:s.crates).includes(site);
   return role==='agent'?s.agents[layer]===site:s.boxes[layer].includes(site);
 }
 export function satisfied(s,marks){

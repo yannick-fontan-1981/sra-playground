@@ -1,5 +1,6 @@
 // No question is accepted from a host. Build the competing ends before
 // mobilising an operator. These are hypotheses of meaning, not rewards.
+import {occupies} from './means.mjs';
 import {knowledge} from './knowledge.mjs';
 import {packet,distinct} from './relations.mjs';
 
@@ -61,8 +62,7 @@ function describe(view,remaining){
   }
   if(view.relation==='mobility'){
     const {marks,state:s}=view;
-    const pending=marks.flatMap(({role,layer,site},i)=>(role==='agent'?
-      s.agents[layer]===site:s.boxes[layer].includes(site))?[]:[i]);
+    const pending=marks.flatMap((t,i)=>occupies(s,t)?[]:[i]);
     // Preserve obligations already met. An apparently occupied goal
     // cannot be spent as a free bearer without a restoration proof.
     const identities=marks.map((_,i)=>i);

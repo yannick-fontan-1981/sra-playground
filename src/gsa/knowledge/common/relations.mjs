@@ -136,7 +136,42 @@ function match(x){
 // An unordered set of correspondences and a local transition model.
 // Occupants can coincide. The order of the axes and actor indices has
 // semantic content. No task, ordering, winner or continuation is allowed.
+// Shared supports and locally interchangeable recipients. Only measured
+// state, geometry and live one-step hypotheses. No plan, score or ranking.
+function pooled(x){
+  record(x,['relation','places','marks','state','laws','pool']);
+  const {places,marks,state:s,laws,pool:g}=x,n=places.length;
+  const site=k=>nat(k)&&k<n;
+  record(g,['w','walls','water','gates','conditions','reflectors','simultaneous','disproved']);
+  record(s,['turn','agents','crates','threats','bridges','mirrors'],['covered']);
+  valid(sites(places)&&nat(g.w)&&g.w>0&&n%g.w===0&&ids(g.walls,n)&&ids(g.water,n));
+  valid([s.agents,s.crates,s.threats,s.bridges,s.mirrors,s.covered??[]].every(t=>ids(t,n)));
+  valid(nat(s.turn)&&s.turn<s.agents.length&&s.agents.length<=8);
+  valid(array(marks,t=>{
+    record(t,['role','layer','site']);
+    return t.layer===null&&site(t.site)&&['agent','cargo'].includes(t.role);
+  }));
+  valid(array(g.gates,t=>{
+    record(t,['i','dir','open','reversed','submerged','layered']);
+    return site(t.i)&&nat(t.dir)&&t.dir<=4&&[t.open,t.reversed,t.submerged,t.layered].every(yesNo);
+  }));
+  valid(array(g.conditions,t=>{
+    record(t,['plates','gates','op']);
+    return ids(t.plates,n)&&ids(t.gates,n)&&t.gates.every(i=>g.gates.some(u=>u.i===i))&&typeof t.op==='string';
+  }));
+  valid(yesNo(g.simultaneous)&&array(g.disproved,t=>typeof t==='string')&&table(g.reflectors,s.mirrors.length,t=>{
+    record(t,['incline'],['directions']);
+    return sign(t.incline)&&(t.directions==null||ids(t.directions,5));
+  }));
+  valid(table(laws,s.agents.length,list=>array(list,t=>{
+    record(t,[],['from','to','translation','permute','axial','area','range','chain','diamond','ignore']);
+    if(t.from==null)return Object.keys(t).length===0;
+    return [t.from,t.to].every(a=>table(a,2,Number.isSafeInteger))&&
+      [t.translation,t.permute,t.axial].every(yesNo)&&[t.range,t.area].every(v=>v==null||nat(v));
+  })));
+}
 function mobility(x){
+  if(x.pool)return pooled(x);
   record(x,['relation','places','owners','step','ties','marks','state','laws','supports']);
   const n=x.places.length;
   const site=k=>nat(k)&&k<n;
@@ -182,6 +217,7 @@ export function packet(input){
     if(x.relation==='contact')x.links=x.links.map(distinct);
     if(x.relation==='mobility'){
       x.marks=distinct(x.marks);
+      if(x.pool){x.laws=x.laws.map(distinct);continue}
       x.supports=x.supports.map(distinct);
       x.ties=distinct(x.ties.map(t=>({...t,receivers:distinct(t.receivers)})));
     }

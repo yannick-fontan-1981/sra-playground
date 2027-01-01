@@ -35,16 +35,34 @@ const measurements=new Map([
   [name(atlas,'pledges'),[[109,176]]],
   [name(atlas,'contact-observation'),[[4,73]]]
 ]);
+// The public grid sensor keeps matching and one-step dynamics, including
+// refutation by a later observation. No proposed route or victory test.
+// The moving-site branch is inaccessible without a tracking prior.
+const localFacts=new Map([
+  [name(atlas,'surfaces'),[[3,6],[9,205]]],
+  [name(factors,'travel-space'),[[21,33]]],
+  [name(factors,'processes'),[[5,6],[8,83],[86,373]]],
+  [name(factors,'condition-pairs'),[[4,5],[8,17]]],
+  [name(factors,'variation-programs'),[[6,20]]],
+  [name(factors,'opportunity'),[[4,28]]],
+  [name(factors,'common-probe'),[[4,46],[105]]],
+  [name(factors,'relativity'),[[4,4],[28,35]]],
+  [name(factors,'moving-destinations'),[[48,49],[61,61]]],
+  [name(factors,'motion-view'),[[6,6],[33,35]]],
+  [name(factors,'facets'),[[3,5],[9,60],[111,113]]],
+  [name(factors,'marks'),[[5,59],[107,123]]]
+]);
 const denied=['coexistence','learner','reading-order','field-reader',
   'placement-reader','complementary-roles','address-restoration','address-recovery',
   'address-discharge','address-analogy','address-cooperation','inventory-reader','indicator-reader','indicator-hedge'].map(t=>name(atlas,t));
 const digest=t=>createHash('sha256').update(t).digest('hex');
 const loaded=new Map();
 export async function detached(entry='model'){
-  assert(['model','inquiry','inherited','acquisition','episode','conditioned','mobile'].includes(entry));
+  assert(['model','inquiry','inherited','acquisition','episode','conditioned','mobile','reachable'].includes(entry));
   if(loaded.has(entry))return loaded.get(entry);
   const privateGraph=entry==='model'?graphSuffix:'?'+entry+'-without-proposals';
-  const fragments=entry==='mobile'?new Map([...pureParts,...measurements]):pureParts;
+  const physical=entry==='mobile'||entry==='reachable';
+  const fragments=physical?new Map([...pureParts,...measurements,...(entry==='reachable'?localFacts:[])]):pureParts;
   const records=new Map();
   const hooks=registerHooks({
     resolve(specifier,options,next){
@@ -59,8 +77,8 @@ export async function detached(entry='model'){
       assert(url.startsWith(root.href));
       const path=url.slice(root.href.length,-privateGraph.length);
       assert(!denied.includes(path),path);
-      if(entry==='mobile')assert(!['layered-plans','projects-solver','causal-order','turnstile','supports','staging'].some(s=>path===name(atlas,s)),path);
-      if(entry==='acquisition'||entry==='episode'||entry==='conditioned'||entry==='mobile')assert(!['common-coverage','inherited','possibility-family','supplied']
+      if(physical)assert(!['learner','effect-access','mobile-support','rival-support','layered-plans','projects-solver','causal-order','turnstile','supports','staging'].some(s=>path===name(atlas,s)),path);
+      if(entry==='acquisition'||entry==='episode'||entry==='conditioned'||physical)assert(!['common-coverage','inherited','possibility-family','supplied']
         .some(stem=>path===name(common,stem)),path);
       assert(!['supplied','inspect-schedules','legacy-schedules'].some(s=>path===name(common,s)),path);
       assert(/^(?:gsa|logos-engine)\//.test(path)&&/\.(?:mjs|ts)$/.test(path),path);
