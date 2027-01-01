@@ -21874,3 +21874,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U853a — Mesures relatives, contribution et choix](U853-protocole.md). Gel après développement sur CATR. 54 tests préalables. Cinq conditions générales et vingt conditions ciblées. Épreuve de décision et de renoncement, sans promotion.
 
 - [U853b — Premier élève instruit sans H](U853-resultats.md) · [CATR](distillation/CATR.md). 16 jeux, 125 niveaux, 4 118 gestes contre 15, 119 et 4 087 en développement. Interaction de six niveaux sur la source. Aucun niveau perdu. 320 parcours, 23 180 gestes. Redémarrage et retraits vérifiés. Aucune mémoire acquise entre parties.
+
+- [U854a — Mobiliser une propriété portée](U854-protocole.md). Lecture à plusieurs échelles, sélection d’une loi compatible avec un effet distant, retour conditionnel au lieu de l’effet sous contrainte de ressources. 60 tests. Gel des comparaisons appariées après développement sur LS20 et contre-épreuve LS19.

@@ -6,6 +6,8 @@ import {compileQuestion} from './question-methods.mjs';
 import {generation} from './generation.mjs';
 import * as incidence from './reflected-influence.mjs';
 
+import * as carried from './carried-discrepancy.mjs';
+
 const implications=[
   ['linked-pairs','common-vocabulary','two-fields','correspondence'],
   ['basis','opposed-offsets','expression'],
@@ -14,9 +16,15 @@ const implications=[
   ['change-disagreement','contribution','aggregation','editable']
 ];
 const answer=compileQuestion(implications);
+const passage=compileQuestion([
+  ['local-scale','equivalence','comparable-extents'],
+  ['indirect-effect','action','encounter','remote-edit'],
+  ['possible-return','moving-entity','recurrence'],
+  ['change-disagreement','local-scale','possible-return','indirect-effect']
+]);
 const flags=['passive','unlinked','flat','reverse','direct','first','frozen','ignoreConflict',
-  'enumerate','systematic','disable','late','unreserved'];
-const domain={incidence};
+  'enumerate','systematic','disable','late','unreserved','ignoreStock','freshInvestigation','noMovement'];
+const domain={incidence,carried};
 export function admission({lessons,controls}){
   if(!controls||Object.keys(controls).some(t=>!flags.includes(t)||controls[t]!==true))
     throw Error('Invalid study controls');
@@ -24,8 +32,8 @@ export function admission({lessons,controls}){
   const validated=validateLessons(lessons),allows=permits(validated);
   if(options.disable)return;
   const known=[...new Set(validated.map(t=>t.proposition.kind))];
-  let current,tried=false;
-  function reset(){current=undefined;tried=false}
+  let current,tried=false,sampled=false;
+  function reset(){current=undefined;tried=sampled=false}
   function observe(state,menu,cost){
     const {available,scene}=state;
     if(!tried){
@@ -36,6 +44,15 @@ export function admission({lessons,controls}){
       const g=generation(cost,'observe-reference');
       current=incidence.perceive(scene,menu,g);
       if(!current)return {sense:g.stats,stop:'no-grounded-comparison'};
+      available.set('registration',current);
+      return {sense:g.stats,features:current.features};
+    }
+    const h=available.get('response')?.law;
+    if(!available.has('registration')&&!sampled&&!options.noMovement&&h?.mode==='move'){
+      sampled=true;
+      const g=generation(cost,'observe-inscription');
+      current=carried.perceive(scene,menu,g,h);
+      if(!current)return {sense:g.stats,stop:'no-comparable-reading'};
       available.set('registration',current);
       return {sense:g.stats,features:current.features};
     }
@@ -51,11 +68,13 @@ export function admission({lessons,controls}){
     record.formation=g.stats;
     record.need=r.condition.condition;
     record.eligible=known;
+    if(x.mode==='carried'&&!x.services.size){record.stop='no-observed-influence';return}
     if(!g.spend('inspected',validated.length+known.length))return;
     const subject=r.ref;
     const facts=[...x.features,...known];
     const request={relation:'change-disagreement',subject,known:facts,remaining};
-    const proof=answer(request,cost,{join:!options.first,equipped:options.direct,reverse:options.reverse,flat:options.flat},4);
+    const consult=x.mode==='carried'?passage:answer;
+    const proof=consult(request,cost,{join:!options.first,equipped:options.direct,reverse:options.reverse,flat:options.flat},4);
     record.consultation={request,proof};
     if(!proof.permission){record.stop='no-connected-means';return}
     if(options.unlinked){record.stop='binding-withheld';return}
