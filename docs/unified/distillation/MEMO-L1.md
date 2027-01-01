@@ -25,3 +25,7 @@ Un contour se déplace puis disparaît. Le moteur cherche si le contenu apparu p
 **Mémoire effective limitée au même départ.** La classe d’effet, trois confirmations et quatre exemples de correspondance passent la première frontière. L’effacement de cette mémoire supprime la proposition au geste 13. Les coordonnées ne sont pas transmises. La partie continue après le deuxième crédit, sans troisième crédit. La réutilisation après redémarrage exige encore une épreuve C sans source, avec un substitut trompeur et l’inversion de la convention.
 
 Le programme efficace est conservé à `573fd5672b3d8a342704c226d60fe62b88ef8079`, puis comparé à `6a4a2b204930af7d27e74b3d0f624854fc617bbf`. Ces départs sont du développement. Les crédits sans image terminale ne confirment pas la dernière prévision de position. Le [relevé](../evidence/U843a-premiers-niveaux.json) contient les deux premières dispositions et les premières divergences, y compris sous retrait. Il ne sert pas à entraîner la mémoire expérimentale.
+
+### Contre-épreuve de développement
+
+[U844a](../U844-contre-epreuves.md) vérifie cette limite avec les fonctions de lecture communes et un préfixe contrôlé. La généralisation après redémarrage est mesurée séparément.

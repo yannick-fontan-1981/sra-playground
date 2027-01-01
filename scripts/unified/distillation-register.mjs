@@ -343,7 +343,9 @@ export function render(records){
     '|---|---|---|---|---|',
     '| [LS19 L1](LS19-L1.md) · U839 | 5 gestes | Déplacement commun mesuré | Réemploi sur LS20 à autre maille, retrait positif | Reconstruit après crédit |',
     '| [LS20 L1](LS20-L1.md) · U839 | 17 gestes | Interdit local et reprise de suite | Effet sur la suite de LS19 sans nouveau crédit | Reconstruit après crédit |',
-    '| [MEMO L1](MEMO-L1.md) · U839, U841 | 10 gestes | Porteur substituable sous condition | Réemploi au niveau 2, convention fixe à égalité | Dans le départ uniquement |', '',
+    '| [MEMO L1](MEMO-L1.md) · U839, U841 | 10 gestes | Porteur substituable sous condition | Réemploi au niveau 2, convention fixe à égalité | Dans le départ uniquement |',
+    '| [SKBN L1](../U842-resultats.md#fiche-skbn-l1) · U842 | 24 gestes | Réoccupation et mobilité conditionnelle | Application sous budget et deux retraits, hors source ouvert | Dans le départ uniquement |', '',
+    '[U844, contre-épreuves des trois premières fiches](../U844-contre-epreuves.md). Le suivi du premier point peut cacher une séparation du groupe, un refus peut expirer et une origine unique peut tromper. Les essais synthétiques sont isolés.', '',
     '### Autres résultats par version', '',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];
