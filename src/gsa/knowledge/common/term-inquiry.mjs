@@ -1,6 +1,7 @@
 // A learner bound only to its own public run. An editable correspondence
 // is usable whether the free variable belongs to an example or to the
 // consequence. No previous proposal, goal or selected path enters here.
+import {trialWindow} from './operation-window.mjs';
 import {record} from '../atlas/catalogue.mjs';
 import {withControls} from './expression-inquiry.mjs';
 import {observeMarks} from './symbol-observations.mjs';
@@ -22,11 +23,12 @@ function forecast(x,command,cost,options){
   }
   if(!p.edit.includes(d))return;
   const f=forecastChange(s,d,all[at],values,kind,width,options);
+  if(s.window)f.window=s.window.next(at,f.before,d,[kind,width]);
   const credit=!!choice&&need.length===1&&need.includes(at)&&equal(f.predictions,p.wanted);
   const change=credit?'credit':f.partial?'experiment-on-term':'alter-term';
   return {view:{change,at,kind,width,...f},d,test:f.partial};
 }
-function observe(x,scene,t,cost,menu,options){
+function observe(x,scene,t,cost,menu,options,beforeScene){
   const s=x.terms,p=s.pending;
   const next=observeMarks(scene,menu,cost).report;
   if(!next?.focus||!same(layout(next),layout(x.report)))
@@ -42,6 +44,7 @@ function observe(x,scene,t,cost,menu,options){
   x.report=next;
   s.pending=undefined;
   if(t.possible){
+    s.window?.interrupt();
     const before=s.orders.length;
     if(effect.changed.length)return {status:'contradicted',stop:'unexpected-edit'};
     s.orders=s.orders.filter((_,i)=>t.possible[i]===focus);
@@ -49,6 +52,17 @@ function observe(x,scene,t,cost,menu,options){
     return {status:t.view.position===focus?'confirmed':'contradicted',
       position:focus,from:at,possible:s.orders.length,
       ...s.orders.length<before&&{revision:'traversal-order'}};
+  }
+  let timing;
+  if(s.window&&focus===at){
+    // An unchanged quotient of the shapes need not be a silent action.
+    // Require the entire input image to agree before keeping the relation.
+    if(!effect.changed.length){
+      if(!cost.assess(0,scene.w*scene.h))return {status:'unmeasured',stop:'window-budget'};
+      if(!same(beforeScene.rows,scene.rows)||!same(menu,s.menu))return {status:'contradicted',stop:'other-visible-change'};
+    }
+    timing=s.window.settle(at,t.view.before,t.d,[kind,width],!!effect.changed.length);
+    if(!effect.changed.length)return {status:'contradicted',revision:'stationary-effect',position:focus,timing};
   }
   if(focus!==at||!effect.changed.length)
     return {status:'contradicted',stop:'wrong-mutable-support'};
@@ -58,12 +72,13 @@ function observe(x,scene,t,cost,menu,options){
   if(t.view.partial)s.investigated.add(kind);
   const refused=!!choice&&same(choice.target,resulting);
   if(refused)s.excluded.add(JSON.stringify(choice.target));
-  return {status:expected&&!refused?'confirmed':'contradicted',learned,position:focus,
+  return {status:expected&&!refused?'confirmed':'contradicted',learned,position:focus,...timing&&{timing},
     actual:effect.value,changed:effect.changed,
     revision:refused?'incomplete-equation':!expected?'substitution-refuted':
       learned?.added?'new-substitution':undefined};
 }
-export function createInquiry({terms={},...settings}={}){
+export function createInquiry({terms={},responseWindow,...settings}={}){
+  if(responseWindow!==undefined)trialWindow(responseWindow);
   record(terms,[],['disabled','noRight','literal','rigid','noInverse','noLearning',
     'noDiscovery','forget','cacheOnly','firstBinding','rebuild','discardCheck','oneHop','noConverse']);
   if(Object.values(terms).some(t=>typeof t!=='boolean'))throw Error('Invalid term study');
@@ -71,10 +86,13 @@ export function createInquiry({terms={},...settings}={}){
   const options=Object.freeze({...terms});
   let memory=emptyMemory(),present;
   const model=withControls(settings,{
-    open(x){present=x.terms=begin(memory)},
+    open(x){
+      present=x.terms=begin(memory);
+      if(responseWindow)present.window=trialWindow(responseWindow);
+    },
     build:(r,c,x)=>proposeTerms(r,c,options,x),
     forecast:(x,_scene,command,cost)=>forecast(x,command,cost,options),
-    examine:(x,_previous,scene,t,cost,_base,menu)=>observe(x,scene,t,cost,menu,options)
+    examine:(x,_previous,scene,t,cost,_base,menu)=>observe(x,scene,t,cost,menu,options,_previous)
   });
   return Object.freeze({...model,
     receive(out){

@@ -91,7 +91,7 @@ export function episode(spec,view,factory,options,{remaining=budget}={}){
     }
     return {d:p.command?.d,before:t?.kind,first:t?.tested?.at(-1)?.length,
       planned:p.project?.constraint,pre:f?.change,partial:f?.partial,inverse:f?.inverse,
-      status:a?.status,revision:a?.revision,end:a?.stop,lack:p.lack};
+      latency:f?.window,timing:a?.timing,status:a?.status,revision:a?.revision,end:a?.stop,lack:p.lack};
   });
   const spent=Object.fromEntries(Object.keys(costs[0].spent).map(k=>[k,sum(costs.map(t=>t.spent),k)]));
   return {...base,trace:digest(events),detail,spent,

@@ -14,7 +14,7 @@ export function start({edges,input,output,active=0,modifies='output',cycle=3,rev
   size=5,control='inverse',shift=0}){
   assert(edges.length>=2&&edges.length<=6);
   assert([5,7].includes(size)&&Number.isInteger(cycle)&&cycle>=2&&cycle<=glyphs.length);
-  assert(['inverse','same','halt','lag','frozen'].includes(control));
+  assert(['inverse','same','halt','lag','frozen','mixed'].includes(control));
   const pairs=edges.map(([k,x,y])=>[word(k,x),word(k+1,y)]);
   const end=1+Math.max(...edges.map(t=>t[0]));
   assert(end<identity.length&&new Set(edges.map(t=>t[0])).size===end);
@@ -72,7 +72,8 @@ export function change(s,d,view){
   assert([1,2,3,4].includes(d)&&views.includes(view));
   const order=view===views[0]?[1,2,3,4]:[3,4,1,2];
   const op=order[d-1];
-  if(s.control==='lag'&&op<=2&&s.pending!==op){
+  const delayed=s.control==='lag'||s.control==='mixed'&&s.active%2===1;
+  if(delayed&&op<=2&&s.pending!==op){
     s.pending=op;
     return;
   }

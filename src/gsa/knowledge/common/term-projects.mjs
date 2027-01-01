@@ -19,7 +19,7 @@ function ground(r,bill,state,options){
   const term=(words,i)=>all[i].affected.map(k=>words[all[i].word][k]);
   function reach(i,values,width){
     const a=all[i],tone=x.words[a.word].kind;
-    const space=closure(state,width,tone,term(values,i),edit,bill,options);
+    const space=closure(state,width,tone,term(values,i),edit,bill,options,i);
     if(space){
       spaces.set(i,space);
       if(space.open.length)unknown.push(i);

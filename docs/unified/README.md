@@ -21740,3 +21740,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U816** · [Propositions et retours de K10](U816-bilan.md) · [Décisions détaillées des 15 jeux terminés](distillation/K10.md). 3 387 gestes, 104 niveaux, 572 gestes à plusieurs intentions, 389 arbitrages entre actions distinctes et 14 démentis. Les lectures et les révisions sont distinguées des gains causaux. 13 tests et reproduction de U797. Examen hors jeu en parallèle de U815.
 
 **U817** · [Premier contrôle C par les pixels](U817-diagnostic.md). 12 problèmes construits et exposés, 10 solubles. K10 en réussit 8 comme le spécialiste et le direct, contre un si la composition est retirée. La première absence d'effet retire toute la relation, même quand une solution existe. Cinq tests, aucun changement de politique.
+
+**U818** · [Réviser la portée du refus](U818-retour.md). Sur 13 constructions exposées dont 11 solubles, huit succès du contrôle et onze avec l'estimation locale du délai. Même score avec un nouvel essai systématique, deux gestes supplémentaires sur les deux vues. Coût sur contrôle inerte. 51 tests, activation expérimentale en C uniquement.

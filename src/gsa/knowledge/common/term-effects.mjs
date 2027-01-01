@@ -1,5 +1,6 @@
 // Reversible-looking controls are hypotheses. Persist only measured
 // substitutions from a completed episode of the same public run.
+import {remainingDomain} from './operation-window.mjs';
 import {unit} from '../../factors/scene.mjs';
 import {form,orient} from '../../factors/orbits.mjs';
 import {orbit,successor,opposite} from '../../factors/operators.mjs';
@@ -77,14 +78,16 @@ export function attribute(state,width,kind,d,before,after){
   state.evidence++;
   return {status:drift?'replacement':added?'new':'repeat',added};
 }
-export function closure(state,width,kind,values,edit,bill,options={}){
+export function closure(state,width,kind,values,edit,bill,options={},site){
   const laws=state.laws.get(name(width,kind))??new Map();
   const space=orbit(laws,edit,values,{noInverse:options.noInverse,limit:64});
   const n=space?.active.length??64;
   if(!bill.charge(n,n*edit.length*values.length)||!space){
     bill.used.cut??='replacement-domain';return;
   }
-  return space;
+  const blocked=state.window?.restriction(site);
+  return blocked?remainingDomain(space,edit,blocked,
+    (d,x)=>successor(laws,d,x,{noInverse:options.noInverse}),bill.charge):space;
 }
 export function forecastChange(state,d,at,values,kind,width,options){
   const id=name(width,kind),laws=state.laws.get(id)??new Map();

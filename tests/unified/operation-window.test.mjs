@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {trialWindow,remainingDomain} from '../../src/gsa/knowledge/common/operation-window.mjs';
+import {createInquiry} from '../../src/gsa/knowledge/common/term-inquiry.mjs';
+import {windows,problems,clocks} from '../../scripts/unified/correspondence-silence.mjs';
+import {episode} from '../../scripts/unified/correspondence-episode.mjs';
+
+test('a suspended operation has a site, a whole input value and a direction',()=>{
+  const s=trialWindow('local'),g=[1,4];
+  assert.equal(s.settle(1,[1,0],1,g,false).state,'unresolved');
+  assert.equal(s.settle(1,[1,0],1,g,false).state,'suspended');
+  const skip=s.restriction(1);
+  assert(skip([1,0],1));assert(!skip([0,1],1));assert(!skip([1,0],2));
+  assert.equal(s.restriction(0),undefined);
+  s.settle(1,[1,0],1,g,true);
+  assert(!skip([1,0],1));
+  assert.equal(s.next(1,[0,1],1,g).recent,1);
+  assert.equal(s.next(0,[0,1],1,g).recent,null);
+  assert.throws(()=>createInquiry({responseWindow:'forced-action'}));
+});
+test('an isolated repetition is not a measurement, and a focus change breaks the streak',()=>{
+  const w=trialWindow('repeat');
+  const pulse=()=>w.next(2,[4],1,[6,8]);
+  w.settle(2,[4],1,[6,8],false);
+  assert.deepEqual(pulse(),pulse());
+  assert.equal(pulse().seen,1);
+  w.interrupt();
+  assert.equal(pulse().seen,0);
+  w.settle(2,[4],1,[6,8],false);
+  const r=w.settle(2,[4],1,[6,8],true);
+  assert.equal(r.steps,2);
+  assert.equal(pulse().expected,'quiet');
+  w.settle(2,[4],1,[6,8],false);
+  assert.equal(pulse().expected,'effect');
+});
+test('remove a blocked edge and keep a longer route to the same site',()=>{
+  const g={active:[0,1,2].map(i=>({word:[i]}))};
+  const menu=[1,2],next=(d,v)=>({v:(v+(d===1?1:2))%3});
+  const forbidden=([n],d)=>!n&&d===1;
+  let cost=0;
+  const r=remainingDomain(g,menu,forbidden,next,c=>{cost+=c;return true});
+  assert.deepEqual(r.active.find(t=>t.word[0]===1).path.map(z=>z.d),[2,2]);
+  assert.equal(cost,3);
+  assert.equal(remainingDomain(g,menu,forbidden,next,()=>false),undefined);
+});
+const run=(k,a)=>episode(problems[k],'horizontal',createInquiry,windows[a]);
+test('a retained relation alone loops at the end stop and early exclusion loses a delayed operation',()=>{
+  const hold=run('clamped','retain');
+  assert(!hold.credit&&hold.stop==='measurement-limit');
+  assert(!run('delayed','exclude').credit);
+  const bounded=run('clamped','local'),late=run('delayed','local');
+  assert(bounded.credit&&late.credit);
+  assert.equal(bounded.detail[1].timing.state,'suspended');
+  assert.deepEqual(bounded.actions.slice(0,3),[1,1,2]);
+  assert.equal(late.detail[1].timing.state,'delayed');
+  assert(clocks(late).estimated>0);
+  const inert=run('inert','local');
+  assert.deepEqual(inert.actions,[1,1,2,2]);
+  assert(!inert.credit);
+  assert.equal(run('amb','local').actions.length,0);
+});
+test('a duration borrowed from a different position can reverse an otherwise useful command',()=>{
+  const cross=run('mixed','infer'),local=run('mixed','local');
+  assert(cross.credit&&local.credit);
+  assert.equal(cross.detail[4].timing.state,'suspended');
+  assert.equal(local.detail[4].timing.state,'unresolved');
+  assert.deepEqual(cross.actions.slice(0,5),local.actions.slice(0,5));
+  assert.equal(cross.actions[5],2);assert.equal(local.actions[5],1);
+  assert.equal(local.actions.length,6);assert.equal(cross.actions.length,9);
+});
