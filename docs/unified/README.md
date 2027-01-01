@@ -21470,3 +21470,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U772b · Différencier effet compatible et confirmation du projet
 
 [560 parcours](U772-revision.md) · [1 006 vérifications du projet choisi](distillation/FT09-revision.md). FT09, contrôle court, préserver deux causes du même effet au geste 63 change le 64ᵉ et rétablit 6/6 contre 5/6. Le classement complet suffisait aussi, interaction −1. Au geste 26 la première prévision du capteur est juste alors que le projet court est démenti. K complet reste à 8/40 et 52/270, aucun changement de parcours. Le transfert est à éprouver en C.
+
+### U773a · Éprouver les deux sens de la convention sur des mondes C
+
+[Protocole avant tirage](U773-protocole.md). Sept familles et 112 bases avec deux lois d’apparence initiale identique et deux rendus chacune. M0 gelé à la version détachée de U772a. Mesurer les 20 conditions sans héritage entre épisodes. Distinguer ce qui est possible physiquement, identifiable par un préfixe commun et effectivement réalisé. Aucune ouverture native supplémentaire.
