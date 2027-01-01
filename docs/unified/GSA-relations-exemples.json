@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "origine": "Propositions de conception fournies par la coordination. Aucune validation de transfert.",
+  "perimetre": "Développement hors décision. Aucun chargement automatique par K. Exclure cette annexe de l’induction sans liaison fournie.",
+  "reference": "4936ec635c1dde3614ea0d0f631bd120fdf5d0ab",
+  "profils": [
+    {
+      "id": "reasoning.factor.abstract",
+      "question": "Quelles observations deviennent indistinctes si je ne conserve que certains attributs ?",
+      "entrees": [
+        "values:rows",
+        "columns:set"
+      ],
+      "sortie": "partition:sets",
+      "preuve": "égalité des projections sur les colonnes retenues",
+      "possibilites": [
+        "réduire le travail de comparaison",
+        "chercher une condition omise",
+        "former une classe fonctionnelle candidate"
+      ],
+      "risque": "fusion de contextes aux conséquences différentes",
+      "inconnue": "stabilité de la partition pour une autre intervention"
+    },
+    {
+      "id": "reasoning.evidence.split",
+      "question": "Quelles observations paraissent identiques mais donnent des réponses distinctes ?",
+      "entrees": [
+        "observations:rows",
+        "outputs:seq"
+      ],
+      "sortie": "contradictions:sets",
+      "preuve": "existence de réponses distinctes dans une classe d’observations identiques",
+      "possibilites": [
+        "contester une abstraction",
+        "chercher un délai caché",
+        "repérer une dépendance au contexte"
+      ],
+      "risque": "confondre bruit, absence de mesure et différence causale",
+      "inconnue": "attribut explicatif de la différence"
+    },
+    {
+      "id": "reasoning.analogy.agreement",
+      "question": "Deux codages distinguent-ils les mêmes positions malgré le changement des noms ?",
+      "entrees": [
+        "matrices:rows"
+      ],
+      "sortie": "equivalentPairs:edges",
+      "preuve": "égalité des partitions induites sur les mêmes positions",
+      "possibilites": [
+        "reconnaître une structure sous renommage",
+        "comparer deux représentations",
+        "éviter un calcul redondant"
+      ],
+      "risque": "confondre conservation de structure et identité de fonction",
+      "inconnue": "effet de la même intervention sur une situation distincte"
+    }
+  ],
+  "relations_candidates": [
+    {
+      "id": "a",
+      "famille": "vérifier",
+      "source": "reasoning.evidence.split",
+      "cible": "reasoning.factor.abstract",
+      "service": "tester une partition proposée",
+      "condition": "les réponses mesurées concernent des interventions et horizons comparables",
+      "liaison": "reconstruire les lignes projetées par index depuis values et columns, conserver l’ordre des réponses",
+      "exclusion": "ne pas passer partition:sets comme observations:rows",
+      "apport": "une contradiction invalide la suffisance déterministe de cette projection dans le domaine testé",
+      "limite": "aucune contradiction ne prouve la suffisance universelle",
+      "reouverture": "nouvelle mesure ou nouveau repère"
+    },
+    {
+      "id": "b",
+      "famille": "comparer",
+      "source": "reasoning.factor.abstract",
+      "cible": "reasoning.analogy.agreement",
+      "service": "examiner si deux abstractions produisent les mêmes distinctions",
+      "condition": "même ensemble d’exemples dans le même ordre",
+      "liaison": "encoder chaque partition complète en ligne de labels de classes par index d’exemple",
+      "exclusion": "index manquant, répété ou ordre non aligné",
+      "apport": "repérer une redondance structurelle potentielle",
+      "limite": "un effet différent sur un exemple futur peut lever la redondance",
+      "reouverture": "extension de la population ou changement de contexte"
+    }
+  ],
+  "tests_unitaires_hors_lecteur": [
+    {
+      "operation": "reasoning.factor.abstract",
+      "arguments": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          0
+        ]
+      ],
+      "attendu": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "operation": "reasoning.evidence.split",
+      "arguments": [
+        [
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "attendu": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "operation": "reasoning.evidence.split",
+      "arguments": [
+        [
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "attendu": []
+    },
+    {
+      "operation": "reasoning.analogy.agreement",
+      "arguments": [
+        [
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            8,
+            8,
+            2,
+            2
+          ],
+          [
+            8,
+            2,
+            8,
+            2
+          ]
+        ]
+      ],
+      "attendu": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "contre_epreuves": [
+    "Deux attributs sont corrélés sur les exemples puis dissociés sur une cible.",
+    "Une réponse observée trop tôt crée une fausse contradiction.",
+    "Une partition plus fine sépare tout en groupes de taille un et ne prédit aucun exemple nouveau."
+  ]
+}

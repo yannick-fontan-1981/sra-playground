@@ -21,3 +21,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 ## Journal de preuves
 
 - [U860b — Capital vérifié sur les deux gels](U860-capital.md) · [Données recalculables](evidence/U860b-capital.json.gz). Les 422 liaisons abouties parmi 462 demandes locales suivent six graphes à producteur unique par étape. 373 projets retenus. Le retrait global restitue les 40 parcours de K vide. Effet propre des propositions et rétention autonome à éprouver séparément. L’enrichissement relationnel part des possibilités de composition, y compris pour les 882 formes sans emploi observé.
+
+- [U861a — Relations entre capacités et première question](U861-relations.md) · [Mandat E1–E8](GSA-enrichissement-relationnel.md) · [Annexe de conception hors lecteur](GSA-relations-exemples.json). Chercher les conditions de substitution et leur démenti, avant toute épreuve de rétention. Les deux relations de conception restent des exemples fournis.
