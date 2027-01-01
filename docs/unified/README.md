@@ -21356,3 +21356,7 @@ La vérification du format de sélection refuse les majuscules avant tout dépar
 ### U760a · Protéger une suite conditionnelle
 
 [Étude](../../scripts/unified/reversible-study.mjs) de développement sur U758 déjà exposé et [essai K A+B](../../scripts/unified/contingency-trials.mjs). Un projet qui exige un retour conjecturé conserve une prémisse en suspens. Si toutes les solutions trouvées pour une obligation l'exigent, rechercher à budget constant un chemin qui évite la commande incertaine. Comparer par le critère utilisé pour la suite d'un placement. Dans le cas exposé 194, la question porte au quatrième geste sur quatre suites en cinq gestes et une suite en sept. Le premier geste peut rester identique malgré un changement de projet. Croiser la recherche et le critère, conserver les chiffres du témoin qui ne suppose jamais le retour, le direct et le premier projet. Pas de sélection sur un cas réservé.
+
+### U759c · Relais compatible sur les ouvertures de développement
+
+[Deux séries F de 40 départs](U759-relais.md), toutes deux à 270/270 et 40/40 en 7 081 gestes, trois de plus que H. K termine six jeux en 483 gestes et 38 crédits. Après 34 abstentions initiales, le pilote historique prend en charge 6 598 gestes et 232 crédits. Aucune transmission et aucune reprise en cours de parcours. Aucun gain externe.
