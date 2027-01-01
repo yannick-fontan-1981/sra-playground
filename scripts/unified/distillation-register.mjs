@@ -63,12 +63,15 @@ function readVersion([mode,tag,arm]){
 const trajectory=t=>digest(t.steps.map(s=>[s.level,s.action,s.point?.x??null,s.point?.y??null,s.changed,s.after]));
 const pending='Absence de preuve';
 const historicalCards={
+  SS04:{page:'SS04.md#ss04',up:'Durée du maintien et substitution à tester séparément',
+    down:'Cinq crédits dans K, six avec le maintien temporaire',method:'Maintien pendant une traversée',
+    next:'Vérifier quand relâcher la contrainte de stabilité'},
   SS05:{page:'SS05.md#ss05',up:'Portée de déplacement testée contre oubli et contrôle local',
     down:'Six crédits dans K, dont quatre dépendent de la lecture de la loi antérieure',
     method:'Effet collectif selon la distance',next:'Préserver la portée valide en cas de nouvelle géométrie'},
   SS07:{page:'SS07.md#ss07',up:'Disponibilité régionale confirmée sur trajectoires',
-    down:'Six crédits reconstruits dont deux après décomposition régionale',method:'Mouvement relatif et renouvellement',
-    next:'Contrôler le maintien d’un accès pendant un passage conjoint'}
+    down:'Sept crédits, dont un exigeant un essai et la recherche d’un porteur',method:'Mouvement relatif et renouvellement',
+    next:'Distinguer matière transformable et mur quand les indices divergent'}
 };
 export function rows(){
   const history=versions.map(readVersion);
@@ -134,6 +137,7 @@ export function render(records){
     '[U779, lecture et comparaison](../U779-resultats.md). K 8/40, 64/270. Deux crédits de plus sur SS05 et deux sur SS07. Les huit jeux terminés conservent les mêmes trajectoires.','',
     '[U780, conservation des rôles](../U780-resultats.md). K 8/40 et 68/270. [SS05](SS05.md) atteint six crédits. SS07 change son choix et conserve quatre crédits. Les succès complets de K gardent leur trajectoire.','',
     '[U781, engagements partagés](../U781-resultats.md). K 8/40 et 70/270. Deux niveaux de plus sur SS07. Le maintien du résultat déjà produit est testé par retrait.','',
+    '[U782, maintenir un accès](../U782-resultats.md). K 8/40 et 74/270. [SS04](SS04.md) et [SS07](SS07.md) progressent. Le témoin temporaire gagne un crédit sur le premier et en perd un sur le second.','',
     '[Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.','',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];

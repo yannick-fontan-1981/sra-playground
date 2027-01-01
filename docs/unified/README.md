@@ -21546,3 +21546,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U782a · Besoin de maintien et hypothèse d'un effet supplémentaire
 
 [Protocole](U782-protocole.md). Tester si la présence des acteurs suffit à expliquer une ouverture après leur départ. Quand un danger paraît couper tous les accès, remettre en jeu les conséquences des contacts, même ceux déjà reliés. Contrôle sur les seules parties A+B.
+
+### U782b · Mesurer puis maintenir
+
+[Résultats des 560 parcours](U782-resultats.md). K isolé 8/40 et 74/270, quatre niveaux de plus. Sur SS07, expérience et substitution contribuent ensemble à un niveau. Sur SS04 un porteur temporaire permet de faire mieux. À score égal de 74, les profils diffèrent. Aucun gain indépendant.
