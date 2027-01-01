@@ -35,9 +35,13 @@ const implications=[
   ['addressable','repeat-demonstrated'],
   ['addressable','stable-source','uncontested']
 ];
-const capabilities=implications.map(([k,...v])=>primitive(k,v));
+export function compileQuestion(scheme){
+  const capabilities=scheme.map(([k,...v])=>primitive(k,v));
+  return (question,cost,control,keep=2)=>solve(question,cost,control,keep,scheme,capabilities);
+}
+export const answerQuestion=compileQuestion(implications);
 
-function direct(target,atoms,g,single){
+function direct(target,atoms,g,single,implications){
   // Fixed point at equal hypotheses, or a single round on the same facts.
   const at=new Map([...atoms].map(v=>[v,[]]));
   for(let round=0;round<implications.length;round++){
@@ -56,13 +60,13 @@ function direct(target,atoms,g,single){
   }
   return at.get(target);
 }
-export function answerQuestion(question,cost,control,keep=2){
+function solve(question,cost,control,keep,scheme,capabilities){
   const {relation,subject,known}=question;
   const atoms=new Set(known);
   const g=generation(cost,'reason-from-question');
   if(!g.spend('inspected',known.length))return {work:g.stats,stop:'missing-facts'};
   if(control.equipped||!control.join){
-    const path=direct(relation,atoms,g,!control.equipped);
+    const path=direct(relation,atoms,g,!control.equipped,scheme);
     return {work:g.stats,path:path??null,permission:!!path,way:control.equipped?'equipped':'single'};
   }
   const {proof,selected}=resolveEffects({goal:effect(relation,subject),providers:capabilities,

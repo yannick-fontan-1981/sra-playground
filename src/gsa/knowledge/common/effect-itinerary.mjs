@@ -1,5 +1,6 @@
 // Extend the observed displacement only over publicly comparable
 // support. A local exception gives a contact to try, not a known goal.
+import {reopen} from './continuity-window.mjs';
 import {move,unit,at,key,midpoint} from '../../factors/scene.mjs';
 import {coincide,translate,footprint} from './effect-observation.mjs';
 
@@ -38,6 +39,7 @@ function paths(n,last){
 }
 
 export function approach(scene,h,menu,remaining,g,cost,trace,options){
+  const retries=options.validity?reopen(h,scene,menu,remaining,g,cost,options,trace):null;
   const carry=!options.withoutResumption&&reuse(scene,h,menu,remaining,g,trace);
   if(carry)return carry;
   const dirs=menu.filter(move).sort((a,b)=>a-b);
@@ -55,7 +57,8 @@ export function approach(scene,h,menu,remaining,g,cost,trace,options){
     cost.budget.search--;trace.expanded++;
     for(const d of dirs){
       if(!g.spend('links',1+h.blocked.length))return [];
-      if(!options.insistent&&!permits(h,n.focus,d))continue;
+      const retry=i===0&&retries?.has(d);
+      if(!retry&&!options.insistent&&!permits(h,n.focus,d))continue;
       const pos=at(n.focus,unit[d],h.pitch),k=key(pos);
       if(keyed.has(k))continue;
       const box=translate(n.box,unit[d],h.pitch);
@@ -87,6 +90,10 @@ export function approach(scene,h,menu,remaining,g,cost,trace,options){
     if(i>=0)result.splice(i,0,v);
     else result.push(v);
     if(result.length>8){trace.overflow=true;result.pop()}
+  }
+  if(retries?.size)for(const plan of result){
+    const d=plan.commands[0];
+    if(retries.has(d))plan.renewal={from:h.focus.at,d,expected:'test-again'};
   }
   return result;
 }

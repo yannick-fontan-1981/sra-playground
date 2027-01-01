@@ -1,6 +1,7 @@
 // A measured change can ground an action beyond its original experiment.
 // Only facts from the prefix survive. No destination, direction of travel
 // or choice of operator is published by the measurement.
+import {materialize,checkAssembly,narrow,rejectPassage,settlePassage} from './continuity-window.mjs';
 import {layerMotion} from './overlap-motion.mjs';
 import {confirmLayers} from './transfer-review.mjs';
 import {inferRole} from './carried-role.mjs';
@@ -84,6 +85,10 @@ export function bindEffect(x,before,after,c,sites,cost){
     parts:group.length,box:frame,template:frame,mark:t,from:cue.at,focus:t,origin:c.p??midpoint(box),
     observations:1,failures:0,blocked:[],visits:[],rejected:[],
     seen:[cue.at,t.at],directions:[c.d],offset:touch?vector(cue.at,c.p):null};
+  if(x.options.validity&&!touch&&group.length>1){
+    h.coherence=materialize(group,cue,before,g);
+    if(!h.coherence){delete x.law;return {work:g.stats,refused:'unpaid-members'}}
+  }
   x.history={outcome:touch?'local-rewrite':'shift',at:m.to,point:c.p??cue.at};
   x.generated=g.stats;
   update(x,after,t);
@@ -132,15 +137,21 @@ function reportHit(x,before,after,a,c,cost){
   if(!m)return unknown(g.stats.cuts.length?'capacity':'identity-not-recovered');
   const did=!coincide(h.focus.at,m.to),touch=h.mode==='touch';
   const supported=touch?did:coincide(m.to,a.expected);
+  const union=checkAssembly(h,before,after,m,a,x.options,cost);
+  if(union)out.revision.assembly=union;
+  if(union?.stop)return unknown(union.stop);
+  if(a.renewal)out.revision.renewal={before:a.renewal,passed:!!supported};
   out.actual={to:m.to,from:h.focus.at,displacement:m.delta};
   out.status=supported?'confirmed':'contradicted';
   if(!supported){
     h.failures++;
     if(touch||did)return {...out,stop:'unexpected-displacement'};
-    h.blocked.push({from:h.focus.at,d:c.d});
+    if(x.options.validity)out.revision.refusal=rejectPassage(h,before,c.d,g,x.options);
+    else h.blocked.push({from:h.focus.at,d:c.d});
     h.route=null;
     out.revision.next='look-for-another-approach';
   }else{
+    if(a.renewal)out.revision.renewal.applied=settlePassage(h,c.d);
     h.from=h.focus.at;
     h.observations++;
     if(!h.directions.includes(c.d))h.directions.push(c.d);
@@ -155,6 +166,12 @@ function reportHit(x,before,after,a,c,cost){
       h.visits.push(a.destination);
       out.revision.next='contact-without-credit';
     }else out.revision.next=touch?'reanchor':'verify-remainder';
+  }
+  if(union?.apply){
+    narrow(h,union);
+    out.revision.primary=out.status;
+    out.revision.next='recompute-on-surviving-members';
+    if(out.status==='confirmed')out.status=union.verdict;
   }
   x.generated=g.stats;
   update(x,after,h.focus);

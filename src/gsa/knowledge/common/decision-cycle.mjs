@@ -33,7 +33,9 @@ function parameters(input){
       'ignoreReassignment','overprobe','withoutResumption','insistent',
       'reason','expect','join','reverse','flat','equipped','watch','constant','forget',
       'sticky','cutChoice','cutRecall','cutAssembly','suppressStatus','suppressTransfer','largest','fresh','decompose',
-      'layers','noReturn','rigidMotion','oneSurface','anyFill','noCache','billEvery','cutReturn','cutContact']);
+      'layers','noReturn','rigidMotion','oneSurface','anyFill','noCache','billEvery','cutReturn','cutContact',
+      'validity','shortReview','localClosure','reverseReview','flatReview','worldwide',
+      'keepUnion','keepRefusal','cutReview','strictBoundary','noMargin']);
     if(!Object.values(input.opportunity).every(t=>typeof t==='boolean'))throw Error('Invalid inquiry control');
   }
   if(input.correspondence!==undefined){

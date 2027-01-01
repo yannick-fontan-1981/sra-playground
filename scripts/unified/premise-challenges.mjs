@@ -49,6 +49,7 @@ function experiment(a,b,command,site,settings={}){
   return {x,play,trail};
 }
 const slide=(x,y=x,k=9)=>board([[x,8,4,1,3],[y,9,4,3,7],[17,9,2,2,k]]);
+export {board,experiment,slide};
 export function convoy(follows,settings){
   const h=experiment(slide(4),slide(8),{d:4},[4,8],settings);
   h.play([4],()=>slide(12,follows?12:8));

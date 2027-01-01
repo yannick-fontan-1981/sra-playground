@@ -21844,3 +21844,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U845a — Acquisition et révision en C](U845-protocole.md). Gel avant tirage. Ordres inverses et restauration en processus séparés, quatre familles de relations, sept régimes et trente lecteurs. Extension des contre-épreuves U844, sans communication de mémoire avec A+B.
 
 - [U845b — Portée apprise et réutilisée après redémarrage](U845-resultats.md). Dans C isolé, 16/32 à froid et 32/32 après deux acquisitions dans chaque ordre sur le lot principal. Sur 896 situations, 192 gains et 128 pertes face au départ froid. Deux exécutions complètes vérifiées. Le bénéfice repose notamment sur l’exploration équilibrée fournie. Registre et trois premières fiches reliés. Aucun essai natif dans ce lot.
+
+- [U846a — Validité d’une relation](U846-protocole.md). Comparaison préparée sur les seuls 40 départs admis. Une forme dont la frontière disparaît peut rester identifiable par le mouvement de son empreinte. Un changement de la zone d’intervention peut rouvrir un essai, sous contrôle de sa portée. Treize conditions, 136 tests. Les vingt diagnostics de départ sont déjà connus.

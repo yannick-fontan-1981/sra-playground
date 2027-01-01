@@ -1,3 +1,4 @@
+import {projectAssembly} from './continuity-window.mjs';
 import {at,unit,move,sameCommand,contains} from '../../factors/scene.mjs';
 import {coincide} from './effect-observation.mjs';
 import {layeredOffers} from './transfer-review.mjs';
@@ -29,16 +30,20 @@ export function useEffect(requests,{menu,remaining,cost},state){
       x.options.reticle?h.focus.at:at(h.focus.at,h.offset)}:{d};
     const expected=touch?null:at(h.focus.at,unit[d],h.pitch);
     if(!touch&&x.options.keepDirection&&v.commands.length>1&&h.directions.at(-1)!==d)continue;
-    const test=!!x.options.overprobe||touch||h.observations<2||!h.directions.includes(d)||v.commands.length===1;
-    const open=test&&(!!x.options.overprobe||h.observations<2||h.borrowed&&h.transmission?.uses===1);
+    const test=!!v.renewal||!!x.options.overprobe||touch||h.observations<2||!h.directions.includes(d)||v.commands.length===1;
+    const open=test&&(!!v.renewal||!!x.options.overprobe||h.observations<2||h.borrowed&&h.transmission?.uses===1);
     if(test&&(!cost.budget.probes||open&&!cost.budget.investigations)){
       refusals.push({reason:'measurement-limit'});continue;
     }
     if(cost.available<2){g.cut('reserve-comparison');break}
     if(!g.spend('formed',v.commands.length,1))break;
     const steps=touch?[operation]:v.commands.map(d=>({d}));
+    const members=projectAssembly(h,expected,g);
+    if(h.coherence?.length&&!members)break;
+    const {renewal,...itinerary}=v;
     const a={mode:h.mode,destination:v.destination,expected,probe:test,inquiry:open,
-      rest:touch?null:{...v,commands:v.commands.slice(1)},relative:!x.options.repeatOrigin,
+      ...renewal&&{renewal},...members&&{members},
+      rest:touch?null:{...itinerary,commands:v.commands.slice(1)},relative:!x.options.repeatOrigin,
       from:h.focus.at,after:1,alternative:['silent','linked','identity-lost','other-displacement']};
     const signal=touch?h.borrowed?'relocation-of-linked-content':'relocation-of-addressed-mark':'arrival-of-same-mark';
     const basis={id:r.id,signal,from:h.focus.at,to:v.destination,observed:h.observations,
@@ -78,6 +83,7 @@ export function predictUse(x,scene,command,cost){
   if(!r)return;
   const a=r.prediction;
   return {command,prediction:a,test:a.probe,application:true,inquiry:a.inquiry,
-    view:{change:r.signal,...a.coupled&&{other:a.coupled.predicted[1]},from:a.from,at:a.expected,within:1,alternative:a.alternative,
+    view:{change:r.signal,...a.members&&{members:a.members},...a.renewal&&{renewal:a.renewal},
+      ...a.coupled&&{other:a.coupled.predicted[1]},from:a.from,at:a.expected,within:1,alternative:a.alternative,
       target:a.destination,probe:a.probe,inquiry:a.inquiry,ifRejected:'mark-edge-or-revoke-continuity'}};
 }
