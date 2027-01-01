@@ -34,7 +34,7 @@ export function pairs(data){
 const strict=(t,p,q)=>both(t.y[p])&&neither(t.y[q]);
 const score=(list,name)=>count(list,t=>both(t.y[name]));
 const total=(list,name)=>sum(list,t=>count(t.y[name],r=>r.won));
-const describe=(list,base,name)=>{
+export const describe=(list,base,name)=>{
   const changes=list.flatMap(t=>t.y[base].flatMap((x,i)=>{
     const change=divergence(x,t.y[name][i]);
     return change?[change]:[];
@@ -49,7 +49,7 @@ const describe=(list,base,name)=>{
     strictLoss:list.filter(t=>strict(t,name,base)).map(t=>t.id),
     up:count(differences,v=>v>0),down:count(differences,v=>v<0),equal:count(differences,v=>v===0)};
 };
-const totals=(list,name)=>{
+export const totals=(list,name)=>{
   const all=list.flatMap(t=>t.y[name]),each=all.flatMap(t=>t.log);
   const acted=each.filter(t=>!t.abstain),moved=acted.filter(t=>!t.blocked);
   const times=each.map(t=>t.ms).sort((a,b)=>a-b);
@@ -99,7 +99,7 @@ export function canonicalBase(world){
   }
   return {shape,full};
 }
-function overlap(data){
+export function overlap(data){
   const fixed={start:[1,2,3,0],goal:[1,2,0,3],locks:[0,1]};
   const known=[[[0,2],[0,3],[1,2],[1,3]],[[0,1,3],[0,2,3],[0,1,2,3]]]
     .map(groups=>canonicalBase({...fixed,groups}));

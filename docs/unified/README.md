@@ -21414,3 +21414,7 @@ Sur [U765 désormais exposé](U765-transfert.md), la première tentative retrouv
 ### U766a2 · Ajouter le témoin de placement renforcé
 
 Le premier contrôle lancé sur les placements rétablit les paramètres de [U737](U737-condition.md). Il manquait le suivi des conditions en attente de [U738](U738-reprise.md), témoin à 1 149 plutôt que 1 140 sur les 1 536 conditions. Ajouter les trois passages avec maintien du suivi, dont le direct. Même graphe de décision que `55f0ebfe9`, mêmes images C déjà publiques, les premières comparaisons restent conservées.
+
+### U766b · La vérification commune aide deux usages et coûte au troisième
+
+[Bilan, coûts et retraits](U766-suite-commune.md) · [Fiche DIM6](distillation/DIM6.md). Sur C exposé, 31 296 épisodes et 206 730 commandes vérifiés. 256/256 couples de redistribution réalisables gagnés sous les deux apparences en 2 125 gestes, contre 250/256 en 3 179. La preuve commune avec réservation suffit au même score. Les extrémités économisent encore onze gestes. En réserve, même 31/48 avec six gestes gagnants économisés, derrière le spécialiste à 32. Les quatre pertes du calcul sans protection sont localisées et récupérées. Placement avec obligations, mêmes 1 149/1 536 et 22 344 gestes avec ou sans les 2 400 preuves. Le direct reproduit les choix. Poursuite en C séparé, aucune activation native.
