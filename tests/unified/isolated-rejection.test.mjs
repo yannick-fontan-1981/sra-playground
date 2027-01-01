@@ -9,7 +9,10 @@ import {restrict} from '../../src/gsa/knowledge/common/binding-domains.mjs';
 const c=()=>measure(initialEffort());
 function tooLarge(){
   const accepts=Array.from({length:513},(_,i)=>!!i);
-  return restrict(513,[{accepts,weight:1}],c());
+  // Inject the original oversized table at the frozen examiner boundary.
+  const cost=c(),ask=cost.q.ask;
+  cost.q.ask=(name,args,source)=>ask(name,{...args,'binding.roles':accepts.map(x=>[Number(x)])},source);
+  return restrict(513,[{accepts,weight:1}],cost);
 }
 test('the frozen reader may fail at 513 rows and the examiner cannot attribute a credit',()=>{
   const factory=()=>({consider:tooLarge});

@@ -21760,3 +21760,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U823a** · [Réserve de structures et de lois nouvelles](U823-protocole.md). Gel du générateur, des critères et des treize conditions avant tirage synthétique. Programme de décision inchangé depuis U821a. Comparaisons par base, par loi et par paire de vues.
 
 **U823r** · [Interruption de campagne](U823-interruption.md). Quatre rejets de matrice par le contrat de l'atlas. Le premier lancement est incomplet. Reprise intégrale sans changement du lecteur sur la même graine. Une exception reste un échec.
+
+**U824a** · [Compatibilité par blocs](U824-protocole.md). Corriger la soumission des grandes matrices en débitant chaque bloc à l'avance, sans lever les bornes. Même tirage que U823, résultat de développement séparé.
