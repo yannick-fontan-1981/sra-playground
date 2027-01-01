@@ -21454,3 +21454,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U771a · Atteindre plusieurs conditions par une combinaison d’effets
 
 [Protocole des vingt bras](U771-protocole.md). Relier le repère appris à une obligation de résultat, résoudre les effets conjoints et vérifier le programme après chaque retour. Le premier essai isolé sur FT09 passe de cinq à six niveaux en vérifiant le coût d’admission d’une comparaison concurrente. Un premier rejeu natif valide 75 gestes. Le gel doit vérifier l’attribution et les autres départs. Aucune conclusion indépendante ni modification du pilote historique.
+
+### U771b · Première reconstruction native des contraintes relatives
+
+[Comparaison des 800 essais](U771-resultats.md) · [Fiche FT09](distillation/FT09.md) · [75 gestes](distillation/FT09-gestes.md). K isolé passe de 7 à 8 jeux et de 46 à 52 niveaux sur les 40 départs A+B. Les 39 autres parcours sont identiques. L’oubli laisse un niveau, le premier programme court cinq et le calcul direct six sur FT09. La vérification des suites et l’admission d’une comparaison finançable ont une interaction de +1 niveau. La révision après un geste peu informatif reste à contrôler. Aucun nouveau jeu du jury attribué. Lancement distinct du relais sans mémoire transmise.
