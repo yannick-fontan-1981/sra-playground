@@ -65,7 +65,7 @@ function assignments(x,allows,g,options,why){
         group.maps=maps;
       }
     }else role=candidate?'ink':'shape';
-    const cycle=role==='ink'&&measured&&!options.noOrder&&
+    const cycle=role==='ink'&&measured&&!options.noOrder&&!options.noFacetOrder&&
       inferOrder(x.sites.get(sites[0]).box,token.split(',').map(Number),x.background,
         samples.map(t=>[hue(t.prior),hue(t.seen)]),g);
     choices.push({sites,role,confirmed:!!measured,maps:group.maps?.length,...cycle&&{order:[...cycle]}});

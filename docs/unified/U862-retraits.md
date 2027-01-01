@@ -1,0 +1,9 @@
+# U862c · Distinguer les ordres et les contributions du cours
+
+[Constat U862b](U862-resultats.md) · [Conditions](../../scripts/unified/transmission/withdrawals.mjs) · [Registre](distillation/registre.md)
+
+Le retrait historique de l’ordre masque deux usages. Le filtre des attributs d’une série influe sur les prédicats de classe. La lecture de transformations successives peut prévoir un nouvel état. L’hypothèse est que seule la première intervention explique la rupture de CATL au geste 9, seule la deuxième celle de LS20 au geste 128. L’effet conjoint sur les autres cas reste à vérifier. Conserver le contrôle historique, vérifier son identité avec U862b et celle de l’actif avant toute attribution.
+
+Placer chaque retrait sur les six mêmes ouvertures de développement. Pour chacune des dix-sept propositions, conserver les seize autres, le langage de calcul et les plafonds. Examiner la première différence de décision, les trajectoires et niveaux réellement obtenus, les pertes, les cas sans effet et les coûts. Une déclaration peut modifier le prix de consultation sans changer le choix. La première divergence peut aussi résulter d’une compétition pour le calcul. Identifier lorsque possible la proposition, la liaison ou l’éligibilité absente. Les contributions conditionnelles ne sont jamais additionnées. Un résultat inchangé au retrait n’établit aucune inutilité universelle.
+
+Les contrôles sans cours, les contributions conjointes et le nouveau départ existent au gel précédent. Le lecteur sans intervention conserve son fonctionnement. Aucune observation sur les confirmations ou D, aucune mémoire entre parties, H hors processus, 32 branches maximum et compte de réception intact. Seuls changent les interrupteurs de retrait dans le lecteur d’étude. La suite N3 en C repose sur des données distinctes, sans effet sur ces mesures.

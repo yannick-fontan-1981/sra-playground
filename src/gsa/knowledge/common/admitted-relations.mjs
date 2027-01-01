@@ -60,7 +60,7 @@ const inferLabel=compileQuestion([
   ['transfer','designation','comparable-query','labelled-groups'],
   ['change-disagreement','separate','transfer']
 ]);
-const flags=['neutralReadings','cutClassInfluence','noClassMeasure','atomic','noVariety','noFrequency','noOrder','noComparison','reestimate','noSharedTest','noReceipt','noProofCheck','noReserve','noOther','lowFirst','noContours','noPropagation','orderedOnly','keepFit','noLearnedRows','independentQueries','useConjectures','passive','unlinked','flat','reverse','direct','first','frozen','ignoreConflict',
+const flags=['neutralReadings','cutClassInfluence','noClassMeasure','atomic','noVariety','noFrequency','noSequence','noFacetOrder','noComparison','reestimate','noSharedTest','noReceipt','noProofCheck','noReserve','noOther','lowFirst','noContours','noPropagation','orderedOnly','keepFit','noLearnedRows','independentQueries','useConjectures','passive','unlinked','flat','reverse','direct','first','frozen','ignoreConflict',
   'enumerate','systematic','disable','late','unreserved','ignoreStock','freshInvestigation','noMovement',
   'noRefocus','looseRefocus','observeRefocus','noRevision','noAffinity','invertMotion','unitary','speculative','noFactoring','noCross','noOrder','ignoreOrbit',
   'noTime','uniformTime','noSettlement','nearest','noOcclusion','tickOnRefusal','keepTransient','noFutureReserve','noVariation','noResourceGuide','noCarry','noPriorRole','noPriorDisplacement','noPriorOrder','localOnly','noClock','routeSupply','noFinishBudget','solidEdge','noRangeRepair','separateGeometry','cancelOnDiscovery','eraseView','noSchema','ignoreNewArea'];

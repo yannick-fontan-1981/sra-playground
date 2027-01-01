@@ -16,7 +16,7 @@ function columns(records,g,o){
     const alphabet=new Set(all.flat());
     add([k,'size'],'number',1,all.map(v=>v.length));
     if(!o.noVariety)add([k,'distinct'],'number',2,all.map(v=>new Set(v).size));
-    if(!o.noOrder){
+    if(!o.noOrder&&!o.noSequence){
       add([k,'runs'],'number',2,all.map(v=>v.reduce((n,x,i)=>n+Number(i===0||x!==v[i-1]),0)));
       if(all.every(v=>v.length)){
         add([k,'start'],k,2,all.map(v=>v[0]));
