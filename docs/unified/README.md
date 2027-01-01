@@ -21376,3 +21376,7 @@ La vérification du format de sélection refuse les majuscules avant tout dépar
 ### U762a · Reconnaître un passage qui modifie sa propre réserve
 
 [Observation passive sur les départs autorisés](../../scripts/unified/reachable-shadow.mjs). Le capteur sur grille mesure les positions, les effets des contacts et l'exposition d'une nouvelle composante. Les destinataires interchangeables rejoignent les obligations d'alignement sans imposer leur affectation. Lecture du financement avant la dépense et du solde prévu par hypothèse, puis contrôle du retour. Pas d'autorité d'action pour cette représentation. Première relecture sur SS07 exposé, neuf conversions prévues et suivies, une conversion manquée sous une condition révélée après coup. Trois autres disparitions ne suffisent pas à établir une conversion. Vérifier la stabilité d'H et la chaîne complète des mesures sur A+B avant tout essai actif. Conserver le défaut et les exclusions.
+
+### U761c · Huit niveaux repris au secours, quinze gestes supplémentaires
+
+[Verdict du relais lancé avant U762a](U761-relais.md). 80 départs, 14 177 commandes contrôlées. Les deux conditions F atteignent 40/40 et 270/270. K agit sur sept départs et reçoit 46 crédits en 777 gestes. Le secours conserve 224 crédits en 6 319 gestes. Première différence sur DIM6 au geste 32. Aucune perte en niveaux, aucun gain indépendant.
