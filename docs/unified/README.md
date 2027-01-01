@@ -21790,3 +21790,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U830** · [Premiers niveaux réellement manqués](U830-ouvertures.md). Rejeu des 1 377 gestes de dix parcours de développement. Deux pertes avec épuisement des recherches de chemin, trois avec épuisement des arêtes. Deux réponses opposées à la même hypothèse de participation. Attribution à éprouver avant toute conclusion.
 
 **U831a** · [Questionner la composition d'un groupe](U831-protocole.md). Le modèle construit des hypothèses de participation et compare les tests depuis la forme et les obligations. Calculs de révision partagés sans sélection historique. Premier changement de geste, aucun gain sur les deux diagnostics, onze bras prévus sur A+B.
+
+**U831b** · [Composition et rôle des participants](U831-resultats.md). 440 parcours, 40 362 gestes. Les onze bras restent à 15/40 et 109/270 sans perte. Trois parcours modifiés, quatre mesures et un remplacement justifié, aucune victoire attribuable. Dépense de calcul en hausse. Seuls A+B ont été rejoués.

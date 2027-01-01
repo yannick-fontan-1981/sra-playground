@@ -320,6 +320,7 @@ export function render(records){
     '[U815, F12](../U815-resultats.md). SERI et TR87 passent de H à K dès le premier geste, sans perte de crédit. Les trajectoires et auteurs identiques à F11 renvoient aux lignes précédentes. [U819](../U819-resultats.md) mesure à part le transfert C des correspondances.', '',
     '[U822](../U822-resultats.md). Les mêmes quinze parcours K10 sont rejoués à l’identique sur les quarante départs. Voir les lignes K antérieures et [les dossiers des quinze succès](K10.md). [TR87 sans la mémoire](TR87.md#u822) reste à quatre crédits. [U821](../U821-resultats.md) isole le transfert synthétique.', '',
     '[U826](../U826-resultats.md). Les 15 succès de K10 conservent leurs commandes, leurs retours et les verdicts [dans les deux sens](K10.md). La nouvelle maille n’agit sur aucun départ natif. Elle reste à transférer après [U825](../U825-resultats.md).', '',
+    '[U831](../U831-resultats.md). Les quinze réussites de [K10](K10.md) gardent leurs trajectoires et leurs deux verdicts. Sur SS07, l’analogie consomme 185 arêtes supplémentaires sans changer de commande. SS08, SS09 et SS10 donnent lieu à des contrôles de composition du groupe, sans crédit nouveau.', '',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];
   for(const t of records){

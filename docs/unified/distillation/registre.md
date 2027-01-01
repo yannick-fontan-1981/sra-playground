@@ -88,6 +88,8 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 
 [U826](../U826-resultats.md). Les 15 succès de K10 conservent leurs commandes, leurs retours et les verdicts [dans les deux sens](K10.md). La nouvelle maille n’agit sur aucun départ natif. Elle reste à transférer après [U825](../U825-resultats.md).
 
+[U831](../U831-resultats.md). Les quinze réussites de [K10](K10.md) gardent leurs trajectoires et leurs deux verdicts. Sur SS07, l’analogie consomme 185 arêtes supplémentaires sans changer de commande. SS08, SS09 et SS10 donnent lieu à des contrôles de composition du groupe, sans crédit nouveau.
+
 | Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |
 |---|---|---:|---|---:|---|---|---|---|---|
 | [AMZE](../U769-attribution.md#amze) | [H U722b](../evidence/U722b-intact.json.gz) | 6 | H | 34 | — | cours conditionnel | Dépendance sur source, parent à tester | Réemploi à tester | Vérifier la validité du prochain pas et la ressource à préserver, y compris quand le plus court trajet la consomme |
