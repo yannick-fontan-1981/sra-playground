@@ -49,3 +49,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 - [U857b — Préserver une fonction sous visibilité partielle](U857-resultats.md) · [LS20 niveau 7 et bilan](distillation/LS20-L7.md). 32 920 gestes vérifiés. K instruit à 17/40, 131/270 en 4 442 gestes, témoin à 15/40, 119/270 en 4 087. LS20 7/7 en 388 gestes avec réemploi local. Deux interactions de +1 sur le même crédit. Aucune perte, enseignement explicite, aucun gain indépendant revendiqué.
 
 - [U858a — Dépendances et raccordements révisables](U858-protocole.md). Dossier H séparé de trois admissions, deux propositions explicites, 85 tests. Gel des comparaisons sur A+B et de dix-neuf contrôles sur six cas.
+
+- [U858b — Relations conditionnelles et révisions](U858-resultats.md) · [LOGI, six niveaux](distillation/LOGI.md). 29 949 commandes vérifiées. Élève instruit 18/40 et 135/270, témoin 15/40 et 119/270. LOGI 6/6 en 26 gestes, interaction +1. Aucune perte active. Deux niveaux perdus en passif par concurrence de calcul. V1 explicite, transfert indépendant ouvert.
