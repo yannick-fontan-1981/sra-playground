@@ -31,3 +31,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 - [U862b — Distiller le classement en contexte](U862-resultats.md). K instruit passe de 18/40 et 135/270 à **19/40 et 141/270**. Un seul changement de trajectoire, sur [CATL](distillation/CATL.md), 6/6 en 48 gestes. Première fiche N1 éprouvé en développement, N2 partiel, N3 non éprouvé. Nouvelle induction sur place à chaque niveau. Aucun gain à l’aveugle revendiqué. [Mandat N1–N3](GSA-trois-niveaux-enrichissement-intellectuel.md) et [fiche permanente](GSA-fiche-trois-niveaux.md) intégrés au [registre](distillation/registre.md).
 
 - [U862c — Isoler les deux sens de l’ordre et les dix-sept leçons](U862-retraits.md). Quatre conditions sur l’ordre, puis une privation à la fois, sur les mêmes six développements. Aucun changement de la politique active.
+
+- [U862d — Dix-sept retraits élémentaires et les deux usages de l’ordre](U862-contributions.md). Seize retraits changent les choix et les crédits sur six cas. L’inversion d’une intervention contribue à CATR et à LOGI. Ordre des signes et ordre temporel ont des effets séparés. 8 420 gestes contrôlés, aucun gain de score revendiqué.
