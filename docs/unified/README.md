@@ -21510,3 +21510,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U777b–c · Une fonction peut survivre au démenti d’une autre
 
 [Mesures et contrôles](U777-resultats.md) · [SS07](distillation/SS07.md). 3 743 ensembles d’effets locaux reconstruits à l’identique, 3 559 compatibles sur 3 669 retours lisibles. Solde régional vérifié sur 65 conversions, contre 54 et 48 par comptage. Suivi de neuf unités jusqu’à une autre conversion contre sept avec exigence de confirmation globale. La restriction aux seuls faits inchangés suffit ici. SS08 interrompt la continuité. Aucun geste autonome supplémentaire à ce stade.
+
+### U778a · Décider à partir d’une pénurie et de rôles complémentaires
+
+[Protocole et retraits](U778-protocole.md). Le modèle expérimental relie la nécessité de franchir une frontière aux contacts qui permettent de transformer une charge. Comparaison sur A+B, sans action reçue du spécialiste. L’effet de l’enquête, celui de l’attribution et celui du renouvellement restent à séparer.

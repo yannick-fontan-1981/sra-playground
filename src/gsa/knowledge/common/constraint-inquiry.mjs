@@ -10,7 +10,8 @@ export function facts(v){
     vocabulary:v.x.domain,permitted:v.model.targets,orders:v.order,
     footprints:v.values.map((_,i)=>candidate(v,i).map(t=>t.parts))};
 }
-export function createInquiry({reference={},...settings}={}){
+export const createInquiry=options=>combine(options);
+export function combine({reference={},...settings}={},shared){
   record(reference,[],['cold','absolute','relative','local','noScale','noToken','pooled',
     'reverseMeaning','descent','rebuild','disabled','unreserved','unlinked','noRight','contrast','discard','silent','deferred','allGrades',
     'reopenEffects','inspectChoice','noSource','noOther','always','noAdoption']);
@@ -19,7 +20,7 @@ export function createInquiry({reference={},...settings}={}){
     reference.reopenEffects&&!reference.silent||(reference.always||reference.noSource||reference.noOther||
       reference.noAdoption)&&!reference.reopenEffects||reference.noSource&&reference.noOther)
     throw Error('Unknown mechanism control');
-  if(reference.disabled)return movementInquiry(settings);
+  if(reference.disabled)return movementInquiry(settings,shared);
   const options=Object.freeze({...reference});
   let saved,v,expected,formation,inspected,ready=false;
   const layer={
@@ -51,7 +52,7 @@ export function createInquiry({reference={},...settings}={}){
       return proposals;
     }}
   };
-  const model=movementInquiry(settings,undefined,layer);
+  const model=movementInquiry(settings,shared,layer);
   let audit;
   return Object.freeze({...model,
     consider(input){

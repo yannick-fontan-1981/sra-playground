@@ -71,6 +71,16 @@ function describe(view,remaining){
       pose('align',pending.filter(i=>members.includes(i)),'contact-response',role+'-alignment',
         role+'-marks',{members});
     }
+    // A contact with no known recipient may be a source of change.
+    // Keep this as an experimental end with its own criterion. Reaching
+    // this point is never evidence that the actual goal is satisfied.
+    if(pending.length&&view.pool?.encountered){
+      const unseen=view.pool.conditions.filter(c=>!c.gates.length).flatMap(c=>c.plates)
+        .filter(i=>!view.pool.encountered.includes(i));
+      for(const i of new Set(unseen))
+        pose('align',[i],'observe-remote-change','previously-unpaired-contact',
+          'unresolved-trigger/'+i,{sample:i});
+    }
     if(new Set(marks.map(t=>t.role)).size>1)
       pose('align',pending,'joint-occupancy','simultaneous-alignment','concurrent-marks',{members:identities});
   }
@@ -123,6 +133,9 @@ function information(x,g){
       ...a.local&&{previouslyOccupied:a.local},...a.origin&&{priorAvailability:a.origin},observations:a.observed,confirmed:a.confirmations,also:g.contacts?'response-of-another-site':null};
   }
   if(g.contacts)return {needs:'response-of-another-site',by:'before-arrival'};
+  if(g.effect==='align'&&g.sample!=null)return {
+    needs:'effect-without-known-receiver',by:'before-spending-last-accessible-unit',
+    rivals:['no-change','revealed-passage','hidden-condition','unexpected-loss'],affected:[g.sample]};
   if(g.effect==='align')return {
     needs:'how-to-realize-correspondences',by:'before-consuming-available-support',
     rivals:['independent-occupancy','maintained-dependency','reusable-support'],
@@ -161,7 +174,7 @@ export function agenda({frame,menu,remaining},facts,{episode=0,tick=0,without=[]
         forecasts:[g.signal],counterexamples:['missing-credit','unexpected-effect']
       },{premises:[ref],status:'assumed',until:tick});
       const end=book.put('goal','end/'+id,{
-        result:g,evidence:[ref],completion:g.test,rivals,signal:'public-credit'
+        result:g,evidence:[ref],completion:g.test,rivals,signal:g.sample!=null?'public-response':'public-credit'
       },{premises:[claim.id],status:'assumed'});
       const due=book.put('obligation','due/'+id,{
         condition:g.missing,mode:'establish',beneficiary:end.id,due:remaining,

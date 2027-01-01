@@ -83,6 +83,7 @@ function inspect(x,before,after,{ticket,view},cost){
   return {actual,status:same?'confirmed':'contradicted',prior:result.prior,left:result.left,
     ...law&&{revision:law},...stop&&{stop},...supported&&{balance:supported.balance}};
 }
+export const surfaceMeasures=Object.freeze({measure,forecast,inspect});
 export function createInquiry({availability={},...settings}={}){
   record(availability,[],['disabled']);
   if(Object.values(availability).some(t=>typeof t!=='boolean'))throw Error('Unknown observation setting');
