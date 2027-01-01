@@ -2,9 +2,13 @@
 // Grouping by the same returned observable precedes every later fork.
 import {weave,follows} from './strategies.mjs';
 import {canonical} from './knowledge.mjs';
+import {jointWitness} from './guarantee.mjs';
 
 export function compose(requests,arguments_,context,options={}){
   const {cost,remaining,previous}=context;
+  const proof=options.joint&&jointWitness(requests.length,arguments_,context,
+    {...options.joint,visible:options.visible,singleRank:options.singleRank});
+  if(proof?.witnesses)arguments_=proof.witnesses;
   const track=options.obligations&&arguments_.some(a=>a.pending?.length);
   const rows=arguments_.map(a=>({world:a.world,...track&&{pending:a.pending??[]},steps:a.steps.map((command,i)=>({
     command,credit:i===a.steps.length-1,seen:a.read?.[i]??null
@@ -13,6 +17,7 @@ export function compose(requests,arguments_,context,options={}){
     previous:previous?.steps[0],visible:options.visible!==false,risk:true,externalRank:!!options.singleRank});
   const attempts=[{effects:rows.length,checked:result.costs,
     missing:result.missing,reason:result.reason??null}];
+  if(proof)attempts.push({joint:proof.event});
   if(!result.plan&&!result.validated)return {offers:[],attempts,lack:result.reason,
     ...result.reason==='search-limit'&&{cut:result.reason}};
   const offers=[];

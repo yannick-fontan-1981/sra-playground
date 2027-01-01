@@ -118,12 +118,13 @@ function reconcile(x,before,after,receipt,cost,ordinary,menu,{fixed}){
 }
 
 export function createInquiry({terms={},...settings}={}){
-  record(terms,[],['domain','recompute','fixed','independent','tied']);
-  const {domain=contracts,recompute=false,fixed=false,independent=false,tied=false}=terms;
+  record(terms,[],['domain','recompute','fixed','independent','tied','endpoints']);
+  const {domain=contracts,recompute=false,fixed=false,independent=false,tied=false,endpoints=false}=terms;
+  const {joint=false,project=true,showOnly=false,reserve=true}=settings.variation??{};
   if(!Array.isArray(domain)||!domain.length||new Set(domain).size!==domain.length||
-    domain.some(k=>!contracts.includes(k))||[fixed,recompute,independent,tied].some(x=>typeof x!=='boolean'))
+    domain.some(k=>!contracts.includes(k))||independent&&joint||[fixed,recompute,independent,tied,joint,project,showOnly,endpoints,reserve].some(x=>typeof x!=='boolean'))
     throw Error('Invalid comparison');
-  const options={domain:domain.slice(),fixed,recompute,independent,tied,direct:!!settings.direct};
+  const options={domain:domain.slice(),fixed,recompute,independent,tied,joint,project,showOnly,endpoints,reserve,direct:!!settings.direct};
   return assembleInquiry(settings,undefined,undefined,undefined,{
     activate:(...args)=>activate(...args,options),
     measurements:{match:[anticipate,(...args)=>reconcile(...args,options)]},

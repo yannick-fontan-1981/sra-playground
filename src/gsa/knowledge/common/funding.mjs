@@ -2,7 +2,7 @@
 // prefix composition as for exchange. No supplier can nominate an action.
 import {canonical} from './knowledge.mjs';
 import {compose} from './compose.mjs';
-import {effect,calculator,naturals,reading,possibilities,control} from './endowment.mjs';
+import {effect,calculator,naturals,reading,possibilities,control,operation} from './endowment.mjs';
 
 const out=Symbol('exhausted');
 const unknown=Symbol('unverified');
@@ -124,7 +124,36 @@ export function capacity(rs,context,options){
     if(e!==out&&e!==unknown)throw e;
     return {offers:[],attempts:[need],cut:e===out?'capacity-work-limit':'unavailable-quantity-effect'};
   }
-  const p=compose(rs,rows,context,options);
+  // Reproject a candidate from a different quantity law before accepting
+  // it as a common witness. A repeated control must still be possible at
+  // its own date. It must discharge all outstanding obligations.
+  function replay(world,commands){
+    const kind=rs[world].law.exchange,steps=[],done=[],read=[],stock=[];
+    let state=q;
+    try{
+      for(const command of commands){
+        const i=operation(state,command);
+        if(!possibilities(state).includes(i))return;
+        const next=project(state,i,kind);
+        if(next.w===state||!sameReading(command,next.command))return;
+        const left=naturals(next.w);
+        steps.push(next.command);
+        done.push(naturals(state).filter(j=>!left.includes(j)));
+        stock.push(next.w.vector);
+        state=next.w;
+        if(!left.length)return {world,steps,read,done,
+          basis:{sites:done.flat(),law:kind,stock},
+          assumptions:['one-unit-for-a-binding',...steps.some(s=>s.d!==6)?
+            ['visible-vacancy-order','repeat-partial-operation']:[]],
+          info:[],sideEffects:['consumes-or-releases-a-unit']};
+        read.push(next.observed);
+      }
+    }catch(e){
+      if(e!==out&&e!==unknown)throw e;
+    }
+  }
+  const p=compose(rs,rows,context,options.joint?
+    {...options,joint:{...options.joint,replay}}:options);
   p.attempts.unshift(need);
   if(options.consult&&p.offers.length&&!p.cut){
     const proposal=options.consult(rs,context,rows,p,options);

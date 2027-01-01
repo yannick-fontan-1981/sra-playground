@@ -55,13 +55,22 @@ function potentials(x,requests,{memo,cost},options){
   const stamp=canonical({controls,guards,vacant,target,failures});
   const prior=memo.potentials;
   const store=!options.recompute&&prior?.stamp===stamp?prior.tables:new Map();
-  const queue=[],tables=[],unknown=[];
+  const queue=[],tables=[],unknown=[],impossible=[];
+  if(options.endpoints&&!cost.assess(1,requests.length*guards.length))return;
   const rejected=new Set(failures.map(t=>key(t.state)+'/'+key(t.at)));
   const rejectedAt=(values,op)=>rejected.has(key(values)+'/'+key(op.at));
   const {budget}=cost;
   for(const r of requests){
     const terms=r.law.terms,id=key(terms);
     const admit=qualify(x,terms,options.direct);
+    // A service required over the entire interval also has to hold
+    // on its two endpoints. Failure excludes this project, never the
+    // physical hypothesis. Do not memoize impossibility at a new origin.
+    if(options.endpoints&&!admit(x.values,target)){
+      impossible.push(tables.length);
+      tables.push({lookup:new Map(),admit,id,excluded:true});
+      continue;
+    }
     let lookup=store.get(id);
     if(!lookup){
       lookup=new Map();
@@ -89,9 +98,9 @@ function potentials(x,requests,{memo,cost},options){
       lookup.set(k,node);queue.push({to:node,admit,lookup});
     }
   }
-  for(const {id,lookup}of tables)store.set(id,lookup);
+  for(const {id,lookup,excluded}of tables)if(!excluded)store.set(id,lookup);
   if(!options.recompute)memo.potentials={stamp,tables:store};
-  return {tables,rejectedAt,reused:tables.length-unknown.length,developed:queue.length};
+  return {tables,rejectedAt,impossible,reused:tables.length-unknown.length-impossible.length,developed:queue.length};
 }
 
 const click=p=>({d:6,p});
@@ -135,7 +144,29 @@ export function rearrange(requests,context,options){
   // same projections, without weaving the different assumptions.
   const usable=options.independent?
     args.slice().sort((a,b)=>a.steps.length-b.steps.length).slice(0,1):args;
-  const outcome=compose(requests,usable,context,{visible:true,singleRank:true,permitRisk:true});
-  outcome.attempts.unshift({reused,developed,distances:tables.map(t=>t.lookup.get(origin)?.length??null)});
+  // Distance tables are exhaustive on this finite graph. Impossibility
+  // of completion here does not refute a law about the physical world.
+  const unreachable=tables.flatMap(({lookup},i)=>
+    (lookup.get(origin)?.length??Infinity)>remaining?[i]:[]);
+  function replay(world,steps){
+    const {admit}=tables[world],target=x.alternatives[0],read=[],done=[];
+    let state=before;
+    for(const step of steps){
+      if(!cost.assess(0,1+controls.length+x.incidence.guards.length))return;
+      const op=controls.find(c=>same(c.at,step.p));
+      if(!op||rejectedAt(state,op))return;
+      const next=rotate(state,op.members);
+      if(!admit(state,next))return;
+      const credit=same(next,target);
+      read.push(credit?null:next);
+      done.push(next.flatMap((v,i)=>v===target[i]?[i]:[]));
+      if(credit)return {world,steps:steps.slice(0,read.length),done,read,
+        basis:{sites:done.at(-1)},info:[],sideEffects:['intermediate-reassignment']};
+      state=next;
+    }
+  }
+  const joint=options.joint&&{replay,unreachable,project:options.project,showOnly:options.showOnly,reserve:options.reserve};
+  const outcome=compose(requests,usable,context,{visible:true,singleRank:true,permitRisk:true,joint});
+  outcome.attempts.unshift({reused,developed,...options.endpoints&&{impossible:result.impossible},distances:tables.map(t=>t.lookup.get(origin)?.length??null)});
   return outcome;
 }

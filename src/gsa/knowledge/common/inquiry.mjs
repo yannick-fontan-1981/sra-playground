@@ -13,9 +13,11 @@ export function createInquiry(input={}){
   return assembleInquiry(input);
 }
 export function assembleInquiry({variation={},resources,...settings}={},consult,settlement,roles,layer){
-  const options={obligations:false,independent:true,question:true,visible:true,permitRisk:true,...variation};
-  record(variation,[],['obligations','independent','question','visible','permitRisk']);
+  const options={obligations:false,independent:true,question:true,visible:true,permitRisk:true,
+    joint:false,project:true,showOnly:false,reserve:true,...variation};
+  record(variation,[],['obligations','independent','question','visible','permitRisk','joint','project','showOnly','reserve']);
   if(Object.values(options).some(v=>typeof v!=='boolean'))throw Error('Unsupported intervention');
+  options.joint=options.joint&&{project:options.project,showOnly:options.showOnly,reserve:options.reserve};
   const effects={fill:(r,c,ordinary)=>enterprises(r,c,ordinary,options)};
   const extensions={roles,extend:relations,measurements:{exchange:[expect,revise]}};
   if(resources!=null){
