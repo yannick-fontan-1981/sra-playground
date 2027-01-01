@@ -113,6 +113,8 @@ U839 et U841, [contrôle des deux premières dispositions](../evidence/U843a-pre
 
 [U844, contre-épreuves des trois premières fiches](../U844-contre-epreuves.md). Le suivi du premier point peut cacher une séparation du groupe, un refus peut expirer et une origine unique peut tromper. Les essais synthétiques sont isolés.
 
+[U845, restitution après redémarrage](../U845-resultats.md). Dans C, la confrontation de deux conventions change les conditions de transfert vers un quatrième type de déplacement. Les trois fiches isolent la part apportée par chaque analogue. Aucune mémoire des parties natives n’a été introduite ou sauvegardée dans ces essais.
+
 ### Autres résultats par version
 
 | Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |
