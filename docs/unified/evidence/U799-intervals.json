@@ -1,0 +1,2253 @@
+{
+  "initial": {
+    "memory": "f88aea453b71bb17ffb1329b49ef575c6b3da724b40a84cc23b9d106f98b5bc5",
+    "options": {},
+    "episodes": [
+      {
+        "opening": "6c2e0b2507fe793aee3c2cd2a02b817ac56636d593525179139f9f82be3d1ad4",
+        "actions": [
+          0,
+          1,
+          2,
+          "reset",
+          1,
+          0,
+          2
+        ],
+        "returns": "d87cacc6eae825d44894ad245d9d05a5fffad27ab498b21e118d514ff9c68076",
+        "report": {
+          "stop": "credit",
+          "proposals": [
+            {
+              "budget": 7,
+              "restart": false,
+              "terms": [
+                "available"
+              ],
+              "learned": false,
+              "scope": "2.0.0",
+              "forecast": {
+                "predicted": true,
+                "rivals": []
+              },
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "cold": {
+                "ops": [
+                  0,
+                  1,
+                  2
+                ],
+                "properties": {
+                  "available": true,
+                  "continuous": false,
+                  "linked": false,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": false
+                },
+                "terminal": 1,
+                "merged": 1,
+                "splits": 0,
+                "at": 6
+              },
+              "inferred": {
+                "ops": [
+                  0,
+                  1,
+                  2
+                ],
+                "properties": {
+                  "available": true,
+                  "continuous": false,
+                  "linked": false,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": false
+                },
+                "terminal": 1,
+                "merged": 1,
+                "splits": 0,
+                "at": 6
+              },
+              "applied": false,
+              "charge": {
+                "expansions": 4,
+                "edges": 12,
+                "searches": 1,
+                "branches": 3,
+                "comparisons": 6,
+                "tests": 2,
+                "limits": 0,
+                "peakQueue": 2
+              }
+            },
+            {
+              "budget": 3,
+              "restart": true,
+              "terms": [
+                "available"
+              ],
+              "learned": false,
+              "scope": "2.0.0",
+              "forecast": {
+                "predicted": true,
+                "rivals": []
+              },
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "cold": {
+                "ops": [
+                  1,
+                  0,
+                  2
+                ],
+                "properties": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": true,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": true
+                },
+                "terminal": 2,
+                "merged": 0,
+                "splits": 1,
+                "at": 6
+              },
+              "inferred": {
+                "ops": [
+                  1,
+                  0,
+                  2
+                ],
+                "properties": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": true,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": true
+                },
+                "terminal": 2,
+                "merged": 0,
+                "splits": 1,
+                "at": 6
+              },
+              "applied": false,
+              "charge": {
+                "expansions": 9,
+                "edges": 27,
+                "searches": 2,
+                "branches": 3,
+                "comparisons": 6,
+                "tests": 5,
+                "limits": 0,
+                "peakQueue": 2
+              }
+            }
+          ],
+          "receipts": [
+            {
+              "structure": "2.0.0",
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "features": {
+                "available": true,
+                "continuous": false,
+                "linked": false,
+                "constant": false,
+                "returns": false,
+                "fresh": true,
+                "shared": false
+              },
+              "predicted": true,
+              "cost": 3,
+              "success": false
+            },
+            {
+              "structure": "2.0.0",
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "features": {
+                "available": true,
+                "continuous": true,
+                "linked": true,
+                "constant": false,
+                "returns": false,
+                "fresh": true,
+                "shared": true
+              },
+              "predicted": true,
+              "cost": 4,
+              "success": true
+            }
+          ],
+          "left": 0,
+          "attempts": 2,
+          "cost": {
+            "expansions": 9,
+            "edges": 27,
+            "searches": 2,
+            "branches": 3,
+            "comparisons": 6,
+            "tests": 5,
+            "limits": 0,
+            "peakQueue": 2
+          }
+        }
+      }
+    ]
+  },
+  "lesson": {
+    "log": {
+      "revision": 1,
+      "batches": [
+        [
+          [
+            {
+              "structure": "2.0.0",
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "features": {
+                "available": true,
+                "continuous": false,
+                "linked": false,
+                "constant": false,
+                "returns": false,
+                "fresh": true,
+                "shared": false
+              },
+              "predicted": true,
+              "success": false,
+              "cost": 3
+            },
+            {
+              "structure": "2.0.0",
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "features": {
+                "available": true,
+                "continuous": true,
+                "linked": true,
+                "constant": false,
+                "returns": false,
+                "fresh": true,
+                "shared": true
+              },
+              "predicted": true,
+              "success": true,
+              "cost": 4
+            }
+          ]
+        ]
+      ]
+    },
+    "local": {
+      "revision": 1,
+      "entries": [
+        {
+          "scope": "2.0.0",
+          "missed": 0,
+          "counts": {
+            "groups": 1,
+            "successful": 1,
+            "failed": 1,
+            "acceptedCost": 4,
+            "rejectedCost": 3
+          },
+          "cards": [
+            {
+              "key": "service-contrast-0",
+              "revision": 1,
+              "category": "principle",
+              "functions": [
+                "reasoning",
+                "mobilization"
+              ],
+              "origin": "induced",
+              "status": "tested",
+              "roles": {
+                "obligation": "condition-to-complete",
+                "service": "active-bearing-set"
+              },
+              "links": [
+                {
+                  "kind": "specializes",
+                  "key": "protected-window",
+                  "revision": 1,
+                  "roles": {
+                    "obligation": "obligation",
+                    "service": "service"
+                  }
+                }
+              ],
+              "conditions": {
+                "necessary": [
+                  [
+                    "obligation",
+                    "pending",
+                    true
+                  ]
+                ],
+                "exclude": [],
+                "sufficient": [],
+                "supposed": [],
+                "unknown": []
+              },
+              "effect": "evaluate-window",
+              "forecast": "completion-on-compatible-window",
+              "sideEffects": [
+                "commitment-or-delay"
+              ],
+              "resources": [
+                "available-service"
+              ],
+              "time": "through-next-use",
+              "holds": [
+                "qualified-at-use"
+              ],
+              "release": "observed-settlement",
+              "failures": [
+                "earlier-interruption",
+                "undetected-replacement"
+              ],
+              "operation": {
+                "form": "constraint",
+                "effect": "evaluate-window",
+                "input": [
+                  "condition-to-complete",
+                  "active-bearing-set"
+                ],
+                "output": [
+                  "release-when-qualified"
+                ],
+                "limit": 1,
+                "interrupt": "missing-observation",
+                "terms": [
+                  "available",
+                  "continuous",
+                  "also/linked",
+                  "also/shared"
+                ]
+              },
+              "evidence": [
+                {
+                  "group": "acquisition",
+                  "kind": "for",
+                  "before": "service-available",
+                  "after": "groups-1",
+                  "cost": 4
+                },
+                {
+                  "group": "acquisition",
+                  "kind": "against",
+                  "before": "service-available",
+                  "after": "groups-1",
+                  "cost": 3
+                }
+              ],
+              "invariants": [
+                "service-required-at-use"
+              ],
+              "scope": {
+                "verified": [
+                  "source-contrasts"
+                ],
+                "assumed": [
+                  "stable-relation"
+                ],
+                "open": [
+                  "new-service",
+                  "new-exception",
+                  "rival/linked",
+                  "rival/shared"
+                ],
+                "exceptions": []
+              },
+              "revisionRule": "split-or-suspend-on-replication"
+            }
+          ]
+        }
+      ],
+      "effort": {
+        "inspected": 12,
+        "candidates": 6,
+        "splits": 0
+      }
+    },
+    "parent": {
+      "revision": 1,
+      "entries": [
+        {
+          "scope": "*",
+          "missed": 0,
+          "counts": {
+            "groups": 1,
+            "successful": 1,
+            "failed": 1,
+            "acceptedCost": 4,
+            "rejectedCost": 3
+          },
+          "cards": [
+            {
+              "key": "service-contrast-0",
+              "revision": 1,
+              "category": "principle",
+              "functions": [
+                "reasoning",
+                "mobilization"
+              ],
+              "origin": "induced",
+              "status": "tested",
+              "roles": {
+                "obligation": "condition-to-complete",
+                "service": "active-bearing-set"
+              },
+              "links": [
+                {
+                  "kind": "specializes",
+                  "key": "protected-window",
+                  "revision": 1,
+                  "roles": {
+                    "obligation": "obligation",
+                    "service": "service"
+                  }
+                }
+              ],
+              "conditions": {
+                "necessary": [
+                  [
+                    "obligation",
+                    "pending",
+                    true
+                  ]
+                ],
+                "exclude": [],
+                "sufficient": [],
+                "supposed": [],
+                "unknown": []
+              },
+              "effect": "evaluate-window",
+              "forecast": "completion-on-compatible-window",
+              "sideEffects": [
+                "commitment-or-delay"
+              ],
+              "resources": [
+                "available-service"
+              ],
+              "time": "through-next-use",
+              "holds": [
+                "qualified-at-use"
+              ],
+              "release": "observed-settlement",
+              "failures": [
+                "earlier-interruption",
+                "undetected-replacement"
+              ],
+              "operation": {
+                "form": "constraint",
+                "effect": "evaluate-window",
+                "input": [
+                  "condition-to-complete",
+                  "active-bearing-set"
+                ],
+                "output": [
+                  "release-when-qualified"
+                ],
+                "limit": 1,
+                "interrupt": "missing-observation",
+                "terms": [
+                  "available",
+                  "continuous",
+                  "also/linked",
+                  "also/shared"
+                ]
+              },
+              "evidence": [
+                {
+                  "group": "acquisition",
+                  "kind": "for",
+                  "before": "service-available",
+                  "after": "groups-1",
+                  "cost": 4
+                },
+                {
+                  "group": "acquisition",
+                  "kind": "against",
+                  "before": "service-available",
+                  "after": "groups-1",
+                  "cost": 3
+                }
+              ],
+              "invariants": [
+                "service-required-at-use"
+              ],
+              "scope": {
+                "verified": [
+                  "source-contrasts"
+                ],
+                "assumed": [
+                  "stable-relation"
+                ],
+                "open": [
+                  "new-service",
+                  "new-exception",
+                  "rival/linked",
+                  "rival/shared"
+                ],
+                "exceptions": []
+              },
+              "revisionRule": "split-or-suspend-on-replication"
+            }
+          ]
+        }
+      ],
+      "effort": {
+        "inspected": 12,
+        "candidates": 6,
+        "splits": 0
+      }
+    }
+  },
+  "arms": {
+    "use": {
+      "memory": "e921cbcd320a039351774b6a2f40443f9cf631398284604e52989ee148979fb2",
+      "options": {},
+      "episodes": [
+        {
+          "opening": "6bc38c1669610ed6692ca0ec40fee184bab53509f6d447295a58ab659de6ba81",
+          "actions": [
+            1,
+            0,
+            2
+          ],
+          "returns": "4d698f0b2a806d4869f899dba41a5dd6da6db656cf1076cd125717182f4891a2",
+          "report": {
+            "stop": "credit",
+            "proposals": [
+              {
+                "budget": 3,
+                "restart": false,
+                "terms": [
+                  "available",
+                  "continuous"
+                ],
+                "learned": true,
+                "scope": "2.0.0",
+                "forecast": {
+                  "predicted": true,
+                  "rivals": []
+                },
+                "keys": {
+                  "ring": true,
+                  "bar": false,
+                  "dot": false
+                },
+                "cold": {
+                  "ops": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "properties": {
+                    "available": true,
+                    "continuous": false,
+                    "linked": false,
+                    "constant": false,
+                    "returns": false,
+                    "fresh": true,
+                    "shared": false
+                  },
+                  "terminal": 1,
+                  "merged": 1,
+                  "splits": 0,
+                  "at": 6
+                },
+                "inferred": {
+                  "ops": [
+                    1,
+                    0,
+                    2
+                  ],
+                  "properties": {
+                    "available": true,
+                    "continuous": true,
+                    "linked": true,
+                    "constant": false,
+                    "returns": false,
+                    "fresh": true,
+                    "shared": true
+                  },
+                  "terminal": 2,
+                  "merged": 0,
+                  "splits": 1,
+                  "at": 6
+                },
+                "applied": true,
+                "charge": {
+                  "expansions": 9,
+                  "edges": 27,
+                  "searches": 2,
+                  "branches": 3,
+                  "comparisons": 8,
+                  "tests": 7,
+                  "limits": 0,
+                  "peakQueue": 2
+                }
+              }
+            ],
+            "receipts": [
+              {
+                "structure": "2.0.0",
+                "keys": {
+                  "ring": true,
+                  "bar": false,
+                  "dot": false
+                },
+                "features": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": true,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": true
+                },
+                "predicted": true,
+                "cost": 3,
+                "success": true
+              }
+            ],
+            "left": 0,
+            "attempts": 1,
+            "cost": {
+              "expansions": 9,
+              "edges": 27,
+              "searches": 2,
+              "branches": 3,
+              "comparisons": 8,
+              "tests": 7,
+              "limits": 0,
+              "peakQueue": 2
+            }
+          }
+        }
+      ]
+    },
+    "withdraw": {
+      "memory": "e921cbcd320a039351774b6a2f40443f9cf631398284604e52989ee148979fb2",
+      "options": {
+        "withdraw": true
+      },
+      "episodes": [
+        {
+          "opening": "6bc38c1669610ed6692ca0ec40fee184bab53509f6d447295a58ab659de6ba81",
+          "actions": [
+            0,
+            1,
+            2
+          ],
+          "returns": "3d2014d583911e2d90b349b3c740dd5a4ca290e21b46d1ce3c91828bc59f8cfb",
+          "report": {
+            "stop": "denied",
+            "proposals": [
+              {
+                "budget": 3,
+                "restart": false,
+                "terms": [
+                  "available",
+                  "continuous"
+                ],
+                "learned": true,
+                "scope": "2.0.0",
+                "forecast": {
+                  "predicted": false,
+                  "rivals": []
+                },
+                "keys": {
+                  "ring": true,
+                  "bar": false,
+                  "dot": false
+                },
+                "cold": {
+                  "ops": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "properties": {
+                    "available": true,
+                    "continuous": false,
+                    "linked": false,
+                    "constant": false,
+                    "returns": false,
+                    "fresh": true,
+                    "shared": false
+                  },
+                  "terminal": 1,
+                  "merged": 1,
+                  "splits": 0,
+                  "at": 6
+                },
+                "inferred": {
+                  "ops": [
+                    1,
+                    0,
+                    2
+                  ],
+                  "properties": {
+                    "available": true,
+                    "continuous": true,
+                    "linked": true,
+                    "constant": false,
+                    "returns": false,
+                    "fresh": true,
+                    "shared": true
+                  },
+                  "terminal": 2,
+                  "merged": 0,
+                  "splits": 1,
+                  "at": 6
+                },
+                "applied": false,
+                "charge": {
+                  "expansions": 9,
+                  "edges": 27,
+                  "searches": 2,
+                  "branches": 3,
+                  "comparisons": 8,
+                  "tests": 7,
+                  "limits": 0,
+                  "peakQueue": 2
+                }
+              }
+            ],
+            "receipts": [
+              {
+                "structure": "2.0.0",
+                "keys": {
+                  "ring": true,
+                  "bar": false,
+                  "dot": false
+                },
+                "features": {
+                  "available": true,
+                  "continuous": false,
+                  "linked": false,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": false
+                },
+                "predicted": false,
+                "cost": 3,
+                "success": false
+              }
+            ],
+            "left": 0,
+            "attempts": 1,
+            "cost": {
+              "expansions": 9,
+              "edges": 27,
+              "searches": 2,
+              "branches": 3,
+              "comparisons": 8,
+              "tests": 7,
+              "limits": 0,
+              "peakQueue": 2
+            }
+          }
+        }
+      ]
+    },
+    "collapse": {
+      "memory": "e921cbcd320a039351774b6a2f40443f9cf631398284604e52989ee148979fb2",
+      "options": {
+        "representation": "forget"
+      },
+      "episodes": [
+        {
+          "opening": "6bc38c1669610ed6692ca0ec40fee184bab53509f6d447295a58ab659de6ba81",
+          "actions": [
+            0,
+            1,
+            2
+          ],
+          "returns": "3d2014d583911e2d90b349b3c740dd5a4ca290e21b46d1ce3c91828bc59f8cfb",
+          "report": {
+            "stop": "denied",
+            "proposals": [
+              {
+                "budget": 3,
+                "restart": false,
+                "terms": [
+                  "available",
+                  "continuous"
+                ],
+                "learned": true,
+                "scope": "2.0.0",
+                "forecast": {
+                  "predicted": false,
+                  "rivals": []
+                },
+                "keys": {
+                  "ring": true,
+                  "bar": false,
+                  "dot": false
+                },
+                "cold": {
+                  "ops": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "properties": {
+                    "available": true,
+                    "continuous": false,
+                    "linked": false,
+                    "constant": false,
+                    "returns": false,
+                    "fresh": true,
+                    "shared": false
+                  },
+                  "terminal": 1,
+                  "merged": 1,
+                  "splits": 0,
+                  "at": 6
+                },
+                "inferred": {
+                  "reason": "no-admissible-continuation",
+                  "terminal": 1,
+                  "merged": 1,
+                  "splits": 0
+                },
+                "applied": false,
+                "charge": {
+                  "expansions": 8,
+                  "edges": 24,
+                  "searches": 2,
+                  "branches": 3,
+                  "comparisons": 8,
+                  "tests": 5,
+                  "limits": 0,
+                  "peakQueue": 2
+                }
+              }
+            ],
+            "receipts": [
+              {
+                "structure": "2.0.0",
+                "keys": {
+                  "ring": true,
+                  "bar": false,
+                  "dot": false
+                },
+                "features": {
+                  "available": true,
+                  "continuous": false,
+                  "linked": false,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": false
+                },
+                "predicted": false,
+                "cost": 3,
+                "success": false
+              }
+            ],
+            "left": 0,
+            "attempts": 1,
+            "cost": {
+              "expansions": 8,
+              "edges": 24,
+              "searches": 2,
+              "branches": 3,
+              "comparisons": 8,
+              "tests": 5,
+              "limits": 0,
+              "peakQueue": 2
+            }
+          }
+        }
+      ]
+    },
+    "full": {
+      "memory": "e921cbcd320a039351774b6a2f40443f9cf631398284604e52989ee148979fb2",
+      "options": {
+        "representation": "full"
+      },
+      "episodes": [
+        {
+          "opening": "6bc38c1669610ed6692ca0ec40fee184bab53509f6d447295a58ab659de6ba81",
+          "actions": [
+            1,
+            0,
+            2
+          ],
+          "returns": "4d698f0b2a806d4869f899dba41a5dd6da6db656cf1076cd125717182f4891a2",
+          "report": {
+            "stop": "credit",
+            "proposals": [
+              {
+                "budget": 3,
+                "restart": false,
+                "terms": [
+                  "available",
+                  "continuous"
+                ],
+                "learned": true,
+                "scope": "2.0.0",
+                "forecast": {
+                  "predicted": true,
+                  "rivals": []
+                },
+                "keys": {
+                  "ring": true,
+                  "bar": false,
+                  "dot": false
+                },
+                "cold": {
+                  "ops": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "properties": {
+                    "available": true,
+                    "continuous": false,
+                    "linked": false,
+                    "constant": false,
+                    "returns": false,
+                    "fresh": true,
+                    "shared": false
+                  },
+                  "terminal": 1,
+                  "merged": 0,
+                  "splits": 1,
+                  "at": 6
+                },
+                "inferred": {
+                  "ops": [
+                    1,
+                    0,
+                    2
+                  ],
+                  "properties": {
+                    "available": true,
+                    "continuous": true,
+                    "linked": true,
+                    "constant": false,
+                    "returns": false,
+                    "fresh": true,
+                    "shared": true
+                  },
+                  "terminal": 2,
+                  "merged": 0,
+                  "splits": 1,
+                  "at": 6
+                },
+                "applied": true,
+                "charge": {
+                  "expansions": 9,
+                  "edges": 27,
+                  "searches": 2,
+                  "branches": 3,
+                  "comparisons": 8,
+                  "tests": 7,
+                  "limits": 0,
+                  "peakQueue": 2
+                }
+              }
+            ],
+            "receipts": [
+              {
+                "structure": "2.0.0",
+                "keys": {
+                  "ring": true,
+                  "bar": false,
+                  "dot": false
+                },
+                "features": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": true,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": true
+                },
+                "predicted": true,
+                "cost": 3,
+                "success": true
+              }
+            ],
+            "left": 0,
+            "attempts": 1,
+            "cost": {
+              "expansions": 9,
+              "edges": 27,
+              "searches": 2,
+              "branches": 3,
+              "comparisons": 8,
+              "tests": 7,
+              "limits": 0,
+              "peakQueue": 2
+            }
+          }
+        }
+      ]
+    },
+    "direct": {
+      "memory": "e921cbcd320a039351774b6a2f40443f9cf631398284604e52989ee148979fb2",
+      "options": {
+        "direct": true
+      },
+      "episodes": [
+        {
+          "opening": "6bc38c1669610ed6692ca0ec40fee184bab53509f6d447295a58ab659de6ba81",
+          "actions": [
+            1,
+            0,
+            2
+          ],
+          "returns": "4d698f0b2a806d4869f899dba41a5dd6da6db656cf1076cd125717182f4891a2",
+          "report": {
+            "stop": "credit",
+            "proposals": [
+              {
+                "budget": 3,
+                "restart": false,
+                "terms": [
+                  "available",
+                  "continuous"
+                ],
+                "learned": true,
+                "scope": "2.0.0",
+                "forecast": {
+                  "predicted": true,
+                  "rivals": []
+                },
+                "keys": {
+                  "ring": true,
+                  "bar": false,
+                  "dot": false
+                },
+                "cold": {
+                  "ops": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "properties": {
+                    "available": true,
+                    "continuous": false,
+                    "linked": false,
+                    "constant": false,
+                    "returns": false,
+                    "fresh": true,
+                    "shared": false
+                  },
+                  "terminal": 1,
+                  "merged": 1,
+                  "splits": 0,
+                  "at": 6
+                },
+                "inferred": {
+                  "ops": [
+                    1,
+                    0,
+                    2
+                  ],
+                  "properties": {
+                    "available": true,
+                    "continuous": true,
+                    "linked": true,
+                    "constant": false,
+                    "returns": false,
+                    "fresh": true,
+                    "shared": true
+                  },
+                  "terminal": 2,
+                  "merged": 0,
+                  "splits": 1,
+                  "at": 6
+                },
+                "applied": true,
+                "charge": {
+                  "expansions": 9,
+                  "edges": 27,
+                  "searches": 2,
+                  "branches": 3,
+                  "comparisons": 17,
+                  "tests": 7,
+                  "limits": 0,
+                  "peakQueue": 2
+                }
+              }
+            ],
+            "receipts": [
+              {
+                "structure": "2.0.0",
+                "keys": {
+                  "ring": true,
+                  "bar": false,
+                  "dot": false
+                },
+                "features": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": true,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": true
+                },
+                "predicted": true,
+                "cost": 3,
+                "success": true
+              }
+            ],
+            "left": 0,
+            "attempts": 1,
+            "cost": {
+              "expansions": 9,
+              "edges": 27,
+              "searches": 2,
+              "branches": 3,
+              "comparisons": 17,
+              "tests": 7,
+              "limits": 0,
+              "peakQueue": 2
+            }
+          }
+        }
+      ]
+    }
+  },
+  "limited": {
+    "memory": "cd943030c82acb8ceceaa6e143854f2d60bf3c126c651681ad8367f04685a8cc",
+    "options": {
+      "challenge": true
+    },
+    "episodes": [
+      {
+        "opening": "9f88f7183f12d5374b01cbf2f569e9a7475118b613cd07d4adc84f8a6cd7f4c6",
+        "actions": [
+          0,
+          1,
+          4
+        ],
+        "returns": "4d698f0b2a806d4869f899dba41a5dd6da6db656cf1076cd125717182f4891a2",
+        "report": {
+          "stop": "credit",
+          "proposals": [
+            {
+              "budget": 7,
+              "restart": false,
+              "terms": [
+                "available"
+              ],
+              "learned": false,
+              "scope": "2.1.0",
+              "forecast": {
+                "predicted": true,
+                "rivals": []
+              },
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "cold": {
+                "ops": [
+                  0,
+                  1,
+                  4
+                ],
+                "properties": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": true,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": true
+                },
+                "terminal": 1,
+                "merged": 2,
+                "splits": 0,
+                "at": 6
+              },
+              "inferred": {
+                "ops": [
+                  0,
+                  1,
+                  4
+                ],
+                "properties": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": true,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": true
+                },
+                "terminal": 1,
+                "merged": 2,
+                "splits": 0,
+                "at": 6
+              },
+              "applied": false,
+              "charge": {
+                "expansions": 5,
+                "edges": 25,
+                "searches": 1,
+                "branches": 5,
+                "comparisons": 15,
+                "tests": 2,
+                "limits": 0,
+                "peakQueue": 3
+              }
+            }
+          ],
+          "receipts": [
+            {
+              "structure": "2.1.0",
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "features": {
+                "available": true,
+                "continuous": true,
+                "linked": true,
+                "constant": false,
+                "returns": false,
+                "fresh": true,
+                "shared": true
+              },
+              "predicted": true,
+              "cost": 3,
+              "success": true
+            }
+          ],
+          "left": 4,
+          "attempts": 1,
+          "cost": {
+            "expansions": 5,
+            "edges": 25,
+            "searches": 1,
+            "branches": 5,
+            "comparisons": 15,
+            "tests": 2,
+            "limits": 0,
+            "peakQueue": 3
+          }
+        }
+      },
+      {
+        "opening": "9f88f7183f12d5374b01cbf2f569e9a7475118b613cd07d4adc84f8a6cd7f4c6",
+        "actions": [
+          0,
+          1,
+          4
+        ],
+        "returns": "4d698f0b2a806d4869f899dba41a5dd6da6db656cf1076cd125717182f4891a2",
+        "report": {
+          "stop": "credit",
+          "proposals": [
+            {
+              "budget": 7,
+              "restart": false,
+              "terms": [
+                "available"
+              ],
+              "learned": false,
+              "scope": "2.1.0",
+              "forecast": {
+                "predicted": true,
+                "rivals": []
+              },
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "cold": {
+                "ops": [
+                  0,
+                  1,
+                  4
+                ],
+                "properties": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": true,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": true
+                },
+                "terminal": 1,
+                "merged": 2,
+                "splits": 0,
+                "at": 6
+              },
+              "inferred": {
+                "ops": [
+                  0,
+                  1,
+                  4
+                ],
+                "properties": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": true,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": true
+                },
+                "terminal": 1,
+                "merged": 2,
+                "splits": 0,
+                "at": 6
+              },
+              "applied": false,
+              "charge": {
+                "expansions": 5,
+                "edges": 25,
+                "searches": 1,
+                "branches": 5,
+                "comparisons": 15,
+                "tests": 2,
+                "limits": 0,
+                "peakQueue": 3
+              }
+            }
+          ],
+          "receipts": [
+            {
+              "structure": "2.1.0",
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "features": {
+                "available": true,
+                "continuous": true,
+                "linked": true,
+                "constant": false,
+                "returns": false,
+                "fresh": true,
+                "shared": true
+              },
+              "predicted": true,
+              "cost": 3,
+              "success": true
+            }
+          ],
+          "left": 4,
+          "attempts": 1,
+          "cost": {
+            "expansions": 5,
+            "edges": 25,
+            "searches": 1,
+            "branches": 5,
+            "comparisons": 15,
+            "tests": 2,
+            "limits": 0,
+            "peakQueue": 3
+          }
+        }
+      }
+    ]
+  },
+  "ordinary": {
+    "memory": "e921cbcd320a039351774b6a2f40443f9cf631398284604e52989ee148979fb2",
+    "options": {},
+    "episodes": [
+      {
+        "opening": "9f88f7183f12d5374b01cbf2f569e9a7475118b613cd07d4adc84f8a6cd7f4c6",
+        "actions": [
+          0,
+          1,
+          4
+        ],
+        "returns": "4d698f0b2a806d4869f899dba41a5dd6da6db656cf1076cd125717182f4891a2",
+        "report": {
+          "stop": "credit",
+          "proposals": [
+            {
+              "budget": 7,
+              "restart": false,
+              "terms": [
+                "available",
+                "continuous"
+              ],
+              "learned": true,
+              "scope": "2.1.0",
+              "forecast": {
+                "predicted": true,
+                "rivals": []
+              },
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "cold": {
+                "ops": [
+                  0,
+                  1,
+                  4
+                ],
+                "properties": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": true,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": true
+                },
+                "terminal": 1,
+                "merged": 2,
+                "splits": 0,
+                "at": 6
+              },
+              "inferred": {
+                "ops": [
+                  0,
+                  1,
+                  4
+                ],
+                "properties": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": true,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": true
+                },
+                "terminal": 1,
+                "merged": 1,
+                "splits": 1,
+                "at": 6
+              },
+              "applied": true,
+              "charge": {
+                "expansions": 10,
+                "edges": 50,
+                "searches": 2,
+                "branches": 5,
+                "comparisons": 17,
+                "tests": 5,
+                "limits": 0,
+                "peakQueue": 4
+              }
+            }
+          ],
+          "receipts": [
+            {
+              "structure": "2.1.0",
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "features": {
+                "available": true,
+                "continuous": true,
+                "linked": true,
+                "constant": false,
+                "returns": false,
+                "fresh": true,
+                "shared": true
+              },
+              "predicted": true,
+              "cost": 3,
+              "success": true
+            }
+          ],
+          "left": 4,
+          "attempts": 1,
+          "cost": {
+            "expansions": 10,
+            "edges": 50,
+            "searches": 2,
+            "branches": 5,
+            "comparisons": 17,
+            "tests": 5,
+            "limits": 0,
+            "peakQueue": 4
+          }
+        }
+      },
+      {
+        "opening": "9f88f7183f12d5374b01cbf2f569e9a7475118b613cd07d4adc84f8a6cd7f4c6",
+        "actions": [
+          0,
+          1,
+          4
+        ],
+        "returns": "4d698f0b2a806d4869f899dba41a5dd6da6db656cf1076cd125717182f4891a2",
+        "report": {
+          "stop": "credit",
+          "proposals": [
+            {
+              "budget": 7,
+              "restart": false,
+              "terms": [
+                "available",
+                "continuous"
+              ],
+              "learned": true,
+              "scope": "2.1.0",
+              "forecast": {
+                "predicted": true,
+                "rivals": []
+              },
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "cold": {
+                "ops": [
+                  0,
+                  1,
+                  4
+                ],
+                "properties": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": true,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": true
+                },
+                "terminal": 1,
+                "merged": 2,
+                "splits": 0,
+                "at": 6
+              },
+              "inferred": {
+                "ops": [
+                  0,
+                  1,
+                  4
+                ],
+                "properties": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": true,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": true
+                },
+                "terminal": 1,
+                "merged": 1,
+                "splits": 1,
+                "at": 6
+              },
+              "applied": true,
+              "charge": {
+                "expansions": 10,
+                "edges": 50,
+                "searches": 2,
+                "branches": 5,
+                "comparisons": 17,
+                "tests": 5,
+                "limits": 0,
+                "peakQueue": 4
+              }
+            }
+          ],
+          "receipts": [
+            {
+              "structure": "2.1.0",
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "features": {
+                "available": true,
+                "continuous": true,
+                "linked": true,
+                "constant": false,
+                "returns": false,
+                "fresh": true,
+                "shared": true
+              },
+              "predicted": true,
+              "cost": 3,
+              "success": true
+            }
+          ],
+          "left": 4,
+          "attempts": 1,
+          "cost": {
+            "expansions": 10,
+            "edges": 50,
+            "searches": 2,
+            "branches": 5,
+            "comparisons": 17,
+            "tests": 5,
+            "limits": 0,
+            "peakQueue": 4
+          }
+        }
+      }
+    ]
+  },
+  "investigate": {
+    "memory": "e921cbcd320a039351774b6a2f40443f9cf631398284604e52989ee148979fb2",
+    "options": {
+      "challenge": true
+    },
+    "episodes": [
+      {
+        "opening": "9f88f7183f12d5374b01cbf2f569e9a7475118b613cd07d4adc84f8a6cd7f4c6",
+        "actions": [
+          2,
+          3,
+          4
+        ],
+        "returns": "ded9192e375f1160586663defd408fd5bdde4b7b6605a762f701c86b4f4606df",
+        "report": {
+          "stop": "credit",
+          "proposals": [
+            {
+              "budget": 7,
+              "restart": false,
+              "terms": [
+                "available",
+                "continuous"
+              ],
+              "learned": true,
+              "scope": "2.1.0",
+              "forecast": {
+                "predicted": true,
+                "rivals": [
+                  false,
+                  false
+                ]
+              },
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "cold": {
+                "ops": [
+                  0,
+                  1,
+                  4
+                ],
+                "properties": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": true,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": true
+                },
+                "terminal": 1,
+                "merged": 2,
+                "splits": 0,
+                "at": 6
+              },
+              "inferred": {
+                "ops": [
+                  2,
+                  3,
+                  4
+                ],
+                "properties": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": false,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": false
+                },
+                "at": 6,
+                "contrast": 2,
+                "contrary": 2,
+                "cut": false,
+                "terminal": 5,
+                "merged": 0,
+                "splits": 3
+              },
+              "applied": true,
+              "charge": {
+                "expansions": 16,
+                "edges": 80,
+                "searches": 2,
+                "branches": 5,
+                "comparisons": 17,
+                "tests": 29,
+                "limits": 0,
+                "peakQueue": 5
+              }
+            }
+          ],
+          "receipts": [
+            {
+              "structure": "2.1.0",
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "features": {
+                "available": true,
+                "continuous": true,
+                "linked": false,
+                "constant": false,
+                "returns": false,
+                "fresh": true,
+                "shared": false
+              },
+              "predicted": true,
+              "cost": 3,
+              "success": true
+            }
+          ],
+          "left": 4,
+          "attempts": 1,
+          "cost": {
+            "expansions": 16,
+            "edges": 80,
+            "searches": 2,
+            "branches": 5,
+            "comparisons": 17,
+            "tests": 29,
+            "limits": 0,
+            "peakQueue": 5
+          }
+        }
+      },
+      {
+        "opening": "9f88f7183f12d5374b01cbf2f569e9a7475118b613cd07d4adc84f8a6cd7f4c6",
+        "actions": [
+          2,
+          3,
+          4,
+          "reset",
+          0,
+          1,
+          4
+        ],
+        "returns": "f12bb9d749a10297bd38fe4bd91ed8ed0004e7d978ab364e72e0374c2b996253",
+        "report": {
+          "stop": "credit",
+          "proposals": [
+            {
+              "budget": 7,
+              "restart": false,
+              "terms": [
+                "available",
+                "continuous"
+              ],
+              "learned": true,
+              "scope": "2.1.0",
+              "forecast": {
+                "predicted": true,
+                "rivals": [
+                  false,
+                  false
+                ]
+              },
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "cold": {
+                "ops": [
+                  0,
+                  1,
+                  4
+                ],
+                "properties": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": true,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": true
+                },
+                "terminal": 1,
+                "merged": 2,
+                "splits": 0,
+                "at": 6
+              },
+              "inferred": {
+                "ops": [
+                  2,
+                  3,
+                  4
+                ],
+                "properties": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": false,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": false
+                },
+                "at": 6,
+                "contrast": 2,
+                "contrary": 2,
+                "cut": false,
+                "terminal": 5,
+                "merged": 0,
+                "splits": 3
+              },
+              "applied": true,
+              "charge": {
+                "expansions": 16,
+                "edges": 80,
+                "searches": 2,
+                "branches": 5,
+                "comparisons": 17,
+                "tests": 29,
+                "limits": 0,
+                "peakQueue": 5
+              }
+            },
+            {
+              "budget": 3,
+              "restart": true,
+              "terms": [
+                "available",
+                "continuous"
+              ],
+              "learned": true,
+              "scope": "2.1.0",
+              "forecast": {
+                "predicted": true,
+                "rivals": [
+                  true,
+                  true
+                ]
+              },
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "cold": {
+                "ops": [
+                  0,
+                  1,
+                  4
+                ],
+                "properties": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": true,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": true
+                },
+                "terminal": 1,
+                "merged": 0,
+                "splits": 2,
+                "at": 6
+              },
+              "inferred": {
+                "ops": [
+                  0,
+                  1,
+                  4
+                ],
+                "properties": {
+                  "available": true,
+                  "continuous": true,
+                  "linked": true,
+                  "constant": false,
+                  "returns": false,
+                  "fresh": true,
+                  "shared": true
+                },
+                "at": 6,
+                "contrast": 0,
+                "contrary": 0,
+                "cut": false,
+                "terminal": 3,
+                "merged": 0,
+                "splits": 2
+              },
+              "applied": true,
+              "charge": {
+                "expansions": 30,
+                "edges": 150,
+                "searches": 4,
+                "branches": 5,
+                "comparisons": 19,
+                "tests": 46,
+                "limits": 0,
+                "peakQueue": 5
+              }
+            }
+          ],
+          "receipts": [
+            {
+              "structure": "2.1.0",
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "features": {
+                "available": true,
+                "continuous": true,
+                "linked": false,
+                "constant": false,
+                "returns": false,
+                "fresh": true,
+                "shared": false
+              },
+              "predicted": true,
+              "cost": 3,
+              "success": false
+            },
+            {
+              "structure": "2.1.0",
+              "keys": {
+                "ring": true,
+                "bar": false,
+                "dot": false
+              },
+              "features": {
+                "available": true,
+                "continuous": true,
+                "linked": true,
+                "constant": false,
+                "returns": false,
+                "fresh": true,
+                "shared": true
+              },
+              "predicted": true,
+              "cost": 4,
+              "success": true
+            }
+          ],
+          "left": 0,
+          "attempts": 2,
+          "cost": {
+            "expansions": 30,
+            "edges": 150,
+            "searches": 4,
+            "branches": 5,
+            "comparisons": 19,
+            "tests": 46,
+            "limits": 0,
+            "peakQueue": 5
+          }
+        }
+      }
+    ]
+  },
+  "revisions": [
+    {
+      "revision": 2,
+      "entries": [
+        {
+          "scope": "*",
+          "missed": 0,
+          "counts": {
+            "groups": 2,
+            "successful": 2,
+            "failed": 1,
+            "acceptedCost": 7,
+            "rejectedCost": 3
+          },
+          "cards": [
+            {
+              "key": "service-contrast-0",
+              "revision": 2,
+              "category": "principle",
+              "functions": [
+                "reasoning",
+                "mobilization"
+              ],
+              "origin": "induced",
+              "status": "tested",
+              "roles": {
+                "obligation": "condition-to-complete",
+                "service": "active-bearing-set"
+              },
+              "links": [
+                {
+                  "kind": "specializes",
+                  "key": "protected-window",
+                  "revision": 1,
+                  "roles": {
+                    "obligation": "obligation",
+                    "service": "service"
+                  }
+                }
+              ],
+              "conditions": {
+                "necessary": [
+                  [
+                    "obligation",
+                    "pending",
+                    true
+                  ]
+                ],
+                "exclude": [],
+                "sufficient": [],
+                "supposed": [],
+                "unknown": []
+              },
+              "effect": "evaluate-window",
+              "forecast": "completion-on-compatible-window",
+              "sideEffects": [
+                "commitment-or-delay"
+              ],
+              "resources": [
+                "available-service"
+              ],
+              "time": "through-next-use",
+              "holds": [
+                "qualified-at-use"
+              ],
+              "release": "observed-settlement",
+              "failures": [
+                "earlier-interruption",
+                "undetected-replacement"
+              ],
+              "operation": {
+                "form": "constraint",
+                "effect": "evaluate-window",
+                "input": [
+                  "condition-to-complete",
+                  "active-bearing-set"
+                ],
+                "output": [
+                  "release-when-qualified"
+                ],
+                "limit": 1,
+                "interrupt": "missing-observation",
+                "terms": [
+                  "available",
+                  "continuous"
+                ]
+              },
+              "evidence": [
+                {
+                  "group": "acquisition",
+                  "kind": "for",
+                  "before": "service-available",
+                  "after": "groups-2",
+                  "cost": 7
+                },
+                {
+                  "group": "acquisition",
+                  "kind": "against",
+                  "before": "service-available",
+                  "after": "groups-1",
+                  "cost": 3
+                }
+              ],
+              "invariants": [
+                "service-required-at-use"
+              ],
+              "scope": {
+                "verified": [
+                  "source-contrasts"
+                ],
+                "assumed": [
+                  "stable-relation"
+                ],
+                "open": [
+                  "new-service",
+                  "new-exception"
+                ],
+                "exceptions": []
+              },
+              "revisionRule": "split-or-suspend-on-replication"
+            }
+          ]
+        }
+      ],
+      "effort": {
+        "inspected": 16,
+        "candidates": 4,
+        "splits": 0
+      }
+    },
+    {
+      "revision": 2,
+      "entries": [
+        {
+          "scope": "*",
+          "missed": 0,
+          "counts": {
+            "groups": 2,
+            "successful": 2,
+            "failed": 2,
+            "acceptedCost": 8,
+            "rejectedCost": 6
+          },
+          "cards": [
+            {
+              "key": "service-contrast-0",
+              "revision": 2,
+              "category": "principle",
+              "functions": [
+                "reasoning",
+                "mobilization"
+              ],
+              "origin": "induced",
+              "status": "tested",
+              "roles": {
+                "obligation": "condition-to-complete",
+                "service": "active-bearing-set"
+              },
+              "links": [
+                {
+                  "kind": "specializes",
+                  "key": "protected-window",
+                  "revision": 1,
+                  "roles": {
+                    "obligation": "obligation",
+                    "service": "service"
+                  }
+                }
+              ],
+              "conditions": {
+                "necessary": [
+                  [
+                    "obligation",
+                    "pending",
+                    true
+                  ]
+                ],
+                "exclude": [],
+                "sufficient": [],
+                "supposed": [],
+                "unknown": []
+              },
+              "effect": "evaluate-window",
+              "forecast": "completion-on-compatible-window",
+              "sideEffects": [
+                "commitment-or-delay"
+              ],
+              "resources": [
+                "available-service"
+              ],
+              "time": "through-next-use",
+              "holds": [
+                "qualified-at-use"
+              ],
+              "release": "observed-settlement",
+              "failures": [
+                "earlier-interruption",
+                "undetected-replacement"
+              ],
+              "operation": {
+                "form": "constraint",
+                "effect": "evaluate-window",
+                "input": [
+                  "condition-to-complete",
+                  "active-bearing-set"
+                ],
+                "output": [
+                  "release-when-qualified"
+                ],
+                "limit": 1,
+                "interrupt": "missing-observation",
+                "terms": [
+                  "available",
+                  "linked",
+                  "also/shared"
+                ]
+              },
+              "evidence": [
+                {
+                  "group": "acquisition",
+                  "kind": "for",
+                  "before": "service-available",
+                  "after": "groups-2",
+                  "cost": 8
+                },
+                {
+                  "group": "acquisition",
+                  "kind": "against",
+                  "before": "service-available",
+                  "after": "groups-2",
+                  "cost": 6
+                }
+              ],
+              "invariants": [
+                "service-required-at-use"
+              ],
+              "scope": {
+                "verified": [
+                  "source-contrasts"
+                ],
+                "assumed": [
+                  "stable-relation"
+                ],
+                "open": [
+                  "new-service",
+                  "new-exception",
+                  "rival/shared"
+                ],
+                "exceptions": []
+              },
+              "revisionRule": "split-or-suspend-on-replication"
+            }
+          ]
+        }
+      ],
+      "effort": {
+        "inspected": 24,
+        "candidates": 6,
+        "splits": 0
+      }
+    }
+  ]
+}

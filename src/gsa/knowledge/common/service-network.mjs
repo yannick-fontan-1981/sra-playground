@@ -1,0 +1,261 @@
+// Public binary resources with advertised local effects. A conditional
+// effect has a contact socket. Whether its history suffices is not given.
+import {observe,describe,residual,predicates} from './service-interval.mjs';
+import {relationKeys,relevant,testWindow} from './temporal-induction.mjs';
+
+const has=(bits,set)=>(bits&set)===set;
+const one=i=>1<<i;
+const mask=items=>items.reduce((n,i)=>n|one(i),0);
+const pop=x=>{let n=0;for(;x;x&=x-1)n++;return n};
+export const allowance=Object.freeze({expansions:3000,edges:60000,searches:8,branches:32});
+export function account(limit=allowance){
+  const cap={...allowance,...limit};
+  for(const [k,x]of Object.entries(cap))
+    if(!Object.hasOwn(allowance,k)||!Number.isInteger(x)||x<0||x>allowance[k])throw new RangeError('Invalid capacity');
+  const used={expansions:0,edges:0,searches:0,branches:0,comparisons:0,tests:0,limits:0,peakQueue:0};
+  return {used,
+    pay(k,n=1){
+      if(used[k]+n>cap[k]){used.limits++;return false}
+      used[k]+=n;
+      return true;
+    },
+    book(n){
+      if(n>cap.branches){used.limits++;return false}
+      used.branches=Math.max(used.branches,n);
+      return true;
+    }
+  };
+}
+function checked(fields,count){
+  if(!Array.isArray(fields)||new Set(fields).size!==fields.length||
+      !fields.every(i=>Number.isInteger(i)&&i>=0&&i<count))
+    throw RangeError('Unknown or repeated public register');
+  return mask(fields);
+}
+const holds=(board,bits)=>board.holders.filter(t=>bits&t.bit).map(t=>t.identity);
+const enabled=(state,move)=>has(state,move.on)&&!(state&move.off);
+const run=(state,move)=>(state&~move.remove)|move.add;
+
+// Work backwards from the announced target to a conditional operation.
+// The topology is abstracted from the operator pre/postconditions,
+// independently of colours, socket numbers and button positions.
+export function derive(view,meter,{unbind=false}={}){
+  const {count,moves,initial,target,signals}=view;
+  if(!Number.isSafeInteger(count)||count<1||count>30||!Array.isArray(moves))throw RangeError('Invalid board size');
+  if(!Array.isArray(signals)||!meter.book(moves.length)||!meter.book(signals.length))return;
+  const goal=checked(target,count),start=checked(initial,count);
+  const operations=moves.map((q,id)=>{
+    const [on,off,remove,add]=[q.on,q.off,q.remove,q.add].map(t=>checked(t,count));
+    if((on&off)||(remove&add))throw TypeError('Inconsistent public operation');
+    return {id,on,off,remove,add,read:q.read};
+  });
+  const required=new Set();
+  let previous=0,missing=goal&~start;
+  while(missing!==previous){
+    previous=missing;
+    for(const op of operations){
+      meter.used.comparisons++;
+      if(!(op.add&missing))continue;
+      if(op.read)required.add(op);
+      missing|=op.on&~start;
+    }
+  }
+  if(required.size!==1)return;
+  const [use]=required;
+  if(!(use.add&goal&~start)||operations.some(op=>op!==use&&(op.read||op.add&use.add&goal)))return;
+  const possible=signals.filter(x=>x.pin===use.read.pin);
+  if(possible.length!==1)return;
+  const service=possible[0];
+  const keys=relationKeys(service.pattern,use.read.pattern);
+  if(!Array.isArray(service.contacts)||!meter.book(service.contacts.length))return;
+  const seen=new Set(),identities=new Set();
+  const holders=service.contacts.map(t=>{
+    const bit=checked([t.item],count);
+    if(!Number.isSafeInteger(t.identity)||seen.has(bit)||identities.has(t.identity))throw Error('Duplicate or invalid contact');
+    seen.add(bit);identities.add(t.identity);return {bit,identity:t.identity};
+  });
+  if(!holders.length)return;
+  const entries=holders.reduce((s,t)=>s|t.bit,0);
+  const incidence=operations.filter(t=>!t.read&&(t.add|t.remove)&entries);
+  const structure=[pop(entries),incidence.filter(u=>u.add&entries&&u.remove&entries).length,
+    incidence.filter(u=>u.add&start&entries).length].join('.');
+  return {operations,goal,start,holders,check:use.id,keys:unbind?{}:keys,structure};
+}
+
+// Independent definition of the same observable predicates.
+export function directly(samples){
+  const first=samples[0],last=samples.at(-1);
+  return {available:last.length>0,continuous:!samples.some(s=>!s.length),
+    linked:samples.every((s,j)=>s.some(v=>(samples[j-1]??s).includes(v))),
+    constant:first.some(v=>samples.every(s=>s.includes(v))),returns:last.some(v=>first.includes(v)),
+    fresh:last.some(v=>!first.includes(v)),shared:samples.some(s=>s.length>1)};
+}
+export function signature(x){return predicates.map(k=>x[k]?'1':'0').join('')}
+function partition(node,needs,mode){
+  if(mode==='forget')return node.state;
+  if(mode==='full')needs=predicates;
+  if(!needs.some(k=>k==='continuous'||k==='linked'||k==='constant'||k==='shared'))return node.state;
+  return node.state+'|'+residual(node.span,needs);
+}
+function route(n,final){
+  const path=[final];
+  for(let p=n;p?.previous;p=p.previous)path.push(p.op);
+  return path.reverse();
+}
+function trace(board,node){
+  const series=[];
+  for(let p=node;p;p=p.previous)series.push(holds(board,p.state));
+  return series.reverse();
+}
+const tester=(terms,x,options)=>options.direct?
+  terms.every(t=>t[0]==='!'?!x[t.slice(1)]:x[t]):testWindow(terms,x)===true;
+
+export function plan(board,horizon,terms,meter,options={},rejected=[]){
+  if(!board||horizon<1||!meter.pay('searches'))return {reason:'capacity'};
+  const first={state:board.start,span:observe(null,holds(board,board.start)),depth:0};
+  const rivals=options.compare??[];
+  if(!meter.book(rivals.length+1))return {reason:'capacity'};
+  const needs=rejected.length?predicates:relevant([...terms,...rivals.flat()]);
+  const key=x=>partition(x,needs,options.representation);
+  const todo=[first],visited=new Set([key(first)]),sizes=new Map([[first.state,1]]);
+  meter.used.peakQueue=Math.max(meter.used.peakQueue,1);
+  let terminal=0,merged=0,splits=0,cut=false,choice;
+  let last=horizon;
+  for(let j=0;j<todo.length;j++){
+    const n=todo[j];
+    if(n.depth>=last)break;
+    if(!meter.pay('expansions')){cut=true;break}
+    for(const move of board.operations){
+      if(!meter.pay('edges'))return choice?{...choice,cut:true,terminal,merged,splits}:
+        {reason:'capacity',terminal,merged,splits};
+      if(!enabled(n.state,move))continue;
+      const state=run(n.state,move);
+      if(move.read){
+        // A check is a hypothesis about a release, never a free probe.
+        if(!has(state,board.goal))continue;
+        terminal++;
+        const samples=options.direct?trace(board,n):undefined;
+        if(samples)meter.used.comparisons+=samples.length;
+        const properties=samples?directly(samples):describe(n.span);
+        meter.used.tests+=terms.length;
+        if(!tester(terms,properties,options)||rejected.includes(signature(properties)))continue;
+        const ops=route(n,move.id);
+        if(!rivals.length)return {ops,properties,terminal,merged,splits,at:n.state};
+        const contrary=rivals.filter(h=>!tester(h,properties,options)).length;
+        meter.used.tests+=rivals.reduce((v,x)=>v+x.length,0);
+        const contrast=contrary*(rivals.length+1-contrary);
+        // Only compare plans the leading explanation allows, within one
+        // extra step of the least expensive plan.
+        if(!choice)last=Math.min(horizon,ops.length+1);
+        if(!choice||contrast>choice.contrast)
+          choice={ops,properties,at:n.state,contrast,contrary};
+        continue;
+      }
+      if(n.depth+1>=last||state===n.state)continue;
+      const next={previous:n,state,depth:n.depth+1,op:move.id,span:observe(n.span,holds(board,state))};
+      const k=key(next);
+      if(visited.has(k)){merged++;continue}
+      const size=sizes.get(state)??0;
+      if(!meter.book(size+1)){cut=true;continue}
+      if(size)splits++;
+      visited.add(k);sizes.set(state,size+1);
+      todo.push(next);
+      meter.used.peakQueue=Math.max(meter.used.peakQueue,todo.length-j-1);
+    }
+  }
+  if(choice)return {...choice,cut,terminal,merged,splits};
+  return {reason:cut?'capacity':'no-admissible-continuation',terminal,merged,splits};
+}
+
+// A conditional obligation is a hypothesis on the interval before the
+// last public operation. No simulated terminal event can teach a lesson.
+export function undertake(view,store,options={}){
+  const meter=account(options.cap);
+  const board=derive(view,meter,options);
+  const {horizon}=view;
+  if(!Number.isSafeInteger(horizon)||horizon<1||horizon>64)throw TypeError('Invalid horizon');
+  let state=board?.start,left=horizon,previousMark=horizon,route,offset=0,command,stop,segment;
+  let accumulated=board?observe(null,holds(board,state)):null;
+  const proposals=[],receipts=[],rejected=[];
+  if(!board)stop=meter.used.limits?'capacity':'missing-roles';
+  function prepare(restart){
+    const budget=left-Number(restart);
+    if(budget<1){stop='deadline';return}
+    const request=store.seek(board.structure,board.keys);
+    if(!meter.book(request.cost)){stop='capacity';return}
+    meter.used.comparisons+=request.cost;
+    const terms=options.fixed??request.terms;
+    const cold=plan(board,budget,['available'],meter,options,rejected);
+    const compare=options.challenge?request.alternatives:[];
+    const inferred=terms.length===1?cold:plan(board,budget,terms,meter,{...options,compare},rejected);
+    const preferred=!options.withdraw&&(inferred.ops||options.abstain)?inferred:cold;
+    const a=preferred===inferred&&inferred!==cold;
+    const forecast=preferred.ops?{
+      predicted:testWindow(terms,preferred.properties),
+      rivals:compare.map(h=>testWindow(h,preferred.properties))
+    }:null;
+    if(forecast)meter.used.tests+=terms.length+compare.reduce((n,h)=>n+h.length,0);
+    const summary={budget,restart,terms,learned:request.learned,scope:board.structure,
+      forecast,
+      keys:board.keys,cold,inferred,applied:a,charge:{...meter.used}};
+    proposals.push(summary);
+    if(!preferred.ops){
+      stop=preferred.reason;
+      return;
+    }
+    route=preferred;
+    offset=0;
+    if(restart)segment='reset';
+    else segment='follow';
+  }
+  function next(){
+    if(stop)return;
+    if(command!==undefined)return command;
+    if(!route)prepare(receipts.length>0);
+    if(stop)return;
+    command=segment==='reset'?'reset':route.ops[offset];
+    return command;
+  }
+  function feedback({active,status}){
+    if(stop||command===undefined)throw Error('Unpaired receipt');
+    const actual=checked(active,view.count),selected=command;
+    left--;command=undefined;
+    if(selected==='reset'){
+      if(status!=='ready'||actual!==board.start)throw Error('Reset did not restore the opening');
+      state=actual;
+      accumulated=observe(null,holds(board,state));
+      segment='follow';
+      return;
+    }
+    const move=board.operations[selected];
+    if(!enabled(state,move))throw Error('Stale project');
+    const expected=run(state,move);
+    if(move.read){
+      if(board.check!==selected||offset!==route.ops.length-1||
+        route.at!==state||signature(describe(accumulated))!==signature(route.properties))
+        throw Error('Projection and actual prefix disagree');
+      if(!['refused','credited'].includes(status))throw Error('Unmeasured release');
+      const success=status==='credited';
+      if(actual!==(success?expected:state)||success!==has(actual,board.goal))
+        throw Error('Unconfirmed release');
+      const props=describe(accumulated);
+      const {forecast}=proposals.at(-1);
+      receipts.push({structure:board.structure,keys:board.keys,features:props,
+        predicted:forecast.predicted,cost:previousMark-left,success});
+      previousMark=left;
+      if(success){stop='credit';return}
+      rejected.push(signature(props));
+      if(options.noRestart||!view.reset||left<=1){stop='denied';return}
+      route=undefined;
+      return;
+    }
+    if(status!=='ready'||actual!==expected){stop='transition-mismatch';return}
+    state=actual;
+    accumulated=observe(accumulated,holds(board,state));
+    offset++;
+  }
+  function report(){
+    return structuredClone({stop,proposals,receipts,left,attempts:receipts.length,cost:{...meter.used}});
+  }
+  return Object.freeze({next,feedback,report});
+}

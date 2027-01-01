@@ -21676,3 +21676,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U798, exiger une fonction, un contact ou une identité](U798-intervalles.md). Le même calcul reconnaît le changement en cours de service au geste 140 de DIM6, l’interruption autorisée au 279, l’activation transitoire de SS02 et la lecture masquée de SS07. Examen sur preuves, aucun droit d’action. Contrôle préalable au transfert en C.
 
 [U796b, relais F9 et retraits terminés](U796-resultats.md). 40/40 et 270/270, dont dix jeux entiers par K, 68 crédits K et 202 H. Le changement d’autorité sur SS02 coûte 58 gestes. Les deux conditions récupèrent 17 niveaux face à la cession tardive, avec sept niveaux de recouvrement. [Registre révisé](distillation/registre.md).
+
+[U799 · Apprendre quand un remplaçant suffit](U799-continuite.md) prolonge U798 en C construit. Un redémarrage, trois explications concurrentes, un retrait qui inverse la première décision à calcul égal, puis une enquête plus coûteuse sous deux lois. 12 parcours et 44 commandes rejoués. Le bénéfice sur des situations distinctes reste à mesurer après gel.
