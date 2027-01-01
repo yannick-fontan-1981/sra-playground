@@ -21554,3 +21554,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U783a · Remplacement différé et transformation du terrain
 
 [Protocole](U783-protocole.md). Conserver la première ouverture disponible, vérifier un remplacement plus tardif. Opposer deux lectures du matériau, l'une locale à partir d'un changement de bordure, l'autre issue d'une consommation observée dans la même partie.
+
+### U783b · Interruption vérifiée
+
+[Comparaison sur 600 parcours](U783-resultats.md). K 8/40 et 75/270. SS04 gagne un sixième niveau en réutilisant une phase temporaire, avec onze observations sans appui. Deux lectures de la transformation du terrain atteignent le même contact sur SS07 sans niveau supplémentaire.
