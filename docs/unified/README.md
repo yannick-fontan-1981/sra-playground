@@ -21434,3 +21434,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U768b · Sept fiches de reconstruction et une opération décisive dans trois jeux
 
 [Retraits et bilan](U768-distillation.md) · [Journal](distillation/gestes.md) · [Registre](distillation/registre.md). 880 parcours A+B, 15 320 gestes vérifiés. K à 7/40 et 46/270, 777 gestes dont 726 prévisions principales confirmées, cinq démenties et 46 crédits sans lecture intermédiaire. Supprimer le mode empêche de commencer DNOI et SYME et de reprendre DIM6 au geste 260. Retirer le classement coûte six niveaux de ZIPP et cinq de CAVA. Le premier projet suffit sur SB26, en un geste de moins. Le direct retrouve tous les choix. Sept fiches K, aucune attribution automatique à H ou R, aucune acquisition spontanée établie. U447z et jury intacts.
+
+### U769a · Distinguer une prévision erronée d'un objectif manqué
+
+[Attribution historique et protocole](U769-protocole.md). Relever les relations élues et les 62 036 prévisions de H sur ses 7 078 commandes. Parmi les 5 277 verdicts de réfutation, 5 001 ont pourtant toutes les intentions explicitement marquées concordantes. Les 67 interventions sur 26 relations et les 40 témoins sont définis avant exécution. Contrôler le droit de proposer séparément de l'usage, du secours et des effets d'un plan. Périmètre natif A+B inchangé.
