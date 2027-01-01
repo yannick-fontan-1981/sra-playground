@@ -155,13 +155,13 @@ export function rows(){
         ...(mode==='F5'||mode==='F5p')&&!proof&&sharedCards[code]&&{
           ...sharedCards[code],page:'../U785-resultats.md#'+code.toLowerCase()},
         ...mode==='F7r'&&{method:'Transplanter la continuité seule après 51 gestes concordants',
-          up:'Placement conditionnel isolé au niveau 4. Changement de trajet au geste 52 avec la continuité entière',
+          up:'Passage et transformation conjointement décisifs dès le niveau 4. Interaction de cinq crédits',
           down:'K deux puis H six. Sortie et mouvement seuls insuffisants',
-          next:'Séparer passage et conversion puis inférer la relation sans H',page:'../U789-roles.md'},
+          next:'Inférer les deux effets sans refaire le préfixe avec H',page:'../U789-roles.md'},
         ...mode==='F7m'&&{method:'Conserver la mémoire du spécialiste après une suite commune',
-          up:'Effet du maintien établi. Contenu décisif à séparer',
+          up:'Effet du maintien établi. Deux effets isolés dans U789h',
           down:'Deux crédits de K puis six de H. À froid, deux puis un',
-          next:'Retirer les composantes et mesurer le coût de réacquisition',page:'../U789-resultats.md'},
+          next:'Comparer au coût de la transmission depuis K',page:'../U789-resultats.md'},
         ...admission&&{method:'Responsabilité conservée par H dès le début',
           up:'Risque de reprise après une lecture incomplète. Critère proposé en développement',
           down:mode==='F6g'?'H retrouve son parcours. La nécessité du critère reste ouverte':
@@ -203,6 +203,7 @@ export function render(records){
     '[U788, passage dans C](../U788-resultats.md). Avec les rôles de mouvement fournis, 84/120 contre 83 sous plafond réduit et 84 de part et d’autre au plafond ordinaire. Les impossibilités coûtent davantage.','',
     '[U789, reprise de SS02](../U789-resultats.md). Les deux premiers niveaux sont remportés par K. Les six suivants bénéficient de l’expérience conservée sur les 51 gestes également choisis par H.','',
     '[U789, rôle conservé](../U789-roles.md). Les reprises par placement seul et sans sol répètent la suite de F7m. La continuité seule répète le parcours sans inférences ni preuves de [U789d](../U789-composantes.md).','',
+    '[U789, maintien des deux effets](../U789-conditions.md). Huit états distincts, deux suites de décisions. Les deux effets ensemble retrouvent la trajectoire de F7m, même sans la liste des sols.','',
     '[Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.','',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];

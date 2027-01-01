@@ -21634,3 +21634,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U789f, greffe de la continuité](U789-roles.md). SS02, 8/8 par placement conditionnel, 3/8 par sortie et mouvement, 3/8 après effacement des conditions. Neuf essais, 2 726 gestes. [Registre](distillation/registre.md) actualisé. H a refait les calculs. La transmission issue de K reste à établir.
 
 [U789g, conditions du placement](U789-conditions.md). Gel du croisement passage × transformation × sol antérieur, sur la reprise concordante seule. Le contrôle d’absence précède toute interprétation.
+
+[U789h, synergie sur SS02](U789-conditions.md). Reprise de H avec conservation simultanée du passage et du changement de matière, 8/8 contre 3/8 pour chacun des effets isolés et pour leur absence. Interaction +5 avec et sans liste des sols. Huit essais, 2 028 gestes. Aucune lecture réservée.

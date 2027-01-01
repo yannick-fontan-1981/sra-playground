@@ -50,6 +50,8 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 
 [U789, rôle conservé](../U789-roles.md). Les reprises par placement seul et sans sol répètent la suite de F7m. La continuité seule répète le parcours sans inférences ni preuves de [U789d](../U789-composantes.md).
 
+[U789, maintien des deux effets](../U789-conditions.md). Huit états distincts, deux suites de décisions. Les deux effets ensemble retrouvent la trajectoire de F7m, même sans la liste des sols.
+
 [Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.
 
 | Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |
@@ -123,8 +125,8 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 | [SS02](../U769-attribution.md#ss02) | [H U722b](../evidence/U722b-intact.json.gz) | 8 | H | 444 | — | placement conjoint, mouvement relatif | Dépendance sur source, parent à tester | Réemploi à tester | Chercher si la fonction exige le même porteur ou seulement une position relative préservée |
 | SS02 | [F U761c](../evidence/U761c-relay.json.gz) | 8 | 0 K + 8 H | 444 | H | Attribution à instruire | Absence de preuve | Absence de preuve | Identifier la compétence décisive de H |
 | [SS02](../U787-resultats.md) | [F6g U787b](../evidence/U787b-commitment.json.gz) | 8 | 0 K + 8 H | 444 | H | Responsabilité conservée par H dès le début | Risque de reprise après une lecture incomplète. Critère proposé en développement | H retrouve son parcours. La nécessité du critère reste ouverte | Conserver les observations pour reprendre plus tard |
-| [SS02](../U789-resultats.md) | [F7m U789b](../evidence/U789b-matched.json.gz) | 8 | 2 K + 6 H | 444 | H | Conserver la mémoire du spécialiste après une suite commune | Effet du maintien établi. Contenu décisif à séparer | Deux crédits de K puis six de H. À froid, deux puis un | Retirer les composantes et mesurer le coût de réacquisition |
-| [SS02](../U789-roles.md) | [F7r U789f](../evidence/U789f-roles.json.gz) | 8 | 2 K + 6 H | 444 | — | Transplanter la continuité seule après 51 gestes concordants | Placement conditionnel isolé au niveau 4. Changement de trajet au geste 52 avec la continuité entière | K deux puis H six. Sortie et mouvement seuls insuffisants | Séparer passage et conversion puis inférer la relation sans H |
+| [SS02](../U789-resultats.md) | [F7m U789b](../evidence/U789b-matched.json.gz) | 8 | 2 K + 6 H | 444 | H | Conserver la mémoire du spécialiste après une suite commune | Effet du maintien établi. Deux effets isolés dans U789h | Deux crédits de K puis six de H. À froid, deux puis un | Comparer au coût de la transmission depuis K |
+| [SS02](../U789-roles.md) | [F7r U789f](../evidence/U789f-roles.json.gz) | 8 | 2 K + 6 H | 444 | — | Transplanter la continuité seule après 51 gestes concordants | Passage et transformation conjointement décisifs dès le niveau 4. Interaction de cinq crédits | K deux puis H six. Sortie et mouvement seuls insuffisants | Inférer les deux effets sans refaire le préfixe avec H |
 | [SS03](../U769-attribution.md#ss03) | [H U722b](../evidence/U722b-intact.json.gz) | 8 | H | 475 | — | mouvement relatif | Dépendance sur source, parent à tester | Réemploi à tester | Chercher si la fonction exige le même porteur ou seulement une position relative préservée |
 | SS03 | [R U723b](../evidence/U723b-coexistence.json.gz) | 8 | R | 494 | — | Attribution à instruire | Absence de preuve | Absence de preuve | Décomposer le projet R |
 | SS03 | [F U761c](../evidence/U761c-relay.json.gz) | 8 | 0 K + 8 H | 475 | H | Attribution à instruire | Absence de preuve | Absence de preuve | Décomposer le projet R |
