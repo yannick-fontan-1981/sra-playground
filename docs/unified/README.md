@@ -21446,3 +21446,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U770a · Distinguer une valeur de sa relation à une référence
 
 [Essai passif](U770-observation.md). Depuis la régularité par classes, construire une correspondance conditionnelle avec deux échelles, éprouver le retrait de chaque origine et réutiliser la convention en mémoire locale après crédit. Onze conditions sur les gestes fixes de H. Les commandes sont inaccessibles pendant l’induction et le retour est masqué pendant la prédiction. Le calcul direct conserve les mêmes hypothèses. Aucun choix ni crédit revendiqué, aucun changement du pilote.
+
+### U770b · Une bonne prévision de mouvement peut accompagner un mauvais but
+
+[Onze conditions sur 40 trajectoires fixes](U770-lecture.md). Six attentes sur FT09, 69 effets intermédiaires conformes et six fins anticipées, à égalité avec le calcul direct et le rapport seul. Inverser le sens appris maintient les effets prévus mais perd la fermeture attendue dès le deuxième niveau. Au geste 42, un changement intéressant augmente temporairement le nombre d'écarts. Le relevé n'attribue aucune victoire à l'observateur. L'essai suivant retire toutes les commandes de H.
