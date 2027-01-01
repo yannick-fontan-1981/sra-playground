@@ -9,6 +9,7 @@ import {recognize,publish} from './recognize.mjs';
 import {agenda,resolve} from './agenda.mjs';
 import {compare} from './comparison.mjs';
 import {predict,revise} from './returns.mjs';
+import {comparePremise} from './effect-revision.mjs';
 
 const same=(x,y)=>canonical(x)===canonical(y);
 const copy=x=>structuredClone(x);
@@ -190,8 +191,10 @@ export function decisionCycle(settings,project,capture,extensions){
     record(response,credit?['credit']:['credit','frame','menu']);
     const {book,command,applied,timed,cost,aligned,input,selected}=turn;
     const reads=timed('revision',()=>revise(state,turn.receipts,response,cost,extensions));
-    const observed=reads.some(t=>t.status==='confirmed');
-    const denied=reads.some(t=>t.status==='contradicted');
+    const premise=aligned&&selected?.premise;
+    const outcome=premise&&timed('revision',()=>comparePremise(premise,reads,cost));
+    const observed=premise?outcome==='confirmed':reads.some(t=>t.status==='confirmed');
+    const denied=outcome==='contradicted'||reads.some(t=>t.status==='contradicted'&&t.relation!==premise?.relation);
     if(!credit){
       expected={hash:screen([response.frame,response.menu]),remaining:input.remaining-1};
     }
@@ -215,14 +218,15 @@ export function decisionCycle(settings,project,capture,extensions){
         if(next)previous={steps:[next.command]};
       }
     }
-    const review={credit,reads,continued:!!previous,actual:command};
+    const review={credit,reads,continued:!!previous,actual:command,...premise&&{outcome}};
     if(applied.prospect)review.induction=timed('revision',()=>roles.after(applied.prospect,review));
     timed('record',()=>{
       const next=book.put('observation','after',{phase:'after',image:credit?null:response.frame,
         menu:credit?[]:response.menu,remaining:input.remaining-1,event:credit?'credit':'observation',
         origin:'public-return'},{status:'observed',sources:['return/'+scope+'/'+clock]});
       book.put('feedback','result',{actual:command,forecast:applied.forecasts,
-        measurement:next.id,comparison:JSON.parse(JSON.stringify(reads)),
+        measurement:next.id,comparison:JSON.parse(JSON.stringify(reads.map(t=>
+          t.relation===premise?.relation?{...t,selectedOutcome:outcome}:t))),
         revision:reads.flatMap(t=>t.revision?[t.revision]:[]),affordable:input.remaining>1
       },{premises:['screen',next.id],status:'observed'});
       // The event and its receipt survive a failed projection.

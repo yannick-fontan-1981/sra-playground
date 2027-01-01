@@ -4,6 +4,7 @@
 import {repetitions,increments} from './repetitions.mjs';
 import {nextValues} from './conditional-field.mjs';
 import {defects} from './conventions.mjs';
+import {restrictions} from './effect-revision.mjs';
 
 const at=(x,j)=>({d:6,p:x.places[j].slice()});
 const index=(x,t)=>t.d===6?x.places.findIndex(p=>t.p[0]===p[0]&&t.p[1]===p[1]):-1;
@@ -62,14 +63,18 @@ export function compose(rs,{cost,menu,remaining,previous},options={}){
   if(masks.some(t=>!t))return {offers,lack:'incomparable-effects'};
   const tried=new Set();
   let unfunded=false;
-  const consider=(ids,order,old)=>{
-    const key=JSON.stringify(ids);
+  const consider=(ids,order,old,columns=masks,role)=>{
+    const key=JSON.stringify(role?[role,order,ids]:ids);
     if(tried.has(key))return;
     if(cost.available<4){unfunded=true;return}
-    const proof=validate(x,ids,masks,order,cost);
+    const proof=validate(x,ids,columns,order,cost);
     if(!proof||options.descent&&proof.changes.some((t,j)=>t>=(j?proof.changes[j-1]:r.law.missing.length)))return;
     if(!cost.open())return;
-    offers.push(plan(r,ids,masks,order,proof,old));tried.add(key);
+    const offer=plan(r,ids,columns,order,proof,old);
+    if(role)offer.assumption=role;
+    if(options.inspectChoice)offer.premise={relation:x.relation,
+      exact:{changed:columns[ids[0]],pending:proof.changes[0]},contains:{order}};
+    offers.push(offer);tried.add(key);
   };
   if(!options.rebuild&&previous?.steps?.length&&previous.steps.length<=remaining){
     const suffix=previous.steps.map(t=>index(x,t));
@@ -78,14 +83,35 @@ export function compose(rs,{cost,menu,remaining,previous},options={}){
       if(offers.length)return {offers,attempts:[{operation:'revalidate',checked:suffix.length}]};
     }
   }
-  for(const sign of x.orders){
-    const allowed=increments(x.values,x.permitted,x.vocabulary,sign);
-    const result=repetitions(masks,allowed,x.vocabulary.length,remaining,cost);
-    const {counts,cut,visited,branches}=result;
-    attempts.push({operation:'repetitions',direction:sign,visited,branches,
-      ...cut&&{cut},...counts&&{counts}});
-    if(!counts)continue;
-    for(const ids of orders(counts,x))consider(ids,sign,false);
+  const search=(columns,role)=>{
+    let interrupted=false;
+    for(const sign of x.orders){
+      const allowed=increments(x.values,x.permitted,x.vocabulary,sign);
+      const result=repetitions(columns,allowed,x.vocabulary.length,remaining,cost);
+      const {counts,cut,visited,branches}=result;
+      attempts.push({operation:'repetitions',direction:sign,visited,branches,
+        ...cut&&{cut},...counts&&{counts},...role&&{role}});
+      if(cut)interrupted=true;
+      if(!counts)continue;
+      for(const ids of orders(counts,x))consider(ids,sign,false,columns,role);
+    }
+    return interrupted;
+  };
+  const interrupted=search(masks);
+  if(options.reopenEffects&&!interrupted&&!unfunded&&(options.always||!offers.length)&&
+    x.footprints.some(row=>row.length>1)){
+    const base=offers.length;
+    const opened=restrictions(x,masks,cost,options);
+    const record={operation:'reopen-scope',primary:base,considered:opened.stats};
+    attempts.push(record);
+    let cut=opened.cut;
+    for(const {value,entry}of opened.admitted??[])if(search(value,entry))cut=true;
+    record.alternatives=offers.length-base;
+    if(cut||unfunded||options.noAdoption)offers.splice(base);
+    if(cut||unfunded){
+      record.cut=true;
+      if(!base)return {offers,attempts,cut:'unresolved-scope'};
+    }
   }
   if(!offers.length&&unfunded)return {offers,attempts,cut:'unfunded-witness'};
   return {offers,attempts,...!offers.length&&{lack:'no-witnessed-combination'}};

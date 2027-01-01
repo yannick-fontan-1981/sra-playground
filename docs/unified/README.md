@@ -21494,3 +21494,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U775b · Nouvelle structure et limites de transfert
 
 [Contrôles, coûts et contre-exemples](U775-resultats.md). Les deux apparences sont requises. La construction différée apporte 20 gains sans perte, de 44 à 64 sur 240. Les bases complètes passent de 20 à 29 sur 120. Le calcul direct reproduit les décisions. Ignorer les signes apporte 19 gains mais 12 pertes. Contact seul, 14 gains et 12 pertes. Aucun effet indépendant du silence sur le score. 8 091 gestes rejoués. C exposé désormais, sans réemploi en qualification.
+
+### U776a · La fin d’un calcul ne réfute pas ses hypothèses
+
+[Protocole et retraits](U776-protocole.md). Deux interventions indépendantes, ouvrir les restrictions d’un effet sans solution et vérifier la prémisse du projet choisi. Le capteur conserve sa première lecture comme témoin. 297 tests précédents et six nouveaux. Deux archives synthétiques de développement et 40 ouvertures autorisées. Aucun développement issu du jury.

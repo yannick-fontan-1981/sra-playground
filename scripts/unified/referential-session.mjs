@@ -28,6 +28,8 @@ function step(t,world,turn,positions,skin){
   if(h&&turn===0)v.condition={reason:h.reason,candidates:h.log?.qualified,coherent:h.log?.coherent,
     defect:h.defects,relations:h.rules?.map(t=>[t.attribute,t.relative,t.relation,t.gain]),places:h.positions,
     ...h.log?.activation&&{activation:h.log.activation}};
+  const expansion=p.attempts.find(t=>t.operation==='reopen-scope');
+  if(expansion)v.reopening=expansion;
   if(!a)return {...v,abstain:p.lack};
   v.command=a.actual;v.at=address(world,skin,v.command);
   const x=assess(t);
@@ -39,6 +41,14 @@ function step(t,world,turn,positions,skin){
       possible:o.indistinguishable,lost:o.narrowedDespiteTie,
       index:where,registered:positions[where]===v.at,left:o.pending,
       stop:o.stop,reused:x.reused,credit:r.credit};
+    if(p.project.assumption)v.effect.assumption=p.project.assumption;
+    if(p.project.premise){
+      if(!['unknown','unexplained'].includes(x.verdict))
+        assert.equal(r.outcome,r.credit?'unmeasured':x.verdict==='matched'?'confirmed':'contradicted');
+      if(r.continued)assert.equal(r.outcome,'confirmed');
+      v.effect.check=r.outcome;
+      v.effect.resumed=x.carry;
+    }
   }
   return v;
 }
