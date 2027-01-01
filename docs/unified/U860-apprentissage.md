@@ -53,3 +53,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 - [U867a — Induire puis relire la condition de lisibilité d’une mesure](U867-protocole.md). Gel de quatre cohortes, deux ordres, un support hors formation, dix-huit conditions et des inversions, en C isolé. Correspondance des grandeurs fournie, liaisons à inférer. Douze tests de préparation et d’acquisition réussis.
 
 - [U867b — La condition apprise prépare les mesures après redémarrage](U867-resultats.md). En C, 65/224 contre 15 sur le support réservé à l’application. Formule commune produite par deux apprentissages redondants, 55 pertes sur portée inversée et 38 récupérations par suspension. V2 pour la condition dans cette famille, coût et limites documentés. Aucun changement du pilote.
+
+- [U868a — Reconstruire une affectation par essais successifs](U868-protocole.md). Deux hypothèses explicites dérivées de l’examen de H, retour commun sur la préparation de mesure. Gel de 40 départs × 5 conditions et quatre départs × 21 témoins, tarification des sondes contrôlée séparément. Aucun essai réservé.

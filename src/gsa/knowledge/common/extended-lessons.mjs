@@ -2,6 +2,20 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  allocation:{
+    need:'account-for-partial-conformity',roles:['claim','position','resource','witness'],
+    indices:{clues:['separate-readout','common-slots'],against:'unlocalized-result'},
+    choices:['localized'],
+    prediction:{predict:'position-or-quantity-bound',rival:'global-evaluation'},
+    exceptions:['ambiguous-pairing','changed-reference'],parent:'controlled-comparison'
+  },
+  availability:{
+    need:'realize-a-repeated-choice',roles:['supply','consumption','address'],
+    indices:{clues:['parallel-fields','replaceable-contents'],against:'disconnected-change'},
+    choices:['reanchor'],
+    prediction:{predict:'value-at-new-site',rival:'invariant-address'},
+    exceptions:['ambiguous-ownership','unexpected-consumption'],parent:'conditional-permanence'
+  },
   applicability:{
     need:'distinguish-scopes-of-an-edit',roles:['support','intended-change','common-obligation'],
     indices:{clues:['new-contact','same-observed-state'],against:'different-effect'},
