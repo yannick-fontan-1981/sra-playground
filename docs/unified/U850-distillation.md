@@ -1,0 +1,31 @@
+# U850 · Distillation systématique de H vers K
+
+[Mandat HK0–HK8](GSA-distillation-systematique-H-vers-K.md) · [Registre U](README.md) · [Registre par jeu](distillation/registre.md) · [G](U834-generation.md) · [M](U836-affinites.md) · [R](U838-coherences.md)
+
+Le mandat reçu compte 34 089 octets, douze sections et neuf lots. Empreinte SHA256 `D4560F95236AD5E418C24285B69D8E1BDBA4D843B91ECE386DF951297CBF5A15`. Objet Git `a24a79b8c42b9a84049615c0b63a2b9bcf4a8661`. Les textes antérieurs restent scellés. Voir également les mandats [d’unification](GSA-unification-modelisation-raisonnement-decision.md), [de filiation](GSA-filiation-specialisation-apprentissage-continu.md), [de distillation dans les deux sens](GSA-distillation-bidirectionnelle.md), [de génération](GSA-generation-autonome-sous-budget.md), [d’affinités intellectuelles](GSA-metaconnaissance-affinites-intellectuelles.md) et [de cohérence](GSA-referentiels-coherence-conventions-intentions.md).
+
+## Frontières et témoins
+
+- A+B, 40 départs déjà exposés et 270 niveaux. Cinq jeux du groupe local officiel, FT09, LS20, SB26, SC25 et TR87. Les 35 autres sont les créations de Yannick, y compris FITE et les deux expérimentaux. LS19 et LS20 forment une même lignée. Regrouper les dix Sinking Star. Conserver les voisinages possibles. Toute ventilation est limitée à ce développement.
+- H intact, [U722b](evidence/U722b-intact.json.gz) et [U769](U769-attribution.md), 7 078 gestes, 270 crédits, 67 retraits dont 39 coûteux sur 31 jeux. [U789](U789-resultats.md) et [U790](U790-reception.md) attestent une transmission vers H sur SS02. Le sens étudié ici reste à démontrer. [U828](U828-synthese.md) conserve les versions antérieures et leurs premières divergences. [F12](U815-resultats.md) est un relais, 104 crédits attribués à K et 166 à H.
+- [U848b](U848-resultats.md) reste le repère fixe de K, 15 jeux terminés, 24 premiers crédits, 118 niveaux, 4 078 gestes. [U849a](U849-protocole.md) conserve ses 22 conditions. Avant tout nouvel enseignement, figer le témoin contemporain et les écarts avec son élève, à noyau identique. G, M et R poursuivent aussi leur progression sans leçon.
+- Les accès historiques servent aux dossiers hors décision. Le K autonome n’obtient que l’interface publique et, dans la condition instruite, une leçon déclarative contrôlée. Les comptes de formation et de consultation sont séparés. Aucun transfert automatique de partie à partie en natif, ni mémoire ou exemple de C introduit dans A+B. C demeure isolé pour l’acquisition persistante. Les confirmations et D sont fermés. U447z, H, AC en pause, le pilote par défaut et le site sont inchangés.
+
+## HK0 · Sélection antérieure à toute intervention d’enseignement
+
+Les 25 jeux encore ouverts se répartissent ainsi au gel U848b.
+
+| Situation | Départs |
+|---|---|
+| Neuf partiels, nombre de crédits entre parenthèses | LOGI (1), LS19 (1), LS20 (1), MEMO (2), SKBN (1), SS06 (1), SS08 (3), SS09 (1), SS10 (3) |
+| Seize sans premier crédit | AS66, CATL, CATR, CONN, DAME, DICO, FITE, HOLE, MIND, REWI, RLAI, SC25, SEQN, SS18, STCK, THER |
+
+**Cas partiel.** LS20 est imposé par le mandat. U769 donne un changement de relation à la décision 17, un premier changement de geste à la décision 21 et six niveaux perdus sur sept lorsque H perd la transformation de propriété. K a déjà un crédit. Déterminer la première obligation qui lui manque, puis vérifier si une propriété peut devenir modifiable après déplacement et si une transformation peut défaire une contrainte acquise. LS19 sert de proche voisin. Un écart obtenu sur les deux resterait un résultat au sein d’une même lignée.
+
+**Cas sans crédit.** Chercher un arrêt de K après exactement deux gestes sans changement public mesuré, faute d’opérateur applicable. Exiger au premier niveau une seule relation élue par H, sa disparition effective sur retrait, un premier geste divergent à ce niveau et la perte de la totalité des niveaux. Ces critères séparent le problème d’observation d’un problème de transport et limitent les causes concurrentes. CATR, DAME et STCK sont ex æquo. Retenir **CATR**, premier par ordre alphabétique et proposé dans le mandat. Geler les deux autres hors de cette première extraction. La compétence candidate est la mesure de contributions conjointes. Éprouver un contraste entre deux interventions et une contre-épreuve où le même contraste ne distingue rien. La source de la première idée est explicite. La leçon reste à établir dans H.
+
+**Contrôles.** Préserver les solutions de SS02, SS07 et les acquis de SS10, MEMO et LOGI. Distinguer l’effet de toute aide de celui du seul moteur U849. Sur CATL et HOLE, vérifier qu’un trajet ne reçoit pas de priorité générale. L’absence de perte sur les 40 départs sera mesurée séparément pour le témoin et l’élève.
+
+## Registre des preuves
+
+La première passe passive a réconcilié les 270 résultats de H avec les 118 crédits de K et les 152 niveaux restants. Il reste à documenter les 270 lignes, les limites des préfixes communs et les attributions par mécanisme. Le statut initial des nouvelles leçons est V0 au plus. La réutilisation dans une partie, la persistance après redémarrage, l’enrichissement d’un parent et la rétention cumulée seront qualifiés séparément.
