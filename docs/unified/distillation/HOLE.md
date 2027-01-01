@@ -42,3 +42,7 @@ La difficulté est la suivante. Deux opérations intellectuelles peuvent fournir
 | Rétention et révision | Non éprouvé | États ordonnés et inversés, correction, transfert sans sources en processus neuf |
 
 Le [premier résultat réflexif de CATL](../U863-apprendre-verification.md) appartient au classement des occasions de contrôle. Il ne vaut pas essai de la préparation elle-même. Ces deux questions restent ouvertes indépendamment de l’avancement natif.
+
+## U865b · Premier contrôle de la redescente de la préparation
+
+[Épreuve de substitution](../U865-resultats.md). N2 passe à **V1 dans C**. La filiation est fournie et le même code de préparation sert deux fonctions. La connaissance des hypothèses est déclarée. Le couple concret et la décision de le tenter sont calculés par le moteur. Sur 1 728 situations appariées l’ajout de la préparation donne 205 gains et quatre pertes face à la mesure immédiate. Les quatre pertes proviennent d’une ambiguïté résiduelle. Une révision protégée, mesurée après coup, évite ces pertes et interdit huit autres succès. Les 40 parcours natifs demeurent identiques. N3 et la rétention restent deux questions distinctes. Le programme n’invente encore ni la correspondance entre domaines ni ses propres primitives.
