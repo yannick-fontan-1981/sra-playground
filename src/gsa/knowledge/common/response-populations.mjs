@@ -62,7 +62,7 @@ const representation=cls=>({shape:cls.sites[0].shape,at:cls.sites.map(t=>t.point
 const address=t=>({at:t.point,center:t.p,box:t.bbox,extent:[t.a,t.b],area:t.area,
   unique:t.copies===1,equals:t.comparable,peers:t.copies,prominence:1});
 
-const justify=compileQuestion([
+const premises=[
   ['selectable','multiple-addresses','separate-replies'],
   ['selectable','independent-address-witness'],
   ['downstream','other-region','common-representation'],
@@ -71,7 +71,11 @@ const justify=compileQuestion([
   ['responsive','measured-relay'],
   ['action-relation','selectable','responsive'],
   ['action-relation','complete-finite-law']
-]);
+];
+const justify=compileQuestion(premises);
+// Reserve one candidate family, the clauses for a single joint proof
+// and the continuation kept by the query. Competing families may still cut.
+export const populationDemand=1+premises.length+1;
 
 export function discover(views,commands,cost,options={},memory){
   const g=generation(cost,'associate-operations'),first=views[0];

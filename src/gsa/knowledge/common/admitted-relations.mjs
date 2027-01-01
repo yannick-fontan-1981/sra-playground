@@ -47,13 +47,14 @@ const recovery=compileQuestion([
   ['edits','recurrence','action','unresolved-attribute'],
   ['change-disagreement','anchor','other-view','edits']
 ]);
+import {populationDemand} from './response-populations.mjs';
 import * as relays from './contextual-influence.mjs';
 const propagate=compileQuestion([
   ['possible-dependence','coupling','possible-mediators','separated-banks'],
   ['recombine','dependence','repeated-addresses','intervention'],
   ['change-disagreement','possible-dependence','recombine']
 ]);
-const flags=['noOther','lowFirst','noContours','noPropagation','orderedOnly','keepFit','noLearnedRows','independentQueries','useConjectures','passive','unlinked','flat','reverse','direct','first','frozen','ignoreConflict',
+const flags=['noSharedTest','noReceipt','noProofCheck','noReserve','noOther','lowFirst','noContours','noPropagation','orderedOnly','keepFit','noLearnedRows','independentQueries','useConjectures','passive','unlinked','flat','reverse','direct','first','frozen','ignoreConflict',
   'enumerate','systematic','disable','late','unreserved','ignoreStock','freshInvestigation','noMovement',
   'noRefocus','looseRefocus','observeRefocus','noRevision','noAffinity','invertMotion','unitary','speculative','noFactoring','noCross','noOrder','ignoreOrbit',
   'noTime','uniformTime','noSettlement','nearest','noOcclusion','tickOnRefusal','keepTransient','noFutureReserve','noVariation','noResourceGuide','noCarry','noPriorRole','noPriorDisplacement','noPriorOrder','localOnly','noClock','routeSupply','noFinishBudget','solidEdge','noRangeRepair','separateGeometry','cancelOnDiscovery','eraseView','noSchema','ignoreNewArea'];
@@ -132,7 +133,7 @@ export function admission({lessons,controls}){
     const shared=share(current,h,cost);
     return {continuing:true,...stable&&{stable},...shared&&{shared}};
   }
-  function prepare(requests,state,ctx,record){
+  function prepare(requests,state,ctx,record,competing){
     const x=state.available.get('registration');
     if(x!==current||!record||requests.length!==1)throw Error('Unbound discrepancy');
     const {cost,remaining}=ctx,r=requests[0];
@@ -150,6 +151,7 @@ export function admission({lessons,controls}){
     record.consultation={request,proof};
     if(!proof.permission){record.stop='no-connected-means';return}
     if(options.unlinked){record.stop='binding-withheld';return}
+    if(competing&&relays.canObserve(x,competing,g,record))return;
     const offer=domain[x.mode].construct(x,r,ctx,allows,g,options,record);
     if(!offer){record.stop??='bounded-formation';return}
     return offer;
@@ -162,7 +164,27 @@ export function admission({lessons,controls}){
     }else if(options.passive)offer.measureOnly=true;
     built.offers.push(offer);
   }
-  return {reset,observe,prepare,contribute,settle:(x,c)=>x.mode==='relays'?matrix?.settle(x,c):experience?.settle(x,c),late:!!options.late,unreserved:!!options.unreserved,
+  // A second address test can complete the previously pending comparison.
+  // The pending population question has a separate check after the action.
+  function pending(state){
+    const x=state.available.get('registration');
+    if(!x||x.mode!=='relays'||options.noReceipt||options.unlinked)return;
+    const h=state.available.get('response');
+    const compare=h?.firstScreen&&h.history&&!h.law;
+    const room=x.verification??={};
+    if(options.noProofCheck)delete room.prior;
+    delete room.next;
+    // One comparison, a read of an independently chosen command,
+    // and the room previously charged for the corresponding return.
+    room.keep=2+(compare&&!options.noReserve?populationDemand:0);
+    return room;
+  }
+  function offeredTest(state){
+    const x=state.available.get('registration');
+    return !options.noSharedTest&&!options.noOther&&x?.mode==='relays'&&
+      x.other&&!!state.available.get('response')?.law?.matrix;
+  }
+  return {reset,observe,prepare,contribute,pending,offeredTest,settle:(x,c)=>x.mode==='relays'?matrix?.settle(x,c):experience?.settle(x,c),late:!!options.late,unreserved:!!options.unreserved,
     reconsider:(...args)=>reconsider(...args,options),
     project:(x,...args)=>domain[x.mode].anticipate(x,...args),
     check:(x,before,after,t,cost)=>domain[x.mode].reflect(x,before,after,t,cost,options)

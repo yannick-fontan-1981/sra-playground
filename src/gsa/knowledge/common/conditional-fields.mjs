@@ -118,3 +118,20 @@ export function propose(l,m,history,target,cost,g,remaining,options={}){
       return {inputs:m.source.map((b,i)=>i===j?1-b:b),outputs,relays,uncertain:measure(outputs)+measure(relays)};
     },forecast:{inputs:next,outputs:best.next,relays:best.mid,uncertain:unknown}};
 }
+
+// Price a single supplied intervention. No search, no pending selection,
+// no authority to change it. All the same unresolved values survive.
+export function assessGiven(l,m,j,g){
+  const inputs=m.source.map((v,i)=>i===j?1-v:v);
+  const pool=inputs.map(v=>v?[0n,1n]:[1n,0n]);
+  if(!g.spend('formed',inputs.length+l.middle.length+l.show.length,1))return;
+  for(const [k,law] of m.laws.entries()){
+    if(l.parents[k].length>8)return;
+    const pair=outcomes(l.parents[k].map(i=>pool[i]),law,1n,g);
+    if(!pair)return;
+    pool.push(pair);
+  }
+  const relays=values(pool.slice(inputs.length),0);
+  const outputs=values(l.show.map((_,i)=>pool[l.parents[m.laws.length+i][0]]),0);
+  return {inputs,relays,outputs,uncertain:[...relays,...outputs].filter(t=>t===null).length};
+}

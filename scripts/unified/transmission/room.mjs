@@ -23,7 +23,7 @@ export function checkSource(path,src){
   if(path==='src/logos-engine/canonical.ts')src=src.replace('globalThis.crypto.subtle.digest','digest');
   assert(!/(?:\bprocess\b|\bglobalThis\b|\b(?:fetch|eval|require|import|Function)\s*\(|import\.meta|\b(?:WebSocket|XMLHttpRequest|Deno|Bun)\b|['"\x60]node:)/.test(src),path);
 }
-const extendedGraph='58dd13aedd3e644f99962556d97442ee85c24b8f0d71fb86be4a0efc6822cbda';
+const extendedGraph='774dee0fb289abaed112962687af6bf411d29eac4d341c91333c7994aa5e230c';
 const extra=['lesson-contract','admitted-relations','relative-fields','signed-constraints','reflected-influence',
   'scaled-observations','episodic-stock','conditional-traversal','carried-discrepancy','reconsider-motion',
   'extended-lessons','separable-attributes','secondary-travel','symbol-neighbors',

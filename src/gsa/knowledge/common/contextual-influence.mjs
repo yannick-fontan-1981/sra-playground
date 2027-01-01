@@ -3,7 +3,7 @@
 // observation still consumes its own probe, including a repeat.
 import {traceFields,associate,readField,refine} from './relay-fields.mjs';
 import {induce} from './conditional-rows.mjs';
-import {propose} from './conditional-fields.mjs';
+import {propose,assessGiven} from './conditional-fields.mjs';
 import {generation} from './generation.mjs';
 
 const same=(a,b)=>a.length===b.length&&a.every((t,i)=>t===b[i]);
@@ -68,20 +68,51 @@ export function construct(x,r,{cost,remaining},allows,g,options,why){
     done:[r.law.missing],earliest:steps.length,info:[{in:1,test:r.law.test}],
     exposure:probe?1:0,sideEffects:['shared-receiver','unexpected-coupling'],terminal:steps.length===1};
 }
+function location(x,command){
+  if(command?.d!==6||!command.p)return -1;
+  return x.l.send.findIndex(t=>{
+    const [a,b]=x.l.at(t.u,t.v),[c,d]=x.l.at(t.r,t.s);
+    const [u,v]=command.p;
+    return u>=Math.min(a,c)&&u<=Math.max(a,c)&&v>=Math.min(b,d)&&v<=Math.max(b,d);
+  });
+}
+// Wait only if *every* competing project supplies a new local input
+// on a control that the observing model can already bind. History and
+// predicted outcome remain distinct. An empty offer list gives no test.
+export function canObserve(x,offers,g,record){
+  if(!offers.length||!g.spend('comparisons',offers.length*x.l.send.length*(5+x.states.length)))return false;
+  for(const t of offers){
+    if(!t.uses?.operation)return false;
+    const j=location(x,t.steps[0]);
+    if(j<0)return false;
+    const next=x.model.source.map((v,i)=>i===j?1-v:v);
+    if(x.states.some(t=>same(t,next)))return false;
+  }
+  x.projection={supplied:true};
+  record.jointTest={options:offers.length,observations:x.states.length};
+  return true;
+}
+
 export function anticipate(x,s,command,cost){
   const a=x.projection;
   if(!a||command.d!==6||!command.p)return;
+  if(a.supplied){
+    const g=generation(cost,'shared-intervention');
+    if(!g.spend('inspected',x.l.send.length*5))return;
+    const j=location(x,command);
+    if(j<0)return;
+    const expected=assessGiven(x.l,x.model,j,g);
+    if(!expected)return;
+    return {command,owned:false,test:false,inquiry:false,
+      view:{change:'relay-response',expected,other:true,shared:g.stats,rival:'independent-effects'}};
+  }
   const {trial}=a,owned=same(command.p,a.command.p);
   if(!owned&&!a.allowOther)return;
   if(!cost.assess(0,trial.path.length+x.l.emit.length+x.l.send.length*5))return;
   // Even an intervention selected by another project has implications.
   // Do not initiate an inquiry for it. Price a projection on the same
   // set of alternatives before any response is available.
-  const index=x.l.send.findIndex(t=>{
-    const [a,b]=x.l.at(t.u,t.v),[c,d]=x.l.at(t.r,t.s);
-    const [u,v]=command.p;
-    return u>=Math.min(a,c)&&u<=Math.max(a,c)&&v>=Math.min(b,d)&&v<=Math.max(b,d);
-  });
+  const index=location(x,command);
   if(index<0||!owned&&!cost.assess(1,x.l.send.length+x.l.middle.length+x.l.show.length))return;
   return {command,owned,test:owned&&a.probe,inquiry:owned&&a.inquiry,
     view:{change:'relay-response',expected:owned?trial.forecast:trial.projected(index),
@@ -108,6 +139,7 @@ export function reflect(x,before,after,t,cost,options){
   revision.surviving=checked;
   revision.complete&&=!carried.changed&&!x.l.contested;
   x.invested||=t.inquiry;
+  x.other=t.view.other;
   x.verified=true;
   x.states.push(next.source);
   x.model=next;

@@ -166,11 +166,12 @@ export function decisionCycle({registration,...settings},project,capture,extensi
     const local=state.available.has('response');
     const relevant=requests.filter(r=>r.relation.relation==='registration');
     const ordinary=relevant.length?requests.filter(r=>r.relation.relation!=='registration'):requests;
-    const offerReference=()=>timed('registration',()=>registration.prepare(relevant,state,
-      {menu:input.menu,remaining:input.remaining,cost,previous},acquisition));
+    const shared=relevant.length&&registration.offeredTest?.(state);
+    const offerReference=competing=>timed('registration',()=>registration.prepare(relevant,state,
+      {menu:input.menu,remaining:input.remaining,cost,previous},acquisition,competing));
     // Compare both accounts, with a paid alternative in either order.
     // A missing obligation never receives a reservation.
-    const earlier=relevant.length&&!registration.late;
+    const earlier=relevant.length&&!shared&&!registration.late;
     const alternative=earlier&&offerReference();
     const built=timed(local?'generation':'projection',()=>(local?state.available.get('response').law?useEffect:distinguish:project)(ordinary,{
       menu:input.menu,remaining:input.remaining,cost,previous,memo:cache,policy:options.policy,
@@ -178,9 +179,9 @@ export function decisionCycle({registration,...settings},project,capture,extensi
     },state));
     if(local&&options.opportunity?.reason&&!options.opportunity.suppressStatus){
       if(alternative&&!registration.unreserved&&cost.available<=1)acquisition.reserved='compare';
-      else timed('generation',()=>studyRoles(built,state,input.remaining,cost));
+      else timed('generation',()=>studyRoles(built,state,input.remaining,cost,registration?.pending?.(state)));
     }
-    if(relevant.length)registration.contribute(earlier?alternative:offerReference(),built);
+    if(relevant.length)registration.contribute(earlier?alternative:offerReference(shared?built.offers:null),built);
     const {offers,attempts,refusals,eligible}=built;
     if(options.reverseOptions)offers.reverse();
     const decision=timed('comparison',()=>compare({

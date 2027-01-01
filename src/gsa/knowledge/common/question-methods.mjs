@@ -41,6 +41,33 @@ export function compileQuestion(scheme){
 }
 export const answerQuestion=compileQuestion(implications);
 
+// A prior path can license a cheaper proof attempt, never a conclusion.
+// Check each step against current premises and the actual implication
+// library. The rebinding is paid even when a premise has disappeared.
+export function verifyPath(question,prior,cost,keep=0){
+  const path=prior?.path;
+  if(!path?.length||prior.relation!==question.relation||prior.subject!==question.subject||
+    question.remaining<path.length||cost.available<keep+path.length)return;
+  const g=generation(cost,'verify-reasoning-path');
+  if(!g.spend('inspected',question.known.length+path.length))return;
+  const present=new Set(question.known),applied=[];
+  for(const label of path){
+    if(!g.spend('formed',1,1))return;
+    let found;
+    for(const [conclusion,...premises]of implications){
+      if(!g.spend('comparisons',1+premises.length))return;
+      if(conclusion===label&&premises.every(t=>present.has(t))){
+        found={conclusion,premises};break;
+      }
+    }
+    if(!found)return;
+    applied.push(found);
+    present.add(label);
+  }
+  if(path.at(-1)!==question.relation||!present.has(question.relation))return;
+  return {work:g.stats,proof:{applied},path:path.slice(),permission:true,way:'joined',revalidated:true};
+}
+
 function direct(target,atoms,g,single,implications){
   // Fixed point at equal hypotheses, or a single round on the same facts.
   const at=new Map([...atoms].map(v=>[v,[]]));

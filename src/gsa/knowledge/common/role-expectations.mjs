@@ -1,5 +1,5 @@
 import {generation} from './generation.mjs';
-import {answerQuestion} from './question-methods.mjs';
+import {answerQuestion,verifyPath} from './question-methods.mjs';
 import {contains} from '../../factors/scene.mjs';
 
 // A thin aligned display might instead be a perfectly useful panel of
@@ -39,7 +39,7 @@ function describe(scene,item,g){
   }
   return best;
 }
-export function formation(scene,list,remaining,cost,options,h){
+export function formation(scene,list,remaining,cost,options,h,room){
   const g=generation(cost,'contrast-of-roles');
   const stop=reason=>({stop:reason,work:g.stats});
   if(remaining<2||list.length<2)return stop('no-choice-after-reading');
@@ -86,14 +86,17 @@ export function formation(scene,list,remaining,cost,options,h){
   const receipt={work:g.stats,version:1,line,subjects,origins:grouped.map(([id])=>id),unexamined:classes.size-grouped.length,question};
   if(!g.spend('formed',1,1))return stop('question-budget');
   if(cost.available<3)return {...receipt,stop:'preserve-choice'};
-  const answer=answerQuestion(question,cost,options);
+  const old=room?.prior;
+  const answer=old&&verifyPath(question,old,cost,room.keep)||answerQuestion(question,cost,options,room?.keep);
+  if(room&&answer.permission&&answer.way==='joined'&&answer.path?.length)
+    room.next={relation:question.relation,subject:question.subject,path:answer.path.slice()};
   const emphasis=!!(options.constant?line.periphery:answer.permission);
   return {...receipt,answer,emphasis,
     prediction:{for:subjects,expected:'no-local-effect',rival:'measurable-change',
       scope:'only-at-current-address',delay:1,price:1,uncertain:'input-or-indicator'}};
 }
 
-export function studyRoles(built,state,remaining,cost){
+export function studyRoles(built,state,remaining,cost,room){
   const source=state.available.get('response'),opts=source?.options;
   if(!opts?.reason||source.law?.matrix||source.law?.layers||source.law?.mode==='touch'||built.offers.length<2)return;
   const routes=!!source.law;
@@ -111,7 +114,8 @@ export function studyRoles(built,state,remaining,cost){
       list.push({point:c.p,box:t.box});
     }
   }
-  const r=formation(state.scene,list,remaining,cost,opts,source.history);
+  const r=formation(state.scene,list,remaining,cost,opts,source.history,room);
+  if(room)room.prior=room.next;
   const trace=built.attempts[0];
   trace.roles={...r,items:list};
   if(!r.emphasis)return;
