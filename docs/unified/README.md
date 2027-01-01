@@ -21438,3 +21438,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U769a · Distinguer une prévision erronée d'un objectif manqué
 
 [Attribution historique et protocole](U769-protocole.md). Relever les relations élues et les 62 036 prévisions de H sur ses 7 078 commandes. Parmi les 5 277 verdicts de réfutation, 5 001 ont pourtant toutes les intentions explicitement marquées concordantes. Les 67 interventions sur 26 relations et les 40 témoins sont définis avant exécution. Contrôler le droit de proposer séparément de l'usage, du secours et des effets d'un plan. Périmètre natif A+B inchangé.
+
+### U769b · Attribuer les victoires de H avant remontée
+
+[Résultats et 40 fiches](U769-attribution.md) · [Registre](distillation/registre.md). Les 40 témoins retrouvent U722b geste pour geste. Sur les 67 paires fixées avant essai, 39 retraits font perdre des niveaux sur 31 jeux, 22 conservent la victoire et six n'éliminent pas la nomination tardive. Le raisonnement relatif change le score de huit jeux sur onze. L'exploration préserve un niveau sur LS19 mais coûte 18 gestes sur LS20. Ce sont des dépendances de H, sans conclusion de transfert. Les retraits ne sont pas cumulables. 18 368 commandes rejouées en développement A+B. Aucun accès supplémentaire ni activation.

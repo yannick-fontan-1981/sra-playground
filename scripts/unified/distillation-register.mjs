@@ -5,6 +5,8 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {registry,openCode} from './discovery-roster.mjs';
 import {read,digest} from './harness.mjs';
+import {verdict} from './historical-verdict.mjs';
+import {entry} from './historical-report.mjs';
 
 export const target='docs/unified/distillation/registre.md';
 export const versions=[
@@ -54,6 +56,7 @@ const trajectory=t=>digest(t.steps.map(s=>[s.level,s.action,s.point?.x??null,s.p
 const pending='Absence de preuve';
 export function rows(){
   const history=versions.map(readVersion);
+  const {pairs}=verdict();
   const entries=[];
   for(const origin of registry){
     const {code,levels}=origin;
@@ -78,7 +81,8 @@ export function rows(){
         trajectory:sameAs<i?versions[sameAs][0]:null,
         up:uses?current.up:pending,down:uses?current.down:pending,
         method:card&&!uses?'Attribution à isoler':current.method,
-        next:card&&!uses?'Isoler le mécanisme de '+mode:current.next,page:current.page});
+        next:card&&!uses?'Isoler le mécanisme de '+mode:current.next,page:current.page,
+        ...mode==='H'&&entry(code,pairs)});
     }
   }
   return entries;
@@ -91,6 +95,7 @@ export function render(records){
     'Preuves des versions relevées dans cette édition, '+ref+'. Une fiche liée détaille les hypothèses, les retraits, les coûts et les autres versions significatives. « Absence de preuve » concerne la vérification dans ce sens pour ce registre. Les essais historiques restent acquis.','',
     'Pour clore toute réussite, documenter la montée et la descente séparément, même quand une preuve manque. Conserver le spécialiste et comparer au parent antérieur, à un retrait et à un calcul simple. Un gain sur la source ne suffit pas à établir un transfert.','',
     '[Retraits U768](../U768-distillation.md) · [Journal des 777 gestes](gestes.md). La reconstruction reproduit U764b. Les fiches K ne sont attribuées au relais que pour des gestes tous émis par K et identiques. Elles ne qualifient jamais H ou R par simple égalité de parcours.','',
+    '[Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.','',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];
   for(const t of records){
