@@ -2,6 +2,8 @@
 // Only physical operators cross the boundary. All concrete arrangements,
 // their precedence constraints and witness actions are built here.
 import {step,stamp} from '../atlas/pledges.mjs';
+import {exclude} from './service-claims.mjs';
+import {service,directService} from './service.mjs';
 import {estimate,frontier} from './proximity.mjs';
 import {settleSupports,capacity,inaccessible,occupies,satisfied,resources} from './means.mjs';
 
@@ -162,6 +164,23 @@ function validate(x,ops,requests,world,ledger,options){
   let s=x.state;
   const done=[],steps=[],uses=[],lost=[];
   const holds=new Map(x.ties.map(({site})=>[site,resources(s,site)])),changed=new Map();
+  const periods=new Map(),touching=new Map();
+  const receivers=new Map(x.ties.map(t=>[t.site,t.receivers]));
+  const tracks=options.track&&s.boxes.map(sites=>new Map(sites.map(site=>[site,site])));
+  const record=(site,units)=>{
+    if(!options.temporal)return;
+    if(!periods.has(site)&&!units.length)return;
+    if(!periods.has(site))periods.set(site,[]);
+    // Role identity is public. Identity of indistinguishable loads
+    // within a layer is not. Do not use a slot index as a track ID.
+    const xs=units.map(t=>t.role+'/'+t.layer+(t.role==='cargo'&&tracks?'/'+tracks[t.layer].get(site):''));
+    const anonymous=!tracks&&units.some(t=>t.role==='cargo'&&s.boxes[t.layer].length>1);
+    const committed=receivers.get(site).some(i=>s.agents.includes(i)||s.boxes.some(r=>r.includes(i)));
+    if(committed&&!touching.has(site))touching.set(site,periods.get(site).length);
+    if(!committed)touching.delete(site);
+    periods.get(site).push(anonymous&&options.personal?null:xs);
+  };
+  if(options.temporal)for(const [site,units]of holds)record(site,units);
   for(const [j,op]of ops.entries()){
     const cmd=action(x,s,op,world.menu);
     if(!cmd)return;
@@ -170,11 +189,48 @@ function validate(x,ops,requests,world,ledger,options){
     const to=next.agents[s.turn];
     if(op>0){
       const used=[];
-      if(x.owners[to]!==s.turn)used.push({kind:'surface',site:to});
-      for(const t of x.ties)if(t.receivers.includes(to))used.push({kind:'linked',site:t.site});
+      function requireAt(to,cargo=false){
+        const subject={to,...cargo&&{cargo:true}};
+        if(x.owners[to]!==s.turn)used.push({kind:'surface',site:to,...subject});
+        for(const t of x.ties)if(t.receivers.includes(to))used.push({kind:'linked',site:t.site,...subject});
+      }
+      requireAt(to);
+      if((options.inclusive||tracks)&&next.boxes!==s.boxes){
+        // This primitive moves at most one member of a layer. A
+        // directly projected displacement preserves that member's ID
+        // across re-sorting. It says nothing about a subsequent episode.
+        const row=s.boxes[s.turn],after=next.boxes[s.turn];
+        const entered=after.filter(i=>!row.includes(i)),left=row.filter(i=>!after.includes(i));
+        if(entered.length!==1||left.length!==1)return;
+        if(options.inclusive)requireAt(entered[0],true);
+        if(tracks){
+          const ids=tracks[s.turn];
+          if(!ids.has(left[0]))return;
+          ids.set(entered[0],ids.get(left[0]));
+          ids.delete(left[0]);
+        }
+      }
+      const release=new Set();
       for(const need of used){
         const available=resources(s,need.site);
         if(!available.length)return;
+        let continuation;
+        if(options.temporal&&need.kind==='linked'){
+          const all=periods.get(need.site);
+          if(!all||!ledger.pay(all.length))return;
+          const first=options.exposure?touching.get(need.site)??all.length-1:0;
+          const samples=all.slice(first);
+          const conflict=world.memo.unattended?.get(need.site);
+          const term=options.personal?'personal':options.instant||conflict?'point':'continuous';
+          const result=options.direct?directService(samples,term):service(samples,term).status;
+          continuation={term,result,from:j+1-samples.length,due:j+1,checks:samples.length,
+            considered:all.length,exposure:!!options.exposure,...conflict&&{conflict}};
+          if(result!=='covered'){
+            ledger.stats.deniedService={...continuation,site:need.site};
+            return;
+          }
+          release.add(need.site);
+        }
         if(need.kind==='linked'&&changed.has(need.site)){
           const replacement=changed.get(need.site);
           replacement.firstUse??=j+1;
@@ -183,8 +239,9 @@ function validate(x,ops,requests,world,ledger,options){
             return;
           }
         }
-        uses.push({...need,in:j+1,to,layer:s.turn,available});
+        uses.push({...need,in:j+1,layer:s.turn,available,...continuation&&{continuation}});
       }
+      for(const site of release){periods.delete(site);touching.delete(site)}
       for(const {site}of x.ties){
         const key=resources(next,site);
         const old=holds.get(site);
@@ -198,6 +255,7 @@ function validate(x,ops,requests,world,ledger,options){
       }
     }
     steps.push(cmd);s=next;done.push(satisfied(s,x.marks));
+    if(options.temporal)for(const [site,units]of holds)record(site,units);
   }
   const final=done.at(-1);
   const verified=requests.filter(t=>t.law.members.every(i=>final.includes(i)));
@@ -211,6 +269,24 @@ export function assemble(items,context,options={}){
   const {previous,cost}=context,x=items[0].relation;
   if(options.observe)return {offers:[],lack:'measurement-only'};
   const ledger=attempts(cost),result={offers:[],attempts:[ledger.stats]};
+  if(options.qualify){
+    // Keep the negative witness in the episode, including on resumption.
+    // A body resting at a receiver while the switch is free contradicts
+    // "mere occupancy always needs contact". This does not establish
+    // that every passage is safe. The transition still checks the entry.
+    const known=context.memo.unattended??=new Map();
+    const disputed=x.ties.flatMap(({site,receivers})=>{
+      if(known.has(site)||resources(x.state,site).length)return [];
+      const occupied=receivers.filter(r=>resources(x.state,r).length);
+      return occupied.length?[{site,occupied}]:[];
+    });
+    if(disputed.length){
+      const test=exclude(['rest-or-entry','entry'],['rest-or-entry'],cost,'service-at-rest');
+      if(test?.excluded.includes('rest-or-entry'))for(const t of disputed)
+        known.set(t.site,{...t,...test,provisional:true});
+    }
+    ledger.stats.unattended=[...known.values()];
+  }
   let p;
   if(previous?.legs&&previous.steps.length){
     const u=validate(x,previous.legs,items,context,ledger,options);

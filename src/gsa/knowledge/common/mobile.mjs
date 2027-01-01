@@ -109,8 +109,9 @@ function inspect(x,before,after,{op,ways},cost){
 export const createInquiry=options=>movementInquiry(options);
 export function movementInquiry({movement={},...other}={},shared){
   record(movement,[],['noDiagram','noContact','fixed','joint','staticHolder','actorsOnly',
-    'cargoOnly','noTies','withoutSupport','observe','disabled','independent','recover','guided','finalSupport','repair']);
+    'cargoOnly','noTies','withoutSupport','temporal','personal','instant','qualify','exposure','track','inclusive','observe','disabled','independent','recover','guided','finalSupport','repair']);
   if(Object.values(movement).some(v=>typeof v!=='boolean'))throw Error('Invalid physical control');
+  if(movement.personal&&movement.instant)throw Error('Conflicting service hypotheses');
   if(movement.disabled)return conditioned(other);
   return conditioned(other,{
     activate(v,menu,cost){
@@ -123,6 +124,6 @@ export function movementInquiry({movement={},...other}={},shared){
       (x,...args)=>x.report.pool?shared.forecast(x,...args):forecast(x,...args),
       (x,...args)=>x.report.pool?shared.inspect(x,...args):inspect(x,...args)
     ]:[forecast,inspect]},
-    effects:{align:(items,context)=>items[0].relation.pool?shared.project(items,context):assemble(items,context,movement)}
+    effects:{align:(items,context)=>items[0].relation.pool?shared.project(items,context):assemble(items,context,{...movement,direct:!!other.direct})}
   });
 }
