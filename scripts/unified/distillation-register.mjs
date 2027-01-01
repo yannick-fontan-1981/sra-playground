@@ -17,7 +17,7 @@ export const versions=[
   ['K4','U774d-native','model'],['K5','U784b-native','model'],
   ['F5','U785b-relay','model'],['F5p','U785b-relay','prior'],
   ['F6g','U787b-commitment','guarded'],['F6c','U787b-commitment','cautious'],
-  ['F7m','U789b-matched','keep'],['F7r','U789f-roles','carry']
+  ['F7m','U789b-matched','keep'],['F7r','U789f-roles','carry'],['F8','U790d-live','joint']
 ];
 const particular={
   SS07:{up:'Continuité, dépendance du contrôle et limite du chemin à pied',
@@ -61,6 +61,10 @@ function readVersion([mode,tag,arm]){
   if(mode==='F7m'){
     assert.equal(map.size,4);
     for(const [code]of map)if(!batch.report.cases[code].keep.changes)map.delete(code);
+    return map;
+  }
+  if(mode==='F8'){
+    assert.equal(map.size,1);assert(map.has(batch.report.code));
     return map;
   }
   if(mode==='F7r'){
@@ -116,7 +120,7 @@ export function rows(){
     const current=card??{up:pending,down:pending,method:'Attribution à instruire',
       next:k.finished?'Isoler le lien causal de K':r.finished?'Décomposer le projet R':'Identifier la compétence décisive de H'};
     for(const [i,t]of readers.entries()){
-      if(!t&&['K4t','F7m','F7r'].includes(versions[i][0]))continue;
+      if(!t&&['K4t','F7m','F7r','F8'].includes(versions[i][0]))continue;
       assert(t.opening===h.opening&&t.seed===h.seed);
       if(!t.finished)continue;
       const [mode,tag]=versions[i];
@@ -154,6 +158,10 @@ export function rows(){
         ...(mode==='H'||help&&t.delegatedCredits===levels&&trajectory(h)===trajectory(t))&&historicalCards[code],
         ...(mode==='F5'||mode==='F5p')&&!proof&&sharedCards[code]&&{
           ...sharedCards[code],page:'../U785-resultats.md#'+code.toLowerCase()},
+        ...mode==='F8'&&{method:'Relier un matériau consommé à la desserte des commandes de passage',
+          up:'Deux liens acquis publiquement par K au premier crédit, interaction de cinq niveaux',
+          down:'K deux puis H vierge six. Premier geste modifié 96. Calcul temporel direct à égalité',
+          next:'Éprouver le retour dans K et sur un autre épisode, avec réversion',page:'SS02.md'},
         ...mode==='F7r'&&{method:'Transplanter la continuité seule après 51 gestes concordants',
           up:'Passage et transformation conjointement décisifs dès le niveau 4. Interaction de cinq crédits',
           down:'K deux puis H six. Sortie et mouvement seuls insuffisants',
@@ -179,7 +187,7 @@ export function render(records){
   const ref=versions.map(([mode,t])=>'['+mode+'](../evidence/'+t+'.json.gz)').join(' · ');
   const lines=['# Distillation des réussites autorisées','',
     '[Consigne](../GSA-distillation-bidirectionnelle.md) · [Unification](../GSA-unification-modelisation-raisonnement-decision.md) · [Filiation](../GSA-filiation-specialisation-apprentissage-continu.md) · [Registre U](../README.md)','',
-    'Les '+new Set(records.map(t=>t.code)).size+' jeux ouverts terminés apparaissent une fois par version de référence victorieuse. H désigne le pilote intact, R la coexistence, K la reconstruction isolée et F le relais. K2 reprend seulement les différences et la contre-épreuve de durée sur DIM6. K3 indique les parcours différents de U764b après la reconstruction des contraintes de référence. F3 précise les changements de parcours ou de responsabilité par rapport à F. K4t est un témoin de projet court, limité aux gains attribués à la révision dans ce témoin. K4 signale les parcours du modèle complet U774d différents de K3. K5 recense les trajectoires victorieuses de U784b absentes des versions complètes précédentes de K. F5 correspond au relais avec K5, F5p aux parcours de son témoin antérieur. Sont distinguées les victoires différentes de F3, en ne répétant pas le même parcours avec les mêmes auteurs dans les deux bras. F6g recense les différences avec F5 à la suite du choix initial de responsabilité. F6c indique les modifications supplémentaires dues à la cession systématique en présence de risque. F7m ajoute la victoire du diagnostic sur les reprises où la mémoire du spécialiste modifie le parcours. F7r décrit le parcours distinct de la greffe de continuité après les mêmes gestes. Une même trajectoire peut avoir plusieurs auteurs. Le nombre de lignes ne mesure ni des jeux nouveaux ni la couverture des gestes HID. Les résultats du jury restent entièrement agrégés.','',
+    'Les '+new Set(records.map(t=>t.code)).size+' jeux ouverts terminés apparaissent une fois par version de référence victorieuse. H désigne le pilote intact, R la coexistence, K la reconstruction isolée et F le relais. K2 reprend seulement les différences et la contre-épreuve de durée sur DIM6. K3 indique les parcours différents de U764b après la reconstruction des contraintes de référence. F3 précise les changements de parcours ou de responsabilité par rapport à F. K4t est un témoin de projet court, limité aux gains attribués à la révision dans ce témoin. K4 signale les parcours du modèle complet U774d différents de K3. K5 recense les trajectoires victorieuses de U784b absentes des versions complètes précédentes de K. F5 correspond au relais avec K5, F5p aux parcours de son témoin antérieur. Sont distinguées les victoires différentes de F3, en ne répétant pas le même parcours avec les mêmes auteurs dans les deux bras. F6g recense les différences avec F5 à la suite du choix initial de responsabilité. F6c indique les modifications supplémentaires dues à la cession systématique en présence de risque. F7m ajoute la victoire du diagnostic sur les reprises où la mémoire du spécialiste modifie le parcours. F7r décrit le parcours distinct de la greffe de continuité après les mêmes gestes. F8 donne la reprise après déclaration de K sans avoir fait observer le spécialiste. Une même trajectoire peut avoir plusieurs auteurs. Le nombre de lignes ne mesure ni des jeux nouveaux ni la couverture des gestes HID. Les résultats du jury restent entièrement agrégés.','',
     'Preuves des versions relevées dans cette édition, '+ref+'. Une fiche liée détaille les hypothèses, les retraits, les coûts et les autres versions significatives. « Absence de preuve » concerne la vérification dans ce sens pour ce registre. Les essais historiques restent acquis.','',
     'Pour clore toute réussite, documenter la montée et la descente séparément, même quand une preuve manque. Conserver le spécialiste et comparer au parent antérieur, à un retrait et à un calcul simple. Un gain sur la source ne suffit pas à établir un transfert.','',
     '[Retraits U768](../U768-distillation.md) · [Journal des 777 gestes](gestes.md). La reconstruction reproduit U764b. Les fiches K ne sont attribuées au relais que pour des gestes tous émis par K et identiques. Elles ne qualifient jamais H ou R par simple égalité de parcours.','',
@@ -204,6 +212,7 @@ export function render(records){
     '[U789, reprise de SS02](../U789-resultats.md). Les deux premiers niveaux sont remportés par K. Les six suivants bénéficient de l’expérience conservée sur les 51 gestes également choisis par H.','',
     '[U789, rôle conservé](../U789-roles.md). Les reprises par placement seul et sans sol répètent la suite de F7m. La continuité seule répète le parcours sans inférences ni preuves de [U789d](../U789-composantes.md).','',
     '[U789, maintien des deux effets](../U789-conditions.md). Huit états distincts, deux suites de décisions. Les deux effets ensemble retrouvent la trajectoire de F7m, même sans la liste des sols.','',
+    '[U790, SS02 sans recalcul du préfixe](SS02.md). Les deux effets de K rétablissent cinq crédits dans le relais, avec 20 changements de matière ou de passage prévus et observés.','',
     '[Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.','',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];

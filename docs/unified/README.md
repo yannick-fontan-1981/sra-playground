@@ -21644,3 +21644,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U790b, disponibilité](U790-observation.md). A+B, 2 265 gestes de K identiques, 9/40 et 78/270. Une émission sur 31 arrêts. Les deux relations attendues ont été apprises par K sur SS02. Coût supplémentaire p95 11,30 ms au crédit, 0,36 ms le reste du temps de jeu. Reprise active à tester.
 
 [U790c, lecture des deux relations](U790-reception.md). Six bras sur la seule émission U790b. Greffe des rôles et des hypothèses tirés de K dans le spécialiste vierge. Prédictions locales mesurées sur les retours effectifs. Aucun parcours fourni.
+
+[U790d, SS02](distillation/SS02.md). Le spécialiste démarre au troisième niveau sans aucun geste ni image du préfixe. Les deux relations mesurées par K donnent 8/8 en 444 gestes, 3/8 avec chacune ou sans lecture. Interaction +5, calcul temporel direct à parité, 20 changements prévus et mesurés. Registre F8 actualisé, aucune victoire indépendante.
