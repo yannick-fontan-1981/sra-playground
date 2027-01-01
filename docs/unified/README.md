@@ -21758,3 +21758,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U821b** · [Cibler l'enquête](U821-resultats.md). Sur C exposé, 160/160 contre 140 avec la fenêtre seule et 73 avec la seule imagination. Les quinze complémentarités nécessaires sont compensées par quinze redondances. Même trajectoire en associant le ciblage à un simple réessai. Aucune qualification native.
 
 **U823a** · [Réserve de structures et de lois nouvelles](U823-protocole.md). Gel du générateur, des critères et des treize conditions avant tirage synthétique. Programme de décision inchangé depuis U821a. Comparaisons par base, par loi et par paire de vues.
+
+**U823r** · [Interruption de campagne](U823-interruption.md). Quatre rejets de matrice par le contrat de l'atlas. Le premier lancement est incomplet. Reprise intégrale sans changement du lecteur sur la même graine. Une exception reste un échec.

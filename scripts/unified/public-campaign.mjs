@@ -11,7 +11,7 @@ import {verifyRun} from './correspondence-judge.mjs';
 import {detached} from './detached-model.mjs';
 import {digest,read,save} from './harness.mjs';
 
-export function publicCampaign({arms,design,conditions}){
+export function publicCampaign({arms,design,conditions,original}){
   const names=Object.keys(arms);
   const menu=digest({arms,budget,views});
   const git=(...args)=>execFileSync('git',args,{encoding:'utf8',windowsHide:true}).trim();
@@ -44,7 +44,7 @@ export function publicCampaign({arms,design,conditions}){
         const results={};
         for(let shift=0;shift<names.length;shift++){
           const key=names[(index+c+j+shift)%names.length];
-          const trial=episode(instance,view,arms[key]?factory:null,arms[key]);
+          const trial=episode(instance,view,arms[key]?factory:null,arms[key],{isolateRows:!!original});
           replay(instance,view,trial);
           verifyRun(instance,view,trial);
           if(trial.credit)assert(best.cut||best.steps<=trial.actions.length);
@@ -100,6 +100,20 @@ export function publicCampaign({arms,design,conditions}){
       const seed=randomBytes(32).toString('hex');
       save(origin(root),{source,node:process.version,seed,menu,detached:digest(receipt),worlds:design(seed)});
       console.log('sealed',source,seed);
+    }else if(action==='recover'||action==='retest'){
+      assert(original&&!existsSync(root));
+      const old=read(origin(from));
+      assert.equal(old.source,original.source);
+      assert.equal(old.seed,original.seed);
+      assert.equal(old.node,process.version);
+      assert.equal(old.menu,menu);
+      assert.deepEqual(old.worlds,design(old.seed));
+      const source=tip();
+      const {receipt}=await detached('term-inquiry');
+      const detachedHash=digest(receipt);
+      if(action==='recover')assert.equal(detachedHash,old.detached);
+      save(origin(root),{...old,source,detached:detachedHash,original:digest(old),mode:action});
+      console.log(action,source,old.seed,old.detached===detachedHash);
     }else if(action==='repeat'){
       assert(!existsSync(root));
       save(origin(root),validate(read(origin(from))));

@@ -30,7 +30,7 @@ function specialist(){
   };
 }
 const round=t=>Math.round(t*1000)/1000;
-export function episode(spec,view,factory,options,{remaining=budget}={}){
+export function episode(spec,view,factory,options,{remaining=budget,isolateRows=false}={}){
   assert(views.includes(view));
   const w=start(spec);
   assert(!solved(w),'nontrivial task');
@@ -51,9 +51,19 @@ export function episode(spec,view,factory,options,{remaining=budget}={}){
     return [value,end-m];
   };
   const readings=[];
+  let failed;
   for(;remaining>0;remaining--){
     const input={frame:structuredClone(image),menu:menu(),remaining};
-    const [proposal,first]=gate(()=>pilot.consider(input));
+    const [proposal,first]=gate(()=>{
+      try{return pilot.consider(input)}
+      catch(error){
+        // Examiner only. Do not continue the failed episode or let a
+        // different reader generate a move. Keep every completed step.
+        if(!isolateRows||!common||error.message!=='Invalid value for rows'||
+            !error.stack?.includes('binding-domains.mjs'))throw error;
+        failed={reason:'invalid-binding-rows',at:entries.length+1};
+      }
+    });
     assert.equal(digest(input.frame),digest(image));
     if(!proposal){
       elapsed.push(round(first));
@@ -79,7 +89,7 @@ export function episode(spec,view,factory,options,{remaining=budget}={}){
   if(!common)return {...base,trace:digest(readings),stop:credit?'credit':remaining?'no-proposal':'limit'};
   const {events,times}=common.report();
   const costs=events.map(reportCost);
-  assert.equal(events.length,elapsed.length);
+  assert.equal(events.length+Number(!!failed),elapsed.length);
   const detail=events.map(({proof:p,review:r},i)=>{
     const t=p.attempts.find(t=>t.terms)?.terms;
     const f=p.forecasts.find(x=>x.predictions||x.change==='move-focus');
@@ -95,10 +105,12 @@ export function episode(spec,view,factory,options,{remaining=budget}={}){
       planned:p.project?.constraint,pre:f?.change,partial:f?.partial,inverse:f?.inverse,
       latency:f?.window,timing:a?.timing,status:a?.status,revision:a?.revision,end:a?.stop,lack:p.lack};
   });
-  const spent=Object.fromEntries(Object.keys(costs[0].spent).map(k=>[k,sum(costs.map(t=>t.spent),k)]));
+  const spent=costs.length?Object.fromEntries(Object.keys(costs[0].spent).map(k=>[k,sum(costs.map(t=>t.spent),k)])):
+    {search:0,walks:0,edges:0,investigations:0,probes:0,tests:0};
   return {...base,trace:digest(events),detail,spent,
-    branches:Math.max(...costs.map(t=>t.branches)),stop:credit?'credit':events.at(-1).proof.lack??'limit',
-    actor:times.map(t=>round(t.consider+t.commit+t.receive))};
+    branches:Math.max(0,...costs.map(t=>t.branches)),stop:failed?'exception':credit?'credit':events.at(-1).proof.lack??'limit',
+    ...failed&&{failed},actor:times.map(t=>round(t.consider+t.commit+t.receive))
+      .concat(failed?[elapsed.at(-1)]:[])};
 }
 export function replay(spec,view,run){
   const world=start(spec);

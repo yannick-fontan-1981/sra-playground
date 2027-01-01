@@ -22,6 +22,8 @@ export function design(seed){
     return {...t,hash,old,duplicate,overlap:old||duplicate};
   });
 }
-export const {names,fingerprint,collect,run}=publicCampaign({arms,design,conditions:laws});
+export const original={source:'8491a8fb3a267ec28b9800ceed83a4882696d59b',
+  seed:'551c124c586cd72efc62d00cb06ce20139a74d53f72fbc94ec5176d924146fbc'};
+export const {names,fingerprint,collect,run}=publicCampaign({arms,design,conditions:laws,original});
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)
   await run(process.argv[2],process.argv[3],Number(process.argv[4]),process.argv[5]);
