@@ -21866,3 +21866,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U849b — Reprise et restauration](U849-resultats.md) · [LOGI L2](distillation/LOGI-L2.md). 15 jeux, 119 niveaux, 4 087 gestes en développement. Un crédit de plus, aucun niveau perdu. Le report aveugle en perd douze. 880 parcours, 89 646 commandes et 22 conditions. Témoin contemporain pour HK.
 
 - [U851a — Cloisonnement du témoin HK](U851-cloisonnement.md). Quatre tests d’isolement et d’autorité. Un processus neuf par départ, reconstruction du graphe de 255 modules et engagement du geste avant retour. Gel du contrôle contemporain avant transmission.
+
+- [U851b — Identité du témoin isolé](U851-resultats.md). Les 4 112 décisions ou abstentions correspondent aux 40 parcours U849b, budgets et prévisions compris. 4 087 commandes rejouées sans accès de l’élève au professeur. 119 niveaux avant instruction.
