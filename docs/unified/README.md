@@ -21794,3 +21794,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 **U831b** · [Composition et rôle des participants](U831-resultats.md). 440 parcours, 40 362 gestes. Les onze bras restent à 15/40 et 109/270 sans perte. Trois parcours modifiés, quatre mesures et un remplacement justifié, aucune victoire attribuable. Dépense de calcul en hausse. Seuls A+B ont été rejoués.
 
 - [U832a — Expérience conditionnelle sur les effets de contact](U832-protocole.md). Départager les lois d’un porteur reconnu. Cinq tests ciblés, dix bras prévus sur A+B avec retrait du lien au premier contrôle.
+
+- [U832b — Enquête conditionnelle et refus utile](U832-resultats.md). 400 parcours A+B, 36 730 gestes. Les dix bras restent à 15/40 et 109/270. Cinq lois deviennent une sur SS10, le passage reste à préparer. Sur SS03, le trajet fournit la même réponse en un geste de moins.

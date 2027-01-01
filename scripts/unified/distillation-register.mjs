@@ -20,7 +20,8 @@ export const versions=[
   ['F7m','U789b-matched','keep'],['F7r','U789f-roles','carry'],['F8','U790d-live','joint'],
   ['K6','U794b-native','model'],['F9','U796b-initiative','joint'],['K7','U806b-native','model'],
   ['F10','U807b-steering','single'],['K8','U808b-native','model'],['F11','U810b-relay','single'],
-  ['K9','U812b-native','model'],['K9i','U813b-native','model'],['K10','U814b-native','model'],['F12','U815b-relay','either']
+  ['K9','U812b-native','model'],['K9i','U813b-native','model'],['K10','U814b-native','model'],['F12','U815b-relay','either'],
+  ['K10e','U832b-native','adjacent']
 ];
 const particular={
   SS07:{up:'Continuité, dépendance du contrôle et limite du chemin à pied',
@@ -165,6 +166,12 @@ export function rows(){
       const [mode,tag]=versions[i];
       // Identical repetitions are covered by the prior entry except
       // where a new causal test on that capability calls for its own row.
+      if(mode==='K10e'){
+        const earlier=readers[versions.findIndex(([x])=>x==='K10')];
+        if(trajectory(earlier)===trajectory(t))continue;
+        assert.equal(code,'SS03');
+        assert.equal(trajectory(earlier),trajectory({steps:t.steps.slice(1)}));
+      }
       if(mode==='K9i'&&code!=='SS07'&&trajectory(readers[i-1])===trajectory(t))continue;
       if(mode==='K2'&&code!=='DIM6'&&trajectory(k)===trajectory(t))continue;
       if(mode==='K3'&&trajectory(history[i-1].get(code))===trajectory(t))continue;
@@ -206,6 +213,10 @@ export function rows(){
         up:uses?current.up:pending,down:uses?current.down:pending,
         method:card&&!uses?'Attribution à isoler':current.method,
         next:card&&!uses?'Isoler le mécanisme de '+mode:current.next,page:current.page,
+        ...mode==='K10e'&&{page:'SS03.md#u832',method:'Éprouver une loi au contact avant de partir',
+          up:'Restriction du parent. Une réponse informative peut déjà être obtenue en chemin',
+          down:'Reconstruction en développement. Le geste ajouté est redondant, 494 gestes suivants identiques',
+          next:'Mettre le test en concurrence avec le premier geste utile, puis mesurer le coût sur une autre situation'},
         ...mode==='H'&&entry(code,pairs),
         ...(mode==='H'||help&&t.delegatedCredits===levels&&trajectory(h)===trajectory(t))&&historicalCards[code],
         ...(mode==='F5'||mode==='F5p')&&!proof&&sharedCards[code]&&{
@@ -321,6 +332,7 @@ export function render(records){
     '[U822](../U822-resultats.md). Les mêmes quinze parcours K10 sont rejoués à l’identique sur les quarante départs. Voir les lignes K antérieures et [les dossiers des quinze succès](K10.md). [TR87 sans la mémoire](TR87.md#u822) reste à quatre crédits. [U821](../U821-resultats.md) isole le transfert synthétique.', '',
     '[U826](../U826-resultats.md). Les 15 succès de K10 conservent leurs commandes, leurs retours et les verdicts [dans les deux sens](K10.md). La nouvelle maille n’agit sur aucun départ natif. Elle reste à transférer après [U825](../U825-resultats.md).', '',
     '[U831](../U831-resultats.md). Les quinze réussites de [K10](K10.md) gardent leurs trajectoires et leurs deux verdicts. Sur SS07, l’analogie consomme 185 arêtes supplémentaires sans changer de commande. SS08, SS09 et SS10 donnent lieu à des contrôles de composition du groupe, sans crédit nouveau.', '',
+    '[U832](../U832-resultats.md). Le modèle garde les 15 succès de [K10](K10.md). Le bras élargi K10e modifie une réussite, [SS03](SS03.md#u832). Les 14 autres renvoient aux trajectoires antérieures. Aucune promotion.', '',
     '| Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |',
     '|---|---|---:|---|---:|---|---|---|---|---|'];
   for(const t of records){
