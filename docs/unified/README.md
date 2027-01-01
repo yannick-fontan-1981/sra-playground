@@ -21514,3 +21514,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U778a · Décider à partir d’une pénurie et de rôles complémentaires
 
 [Protocole et retraits](U778-protocole.md). Le modèle expérimental relie la nécessité de franchir une frontière aux contacts qui permettent de transformer une charge. Comparaison sur A+B, sans action reçue du spécialiste. L’effet de l’enquête, celui de l’attribution et celui du renouvellement restent à séparer.
+
+### U778b · Huit crédits de plus dans K et une interférence
+
+[Résultats appariés](U778-resultats.md) · [SS07](distillation/SS07.md). Seize conditions, 640 parcours et 18 284 gestes contrôlés sur A+B. K atteint 8/40 et 60/270, contre 8 et 52. L’enquête et l’attribution donnent ensemble un niveau exclusif sur SS07. L’enquête coûte deux crédits contre la cible directe sur SS05. Direct équivalent. Aucun gain associé au renouvellement, aucun droit de promotion.
