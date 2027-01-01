@@ -21868,3 +21868,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U851a — Cloisonnement du témoin HK](U851-cloisonnement.md). Quatre tests d’isolement et d’autorité. Un processus neuf par départ, reconstruction du graphe de 255 modules et engagement du geste avant retour. Gel du contrôle contemporain avant transmission.
 
 - [U851b — Identité du témoin isolé](U851-resultats.md). Les 4 112 décisions ou abstentions correspondent aux 40 parcours U849b, budgets et prévisions compris. 4 087 commandes rejouées sans accès de l’élève au professeur. 119 niveaux avant instruction.
+
+- [U852a — Projections de H et langage de transmission](U852-preuves.md). 780 gestes H, 103 gestes K et les retraits historiques des trois sources vérifiés. Huit propositions déclaratives, deux sens concurrents d’un effet collectif. Conversion explicite avant mise à l’épreuve.
