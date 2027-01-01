@@ -341,6 +341,8 @@ export function render(records){
     'U839 et U841, [contrôle des deux premières dispositions](../evidence/U843a-premiers-niveaux.json). Les trois lignes ci-dessous suivent un crédit, indépendamment des fins du pilote historique. Les preuves C restent séparées des essais natifs.', '',
     '| Fiche et version | Crédit | Spécialité → parent | Parent → spécialité | Persistance native |',
     '|---|---|---|---|---|',
+    '| [LS19 · Trois niveaux](LS19.md) · [U871](../U871-continuite.md) | 1/8 | Compatibilité malgré fusion, effectif non conservé au 20 | Condition de groupe utile dans LS20. Permutation révoquée au 21 de LS19 | Continuité des preuves et perte de prémisse en C à tester |',
+    '| [LS20 · Trois niveaux](LS20.md) · [U871](../U871-continuite.md) | 7/7 | Maintien sous transformation et réouverture conditionnelle | Retrait de l’exclusion modifie LS19 sans perte de crédit | Réancrage local prouvé. Contrôle réflexif des réessais en C ouvert |',
     '| [LS19 L1](LS19-L1.md) · U839 | 5 gestes | Déplacement commun mesuré | Réemploi sur LS20 à autre maille, retrait positif | Reconstruit après crédit |',
     '| [LS20 L1](LS20-L1.md) · U839 | 17 gestes | Interdit local et reprise de suite | Effet sur la suite de LS19 sans nouveau crédit | Reconstruit après crédit |',
     '| [MEMO L1](MEMO-L1.md) · U839, U841 | 10 gestes | Porteur substituable sous condition | Réemploi au niveau 2, convention fixe à égalité | Dans le départ uniquement |',
