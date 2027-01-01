@@ -10,6 +10,18 @@ import {digest,read,save} from './harness.mjs';
 import {sourceRevision} from './project-occasions.mjs';
 
 const pathFor=(root,arm,code)=>join(root,arm,code+'.json.gz');
+// Leave room for the atomic writer's temporary suffix, including
+// under Windows' limit on individual path components. Retain support
+// for the older long index in recovered batches. The full ordered
+// choices are always verified in the file, independently of its name.
+export function batchIndex(root,arms,reading=false){
+  const label=arms.join(',');
+  const legacy=join(root,'index-'+label+'.json.gz');
+  if(label.length<=210)return legacy;
+  const short=join(root,'index-'+digest(arms)+'.json.gz');
+  if(reading&&label.length<=241&&!existsSync(short)&&existsSync(legacy))return legacy;
+  return short;
+}
 function clean(){
   assert.equal(execFileSync('git',['status','--porcelain','--untracked-files=all'],{encoding:'utf8'}),'');
   return sourceRevision();
@@ -52,7 +64,7 @@ export async function runAdmissions(url,menu,run,parameters,argv=process.argv.sl
     assert(outcomes.every(x=>x===0),JSON.stringify(outcomes));
     const receipts=plan.map(({arm,code})=>checked(root,arm,code,source,policy).seal);
     assert.equal(clean(),source);
-    save(join(root,'index-'+selection+'.json.gz'),{source,policy,node:process.version,arms,count,
+    save(batchIndex(root,arms),{source,policy,node:process.version,arms,count,
       plan,receipts,elapsedMs:performance.now()-start});
     console.log('checked',source,policy,plan.length,Math.round(performance.now()-start));
     return;
@@ -75,7 +87,7 @@ export async function runAdmissions(url,menu,run,parameters,argv=process.argv.sl
 }
 export function frozenBatch(root,arms,codes){
   const roster=population(codes);
-  const index=read(join(root,'index-'+arms.join(',')+'.json.gz'));
+  const index=read(batchIndex(root,arms,true));
   assert.deepEqual(index.arms,arms);
   assert.equal(index.plan.length,roster.length*arms.length);
   assert.equal(index.receipts.length,index.plan.length);
