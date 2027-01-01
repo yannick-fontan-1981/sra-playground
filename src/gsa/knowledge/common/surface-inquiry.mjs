@@ -1,5 +1,6 @@
 // Extension of the common autonomous emitter, fed only the public screen,
 // menu and remaining gestures. No contact or goal is nominated by a host.
+import {compound} from './compound-marks.mjs';
 import {noteActivation} from './contact-status.mjs';
 import {induction} from './service-history.mjs';
 import {availableMotion} from './motion-message.mjs';
@@ -40,6 +41,10 @@ export function createInquiry({surface={},...settings}={}){
     'onlyCargo','priorEvidence','ignorePayment','ignorePassage','plainOrder',
     'checkMissing','reconsider','preferSample','observeMissing',
     'activateCuts','noMilestone','omitOccupancy','omitApproach','transientHolders','earlyMilestone',
+    'remote','ignoreBank','ignoreColumn','ignoreRun','ignoreReuse','plainCause',
+    'compound','noBinding','observeCompound',
+    'indirect','afterOrdinary','noPreparation','noDiscovery','withoutSwitch','withoutTrain',
+    'withoutCause','withoutAssembly','traceOnly',
     'marginal','uncut','localGate','omitMarginal']);
   if(Object.values(surface).some(v=>typeof v!=='boolean')||surface.pooled&&surface.depleted)
     throw Error('Unknown mobility control');
@@ -69,6 +74,7 @@ export function createInquiry({surface={},...settings}={}){
       const x=v.available.get('mobility');
       current=x;
       if(x?.report?.pool){
+        if(controls.compound)compound(x,menu,cost,controls);
         surfaces?.apply(x,cost);
         mark(x);
         assess(x,cost);
@@ -101,6 +107,7 @@ export function createInquiry({surface={},...settings}={}){
     project(items,context){
       if(controls.passive)return {offers:[],lack:'measurement-only'};
       const r=realize(items,context,experience?.preferred()?{...controls,decomposeFirst:true}:controls);
+      if(current?.compound&&current.m.version===0)r.attempts[0].compound=current.compound;
       if(controls.noRight)for(const p of r.offers)p.measureOnly=true;
       return r;
     }

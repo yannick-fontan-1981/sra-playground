@@ -1,3 +1,5 @@
+import {remote} from './remote-pressure.mjs';
+import {indirect} from './secondary-motion.mjs';
 import {towards,exercised,marginal} from './activation.mjs';
 import {bridge} from './crossing-realization.mjs';
 import {maintain} from './access-cuts.mjs';
@@ -119,7 +121,10 @@ export function realize(items,ctx,settings){
       const alternative=compete(g,x,items,ctx,settings,stats);
       if(alternative)result.offers.push(alternative);
     }
-    const prepared=settings.services&&maintain(g,x,need,ctx,ledger,settings);
+    const plan=settings.remote&&remote(g,x,need,ctx,ledger,settings);
+    const early=settings.afterOrdinary&&settings.services&&!plan&&maintain(g,x,need,ctx,ledger,settings);
+    const other=plan||early||settings.indirect&&indirect(g,x,need,ctx,ledger,settings);
+    const prepared=other||!settings.afterOrdinary&&settings.services&&maintain(g,x,need,ctx,ledger,settings);
     const sequence=prepared||(settings.split&&regions(g,x,need,ctx,ledger,settings));
     const supply=sequence||settings.transport&&bridge(g,x,need,ctx,ledger,settings);
     const stage=supply||settings.activateCuts&&!stats.cut&&activate(g,x,need,items,ctx,settings,stats);
