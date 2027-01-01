@@ -21590,3 +21590,7 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 ### U786c · Activation du lien chez le destinataire expérimental
 
 [Diagnostic en quatre conditions](U786-reception.md). Vérifier si la liaison d'un participant à un effet observé dans la même partie est retrouvée et modifie la décision suivante. Le témoin simple fournit une poussée. La réception reste isolée du pilote de référence.
+
+### U786d · Attribution sur les quatre transmissions admissibles
+
+[Les seize parcours et la fiche de SS09](U786-resultats.md). Sur 5 306 gestes, trois correspondances liées et deux décisions changées, 23/32 avec comme sans le message. Le témoin de poussée restitue les gestes du modèle y compris les deux économisés. 378 tests communs réussis. Aucun gain de niveau ni de transfert autonome démontré.

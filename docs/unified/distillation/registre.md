@@ -38,6 +38,8 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 
 [U784, construire un moyen et son accès](../U784-resultats.md). K termine [SS07](SS07.md), déjà réussi par H. Les deux sens portent sur une source travaillée.
 
+[U786, reprise de SS09 avec la loi acquise](../U786-resultats.md#ss09). 8 niveaux en 426 gestes contre 428 sans usage de la loi. Une poussée supposée suffit à produire les mêmes gestes. Distinguer la preuve de la liaison et la nécessité de l’apprentissage.
+
 [U785, compatibilité des reprises](../U785-resultats.md). F5 gagne 35 parties et 248 niveaux contre 35 et 252 en F5p. Le refus de candidature et les pertes sont détaillés séparément des victoires.
 
 [Attribution de H sur les 40 jeux](../U769-attribution.md). Les liens de H donnent les pertes et les substitutions par droit de nomination. Les propositions de principes restent à éprouver hors de leur source.
@@ -131,7 +133,7 @@ Pour clore toute réussite, documenter la montée et la descente séparément, m
 | [SS08](../U785-resultats.md#ss08) | [F5p U785b](../evidence/U785b-relay.json.gz) | 8 | 1 K + 7 H | 299 | — | Conserver une possibilité de révision | Hypothèse de réserve de temps pour le successeur | Reprise précoce complète, perte de cinq crédits en reprise tardive | Séparer temps, état et mémoire au transfert |
 | [SS09](../U769-attribution.md#ss09) | [H U722b](../evidence/U722b-intact.json.gz) | 8 | H | 393 | — | mouvement relatif, sonde de déplacement | Dépendance sur source, parent à tester | Réemploi à tester | Chercher si la fonction exige le même porteur ou seulement une position relative préservée |
 | SS09 | [F U761c](../evidence/U761c-relay.json.gz) | 8 | 0 K + 8 H | 393 | H | Attribution à instruire | Absence de preuve | Absence de preuve | Identifier la compétence décisive de H |
-| [SS09](../U785-resultats.md#ss09) | [F5 U785b](../evidence/U785b-relay.json.gz) | 8 | 1 K + 7 H | 428 | — | Réidentifier les rôles à la reprise | Hypothèse de reprise sans loi héritée | H reprend après un crédit et termine les sept autres | Tester une loi du mouvement et son retrait |
+| [SS09](../U785-resultats.md#ss09) | [F5 U785b](../evidence/U785b-relay.json.gz) | 8 | 1 K + 7 H | 428 | — | Réidentifier les rôles à la reprise | Hypothèse de reprise sans loi héritée | H reprend après un crédit et termine les sept autres | U786 économise deux gestes, comme la poussée supposée. Essayer un effet différentiel |
 | [SS10](../U769-attribution.md#ss10) | [H U722b](../evidence/U722b-intact.json.gz) | 8 | H | 618 | — | mouvement relatif | Dépendance sur source, parent à tester | Réemploi à tester | Chercher si la fonction exige le même porteur ou seulement une position relative préservée |
 | SS10 | [F U761c](../evidence/U761c-relay.json.gz) | 8 | 0 K + 8 H | 618 | H | Attribution à instruire | Absence de preuve | Absence de preuve | Identifier la compétence décisive de H |
 | [SS10](../U785-resultats.md#ss10) | [F5 U785b](../evidence/U785b-relay.json.gz) | 8 | 0 K + 8 H | 624 | — | Reprendre une expérience en cours | Nécessité du préfixe non établie | Reprise avec huit crédits par H après cinq actions de K | Retirer le préfixe à coût comparable |
