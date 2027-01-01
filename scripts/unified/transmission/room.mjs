@@ -1,7 +1,8 @@
 // Examiner only. Reconstruct the *linked* U849 graph, stripping the
 // proposal portions before any file is placed in the student directory.
 import assert from 'node:assert/strict';
-import {mkdirSync,readdirSync,readFileSync,writeFileSync,existsSync,lstatSync,realpathSync} from 'node:fs';
+import {mkdirSync,readdirSync,readFileSync,writeFileSync,existsSync,lstatSync,realpathSync,
+  mkdtempSync,renameSync,unlinkSync,rmdirSync} from 'node:fs';
 import {dirname,resolve,relative,sep} from 'node:path';
 import {createHash} from 'node:crypto';
 import {detached} from '../detached-model.mjs';
@@ -72,6 +73,39 @@ export function inspect(dir,listing){
   }).sort();
   assert.deepEqual(actual,listing);
 }
+// Never expose a directory before the last dependency has been verified.
+// Concurrent examiners may build the same seal. Only discard files this
+// invocation created in its private directory, after a peer wins.
+export function publishRoom(root,dir,files,listing){
+  assert.equal(dirname(dir),root);
+  assert.equal(realpathSync(root),root);
+  assert.equal(dir,resolve(root,hash(JSON.stringify(listing))));
+  if(!existsSync(dir)){
+    const stage=mkdtempSync(resolve(root,'.incoming-'));
+    assert.equal(dirname(stage),root);
+    assert.equal(realpathSync(stage),stage);
+    const paths=[],folders=new Set();
+    for(const [p,v]of files){
+      const out=resolve(stage,p);
+      assert(out.startsWith(stage+sep));
+      for(let d=dirname(out);d!==stage;d=dirname(d))folders.add(d);
+      mkdirSync(dirname(out),{recursive:true});
+      writeFileSync(out,v,{flag:'wx'});
+      paths.push(out);
+    }
+    inspect(stage,listing);
+    try{renameSync(stage,dir)}
+    catch(error){
+      if(!existsSync(dir))throw error;
+      inspect(dir,listing);
+      assert.equal(realpathSync(stage),stage);
+      for(const out of paths)unlinkSync(out);
+      for(const d of [...folders].sort((a,b)=>b.length-a.length))rmdirSync(d);
+      rmdirSync(stage);
+    }
+  }
+  inspect(dir,listing);
+}
 export async function isolate(extended=false){
   const start=performance.now(),{files,graph,receipt}=await sources(extended);
   const listing=[...files].map(([p,v])=>[p,hash(v)]).sort();
@@ -82,18 +116,12 @@ export async function isolate(extended=false){
   const dir=resolve(root,seal);
   const guard=resolve(root,'read-denied.mjs');
   const dummy="export const probe='harmless';\n";
-  if(!existsSync(guard))writeFileSync(guard,dummy,{flag:'wx'});
-  assert.equal(read(guard),dummy);
-  if(!existsSync(dir)){
-    mkdirSync(dir);
-    for(const [p,v]of files){
-      const out=resolve(dir,p);
-      assert(out.startsWith(dir+sep));
-      mkdirSync(dirname(out),{recursive:true});
-      writeFileSync(out,v,{flag:'wx'});
-    }
+  if(!existsSync(guard)){
+    try{writeFileSync(guard,dummy,{flag:'wx'})}
+    catch(error){if(error.code!=='EEXIST')throw error}
   }
-  inspect(dir,listing);
+  assert.equal(read(guard),dummy);
+  publishRoom(root,dir,files,listing);
   const bytes=[...files.values()].reduce((s,v)=>s+Buffer.byteLength(v),0);
   return {dir,entry,manifest:{seal,listing,graph,receipt,bytes},ms:performance.now()-start};
 }
