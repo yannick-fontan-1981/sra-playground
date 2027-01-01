@@ -21662,3 +21662,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U793b, une obligation en fait naître trois](U793-resultats.md). K 9/40 et 81/270, cinq niveaux de SS02. La livraison et la marche finale génèrent trois besoins de transformation. 118 gestes, 117 confirmations intermédiaires puis crédit. Les deux sources sont conjointement nécessaires. Développement sans gain indépendant.
 
 [U794a, reconsidérer une répartition des moyens](U794-protocole.md). Réserver la place et son porteur, dériver les besoins de circulation, essayer une autre affectation en cas de pénurie. Douze bras sur les 40 ouvertures. Premier parcours complet de SS02 par K à vérifier.
+
+[U794b, SS02 reconstruit par K](U794-resultats.md). K seul 10/40 jeux, 84/270 niveaux, 2 716 gestes. Un jeu et trois niveaux supplémentaires sans perte par rapport à U793. SS02 8/8 en 502 gestes, H en 444. Douze bras, 480 départs, 30 858 commandes. [Deux verdicts de distillation](distillation/SS02.md). Aucun succès indépendant à l’aveugle.
