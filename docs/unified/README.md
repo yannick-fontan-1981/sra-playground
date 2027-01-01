@@ -21666,3 +21666,5 @@ Le premier contrôle lancé sur les placements rétablit les paramètres de [U73
 [U794b, SS02 reconstruit par K](U794-resultats.md). K seul 10/40 jeux, 84/270 niveaux, 2 716 gestes. Un jeu et trois niveaux supplémentaires sans perte par rapport à U793. SS02 8/8 en 502 gestes, H en 444. Douze bras, 480 départs, 30 858 commandes. [Deux verdicts de distillation](distillation/SS02.md). Aucun succès indépendant à l’aveugle.
 
 [U795a, induire une priorité de recherche](U795-protocole.md). Distinguer coupure suivie de réussite, anticipation, classement permanent et mémoire de disposition. Quatorze bras en développement sur A+B, sans changement du pilote.
+
+[U795b, même parcours et moindre recherche](U795-resultats.md). Quatorze bras, 38 024 gestes vérifiés. K reste à 10/40 et 84/270. La priorité admise au 98ᵉ geste de SS02 économise 37 620 développements face à l’observation seule. Le classement fixe l’emporte en développements. [Verdicts des deux sens](distillation/SS02.md).
