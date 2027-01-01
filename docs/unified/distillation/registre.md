@@ -110,6 +110,7 @@ U839 et U841, [contrôle des deux premières dispositions](../evidence/U843a-pre
 | [LS20 L1](LS20-L1.md) · U839 | 17 gestes | Interdit local et reprise de suite | Effet sur la suite de LS19 sans nouveau crédit | Reconstruit après crédit |
 | [MEMO L1](MEMO-L1.md) · U839, U841 | 10 gestes | Porteur substituable sous condition | Réemploi au niveau 2, convention fixe à égalité | Dans le départ uniquement |
 | [SKBN L1](../U842-resultats.md#fiche-skbn-l1) · U842 | 24 gestes | Réoccupation et mobilité conditionnelle | Application sous budget et deux retraits, hors source ouvert | Dans le départ uniquement |
+| [LOGI L1](LOGI-L1.md) · U848 | 4 gestes | Séparer commandes et effets, révoquer le transport hors contexte | Deux retraits natifs et épreuve synthétique à effectifs différents | Aucun rappel natif en U848 |
 
 [U844, contre-épreuves des trois premières fiches](../U844-contre-epreuves.md). Le suivi du premier point peut cacher une séparation du groupe, un refus peut expirer et une origine unique peut tromper. Les essais synthétiques sont isolés.
 
