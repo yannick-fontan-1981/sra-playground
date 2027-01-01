@@ -21950,3 +21950,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U870b — 22/40 et 159/270 pour K instruit](U870-resultats.md) · [Fiche THER](distillation/THER.md). Six crédits ajoutés, 39 autres parcours identiques. Le calcul partagé résiste à l’inversion de l’orientation initiale. Sept sondes contre dix à gestes constants. 23 785 gestes rejoués. Développement exposé uniquement.
 
 - [U871a — Continuité et révocation](U871-continuite.md) · [LS19](distillation/LS19.md) · [LS20](distillation/LS20.md). Deux rétrospectives N1, N2 et N3. Les groupes servent sur les deux ouvertures, les refus modifient les deux parcours, le gain de crédit dû aux refus est limité à LS20. Effectif non conservé au 20 de LS19. Réemploi après redémarrage et révision réflexive à contrôler en C.
+
+- [U872a — Épreuve N2 inspirée de LS19 et LS20](U872-protocole.md). Former depuis chaque faculté séparée, changer les rôles et le sens de l’action, vérifier si le modèle renonce quand il faut maintenir une identité ou interdire le surplus. C isolé, aucun transfert natif.
