@@ -103,3 +103,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 - [U880b — Point zéro et première comparaison](U880-inventaire.md) · [Instantanés](evidence/U880b-inventory.json.gz). Deux versions Git, 302 fichiers par périmètre, 94 classes et 900 formes de catalogue stables. Composition de deux formes sur 23 appels. Aucun écart de performance usuelle.
 
 - [U881a — Deux cartes de spécialisations sans cible désignée](U881-prospection.md). Profils de composition accessibles par entrée et par sortie dans la bibliothèque expérimentale. 24 conjonctions pour les contributions et 28 pour la continuité, huit exclues. Contrats candidats, sans validation native.
+
+- [U881b — Applications de calcul et limites de la spécialisation](U881-resultats.md). Les 24 contrats d’affectation se répartissent en 22 classes sur le domaine, les 28 de conservation en 16. Contrôle de tous les plans et des 42 860 indécisions. Calculs de laboratoire, sans avantage natif attribué.
