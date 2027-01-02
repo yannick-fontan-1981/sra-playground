@@ -142,3 +142,5 @@ Pour chaque nouvel apport, rattacher à sa fiche N1–N3 la source, la version, 
 [U938b · Reprise après démenti](U938-resultats.md) et [U937b · chronologie](U937-resultats.md). Sur A+B, K prudent seul gagne le quatrième niveau de SS08, 250/270 et 35/40, zéro perte et zéro gain hors des quatre diagnostics. Tolérer une loi de blocage coûte sept niveaux sur SS18. [Distillation et limites](distillation/SS08.md).
 
 [U940a · Détour après démenti](U940-protocole.md) et [cinq préparations distinctes](U940-programme.md). C isolé, 32 couples prévus. Séparer l'évitement, la réaction au retour et l'absence d'issue. Les lignes 6, 9, 15 et 16 ont des hypothèses et des comparaisons propres.
+
+[U939b · Perte de continuité](U939-resultats.md) et [U941a · contrôle inverse](U941-protocole.md). PC8 dans H, trois dépendances individuelles et treize crédits inexpliqués sur LS19 et LS20. Aucun contenu transmis à K.
