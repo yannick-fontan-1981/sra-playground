@@ -22002,3 +22002,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U883b · Les profils changent la preuve choisie](U883-composition.md). En C, 319 réponses justes contre 308 avec les profils hérités sur 348 demandes appariées, 29 abstentions justifiées, sans erreur ni recul. Dix gains distincts après déduplication. Quarante profils exécutés sur 52. Six profils de maintien participent à un gain perdu au retrait de la substitution. Aucune activation native.
 
 [U884a · Population, passage et substitution du point d'arrivée](U884-protocole.md). HK après STCK. Une même algèbre de contact agit sur la personne touchée ou sur l’initiateur. DAME en développement, premiers retraits et gel avant contrôle cumulatif sur les 40 départs A+B. H absent du lecteur.
+
+[U884b · Première mesure de DAME](U884-controle.md). K instruit 26/40 et 183/270 sur les seuls départs A+B. DAME 6/6 en 59 gestes. Pas de niveau perdu. Sur DICO, la géométrie coûte deux gestes d’exploration. Conserver ce contre-exemple avant la nouvelle comparaison.
