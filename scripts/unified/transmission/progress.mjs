@@ -69,6 +69,23 @@ export function progress(batch,model='active',base='empty'){
           preferred:p.applied?p.hits:0,charged:p.scores,
           issued:!!e.proof.command,read:e.review?.reads.find(t=>t.relation==='mobility')?.status??null}];
       }));
+      for(const [j,e]of events.entries()){
+        const step={at:start+j+1,issued:!!e.proof.command,
+          read:e.review?.reads.find(t=>t.relation==='mobility')?.status??null};
+        const add=(mechanism,a,n,applied)=>{
+          const d=a.proof;
+          ranking.push({...step,mechanism,consulted:!d.direct,selected:d.selected,applied,
+            preferred:null,charged:n,queries:d.queries?.length??0});
+        };
+        // The initial distinction can be carried in later observations.
+        // Count a reconstruction only on the original opening.
+        const latent=e.proof.acquisition?.distinction?.latent;
+        if(!j&&latent)add('occupancy',latent,latent.considered.length,latent.applied);
+        for(const a of e.proof.attempts){
+          const p=a.admission??a.deferredActivation?.indirect;
+          if(p)add('admission',p,p.evaluations,p.applied&&p.evaluations>0);
+        }
+      }
       return {status,n,need:relevant.length,used:used.length,
         ...ranking.length&&{ranking},
         first:used.length?start+events.indexOf(used[0])+1:null,
@@ -84,7 +101,7 @@ export function progress(batch,model='active',base='empty'){
         historical:h.k,prior:item(old,i),reference:paired,trained:main,
         attribution:i<=k.won?i>trained.won?'lost':'preserved':i<=trained.won?
           i===k.won+1?'first-addition':'later-enabled':main.status==='unseen'?'unseen':'open',
-        teaching:main.used?'explicit-use':main.ranking?.some(t=>t.preferred||['access','duration','substitution','opportunity'].includes(t.mechanism)&&t.applied)?'search-guidance':
+        teaching:main.used?'explicit-use':main.ranking?.some(t=>t.preferred||['access','duration','substitution','opportunity','occupancy','admission'].includes(t.mechanism)&&t.applied)?'search-guidance':
           main.ranking?.length?'search-consultation':main.need?'unrealized':'none'});
     }
   }
