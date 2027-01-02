@@ -22150,3 +22150,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U918b · Pénurie, continuation et réception](U918-resultats.md). [Matrice versionnée](evidence/U918b-matrix.json.gz) distincte des 32 hypothèses d'origine. Quatre résidus vérifiés, un contrôle de remplacement et cinq diagnostics inverses sur K. Cinq lignes N2 documentées, effet réflexif encore ouvert.
 
 [U919a · Origine, durée et réservation avant consultation](U919-protocole.md). Gel de la première mise à l’épreuve N2 et N3 en C. Seize exemples de développement vérifiés, quatre familles retenues avant tirage. Aucun changement natif.
+
+[U919b · Réserver une preuve ou un service](U919-resultats.md). Comparaison gelée en C, 168 calendriers servis et 397 questions instruites, dont 205 avec une expérience discriminante. Les deux mécanismes sont nécessaires dans 91 cas parmi les quatre conditions. L’affectation simultanée coûte moins d’unités. [Origine et statut des 32 lignes](evidence/U919b-matrix.json.gz).
