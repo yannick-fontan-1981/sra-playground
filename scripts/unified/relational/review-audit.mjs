@@ -36,7 +36,7 @@ function inspectForecast(remaining,pending,task,packets,prior,pool,inherited,con
   }
 }
 
-export function judge(task,r,[memory,control]){
+export function judge(task,r,[memory,control],checkLocal){
   const {changes,next}=task;
   const {initial,work,pending,returned,studies,answer}=r;
   const {prior,warrants}=initial;
@@ -78,20 +78,24 @@ export function judge(task,r,[memory,control]){
     assert.equal(review.live,pool.length);assert.equal(review.transferred,warm.length);
     left=left.filter(k=>k!==i);
   }
-  inspectForecast(left,pending,task,packets,prior,pool,warm,control);
+  if(checkLocal){
+    assert.equal(work.length,0);
+    checkLocal(pending,task,packets,initial,memory,control);
+  }else inspectForecast(left,pending,task,packets,prior,pool,warm,control);
   assert.equal(pending.type,'decide');
   const granted=left.filter((i,j)=>{
     const p=pending.forecasts[j];
+    if(checkLocal)return p.granted;
     return !control.withoutReuse&&(control.cautious?p.strict:p.decision)===true;
   });
   assert.deepEqual(pending.proposed,granted);
-  assert.deepEqual(pending.open,control.local?left:left.filter(i=>!granted.includes(i)));
+  assert.deepEqual(pending.open,control.local||control.withdraw?left:left.filter(i=>!granted.includes(i)));
   for(const [i,{reuse,proof,verified}]of returned.decisions.entries()){
     const ref=truth[i],{old,now}=changes[i],p=prior[i];
     const ok=inspectProof(proof,reuse?old:now,now);
     if(control.local)assert.equal(reuse,control.relax?
       JSON.stringify(old.fields)===JSON.stringify(now.fields)&&ref.valid:ref.strict);
-    else assert.equal(reuse,granted.includes(i));
+    else assert.equal(reuse,!control.withdraw&&granted.includes(i));
     score.positive+=Number(p.yes);score.negative+=Number(!p.yes);
     score.held+=Number(ref.valid&&p.yes);score.blocked+=Number(ref.valid&&!p.yes);
     score.flip+=Number(p.yes!==ref.yes);

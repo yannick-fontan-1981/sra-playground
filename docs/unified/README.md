@@ -21962,3 +21962,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U874a — Obligations ordonnées sur une commande commune](U874-protocole.md). Conversion explicite de l’écart U869 en deux clauses et en opérateurs composables. Attribution de commandes, concurrence des préfixes et révision d’une suite par les lois rivales. 33 tests passés. Quatre conditions pour isoler l’effet d’un premier modèle trompeur. Gel avant comparaisons A+B.
 
 - [U874b — 23/40 et 165/270 pour K instruit](U874-resultats.md) · [Fiche SEQN](distillation/SEQN.md). Six crédits de plus sur SEQN, les 39 autres parcours préservés. Vérifier le même trajet sous trois lois restaure quatre crédits si la première suppose l’indépendance. Lexique appris sur place, trois gestes économisés. 25 322 commandes rejouées sur les seuls 40 départs de développement.
+
+- [U875a — Contrôler la portée des analogies de chaque preuve](U875-protocole.md). Déduire les liens possibles des multiplicités et de leurs compléments, y compris sous permutation ou perte d’une échelle. C isolé, 16 tests dont 5 832 alignements. Épreuve séparée du déplacement invisible de la fonction.

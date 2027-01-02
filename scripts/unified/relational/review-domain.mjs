@@ -100,10 +100,12 @@ function pack(counts,layout,seed,merge=false,hide=null){
   return {parts:merge&&rows.length?[rows]:rows.map(a=>[a]),landmarks};
 }
 export function expose(t,warrants){
-  return t.changes.map(({now,layout,alias,seed,hide,merge},i)=>({
+  // The examiner can change a functional assignment behind an
+  // unchanged report in the explicit non-identifiability control.
+  return t.changes.map(({now,displayed=now.stock,layout,alias,seed,hide,merge},i)=>({
     before:pack(warrants[i],layout,[seed,0],!merge),
-    present:pack(now.stock,alias,[seed,1],merge,hide),
-    absent:pack(now.stock.map(v=>now.fields.length-v),alias,[seed,2],merge,hide),
+    present:pack(displayed,alias,[seed,1],merge,hide),
+    absent:pack(displayed.map(v=>now.fields.length-v),alias,[seed,2],merge,hide),
     rights:now.fields
   }));
 }
