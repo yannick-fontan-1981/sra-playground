@@ -314,3 +314,7 @@ Chaque distillation ouvre désormais trois verdicts selon le [mandat permanent](
 | [ZIPP](ZIPP.md) | [R U723b](../evidence/U723b-coexistence.json.gz) | 6 | R | 101 | H | Attribution à isoler | Absence de preuve | Absence de preuve | Isoler le mécanisme de R |
 | [ZIPP](ZIPP.md) | [K U761b](../evidence/U761b-native.json.gz) | 6 | K | 101 | — | Prévenir une impasse | Préserver la couverture dès le départ | Source et abstention utile sur AMZE | Contrôler la durée du marquage |
 | [ZIPP](ZIPP.md) | [F U761c](../evidence/U761c-relay.json.gz) | 6 | 6 K + 0 H | 101 | K | Prévenir une impasse | Préserver la couverture dès le départ | Source et abstention utile sur AMZE | Contrôler la durée du marquage |
+
+## Crédits partiels de K seul après révision du projet
+
+[SS08 · U937b et U938b](SS08.md). Niveau 4 franchi, 4/8 au total en 182 gestes. N1 local avec retrait payé, N2 enseigné sans bénéfice hors source, N3 contrôle réflexif appliqué et apprentissage durable à éprouver. Cette entrée ne modifie pas le décompte des jeux terminés.

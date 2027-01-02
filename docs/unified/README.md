@@ -22244,3 +22244,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U936b · Continuité, relevé passif](U936-resultats.md). Les 1 646 gestes et les dépenses des sept témoins concordent. Aucune famille seule ne sépare les cinq pertes. Poursuite, repère et cours à éprouver séparément. Les sept reçus sont vérifiés malgré le refus de l’index général.
 
 [U939a · Retraits de continuité](U939-protocole.md). Huit suppressions locales, leur union et le maintien sur les sept diagnostics après le premier crédit. Aucun échange de mémoire. Prévisions exposées à éprouver, aucun transfert présumé.
+
+[U938b · Reprise après démenti](U938-resultats.md) et [U937b · chronologie](U937-resultats.md). Sur A+B, K prudent seul gagne le quatrième niveau de SS08, 250/270 et 35/40, zéro perte et zéro gain hors des quatre diagnostics. Tolérer une loi de blocage coûte sept niveaux sur SS18. [Distillation et limites](distillation/SS08.md).
