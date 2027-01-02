@@ -147,3 +147,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 - [U881c — Réouverture des anciennes équivalences](U881-frontieres.md). La répétition pure et le quatrième porteur séparent huit paires auparavant confondues. Les deux calculs sont inchangés. Les anciennes preuves restent distinctes de celles de l’extension.
 
 [U882a · Suites et réponses réciproques](U882-protocole.md). Première mise au point HK sur STCK. K reconstruit un réseau et les suites qu’il peut modifier. Le cours ne fournit aucune affectation particulière ni aucun plan. Gel pour cinq bras sur A+B et 25 contrastes sur quatre ouvertures. Pilotage expérimental séparé.
+
+[U882b · STCK et effets croisés](U882-resultats.md). K instruit 25/40 et 177/270 en 4 785 commandes, six niveaux de développement supplémentaires sans perte depuis U879b. Sur STCK le souvenir d’un rôle fait changer le geste 7 et la lecture d’un signe absent du menu devient nécessaire au geste 23. [Fiche N1–N3](distillation/STCK.md). L11–L14 et quinze premières ruptures. Aucune preuve indépendante.

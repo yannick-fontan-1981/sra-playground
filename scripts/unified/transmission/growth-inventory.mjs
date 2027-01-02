@@ -186,7 +186,7 @@ function usage(runs,ledger,framing){
     byFound:tally(readings,t=>t.local?'assembly':t.reached.length),
     byEntry:forms.rows.filter(t=>t.logged)};
 }
-function snapshot(name,sha,tag,ledger,sourceLens,cross){
+export function snapshot(name,sha,tag,ledger,sourceLens,cross){
   const path=root+tag+'-general.json.gz';
   const group=read(path);verify(group);
   const views=group.items.filter(t=>t.arm==='active').map(t=>t.result);
