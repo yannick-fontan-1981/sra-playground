@@ -1,0 +1,772 @@
+{
+  "statut": "Exemples finis hors moteur. Aucun résultat de jeu, d’apprentissage ou de croissance mesurée de GSA.",
+  "unite": "Une classe regroupe des contrats de même réponse booléenne sur tout le domaine défini. Un groupe de situations partage le même vecteur de réponses.",
+  "verifications": 5568,
+  "familles": [
+    {
+      "famille": "Affectation",
+      "cas": 648,
+      "combinaisonsEcartees": [],
+      "contrats": 8,
+      "classesDeRegles": 7,
+      "referenceIllustrative": "presence.minimum.apportsConjoints",
+      "groupesDeSituationsAvant": 2,
+      "groupesDeSituationsApres": 21,
+      "classes": [
+        {
+          "ids": [
+            "multiplicite.minimum.apportsConjoints"
+          ],
+          "accords": 333
+        },
+        {
+          "ids": [
+            "multiplicite.minimum.unSeulBesoinParMoyen"
+          ],
+          "accords": 137
+        },
+        {
+          "ids": [
+            "multiplicite.exact.apportsConjoints"
+          ],
+          "accords": 153
+        },
+        {
+          "ids": [
+            "multiplicite.exact.unSeulBesoinParMoyen"
+          ],
+          "accords": 68
+        },
+        {
+          "ids": [
+            "presence.minimum.apportsConjoints"
+          ],
+          "accords": 200
+        },
+        {
+          "ids": [
+            "presence.minimum.unSeulBesoinParMoyen",
+            "presence.exact.unSeulBesoinParMoyen"
+          ],
+          "accords": 56
+        },
+        {
+          "ids": [
+            "presence.exact.apportsConjoints"
+          ],
+          "accords": 168
+        }
+      ],
+      "distinctions": [
+        {
+          "gauche": "multiplicite.minimum.apportsConjoints",
+          "droite": "multiplicite.minimum.unSeulBesoinParMoyen",
+          "ecarts": 196,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              1,
+              1
+            ],
+            "budget": 1
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "multiplicite.minimum.apportsConjoints",
+          "droite": "multiplicite.exact.apportsConjoints",
+          "ecarts": 180,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "target": [
+              1,
+              1
+            ],
+            "budget": 1
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "multiplicite.minimum.apportsConjoints",
+          "droite": "multiplicite.exact.unSeulBesoinParMoyen",
+          "ecarts": 265,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              1,
+              1
+            ],
+            "budget": 1
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "multiplicite.minimum.apportsConjoints",
+          "droite": "presence.minimum.apportsConjoints",
+          "ecarts": 133,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "target": [
+              1,
+              2
+            ],
+            "budget": 1
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "multiplicite.minimum.apportsConjoints",
+          "droite": "presence.minimum.unSeulBesoinParMoyen",
+          "ecarts": 277,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              1,
+              1
+            ],
+            "budget": 1
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "multiplicite.minimum.apportsConjoints",
+          "droite": "presence.exact.apportsConjoints",
+          "ecarts": 165,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "target": [
+              1,
+              2
+            ],
+            "budget": 1
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "multiplicite.minimum.unSeulBesoinParMoyen",
+          "droite": "multiplicite.exact.apportsConjoints",
+          "ecarts": 174,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              1,
+              1
+            ],
+            "budget": 1
+          },
+          "gaucheAccepte": false,
+          "droiteAccepte": true
+        },
+        {
+          "gauche": "multiplicite.minimum.unSeulBesoinParMoyen",
+          "droite": "multiplicite.exact.unSeulBesoinParMoyen",
+          "ecarts": 69,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "target": [
+              1,
+              1
+            ],
+            "budget": 2
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "multiplicite.minimum.unSeulBesoinParMoyen",
+          "droite": "presence.minimum.apportsConjoints",
+          "ecarts": 131,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              1,
+              1
+            ],
+            "budget": 1
+          },
+          "gaucheAccepte": false,
+          "droiteAccepte": true
+        },
+        {
+          "gauche": "multiplicite.minimum.unSeulBesoinParMoyen",
+          "droite": "presence.minimum.unSeulBesoinParMoyen",
+          "ecarts": 81,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "target": [
+              2,
+              1
+            ],
+            "budget": 2
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "multiplicite.minimum.unSeulBesoinParMoyen",
+          "droite": "presence.exact.apportsConjoints",
+          "ecarts": 147,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              1,
+              1
+            ],
+            "budget": 1
+          },
+          "gaucheAccepte": false,
+          "droiteAccepte": true
+        },
+        {
+          "gauche": "multiplicite.exact.apportsConjoints",
+          "droite": "multiplicite.exact.unSeulBesoinParMoyen",
+          "ecarts": 133,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              1,
+              1
+            ],
+            "budget": 1
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "multiplicite.exact.apportsConjoints",
+          "droite": "presence.minimum.apportsConjoints",
+          "ecarts": 213,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "target": [
+              1,
+              1
+            ],
+            "budget": 1
+          },
+          "gaucheAccepte": false,
+          "droiteAccepte": true
+        },
+        {
+          "gauche": "multiplicite.exact.apportsConjoints",
+          "droite": "presence.minimum.unSeulBesoinParMoyen",
+          "ecarts": 175,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              1,
+              1
+            ],
+            "budget": 1
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "multiplicite.exact.apportsConjoints",
+          "droite": "presence.exact.apportsConjoints",
+          "ecarts": 209,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "target": [
+              1,
+              1
+            ],
+            "budget": 1
+          },
+          "gaucheAccepte": false,
+          "droiteAccepte": true
+        },
+        {
+          "gauche": "multiplicite.exact.unSeulBesoinParMoyen",
+          "droite": "presence.minimum.apportsConjoints",
+          "ecarts": 176,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              1,
+              1
+            ],
+            "budget": 1
+          },
+          "gaucheAccepte": false,
+          "droiteAccepte": true
+        },
+        {
+          "gauche": "multiplicite.exact.unSeulBesoinParMoyen",
+          "droite": "presence.minimum.unSeulBesoinParMoyen",
+          "ecarts": 90,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "target": [
+              1,
+              1
+            ],
+            "budget": 2
+          },
+          "gaucheAccepte": false,
+          "droiteAccepte": true
+        },
+        {
+          "gauche": "multiplicite.exact.unSeulBesoinParMoyen",
+          "droite": "presence.exact.apportsConjoints",
+          "ecarts": 172,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              1,
+              1
+            ],
+            "budget": 1
+          },
+          "gaucheAccepte": false,
+          "droiteAccepte": true
+        },
+        {
+          "gauche": "presence.minimum.apportsConjoints",
+          "droite": "presence.minimum.unSeulBesoinParMoyen",
+          "ecarts": 144,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              1,
+              1
+            ],
+            "budget": 1
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "presence.minimum.apportsConjoints",
+          "droite": "presence.exact.apportsConjoints",
+          "ecarts": 32,
+          "exemple": {
+            "matrix": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              1,
+              2
+            ],
+            "budget": 2
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "presence.minimum.unSeulBesoinParMoyen",
+          "droite": "presence.exact.apportsConjoints",
+          "ecarts": 112,
+          "exemple": {
+            "matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              1,
+              1
+            ],
+            "budget": 1
+          },
+          "gaucheAccepte": false,
+          "droiteAccepte": true
+        }
+      ]
+    },
+    {
+      "famille": "Conservation",
+      "cas": 64,
+      "combinaisonsEcartees": [
+        {
+          "id": "usage.libre.chevauchement",
+          "motif": "Le contrat ponctuel ne porte sur aucun intervalle de relais."
+        },
+        {
+          "id": "usage.A.chevauchement",
+          "motif": "Le contrat ponctuel ne porte sur aucun intervalle de relais."
+        }
+      ],
+      "contrats": 6,
+      "classesDeRegles": 5,
+      "referenceIllustrative": "usage.libre.sansExigenceDeRelais",
+      "groupesDeSituationsAvant": 2,
+      "groupesDeSituationsApres": 8,
+      "classes": [
+        {
+          "ids": [
+            "usage.libre.sansExigenceDeRelais"
+          ],
+          "accords": 48
+        },
+        {
+          "ids": [
+            "usage.A.sansExigenceDeRelais"
+          ],
+          "accords": 32
+        },
+        {
+          "ids": [
+            "continu.libre.sansExigenceDeRelais"
+          ],
+          "accords": 27
+        },
+        {
+          "ids": [
+            "continu.libre.chevauchement"
+          ],
+          "accords": 12
+        },
+        {
+          "ids": [
+            "continu.A.sansExigenceDeRelais",
+            "continu.A.chevauchement"
+          ],
+          "accords": 8
+        }
+      ],
+      "distinctions": [
+        {
+          "gauche": "usage.libre.sansExigenceDeRelais",
+          "droite": "usage.A.sansExigenceDeRelais",
+          "ecarts": 16,
+          "exemple": {
+            "porteurs": [
+              1,
+              0,
+              0,
+              2
+            ]
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "usage.libre.sansExigenceDeRelais",
+          "droite": "continu.libre.sansExigenceDeRelais",
+          "ecarts": 21,
+          "exemple": {
+            "porteurs": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "usage.libre.sansExigenceDeRelais",
+          "droite": "continu.libre.chevauchement",
+          "ecarts": 36,
+          "exemple": {
+            "porteurs": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "usage.libre.sansExigenceDeRelais",
+          "droite": "continu.A.sansExigenceDeRelais",
+          "ecarts": 40,
+          "exemple": {
+            "porteurs": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "usage.A.sansExigenceDeRelais",
+          "droite": "continu.libre.sansExigenceDeRelais",
+          "ecarts": 23,
+          "exemple": {
+            "porteurs": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "usage.A.sansExigenceDeRelais",
+          "droite": "continu.libre.chevauchement",
+          "ecarts": 26,
+          "exemple": {
+            "porteurs": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "usage.A.sansExigenceDeRelais",
+          "droite": "continu.A.sansExigenceDeRelais",
+          "ecarts": 24,
+          "exemple": {
+            "porteurs": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "continu.libre.sansExigenceDeRelais",
+          "droite": "continu.libre.chevauchement",
+          "ecarts": 15,
+          "exemple": {
+            "porteurs": [
+              1,
+              1,
+              1,
+              2
+            ]
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "continu.libre.sansExigenceDeRelais",
+          "droite": "continu.A.sansExigenceDeRelais",
+          "ecarts": 19,
+          "exemple": {
+            "porteurs": [
+              1,
+              1,
+              1,
+              2
+            ]
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        },
+        {
+          "gauche": "continu.libre.chevauchement",
+          "droite": "continu.A.sansExigenceDeRelais",
+          "ecarts": 4,
+          "exemple": {
+            "porteurs": [
+              1,
+              1,
+              3,
+              2
+            ]
+          },
+          "gaucheAccepte": true,
+          "droiteAccepte": false
+        }
+      ]
+    }
+  ]
+}

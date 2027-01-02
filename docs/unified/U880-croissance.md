@@ -1,0 +1,39 @@
+# U880 · Quelles spécialisations deviennent possibles ?
+
+[Distillation](distillation/registre.md) · [Fécondité U878](U878-fecondite.md) · [Trois niveaux](GSA-trois-niveaux-enrichissement-intellectuel.md) · [Filiation](U741-filiation.md) · [E](U861-relations.md) · [HK](U850-distillation.md) · [Apprentissage](U860-apprentissage.md) · [G](U834-generation.md) · [M](U836-affinites.md) · [R](U838-coherences.md)
+
+## U880a · Origine et mode de lecture
+
+Le [mandat de Yannick](GSA-croissance-archetypes.md) étend l’examen pour chaque distillation. Le [générateur](GSA-croissance-separateurs.mjs) et ses [résultats](GSA-croissance-separateurs.json) sont des exemples humains sous contrôle de l’examinateur. Les trois documents sont scellés côte à côte. Aucun des deux exemples ne fournit une entrée à K ou aux expériences de découverte sans aide.
+
+| Pièce | Octets | SHA256 | Objet Git |
+|---|---:|---|---|
+| [GSA-croissance-archetypes.md](GSA-croissance-archetypes.md) | 43213 | `ca4de7172e2c9543b50935311c63719809b8d5b6177abba38e9255877a514a64` | `694388b7d3b1c1286eb9545a024467ec08cdb6b7` |
+| [GSA-croissance-separateurs.json](GSA-croissance-separateurs.json) | 17934 | `2f4d309774722cb68c482ab5c6deb742c9aeb145c433bb992b85438ee2953f7a` | `b615f633a8b6eed15531906047cf4aa8a8458574` |
+| [GSA-croissance-separateurs.mjs](GSA-croissance-separateurs.mjs) | 5981 | `5e0cecd77da1b9f3458beda99d10de153b49f8ff136dc1eded4e7bdddf950ab2` | `ab4d1a897101ad5e9c0d4def83ccee5eb06d5032` |
+
+Un processus indépendant retrouve **5 568** comparaisons. Il distingue sept classes booléennes parmi huit contrats sur 648 situations d’affectation et cinq parmi six sur 64 histoires de conservation. Les 21 et 10 paires distinguées ne mesurent aucune capacité de K. La cohorte de [3 456 systèmes de U879](U879-resultats.md) reste séparée. Pour retrouver l’illustration depuis la racine du dépôt, exécuter le contrôle d’intégrité ou la commande originale.
+
+```sh
+node --test tests/unified/growth-origin.test.mjs
+cd docs/unified
+node GSA-croissance-separateurs.mjs --check GSA-croissance-separateurs.json
+```
+
+## Règle de distillation
+
+Chaque dossier conserve les verdicts N1 à N3, la provenance et les preuves. Il ouvre en même temps ces cinq questions.
+
+1. **Ascendance.** Quel contrat parent est conservé ou révisé ? Donner un cas qui réfute l’extension excessive.
+2. **Descendance prospective.** Quels rôles, contraintes et effets peuvent changer la conclusion ? Publier une carte datée sans noms de jeux avant de chercher des bénéficiaires. Conserver hypothèses, incompatibilités, indécisions et équivalences locales.
+3. **Entre sœurs.** Tester chaque sens, retirer la propriété et indiquer une situation de refus. Distinguer une conception commune et un apport ultérieur.
+4. **Entre branches.** Quelle prémisse manque à l’autre service ? Vérifier la conversion des unités, le temps, les dépendances et la dépense. Essayer les composants seuls et ensemble, y compris l’ordre inverse s’il a un sens.
+5. **Réflexion.** Faire porter le principe sur une opération de GSA. Mesurer la décision, son coût puis l’acquisition suivante. Seul C isolé peut retenir un apprentissage entre expériences.
+
+Conserver des colonnes indépendantes pour une possibilité, un contrat défini, un calcul exécuté et un effet mesuré. Ajouter l’accessibilité et le résultat en jeu seulement lorsqu’ils sont établis. Une propriété en attente d’essai demeure inconnue. Une évolution du texte, une nouvelle fenêtre de lecture ou un déplacement de code ne créent pas automatiquement de capacité.
+
+## Premières comparaisons
+
+Le point de départ est [U878b](https://github.com/yannick-fontan-1981/sra-playground/tree/5a80448eb059408dac70073642e629947bef302f). Les parcours archivés U876 ont leur propre version. Comparer d’abord les deux inventaires et la cohorte native commune par les mêmes règles, puis mesurer séparément toute extension. Les 900 formes, la filiation des services, les preuves de calcul et les occasions d’usage ont des unités différentes.
+
+L’affectation et la conservation sont ouvertes simultanément. Les deux pistes suggérées sont le sens des contributions et la continuité d’une preuve lorsque son porteur change. Leurs essais prospectifs doivent conserver un contraste, une limite et au moins un descendant sans cible connue. Aucun essai natif supplémentaire n’est requis pour le point initial. Les 40 départs, plafonds, exclusions, réserves et versions témoins restent inchangés.

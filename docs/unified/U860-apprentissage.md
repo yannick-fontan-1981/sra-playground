@@ -97,3 +97,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 - [U879a — Ce qui sert au bénéficiaire](U879-protocole.md). Gel de 22 parcours contrastés sur CATL, HOLE, MIND, THER et de cinq parcours sur A+B. Classification, classement des expériences et contributions répétées sont contrôlés séparément.
 
 - [U879b — Bénéfices et interférences sur HOLE, MIND, THER](U879-resultats.md) · [Matrice des dix comparaisons](evidence/U879b-effects.json.gz). Retraits ciblés et révision de L01–L04. Aucun écart aux 200 parcours de U876b. Le classement nuit si le modèle de quantités est incorrect.
+
+- [U880a — Cinq directions et croissance de l’arbre](U880-croissance.md). [Mandat permanent](GSA-croissance-archetypes.md) et deux annexes conformes. Descente prospective dès chaque distillation, avec contrat, disponibilité et effet évalués séparément.
