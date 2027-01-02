@@ -383,3 +383,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 [U934b · Un porteur occupé et le prix du détour](U934-resultats.md). 560 épisodes en C, 9 649 gestes. 32/48 contre 31, quatre raccourcis distincts, interaction nulle. Six contradictions non révisées, aucun gain sur les huit absorptions. Aucune nouvelle réussite native.
 
 [U935b · Dossier de préparation R138, deuxième remise](U935-R138-2027-01-02.md). Les 7 188 gestes de F, les refus et reçus sont identiques, 270 niveaux et 40 jeux. K seul reste à 249 et 35. La borne proposée est tenue en développement. Preuve hors conception, compatibilité et coût à qualifier. Aucun lancement.
+
+[U936a · Continuité dans le même processus](U936-protocole.md). Observer ce qui diffère avant le geste, au crédit et au changement de niveau sur les sept départs de U928. Aucune influence sur le choix permise. Comparer tous les reçus à H.
