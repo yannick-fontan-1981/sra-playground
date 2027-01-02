@@ -47,26 +47,61 @@ export function profiles({inherited=false}={}){
 
 // Only requirements enter the recursion. A price ranks eligible proposals,
 // it cannot turn an unobserved or contradictory premise into a guarantee.
-export function assemble(index,request,context,cost,g){
+// With a limited supply of branches, index the explicit reasons a
+// connection is already impossible. Open a real inquiry only for rows
+// still in scope. Never skip an unknown guard, a conversion or a rival
+// on the strength of a guess. Keep the rest pending until a proof fails.
+export function assemble(index,request,context,cost,g,policy={}){
   const selected=[],queries=[],pending=new Set();
+  const lazy=policy.deferred;
   function find(need){
     const key=[need.kind,need.space,need.phase,need.meaning].join('/');
     if(pending.has(key)||!g.spend('inspected'))return;
-    const r=seek(index,{need,context},cost);
-    queries.push({need,complete:r.complete,offers:r.offers.map(t=>({
-      source:t.producer,state:t.state,exception:t.exception,premises:t.premises
-    }))});
-    if(!r.complete||!g.spend('links',r.offers.length+1))return;
-    pending.add(key);
-    const eligible=r.supported.map(q=>index.claim(q.producer)).sort((a,b)=>a.price.order-b.price.order);
-    for(const v of eligible){
-      const before=selected.length;
-      if(v.requires.every(find)){
-        selected.push(v.id);
-        pending.delete(key);
-        return true;
+    const record={need,complete:true,offers:[]};
+    queries.push(record);
+    const groups=[];
+    if(lazy){
+      const all=index.candidates(need);
+      record.disqualified=[];
+      const n=all.length;
+      if(!g.spend('comparisons',n*(1+n)+all.reduce((k,t)=>k+t.assumptions.length,0))){
+        record.complete=false;
+        return;
       }
-      selected.length=before;
+      const ready=all.filter(t=>{
+        const phase=t.effect.phase!==need.phase;
+        const negative=t.assumptions.find(a=>context[a]==='contradicted');
+        if(policy.noScreen||!phase&&!negative)return true;
+        record.disqualified.push({source:t.id,reason:phase?'phase':'contradicted',...!phase&&{guard:negative}});
+        return false;
+      }).sort((a,b)=>a.price.order-b.price.order);
+      record.unopened=ready.length;
+      if(policy.noDelay)groups.push(ready);
+      else for(const t of ready)groups.push([t]);
+    }else groups.push(null);
+    pending.add(key);
+    for(const group of groups){
+      const subset=group?{...index,candidates:()=>group}:index;
+      const r=seek(subset,{need,context},cost);
+      if(lazy)record.unopened-=group.length;
+      record.offers.push(...r.offers.map(t=>({
+        source:t.producer,state:t.state,exception:t.exception,premises:t.premises
+      })));
+      if(!r.complete||!g.spend('links',r.offers.length+1)){
+        record.complete=false;
+        pending.delete(key);
+        return;
+      }
+      const eligible=r.supported.map(q=>index.claim(q.producer)).sort((a,b)=>a.price.order-b.price.order);
+      for(const v of eligible){
+        const before=selected.length;
+        if(v.requires.every(find)){
+          selected.push(v.id);
+          pending.delete(key);
+          return true;
+        }
+        selected.length=before;
+      }
     }
     pending.delete(key);
     return false;

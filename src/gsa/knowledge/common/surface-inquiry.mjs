@@ -63,6 +63,8 @@ export function withEvidence({surface={},...settings}={},additional){
   // Optional constructor of a price for unresolved obligations. No
   // preference, control, selected destination or route crosses this seam.
   const controls=Object.freeze({...surface,direct:!!settings.direct,
+    ...settings.registration?.composition&&{composition:settings.registration.composition,
+      deferBinding:settings.registration.deferBinding},
     ...settings.registration?.obligations&&{obligations:settings.registration.obligations}});
   const experience=controls.learnOrder?induction(controls):undefined;
   const memory=controls.retain?capabilities(controls,settings.registration?.recover):undefined;

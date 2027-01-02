@@ -43,7 +43,7 @@ function shortage(g,s,end,ledger){
   return distance;
 }
 
-export function examine(x,g,agenda,cost,ledger,settings){
+export function examine(x,g,agenda,cost,ledger,settings,postpone){
   const s=x.state;
   if(!ledger.pay(10*g.count))return;
   const stock=accountFor(g,s),walk=expenditure(g,s);
@@ -84,10 +84,16 @@ export function examine(x,g,agenda,cost,ledger,settings){
   if(x.pool.interference)demand.interference=true;
   ledger.stats.demand=demand;
   const target=targets[0]?.site;
-  const match=!settings.noSupport&&target!=null&&
+  const use=()=>!settings.noSupport&&target!=null&&
     specialize(x,g,s,stock,target,cost,ledger,settings);
-  return {task:active.task,sites:active.sites,match,stock,walk,demand,
+  const request={task:active.task,sites:active.sites,match:undefined,stock,walk,demand,
     further:settings.reconsider&&eligible&&active===end?alternative[0]:null};
+  // Binding actors to a walking barrier is useful only on the walking
+  // branch. Allow an earlier inquiry to leave that calculation pending.
+  if(postpone&&active===end&&target!=null&&!settings.noSupport)
+    postpone(()=>{request.match=use()});
+  else request.match=use();
+  return request;
 }
 
 // These distances serve only to rank a physical search. Treating a closed

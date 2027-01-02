@@ -119,7 +119,7 @@ export const overlayProfiles=options=>publish(augmented,options);
 
 export const profiles=options=>[...publish(roles,options),...publish(passage,options)];
 const consult=(spec,facts,cost,o)=>derive(spec,facts,cost,{
-  direct:o.directJoins,reverse:o.reverseJoins,inherited:o.inheritedJoins,withhold:o.withholdJoins
+  inquiry:o.inquiry,direct:o.directJoins,reverse:o.reverseJoins,inherited:o.inheritedJoins,withhold:o.withholdJoins
 });
 export const membership=(f,c,o={})=>consult(o.overlayRole?augmented:roles,f,c,o);
 export const crossing=(f,c,o={})=>consult(passage,f,c,o);

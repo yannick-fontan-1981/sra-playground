@@ -95,7 +95,7 @@ export function restore(o={}){
       'effect-parameter':Number.isSafeInteger(area),'not-shown':visible==null,
       'off-control':i!==state.turn,'no-local-veto':!opposed,
       repeatable:support>=(o.oneContrast?1:2),'keep-uncertainty':true};
-    const proof=derive(contextual?expanded:request,facts,cost,{direct:o.directRevival,reverse:o.reverseRevival,
+    const proof=derive(contextual?expanded:request,facts,cost,{inquiry:o.inquiry,direct:o.directRevival,reverse:o.reverseRevival,
       inherited:o.inheritedRevival,withhold:o.withholdRevival});
     if(!proof)return;
     const applied=(proof.selected.includes('extend')||proof.selected.includes('reconsider'))&&!o.passive&&!o.unlinked;

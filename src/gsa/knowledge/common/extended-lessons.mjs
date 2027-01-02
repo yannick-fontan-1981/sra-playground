@@ -10,6 +10,14 @@ const supplementary={
     prediction:{predict:'a-mark-can-follow-another-body',rival:'the-mark-is-another-body'},
     exceptions:['ties','absent-holders','coincidental-pair'],parent:'conditional-effect'
   },
+  cooperation:{
+    need:'preserve-the-opportunity-for-remaining-participants',
+    roles:['participant','reserve','contribution','return'],
+    indices:{clues:['simultaneous-conditions','insufficient-spare-capacity'],against:'fungible-stock'},
+    choices:['release'],
+    prediction:{predict:'work-can-be-separated-while-preserving-future-mobility',rival:'joint-work-required'},
+    exceptions:['dependent-duties','impossible-escape','inaccessible-material'],parent:'conditional-effect'
+  },
   usefulness:{
     need:'compare-scope-to-an-outstanding-function',
     roles:['object','control','condition','incidental-movement'],

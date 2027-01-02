@@ -119,7 +119,9 @@ export function realize(items,ctx,settings){
     stats.resumed=!!offer;
   }
   if(!offer&&!stats.cut){
-    const need=examine(x,g,items,cost,ledger,settings);
+    let bind;
+    const wait=settings.composition&&settings.deferBinding?fn=>{bind=fn}:null;
+    const need=examine(x,g,items,cost,ledger,settings,wait);
     if(!need)return {...result,lack:'unknown-demand'};
     const investigate=need.task.law.sample!=null;
     // A fixed hazard already defeats every relaxed walking assignment.
@@ -129,7 +131,12 @@ export function realize(items,ctx,settings){
       const alternative=compete(g,x,items,ctx,settings,stats);
       if(alternative)result.offers.push(alternative);
     }
-    const plan=settings.remote&&remote(g,x,need,ctx,ledger,settings);
+    const joint=settings.composition&&!stats.cut&&settings.composition(g,x,need,ctx,ledger);
+    if(bind){
+      if(!joint&&!stats.cut)bind();
+      if(stats.cooperation)stats.cooperation.binding=joint?'unused':stats.cut?'cut':'restored';
+    }
+    const plan=joint||settings.remote&&remote(g,x,need,ctx,ledger,settings);
     const early=settings.afterOrdinary&&settings.services&&!plan&&maintain(g,x,need,ctx,ledger,settings);
     const other=plan||early||settings.indirect&&indirect(g,x,need,ctx,ledger,settings);
     const prepared=other||!settings.afterOrdinary&&settings.services&&maintain(g,x,need,ctx,ledger,settings);

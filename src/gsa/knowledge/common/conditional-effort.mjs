@@ -45,7 +45,7 @@ export function derive(spec,facts,cost,options={}){
   if(options.reverse)rows.reverse();
   const pool=indexServices(rows,cost);
   if(!pool.index)return;
-  const proof=assemble(pool.index,request,context,cost,g);
+  const proof=assemble(pool.index,request,context,cost,g,options.inquiry);
   if(options.withhold){
     proof.suppressed=proof.selected;proof.selected=[];proof.supported=false;
   }
