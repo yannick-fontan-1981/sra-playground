@@ -1,0 +1,81 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {read} from '../../scripts/unified/harness.mjs';
+import {asset} from '../../scripts/unified/transmission/opportunity-growth.mjs';
+
+const root='docs/unified/evidence/U906b-';
+const {links,comparison,extra,inverse}=read(asset);
+const matrix=read(root+'levels.json.gz');
+const batch=read(root+'cases.json.gz');
+const {evidence,effects,interaction,reach,failure}=batch.report.combined;
+const home=effects.SS18;
+const run=k=>batch.items.find(q=>q.arm===k&&q.result.code==='SS18').result;
+test('the extra credited level is conditional on earlier teaching',()=>{
+  assert.equal(comparison.same,39);
+  assert.equal(comparison.totals.complete,33);
+  assert.equal(comparison.totals.reached,234);
+  assert.equal(comparison.totals.steps,5756);
+  assert.equal(extra.declarations.length,56);
+  assert.equal(extra.proofs.length,22);
+  assert.equal(inverse.filter(x=>!x.closed).length,7);
+  assert.equal(inverse.find(x=>x.code==='SS18').at,6);
+  assert.equal(matrix.table.length,270);
+  assert.equal(links.length,25);
+  assert(links.every(t=>!t.independent&&t.provided==='explicit'));
+  assert.deepEqual(comparison.added.map(t=>t.label),['opportunity/provision']);
+  assert.deepEqual(interaction.SS18,{neither:0,only:0,previous:4,combined:5,levels:1});
+  const rows=matrix.table.flatMap(t=>t.trained.ranking?.filter(x=>x.mechanism==='opportunity')??[]);
+  assert.equal(rows.length,1);
+  assert.equal(rows[0].preferred,null);
+  assert.equal(rows[0].charged,43);
+});
+test('settlement is an intermediate prediction and the final plan is constructed later',()=>{
+  const first=evidence.calls[0];
+  assert.equal(evidence.calls.length,1);
+  assert.deepEqual(first.selected,['required','supply','provide','independent','settle','opportunity']);
+  assert.equal(first.queries.length,6);
+  assert.equal(first.at,213);
+  assert.equal(evidence.timeline.filter(t=>t.status==='confirmed').length,30);
+  assert.equal(evidence.timeline.at(-1).status,'unmeasured');
+  assert(evidence.timeline.at(-1).credit);
+  assert.deepEqual(evidence.needed.map(q=>q.project.length),[8,14,21]);
+  assert.equal(evidence.timeline[8].revised,'revised-condition');
+  assert.deepEqual(evidence.timeline[1].actual.bridges,[323]);
+  assert(evidence.timeline.slice(3,-1).every(e=>e.actual.agents[0]===343));
+  assert(run('previous').steps[212].point);
+  assert.equal(run('combined').steps[212].action,4);
+  assert.deepEqual(run('combined').steps,run('direct').steps);
+  assert.deepEqual(run('combined').steps,run('reverse').steps);
+  for(const k of ['unused','parent','withheld'])assert.deepEqual(run('previous').steps,run(k).steps);
+});
+test('a simple bias earns the same credit at higher cost, late release matters within this search',()=>{
+  const get=k=>reach.find(q=>q.arm===k);
+  assert.deepEqual([get('previous').fifth,get('combined').fifth,get('nearest').fifth],[17,31,42]);
+  assert.equal(get('nearest').spent.edges,256490);
+  assert.equal(get('combined').spent.edges,155364);
+  assert.equal(get('nearest').spent.search,20727);
+  assert.equal(evidence.usage.search,11625);
+  assert.equal(home.nearest.won,5);
+  assert.equal(home.soft.won,5);
+  assert.equal(home.release.won,4);
+  assert.equal(home.release.first,215);
+  assert.equal(home.exchangeable.first,215);
+  assert.equal(home.exchangeable.won,4);
+  assert(home.direct.edges<home.combined.edges);
+  for(const [code,arms]of Object.entries(effects))if(code!=='SS18'){
+    assert.equal(arms.combined.won,arms.previous.won);
+    assert.equal(arms.combined.calls.length,0);
+  }
+});
+test('a single unproductive assessment can cost an entire game at the time of a later reading',()=>{
+  assert.equal(failure.first,551);
+  assert.equal(failure.extraAtStart,15240);
+  assert.equal(failure.demand.required,4);
+  assert.equal(failure.demand.inventory,3);
+  assert.equal(failure.before.edges,712);
+  assert.equal(failure.after.edges,291);
+  assert.equal(failure.status,'measurement-budget');
+  assert.deepEqual(failure.credit,[7,8]);
+  assert.equal(effects.SS07.combined.n,567);
+  assert.equal(effects.SS07.nearest.n,571);
+});
