@@ -84,6 +84,9 @@ export function progress(batch,model='active',base='empty'){
         for(const a of e.proof.attempts){
           const p=a.admission??a.deferredActivation?.indirect;
           if(p)add('admission',p,p.evaluations,p.applied&&p.evaluations>0);
+          const q=a.reliability??a.deferredActivation?.reliability;
+          if(q?.proof)add('reliability',q,q.evaluations,q.applied&&
+            (!!a.deferredActivation?.reliability||q.evaluations>0));
         }
       }
       return {status,n,need:relevant.length,used:used.length,
@@ -101,7 +104,7 @@ export function progress(batch,model='active',base='empty'){
         historical:h.k,prior:item(old,i),reference:paired,trained:main,
         attribution:i<=k.won?i>trained.won?'lost':'preserved':i<=trained.won?
           i===k.won+1?'first-addition':'later-enabled':main.status==='unseen'?'unseen':'open',
-        teaching:main.used?'explicit-use':main.ranking?.some(t=>t.preferred||['access','duration','substitution','opportunity','occupancy','admission'].includes(t.mechanism)&&t.applied)?'search-guidance':
+        teaching:main.used?'explicit-use':main.ranking?.some(t=>t.preferred||['access','duration','substitution','opportunity','occupancy','admission','reliability'].includes(t.mechanism)&&t.applied)?'search-guidance':
           main.ranking?.length?'search-consultation':main.need?'unrealized':'none'});
     }
   }
