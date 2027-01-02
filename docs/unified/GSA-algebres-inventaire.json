@@ -1,0 +1,474 @@
+{
+  "revision": "3e2de89f2482aecc0235954a12002dfc86a85590",
+  "portee": "Relevé statique pour examinateur. NR = non renseigné. Un import ou une présence au manifeste ne prouve ni exécution ni filiation sémantique.",
+  "modules": 57,
+  "cites_directement": 12,
+  "fichiers_GSA_avec_reference": 13,
+  "manifestes": {
+    "U917b": {
+      "archive": "docs/unified/evidence/U917b-general.json.gz",
+      "entrees": 389,
+      "atlas": 81,
+      "sic_algebra": [],
+      "profile_algebra": []
+    },
+    "U920b": {
+      "archive": "docs/unified/evidence/U920b-general.json.gz",
+      "entrees": 390,
+      "atlas": 81,
+      "sic_algebra": [],
+      "profile_algebra": []
+    }
+  },
+  "historique": {
+    "src/sic/algebra/alternatives.ts": {
+      "blob": "5062f31e599d6beb4f902611192ce586ac4ed39f",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/analogy.ts": {
+      "blob": "74868d7d4ab336aa780cd8bd95dc7a416ce9ef26",
+      "references_directes_GSA": [
+        {
+          "fichier": "src/gsa/analogy.mjs",
+          "ligne": 4,
+          "importation": "import { relationalMemory } from '../sic/algebra/analogy.ts';"
+        },
+        {
+          "fichier": "src/gsa/inquiry-analogy.mjs",
+          "ligne": 4,
+          "importation": "import { relationalMemory } from '../sic/algebra/analogy.ts';"
+        },
+        {
+          "fichier": "src/gsa/structural.ts",
+          "ligne": 2,
+          "importation": "import { abstractEpisode, probeByAnalogy, relationalMemory, type Episode } from '../sic/algebra/analogy.ts';"
+        }
+      ],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/applicability.ts": {
+      "blob": "4981a9bf26cd4418c35bc48ed20170e1ee63fe9d",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/behavior.ts": {
+      "blob": "ea30e29590b8d1b07d7bdf7569e12ce57b289bbf",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/binary.ts": {
+      "blob": "5e8688a287bf8860b05571090f8b70fdebc7d82d",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/case-plan.ts": {
+      "blob": "70dfb52eca543e2416aaeb98dbc313f459f8a29f",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/causal-contribution.ts": {
+      "blob": "2c30c0bd1ee8a1484f9d10b54a00e93747e43a7c",
+      "references_directes_GSA": [
+        {
+          "fichier": "src/gsa/deliberate.ts",
+          "ligne": 5,
+          "importation": "import { contributions, jointObjective } from '../sic/algebra/causal-contribution.ts';"
+        }
+      ],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/causal-model.ts": {
+      "blob": "2d79597904931783eade20e099632d9c675cab94",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/coherence-operations.ts": {
+      "blob": "c3373a67dc217284fe9c6cad90e6b7d0b8934e5d",
+      "references_directes_GSA": [
+        {
+          "fichier": "src/gsa/live.mjs",
+          "ligne": 4,
+          "importation": "import { coherenceOperations } from '../sic/algebra/coherence-operations.ts';"
+        }
+      ],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/conditions.ts": {
+      "blob": "8c77cca522569e8b80a94e4012037a0850a8be34",
+      "references_directes_GSA": [
+        {
+          "fichier": "src/gsa/interaction-concepts.mjs",
+          "ligne": 5,
+          "importation": "import { predict } from '../sic/algebra/conditions.ts';"
+        }
+      ],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/contact-fields.ts": {
+      "blob": "69046f290910d248b583c06476950fc00e193c5d",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/context.ts": {
+      "blob": "497bc8c626739a46aa2a6e44054c92af254f9070",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/contingent.ts": {
+      "blob": "63d17c2cff4fbbd23ed0a2205c943bbd5d6dad0f",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/continuation.ts": {
+      "blob": "d6a45fe1cfb7978a758e5ccaf3941a525856956e",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/contrasts.ts": {
+      "blob": "d41cd915adf3dec67d7d52ff4c5b9fe2c6bef764",
+      "references_directes_GSA": [
+        {
+          "fichier": "src/gsa/world-model.mjs",
+          "ligne": 26,
+          "importation": "import { contrasts, recordTrial } from '../sic/algebra/contrasts.ts';"
+        }
+      ],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/decomposition.ts": {
+      "blob": "c65b909fbf9fdf8fa651ef33c4243e3d2e65a2a7",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/discovery.ts": {
+      "blob": "69f4236b554c5f431a9cfd1bdced626b58b4cbd9",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/displacement.ts": {
+      "blob": "484d39bce1b82400c218a9bf0926675747f6a8fa",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/episodes.ts": {
+      "blob": "e87b151e3f576d04f1c4830b06ced17a7022eb91",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/event-clocks.ts": {
+      "blob": "02d3efba9a191d5089436af2899e1968a6713d61",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/exact.ts": {
+      "blob": "f53fd5181fb817a741495fc69bd0735a321e2f9b",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/exceptions.ts": {
+      "blob": "72cc60f99bfe6f86bae4f50388bbf4f0c14d8121",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/experiment.ts": {
+      "blob": "9959900ef5b664b8012811e5f70a9e9800cbbacd",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/factoring.ts": {
+      "blob": "a490c8dba6918df44253b29f64fa38bcf8a6895f",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/field-memory.ts": {
+      "blob": "a9e27e56e731040594ec0c65a34418c206491f7a",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/finite.ts": {
+      "blob": "50bf0918fa0c7c19c60e0e5ee03dd22b5273edc9",
+      "references_directes_GSA": [
+        {
+          "fichier": "src/gsa/assignments.mjs",
+          "ligne": 4,
+          "importation": "import { modelsOf } from '../sic/algebra/finite.ts';"
+        }
+      ],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/formula.ts": {
+      "blob": "5c7546cad64d811d234d1f2b76a40461a62988cc",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/goal-continuations.ts": {
+      "blob": "8fa0b655413ae1937b77b6aa6ac5093540c507b7",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/grid-permanence.ts": {
+      "blob": "09f54519977272b873fc970b99e80239621872d4",
+      "references_directes_GSA": [
+        {
+          "fichier": "src/gsa/world-model.mjs",
+          "ligne": 25,
+          "importation": "import { gridPermanence } from '../sic/algebra/grid-permanence.ts';"
+        }
+      ],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/grid-tracking.ts": {
+      "blob": "c0c7dbde5d27faa0a4e78097c9b6e986e64d7473",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/hidden-states.ts": {
+      "blob": "73e01bd1e6da382889e91911ff4a96b54202b494",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/induction.ts": {
+      "blob": "3ef163b3b3d76dcbb6ad2986f95df56398c73d37",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/inference.ts": {
+      "blob": "1370c11fe1fa3f21d27c22b2173067be2b0c043b",
+      "references_directes_GSA": [
+        {
+          "fichier": "src/gsa/analogy.mjs",
+          "ligne": 3,
+          "importation": "import { fact } from '../sic/algebra/inference.ts';"
+        },
+        {
+          "fichier": "src/gsa/delivery.ts",
+          "ligne": 106,
+          "importation": "import { fact } from '../sic/algebra/inference.ts';"
+        },
+        {
+          "fichier": "src/gsa/inquiry-analogy.mjs",
+          "ligne": 5,
+          "importation": "import { fact } from '../sic/algebra/inference.ts';"
+        },
+        {
+          "fichier": "src/gsa/structural.ts",
+          "ligne": 3,
+          "importation": "import { fact, type Evidence } from '../sic/algebra/inference.ts';"
+        },
+        {
+          "fichier": "src/gsa/transfer.ts",
+          "ligne": 3,
+          "importation": "import { fact } from '../sic/algebra/inference.ts';"
+        }
+      ],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/inquiry.ts": {
+      "blob": "77e8524e0e5ffeadcecb4ccfc5ce42e8a5650a4b",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/method-effect.ts": {
+      "blob": "7eac558f29bd924a6b65047055a2efa223447f9a",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/method-memory.ts": {
+      "blob": "64bb43ae89016bd8464e0859daf57c972da4fe3c",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/order-memory.ts": {
+      "blob": "17df9c5a87026ab61f080614128ac10bd67a8994",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/parts.ts": {
+      "blob": "0cc972b7205577cb167a07304d00ef6f2b956ff0",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/perspective.ts": {
+      "blob": "018907816dc88dd8810ed0521d8ede588e2b08fb",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/placement-recall.ts": {
+      "blob": "bd9f871e4eafaa5c817381de889b5d7ab7837299",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/point-procedures.ts": {
+      "blob": "b6619f2640f7032d6e1b9b1bcfce185cca1cb7b1",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/precedence.ts": {
+      "blob": "193a1a6d2b06ab63707e66516740436667d7bacd",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/procedures.ts": {
+      "blob": "0c1ac1de0063e46c5c501f583312128a0a221274",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/regression.ts": {
+      "blob": "ff095a6303f72081d18dcd142de5ef6097a38174",
+      "references_directes_GSA": [
+        {
+          "fichier": "src/gsa/goal-distances.mjs",
+          "ligne": 1,
+          "importation": "import { regress } from '../sic/algebra/regression.ts';"
+        },
+        {
+          "fichier": "src/gsa/regressed-goals.mjs",
+          "ligne": 1,
+          "importation": "import { backwardPlan } from '../sic/algebra/regression.ts';"
+        }
+      ],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/relational-concept.ts": {
+      "blob": "e100eab3cadf97dee3ff66006ef9bd2f23131ef5",
+      "references_directes_GSA": [
+        {
+          "fichier": "src/gsa/interaction-concepts.mjs",
+          "ligne": 4,
+          "importation": "import { inventRelation } from '../sic/algebra/relational-concept.ts';"
+        }
+      ],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/relations.ts": {
+      "blob": "573ae1d1a38644877e9d5e588f68f623a6843cda",
+      "references_directes_GSA": [
+        {
+          "fichier": "src/gsa/word-relations.mjs",
+          "ligne": 1,
+          "importation": "import { row,join } from '../sic/algebra/relations.ts';"
+        }
+      ],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/residual.ts": {
+      "blob": "8a26b00dca6445510384393a262b6ffe3025e3fc",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/revision.ts": {
+      "blob": "7b779b466aad8e75f263af97565c8b61d5a696b4",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/risk.ts": {
+      "blob": "1593b92ad08f8ee758eebe9cb3b7792cc0b18800",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/schema-recall.ts": {
+      "blob": "963c4491a1e8cbc8b721337bbe33a7480714e8bc",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/sequence.ts": {
+      "blob": "740d476834d0b62d7127961beb72a99100cd978c",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/terms.ts": {
+      "blob": "84ee2d1731967fe3210ed0caf9103c220228cb3c",
+      "references_directes_GSA": [
+        {
+          "fichier": "src/gsa/structural.ts",
+          "ligne": 4,
+          "importation": "import type { Fields } from '../sic/algebra/terms.ts';"
+        }
+      ],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/theory.ts": {
+      "blob": "d803da32062c49ce211c50ab27e41d6d94959904",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/timeline.ts": {
+      "blob": "b5a61e04f3de3fe0260174ebb9f398bd0cdeca84",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/transition.ts": {
+      "blob": "cce9bb02ce8f22665106ff146112d9662079c476",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/transitions.ts": {
+      "blob": "d7f5078d919791dcab8a8530bc94a766bed04bf2",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    },
+    "src/sic/algebra/verified-choice.ts": {
+      "blob": "1af12d2cbfabc264d52751e678592cc42fb84c95",
+      "references_directes_GSA": [],
+      "equivalence_K": "NR",
+      "preuve_effet": "NR"
+    }
+  }
+}

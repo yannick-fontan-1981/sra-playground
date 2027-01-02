@@ -1,0 +1,76 @@
+# U923a · Ce que K calcule et ce qu’il sait anticiper
+
+Le classement intervient dans le choix de la commande. Sur les 6 296 commandes déjà observées en U920b, **326 auraient commencé autrement en prenant la première offre recevable**. Ce contraste local ne chiffre ni les gains de niveaux, ni la faculté de prévoir une complémentarité. Pour cette dernière, **T0 non relevé** dans ces archives.
+
+## Périmètre et pièces scellées
+
+Le [mandat en douze sections](GSA-algebres-mandat.md) complète les [circonstances](U915-circonstances.md), la [redistillation de Pico](U918-pico.md), [HK](U850-distillation.md), [l’apprentissage](U860-apprentissage.md), la [croissance](U880-croissance.md) et la [fécondité](U878-fecondite.md). Son §12 conserve les raccords avec G, M, R, E et les trois [verdicts N](GSA-trois-niveaux-enrichissement-intellectuel.md). Les deux annexes restent chez l’examinateur.
+
+| Pièce | Octets | SHA256 | Objet Git |
+|---|---:|---|---|
+| [GSA-algebres-mandat.md](GSA-algebres-mandat.md) | 37051 | `62b5073ffa3e3eb0960edafe7bc4b086fe86f5f36c7449e16dd1eca6ba11cf8e` | `a63a6b7c59419e0215fdd5b92b4ad76e6639ee71` |
+| [GSA-algebres-controles.mjs](GSA-algebres-controles.mjs) | 4736 | `94cd2548e7777ca612addc4c3f68e82c7ac165cbe9f95ed6b8e5fc619f534495` | `2b47f698e4e87382511039c3e4278a3f1fc6e239` |
+| [GSA-algebres-inventaire.json](GSA-algebres-inventaire.json) | 15512 | `a7a5ac905dc356d1a300493f8d9850686a3a098a678c6ae3343b39d74beefc14` | `62ec2aea23a3dbf0c14c72c7b55bd1bdb9c0cbcc` |
+
+Le contrôle de conception reproduit 81 intervalles, 180 entrées publiques distinctes et 480 déroulements construits. Il signale 12 ordres et 18 inconnues. Empreinte `82239a42f102e0909359214c7402d0f3da70c341e6402d3e3474f6d6120b8d15`. Ces cas connus restent exclus des mesures prospectives. Les totaux de l’exemple U921 sont repris séparément ci-dessous.
+
+## Inventaire au gel U921b
+
+La [table recalculable](evidence/U923a-algebra.json.gz) distingue objet, export, import, occurrence d’appel et trace mesurée. L’[analyse syntaxique](../../scripts/unified/relational/algebra-baseline.mjs) lit les objets de `3e2de89f2482aecc0235954a12002dfc86a85590`. Elle confronte l’arbre TypeScript à l’inventaire immuable et aux manifestes exécutés.
+
+| Mesure | Résultat | Limite |
+|---|---:|---|
+| Objets historiques vérifiés | 57 | 140 déclarations de fonctions exportées relevées |
+| Fichiers GSA directement reliés | 13 | 19 lignes, 12 modules cités en comptant les types |
+| Modules importés comme valeurs | 11 | 23 liaisons de valeurs et 3 de types seuls |
+| Noms exportés distincts par module consommés comme valeurs | 17 | 59 sites d’application syntaxiques |
+| Dépendances historiques par fermeture des imports de valeurs | 14 | Une liaison peut rester inactive |
+| Manifestes U917b, U920b | 389 et 390 entrées | 81 chemins d’atlas chacun. Aucun des 57, des 13 ni de `profile-algebra.mjs` |
+| Opportunités enregistrées U920b sur 40 départs | 6 301 | 6 296 commandes et 5 abstentions |
+| Consultations enregistrées | 7 928 | 7 234 avant choix, 694 au retour, aucune au commit |
+| Signatures observées | 20 | 19 formes nommées et une opération locale composée. 23 programmes observés |
+
+L’opération locale `team.allocation` combine injection et jointure. Ses 25 enregistrements ne prouvent pas deux décisions indépendantes par appel. Les nombres ci-dessus ne permettent pas de déclarer les 443 capacités théoriques ou les 900 formes toutes opérationnelles.
+
+## Trois chaînes, de la lecture à la consommation
+
+**A1 · Monde.** Sur [SS10 en développement](U920-resultats.md), les attributions de rôles concurrentes prédisent des effets distincts de la sélection de 164. Au geste 199, le contrôle reste sur 144. K conserve l’attribution à 185 avec image en 164 via 184. Il essaie alors 185 au geste 200 au lieu de la direction 2 et vérifie le transfert de contrôle. Le premier changement tient à la lecture du retour. Les deux crédits de plus en U920 dépendent aussi de la protection du contact. La règle est enseignée, les liaisons de cette scène sont produites en jeu.
+
+**A2 · Raisonnement.** Sur SKBN, geste 25, deux obligations ont chacune les offres 0 et 1, confirmées. [Le calcul de capacité](../../src/gsa/knowledge/common/situated-supply.mjs) cherche `minimumShortage:n` à partir de `domains:sets`. Il trouve `reasoning.constraints.hall`, débite une branche et obtient zéro. [Le consommateur](../../src/gsa/knowledge/common/distribution-conditions.mjs) accepte la compatibilité, ce qui laisse poursuivre la recherche de distribution. La commande émise est 3. Les cinq lectures aux gestes 25, 35, 56, 74 et 95 ont cette même conclusion, toutes revérifiées sur leurs domaines propres. Rien n’en découle sur l’existence d’un chemin. [Les contrôles U917](U917-resultats.md) isolent la justification de la trajectoire et ses retraits. Ces cinq consultations ne démontrent aucun nouveau geste décisif.
+
+**A3 · Choix des capacités.** [La comparaison](../../src/gsa/knowledge/common/comparison.mjs) combine `priority:seq` et `gains:matrix` pour chercher `lexBest:set`. Le [cycle commun](../../src/gsa/knowledge/common/decision-cycle.mjs) utilise le premier des meilleurs indices. Les 6 300 consultations de `reasoning.optimize.lex` comprennent quatre lectures supplémentaires avant décision finale. Le recalcul direct des 6 296 derniers classements retrouve toutes les égalités et toutes les émissions. On compte 5 654 offres uniques, 642 choix multiples, 59 égalités au premier rang. Le choix quitte la première ligne 405 fois, dont 326 avec commande différente. Au premier geste d’AS66, les quatre premières lignes ont 1 au quatrième critère contre 3 pour la cinquième, avec égalité sur les trois premiers. L’indice 4 donne la commande 2 au lieu de 1. L’ordre des critères est fourni. Le contraste remplace le classement localement sans rejouer la suite.
+
+## Filiation fonctionnelle et contre-épreuve
+
+| Fonction | Parenté appuyée par les pièces | Ce qui reste à établir |
+|---|---|---|
+| Affectation injective instantanée | Convergence des modèles finis SIC, du couplage HT et du déficit de K sur domaine borné | Filiation directe de K depuis SIC inconnue. Les garanties diffèrent |
+| Jointure et identité | `team.allocation` consomme deux relations. U920 distingue image et porteur | Retrait de la seule jointure à budget égal |
+| Transformations de profils | [Le module de profils](../../src/gsa/profile-algebra.mjs) traite transformations, écarts et permutations | Une permutation ne justifie pas un changement d’effectif ou de rôle |
+| Conditions, régression et continuation | U916 et U919 séparent possession, durée et indépendance des sources. U921 lie question et reprise | Anticiper la nécessité du couple avant calcul |
+| Analogie, décomposition et mémoire des méthodes | Des rapprochements de contrats sont publiés en E et M | Distinguer suggestion, règle déduite et réemploi durable sans source |
+
+[La comparaison finie](../../scripts/unified/relational/algebra-capacity.mjs) reprend les 512 graphes à trois obligations et trois offres déjà connus en U916. [Chaque ligne](evidence/U923a-laws.json.gz) contient domaines, résultats directs, effort et témoin de pénurie quand il existe. Le calcul fini `modelsOf`, le couplage `match` et la requête de déficit s’accordent sur les **247** graphes satisfaisables en simultané. Les réalisations ne sont pas interchangeables. Une taille maximale ne donne pas tous les modèles, et un déficit seul ne localise pas les victimes d’une affectation.
+
+Si les périodes sont successives, **343** graphes admettent une solution. Avec recouvrement partiel, **298**. Le lecteur de K tenant compte de la durée retrouve l’énumération dans les trois conditions. La ligne 73 est le séparateur minimal dans ce tableau. Chacun réclame l’unique offre 0. Le déficit simultané vaut 2. La réutilisation successive réussit, le recouvrement partiel échoue. Appliquer la pénurie sans sa durée écarterait à tort 96 solutions. Une énumération interrompue après une unité de travail conserve un verdict inconnu.
+
+## Transmission, limites et suite
+
+- **N1**. La procédure spécialisée d’affectation est conservée. Le contrôle des cinq consultations natives reste rétrospectif.
+- **N2**. La montée extrait l’exclusivité pendant la durée requise. La descente distingue affectation simultanée, renouvelable et partiellement chevauchante. Horizontalement les trois réalisations s’accordent sur la faisabilité instantanée. Leur interchangeabilité s’arrête à cette question.
+- **N3**. L’usage transversal d’une ressource pour des preuves ou pour financer une réception est examiné dans [U919](U919-resultats.md) et [U921](U921-resultats.md). Le bénéfice réflexif d’une présélection demeure ouvert. Pas de nouvelle acquisition autonome attestée.
+
+Dans [U921](U921-resultats.md), les quatre totaux 151, 151, 149 et 199 donnent une interaction de +50 sur les réponses. Le cas est exposé. **T0 non relevé** pour le choix anticipé du couple. Aucune restitution de T0 depuis le verdict. La suite devra sceller la demande et les prédictions avant toute projection conjointe, débiter la projection T1 puis recevoir séparément T2. Elle devra publier une abstention et un échec autant qu’un accord.
+
+Aucun geste nouveau, aucun changement d’admission, aucune activation du pilote par défaut ou de H. U447z reste intact, AC en pause, D et confirmations fermés. L’examen rétrospectif U920b reste dans le développement A+B. Les tables finies ne sont pas des crédits de jeu.
+
+## Reproduction avec Node 24
+
+```sh
+node docs/unified/GSA-algebres-controles.mjs
+node scripts/unified/relational/algebra-baseline.mjs
+node scripts/unified/relational/algebra-capacity.mjs
+node --test --test-concurrency=1 tests/unified/algebra-baseline.test.mjs tests/unified/situated-supply.test.mjs tests/unified/multiplicity-growth.test.mjs tests/unified/recovery-growth.test.mjs
+```
+
+Les deux calculateurs vérifient leur résultat contre l’archive sans la remplacer. Les 20 tests passent au premier relevé.
