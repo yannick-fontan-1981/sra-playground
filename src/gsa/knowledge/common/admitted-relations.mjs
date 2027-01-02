@@ -117,7 +117,15 @@ const realize=compileQuestion([
   ['possible-input','transcription','writable-support'],
   ['change-disagreement','possible-input','possible-translation','mobile-pair','opening']
 ]);
-const flags=['oneWayExtent','noResidual','unobstructedRay','unmarkedSeat','fixedUnit',
+import * as transport from './transport-obligations.mjs';
+import {continuity} from './transport-evidence.mjs';
+const deliver=compileQuestion([
+  ['compatible-site','reception','vacant-receiver'],
+  ['mobile-command','directional-control','unassigned-mobile'],
+  ['change-disagreement','compatible-site','mobile-command']
+]);
+const flags=['fallbackProjection','fixedProfiles','inheritedProjection','withholdProjection','reverseProfiles','pureReading','noOtherBoundary','indifferentSeat','solidBoundary','noTransportRevision','noTransportMemory',
+  'noComparisons','oneImpulse','keepArrivals','noReflection','oneWayExtent','noResidual','unobstructedRay','unmarkedSeat','fixedUnit',
   'uncoupledActions','noAim','reverseInscription','noRetry','forgetChanges','literalMotif','loosePlacement','forgetConvention','laterExample','singleParticipant',
   'ignoreBlock','reverseEqual','oneRound','local','physicalAxes','blindToSignals','unboundedReach','commonReach','noLinkedExit','fixedAttribute',
   'reverseTraversal','noFocusPreference','firstPath','ignoreOpportunities','ignoreCoverage','oneContact','singleExposure','noSignLearning','forgetSign','noSilentSign','noRolePrior','ignoreWitnesses','ignoreHazards','onceOnlySequence','reverseSequence',
@@ -127,7 +135,7 @@ const flags=['oneWayExtent','noResidual','unobstructedRay','unmarkedSeat','fixed
   'enumerate','systematic','disable','late','unreserved','ignoreStock','freshInvestigation','noMovement',
   'noRefocus','looseRefocus','observeRefocus','noRevision','noAffinity','invertMotion','unitary','speculative','noFactoring','noCross','noOrder','ignoreOrbit',
   'noTime','uniformTime','noSettlement','nearest','noOcclusion','tickOnRefusal','keepTransient','noFutureReserve','noVariation','noResourceGuide','noCarry','noPriorRole','noPriorDisplacement','noPriorOrder','localOnly','noClock','routeSupply','noFinishBudget','solidEdge','noRangeRepair','separateGeometry','cancelOnDiscovery','eraseView','noSchema','ignoreNewArea'];
-const domain={scripts,patterns,cohorts,serial,supply,streams,networks,allocations,surfaces,categories,relays,incidence,carried,facets,meeting,aperture};
+const domain={transport,scripts,patterns,cohorts,serial,supply,streams,networks,allocations,surfaces,categories,relays,incidence,carried,facets,meeting,aperture};
 export function admission({lessons,controls}){
   if(!controls||Object.keys(controls).some(t=>!flags.includes(t)||controls[t]!==true))
     throw Error('Invalid study controls');
@@ -141,8 +149,10 @@ export function admission({lessons,controls}){
   const dictionary=known.includes('succession')&&!options.noLexicon?streams.createLexicon():null;
   const inherited=known.includes('progression')&&!options.forgetConvention?patterns.convention():null;
   const effects=known.includes('transcription')&&!options.forgetChanges?exchange():null;
+  const impulses=known.includes('reception')&&!options.noTransportMemory?continuity():null;
   const signs=known.includes('reciprocity')&&!options.noSignLearning?createBindings():null;
   function reset(revoked){
+    impulses?.boundary(revoked);
     inherited?.boundary(revoked);
     effects?.boundary(revoked);
     signs?.boundary(revoked);
@@ -199,6 +209,8 @@ export function admission({lessons,controls}){
         current=patterns.perceive(scene,menu,g,inherited,options);
       if(!current&&known.includes('transcription'))
         current=scripts.perceive(scene,menu,g,effects,options);
+      if(!current&&known.includes('reception'))
+        current=transport.perceive(scene,menu,g,impulses);
       if(!current)return {sense:g.stats,stop:'no-grounded-comparison'};
       available.set('registration',current);
       return {sense:g.stats,features:current.features};
@@ -231,7 +243,7 @@ export function admission({lessons,controls}){
     }
     if(!available.has('registration')){current=undefined;return}
     delete current.projection;
-    if(current.mode==='scripts'||current.mode==='patterns'||current.mode==='cohorts'||current.mode==='serial'||current.mode==='supply'||current.mode==='streams'||current.mode==='networks'||current.mode==='allocations'||current.mode==='surfaces')return domain[current.mode].reanchor(current,scene,menu,cost);
+    if(current.mode==='transport'||current.mode==='scripts'||current.mode==='patterns'||current.mode==='cohorts'||current.mode==='serial'||current.mode==='supply'||current.mode==='streams'||current.mode==='networks'||current.mode==='allocations'||current.mode==='surfaces')return domain[current.mode].reanchor(current,scene,menu,cost);
     const stable=meeting.occupancy(current,h,cost,options,allows);
     const shared=share(current,h,cost);
     return {continuing:true,...stable&&{stable},...shared&&{shared}};
@@ -249,7 +261,7 @@ export function admission({lessons,controls}){
     const subject=r.ref;
     const facts=[...x.features,...known];
     const request={relation:'change-disagreement',subject,known:facts,remaining};
-    const consult=x.mode==='scripts'?realize:x.mode==='patterns'?extend:x.mode==='cohorts'?reconcile:x.mode==='serial'?reciprocate:x.mode==='supply'?replenish:x.mode==='streams'?covering:x.mode==='networks'?conform:x.mode==='allocations'?accountForReport:x.mode==='categories'||x.mode==='surfaces'?inferLabel:x.mode==='relays'?propagate:x.mode==='aperture'?recovery:x.mode==='meeting'?synchronization:x.mode==='carried'?passage:x.mode==='facets'?decomposition:answer;
+    const consult=x.mode==='transport'?deliver:x.mode==='scripts'?realize:x.mode==='patterns'?extend:x.mode==='cohorts'?reconcile:x.mode==='serial'?reciprocate:x.mode==='supply'?replenish:x.mode==='streams'?covering:x.mode==='networks'?conform:x.mode==='allocations'?accountForReport:x.mode==='categories'||x.mode==='surfaces'?inferLabel:x.mode==='relays'?propagate:x.mode==='aperture'?recovery:x.mode==='meeting'?synchronization:x.mode==='carried'?passage:x.mode==='facets'?decomposition:answer;
     const proof=consult(request,cost,{join:!options.first,equipped:options.direct,reverse:options.reverse,flat:options.flat},4);
     record.consultation={request,proof};
     if(!proof.permission){record.stop='no-connected-means';return}
@@ -287,7 +299,7 @@ export function admission({lessons,controls}){
     return !options.noSharedTest&&!options.noOther&&x?.mode==='relays'&&
       x.other&&!!state.available.get('response')?.law?.matrix;
   }
-  return {reset,observe,prepare,contribute,pending,offeredTest,settle:(x,c)=>x.mode==='scripts'?effects?.settle(x,c):x.mode==='patterns'?inherited?.settle(x,c):x.mode==='cohorts'?undefined:x.mode==='serial'?signs?.settle(x,c):x.mode==='supply'?undefined:x.mode==='streams'?dictionary?.settle(x,c):x.mode==='networks'||x.mode==='allocations'||x.mode==='categories'?undefined:x.mode==='relays'?matrix?.settle(x,c):experience?.settle(x,c),late:!!options.late,unreserved:!!options.unreserved,
+  return {reset,observe,prepare,contribute,pending,offeredTest,settle:(x,c)=>x.mode==='transport'?impulses?.settle(x,c):x.mode==='scripts'?effects?.settle(x,c):x.mode==='patterns'?inherited?.settle(x,c):x.mode==='cohorts'?undefined:x.mode==='serial'?signs?.settle(x,c):x.mode==='supply'?undefined:x.mode==='streams'?dictionary?.settle(x,c):x.mode==='networks'||x.mode==='allocations'||x.mode==='categories'?undefined:x.mode==='relays'?matrix?.settle(x,c):experience?.settle(x,c),late:!!options.late,unreserved:!!options.unreserved,
     reconsider:(...args)=>reconsider(...args,options),
     project:(x,...args)=>domain[x.mode].anticipate(x,...args),
     check:(x,before,after,t,cost)=>domain[x.mode].reflect(x,before,after,t,cost,options)

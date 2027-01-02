@@ -2,6 +2,20 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  reception:{
+    need:'infer-a-recipient',roles:['vacancy','flanks','backing','approach','arrival'],
+    indices:{clues:['vacant-receiver','unassigned-mobile'],against:'blocked-approach'},
+    choices:['enclose'],
+    prediction:{predict:'admission-at-compatible-rest',rival:'untyped-stop'},
+    exceptions:['inaccessible-opening','unmet-restriction'],parent:'conditional-effect'
+  },
+  cadence:{
+    need:'locate-the-effective-period',roles:['event','substep','independent-change','witness'],
+    indices:{clues:['repeated-update','marked-orientation'],against:'fixed-reference'},
+    choices:['nested'],
+    prediction:{predict:'one-shift-per-impulse',rival:'no-independent-activity'},
+    exceptions:['asynchronous-return','unexpected-phase'],parent:'functional-composition'
+  },
   transcription:{
     need:'recover-a-possible-input',roles:['inscription','support','slots','feedback'],
     indices:{clues:['aligned-scales','shared-boundary'],against:'inconsistent-addresses'},

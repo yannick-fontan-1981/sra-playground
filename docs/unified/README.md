@@ -22028,3 +22028,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U889a · Apprendre à préparer une enquête pour la tâche suivante](U889-protocole.md). C isolé. Réemploi N3 du classifieur de CATL sur les désaccords internes, 24 demandes et 17 conditions. Éprouver séparément acquisition, choix, transmission après redémarrage et deux inversions imprévisibles.
 
 [U889b · Le choix d'une expérience modifie l'apprentissage suivant](U889-resultats.md). N3 V2 en C. À coût identique, quatre gains sur 24 tâches après redémarrage avec le ciblage appris. L'inversion de l'autorisation future produit quatre pertes. Rapprochement de CATL fourni et prédicats reconstruits. Aucune mémoire native.
+
+[U890a · Relier l'occupation visée, les transformations et les rythmes](U890-protocole.md). Deux hypothèses enseignées depuis AS66. Essai de l'index de services dans K, avec contrôle des partenaires imposés, de l'héritage et des retraits. Gel de 40 départs appariés et 26 bras sur quatre cas autorisés.
