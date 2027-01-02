@@ -89,7 +89,7 @@ function targeted({groups}){
   assert.equal(r('opposite').events[0].proof.acquisition.stop,'no-agreement');
   assert.equal(r('reversed').events[0].proof.acquisition.search.stats.law,'prefix');
 }
-function general(summary){
+export function general(summary){
   checkEarlier(summary);
   const {groups}=summary;
   auditExtent(by(groups,'active','THER'));
