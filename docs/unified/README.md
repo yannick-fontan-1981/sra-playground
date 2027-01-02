@@ -21984,3 +21984,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U879b — Bénéfices et interférences sur HOLE, MIND, THER](U879-resultats.md) · [Matrice des dix comparaisons](evidence/U879b-effects.json.gz). Retraits ciblés et révision de L01–L04. Aucun écart aux 200 parcours de U876b. Le classement nuit si le modèle de quantités est incorrect.
 
 - [U880a — Cinq directions et croissance de l’arbre](U880-croissance.md). [Mandat permanent](GSA-croissance-archetypes.md) et deux annexes conformes. Descente prospective dès chaque distillation, avec contrat, disponibilité et effet évalués séparément.
+
+- [U880b — Point zéro et première comparaison](U880-inventaire.md) · [Instantanés](evidence/U880b-inventory.json.gz). Deux versions Git, 302 fichiers par périmètre, 94 classes et 900 formes de catalogue stables. Composition de deux formes sur 23 appels. Aucun écart de performance usuelle.
