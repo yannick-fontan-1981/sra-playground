@@ -279,3 +279,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 [U923a · Algèbres du monde, du raisonnement et du choix](U923-algebres.md). [Mandat et annexes](GSA-algebres-mandat.md). Les 57 objets sont contrôlés. Sur 6 296 décisions archivées, 326 commandes diffèrent de la première offre. Le déficit simultané écarterait 96 possibilités successives sur 512 cas connus. Anticipation du couple non relevée, aucune nouvelle victoire attribuée.
 
 [U922a · Rôle d’une forme et conservation des moyens](U922-protocole.md). K expérimental retrouve un sixième crédit sur SS10 en développement. La révision de l’attribution et la réservation des derniers supports sont contrôlées séparément. Gel A+B et quinze conditions ciblées. Aucun gain indépendant déclaré.
+
+[U923b · Prévisions avant projection](U923-prevision.md). Trois demandes construites en C font distinguer protection nécessaire, durée insuffisante et résultat conditionnel. Les choix et leur coût sont scellés avant vérification. Aucun résultat d’intervention encore.
