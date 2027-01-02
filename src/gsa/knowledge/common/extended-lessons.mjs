@@ -2,6 +2,22 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  embodiment:{
+    need:'account-for-more-visible-marks-than-independent-roles',
+    roles:['role','appearance','affordance','producer'],
+    indices:{clues:['unassigned-control','derived-image'],against:'distinct-changes'},
+    choices:['relation'],
+    prediction:{predict:'an-emitted-image-cannot-act-alone',rival:'every-mark-is-an-individual'},
+    exceptions:['no-source','different-attribute','unstable-correspondence'],parent:'correspondence'
+  },
+  substitution:{
+    need:'free-a-bearer-who-has-another-duty',
+    roles:['service','recipient','bearer','alternative-support'],
+    indices:{clues:['distinct-obligations','temporary-supply'],against:'sufficient-free-bearers'},
+    choices:['resource'],
+    prediction:{predict:'an-alternate-support-can-preserve-access',rival:'a-dedicated-member-is-always-needed'},
+    exceptions:['exclusive-control','negative-requirement','dependent-switches'],parent:'conditional-permanence'
+  },
   discharge:{
     need:'decide-which-obligations-are-still-at-risk',
     roles:['service','beneficiary','current-bearer','substitute'],

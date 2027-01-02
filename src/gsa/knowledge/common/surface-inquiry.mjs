@@ -92,6 +92,10 @@ export function withEvidence({surface={},...settings}={},additional){
         if(controls.compound)compound(x,menu,cost,controls);
         if(controls.membership)resemblance(x,menu,cost,controls);
         surfaces?.apply(x,cost);
+        // Corrections of apparent membership precede all witnesses
+        // derived from the corrected roster and its possible contacts.
+        if(settings.registration?.membership)
+          x.distinction=settings.registration.membership(x,menu,cost);
         mark(x);
         assess(x,cost);
         memory?.before(x,cost);

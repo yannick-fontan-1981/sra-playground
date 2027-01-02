@@ -72,6 +72,7 @@ function inspect(x,before,after,{ticket,view},cost,beforeFit,beforeCompare){
   if(!cost.assess(0,g.count+ticket.projections.length))return {status:'unmeasured',stop:'measurement-budget'};
   const reply=m.read(after,ticket.op<0?before.rows:undefined);
   if(!reply)return {status:'unmeasured',stop:'unreadable-participants'};
+  const aligned=x.align?.(g,m.state,reply,cost);
   const obscured=beforeCompare?.(x,reply,view,cost);
   const actual=reply.state;
   const same=view.ways.find(t=>identify(t.state)===identify(actual));
@@ -83,7 +84,7 @@ function inspect(x,before,after,{ticket,view},cost,beforeFit,beforeCompare){
   const supported=same?.trade&&cost.assess(0,5*g.count)?accountFor(g,actual):undefined;
   x.report=describe(m);
   const stop=!x.report?'lost-role':undefined;
-  return {actual,...obscured&&{obscured},...overlay&&{overlay},status:same?'confirmed':'contradicted',prior:result.prior,left:result.left,
+  return {actual,...aligned&&{aligned},...obscured&&{obscured},...overlay&&{overlay},status:same?'confirmed':'contradicted',prior:result.prior,left:result.left,
     ...law&&{revision:law},...stop&&{stop},...supported&&{balance:supported.balance}};
 }
 export const surfaceMeasures=Object.freeze({measure,forecast,inspect});

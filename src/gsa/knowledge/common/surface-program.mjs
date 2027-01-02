@@ -83,6 +83,11 @@ function activate(g,x,need,items,ctx,settings,stats){
   }
   if(part.stats.cut)stats.influenceCut=part.stats.cut;
   if(!due.length)return;
+  const deferred=settings.obligations?.(g,x,need,ctx,part,'simultaneous');
+  if(deferred){
+    stats.deferredActivation=deferred;
+    return;
+  }
   const plates=[...new Set(due.flatMap(c=>c.plates))];
   const sites=[...new Set(due.flatMap(c=>c.gates))];
   if(!part.open())return;

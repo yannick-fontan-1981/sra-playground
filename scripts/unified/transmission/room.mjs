@@ -27,7 +27,13 @@ export function checkSource(path,src){
 export const extendedGraph='774dee0fb289abaed112962687af6bf411d29eac4d341c91333c7994aa5e230c';
 export const pricedGraph='804177cf3cf82498a55b135a3ce4987155a59119bfb1539c6dd90144f7a4e567';
 export const continuedGraph='0d7fec9e971b60b583d6850f4c6fb5f164b3a2d070031e7fdbab9a6d7b98084c';
-export function verifyPricing(receipt){
+export const reanchoredGraph='926fc77e7a923109c8d0750cd3ef91086da64fa59fc8e56977cf755aac1b6b0d';
+export function verifyPricing(recent){
+  assert.equal(hash(JSON.stringify(recent)),reanchoredGraph);
+  const receipt={...recent,
+    'gsa/knowledge/common/surface-inquiry.mjs':{hash:'0175b9b68cdbbe9eb2b074c98031e4564dff83b6815e9799e1b185486afd99df'},
+    'gsa/knowledge/common/surface-program.mjs':{hash:'76459b1d2ca864547712b3e62f4a1dafc260b9220534afa10244d379396982d1'},
+    'gsa/knowledge/common/reachable.mjs':{hash:'f1a23c6aaba8416cedd7f05dda8ae66bffa81facf38136eea151fadff529d10f'}};
   // The extra connection is inside the existing continuation's budget.
   // Match the complete receipts of both earlier graphs as well.
   assert.equal(hash(JSON.stringify(receipt)),continuedGraph);
@@ -39,7 +45,7 @@ export function verifyPricing(receipt){
     'gsa/knowledge/common/surface-search.mjs':{hash:'5f95cd535b8be42755786acbb8ee3e13eba4f9439d9282b23fcfcaf10728a93c'}};
   assert.equal(hash(JSON.stringify(former)),extendedGraph);
 }
-const extra=['occluded-properties','deferred-access','revocable-access','duration-of-need','conditional-effort','access-services','attainment-services','obligation-value','lesson-contract','admitted-relations','relative-fields','signed-constraints','reflected-influence',
+const extra=['substitution-services','auxiliary-bearers','apparent-membership','occluded-properties','deferred-access','revocable-access','duration-of-need','conditional-effort','access-services','attainment-services','obligation-value','lesson-contract','admitted-relations','relative-fields','signed-constraints','reflected-influence',
   'scaled-observations','finite-symmetries','transfer-successors','successor-services','discrete-stock','anchor-through-contact','contact-passages','successive-effects','successive-references','inspect-horizon','prospective-visits','episodic-stock','conditional-traversal','carried-discrepancy','reconsider-motion',
   'extended-lessons','separable-attributes','secondary-travel','symbol-neighbors',
   'temporal-discrepancy','temporal-path','temporal-means','recurring-site','carry-affordance','aperture','recover-view','situated-travel',
