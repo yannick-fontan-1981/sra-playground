@@ -13,7 +13,7 @@ import {reportCost} from '../reconstruct.mjs';
 const known=registry.map(v=>v.code).sort();
 assert.equal(known.length,40);
 const names=['initial','properties','timing','visibility','relays','classes',
-  'relations','resources','extent','sequence','supply','series','cohorts'];
+  'relations','resources','extent','sequence','supply','series','cohorts','patterns'];
 const directory='docs/unified/evidence/';
 const full=label=>read(directory+label+'.json.gz');
 const unique=a=>[...new Set(a)].sort();

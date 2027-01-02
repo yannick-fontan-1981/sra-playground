@@ -67,3 +67,5 @@ L’affectation et la conservation sont ouvertes simultanément. Les deux pistes
 [U885b · Inventer un relais qui sépare les prévisions](U885-resultats.md). C isolé, 10 essais choisis avant les cibles. En processus neuf les six désaccords anciens sont levés, 325/348 puis 36/36 extensions. Sur 42 changements, 27 exigent une information et 15 révèlent une abstention excessive. Aucun transfert natif revendiqué.
 
 [U886a · Extraire une progression sur des supports ordonnés](U886-protocole.md). Après DAME, examen de CONN. Séparer la reconnaissance d'un motif, son prolongement, le rôle des réponses et le signal transmis à l'arbitrage. Deux hypothèses enseignées, 40 départs appariés prévus, aucune promotion.
+
+[U886b · Reprendre une convention à une autre échelle](U886-resultats.md). CONN 6/6 en 43 gestes. K instruit 27/40, 189/270 en 4 883 gestes et 39 parcours inchangés depuis U884d. Réciprocité apportée par STCK, liaison fournie. [Fiche N1 à N3](distillation/CONN.md), L19 à L22 et treize ruptures. Aucun résultat de jury.

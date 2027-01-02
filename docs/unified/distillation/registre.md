@@ -149,6 +149,8 @@ Chaque distillation ouvre désormais trois verdicts selon le [mandat permanent](
 
 | [DAME](DAME.md) · [U884](../U884-resultats.md) | K instruit 6/6 en 59 gestes | Relier registre, population et passage en séparant site demandé et arrivée | Deux effets de STCK utilisés après réaffectation des rôles. Généralisation guidée, pas de transfert indépendant du nouveau registre | Découvrir quelle prémisse vérifier avant une énumération. Ordre fourni dans U884c, acquisition autonome à éprouver |
 
+| [CONN](CONN.md) · [U886](../U886-resultats.md) | K instruit 6/6 en 43 gestes | Reconstruire les suites à prolonger, les appuis et les compléments concurrents | Réciprocité de STCK employée pour les prévisions. Après le premier crédit, reprise de la convention malgré le changement de taille. Aucun transfert natif indépendant | La présentation d’une suite à l’arbitre est décisive. Sa découverte autonome comme méthode de raisonnement reste ouverte |
+
 ### Autres résultats par version
 
 | Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |
