@@ -88,3 +88,5 @@ Les deux calculateurs vérifient leur résultat contre l’archive sans la rempl
 [U923d · Réception et contrôle de l’ordre](U923-prevision.md). Deux réalisations indistinguables au départ produisent le même premier choix. Le témoin reçu autorise la conclusion, son absence entraîne l’arrêt. Trois préfixes construits, quatre déroulements, aucun gain natif.
 
 [U924b · Réserver le calcul quand chaque moyen compte](U924-resultats.md). K instruit expérimental sur A+B atteint 35/40 et 249/270 en 6 319 gestes. SS05 et SS18 rétablis après U922. Par rapport à U920 seul SS10 change et gagne un niveau. Aucun nouveau jeu entier ni gain indépendant.
+
+[U925a · Anticiper la complémentarité avant de projeter](U925-protocole.md). Protocole prospectif en C, dix familles, tirage lié à cette révision. Comparaison à coût de présélection égal. Les six contrôles préparatoires utilisent U923 seulement.
