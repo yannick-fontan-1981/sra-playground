@@ -2,6 +2,20 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  reciprocity:{
+    need:'predict-a-shared-procedure',roles:['inscription','bearer','peer','activation'],
+    indices:{clues:['other-series','common-vocabulary'],against:'disjoint-alphabets'},
+    choices:['common','passive'],
+    prediction:{predict:'persistent-repetition-with-replies',rival:'change-of-initiator-alone'},
+    exceptions:['unexplained-response','inconsistent-order'],parent:'functional-composition'
+  },
+  contact:{
+    need:'account-for-neighbour-effects',roles:['sender','range','receiver','resource','site'],
+    indices:{clues:['signed-changes','separate-repetitions'],against:'unbounded-range'},
+    choices:['erode','displace'],
+    prediction:{predict:'loss-of-capacity-or-shift',rival:'preserved-content-and-position'},
+    exceptions:['inconsistent-contact','blocked-recipient'],parent:'conditional-effect'
+  },
   faceting:{
     need:'identify-effective-subsets',roles:['intervention','part','reading','recipient'],
     indices:{clues:['parallel-scopes','shared-vocabulary'],against:'incomparable-alphabets'},

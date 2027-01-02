@@ -45,3 +45,5 @@ L’affectation et la conservation sont ouvertes simultanément. Les deux pistes
 - [U881b — Applications de calcul et limites de la spécialisation](U881-resultats.md). Les 24 contrats d’affectation se répartissent en 22 classes sur le domaine, les 28 de conservation en 16. Contrôle de tous les plans et des 42 860 indécisions. Calculs de laboratoire, sans avantage natif attribué.
 
 - [U881c — Réouverture des anciennes équivalences](U881-frontieres.md). La répétition pure et le quatrième porteur séparent huit paires auparavant confondues. Les deux calculs sont inchangés. Les anciennes preuves restent distinctes de celles de l’extension.
+
+[U882a · Suites et réponses réciproques](U882-protocole.md). Première mise au point HK sur STCK. K reconstruit un réseau et les suites qu’il peut modifier. Le cours ne fournit aucune affectation particulière ni aucun plan. Gel pour cinq bras sur A+B et 25 contrastes sur quatre ouvertures. Pilotage expérimental séparé.
