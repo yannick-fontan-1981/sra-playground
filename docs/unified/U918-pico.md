@@ -1,0 +1,39 @@
+# U918 · De PicoKosmos au raisonnement de GSA
+
+[Mandat P0–P8](GSA-Pico-redistillation.md) · [Enseignements HT](transport/README.md) · [Registre des fiches](distillation/registre.md) · [Fiche SKBN](distillation/SKBN.md) · [Résultats U917](U917-resultats.md) · [Circonstances](U915-circonstances.md) · [Fécondité](U878-fecondite.md) · [Croissance](U880-croissance.md)
+
+## U918a · État initial reproductible
+
+Les trois originaux ont été lus, comparés aux copies octet par octet par empreinte, puis contrôlés en objets Git. Les hypothèses du tableau sont fournies par le mandat. NR marque une question ouverte. Les colonnes de départ et les preuves HT restent immuables.
+
+| Pièce | Octets | SHA256 | Objet Git |
+|---|---:|---|---|
+| [GSA-Pico-redistillation.md](GSA-Pico-redistillation.md) | 31264 | `719c6121af9838debf4e224df9eb2393c84b480633125ced4679264a5b3b70a4` | `bc5fe3ec80eb21ff89c8ce597e2dc311084bd72d` |
+| [GSA-Pico-controles.mjs](GSA-Pico-controles.mjs) | 3104 | `a982ed7c184d1ec2435522c29a7a21483c3f2e0e50e4a28854d6b2c8334317b4` | `28b2c565d963bda88be1fea0f204c80023dd318a` |
+| [GSA-Pico-matrice.csv](GSA-Pico-matrice.csv) | 12886 | `1c0b6a5c8ce272d1d06ffd80b1f270349f327fae4d5897df868e995c19724480` | `2843aa551a76941e78310e0e41de2179794a3191` |
+
+L'[inventaire](evidence/U918a-inventory.json.gz) recalcule les origines de chaque ligne de la matrice à partir du journal et du code. Les 32 identités, 32 contrats, 32 listes de modules, 32 listes de contrôles et 32 signatures de provenance concordent avec les pièces HT. Les 12 premières identités couvrent exactement une fois chacun des 7 746 gestes de FA2. Les 20 autres portent sur le programme. Elles n'héritent d'aucun geste par présomption. Les 7 269 commandes historiques du portefeuille restent un autre parcours.
+
+### Ce qui est retrouvé
+
+- **Source.** 103 modules TypeScript de transport, dont 96 explicitement rattachés aux contrats et sept de soutien. Les 48 fichiers de test cités ont la même empreinte historique. La vérification d'une empreinte ne vaut pas nouvelle exécution d'un test. L'index relève les déclarations de premier niveau et les références locales pour aider l'examen des chemins d'appel. Ce relevé statique laisse les appels réels à prouver.
+- **Expériences.** 23 238 alternatives dans le journal, 15 082 annulations de rétablissement. Deux des 1 608 pénuries vérifiées par HT sont strictement collectives. Pour 473 baisses du nombre d'occupations, le compte revient plus tôt que la place dans 262 cas, plus tard dans 117 et au même instant dans 94. Les délais maximaux consignés sont respectivement 559 et 359 gestes. Cette distinction concerne un parcours unique.
+- **Élargissement.** Le journal HT contient 32 × 14 contrôles documentés. 394 transformations sont applicables et 311 distinguent une conséquence de principe selon son protocole. Les signatures et les exceptions restent attachées à chaque ligne. Aucun score d'acquisition de K n'en découle.
+- **Chaîne de lecture.** L'inventaire sépare les deux services partagés de HT, leurs dix consommateurs repérés et neuf fichiers de K à auditer. Le manifeste isolé U917a de 389 fichiers n'embarque ni le dossier transport, ni les services de réservation ou de vérification de HT, ni ces dix consommateurs directs. Identifier la même nécessité mathématique ne suffit pas pour déterminer sa filiation.
+- **Limite de départ.** La décision de changement de rôle sur SKBN a un retrait probant. La vérification préalable de capacité y ajoute une preuve et un coût. Son retrait maintient les commandes victorieuses. Le fait que cette preuve soit utile à une autre décision devra avoir son propre témoin.
+
+### Programme lié aux travaux en cours
+
+P1 et P2 confrontent l'histoire du code et la portée des calculs de K. P3-A commence par la pénurie après réservation et l'obstruction malgré une affectation possible. Le cas de transport est relié à un besoin hors famille. P3-B dissocie la place, le compte et le service. P3-C et P3-D concernent la jonction et la sortie après composition. En parallèle, P4-A contrôle l'indépendance des origines et P4-B doit réserver une continuation, y compris le coût de réception, avec [S7](GSA-circonstances-deliberation.md). P4-C à P4-E éprouvent l'expiration, l'ordre et la rétention des raisonnements. P5 à P8 maintiennent [N1 à N3](GSA-trois-niveaux-enrichissement-intellectuel.md), [G](U834-generation.md), [M](U836-affinites.md), [R](U838-coherences.md), [E](U861-relations.md), [HK](U850-distillation.md) et [l'apprentissage](U860-apprentissage.md). Les enseignements et les témoins négatifs partagent la même identité de principe.
+
+### Reproduction hors décision
+
+~~~sh
+node scripts/unified/relational/pico-origin.mjs
+node --test tests/unified/pico-origin.test.mjs
+node docs/unified/GSA-Pico-controles.mjs
+~~~
+
+La troisième commande exécute la seule annexe de conception. Sur 512 graphes, 247 sont réalisables simultanément, 343 successivement, avec 96 conflits collectifs. 360 liens sur 1 368 empêchent la réservation. Sur 2 304 couples à une liaison masquée, 513 restent ouverts. Sur 144 politiques, 54 satisfont la garantie et 30 perdent le témoin malgré un compte suffisant. Ces nombres ne mesurent aucune capacité de GSA.
+
+Le matériel source de cette photographie correspond à U917a `58f3e0163813f9af7a101b31284c94dda3c98b34` et au gel HT07 `4c58ab4f956d02a8a93cdcd616ce78f1def8b327`. Le lecteur n'a accès à aucune de ces archives. Aucun nouveau jeu, version ou niveau ouvert. Les seuls résultats natifs ici sont les preuves antérieures, dont [U917b](U917-resultats.md) en développement. D, confirmations, pilote, H, U447z et site inchangés.

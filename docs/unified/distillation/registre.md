@@ -127,6 +127,8 @@ Pour chaque service, [suivre les cinq directions de filiation et leur évolution
 
 Pour chaque apport, [relier la circonstance, la prévision, la première décision et la preuve du repli](../U915-circonstances.md). Distinguer la récupération improvisée d’une suite vérifiée avant l’essai. [Mandat permanent S1 à S8](../GSA-circonstances-deliberation.md).
 
+Examiner dans les deux sens la [filiation avec les principes de PicoKosmos](../U918-pico.md). Pour chaque nouvelle fiche, décrire une analogie utile, un refus motivé ou une lacune. La présence dans le code, la démonstration de provenance et la contribution causale reçoivent des verdicts séparés.
+
 Chaque distillation ouvre désormais trois verdicts selon le [mandat permanent](../GSA-trois-niveaux-enrichissement-intellectuel.md) et la [fiche commune](../GSA-fiche-trois-niveaux.md). N1 concerne la spécialité, N2 la généralisation et le retour, N3 les opérations intellectuelles de GSA. Chacun conserve son propre degré de preuve V0 à V4. Les dossiers antérieurs restent à examiner lorsque leur état est inconnu. [Première fiche et limites](CATL.md).
 
 | Fiche | Crédits dans K | Spécialité → parent | Parent → spécialité | Persistance |
