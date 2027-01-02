@@ -22228,3 +22228,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U934a · Porteur engagé et détour](U934-protocole.md). Dix bras en C, conditions et prévisions fixées avant tirage. Séparer pénurie, position, occupation et possibilité de substitution. Le témoin de mise au point reste hors résultat.
 
 [U935a · Stabilité de F sur A+B](U935-protocole.md). Reproduire le relais proof avec 40 départs depuis zéro. La proposition de coût reste à instruire. Le panel et les confirmations restent fermés.
+
+[U932b · Revue des vingt mandats et des cinq ruptures](U932-suivi.md). DICO conserve deux niveaux. Prochain diagnostic HK sur la mobilité avec PC6 et PC7. Deux essais séparés U934 en C et U935 sur les 40 départs. Aucune campagne sur 138.
