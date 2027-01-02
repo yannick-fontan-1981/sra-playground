@@ -25,6 +25,13 @@ export function closure(worker,names){
       s=s.split('\n').slice(39,51).join('\n')+'\n';
       assert(s.startsWith('export function immutable(')&&s.includes('export function canonical('));
     }
+    // Only the pure operation on coordinate vectors crosses into C.
+    // No knowledge of motion, game trajectory, or empirical map enters.
+    if(n==='transfer-successors'){
+      assert.equal(hash(s),'a71910181c83b0d66af6950c7834cf796c13eb6b50b908d7c15c66490c9e88b3');
+      s=s.split('\n').slice(87,92).join('\n')+'\n';
+      assert(s.startsWith('export function conjugate(')&&!s.includes('import'));
+    }
     checkSource(path,s);files.set(path,s);
   }
   for(const [path,s]of files)for(const [,id] of s.matchAll(/^(?:import|export)[^;]*?\bfrom\s*['"]([^'"]+)['"]/gm)){
