@@ -22258,3 +22258,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U941b · Trois conservations utiles, six substitutions en échec](U941-resultats.md). Après les retraits U939, protéger une seule famille parmi les huit rétablit les gestes et reçus historiques de chacun des trois témoins annoncés. Sélection fournie par l’examinateur.
 
 [U940b · Évitement](U940-resultats.md) et [U943a · Nouvelle voie après dépôt](U943-protocole.md). Les neuf succès avec consommation possible et détour visible ne rencontrent pas le démenti. Le nouveau test en C sépare les quatre lois après une même observation.
+
+[U942b · Loi apprise en chemin](U942-resultats.md) et [U944a · retrait par fonction](U944-protocole.md). La seconde reprise de SS08 change le crédit. Le bon parcours sur SS18 dépend de l’emploi des lois de mouvement. Ce que l’échange explique à lui seul reste à tester.
