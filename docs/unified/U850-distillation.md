@@ -345,3 +345,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 [U926b · Cession à solde partagé](U926-protocole.md). Comparaison A+B de H au gel historique, H instrumenté, K0, K+ et sa relance froide, puis trois règles de cession. Les 40 empreintes du cours historique et les 270 plafonds proviennent des reçus ouverts. Les premières pertes de développement imposent de contrôler l'effet du moment de la reprise. Droits inchangés.
 
 [U927a · Prévoir l'association de services auparavant utiles isolément](U927-protocole.md). Les deux membres doivent avoir effectivement suffi isolément, et la paire être absente des 45 signatures disponibles auparavant en U923 et U925. Dix familles et des contrôles de retrait à dépense égale, gel avant tirage en C. Aucun changement de K natif.
+
+[U927b · Avant projection](U927-engagements.md). Les 320 premières paires libres ont des membres déjà efficaces séparément et aucune des 45 signatures de paires précédentes. 180 annonces de complémentarité stricte, 40 ordres ouverts. Ce sont les pronostics du laboratoire C.
