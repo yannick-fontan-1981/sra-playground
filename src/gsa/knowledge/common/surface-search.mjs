@@ -70,8 +70,13 @@ function unfold(node){
 export function search(g,x,need,ctx,ledger,settings){
   if(!ledger.open())return;
   const live=need.match?.live??x.laws;
-  const h=ranker(g,x,need,ctx,ledger,settings);
-  if(!h)return;
+  const base=ranker(g,x,need,ctx,ledger,settings);
+  if(!base)return;
+  // Only an assessment of already simulated states. The ordinary
+  // transition, completion and whole-route checks stay compulsory.
+  const adjust=settings.obligations?.(g,x,need,ctx,ledger);
+  if(ledger.stats.cut)return;
+  const h=adjust?z=>adjust(z,base(z)):base;
   const found=explore(g,x,live,ctx,ledger,settings,h,s=>reaches(s,need.sites));
   return found?.legs;
 }

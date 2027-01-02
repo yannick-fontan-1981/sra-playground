@@ -24,8 +24,18 @@ export function checkSource(path,src){
   if(path==='src/logos-engine/canonical.ts')src=src.replace('globalThis.crypto.subtle.digest','digest');
   assert(!/(?:\bprocess\b|\bglobalThis\b|\b(?:fetch|eval|require|import|Function)\s*\(|import\.meta|\b(?:WebSocket|XMLHttpRequest|Deno|Bun)\b|['"\x60]node:)/.test(src),path);
 }
-const extendedGraph='774dee0fb289abaed112962687af6bf411d29eac4d341c91333c7994aa5e230c';
-const extra=['lesson-contract','admitted-relations','relative-fields','signed-constraints','reflected-influence',
+export const extendedGraph='774dee0fb289abaed112962687af6bf411d29eac4d341c91333c7994aa5e230c';
+export const pricedGraph='804177cf3cf82498a55b135a3ce4987155a59119bfb1539c6dd90144f7a4e567';
+export function verifyPricing(receipt){
+  // Two seams only, between a proposed price and the historical search.
+  // Check against the exact prior graph as well as the new one.
+  assert.equal(hash(JSON.stringify(receipt)),pricedGraph);
+  const former={...receipt,
+    'gsa/knowledge/common/surface-inquiry.mjs':{hash:'fd0214cc083e32dd1580a5ccb74abaf81bbcbe81f782ffa0f46c38286be4108a'},
+    'gsa/knowledge/common/surface-search.mjs':{hash:'5f95cd535b8be42755786acbb8ee3e13eba4f9439d9282b23fcfcaf10728a93c'}};
+  assert.equal(hash(JSON.stringify(former)),extendedGraph);
+}
+const extra=['attainment-services','obligation-value','lesson-contract','admitted-relations','relative-fields','signed-constraints','reflected-influence',
   'scaled-observations','finite-symmetries','transfer-successors','successor-services','discrete-stock','anchor-through-contact','contact-passages','successive-effects','successive-references','inspect-horizon','prospective-visits','episodic-stock','conditional-traversal','carried-discrepancy','reconsider-motion',
   'extended-lessons','separable-attributes','secondary-travel','symbol-neighbors',
   'temporal-discrepancy','temporal-path','temporal-means','recurring-site','carry-affordance','aperture','recover-view','situated-travel',
@@ -47,7 +57,7 @@ const extra=['lesson-contract','admitted-relations','relative-fields','signed-co
 export async function sources(extended=false){
   const {receipt}=await detached('term-inquiry');
   const graph=hash(JSON.stringify(receipt));
-  assert.equal(graph,extendedGraph);
+  verifyPricing(receipt);
   const files=new Map([[entry,read(entry)],[channel,read(channel)]]);
   for(const [path,part] of Object.entries(receipt)){
     const full='src/'+path;

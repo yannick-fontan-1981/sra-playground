@@ -60,7 +60,10 @@ export function withEvidence({surface={},...settings}={},additional){
     throw Error('Unknown mobility control');
   if(surface.methods&&surface.prepareInput)throw Error('Choose a single composition source');
   if(surface.disabled)return combine(settings,undefined,additional);
-  const controls=Object.freeze({...surface,direct:!!settings.direct});
+  // Optional constructor of a price for unresolved obligations. No
+  // preference, control, selected destination or route crosses this seam.
+  const controls=Object.freeze({...surface,direct:!!settings.direct,
+    ...settings.registration?.obligations&&{obligations:settings.registration.obligations}});
   const experience=controls.learnOrder?induction(controls):undefined;
   const memory=controls.retain?capabilities(controls):undefined;
   function assess(x,cost){

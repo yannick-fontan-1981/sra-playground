@@ -2,6 +2,13 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  attainment:{
+    need:'complete-dependent-requirements',roles:['bearer','requirement','interfering-step','witness'],
+    indices:{clues:['joint-closure','coupled-displacements'],against:'temporary-test'},
+    choices:['restorable'],
+    prediction:{predict:'conserving-a-satisfied-part-can-open-the-rest',rival:'restoration-requires-a-detour'},
+    exceptions:['obstructing-beneficiary','false-coverage','lost-continuation'],parent:'conditional-effect'
+  },
   alteration:{
     need:'resolve-a-discrepancy-outside-known-symmetries',roles:['attribute','cause','operator','preserved-part'],
     indices:{clues:['indirect-comparison','possible-reentry'],against:'unrelated-change'},
