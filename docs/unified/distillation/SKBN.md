@@ -36,3 +36,7 @@ Dans le retrait qui conserve le calcul et enlève le droit de proposer, la même
 ## N3 · Réutiliser une démarche après une modification du support
 
 Hypothèse ouverte. Si une représentation change, retrouver les fonctions encore prises en charge, réattribuer les preuves par leur origine et vérifier la première opération dont dépend la suite. Dans le mouvement, le retrait simultané de la conservation et du contrôle de la suite épuise les huit recherches du niveau 2 avant la décision 31. Ce contrôle montre la valeur de disposer d'une suite réutilisable. Il ne sépare pas encore son réemploi aveugle de sa revalidation. Pour l'usage intellectuel, comparer l'égalité du nombre de raisons, l'égalité de la conclusion, la continuité des prémisses et la conservation d'une solution de repli vérifiable.
+
+## Filiation Pico
+
+[U918b et matrice](../U918-resultats.md). Le retrait de l'autorité expose après décision l'image inverse du défaut de réservation de Pico. Dans l'un, deux destinations exigent le même porteur. Dans l'autre, deux porteurs exigent la même destination. Conditions comparables, filiation de l'implémentation K non établie. La perte de service peut précéder la perte de crédit et mérite une vérification avant engagement.

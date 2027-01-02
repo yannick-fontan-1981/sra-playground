@@ -261,3 +261,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 [U917b · Réaffectation après contact](U917-resultats.md) et [fiche SKBN](distillation/SKBN.md). K isolé 35/40, 246/270, 6 167 gestes. Une fin et cinq niveaux supplémentaires sur l'ouverture de développement. 39 autres parcours identiques. Résultats reproduits après redémarrage, 375 parcours contrôlés. Le geste 27 du retrait ferme la continuation. L652–L784, [tableau de fécondité](evidence/U917b-growth.json.gz).
 
 [U918a · Redistillation PicoKosmos](U918-pico.md) · [Mandat P0–P8](GSA-Pico-redistillation.md) · [Matrice immuable](GSA-Pico-matrice.csv) · [Annexe de l'examinateur](GSA-Pico-controles.mjs). 32 contrats rapprochés du code et du journal HT, 103 modules et 7 746 décisions FA2. N2 et N3 à éprouver dans les deux sens. Une analogie avec K n'établit pas sa provenance.
+
+[U918b · Pénurie, continuation et réception](U918-resultats.md). [Matrice versionnée](evidence/U918b-matrix.json.gz) distincte des 32 hypothèses d'origine. Quatre résidus vérifiés, un contrôle de remplacement et cinq diagnostics inverses sur K. Cinq lignes N2 documentées, effet réflexif encore ouvert.
