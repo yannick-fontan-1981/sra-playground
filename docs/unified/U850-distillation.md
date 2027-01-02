@@ -323,3 +323,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 [U922b · Bilan de la réservation](U922-resultats.md). A+B descend de 35 jeux et 248 crédits à 33 et 245. SS10 gagne son sixième niveau. SS05 et SS18 en perdent deux chacun par consommation de budget et éviction d’une évaluation. Les 405 parcours sont vérifiés. U920 conservé comme repère.
 
 [U924a · Régler la dépense et conserver les autres évaluations](U924-protocole.md). Deux hypothèses fournies face aux pertes U922. Le prototype rétablit SS05 et SS18 et conserve le sixième crédit de SS10. Contrôle par rapport à U922 et au repère U920, avec retraits séparés.
+
+[U923c · Projection avant réception](U923-prevision.md). Le lecteur isolé paie deux développements quand la protection est garantie et quatre pour la lecture incertaine. Il laisse le second geste conditionnel à la présence du témoin et conserve le refus du cas court.

@@ -32,3 +32,19 @@ Cas construits et exposés en C. L’analogie avec la réservation de ressource 
 node scripts/unified/relational/anticipation-initial.mjs
 node --test tests/unified/anticipate-services.test.mjs
 ~~~
+
+## U923c · Après simulation, avant intervention
+
+[Scellement T1](evidence/U923c-projection.json.gz) le 2 janvier 2027 à 17 h 28 min 54,056 s UTC, empreinte `241cd4ac588a03e6d438f70aec438a0e29d7333317a887e1296a2a48eed01de3`. Le [processus de projection](../../scripts/unified/relational/projection-seat.mjs) reçoit l’ordre proposé, les contrats et le solde réel du scellement T0. Il ne reçoit pas les réponses. Son empreinte est `c6789c1889dbb8b21d1e491a9d6fde668951267a5b85a9c83de5fcf87b1aa6a9`.
+
+| Cas | Position T1 | Développements | Arêtes T1 | Branches T0 + T1 | Réserve de contrôle en arêtes |
+|---|---|---:|---:|---:|---:|
+| Durée suffisante | Les deux étapes sont couvertes | 2 | 50 | 16 | 8 |
+| Expiration anticipée | Aucune opération à projeter après le refus | 0 | 3 | 12 | 0 |
+| Réception incertaine | Émettre la première demande, autoriser la suite seulement sous confirmation | 4 | 94 | 19 | 10 |
+
+Le calcul vers l’avant vérifie l’état après perte de chaque ressource, pendant l’attente et à la remise du résultat. Les coûts sont débités du même compte. La réserve couvre la branche la plus chère et sa lecture. L’issue négative du dernier cas autorise un arrêt sans destruction de la source initiale. Aucune branche de sauvetage gagnante n’y est démontrée. L’examinateur doit encore contrôler le premier retour et les autres ordres. Une abstention laisse ouverte la possibilité que le présélecteur se soit trompé.
+
+~~~sh
+node scripts/unified/relational/projection-initial.mjs
+~~~
