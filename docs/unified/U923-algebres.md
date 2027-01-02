@@ -132,3 +132,5 @@ Les deux calculateurs vérifient leur résultat contre l’archive sans la rempl
 [U930b · Surplus, maintien et effet contraire](U930-resultats.md). 600 épisodes et 11 478 gestes en C. K+ 40/48, vingt gestes de plus que son retrait à réussite égale. Supprimer le report donne 42/48, deux gains sur une seule famille. Zéro succès sur les douze jumeaux à loi contraire. Révision à éprouver. Aucun changement natif.
 
 [U933a · DICO et réouverture d’une observation](U933-protocole.md). Le H historique et quatre contrôles K rejoués. Nouvelle distinction prospective entre absence de mesure et renversement d’indices persistants. Dix-neuf départs de développement prévus, sans perception supplémentaire.
+
+[U933d · DICO, retour d’un signal après une interruption](U933-resultats.md). Deux niveaux sur six en ordre courant, un au lieu de zéro en ordre inversé. L’essai systématique suffit aussi. Trois autres départs inchangés sans sollicitation. Réduction de l’incertitude et transfert réflexif encore ouverts.

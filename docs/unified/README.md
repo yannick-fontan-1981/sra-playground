@@ -22222,3 +22222,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U933a · DICO et réouverture d’une observation](U933-protocole.md). Le H historique et quatre contrôles K rejoués. Nouvelle distinction prospective entre absence de mesure et renversement d’indices persistants. Dix-neuf départs de développement prévus, sans perception supplémentaire.
 
 [U933b · Isolation des parties](U933-protocole.md). Aucun reçu retenu de la première tentative. Deux processus d’examen séparés pour le pont Python, lecteur et plan inchangés.
+
+[U933d · DICO, retour d’un signal après une interruption](U933-resultats.md). Deux niveaux sur six en ordre courant, un au lieu de zéro en ordre inversé. L’essai systématique suffit aussi. Trois autres départs inchangés sans sollicitation. Réduction de l’incertitude et transfert réflexif encore ouverts.

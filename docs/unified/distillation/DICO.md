@@ -55,3 +55,7 @@ N3 V2 sur les régimes stables. Le risque de perdre une distinction avant la lec
 ### [U894b · Contrôler sa lecture](../U894-resultats.md)
 
 L’hypothèse de perte de distinction entre opérations conduit à choisir un second test selon la convention apprise, N3 V2 en C. La lecture transitoire du jeu demeure non résolue.
+
+### [U933d · Réouverture conditionnelle](../U933-resultats.md)
+
+N1. Au geste 17, le retour de huit marques antérieures soutient un nouvel essai. Le contour revient, les 32 hypothèses demeurent. Niveau 3 ouvert, 2/6. L’ordre opposé passe de 0 à 1/6 après retrait puis restauration du droit de réessayer. La règle simple sans condition atteint aussi ces deux résultats. N2. La distinction entre disponibilité du canal et valeur du signal est fournie, sa lecture est calculée. Aucune occasion relevée sur les trois autres départs. N3. La réouverture change la prochaine enquête, sans avantage démontré du critère sur l’apprentissage suivant. Prochain contrôle en C sur les retours partiels ou sans rapport avec le besoin. Aucun apprentissage durable établi.
