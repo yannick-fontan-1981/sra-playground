@@ -49,3 +49,5 @@ A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isol�
 [U882b · STCK et effets croisés](U882-resultats.md). K instruit 25/40 et 177/270 en 4 785 commandes, six niveaux de développement supplémentaires sans perte depuis U879b. Sur STCK le souvenir d’un rôle fait changer le geste 7 et la lecture d’un signe absent du menu devient nécessaire au geste 23. [Fiche N1–N3](distillation/STCK.md). L11–L14 et quinze premières ruptures. Aucune preuve indépendante.
 
 [U883a · Composer à partir du besoin](U883-protocole.md). Expérience C sur les deux domaines U881, hors jeu. À périmètre de calcul égal, mesurer si un profil spécialisé permet de retrouver un autre producteur, de l’écarter ou de suspendre le jugement après redémarrage. K natif inchangé.
+
+[U883b · Les profils changent la preuve choisie](U883-composition.md). En C, 319 réponses justes contre 308 avec les profils hérités sur 348 demandes appariées, 29 abstentions justifiées, sans erreur ni recul. Dix gains distincts après déduplication. Quarante profils exécutés sur 52. Six profils de maintien participent à un gain perdu au retrait de la substitution. Aucune activation native.
