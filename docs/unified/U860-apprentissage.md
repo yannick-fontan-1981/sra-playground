@@ -309,3 +309,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 [U927a · Prévoir l'association de services auparavant utiles isolément](U927-protocole.md). Les deux membres doivent avoir effectivement suffi isolément, et la paire être absente des 45 signatures disponibles auparavant en U923 et U925. Dix familles et des contrôles de retrait à dépense égale, gel avant tirage en C. Aucun changement de K natif.
 
 [U927b · Avant projection](U927-engagements.md). Les 320 premières paires libres ont des membres déjà efficaces séparément et aucune des 45 signatures de paires précédentes. 180 annonces de complémentarité stricte, 40 ordres ouverts. Ce sont les pronostics du laboratoire C.
+
+[U927c · Choix antérieurs à la réception](U927-engagements.md). La prévision autorise 220 engagements après 236 projections. La priver de son droit de classement à facture de prévision identique en autorise 194 après 320 projections. 32 premières décisions différentes. Retours encore inconnus.
