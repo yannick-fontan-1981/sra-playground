@@ -23,7 +23,7 @@ Les 40 départs de développement utilisent les mêmes observations, budgets et 
 node scripts/unified/transmission/expiry-teaching.mjs
 node --test --test-concurrency=1 tests/unified/duration-of-need.test.mjs tests/unified/access-services.test.mjs
 node scripts/unified/transmission/expiry.mjs ../u-lab/U902-paired empty,active,passive,unlinked,restart 4
-node scripts/unified/transmission/expiry.mjs ../u-lab/U902-contrast previous,combined,only,alone,reduced,plain,flat,direct,reverse,parent,withheld,persistent,withoutCurrent,withoutRelease,neither,uncharged,norim,unused,early,late,indiscriminate,notemporal,noantecedent,novisibility,nocredit 4
+node scripts/unified/transmission/expiry.mjs ../u-lab/U902-contrast previous,combined,only,alone,reduced,plain,flat,direct,reverse,parent,withheld,persistent,withoutcurrent,withoutrelease,neither,uncharged,norim,unused,early,late,indiscriminate,notemporal,noantecedent,novisibility,nocredit 4
 ```
 
-Utiliser deux dossiers de sortie neufs à cette révision. L’option d’écriture du générateur d’enseignement ne sert qu’à la première production des deux pièces.
+Utiliser deux dossiers de sortie neufs. La première série est engagée sur `773e2c000d4af6c8eb66699d7b34af4d25104eb4`. La deuxième utilise le correctif de casse des deux noms de contrôles que la ligne de commande exige en minuscules. Le premier lancement des contrastes a été rejeté par le lanceur avant toute partie. Le code élève est identique. Contrôler les empreintes de la salle et du bras commun. L’option d’écriture du générateur d’enseignement ne sert qu’à la première production des deux pièces.
