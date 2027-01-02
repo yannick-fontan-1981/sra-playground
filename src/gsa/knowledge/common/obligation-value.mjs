@@ -17,6 +17,15 @@ export function opportunity(options={}){
       before.agents.length!==agents.length||new Set(agents).size!==agents.length||
       new Set(before.agents).size!==before.agents.length){observed=undefined;return}
     if(options.latestDisplacement)observed=undefined;
+    // A pair moving in file can be a contact, not a persistent
+    // coupling. The spatial witness expires on separation. An
+    // independently evidenced release keeps its own scope.
+    const localized=options.intervals&&!options.persistFile;
+    if(localized&&observed?.shared?.contact){
+      const [a,b]=observed.shared.members.map(k=>agents[k]);
+      if(Math.abs(a%w-b%w)+Math.abs(Math.floor(a/w)-Math.floor(b/w))!==1)
+        observed={...observed,shared:undefined};
+    }
     const row=new Map();
     let shared,loss,motion;
     const occupied=new Set(agents),goals=new Set(targets);
@@ -25,8 +34,12 @@ export function opportunity(options={}){
       if(!dx&&!dy)continue;
       const key=[dx,dy].join('/');
       const id=row.get(key);
-      if(id!=null)shared={members:[id,i],delta:[dx,dy]};
-      else row.set(key,i);
+      if(id==null)row.set(key,i);
+      else{
+        const contact=localized&&(old===agents[id]||before.agents[id]===p);
+        if(!contact||!options.contactFree)
+          shared={members:[id,i],delta:[dx,dy],...contact&&{contact}};
+      }
       if(i!==before.turn&&goals.has(old)&&!occupied.has(old))
         loss={participant:i,site:old,while:before.turn};
       motion={participant:i,delta:[dx,dy]};

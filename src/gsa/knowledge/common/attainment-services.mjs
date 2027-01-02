@@ -1,14 +1,7 @@
 // A search order is defeasible. A receipt about two bodies licenses
 // neither control of the other body nor a promise that it will stay put.
-import {immutable} from './knowledge.mjs';
-import {generation} from './generation.mjs';
-import {indexServices} from './service-properties.mjs';
-import {assemble} from './obligation-profiles.mjs';
+import {port,publish,derive} from './conditional-effort.mjs';
 
-function port(kind,unit,phase='after'){
-  return {kind,unit,phase,select:'whole',type:'estimate',
-    space:'one-episode@'+unit,meaning:'relative'};
-}
 export const request=port('residual','effort','projected');
 const atRisk=port('exposure','participant');
 const satisfied=port('satisfaction','obligation','projected');
@@ -43,26 +36,6 @@ const definitions=[
 
 const parent=['do not certify a plan from its priority','retain a path to undo a result',
   'confirm the state after each gesture'];
-export function profiles({inherited=false}={}){
-  return definitions.map(([id,effect,requires,conditions,order,operation,keep,risk,contrast])=>{
-    const generic=inherited&&effect!==request;
-    const assumptions=generic?[]:conditions;
-    return immutable({id,subject:'shared partial result',parent:'conditional effect',
-      effect:generic?{...effect,meaning:'unspecialized'}:effect,requires,assumptions,
-      inherits:{roles:['requirement','holder','interfering actor','observer'],unit:effect.unit,guarantees:parent},
-      precise:generic?[]:[{operation,phase:effect.phase}],adds:assumptions,
-      invalidates:[risk,'change of support','lost registration','boundary'],
-      protects:[...parent,keep],threatens:[risk],exceptions:[risk],
-      hints:generic?[]:[operation],authority:'order of search only',
-      order:'establish comparability then assess each predicted resting state',
-      conversion:'scale contributions in the same distance unit as remaining effort',
-      complementary:requires,substitutes:'any producer with compatible scope, time, evidence and unit',
-      horizon:'same episode and frame until a contradictory observation',
-      contrast,price:{order,unit:'ordinal on admissible alternatives, shared account'},
-      risk:'mistaking a reversible local success for an invariant'});
-  });
-}
-
 function direct(f){
   const i=f.interchangeable?'membership':f.specific&&f['observed-assignment']?'assignment':null;
   const k=f['joint-translation']?'shared':f['third-party-release']?'loss':null;
@@ -71,22 +44,15 @@ function direct(f){
   return [i,'registered','variation',k,'reversible'];
 }
 
-export function consult(facts,cost,options={}){
-  const g=generation(cost,'assess-residual');
-  const context=Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,
-    v==null?'unknown':v?'established':'contradicted']));
-  if(!g.spend('formed',Object.keys(context).length+definitions.length))return;
-  if(options.directAttainment){
-    const selected=direct(facts);
-    return {direct:true,request,context,supported:!!selected.length,selected,work:g.stats};
-  }
-  const rows=profiles({inherited:options.inheritedAttainment});
-  if(options.reverseAttainment)rows.reverse();
-  const pool=indexServices(rows,cost);
-  if(!pool.index)return;
-  const proof=assemble(pool.index,request,context,cost,g);
-  if(options.withholdAttainment){
-    proof.suppressed=proof.selected;proof.selected=[];proof.supported=false;
-  }
-  return {...proof,request,context,work:g.stats,indexWork:pool.work};
+const contract={definitions,request,direct,parent,tag:'assess-residual',
+  subject:'shared partial result',roles:['requirement','holder','interfering actor','observer'],
+  invalidate:['change of support','lost registration'],
+  orderOfProof:'establish comparability then assess each predicted resting state',
+  conversion:'scale contributions in the same distance unit as remaining effort',
+  horizon:'same episode and frame until a contradictory observation',
+  riskOfUse:'mistaking a reversible local success for an invariant'};
+export const profiles=opts=>publish(contract,opts);
+export function consult(facts,cost,opts={}){
+  return derive(contract,facts,cost,{direct:opts.directAttainment,reverse:opts.reverseAttainment,
+    inherited:opts.inheritedAttainment,withhold:opts.withholdAttainment});
 }

@@ -1,0 +1,36 @@
+# U901a · Une condition doit-elle encore être tenue après le passage ?
+
+[Référence](U900-resultats.md) · [Source H déjà examinée](evidence/U900a-attainment.json.gz) · [Extrait vérifiable](evidence/U901a-windows.json.gz) · [Cours](instruction/windows.json) · [Profils](../../src/gsa/knowledge/common/access-services.mjs) · [Calcul](../../src/gsa/knowledge/common/deferred-access.mjs)
+
+## Origine et séparation
+
+Sur le deuxième niveau de SS18, [le spécialiste de H](../../src/gsa/factors/obligations.mjs) prévoit une suite de phases. L’examinateur retrouve deux plans dans la source gelée de 425 commandes. Le premier prévoit à tort un déplacement au geste 69. Le second reprend la préparation puis prévoit trois échanges de la même charge aux gestes 82, 89 et 90. La condition est établie, retirée puis rétablie. À cette occasion, l’acteur traverse deux passages successifs. Le retrait historique concerne tout un ensemble de raisonnements. Il ne prouve aucune attribution particulière à ce découpage.
+
+Le développeur propose deux enseignements. Une même condition peut servir à des moments différents et devoir changer de valeur entre ces moments. Une action inaccessible depuis la position initiale peut devenir possible si l’on déplace le moyen d’action et son entrée. Les rôles, la possibilité d’une inversion à distance égale sur deux directions et le prix relatif des configurations sont fournis. K doit inférer la disposition des lieux, les lois locales, les besoins encore ouverts, les configurations candidates et la suite concrète. K est isolé de H, de ses observations, des noms de jeux et des plans. Les deux clauses s’ajoutent aux 50 en vigueur. Le profil de mémoire sous visibilité partielle est adapté manuellement à un rôle masqué par son occupant.
+
+## Recherche et contrôle
+
+1. Retirer fictivement chaque passage d’une carte où les obstacles variables sont relâchés. Quand une composante contient davantage de destinations que de participants, il reste une obligation d’entrée dans cette composante. Pour un même contrôle, le fait qu’un deuxième passage soit situé derrière le premier crée une relation de précédence. Les raccourcis, une permutation des participants ou des lois inconnues peuvent démentir cette interprétation.
+2. À partir de l’effet requis, chercher une composition de services. Pour une destination accessible à pied, la distance peut suffire. Pour une destination isolée, une autre chaîne peut relier le déplacement indirect, sa configuration antérieure et la possibilité de manipuler le support. Un contact intermédiaire n’assure aucune occupation finale. Les sept profils et les huit de U900 réutilisent [le même calcul](../../src/gsa/knowledge/common/conditional-effort.mjs). Les tests vérifient les deux sens de l’index et les 4 096 valuations des douze faits, y compris l’abstention.
+3. Une fois le service indirect retrouvé, calculer les configurations inverses en remontant depuis l’effet souhaité. Retenir au maximum deux candidats par demande et les évaluer à chaque futur simulé. La priorité tient compte du solde des entrées, de la prochaine condition atteignable, de la prise possible et du prix ordinaire de la recherche. Elle n’autorise aucune commande. Le simulateur impose le contact, les obstacles et le retour réel. La position d’un acteur sur un passage est insuffisante pour prouver sa sortie.
+4. Dès qu’un projet utilise cette estimation, mémoriser les polarités visibles dans le repère local. Une propriété masquée peut conserver sa dernière valeur sous hypothèse. Après réapparition, la lecture publique prime. Conserver séparément la prévision immédiate du capteur, celle du plan et la lecture suivante. L’indice de déplacement commun de U900 expire après séparation quand l’un a simplement pris la place que l’autre quittait.
+
+## Comparaisons
+
+Développement sur A+B exclusivement, depuis le premier geste de chaque départ. Les modèles sont reconstruits entre parties. D et les confirmations restent fermés. Aucune mémoire de C. H, U447z, AC en pause, le défaut et le site restent intacts.
+
+- Comparer sur les 40 départs K sans cours, K avec cours, observation passive, liaison retirée et nouvelle exécution. Reprendre U900b pour le contrôle historique. Même code, mêmes plafonds et validation par rejeu.
+- Sur SS18, SS08, SS10, SS05 et SS07 comparer 29 conditions, dont le cours antérieur, la paire seule, le groupe des quatre hypothèses, les retraits individuels, l’ordre inverse des profils, la consultation sans exploitation, le calcul direct, la suppression de la précédence ou de l’accès aux souvenirs, la limitation à une seule configuration et les changements de prix. Les cinq ouvertures sont des diagnostics de développement.
+- Le suivi systématique avait épuisé le budget avant la fin de SS05 et SS07. Le bras `indiscriminate` conserve cette erreur. Tester l’expiration de l’indice de contact contre sa conservation et contre sa suppression. Relever les commandes avant la perte et les budgets. Aucun de ces changements ne doit augmenter les plafonds.
+- Décompter séparément la découverte d’un lien, le projet simulé, la commande émise, le retour et le crédit. Les coûts d’indexation, d’inversion et de maintien de la mémoire sont imputés pendant la recherche ou la lecture. Une égalité de trajectoires ne mesure aucun avantage propre au catalogue.
+
+## Reproduction à partir du gel, Node 24
+
+```sh
+node scripts/unified/transmission/window-teaching.mjs
+node --test --test-concurrency=1 tests/unified/serial-exchange.test.mjs tests/unified/cohort-exchange.test.mjs tests/unified/composed-services.test.mjs tests/unified/projected-sequences.test.mjs tests/unified/invent-observations.test.mjs tests/unified/translated-actions.test.mjs tests/unified/transport-obligations.test.mjs tests/unified/scope-experiments.test.mjs tests/unified/sustained-operation.test.mjs tests/unified/addressed-comparison.test.mjs tests/unified/recurring-witness.test.mjs tests/unified/carried-discrepancy.test.mjs tests/unified/collective-extent.test.mjs tests/unified/common-capability-recall.test.mjs tests/unified/conditional-supply.test.mjs tests/unified/contextual-influence.test.mjs tests/unified/cross-contributions.test.mjs tests/unified/label-induction.test.mjs tests/unified/order-withdrawals.test.mjs tests/unified/partial-observations.test.mjs tests/unified/periodic-encounter.test.mjs tests/unified/separable-effects.test.mjs tests/unified/sequence-coordination.test.mjs tests/unified/service-domains.test.mjs tests/unified/staged-assignments.test.mjs tests/unified/trial-bindings.test.mjs tests/unified/successive-effects.test.mjs tests/unified/attainment.test.mjs tests/unified/collection-growth.test.mjs tests/unified/successor-growth.test.mjs tests/unified/attainment-growth.test.mjs tests/unified/access-services.test.mjs
+node scripts/unified/transmission/windows.mjs ../u-lab/U901-paired empty,active,passive,unlinked,restart 4
+node scripts/unified/transmission/windows.mjs ../u-lab/U901-contrast previous,combined,only,alone,quartet,plain,flat,direct,reverse,parent,withheld,notemporal,noantecedent,novisibility,nocredit,concurrent,nothreshold,nohandling,notie,simple,cheapest,total,noprice,nearest,immediate,unused,indiscriminate,persistent,nocontact 4
+```
+
+Utiliser deux répertoires de sortie neufs à la révision du protocole.

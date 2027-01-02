@@ -2,6 +2,8 @@
 // the ordinary agenda. An inquiry can exist without an admitted means.
 // All modalities use the same comparison, cost and emission boundary.
 import {validateLessons,permits} from './extended-lessons.mjs';
+import {retention} from './occluded-properties.mjs';
+import {potential as accessValue} from './deferred-access.mjs';
 import {opportunity as progress} from './obligation-value.mjs';
 import {compileQuestion} from './question-methods.mjs';
 import {generation} from './generation.mjs';
@@ -157,7 +159,7 @@ const sampleView=compileQuestion([
   ['recognizable-reference','potential-succession','recurringWitness'],
   ['change-disagreement','available-selector','recognizable-reference']
 ]);
-const flags=['blanket','directAttainment','inheritedAttainment','reverseAttainment','withholdAttainment','hardAttainment','singleEffect','latestDisplacement','noJointShift','noDisplacedClaim','fixedTariff','noCredit','unscaledPriority','noInverse','directSuccessor','fixedSuccessor','inheritedSuccessor','reverseSuccessor','withholdSuccessor','onlyFullRoute','fixedCoordinates','opaqueDisplay','nearView','revisitAll','staticWindow','separateGround','globalClose','literalValues','oneReference','noRecall','lastRenewal','separateQuotients','onlyPresentSite','noSuccessor','singleUseOnly','ignorePurpose','ignoreRenewal','waitForChange','noSeries','noSpacedSupply','unpaintedOnly','shiftWitness','everyEffect','noFootprint','noQuotient','noOperator','identityOnly','remeasure','noVocabulary','noRoleTransfer','noBackwards','noReframe','fixedHue','fixedScale','fixedPose','singleSource','unselectedOnly',
+const flags=['noMemoryOfRoles','noThreshold','noPrecedence','noTie','noPrice','noBalance','sumAims','noPreimage','freeHandling','unitPlacement','singleImage','denyWindow','contactFree','persistFile','directWindows','inheritedWindows','reverseWindows','broadScope','withholdWindows','blanket','directAttainment','inheritedAttainment','reverseAttainment','withholdAttainment','hardAttainment','singleEffect','latestDisplacement','noJointShift','noDisplacedClaim','fixedTariff','noCredit','unscaledPriority','noInverse','directSuccessor','fixedSuccessor','inheritedSuccessor','reverseSuccessor','withholdSuccessor','onlyFullRoute','fixedCoordinates','opaqueDisplay','nearView','revisitAll','staticWindow','separateGround','globalClose','literalValues','oneReference','noRecall','lastRenewal','separateQuotients','onlyPresentSite','noSuccessor','singleUseOnly','ignorePurpose','ignoreRenewal','waitForChange','noSeries','noSpacedSupply','unpaintedOnly','shiftWitness','everyEffect','noFootprint','noQuotient','noOperator','identityOnly','remeasure','noVocabulary','noRoleTransfer','noBackwards','noReframe','fixedHue','fixedScale','fixedPose','singleSource','unselectedOnly',
   'skipReference','oneStroke','allPast','reflection','freshScale','strictIndicator','smallestOnly',
   'ignoreCounter','outerWitness','blindMark','unmarkedOrder','freshView','directView','firstAtom','sequential','descending','onlyAdjacent','ignoreViewValue',
   'suppressView','inheritedView','reverseView',
@@ -194,8 +196,27 @@ export function admission({lessons,controls}){
   const impulses=known.includes('reception')&&!options.noTransportMemory?continuity():null;
   const signs=known.includes('reciprocity')&&!options.noSignLearning?createBindings():null;
   const successors=known.includes('alteration')&&!options.noVocabulary?vocabulary():null;
-  const value=allows('attainment','restorable')?progress(options):null;
+  const intervals=allows('sequenceOfAccess','windows');
+  const value=allows('attainment','restorable')?progress({...options,intervals}):null;
+  const rights=intervals&&Object.freeze({...options,
+    noPreimage:options.noPreimage||!allows('antecedent','geometry'),
+    denyWindow:options.denyWindow||options.passive||options.unlinked});
+  function estimate(g,x,need,ctx,ledger){
+    const visit=intervals&&accessValue(g,x,need,ctx,ledger,rights);
+    if(visit&&!tracking&&occlusions&&!ledger.stats.cut){
+      // Only retain the properties that could invalidate a projected
+      // passage. Bind on the deciding observation, before execution.
+      occlusions.receive({report:x},{assess:(n,e)=>!n&&ledger.pay(e)});
+      tracking=true;
+    }
+    if(visit||ledger.stats.cut)return visit;
+    return value?.assess(g,x,need,ctx,ledger);
+  }
+  const occlusions=allows('visibility','accumulate')?retention(options):null;
+  let tracking=false;
   function reset(revoked){
+    tracking=false;
+    occlusions?.reset();
     value?.reset();
     successors?.boundary(revoked);
     impulses?.boundary(revoked);
@@ -220,6 +241,11 @@ export function admission({lessons,controls}){
     return {work:g.stats,known:accessible.size,moving:transient.size};
   }
   function observe(state,menu,cost){
+    const continuity=(tracking||intervals&&options.broadScope)?occlusions?.receive(state.available.get('mobility'),cost):null;
+    const existing=acquire(state,menu,cost);
+    return continuity?{...existing,continuity}:existing;
+  }
+  function acquire(state,menu,cost){
     const {available,scene}=state;
     value?.receive(available.get('mobility')?.report,cost);
     const preceding=lastScene;
@@ -402,7 +428,7 @@ export function admission({lessons,controls}){
     return !options.noSharedTest&&!options.noOther&&x?.mode==='relays'&&
       x.other&&!!state.available.get('response')?.law?.matrix;
   }
-  return {obligations:value?.assess,
+  return {obligations:intervals?estimate:value?.assess,
     reset,observe,prepare,contribute,pending,offeredTest,settle:(x,c)=>x.mode==='carried'&&x.interventions?successors?.settle(x,c):x.mode==='indexed'||x.mode==='sustained'||x.mode==='scoped'?undefined:x.mode==='transport'?impulses?.settle(x,c):x.mode==='scripts'?effects?.settle(x,c):x.mode==='patterns'?inherited?.settle(x,c):x.mode==='cohorts'?undefined:x.mode==='serial'?signs?.settle(x,c):x.mode==='supply'?undefined:x.mode==='streams'?dictionary?.settle(x,c):x.mode==='networks'||x.mode==='allocations'||x.mode==='categories'?undefined:x.mode==='relays'?matrix?.settle(x,c):experience?.settle(x,c),late:!!options.late,unreserved:!!options.unreserved,
     reconsider:(...args)=>reconsider(...args,options,ground),
     project:(x,...args)=>domain[x.mode].anticipate(x,...args),

@@ -2,6 +2,21 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  sequenceOfAccess:{
+    need:'reconcile-incompatible-conditions-of-completion',
+    roles:['recipient','passage','prior-support','later-support'],
+    indices:{clues:['regional-deficit','common-control'],against:'already-reachable'},
+    choices:['windows'],
+    prediction:{predict:'a-temporary-support-can-release-a-later-demand',rival:'concurrent-support-needed'},
+    exceptions:['lost-access','unserved-destination','observation-disagrees'],parent:'conditional-effect'
+  },
+  antecedent:{
+    need:'realize-a-remote-effect',roles:['target','medium','input','handler'],
+    indices:{clues:['directional-pair','indirect-reach'],against:'blocked-output'},
+    choices:['geometry'],
+    prediction:{predict:'a-displaced-medium-changes-the-reachable-input',rival:'incompatible-placement'},
+    exceptions:['missing-medium','intercepted-trajectory','unknown-contact'],parent:'conditional-effect'
+  },
   attainment:{
     need:'complete-dependent-requirements',roles:['bearer','requirement','interfering-step','witness'],
     indices:{clues:['joint-closure','coupled-displacements'],against:'temporary-test'},
