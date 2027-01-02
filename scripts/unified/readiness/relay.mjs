@@ -8,6 +8,7 @@ import {pathToFileURL} from 'node:url';
 import {game,check,digest,registry,openCode,save} from './admissions.mjs';
 import {initialEffort} from '../../../src/gsa/knowledge/atlas/projects.mjs';
 import {dispatcher} from '../../hid/native.mjs';
+import {screen,retain,willing} from './opening-duty.mjs';
 const {isolate,start}=await import('../transmission/room.mjs');
 const {paired}=await import('../transmission/discretion.mjs');
 const {reportCost}=await import('../reconstruct.mjs');
@@ -93,9 +94,14 @@ function step(before,request,after){
     ...action&&after.frames?.length>1&&{film:digest(after.frames),images:after.frames.length},
     changed:digest(before.frame)!==digest(after.frame),after:digest(visible(after))};
 }
-export async function exercise(arm,code,room,interrupt=false){
+export const screenedSeals=Object.freeze({
+  proof:'58ee732968324bd9bba9520844d876782b00d051c83a5163ee6fddff6131ec1d',
+  paid:'e4e957bf0894b54a6b492f88899e63d67613af9232dd993d894f4218775549f4'
+});
+export async function exercise(arm,code,room,interrupt=false,allocation){
   assert(interrupt===false||interrupt===true&&arm==='history');
-  let interruption;
+  let interruption,initiative;
+  if(allocation)assert(arm==='decline'&&!interrupt);
   assert(arms.includes(arm));openCode(code);
   assert.equal(room.manifest.seal,seal);
   const {levels,budgets,seed,opening}=game.get(code);
@@ -125,8 +131,21 @@ export async function exercise(arm,code,room,interrupt=false){
   try{
     x=await engine.send({type:'load',code,level:1});
     assert.equal(digest(visible(x)),opening);
+    let chosenRoom=room;
+    if(allocation){
+      const {rule,variants}=allocation;
+      const menu=[...x.availableActionIds],facts=screen(rule,menu);
+      initiative={rule,menu,facts};
+      if(facts.skip)arm='meter';
+      else if(['proof','prudent','paid'].includes(rule)){
+        const key=rule==='paid'?'paid':'proof';
+        chosenRoom=variants[key];
+        assert.equal(chosenRoom.manifest.seal,screenedSeals[key]);
+        initiative.entry=chosenRoom.manifest.seal;
+      }
+    }
     if(arm==='history'||arm==='meter')await take('initial');
-    else k=await start(room,paired[arm==='empty'?'empty':'active']);
+    else k=await start(chosenRoom,paired[arm==='empty'?'empty':'active']);
     while(x.state!=='WIN'){
       const remaining=budgets[x.level-1]-cost.at(-1);
       if(remaining<1){stop='budget';break}
@@ -137,6 +156,20 @@ export async function exercise(arm,code,room,interrupt=false){
       if(k){
         assert.equal(x.state,'NOT_FINISHED');
         const {result:q}=await k.send({input:{frame:x.frame,menu:x.availableActionIds,remaining}});
+        if(q.admissionProof){
+          assert(initiative?.entry&&!initiative.admission&&!steps.length);
+          const a=initiative.admission=q.admissionProof;
+          assert.equal(a.reason,retain(initiative.rule==='paid'?'paid':'proof',a.evidence,a.branches));
+          assert.equal(!!q.command,willing(a.reason));
+          if(!q.command){
+            assert(!q.commitment&&!q.event&&q.cost.branches===a.branches);
+            const {left,branches}=reportCost({before:q.before,proof:{cost:q.cost}});
+            book('K',a.preview,{before:q.before,left,branches},{lack:'policy-refusal'});
+            debt=branches;
+            cause=cede(arm,{abstain:true});
+            continue;
+          }
+        }else if(initiative?.entry&&!steps.length)assert(!q.command);
         if(!q.command){
           assert(!q.event.applied&&!q.event.review&&q.event.proof.lack);
           const {branches,left}=reportCost(q.event);
@@ -213,7 +246,7 @@ export async function exercise(arm,code,room,interrupt=false){
   }finally{k?.abort();h?.close();engine.close()}
   const row=check({code,levels,view:'native',policy:arm==='history'?intact:'factoredcontinuous',
     seed,opening,state:x.state,finished:x.state==='WIN',won:x.levelsCompleted,steps,cost,hash:digest(steps),
-    stop,receipts,hand,K,H,...interruption&&{interruption}});
+    stop,receipts,hand,K,H,...interruption&&{interruption},...initiative&&{initiative}});
   row.proof=await replay(row);
   return audit(arm,row);
 }
