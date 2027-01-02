@@ -154,3 +154,5 @@ Pour chaque nouvel apport, rattacher à sa fiche N1–N3 la source, la version, 
 [U943b · Dix occasions de réagir en C](U943-resultats.md). Après disparition de la charge, l’ouverture latérale reste sans effet sur 157 dossiers de décision, malgré dix suites réalisables depuis les états effectivement atteints.
 
 [U944b · Utilité des lois apprises entre niveaux](U944-resultats.md). K prudent, 250 niveaux et 35 jeux sur A+B contre 217 et 30 après retrait. Interaction de sept niveaux sur SS18. Vingt-six niveaux attribués ailleurs dans la même famille. Aucun jeu ajouté.
+
+[U945a · Inférer des contrats avant de trouver une paire](U945-protocole.md). Lignes 06, 09, 15 et 16. Mesures isolées, mémoire en processus neuf, révision de la consommation, sources communes, échéance du retour et ordre d’emploi. Vérifications séparées en C.
