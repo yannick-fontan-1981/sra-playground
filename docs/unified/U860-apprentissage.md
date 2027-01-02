@@ -253,3 +253,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 [U915b · Avant le geste, après le démenti](U915-resultats.md). Sur les 40 parcours d'U914, 623 comparaisons de projets et 590 premiers gestes distincts. Parmi 112 démentis, 66 suites annoncées, 29 suivies entièrement et une explicitement maintenue. Les tests sur HOLE et les erreurs de rapprochement SS09–SS18 restent attribués aux travaux antérieurs. La garantie de repli est à établir avant l'essai.
 
 [U916a · Dépendance, durée et origine des ressources](U916-protocole.md). S1–S3, requêtes par service et risque, contrôle de la capacité simultanée et de la continuité d'un rôle à travers deux fenêtres. Épreuve C isolée. HK sur SKBN passe de l'inventaire au diagnostic du contraste entre une paire et plusieurs occupants.
+
+[U916b · Portée et disponibilité](U916-resultats.md). Deux exécutions en C de 26 168 lectures chacune sur des cas partagés entre 15 bras. Six conflits de continuité invisibles à une vérification séparée par fenêtre. Même conclusion après renommage dans 1 536 cas, dépenses différentes dans 653. [Pièces](evidence/U916b-relation.json.gz).
