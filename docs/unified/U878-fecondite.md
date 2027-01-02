@@ -261,3 +261,5 @@ A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isol�
 [U930a · Réservation réellement embarquée dans K+](U930-protocole.md). Essai C à dix conditions et 48 géométries tirées après gel, douze lois jumelles. Contrôles de coût, d’autorité, d’interaction des deux termes, de continuité et de répétition. Chambre et cours intacts, trois tests de raccordement. Le relevé cognitif de l’examinateur n’agit pas dans le moteur.
 
 [U931a · Proprioception cognitive PC1–PC9](U931-proprioception.md). Trois textes conservés, neuf lignes d’enquête ouvertes et contrôles de conception reproduits hors décision. Séparer perte lors d’une interruption, répétition conditionnelle et coût de réception. U929 et U930 restent deux essais autonomes. Aucune autorité PC supplémentaire dans le candidat R138.
+
+[U932a · Suivi vivant des 20 chantiers](U932-suivi.md) et [point de départ conservé](GSA-chantiers-paralleles.md). Les cinq dossiers HK totalisent 17/38 niveaux dans U924. DICO reprend en diagnostic. U929, U930 et PC disposent de contrôles distincts. Préparation R138 inchangée.
