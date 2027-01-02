@@ -173,3 +173,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 [U887a · Décider si le désaccord justifie une enquête](U887-protocole.md). C isolé. Distinguer le gain pour le projet courant du réemploi sous une autre convention d'accès. Dix bras sur 432 circonstances, puis lecture des termes seuls sur 96 changements appariés après redémarrage.
 
 [U887b · Rechercher ce qui change la décision](U887-resultats.md). C isolé. Avec 47 questions, le ciblage donne 409 réponses justifiées contre 383 sur 432. En reprise sur 96 situations appariées, 12 gains et 16 pertes face à la séparation générale. Les termes sont conservés, le critère est fourni. Aucun transfert vers le natif.
+
+[U888a · Apprendre ce qu’une inscription transforme](U888-protocole.md). Examen de H, enregistrement de deux principes et mise au point sur SC25. Vérifier les premières mesures sans effet fourni puis le rôle causal du rappel et de la composition. Cinq bras sur les 40 départs autorisés, vingt contrôles sur quatre d’entre eux.

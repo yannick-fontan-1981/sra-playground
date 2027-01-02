@@ -2,6 +2,20 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  transcription:{
+    need:'recover-a-possible-input',roles:['inscription','support','slots','feedback'],
+    indices:{clues:['aligned-scales','shared-boundary'],against:'inconsistent-addresses'},
+    choices:['submit'],
+    prediction:{predict:'local-mark-then-collective-effect',rival:'independent-edit'},
+    exceptions:['premature-change','no-addressed-change'],parent:'structural-analogy'
+  },
+  transformation:{
+    need:'recompute-reachability',roles:['measured-relation','changed-attribute','other-operators'],
+    indices:{clues:['observed-change','unreached-condition'],against:'inconsistent-return'},
+    choices:['recompose'],
+    prediction:{predict:'continuation-in-revised-state',rival:'fixed-successors'},
+    exceptions:['unmeasured-response','changed-rule'],parent:'functional-composition'
+  },
   progression:{
     need:'infer-unfinished-regularity',roles:['examples','common-part','increment','success'],
     indices:{clues:['repeated-groups','comparable-extents'],against:'no-shared-difference'},
