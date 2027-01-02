@@ -102,3 +102,20 @@ node scripts/unified/relational/contract-verdict.mjs 10564082742f0aa7f4d4ac84f51
 node scripts/unified/relational/contract-analysis.mjs
 node --test --test-concurrency=1 tests/unified/contract-apparatus.test.mjs tests/unified/contract-ledger.test.mjs tests/unified/anticipate-services.test.mjs
 ~~~
+
+## U925e · Où passe le temps après démarrage ?
+
+[Mesures brutes](evidence/U925e-timings.json.gz) et [vérificateur](../../scripts/unified/relational/contract-timing.mjs). Les entrées et les décisions sont celles de U925b–d. Chaque condition a son propre processus par étape. Deux passages de préparation, puis douze mesures dans lesquelles chacun des six ordres apparaît deux fois. Les mesures internes excluent lancement, transport des messages et sérialisation de sortie. Chaque lot de réponses est comparé à son empreinte antérieure. Elles mesurent une charge préétablie. Elles ne fournissent aucune observation nouvelle au sélectionneur.
+
+| Calcul | T0 sur 320 | T1 sur 320 | T2 sur les appels reçus | Médiane des douze totaux | p95 des totaux |
+|---|---:|---:|---:|---:|---:|
+| Anticipation | 31,78 ms | 2,05 ms | 1,45 ms sur 440 | 35,47 ms | 47,27 ms |
+| Direct à déduction égale | 28,83 ms | 2,12 ms | 1,47 ms sur 440 | 32,78 ms | 49,29 ms |
+| Types et huit recherches possibles | 11,20 ms | 4,34 ms | 1,14 ms sur 368 | 16,71 ms | 19,62 ms |
+
+La médiane du total est calculée sur les sommes par passage. L’anticipation est plus rapide deux fois sur douze face au calcul direct, aucune fois face au choix par types avec recherche. Les pics de mémoire résidente de T0 sont de 151,3 Mo pour l’anticipation et de 90,4 Mo pour les types. Le compteur CPU est trop grossier par petit message pour isoler une différence sur T2. Le coût dominant pour ces cinq services est le classement et la justification de toutes les possibilités. La diminution du nombre de projections ne l’amortit pas sur ces petites entrées. Une piste consiste à ne demander la preuve détaillée que lorsque deux projets restent difficiles à départager. Il faudra conserver les cas où une opération bon marché consomme une prémisse de la suivante.
+
+~~~sh
+node scripts/unified/relational/contract-timing.mjs
+node --test tests/unified/contract-timing.test.mjs
+~~~

@@ -235,3 +235,5 @@ A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isol�
 [U925c · Projections payées avant intervention](U925-engagements.md). 50 premiers appels différents sur 320 entrées en C. Vingt conditions scellées avant réception. Les branches non couvertes restent ouvertes.
 
 [U925d · Prévoir avant de projeter](U925-resultats.md). Sur 160 demandes synthétiques, 92 garanties contre 73 au retrait de l’autorité de classement, 19 gains et zéro perte. Huit recherches simples atteignent également 92 avec davantage de développements. 96 avec une troisième opération conditionnelle. Pas de victoire native revendiquée.
+
+[U925e · Coût à chaud](U925-resultats.md). Douze mesures alternées après préparation. Sur les petits catalogues de C, le coût de la présélection dépasse les économies de projection. 35,47 ms par lot contre 16,71 ms avec les types et huit recherches possibles.
