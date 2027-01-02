@@ -101,3 +101,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 - [U880a — Cinq directions et croissance de l’arbre](U880-croissance.md). [Mandat permanent](GSA-croissance-archetypes.md) et deux annexes conformes. Descente prospective dès chaque distillation, avec contrat, disponibilité et effet évalués séparément.
 
 - [U880b — Point zéro et première comparaison](U880-inventaire.md) · [Instantanés](evidence/U880b-inventory.json.gz). Deux versions Git, 302 fichiers par périmètre, 94 classes et 900 formes de catalogue stables. Composition de deux formes sur 23 appels. Aucun écart de performance usuelle.
+
+- [U881a — Deux cartes de spécialisations sans cible désignée](U881-prospection.md). Profils de composition accessibles par entrée et par sortie dans la bibliothèque expérimentale. 24 conjonctions pour les contributions et 28 pour la continuité, huit exclues. Contrats candidats, sans validation native.

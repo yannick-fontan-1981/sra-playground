@@ -39,3 +39,5 @@ Le point de départ est [U878b](https://github.com/yannick-fontan-1981/sra-playg
 L’affectation et la conservation sont ouvertes simultanément. Les deux pistes suggérées sont le sens des contributions et la continuité d’une preuve lorsque son porteur change. Leurs essais prospectifs doivent conserver un contraste, une limite et au moins un descendant sans cible connue. Aucun essai natif supplémentaire n’est requis pour le point initial. Les 40 départs, plafonds, exclusions, réserves et versions témoins restent inchangés.
 
 - [U880b — Point zéro et première comparaison](U880-inventaire.md) · [Instantanés](evidence/U880b-inventory.json.gz). Deux versions Git, 302 fichiers par périmètre, 94 classes et 900 formes de catalogue stables. Composition de deux formes sur 23 appels. Aucun écart de performance usuelle.
+
+- [U881a — Deux cartes de spécialisations sans cible désignée](U881-prospection.md). Profils de composition accessibles par entrée et par sortie dans la bibliothèque expérimentale. 24 conjonctions pour les contributions et 28 pour la continuité, huit exclues. Contrats candidats, sans validation native.
