@@ -58,3 +58,7 @@ Le [premier résultat réflexif de CATL](../U863-apprendre-verification.md) appa
 ### Redescente vers une autre spécialité de développement · U868
 
 Le calcul de préparation de contraste est [repris sur MIND](MIND.md#n3--décider-quelles-mesures-méritent-une-enquête). Au geste 75, un premier test sépare dix affectations sur 52 de toutes les autres. Le second, préparé conjointement, porte ce nombre à 48. Au geste 81, retirer la suite préalablement calculée ou exiger une nouvelle enquête fait perdre le dernier crédit. Un regroupement de deux sondes dans une même enquête réussit lui aussi. N2 V1 sur le réemploi du calcul, avec rapprochement fourni par Codex. Le gain spécifique du classement des couples demeure ouvert.
+
+### [U879b · Contrôle des bénéfices croisés](../U879-resultats.md)
+
+N1 et N2. Retirer la catégorie calculée laisse 0/6. Comparer systématiquement toutes les alternatives laisse 5/6 au lieu de 6/6, avec dix réponses identiques au dernier départ. Le droit de lancer une enquête en compétition pour les branches constitue un besoin réflexif, sans effet N3 démontré ici.

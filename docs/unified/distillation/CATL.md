@@ -83,3 +83,7 @@ La prochaine bénéficiaire envisagée est la révision de liaisons d’un effet
 ### Lier une distinction à sa lecture · U867
 
 [U867](../U867-resultats.md) retient un prérequis de lecture acquis par contraste. Le classifieur de comparaison de U866 est inchangé. L’enquête modifie une voie de lecture sur 141 des 224 demandes du troisième support et gagne 50 acquisitions complètes dans le régime compatible. L’élève a induit une relation ordinale, la correspondance des rôles lui a été fournie. V2 en C pour cette relation auxiliaire, pas de progression attribuée au seul classifieur. La sélection de la représentation sans alignement fourni reste à vérifier.
+
+### [U879b · Contrôle des bénéfices croisés](../U879-resultats.md)
+
+N1 et N2. La classe induite lève une égalité 15 ou 12. À calcul de reconnaissance conservé, retirer la sortie laisse 0/6 au lieu de 6/6. Le bénéficiaire HOLE utilise le même calcul de séparation. N3 demeure distinct de la classification pendant le jeu.

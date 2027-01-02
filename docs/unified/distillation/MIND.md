@@ -60,3 +60,7 @@ L’obstacle apparaît lorsque la première observation du niveau 6 laisse 52 po
 ## Calcul partagé après U870
 
 Le même [répartiteur](../../../src/gsa/knowledge/common/finite-allocations.mjs) traite les quantités d’un symbole et les contributions multiples de [THER](THER.md). Les 92 gestes et les ensembles compatibles vérifiés par l’examinateur sont conservés. La comparaison [U870b](../U870-resultats.md) porte sur une factorisation réalisée par le développeur et deux instanciations locales. La règle n’a pas été extraite ni transmise par une mémoire autonome.
+
+### [U879b · Contrôle des bénéfices croisés](../U879-resultats.md)
+
+N2. La seconde mesure de HOLE sert si elle sépare les hypothèses encore utiles. Distinguer 17 affectations sur 52 donne 5/6, contre 6/6 avec 34 ou 48. Le bénéficiaire THER exige la multiplicité à l’intérieur de chaque option. N3 et rétention non testés par ces interventions.

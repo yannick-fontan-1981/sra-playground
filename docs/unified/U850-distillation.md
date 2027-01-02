@@ -133,3 +133,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 - [U878b — Dix liens et seize premières ruptures audités](U878-audit.md) · [Données](evidence/U878b-cross.json.gz). Effets locaux sur HOLE et MIND, économie vérifiée de trois sondes sur THER. Accès libre non estimable. Les apports LS sont de conception conjointe. Résultats de C séparés.
 
 - [U879a — Ce qui sert au bénéficiaire](U879-protocole.md). Gel de 22 parcours contrastés sur CATL, HOLE, MIND, THER et de cinq parcours sur A+B. Classification, classement des expériences et contributions répétées sont contrôlés séparément.
+
+- [U879b — Bénéfices et interférences sur HOLE, MIND, THER](U879-resultats.md) · [Matrice des dix comparaisons](evidence/U879b-effects.json.gz). Retraits ciblés et révision de L01–L04. Aucun écart aux 200 parcours de U876b. Le classement nuit si le modèle de quantités est incorrect.

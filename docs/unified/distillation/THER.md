@@ -34,3 +34,7 @@ Développement B. H termine en 25 commandes et perd cinq crédits au retrait his
 | Révision et rétention | Changement de loi sur exemple contrôlé. Pas de mémoire acquise entre les parties |
 
 **V1 pour la sélection locale fournie**, au sens d’une comparaison des explications à examiner et du coût de les distinguer. Le modèle n’a pas appris à choisir sa propre méthode de comparaison. Éprouver séparément l’usage de la borne sur des producteurs de preuves concurrents dont l’un devient nécessaire après une rupture d’hypothèse. Maintenir un cas où un effet inattendu rend la première borne caduque.
+
+### [U879b · Contrôle des bénéfices croisés](../U879-resultats.md)
+
+N1 et N2. Retirer les multiplicités de l’option conserve les deux contraintes et laisse 1/6 contre 6/6. Le classement informatif fait perdre le deuxième niveau dans cette condition. Avec les comptes entiers, il économise trois sondes. Aucun niveau n’exige exclusivement la paire. La révision du sens du décompte reste ouverte en N3.
