@@ -1,0 +1,29 @@
+# U878 · Où un apport sert-il en dehors de sa source ?
+
+[Registre](distillation/registre.md) · [Transmission HK](U850-distillation.md) · [Capital et apprentissage](U860-apprentissage.md) · [Distillation dans les deux sens](GSA-distillation-bidirectionnelle.md) · [N1, N2 et N3](GSA-trois-niveaux-enrichissement-intellectuel.md) · [Filiation](GSA-filiation-specialisation-apprentissage-continu.md)
+
+## U878a · Point de départ immuable
+
+Le [mandat permanent](GSA-fecondite-croisee.md) et ses annexes [JSON](GSA-fecondite-U876.json) et [CSV](GSA-matrice-U876.csv) entrent dans l’examen de chaque distillation. Les trois originaux restent dans ce dossier. Le registre évolutif attribue un identifiant à chaque preuve et conserve la filiation de ses versions. Les propositions d’examen, les noms des jeux et les effets futurs restent chez l’examinateur. La valeur d’un service mesuré est indépendante de l’auteur de la connaissance.
+
+| Document | Octets | SHA256 | Objet Git |
+|---|---:|---|---|
+| `GSA-fecondite-croisee.md` | 34766 | `0713EDA68585E203A5A45849A96FAC44E56DF704D8320D022B42B42A6E32ED0B` | `cf33d5cc1f801d57545465d572cc9a9ccb877738` |
+| `GSA-fecondite-U876.json` | 14237 | `D941062257E12A094DCE2B9B3698D26B029A59BA697E0B17AB371A3CB9314912` | `d9beb62dc0a392b5e4dcc6c9308f1d66d44bf902` |
+| `GSA-matrice-U876.csv` | 5887 | `9BB1D3268D4C0A4E9CBBDFE66A9F45F5D65F4AD50022673DE7A5B2613FA44E6D` | `0cd22f48eebbcfe35086008c3fa5266892bf4ff3` |
+
+Le [contrôle reproductible](../../scripts/unified/transmission/cross-origin.mjs) reprend les 270 lignes de [U876b](U876-resultats.md) au commit [7fcc74407](https://github.com/yannick-fontan-1981/sra-playground/commit/7fcc74407001d721ea8d40ae84deea91883e439c), les 40 départs, les 16 premières ruptures et leurs coûts en gestes. Les 42 lignes et 43 colonnes de données apportent dix pistes dans neuf cellules, 44 marques de source et 1 753 cases sans renseignement. Une case vide de preuve est ouverte. Une comparaison entre les dix pistes ne donne aucun taux de rendement du patrimoine entier.
+
+```powershell
+node scripts/unified/transmission/cross-origin.mjs
+```
+
+## Suites et conditions d’attribution
+
+Le premier dossier garde les registres de preuves de CATL vers HOLE, de HOLE vers MIND et THER et de MIND vers THER. Il réexamine le groupe et la tolérance au contour séparément dans LS19 et LS20, ainsi que la recevabilité des transformations. Les versions historiques gardent leurs effets propres jusqu’à un contrôle à version constante. L’épreuve de [révision U877](U877-resultats.md) a sa place dans la vue C. Les jumeaux de laboratoire et les cohortes natives restent séparés.
+
+Pour chaque rupture, consigner ce que K a vu, ce qu’il a demandé et où il s’est arrêté. Confronter ensuite les analogies proposées par le concepteur, les correspondances que K trouve seul et les effets de leur retrait. DICO et REWI exigent d’abord un retour mesurable. La réduction d’effectif de LS19 et la limite de calcul de SS09 réclament deux tests différents. Les 83 niveaux non visités ne sont pas des échecs d’analogie constatés.
+
+[G](U834-generation.md) porte le besoin et les moyens, [M](U836-affinites.md) la liaison et la composition, [R](U838-coherences.md) les conventions et leurs exceptions, [E](GSA-enrichissement-relationnel.md) les contrats et les circonstances d’emploi. Les fiches distinguent compétence spécialisée, généralisation, opération réflexive, exposition, initiative, gains, nuisances, dépenses et retour au parent. Même une réponse correcte peut dissimuler une prévision fausse. La recherche d’un autre utilisateur porte aussi sur un jeu terminé et une opération interne.
+
+A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isolé. Aucun accès aux confirmations ou à D. Aucun changement des spécialistes, de H, U447z, AC, du défaut ou du site.

@@ -89,3 +89,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 - [U877a — Apprendre les conditions d’une équivalence](U877-protocole.md). Protocole C figé pour LOGI, 27 comparaisons et deux ordres d’acquisition. La même expérience sert à éprouver la composition et le maintien d’un acquis sous changement de contexte. Aucun effet natif présumé.
 
 - [U877b — Apprentissage et révision de la portée](U877-resultats.md) · [Fiche LOGI](distillation/LOGI.md). En C isolé, 128/128 avec le parent relu contre 33 à froid. La correction locale fait tomber l’ancienne recomposition à 32 et transforme 768 prévisions encore valables en autant d’indéterminations. Les 20 736 épisodes sont reproduits. Pas de gain natif.
+
+- [U878a — Fécondité croisée à chaque distillation](U878-fecondite.md). [Mandat](GSA-fecondite-croisee.md), [jeu de données](GSA-fecondite-U876.json) et [matrice initiale](GSA-matrice-U876.csv) vérifiés sur les 40 départs et 270 niveaux de U876b. Dix pistes à instruire séparément. Aucun rôle dans le choix de K.

@@ -1,0 +1,570 @@
+{
+  "version": 1,
+  "usage": "Examen hors moteur. Relevé partiel, sans rôle dans la décision. Lignes de travail proposées par la coordination.",
+  "reference": "7fcc74407001d721ea8d40ae84deea91883e439c",
+  "base": "docs/unified/",
+  "source": "evidence/U876b-levels.json.gz",
+  "unite": "Chaque fiche de lien conserve la portée de son essai historique. Aucun transfert de son verdict à U876 sans contrôle.",
+  "codes": {
+    "NR": "Non renseigné dans cet extrait",
+    "S": "Même source ou membre de la composition, à examiner séparément"
+  },
+  "liens": [
+    {
+      "id": "L01",
+      "sources": [
+        "CATL"
+      ],
+      "beneficiaire": "HOLE",
+      "principe_candidat": "Distinguer des classes",
+      "usage": "Passer des suites aux relations entre contenant et contenu",
+      "constat_limite": "Calcul partagé et liaison fournie",
+      "prochaine_question": "Comparer à perception égale avec et sans le classifieur commun. Ne pas lui imputer les six niveaux du paquet.",
+      "preuve": "distillation/HOLE.md"
+    },
+    {
+      "id": "L02",
+      "sources": [
+        "HOLE"
+      ],
+      "beneficiaire": "MIND",
+      "principe_candidat": "Préparer un contraste",
+      "usage": "Comparer des conséquences de quantité et de position",
+      "constat_limite": "Réemploi dirigé. Retirer la suite après 80 gestes communs ramène à 5/6 dans ce dispositif",
+      "prochaine_question": "Isoler la préparation de la préférence entre paires et du regroupement seul.",
+      "preuve": "U868-resultats.md"
+    },
+    {
+      "id": "L03",
+      "sources": [
+        "MIND"
+      ],
+      "beneficiaire": "THER",
+      "principe_candidat": "Distribuer des contributions",
+      "usage": "Étendre les quantités aux portions de chemins",
+      "constat_limite": "Calcul factorisé par le développeur. MIND conserve ses 92 gestes",
+      "prochaine_question": "Retirer seulement la possibilité de contributions multiples. Distinguer la recherche sur les étendues.",
+      "preuve": "distillation/THER.md"
+    },
+    {
+      "id": "L04",
+      "sources": [
+        "HOLE"
+      ],
+      "beneficiaire": "THER",
+      "principe_candidat": "Séparer des lois par une action utile",
+      "usage": "Exploiter le premier clic pour distinguer les prévisions",
+      "constat_limite": "Correspondance explicitée. Part du mécanisme commun à isoler",
+      "prochaine_question": "Comparer à mêmes hypothèses et sans préférence pour le contraste.",
+      "preuve": "distillation/THER.md"
+    },
+    {
+      "id": "L05",
+      "sources": [
+        "LS19"
+      ],
+      "beneficiaire": "LS20",
+      "principe_candidat": "Conserver un groupe",
+      "usage": "Suivre les parties à une autre échelle",
+      "constat_limite": "Groupe partagé, retrait coûte le premier crédit. Le retrait de la tolérance au contour ne coûte rien ici",
+      "prochaine_question": "Distinguer la contribution du groupe de celle du contour. Origine conjointe, même famille.",
+      "preuve": "U871-continuite.md"
+    },
+    {
+      "id": "L06",
+      "sources": [
+        "LS20"
+      ],
+      "beneficiaire": "LS19",
+      "principe_candidat": "Réexaminer un refus",
+      "usage": "Limiter les reprises à un changement pertinent",
+      "constat_limite": "Choix différent au geste 9, pas de crédit supplémentaire",
+      "prochaine_question": "Trouver une situation où rouvrir aide et une où cela nuit. Même famille.",
+      "preuve": "distillation/LS19.md"
+    },
+    {
+      "id": "L07",
+      "sources": [
+        "LS20"
+      ],
+      "beneficiaire": "LS19",
+      "principe_candidat": "Préserver un effectif",
+      "usage": "Tester la recevabilité d’une permutation au niveau 2",
+      "constat_limite": "Analogie rejetée à juste titre quand six deviennent cinq. Aucune solution de remplacement établie",
+      "prochaine_question": "Rechercher une transformation qui modifie la population. Conserver le cas négatif.",
+      "preuve": "distillation/LS20.md"
+    },
+    {
+      "id": "L08",
+      "sources": [
+        "CATL",
+        "HOLE"
+      ],
+      "beneficiaire": "interne:verification",
+      "principe_candidat": "Choisir une expérience entre raisonnements",
+      "usage": "Sélectionner une comparaison informative",
+      "constat_limite": "C. 204/560 au quatrième palier contre 118 en immédiat, 232 pour un autre critère",
+      "prochaine_question": "Distinguer effet sur les premiers paliers et sur une tâche ultérieure.",
+      "preuve": "U866-resultats.md"
+    },
+    {
+      "id": "L09",
+      "sources": [
+        "LS19",
+        "LS20"
+      ],
+      "beneficiaire": "interne:revision",
+      "principe_candidat": "Conserver ou rouvrir une preuve",
+      "usage": "Recomposer les correspondances par preuve",
+      "constat_limite": "C. Sous repères fidèles 159/576 contre 150 auparavant. Les changements secrets produisent 22 réponses fausses sur les jumeaux",
+      "prochaine_question": "Déterminer la limite de validité quand l’identité des rôles est incertaine.",
+      "preuve": "U875-resultats.md"
+    },
+    {
+      "id": "L10",
+      "sources": [
+        "CATL"
+      ],
+      "beneficiaire": "interne:controle",
+      "principe_candidat": "Classer une occasion de vérification",
+      "usage": "Décider si vérifier une conversion vaut la peine",
+      "constat_limite": "Laboratoire exposé. 211 preuves, contrôle systématique moins coûteux à réponses égales",
+      "prochaine_question": "Vérifier le coût total en présence de la voie littérale.",
+      "preuve": "U863-apprendre-verification.md"
+    }
+  ],
+  "jeux": [
+    {
+      "jeu": "AMZE",
+      "famille": "AMZE",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 6,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "AS66",
+      "famille": "AS66",
+      "lot": "B",
+      "niveaux": 9,
+      "reussis": 0,
+      "non_atteints": 8,
+      "rupture": {
+        "niveau": 1,
+        "etat": "attempt",
+        "gestes": 11,
+        "arret": "no-anchored-operator",
+        "diagnostic_analogie": "a instruire"
+      }
+    },
+    {
+      "jeu": "CATL",
+      "famille": "CATL",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 6,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "CATR",
+      "famille": "CATR",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 6,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "CAVA",
+      "famille": "CAVA",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 6,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "CONN",
+      "famille": "CONN",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 0,
+      "non_atteints": 5,
+      "rupture": {
+        "niveau": 1,
+        "etat": "attempt",
+        "gestes": 2,
+        "arret": "no-anchored-operator",
+        "diagnostic_analogie": "a instruire"
+      }
+    },
+    {
+      "jeu": "DAME",
+      "famille": "DAME",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 0,
+      "non_atteints": 5,
+      "rupture": {
+        "niveau": 1,
+        "etat": "attempt",
+        "gestes": 2,
+        "arret": "no-anchored-operator",
+        "diagnostic_analogie": "a instruire"
+      }
+    },
+    {
+      "jeu": "DICO",
+      "famille": "DICO",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 0,
+      "non_atteints": 5,
+      "rupture": {
+        "niveau": 1,
+        "etat": "attempt",
+        "gestes": 2,
+        "arret": "no-anchored-operator",
+        "diagnostic_analogie": "a instruire"
+      }
+    },
+    {
+      "jeu": "DIM6",
+      "famille": "DIM6",
+      "lot": "A",
+      "niveaux": 8,
+      "reussis": 8,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "DNOI",
+      "famille": "DNOI",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 6,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "FITE",
+      "famille": "FITE",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 0,
+      "non_atteints": 5,
+      "rupture": {
+        "niveau": 1,
+        "etat": "attempt",
+        "gestes": 2,
+        "arret": "no-anchored-operator",
+        "diagnostic_analogie": "a instruire"
+      }
+    },
+    {
+      "jeu": "FT09",
+      "famille": "FT09",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 6,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "HOLE",
+      "famille": "HOLE",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 6,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "LOGI",
+      "famille": "LOGI",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 6,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "LS19",
+      "famille": "LS19/20",
+      "lot": "B",
+      "niveaux": 8,
+      "reussis": 1,
+      "non_atteints": 6,
+      "rupture": {
+        "niveau": 2,
+        "etat": "attempt",
+        "gestes": 32,
+        "arret": "no-reachable-difference",
+        "diagnostic_analogie": "a instruire"
+      }
+    },
+    {
+      "jeu": "LS20",
+      "famille": "LS19/20",
+      "lot": "B",
+      "niveaux": 7,
+      "reussis": 7,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "MEMO",
+      "famille": "MEMO",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 2,
+      "non_atteints": 3,
+      "rupture": {
+        "niveau": 3,
+        "etat": "attempt",
+        "gestes": 5,
+        "arret": "no-anchored-operator",
+        "diagnostic_analogie": "a instruire"
+      }
+    },
+    {
+      "jeu": "MIND",
+      "famille": "MIND",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 6,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "REWI",
+      "famille": "REWI",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 0,
+      "non_atteints": 5,
+      "rupture": {
+        "niveau": 1,
+        "etat": "attempt",
+        "gestes": 3,
+        "arret": "no-reachable-difference",
+        "diagnostic_analogie": "a instruire"
+      }
+    },
+    {
+      "jeu": "RLAI",
+      "famille": "RLAI",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 6,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "SB26",
+      "famille": "SB26",
+      "lot": "B",
+      "niveaux": 8,
+      "reussis": 8,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "SC25",
+      "famille": "SC25",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 0,
+      "non_atteints": 5,
+      "rupture": {
+        "niveau": 1,
+        "etat": "attempt",
+        "gestes": 2,
+        "arret": "no-anchored-operator",
+        "diagnostic_analogie": "a instruire"
+      }
+    },
+    {
+      "jeu": "SEQN",
+      "famille": "SEQN",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 6,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "SERI",
+      "famille": "SERI",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 6,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "SKBN",
+      "famille": "SKBN",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 1,
+      "non_atteints": 4,
+      "rupture": {
+        "niveau": 2,
+        "etat": "attempt",
+        "gestes": 4,
+        "arret": "no-reachable-difference",
+        "diagnostic_analogie": "a instruire"
+      }
+    },
+    {
+      "jeu": "SS02",
+      "famille": "Sinking Star",
+      "lot": "B",
+      "niveaux": 8,
+      "reussis": 8,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "SS03",
+      "famille": "Sinking Star",
+      "lot": "A",
+      "niveaux": 8,
+      "reussis": 8,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "SS04",
+      "famille": "Sinking Star",
+      "lot": "A",
+      "niveaux": 8,
+      "reussis": 8,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "SS05",
+      "famille": "Sinking Star",
+      "lot": "A",
+      "niveaux": 8,
+      "reussis": 8,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "SS06",
+      "famille": "Sinking Star",
+      "lot": "A",
+      "niveaux": 8,
+      "reussis": 1,
+      "non_atteints": 6,
+      "rupture": {
+        "niveau": 2,
+        "etat": "attempt",
+        "gestes": 11,
+        "arret": "capacity",
+        "diagnostic_analogie": "a instruire"
+      }
+    },
+    {
+      "jeu": "SS07",
+      "famille": "Sinking Star",
+      "lot": "A",
+      "niveaux": 8,
+      "reussis": 8,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "SS08",
+      "famille": "Sinking Star",
+      "lot": "A",
+      "niveaux": 8,
+      "reussis": 3,
+      "non_atteints": 4,
+      "rupture": {
+        "niveau": 4,
+        "etat": "attempt",
+        "gestes": 59,
+        "arret": "capacity",
+        "diagnostic_analogie": "a instruire"
+      }
+    },
+    {
+      "jeu": "SS09",
+      "famille": "Sinking Star",
+      "lot": "A",
+      "niveaux": 8,
+      "reussis": 1,
+      "non_atteints": 6,
+      "rupture": {
+        "niveau": 2,
+        "etat": "observed",
+        "gestes": 0,
+        "arret": "capacity",
+        "diagnostic_analogie": "a instruire"
+      }
+    },
+    {
+      "jeu": "SS10",
+      "famille": "Sinking Star",
+      "lot": "A",
+      "niveaux": 8,
+      "reussis": 3,
+      "non_atteints": 4,
+      "rupture": {
+        "niveau": 4,
+        "etat": "attempt",
+        "gestes": 13,
+        "arret": "capacity",
+        "diagnostic_analogie": "a instruire"
+      }
+    },
+    {
+      "jeu": "SS18",
+      "famille": "Sinking Star",
+      "lot": "A",
+      "niveaux": 8,
+      "reussis": 0,
+      "non_atteints": 7,
+      "rupture": {
+        "niveau": 1,
+        "etat": "attempt",
+        "gestes": 4,
+        "arret": "capacity",
+        "diagnostic_analogie": "a instruire"
+      }
+    },
+    {
+      "jeu": "STCK",
+      "famille": "STCK",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 0,
+      "non_atteints": 5,
+      "rupture": {
+        "niveau": 1,
+        "etat": "attempt",
+        "gestes": 2,
+        "arret": "no-anchored-operator",
+        "diagnostic_analogie": "a instruire"
+      }
+    },
+    {
+      "jeu": "SYME",
+      "famille": "SYME",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 6,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "THER",
+      "famille": "THER",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 6,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "TR87",
+      "famille": "TR87",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 6,
+      "non_atteints": 0
+    },
+    {
+      "jeu": "ZIPP",
+      "famille": "ZIPP",
+      "lot": "B",
+      "niveaux": 6,
+      "reussis": 6,
+      "non_atteints": 0
+    }
+  ]
+}

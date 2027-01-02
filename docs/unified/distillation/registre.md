@@ -121,6 +121,8 @@ U839 et U841, [contrôle des deux premières dispositions](../evidence/U843a-pre
 
 ### Transmission de H vers K en développement
 
+À chaque apport, [chercher ses bénéficiaires hors source et ses limites](../U878-fecondite.md), puis examiner la première rupture dans le sens inverse. Les exemples du [mandat](../GSA-fecondite-croisee.md), le [détail U876](../GSA-fecondite-U876.json) et la [matrice initiale](../GSA-matrice-U876.csv) restent immuables et hors décision. Un apport enseigné a toute sa valeur. La provenance et l’effet sont deux résultats distincts.
+
 Chaque distillation ouvre désormais trois verdicts selon le [mandat permanent](../GSA-trois-niveaux-enrichissement-intellectuel.md) et la [fiche commune](../GSA-fiche-trois-niveaux.md). N1 concerne la spécialité, N2 la généralisation et le retour, N3 les opérations intellectuelles de GSA. Chacun conserve son propre degré de preuve V0 à V4. Les dossiers antérieurs restent à examiner lorsque leur état est inconnu. [Première fiche et limites](CATL.md).
 
 | Fiche | Crédits dans K | Spécialité → parent | Parent → spécialité | Persistance |
