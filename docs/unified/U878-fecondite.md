@@ -101,3 +101,5 @@ A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isol�
 [U894b · Construire le contrôle d’une mesure](U894-resultats.md). C isolé, N3 V2. Après redémarrage, 96 réponses rétablies sur 240 lignes sous inversion fixe, 84 avec le contrôle uniforme. Une inversion entre les deux lectures produit encore 96 erreurs si elle n’est pas envisagée. Aucune activation native.
 
 [U895a · Identifier un motif à travers plusieurs vues](U895-protocole.md). HK natif sur REWI. Réemploi du service de mesure, trois profils supplémentaires et une clause. K consulte des images stables. Le gel confronte la conjonction de marques, la mémoire de couverture et les canaux de désignation aux 40 départs appariés et à 21 conditions sur quatre admissions.
+
+[U895b · Comparer dans plusieurs vues](U895-resultats.md). [REWI](distillation/REWI.md) atteint 6/6 en 29 gestes. K instruit atteint 31/40 et 218/270 en 5 154 gestes, 39 autres parcours identiques. Le retrait de la mémoire des consultations ou de la conjonction des marques donne 0/6. Réemploi explicite d’un service de DICO. Aucun gain indépendant.
