@@ -210,6 +210,7 @@ test('two supplied clauses contain no trajectory or address',()=>{
   const {lessons,result}=derive(read(asset).sources);
   assert.deepEqual(lessons,paired.active.lessons);
   assert.deepEqual(contrast.neither,contrast.previous);
+  assert(Object.keys(contrast).every(k=>/^[a-z]+$/.test(k)));
   assert.equal(lessons.length,49);
   assert.equal(result.cases.filter(q=>q.checked).length,299);
   assert.equal(result.cases.filter(q=>q.relation==='discovery').length,22);
