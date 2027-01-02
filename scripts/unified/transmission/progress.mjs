@@ -81,7 +81,7 @@ export function progress(batch,model='active',base='empty'){
         // Count a reconstruction only on the original opening.
         const latent=e.proof.acquisition?.distinction?.latent;
         if(!j)for(const entry of e.proof.acquisition?.distinction?.recoveries??[])
-          add('revival',entry,entry.proof.work?.formed??0,entry.applied);
+          add(entry.reason?'relevance':'revival',entry,entry.proof.work?.formed??0,entry.applied);
         if(!j&&latent)add(latent.overlay?'overlay':'occupancy',latent,latent.considered.length,latent.applied);
         for(const a of e.proof.attempts){
           const p=a.admission??a.deferredActivation?.indirect;
@@ -107,7 +107,7 @@ export function progress(batch,model='active',base='empty'){
         historical:h.k,prior:item(old,i),reference:paired,trained:main,
         attribution:i<=k.won?i>trained.won?'lost':'preserved':i<=trained.won?
           i===k.won+1?'first-addition':'later-enabled':main.status==='unseen'?'unseen':'open',
-        teaching:main.used?'explicit-use':main.ranking?.some(t=>t.preferred||['access','duration','substitution','opportunity','occupancy','admission','reliability','overlay','survey','revival'].includes(t.mechanism)&&t.applied)?'search-guidance':
+        teaching:main.used?'explicit-use':main.ranking?.some(t=>t.preferred||['access','duration','substitution','opportunity','occupancy','admission','reliability','overlay','survey','revival','relevance'].includes(t.mechanism)&&t.applied)?'search-guidance':
           main.ranking?.length?'search-consultation':main.need?'unrealized':'none'});
     }
   }
