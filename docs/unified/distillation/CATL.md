@@ -95,3 +95,7 @@ Rapprochement fourni. L'opération de classification est réutilisée sur les pr
 ### [U892b · La mesure et son résumé](../U892-resultats.md)
 
 N3 V2 sur les régimes stables. Le classifieur apprend des prédicats sur les résultats d’affectations. Huit restituent correctement les 32 combinaisons à la longueur suivante. Leur réemploi dans la préparation d’une enquête procure 36 réponses supplémentaires après redémarrage en C. L’analogie a été fournie.
+
+### [U894b · Contrôler sa lecture](../U894-resultats.md)
+
+Deux restitutions apprises exigent des contrôles différents devant le même premier résultat. En C, l’élève conserve 96 réponses après redémarrage contre 84 à contrôle uniforme. N3 V2.

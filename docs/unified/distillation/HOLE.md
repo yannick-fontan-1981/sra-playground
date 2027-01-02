@@ -70,3 +70,7 @@ Une enquête préparée peut distinguer ce qui importera à la demande suivante.
 ### [U892b · La mesure et son résumé](../U892-resultats.md)
 
 N3 V2 sur les régimes stables. L’enquête discriminante reste utile si le calcul suivant préserve sa distinction. En C, l’élève en éprouve les deux issues et prépare les témoins qui conserveront le contraste. L’inversion imprévue du signal invalide 96 apprentissages. Le lien de conception avec HOLE a été fourni.
+
+### [U894b · Contrôler sa lecture](../U894-resultats.md)
+
+Pour vérifier une expérience ambiguë, le programme choisit une nouvelle disposition qui sépare les interprétations utiles. Un contrôle uniforme perd 12 réponses différées sur 240 lignes. L’analogie de conception reste fournie. N3 V2 en C.

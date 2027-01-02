@@ -51,3 +51,7 @@ Proposition hors décision pour C. Devant deux raisonnements qui diffèrent par 
 ### [U892b · La mesure et son résumé](../U892-resultats.md)
 
 N3 V2 sur les régimes stables. Le risque de perdre une distinction avant la lecture a inspiré ce transfert fourni vers le raisonnement. En C, préparer la mesure selon le résumé appris produit 36 réponses supplémentaires après redémarrage. La convention inversée produit 96 erreurs. La lecture transitoire en jeu reste ouverte.
+
+### [U894b · Contrôler sa lecture](../U894-resultats.md)
+
+L’hypothèse de perte de distinction entre opérations conduit à choisir un second test selon la convention apprise, N3 V2 en C. La lecture transitoire du jeu demeure non résolue.

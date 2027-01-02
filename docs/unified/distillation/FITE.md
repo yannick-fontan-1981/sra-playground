@@ -34,3 +34,7 @@ Une occasion de raisonnement peut aussi être perdue avant l’instant où elle 
 ## Persistance et limites
 
 Les ajustements sont intrapartie. Une exécution neuve à froid reproduit les 48 commandes sans souvenir du départ précédent. Le professeur conserve sa capacité intacte et peut aussi résoudre par une autre voie en 105 commandes. Ce dossier ne qualifie ni la complétude de toutes les compétences possibles du jeu ni un transfert aveugle.
+
+### [U894b · Contrôler sa lecture](../U894-resultats.md)
+
+L’idée de préserver un moyen de contrôle pour plus tard a orienté la construction d’une seconde lecture en C. Cette analogie de conception ne démontre pas un transfert depuis le lecteur natif. Le statut N3 propre à FITE reste V0.
