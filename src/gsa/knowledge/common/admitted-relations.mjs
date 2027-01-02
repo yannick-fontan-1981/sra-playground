@@ -161,8 +161,9 @@ const sampleView=compileQuestion([
   ['change-disagreement','available-selector','recognizable-reference']
 ]);
 import {reconcile as identifyProjections} from './apparent-membership.mjs';
+import {opportunity} from './competing-uses.mjs';
 import {substitute} from './auxiliary-bearers.mjs';
-const flags=['noAlignment','noRecount','huesAlone','omitImages','movingOnly','directResource','reverseResource','inheritedResource','suppressResource','noResource','noHandoff','noAuxiliary','oneBearer','anonymousMaterial','synchronous','sameWeight','noReservations','noConcurrent','occupiedAlone','samePhase','lateOnly','earlyOnly','unrestricted','directValidity','inheritedValidity','withholdValidity','reverseValidity','noPosition','keepExpired','ignoreClosed','ignoreAbsent','noRemaining','denyService','noMemoryOfRoles','noThreshold','noPrecedence','noTie','noPrice','noBalance','sumAims','noPreimage','freeHandling','unitPlacement','singleImage','denyWindow','contactFree','persistFile','directWindows','inheritedWindows','reverseWindows','broadScope','withholdWindows','blanket','directAttainment','inheritedAttainment','reverseAttainment','withholdAttainment','hardAttainment','singleEffect','latestDisplacement','noJointShift','noDisplacedClaim','fixedTariff','noCredit','unscaledPriority','noInverse','directSuccessor','fixedSuccessor','inheritedSuccessor','reverseSuccessor','withholdSuccessor','onlyFullRoute','fixedCoordinates','opaqueDisplay','nearView','revisitAll','staticWindow','separateGround','globalClose','literalValues','oneReference','noRecall','lastRenewal','separateQuotients','onlyPresentSite','noSuccessor','singleUseOnly','ignorePurpose','ignoreRenewal','waitForChange','noSeries','noSpacedSupply','unpaintedOnly','shiftWitness','everyEffect','noFootprint','noQuotient','noOperator','identityOnly','remeasure','noVocabulary','noRoleTransfer','noBackwards','noReframe','fixedHue','fixedScale','fixedPose','singleSource','unselectedOnly',
+const flags=['unpricedNeed','nearestReceipt','directOpportunity','reverseOpportunity','inheritedOpportunity','suppressOpportunity','noOpportunity','noResidual','afterProvision','weakOpportunity','onlyReceipt','noAlignment','noRecount','huesAlone','omitImages','movingOnly','directResource','reverseResource','inheritedResource','suppressResource','noResource','noHandoff','noAuxiliary','oneBearer','anonymousMaterial','synchronous','sameWeight','noReservations','noConcurrent','occupiedAlone','samePhase','lateOnly','earlyOnly','unrestricted','directValidity','inheritedValidity','withholdValidity','reverseValidity','noPosition','keepExpired','ignoreClosed','ignoreAbsent','noRemaining','denyService','noMemoryOfRoles','noThreshold','noPrecedence','noTie','noPrice','noBalance','sumAims','noPreimage','freeHandling','unitPlacement','singleImage','denyWindow','contactFree','persistFile','directWindows','inheritedWindows','reverseWindows','broadScope','withholdWindows','blanket','directAttainment','inheritedAttainment','reverseAttainment','withholdAttainment','hardAttainment','singleEffect','latestDisplacement','noJointShift','noDisplacedClaim','fixedTariff','noCredit','unscaledPriority','noInverse','directSuccessor','fixedSuccessor','inheritedSuccessor','reverseSuccessor','withholdSuccessor','onlyFullRoute','fixedCoordinates','opaqueDisplay','nearView','revisitAll','staticWindow','separateGround','globalClose','literalValues','oneReference','noRecall','lastRenewal','separateQuotients','onlyPresentSite','noSuccessor','singleUseOnly','ignorePurpose','ignoreRenewal','waitForChange','noSeries','noSpacedSupply','unpaintedOnly','shiftWitness','everyEffect','noFootprint','noQuotient','noOperator','identityOnly','remeasure','noVocabulary','noRoleTransfer','noBackwards','noReframe','fixedHue','fixedScale','fixedPose','singleSource','unselectedOnly',
   'skipReference','oneStroke','allPast','reflection','freshScale','strictIndicator','smallestOnly',
   'ignoreCounter','outerWitness','blindMark','unmarkedOrder','freshView','directView','firstAtom','sequential','descending','onlyAdjacent','ignoreViewValue',
   'suppressView','inheritedView','reverseView',
@@ -201,6 +202,7 @@ export function admission({lessons,controls}){
   const successors=known.includes('alteration')&&!options.noVocabulary?vocabulary():null;
   const membership=allows('embodiment','relation')?
     (x,menu,cost)=>identifyProjections(x,menu,cost,options):undefined;
+  const prior=allows('opportunity','provision');
   const auxiliary=allows('substitution','resource')?substitute(options):null;
   const intervals=allows('sequenceOfAccess','windows');
   const discharge=intervals&&allows('discharge','remaining');
@@ -214,6 +216,10 @@ export function admission({lessons,controls}){
       if(discharge&&!options.lateOnly)
         return revocable(g,x,need,ctx,ledger,rights);
       return;
+    }
+    if(prior){
+      const adjust=opportunity(g,x,need,ctx,ledger,options);
+      if(adjust||ledger.stats.cut)return adjust;
     }
     const addition=auxiliary?.(g,x,need,ctx,ledger);
     if(addition||ledger.stats.cut)return addition;
@@ -448,7 +454,7 @@ export function admission({lessons,controls}){
     return !options.noSharedTest&&!options.noOther&&x?.mode==='relays'&&
       x.other&&!!state.available.get('response')?.law?.matrix;
   }
-  return {membership,obligations:intervals||value||auxiliary?estimate:undefined,
+  return {membership,obligations:intervals||value||auxiliary||prior?estimate:undefined,
     reset,observe,prepare,contribute,pending,offeredTest,settle:(x,c)=>x.mode==='carried'&&x.interventions?successors?.settle(x,c):x.mode==='indexed'||x.mode==='sustained'||x.mode==='scoped'?undefined:x.mode==='transport'?impulses?.settle(x,c):x.mode==='scripts'?effects?.settle(x,c):x.mode==='patterns'?inherited?.settle(x,c):x.mode==='cohorts'?undefined:x.mode==='serial'?signs?.settle(x,c):x.mode==='supply'?undefined:x.mode==='streams'?dictionary?.settle(x,c):x.mode==='networks'||x.mode==='allocations'||x.mode==='categories'?undefined:x.mode==='relays'?matrix?.settle(x,c):experience?.settle(x,c),late:!!options.late,unreserved:!!options.unreserved,
     reconsider:(...args)=>reconsider(...args,options,ground),
     project:(x,...args)=>domain[x.mode].anticipate(x,...args),

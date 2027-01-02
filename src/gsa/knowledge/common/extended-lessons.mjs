@@ -2,6 +2,14 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  opportunity:{
+    need:'compare-an-outstanding-use-with-competing-investigation',
+    roles:['maker','material','recipient','investigator'],
+    indices:{clues:['scarce-supply','necessary-connection'],against:'alternative-route'},
+    choices:['provision'],
+    prediction:{predict:'a-lasting-service-can-free-an-investigator',rival:'the-supply-is-still-needed-elsewhere'},
+    exceptions:['unknown-mobility','preexisting-duty','misleading-shortcut'],parent:'conditional-effect'
+  },
   embodiment:{
     need:'account-for-more-visible-marks-than-independent-roles',
     roles:['role','appearance','affordance','producer'],
