@@ -293,3 +293,5 @@ A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isol�
 [U939a · Retraits de continuité](U939-protocole.md). Huit suppressions locales, leur union et le maintien sur les sept diagnostics après le premier crédit. Aucun échange de mémoire. Prévisions exposées à éprouver, aucun transfert présumé.
 
 [U938b · Reprise après démenti](U938-resultats.md) et [U937b · chronologie](U937-resultats.md). Sur A+B, K prudent seul gagne le quatrième niveau de SS08, 250/270 et 35/40, zéro perte et zéro gain hors des quatre diagnostics. Tolérer une loi de blocage coûte sept niveaux sur SS18. [Distillation et limites](distillation/SS08.md).
+
+[U940a · Détour après démenti](U940-protocole.md) et [cinq préparations distinctes](U940-programme.md). C isolé, 32 couples prévus. Séparer l'évitement, la réaction au retour et l'absence d'issue. Les lignes 6, 9, 15 et 16 ont des hypothèses et des comparaisons propres.

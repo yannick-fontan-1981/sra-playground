@@ -22248,3 +22248,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U938b · Reprise après démenti](U938-resultats.md) et [U937b · chronologie](U937-resultats.md). Sur A+B, K prudent seul gagne le quatrième niveau de SS08, 250/270 et 35/40, zéro perte et zéro gain hors des quatre diagnostics. Tolérer une loi de blocage coûte sept niveaux sur SS18. [Distillation et limites](distillation/SS08.md).
 
 [U932c · Vingt chantiers et cinq dossiers](U932-suivi.md). Contrôle des niveaux de la même condition sur les cinq dossiers ouverts, 18/38 dans K prudent. Suivi des limites et des travaux à reprendre après U938.
+
+[U940a · Détour après démenti](U940-protocole.md) et [cinq préparations distinctes](U940-programme.md). C isolé, 32 couples prévus. Séparer l'évitement, la réaction au retour et l'absence d'issue. Les lignes 6, 9, 15 et 16 ont des hypothèses et des comparaisons propres.

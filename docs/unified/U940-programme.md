@@ -1,0 +1,23 @@
+# U940 · Épreuves indépendantes de révision et d’apprentissage
+
+[Suivi des vingt chantiers](U932-suivi.md) · [Mandat d'apprentissage](GSA-distillation-apprentissage-autonome.md) · [Affinités](GSA-metaconnaissance-affinites-intellectuelles.md) · [Pico](GSA-Pico-redistillation.md) · [Algèbres](GSA-algebres-mandat.md)
+
+## Portée de la première préparation
+
+Ce programme décompose les futurs verdicts. Les calculs de C sont isolés. Les problèmes construits et les lecteurs de laboratoire n'alimentent ni les parties natives ni leurs mémoires. Les gels [U939](U939-protocole.md) sur la continuité de H et [U938](U938-protocole.md) sur la reprise de K demeurent séparés. Le diagnostic HK suivant porte sur les coûts du niveau 2 après une continuité risquée au niveau 1 de SS18. Il ne fournit aucune donnée aux cinq expériences ci-dessous.
+
+| Ligne | Hypothèse et cas de départ déjà exposé | Comparaison à fixer avant la nouvelle exécution | Prochaine pièce et cause possible d'un échec |
+|---|---|---|---|
+| 19, G, R et PC6 | [U934b](U934-resultats.md), la disparition d'une charge sans support contredit la prévision. Un passage alternatif praticable permettrait une révision observable. | Même première image, franchissement après dépôt ou perte de la charge, voie secondaire accessible ou coupée. Comparer activité, observation payée, lecteur antérieur et direct. | Génération et témoin de faisabilité indépendants. Vérifier que le lecteur a vraiment engagé le passage avant d'attribuer un gain au retour. |
+| 06 et N3 | Une expérience répétée peut faire découvrir qu'une sortie dépend de la conservation de sa source. Le nom du service n'est pas prédictif. | Apprentissage de la dépendance sur observations avant/après. Programme identique, réouverture en processus propre sans exemples, retrait et permutation de la mémoire, conflit de contexte et vérification du premier domaine après apprentissage du second. | Archive de relation de taille bornée. Si la règle est déjà codée dans les comparaisons ou si un renommage suffit, l'acquisition reste ouverte. |
+| 09 et E | [U927d](U927-resultats.md) part de relations déclarées. Des effets observés séparément devraient suffire à proposer une liaison encore inédite. | Retirer les contrats, ne donner que les essais isolés, comparer à l'appariement à plat, aux contrats hérités et au témoin informé. Inverser la disponibilité d'un producteur rival. | Construire les profils avant de voir la demande. Distinguer relation produite, relation consultée, bonne proposition et choix utile. |
+| 15 et S7 | [U919b](U919-resultats.md) distingue une origine indépendante d'un second nom du même appui. Une garantie de repli peut disparaître même si deux opérations restent disponibles. | Retrait de l'identité de l'origine, des obligations de réception et des deux, à même facture. Tester aussi le cas où la réutilisation successive est sûre. | Rejouer la perte réelle et le rétablissement du moyen dans un autre domaine, avec origine commune trompeuse et preuve de repli avant action. Le lien Pico est une hypothèse de filiation. |
+| 16 et A1–A3 | Des effets appris séparément peuvent prédire une complémentarité utile avant le calcul de la paire. | Prévoir deux capacités, l'ordre, la circonstance, l'effet et les inconnues avant projection. Quatre bras, ordre inverse, retrait payé de la présélection, concurrent simple et calcul direct. | Sceller T0, puis T1 après simulation et T2 après réception. Distinguer possibilité de composer, qualité de la prévision et avantage décisionnel. |
+
+## Ce qui pourra compter comme transfert
+
+Les expériences de raisonnement peuvent partager les observations isolées et les noms de variables, avec quatre verdicts autonomes. Les apprentissages ne lisent ni les réponses de l'examinateur ni les exemples des mandats. Un modèle construit à partir d'un contrat complet a une provenance différente d'un profil induit. Conserver à part le bilan du lecteur ordinaire et ses hypothèses fournies. Aucune équivalence implicite entre l'adaptation d'un lecteur de laboratoire et une faculté de K natif.
+
+Séparer changement de présentation, nouvelle combinaison dans le domaine, emploi dans une famille fonctionnellement différente, analogie nuisible et absence d'occasion. Comparer aussi des cas où garder le plan initial demeure le bon choix. Pour l'apprentissage longitudinal, exiger un processus neuf, l'indisponibilité des données initiales et une branche à mémoire retirée à coût de décision apparié. Aucun succès déduit d'un nombre de contrats, de requêtes ou de prévisions.
+
+Les cohortes et les budgets seront scellés par expérience. Aucun élargissement du jury ou des confirmations. [R138](U935-R138-2027-01-02.md) reste au stade de préparation.
