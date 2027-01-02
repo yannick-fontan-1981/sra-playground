@@ -15,11 +15,11 @@ export function reference(path,arm='active'){
   assert.equal(r.size,40);
   return r;
 }
-export function execute({source,paired,contrast,focus,outputs,previous,targeted,general}){
+export function execute({source,contrastSource=source,paired,contrast,focus,outputs,previous,targeted,general}){
   const [which,root]=process.argv.slice(2);
   if(!which||which==='contrast'){
     checkedReport(outputs[0],root,contrast,focus,batch=>{
-      const s=analyze(batch,{arms:contrast,codes:focus,source,reference:reference(previous)});
+      const s=analyze(batch,{arms:contrast,codes:focus,source:contrastSource,reference:reference(previous)});
       targeted(s);
       return s.report;
     });
@@ -35,6 +35,11 @@ export function execute({source,paired,contrast,focus,outputs,previous,targeted,
       general(s);
       return report;
     });
+  }
+  if(!which&&source!==contrastSource){
+    const first=read(outputs[0]).room,second=read(outputs[1]).room;
+    assert.deepEqual(first.manifest,second.manifest);
+    assert.deepEqual(first.arms.combined,second.arms.active);
   }
   if(!which||which==='levels'){
     const x=progress(read(outputs[1]));

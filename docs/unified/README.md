@@ -21968,3 +21968,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U875b — Réviser les preuves dans leur propre repère](U875-resultats.md). LS19 et LS20 N3 en C, 360 réemplois valides et 159 réussites conjointes sur 576 épisodes contre 150 avec U873, 55 gains et 46 pertes. Dans 48 cas où les rôles changent en secret, 34 réemplois invalides. Le retrait de l’identité supposée conserve 95 preuves sans erreur sur l’ensemble. Aucun transfert au pilote.
 
 - [U876a — Préserver la possibilité de satisfaire toutes les exigences](U876-protocole.md). Conversion explicite de deux principes de H. K forme les lois concurrentes et fait dépendre la suite des seuls retours observables. 39 tests dont 4 096 couples de lois contrôlés indépendamment. Gel avant mesure A+B et retraits.
+
+- [U876b — 24/40 et 171/270 pour K instruit](U876-resultats.md) · [Fiche RLAI](distillation/RLAI.md). Six crédits en 16 gestes, 39 autres suites inchangées. L’adaptation de la suite à la réception et la révision passent chacune de un à six crédits. Prévenir une annulation possible protège quatre niveaux en ordre inverse. 24 542 gestes rejoués sur admissions de développement.
