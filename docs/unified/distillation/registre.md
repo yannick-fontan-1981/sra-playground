@@ -153,6 +153,8 @@ Chaque distillation ouvre désormais trois verdicts selon le [mandat permanent](
 
 | [SC25](SC25.md) · [U888](../U888-resultats.md) | K instruit 6/6 en 127 gestes | Reconstituer les supports et apprendre trois conséquences avant de les composer | Le lien de changement d’échelle est fourni. Quinze réemplois observés. Le rappel évite douze gestes. Aucune nouvelle réussite hors source | La révision répare une erreur de prévision de taille ou de destination. Construction de moyens de raisonnement par cette même règle à éprouver |
 
+| [AS66](AS66.md) · [U890](../U890-resultats.md) | K instruit 9/9 en 66 gestes | Réunir des mobiles à des emplacements compatibles en projetant plusieurs rythmes | Deux principes communs avec DAME. Recherche du partenaire par profil éprouvée dans K, reprise du passage de bord, 57 retours visuels contrôlés | La révision rétablit une capacité de projection après constat, le réemploi sur ses propres raisonnements reste à éprouver |
+
 ### Autres résultats par version
 
 | Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |

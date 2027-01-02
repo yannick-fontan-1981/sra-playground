@@ -81,3 +81,5 @@ A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isol�
 [U889b · Le choix d'une expérience modifie l'apprentissage suivant](U889-resultats.md). N3 V2 en C. À coût identique, quatre gains sur 24 tâches après redémarrage avec le ciblage appris. L'inversion de l'autorisation future produit quatre pertes. Rapprochement de CATL fourni et prédicats reconstruits. Aucune mémoire native.
 
 [U890a · Relier l'occupation visée, les transformations et les rythmes](U890-protocole.md). Deux hypothèses enseignées depuis AS66. Essai de l'index de services dans K, avec contrôle des partenaires imposés, de l'héritage et des retraits. Gel de 40 départs appariés et 26 bras sur quatre cas autorisés.
+
+[U890b · Prévoir une arrivée compatible malgré des rythmes différents](U890-resultats.md). K instruit 29/40, 204/270, 5 063 commandes. [AS66](distillation/AS66.md) passe de zéro à neuf en 66 gestes. Profils enrichis 9/9, héritage seul 4/9, raccordement fourni 9/9. 39 trajectoires conservées. Onze premières ruptures. Aucun changement des droits.

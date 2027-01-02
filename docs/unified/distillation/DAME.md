@@ -30,3 +30,7 @@
 | Relation réflexive | Avant de construire plusieurs réalisations, chercher une prémisse dont l’absence les condamnerait toutes. Contrôler son coût et le risque de rejeter une autre branche légitime. |
 
 Une prévision expire au moindre désaccord de position, de compte ou d’autorisation. Le modèle retire une hypothèse si les destinations qu'il avait annoncées divergent des marques reçues. Une absence de mesure et un démenti restent distincts. Les trois nouveaux contrats sont publiés. La consultation exige explicitement `inventory` et `passage`. L’empreinte `impression` est contrôlée dans la simulation, en dehors du graphe de consultation. Une recherche libre de partenaires pour les trois contrats n’est pas encore vérifiée. Le réemploi après redémarrage est ici la répétition d’un cours figé, sans transfert de mémoire entre parties.
+
+### [U890b · Retraits croisés](../U890-resultats.md)
+
+La même hypothèse d'acquisition d'une propriété au contact sert après changement de représentation. Son retrait ramène DAME de six à trois niveaux et AS66 de neuf à quatre. Le prolongement est également nécessaire sur cette paire, avec quatre et neuf niveaux perdus. La composition des opérateurs est enseignée. Ni la somme des effets ni une induction inter-jeux ne sont établies.
