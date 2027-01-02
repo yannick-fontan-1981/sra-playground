@@ -233,3 +233,5 @@ A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isol�
 [U925b · Classement scellé avant projection](U925-engagements.md). En C, 320 entrées et 174 premières offres changées par le classement. Effet sur la résolution en attente de T1 et T2.
 
 [U925c · Projections payées avant intervention](U925-engagements.md). 50 premiers appels différents sur 320 entrées en C. Vingt conditions scellées avant réception. Les branches non couvertes restent ouvertes.
+
+[U925d · Prévoir avant de projeter](U925-resultats.md). Sur 160 demandes synthétiques, 92 garanties contre 73 au retrait de l’autorité de classement, 19 gains et zéro perte. Huit recherches simples atteignent également 92 avec davantage de développements. 96 avec une troisième opération conditionnelle. Pas de victoire native revendiquée.
