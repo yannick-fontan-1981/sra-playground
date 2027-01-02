@@ -273,3 +273,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 [U920b · Correction du porteur et conservation des issues dangereuses](U920-resultats.md). K instruit franchit 248/270 niveaux sur les 40 départs de développement, 35 jeux terminés. [SS10](distillation/SS10.md) passe de trois à cinq crédits, dont un en aval. Retraits croisés, 39 autres trajectoires identiques. Sur SS06 la même précaution reste sans effet. La preuve d'un repli financé reste ouverte.
 
 [U921a · Préparer une reprise avec réception financée](U921-protocole.md). S6–S7 et P4-B, N3 en C isolé. Gel de treize conditions, cinq familles et 120 paires. Distinguer une branche financée et suivie, un recalcul et une réponse risquée. Huit tests de construction, sans changement de pilote.
+
+[U921b · Repli conditionnel et réception réelle](U921-resultats.md). En C isolé, 199 réponses sur 240 contre 151, 49 gains et une perte. Les 102 reprises financées puis utilisées conduisent à une réponse. Le calcul a aussi rencontré 22 coupures. Une tentative sans conclusion démontrée écarte à tort une réponse moins chère. Aucun gain natif revendiqué.
