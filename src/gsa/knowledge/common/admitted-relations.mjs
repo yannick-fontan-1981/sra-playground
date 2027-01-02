@@ -130,7 +130,15 @@ const individuate=compileQuestion([
   ['eligible-subset','partitioned-recipients','receptionWindow'],
   ['change-disagreement','common-alphabet','eligible-subset']
 ]);
-const flags=['individualOnly','spendReserve','noReceptionValue','directReception','inheritedReception','withholdReception','reverseReception',
+import * as sustained from './sustained-operation.mjs';
+const preserve=compileQuestion([
+  ['timed-availability','repeated-gauges','duration'],
+  ['body-in-motion','distinct-miniature','directional-control'],
+  ['change-disagreement','body-in-motion','timed-availability','other-bodies']
+]);
+const flags=['noRecovery','noRefusal','fixedMargin','noDurationValue','withholdDuration','directDuration','inheritedDuration','reverseDuration','defaultDuration',
+  'instantOnly','quiet','returnFree','constantRange','noMargin','reverseMotion','retainPlan',
+  'individualOnly','spendReserve','noReceptionValue','directReception','inheritedReception','withholdReception','reverseReception',
   'noBreadth','noWider','noPoint','reverseMembership','ignoreSilence','silenceMeansOutside',
   'fallbackProjection','fixedProfiles','inheritedProjection','withholdProjection','reverseProfiles','pureReading','noOtherBoundary','indifferentSeat','solidBoundary','noTransportRevision','noTransportMemory',
   'noComparisons','oneImpulse','keepArrivals','noReflection','oneWayExtent','noResidual','unobstructedRay','unmarkedSeat','fixedUnit',
@@ -143,7 +151,7 @@ const flags=['individualOnly','spendReserve','noReceptionValue','directReception
   'enumerate','systematic','disable','late','unreserved','ignoreStock','freshInvestigation','noMovement',
   'noRefocus','looseRefocus','observeRefocus','noRevision','noAffinity','invertMotion','unitary','speculative','noFactoring','noCross','noOrder','ignoreOrbit',
   'noTime','uniformTime','noSettlement','nearest','noOcclusion','tickOnRefusal','keepTransient','noFutureReserve','noVariation','noResourceGuide','noCarry','noPriorRole','noPriorDisplacement','noPriorOrder','localOnly','noClock','routeSupply','noFinishBudget','solidEdge','noRangeRepair','separateGeometry','cancelOnDiscovery','eraseView','noSchema','ignoreNewArea'];
-const domain={scoped,transport,scripts,patterns,cohorts,serial,supply,streams,networks,allocations,surfaces,categories,relays,incidence,carried,facets,meeting,aperture};
+const domain={sustained,scoped,transport,scripts,patterns,cohorts,serial,supply,streams,networks,allocations,surfaces,categories,relays,incidence,carried,facets,meeting,aperture};
 export function admission({lessons,controls}){
   if(!controls||Object.keys(controls).some(t=>!flags.includes(t)||controls[t]!==true))
     throw Error('Invalid study controls');
@@ -221,6 +229,8 @@ export function admission({lessons,controls}){
         current=transport.perceive(scene,menu,g,impulses);
       if(!current&&known.includes('receptionWindow'))
         current=scoped.perceive(scene,menu,g);
+      if(!current&&known.includes('duration'))
+        current=sustained.perceive(scene,menu,g);
       if(!current)return {sense:g.stats,stop:'no-grounded-comparison'};
       available.set('registration',current);
       return {sense:g.stats,features:current.features};
@@ -253,7 +263,7 @@ export function admission({lessons,controls}){
     }
     if(!available.has('registration')){current=undefined;return}
     delete current.projection;
-    if(current.mode==='scoped'||current.mode==='transport'||current.mode==='scripts'||current.mode==='patterns'||current.mode==='cohorts'||current.mode==='serial'||current.mode==='supply'||current.mode==='streams'||current.mode==='networks'||current.mode==='allocations'||current.mode==='surfaces')return domain[current.mode].reanchor(current,scene,menu,cost);
+    if(current.mode==='sustained'||current.mode==='scoped'||current.mode==='transport'||current.mode==='scripts'||current.mode==='patterns'||current.mode==='cohorts'||current.mode==='serial'||current.mode==='supply'||current.mode==='streams'||current.mode==='networks'||current.mode==='allocations'||current.mode==='surfaces')return domain[current.mode].reanchor(current,scene,menu,cost);
     const stable=meeting.occupancy(current,h,cost,options,allows);
     const shared=share(current,h,cost);
     return {continuing:true,...stable&&{stable},...shared&&{shared}};
@@ -271,7 +281,7 @@ export function admission({lessons,controls}){
     const subject=r.ref;
     const facts=[...x.features,...known];
     const request={relation:'change-disagreement',subject,known:facts,remaining};
-    const consult=x.mode==='scoped'?individuate:x.mode==='transport'?deliver:x.mode==='scripts'?realize:x.mode==='patterns'?extend:x.mode==='cohorts'?reconcile:x.mode==='serial'?reciprocate:x.mode==='supply'?replenish:x.mode==='streams'?covering:x.mode==='networks'?conform:x.mode==='allocations'?accountForReport:x.mode==='categories'||x.mode==='surfaces'?inferLabel:x.mode==='relays'?propagate:x.mode==='aperture'?recovery:x.mode==='meeting'?synchronization:x.mode==='carried'?passage:x.mode==='facets'?decomposition:answer;
+    const consult=x.mode==='sustained'?preserve:x.mode==='scoped'?individuate:x.mode==='transport'?deliver:x.mode==='scripts'?realize:x.mode==='patterns'?extend:x.mode==='cohorts'?reconcile:x.mode==='serial'?reciprocate:x.mode==='supply'?replenish:x.mode==='streams'?covering:x.mode==='networks'?conform:x.mode==='allocations'?accountForReport:x.mode==='categories'||x.mode==='surfaces'?inferLabel:x.mode==='relays'?propagate:x.mode==='aperture'?recovery:x.mode==='meeting'?synchronization:x.mode==='carried'?passage:x.mode==='facets'?decomposition:answer;
     const proof=consult(request,cost,{join:!options.first,equipped:options.direct,reverse:options.reverse,flat:options.flat},4);
     record.consultation={request,proof};
     if(!proof.permission){record.stop='no-connected-means';return}
@@ -309,7 +319,7 @@ export function admission({lessons,controls}){
     return !options.noSharedTest&&!options.noOther&&x?.mode==='relays'&&
       x.other&&!!state.available.get('response')?.law?.matrix;
   }
-  return {reset,observe,prepare,contribute,pending,offeredTest,settle:(x,c)=>x.mode==='scoped'?undefined:x.mode==='transport'?impulses?.settle(x,c):x.mode==='scripts'?effects?.settle(x,c):x.mode==='patterns'?inherited?.settle(x,c):x.mode==='cohorts'?undefined:x.mode==='serial'?signs?.settle(x,c):x.mode==='supply'?undefined:x.mode==='streams'?dictionary?.settle(x,c):x.mode==='networks'||x.mode==='allocations'||x.mode==='categories'?undefined:x.mode==='relays'?matrix?.settle(x,c):experience?.settle(x,c),late:!!options.late,unreserved:!!options.unreserved,
+  return {reset,observe,prepare,contribute,pending,offeredTest,settle:(x,c)=>x.mode==='sustained'||x.mode==='scoped'?undefined:x.mode==='transport'?impulses?.settle(x,c):x.mode==='scripts'?effects?.settle(x,c):x.mode==='patterns'?inherited?.settle(x,c):x.mode==='cohorts'?undefined:x.mode==='serial'?signs?.settle(x,c):x.mode==='supply'?undefined:x.mode==='streams'?dictionary?.settle(x,c):x.mode==='networks'||x.mode==='allocations'||x.mode==='categories'?undefined:x.mode==='relays'?matrix?.settle(x,c):experience?.settle(x,c),late:!!options.late,unreserved:!!options.unreserved,
     reconsider:(...args)=>reconsider(...args,options),
     project:(x,...args)=>domain[x.mode].anticipate(x,...args),
     check:(x,before,after,t,cost)=>domain[x.mode].reflect(x,before,after,t,cost,options)

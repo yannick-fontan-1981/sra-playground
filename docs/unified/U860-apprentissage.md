@@ -155,3 +155,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 [U892a · Une différence entre deux hypothèses peut disparaître dans le calcul suivant](U892-protocole.md). Essai C isolé de l’analogie fournie depuis DICO. Apprendre la réduction de plusieurs conclusions, produire une expérience encore lisible et transmettre les lois restantes à un nouveau processus. Comparaison, retrait et inversion cachée.
 
 [U892b · Préserver le signal au cours d’un calcul](U892-resultats.md). L’élève apprend la convention de résumé sur les affectations et adapte ses enquêtes de passation. Après redémarrage, 96 réponses sur 240 lignes contre 60 à composition fixe et zéro après oubli. Une inversion secrète produit 96 erreurs. Épreuve N3 en C, aucune activation native.
+
+[U893a · Maintenir l’action pendant un intervalle](U893-protocole.md). HK natif sur FITE. Deux clauses de plus, profils de disponibilité, apprentissage local après retour à l’état initial. Mesure appariée prévue sur A+B et 25 conditions sur quatre admissions. La préparation produit 6/6 en 48 gestes, à revérifier au gel.

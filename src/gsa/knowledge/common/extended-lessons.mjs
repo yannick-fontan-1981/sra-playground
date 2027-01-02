@@ -2,6 +2,20 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  duration:{
+    need:'sustain-availability-until-release',roles:['actor','reserve','interval','site'],
+    indices:{clues:['repeated-gauges','distinct-miniature'],against:'counter-unrelated-to-commands'},
+    choices:['continue'],
+    prediction:{predict:'counter-decrease-with-control',rival:'loss-or-unrelated-gauge'},
+    exceptions:['unmeasured-control','reserve-exhaustion','competing-destination'],parent:'conditional-effect'
+  },
+  exposure:{
+    need:'compare-mobile-interference',roles:['actor','peer','space','return'],
+    indices:{clues:['other-bodies','available-site'],against:'no-relative-change'},
+    choices:['approach'],
+    prediction:{predict:'closer-approach-less-safe',rival:'beneficial-or-inert-peer'},
+    exceptions:['undifferentiated-motion','required-interaction'],parent:'conditional-effect'
+  },
   neighborhood:{
     need:'recognize-an-indirect-receipt',roles:['referent','surround','other-recipient'],
     indices:{clues:['isolated-object','closed-contour'],against:'multiple-enclosures'},
