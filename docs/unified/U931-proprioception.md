@@ -38,3 +38,5 @@ G fournit les options, M et E les raccordements, R les attentes révisables. Rel
 [U933a · DICO et réouverture d’une observation](U933-protocole.md). Le H historique et quatre contrôles K rejoués. Nouvelle distinction prospective entre absence de mesure et renversement d’indices persistants. Dix-neuf départs de développement prévus, sans perception supplémentaire.
 
 [U933d · DICO, retour d’un signal après une interruption](U933-resultats.md). Deux niveaux sur six en ordre courant, un au lieu de zéro en ordre inversé. L’essai systématique suffit aussi. Trois autres départs inchangés sans sollicitation. Réduction de l’incertitude et transfert réflexif encore ouverts.
+
+[U934a · Porteur engagé et détour](U934-protocole.md). Dix bras en C, conditions et prévisions fixées avant tirage. Séparer pénurie, position, occupation et possibilité de substitution. Le témoin de mise au point reste hors résultat.
