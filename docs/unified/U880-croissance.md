@@ -177,3 +177,5 @@ L’affectation et la conservation sont ouvertes simultanément. Les deux pistes
 [U912a · Remettre une loi en concurrence quand le projet en a besoin](U912-protocole.md). Même partie uniquement, effet mesuré, indice intermittent, demande de maintien simultané. Comparer l'appel par le besoin, le rappel inconditionnel qui régresse au développement et l'absence d'élargissement. 7 872 cas de comptage en C, 42 tests. Aucun changement des droits.
 
 [U912b · Rappel conditionnel ou systématique](U912-resultats.md). Les 40 parcours restent à 33 jeux et 236 niveaux. Un contrôle à un seul contraste hors demande gagne quatre niveaux sur SS09 et en perd quatre sur SS18. La seule demande de simultanéité rouvre la recherche sans gagner le dernier niveau. L349 à L413, 53 555 gestes vérifiés, 263 tests.
+
+[U913a · Quand rappeler une capacité dont le signe n'est plus visible](U913-protocole.md). Un manque de positions de contact sûres peut justifier un essai. Le moteur conserve ses explications rivales. Les 1 024 cas de contact en C incluent 224 erreurs du seul critère géométrique. 49 tests, 40 départs de développement autorisés, aucun nouveau droit.

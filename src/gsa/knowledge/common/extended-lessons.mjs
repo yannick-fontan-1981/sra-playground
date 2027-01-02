@@ -10,6 +10,14 @@ const supplementary={
     prediction:{predict:'a-mark-can-follow-another-body',rival:'the-mark-is-another-body'},
     exceptions:['ties','absent-holders','coincidental-pair'],parent:'conditional-effect'
   },
+  usefulness:{
+    need:'compare-scope-to-an-outstanding-function',
+    roles:['object','control','condition','incidental-movement'],
+    indices:{clues:['unmet-input','candidate-effect'],against:'unaffected-object'},
+    choices:['relevance'],
+    prediction:{predict:'an-effect-reaches-an-object-of-interest',rival:'the-input-cannot-use-this-effect'},
+    exceptions:['no-supplier','occupied-elsewhere','no-functional-overlap'],parent:'conditional-effect'
+  },
   revival:{
     need:'make-a-disappearing-property-testable-again',
     roles:['actor','observed-effect','visible-basis','missing-attribute'],
