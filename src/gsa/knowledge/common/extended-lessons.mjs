@@ -2,6 +2,22 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  coverage:{
+    need:'release-the-traveller-without-losing-access',
+    roles:['carrier','service','access','beneficiary'],
+    indices:{clues:['conditional-access','shared-goal','replaceable-actor'],against:'service-independent'},
+    choices:['relieve'],
+    prediction:{predict:'a-replacement-keeps-access-open',rival:'passage-does-not-depend-on-access'},
+    exceptions:['no-replacement','access-not-on-route'],parent:'conditional-effect'
+  },
+  contingency:{
+    need:'revisit-consequences-of-an-invalidated-role',
+    roles:['carrier','input','apparent-object','dependent-access'],
+    indices:{clues:['control-refused','unresolved-function','matching-boundary'],against:'independent-motion'},
+    choices:['reclassify'],
+    prediction:{predict:'access-varies-with-a-released-input',rival:'independent-object'},
+    exceptions:['unexplained-change','other-controller'],parent:'conditional-effect'
+  },
   recoverability:{
     need:'preserve-an-option-while-a-law-is-uncertain',
     roles:['operation','possible-cause','loss','observer'],

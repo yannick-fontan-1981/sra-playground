@@ -118,6 +118,7 @@ export function withEvidence({surface={},...settings}={},additional){
     inspect(x,before,after,ticket,cost,ordinary,menu){
       if(ticket.view.change==='control-recipient'){
         const t=readMembership(x,before,after,ticket,cost,menu,controls);
+        settings.registration?.reclassify?.(x,t,after,menu,cost);
         if(!t.stop){mark(x);assess(x,cost)}
         return t;
       }
