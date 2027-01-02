@@ -65,7 +65,7 @@ function valid(proposal,width,symbols){
 // Keeping or changing the meaning of a role invalidates different
 // parts of the proof. Never improvise a second "free" question.
 function precommit(first,rows,g,step,stats,options){
-  let failed=false;
+  let failed=false,firstUseful,weakest;
   const pair=prepareContrast({
     starts:[first],
     project(start){
@@ -81,13 +81,29 @@ function precommit(first,rows,g,step,stats,options){
       for(const v of possibility)add(n,v);
       const unique=possibility.filter(v=>n.get(v)===1).length;
       stats.joint++;
-      return {first:first.proposal,second:next.proposal,advantage:unique-first.resolved,
+      const report={first:first.proposal,second:next.proposal,advantage:unique-first.resolved,
         common:unique,risk:Math.max(...n.values()),switches:0,possibility};
+      if(options.measureRank){
+        if(!g.spend('comparisons',7)){failed=true;return}
+        if(n.size>1&&report.advantage>0){
+          const eligible={...report,distinct:n.size};
+          firstUseful??=eligible;
+          if(!weakest||weakest.advantage>eligible.advantage)weakest=eligible;
+        }
+      }
+      return report;
     }
   });
   if(failed)return;
   if(!pair)return null;
-  const {first:a,second:b,advantage,distinct,common,risk,possibility}=pair.best;
+  const picked=options.firstInformative&&firstUseful?firstUseful:
+    options.lowestInformative&&weakest?weakest:pair.best;
+  if(options.measureRank){
+    const take=q=>[q.second,q.common,q.distinct];
+    stats.ranking={first:take(firstUseful),lowest:take(weakest),best:take(pair.best),
+      ordered:take(picked),charged:{...g.stats,cuts:g.stats.cuts.slice()}};
+  }
+  const {first:a,second:b,advantage,distinct,common,risk,possibility}=picked;
   return {first:a,second:b,advantage,distinct,resolved:common,worst:risk,
     pairs:[...new Set(possibility)]};
 }

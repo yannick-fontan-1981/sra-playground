@@ -1,7 +1,7 @@
 // Infer a correspondence from demonstrations without imposing the same
 // sizes, colours or number of targets. A mark can be a retained tool
 // setting rather than the final response to a question.
-import {classify,induceClasses} from './descriptive-classes.mjs';
+import {readClass,induceClasses} from './descriptive-classes.mjs';
 import {generation} from './generation.mjs';
 import {markedControl} from './illustrated-parts.mjs';
 import {schedule,projections,informativePrefix} from './connected-assignments.mjs';
@@ -16,8 +16,11 @@ export function transfer(x,g,options,why){
     retained:fit.support,implicit:x.context.implicit,context:x.context.color,answers};
   if(!g.spend('inspected',x.values.length+x.records.length+x.queries.length))return;
   if(!options.onlyObjects&&labels.includes(x.context.color))target[0]=x.context.color;
-  for(const q of x.queries){
-    const answer=classify(fit,q.fields,g);
+  const predictions=options.compareClassification?x.queries.map(q=>
+    readClass(fit,x.records,q.fields,g,options,why)):null;
+  if(g.stats.cuts.length){why.stop='classification-limit';return}
+  for(const [n,q]of x.queries.entries()){
+    const answer=predictions?predictions[n]:readClass(fit,x.records,q.fields,g,options,why);
     if(!answer||!labels.includes(answer.label)){why.stop='uncertain-class';return}
     const slot=target[q.i]=answer.label;
     const examples=x.records.filter(t=>t.label===slot);
@@ -28,6 +31,9 @@ export function transfer(x,g,options,why){
     if(usable)for(const i of q.members)target[i]=value;
     answers.push({site:q.i,attributes:q.fields,answer,members:q.members,
       setting:usable?value:null});
+  }
+  if(options.withholdCategory){
+    why.classHeld=target;why.stop='classification-withheld';return;
   }
   return target;
 }

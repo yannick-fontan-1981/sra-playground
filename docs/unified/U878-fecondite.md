@@ -29,3 +29,5 @@ Pour chaque rupture, consigner ce que K a vu, ce qu’il a demandé et où il s�
 A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isolé. Aucun accès aux confirmations ou à D. Aucun changement des spécialistes, de H, U447z, AC, du défaut ou du site.
 
 - [U878b — Dix liens et seize premières ruptures audités](U878-audit.md) · [Données](evidence/U878b-cross.json.gz). Effets locaux sur HOLE et MIND, économie vérifiée de trois sondes sur THER. Accès libre non estimable. Les apports LS sont de conception conjointe. Résultats de C séparés.
+
+- [U879a — Ce qui sert au bénéficiaire](U879-protocole.md). Gel de 22 parcours contrastés sur CATL, HOLE, MIND, THER et de cinq parcours sur A+B. Classification, classement des expériences et contributions répétées sont contrôlés séparément.

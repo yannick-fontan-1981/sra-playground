@@ -1,7 +1,7 @@
 // Contrast separate, annotated collections. Neither the answer for a
 // new sample nor its defining attributes are available from a teacher.
 import {possibleLabels,annotated,updated} from './labelled-collections.mjs';
-import {induceClasses,classify} from './descriptive-classes.mjs';
+import {induceClasses,readClass} from './descriptive-classes.mjs';
 import {generation} from './generation.mjs';
 
 const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
@@ -39,7 +39,7 @@ function choose(x,key,g,options,why){
   x.fit=fit;
   why.inference={examples:fit.evidence,columns:fit.columns,tests:fit.tests,
     families:fit.total,retained:fit.support,origin:prior?'local-reuse':'derived'};
-  return classify(fit,fields,g);
+  return readClass(fit,x.records,fields,g,options,why);
 }
 export function construct(x,r,{cost,remaining},allows,g,options,why){
   if(cost.available<5||remaining<1){why.stop='reserve-next-reading';return}
@@ -47,6 +47,9 @@ export function construct(x,r,{cost,remaining},allows,g,options,why){
   const direct=allows('designation','correspond');
   if(!key||!direct&&!allows('designation','invert'))return;
   const picked=choose(x,key,g,options,why);
+  if(picked&&options.withholdCategory){
+    why.classHeld=picked.label;why.stop='classification-withheld';return;
+  }
   if(!picked||g.stats.cuts.length||cost.available<4){why.stop??='uncertain-label';return}
   if(!g.spend('links',x.palette.list.length,1))return;
   const destinations=x.palette.list.filter(q=>direct===(q.t.color===picked.label));

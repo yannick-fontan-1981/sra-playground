@@ -55,6 +55,7 @@ export function chooseExtent(x,law,g,cost,options={}){
     .toSorted((a,b)=>a.permitted.length-b.permitted.length);
   const {possible,incomplete}=enumerateAllocations({fields,least:min,most:max,
     claims:(i,v)=>domains[i][v].terms,room,step,
+    measureMultiplicity:options.measureMultiplicity,unitContributions:options.unitContributions,
     retain:state=>room(2*state.length)?state.some(v=>v>0):undefined});
   const stats={nodes,worlds:possible.length,law};
   if(incomplete)return {stats,stop:'truncated-possibilities'};
@@ -63,6 +64,13 @@ export function chooseExtent(x,law,g,cost,options={}){
   const size=a=>a.reduce((s,v)=>s+Number(v>0),0);
   const best=possible.reduce((a,b)=>size(a)<=size(b)?a:b);
   const actions=best.flatMap((v,i)=>v?[domains[i][v].site]:[]);
+  if(options.measureMultiplicity){
+    if(!room(w*6+best.length))return {stats,stop:'cost-limit'};
+    const terms=best.map((v,i)=>domains[i][v].terms);
+    stats.projection=terms;
+    stats.tallies=terms.map(t=>t.length-new Set(t).size);
+    stats.paid={...cost.budget};
+  }
   return {stats,actions,amounts:best.map((v,i)=>domains[i][v].sites.length)};
 }
 
@@ -151,6 +159,9 @@ export function construct(x,r,{remaining,cost},allows,g,options,why){
     if(!search)return;
     why.search=search;
     if(!search.actions){why.stop=search.stop;return}
+    if(options.rejectMultiple&&search.stats.tallies?.some(n=>n>0)){
+      why.stop='multiplicity-withheld';return;
+    }
     x.plan=search.actions;
   }else why.rechecked=true;
   if(x.plan.length>remaining){why.stop='insufficient-horizon';return}

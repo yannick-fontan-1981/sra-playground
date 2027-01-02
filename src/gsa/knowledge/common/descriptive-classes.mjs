@@ -155,3 +155,44 @@ export function classify(model,fields,g){
   if(!used||used!==model.support.length||!same(answers,answers.map(()=>answers[0])))return;
   return {label:answers[0],agreeing:used};
 }
+
+// A matched alternative to learned classes. Compare visible fields one
+// by one without selecting any informative attribute. Measure all
+// competitors before allowing a consumer to use one of the answers.
+function similar(records,fields,g){
+  const keys=Object.keys(fields);
+  if(!g.spend('inspected',3+keys.length*(1+records.length)))return;
+  let distance=Infinity;
+  const labels=new Set();
+  for(const row of records){
+    let cost=0;
+    for(const k of keys){
+      const left=row.fields[k],right=fields[k];
+      if(!Array.isArray(left)||!Array.isArray(right)){
+        cost+=Number(left!==right);continue;
+      }
+      if(!g.spend('comparisons',left.length+right.length+1))return;
+      cost+=Math.abs(left.length-right.length);
+      for(let i=0;i<Math.min(left.length,right.length);i++)cost+=Number(left[i]!==right[i]);
+    }
+    if(cost<distance){labels.clear();distance=cost}
+    if(cost===distance)labels.add(row.label);
+  }
+  return {distance,labels:[...labels]};
+}
+
+export function readClass(fit,records,fields,g,options,why){
+  const prediction=classify(fit,fields,g);
+  if(!options.compareClassification)return prediction;
+  const matching=similar(records,fields,g);
+  if(!matching||!g.spend('formed',3+matching.labels.length,1))return;
+  const alternative=matching.labels.length===1?matching.labels[0]:null;
+  const exact=matching.distance===0?alternative:null;
+  const label=options.lateAbstention?null:options.lateLiteral?exact:
+    options.lateNeighbor?alternative:prediction?.label??null;
+  const checkpoint={prediction:prediction??null,matching,answer:label,
+    charged:{...g.stats,cuts:g.stats.cuts.slice()}};
+  (why.judgments??=[]).push(checkpoint);
+  if(label==null)return;
+  return prediction?.label===label?prediction:{label,agreeing:1};
+}

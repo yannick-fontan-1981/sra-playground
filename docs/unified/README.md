@@ -21978,3 +21978,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U878a — Fécondité croisée à chaque distillation](U878-fecondite.md). [Mandat](GSA-fecondite-croisee.md), [jeu de données](GSA-fecondite-U876.json) et [matrice initiale](GSA-matrice-U876.csv) vérifiés sur les 40 départs et 270 niveaux de U876b. Dix pistes à instruire séparément. Aucun rôle dans le choix de K.
 
 - [U878b — Dix liens et seize premières ruptures audités](U878-audit.md) · [Données](evidence/U878b-cross.json.gz). Effets locaux sur HOLE et MIND, économie vérifiée de trois sondes sur THER. Accès libre non estimable. Les apports LS sont de conception conjointe. Résultats de C séparés.
+
+- [U879a — Ce qui sert au bénéficiaire](U879-protocole.md). Gel de 22 parcours contrastés sur CATL, HOLE, MIND, THER et de cinq parcours sur A+B. Classification, classement des expériences et contributions répétées sont contrôlés séparément.
