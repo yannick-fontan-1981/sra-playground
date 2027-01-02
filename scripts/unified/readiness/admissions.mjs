@@ -52,7 +52,7 @@ export function read(name){
   const f=name.replaceAll('\\','/');
   if(teaching.has(f))consulted.add(f);
   else if(!/^docs\/unified\/instruction\/[a-z-]+\.json$/.test(f)){
-    const row=/^\.\.\/u-lab\/U926-relay\/[a-z]+\/([A-Z0-9]+)\.json\.gz$/.exec(f);
+    const row=/^\.\.\/u-lab\/(?:U926-relay|U928-interruption)\/[a-z]+\/([A-Z0-9]+)\.json\.gz$/.exec(f);
     assert(row,'Unavailable input '+f);
     openCode(row[1]);
   }

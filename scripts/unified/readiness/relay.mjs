@@ -93,7 +93,9 @@ function step(before,request,after){
     ...action&&after.frames?.length>1&&{film:digest(after.frames),images:after.frames.length},
     changed:digest(before.frame)!==digest(after.frame),after:digest(visible(after))};
 }
-export async function exercise(arm,code,room){
+export async function exercise(arm,code,room,interrupt=false){
+  assert(interrupt===false||interrupt===true&&arm==='history');
+  let interruption;
   assert(arms.includes(arm));openCode(code);
   assert.equal(room.manifest.seal,seal);
   const {levels,budgets,seed,opening}=game.get(code);
@@ -189,7 +191,17 @@ export async function exercise(arm,code,room){
       x=after;cost[cost.length-1]++;debt=0;
       if(credit){
         entered=false;balance=initialEffort();
-        if(x.levelsCompleted<levels)cost.push(0);
+        if(x.levelsCompleted<levels){
+          cost.push(0);
+          if(interrupt&&!interruption){
+            // Diagnostic only. Same environment, same actual position
+            // and observation clock. The first H is completely gone.
+            const first=await h.finish();
+            const clock=steps.length+x.levelsCompleted;
+            interruption={at:steps.length+1,clock,received:digest(visible(x)),first};
+            h=await history(code,clock,balance,0,false);
+          }
+        }
       }
       if(k&&x.state!=='WIN'){
         cause=cede(arm,{credit,failed:x.state!=='NOT_FINISHED',left:balance});
@@ -201,7 +213,7 @@ export async function exercise(arm,code,room){
   }finally{k?.abort();h?.close();engine.close()}
   const row=check({code,levels,view:'native',policy:arm==='history'?intact:'factoredcontinuous',
     seed,opening,state:x.state,finished:x.state==='WIN',won:x.levelsCompleted,steps,cost,hash:digest(steps),
-    stop,receipts,hand,K,H});
+    stop,receipts,hand,K,H,...interruption&&{interruption}});
   row.proof=await replay(row);
   return audit(arm,row);
 }
