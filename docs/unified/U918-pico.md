@@ -149,3 +149,5 @@ Le matériel source de cette photographie correspond à U917a `58f3e0163813f9af7
 [U944b · Utilité des lois apprises entre niveaux](U944-resultats.md). K prudent, 250 niveaux et 35 jeux sur A+B contre 217 et 30 après retrait. Interaction de sept niveaux sur SS18. Vingt-six niveaux attribués ailleurs dans la même famille. Aucun jeu ajouté.
 
 [U945a · Inférer des contrats avant de trouver une paire](U945-protocole.md). Lignes 06, 09, 15 et 16. Mesures isolées, mémoire en processus neuf, révision de la consommation, sources communes, échéance du retour et ordre d’emploi. Vérifications séparées en C.
+
+[U945b–c · Apprentissage en C isolé](U945-apprentissage.md). Une fonction révisée sur les seuls effets élémentaires est retenue en processus neuf, dans les deux ordres d’apprentissage, pour huit signatures absentes des observations. Utilité décisionnelle à éprouver séparément.
