@@ -22262,3 +22262,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U942b · Loi apprise en chemin](U942-resultats.md) et [U944a · retrait par fonction](U944-protocole.md). La seconde reprise de SS08 change le crédit. Le bon parcours sur SS18 dépend de l’emploi des lois de mouvement. Ce que l’échange explique à lui seul reste à tester.
 
 [U943b · Dix occasions de réagir en C](U943-resultats.md). Après disparition de la charge, l’ouverture latérale reste sans effet sur 157 dossiers de décision, malgré dix suites réalisables depuis les états effectivement atteints.
+
+[U944b · Utilité des lois apprises entre niveaux](U944-resultats.md). K prudent, 250 niveaux et 35 jeux sur A+B contre 217 et 30 après retrait. Interaction de sept niveaux sur SS18. Vingt-six niveaux attribués ailleurs dans la même famille. Aucun jeu ajouté.
