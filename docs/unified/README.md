@@ -22252,3 +22252,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U940a · Détour après démenti](U940-protocole.md) et [cinq préparations distinctes](U940-programme.md). C isolé, 32 couples prévus. Séparer l'évitement, la réaction au retour et l'absence d'issue. Les lignes 6, 9, 15 et 16 ont des hypothèses et des comparaisons propres.
 
 [U939b · Perte de continuité](U939-resultats.md) et [U941a · contrôle inverse](U941-protocole.md). PC8 dans H, trois dépendances individuelles et treize crédits inexpliqués sur LS19 et LS20. Aucun contenu transmis à K.
+
+[U942a · Contrôle de la continuité dans K](U942-protocole.md). Distinguer une reprise tolérée, une reprise répétée et les souvenirs laissés par le premier niveau. Deux diagnostics de développement uniquement.
