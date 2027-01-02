@@ -179,3 +179,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 [U888b · Trois effets appris et réutilisés](U888-resultats.md). K instruit 28/40 et 195/270, 5 008 commandes. [SC25](distillation/SC25.md) passe de 0 à 6 en 127 gestes. Le rappel évite douze gestes, la recomposition apporte trois niveaux après la transcription. Les 39 autres suites sont identiques. Douze premières ruptures, aucune extension d'accès.
 
 [U889a · Apprendre à préparer une enquête pour la tâche suivante](U889-protocole.md). C isolé. Réemploi N3 du classifieur de CATL sur les désaccords internes, 24 demandes et 17 conditions. Éprouver séparément acquisition, choix, transmission après redémarrage et deux inversions imprévisibles.
+
+[U889b · Le choix d'une expérience modifie l'apprentissage suivant](U889-resultats.md). N3 V2 en C. À coût identique, quatre gains sur 24 tâches après redémarrage avec le ciblage appris. L'inversion de l'autorisation future produit quatre pertes. Rapprochement de CATL fourni et prédicats reconstruits. Aucune mémoire native.

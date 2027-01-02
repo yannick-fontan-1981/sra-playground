@@ -87,3 +87,7 @@ La prochaine bénéficiaire envisagée est la révision de liaisons d’un effet
 ### [U879b · Contrôle des bénéfices croisés](../U879-resultats.md)
 
 N1 et N2. La classe induite lève une égalité 15 ou 12. À calcul de reconnaissance conservé, retirer la sortie laisse 0/6 au lieu de 6/6. Le bénéficiaire HOLE utilise le même calcul de séparation. N3 demeure distinct de la classification pendant le jeu.
+
+### [U889b · Enquête pour la demande suivante](../U889-resultats.md)
+
+Rapprochement fourni. L'opération de classification est réutilisée sur les propres demandes de l'agent. À programme figé, apprentissage et restitution de prédicats, six enquêtes changées à coût égal, quatre décisions suivantes rendues possibles sur 24. N3 V2 en C. Quatre pertes sur inversion imprévue de l'autorisation. Pas de parent natif modifié.
