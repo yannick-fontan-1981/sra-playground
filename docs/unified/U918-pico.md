@@ -107,3 +107,5 @@ Le matériel source de cette photographie correspond à U917a `58f3e0163813f9af7
 [U931b · État disponible et diagnostic reconstruit](U931-etat.md). Sur 12 401 décisions, le contrôle distingue six répétitions silencieuses, un droit de réessayer et un déficit conditionnel de 2 218 transitions après la proposition 382 de SS18. Aucune influence mesurée sur les choix. [Matrice actualisée](U931-enquete.csv).
 
 [U929b · Initiative et coût des refus](U929-resultats.md). 35 679 gestes vérifiés sur 200 départs de développement. Trois relais préservent 270 niveaux et 40 fins avec H. Le test du projet garde K sur 18 jeux, 125 niveaux. Aucun nouveau crédit autonome. Le refus systématique épuise le droit de reprise sur SC25. Aucun lancement R138.
+
+[U930b · Surplus, maintien et effet contraire](U930-resultats.md). 600 épisodes et 11 478 gestes en C. K+ 40/48, vingt gestes de plus que son retrait à réussite égale. Supprimer le report donne 42/48, deux gains sur une seule famille. Zéro succès sur les douze jumeaux à loi contraire. Révision à éprouver. Aucun changement natif.
