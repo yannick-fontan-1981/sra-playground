@@ -75,3 +75,5 @@ A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isol�
 [U888a · Apprendre ce qu’une inscription transforme](U888-protocole.md). Examen de H, enregistrement de deux principes et mise au point sur SC25. Vérifier les premières mesures sans effet fourni puis le rôle causal du rappel et de la composition. Cinq bras sur les 40 départs autorisés, vingt contrôles sur quatre d’entre eux.
 
 [U888b · Trois effets appris et réutilisés](U888-resultats.md). K instruit 28/40 et 195/270, 5 008 commandes. [SC25](distillation/SC25.md) passe de 0 à 6 en 127 gestes. Le rappel évite douze gestes, la recomposition apporte trois niveaux après la transcription. Les 39 autres suites sont identiques. Douze premières ruptures, aucune extension d'accès.
+
+[U889a · Apprendre à préparer une enquête pour la tâche suivante](U889-protocole.md). C isolé. Réemploi N3 du classifieur de CATL sur les désaccords internes, 24 demandes et 17 conditions. Éprouver séparément acquisition, choix, transmission après redémarrage et deux inversions imprévisibles.
