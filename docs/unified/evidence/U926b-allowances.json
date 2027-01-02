@@ -1,0 +1,792 @@
+[
+  {
+    "code": "AMZE",
+    "population": "B",
+    "levels": 6,
+    "seed": 263870668,
+    "opening": "6f0f452ca4cf7b4cb2d28aa667b87092fcf970753aaad609ea41e670bcf58135",
+    "group": "custom_3",
+    "fold": 75,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "memoryDigest": "84ab0d8c8622a4489825e0d5905030e0f8e146d67d3d94a0f0d792ff8dbed128",
+    "receipt": "ab47faa1e6cddc79fd54b72b91b1c4f1785549d2e57f5685558de22829df3b75"
+  },
+  {
+    "code": "AS66",
+    "population": "B",
+    "levels": 9,
+    "seed": 1375380626,
+    "opening": "fa73c4da8e486062b3b826bf519f3967bdfe9461c191f948a34678c7ed1d9240",
+    "group": "custom_2",
+    "fold": 15,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      516,
+      30,
+      80,
+      20
+    ],
+    "memoryDigest": "6701aaffb8cb6a516914aeb1f406616d779d88755795c12b4f3356f8e0e6bcd0",
+    "receipt": "50bba7b53f540dd6eac180c7b46c3b68f7a2d5d90b6d9a3c9b388b0c978a9c59"
+  },
+  {
+    "code": "CATL",
+    "population": "B",
+    "levels": 6,
+    "seed": 2122987091,
+    "opening": "dd1953898eed22d0d46bb037f6fa377531d97b130841eda36787f295837e708b",
+    "group": "custom_3",
+    "fold": 19,
+    "budgets": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "memoryDigest": "84ab0d8c8622a4489825e0d5905030e0f8e146d67d3d94a0f0d792ff8dbed128",
+    "receipt": "23f1ed1754ba3a50e11eac2b65d8aad2a45eb6b368a555d9387e9d9e1caa0a8a"
+  },
+  {
+    "code": "CATR",
+    "population": "B",
+    "levels": 6,
+    "seed": 803326922,
+    "opening": "001fb51d8aab63f46f1c8d6066a837231abdbf511e3cf4d4c7e137129dd40ca6",
+    "group": "custom_3",
+    "fold": 24,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "memoryDigest": "84ab0d8c8622a4489825e0d5905030e0f8e146d67d3d94a0f0d792ff8dbed128",
+    "receipt": "a3833b56908072dc5709bbcb9a12a273a83f2799d31a69931284af09599ec2f3"
+  },
+  {
+    "code": "CAVA",
+    "population": "B",
+    "levels": 6,
+    "seed": 4208788237,
+    "opening": "8c82c3730843b9a7ec902371c29050e478e553b73d92c1f1d6dfb024003699b5",
+    "group": "custom_3",
+    "fold": 39,
+    "budgets": [
+      12,
+      17,
+      22,
+      17,
+      20,
+      25
+    ],
+    "memoryDigest": "84ab0d8c8622a4489825e0d5905030e0f8e146d67d3d94a0f0d792ff8dbed128",
+    "receipt": "d471fe558e3e706e80e4202c194f30501e2dd06a3b6522b352950e88ac8b0868"
+  },
+  {
+    "code": "CONN",
+    "population": "B",
+    "levels": 6,
+    "seed": 498012384,
+    "opening": "203105157b3c834c5ad4c83c476ae285e2975ce2cfde5d41f9930869438f54be",
+    "group": "custom",
+    "fold": 61,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "memoryDigest": "8475c1f7ab9b6d50fb547274eda339f6f40b2f1767f12233e3806b4fd652cd89",
+    "receipt": "e89895e125445bb9cbb3dce7bc6ac8891138f92806b7711d4b86997290afe9eb"
+  },
+  {
+    "code": "DAME",
+    "population": "B",
+    "levels": 6,
+    "seed": 1394465362,
+    "opening": "7b5b1113274df90a0470a33242d18bba590fcc63b6bcd21e0167d89eeb8fe577",
+    "group": "custom_3",
+    "fold": 55,
+    "budgets": [
+      12,
+      16,
+      17,
+      15,
+      16,
+      19
+    ],
+    "memoryDigest": "84ab0d8c8622a4489825e0d5905030e0f8e146d67d3d94a0f0d792ff8dbed128",
+    "receipt": "0d0d4833825196f1552af3c7c58b0a75ddb92553920c969a798264025203a00f"
+  },
+  {
+    "code": "DICO",
+    "population": "B",
+    "levels": 6,
+    "seed": 4082129028,
+    "opening": "33ef906f636dd096a034ff3d5f9205dc09d6753a38ef223747d5f692147d1be5",
+    "group": "custom_3",
+    "fold": 23,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "memoryDigest": "84ab0d8c8622a4489825e0d5905030e0f8e146d67d3d94a0f0d792ff8dbed128",
+    "receipt": "6b4909e9e75251b5044a915c68c33dfb705e770bb4ddb99520764c068262a3cb"
+  },
+  {
+    "code": "DIM6",
+    "population": "A",
+    "levels": 8,
+    "seed": 2833822477,
+    "opening": "8789c2c9da31b49305393893d13dc17abe38de2b664a2e3f45464325b796cfd7",
+    "group": "experimental",
+    "fold": 68,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "memoryDigest": "2d9b18ddb726dbb2a73ed652557e870da2cd7f113fc10e8aca192a0720882f89",
+    "receipt": "a57a10c9b1ca2a35e9fbd268c63992a591a0abe8854f5fc605afc10840a51669"
+  },
+  {
+    "code": "DNOI",
+    "population": "B",
+    "levels": 6,
+    "seed": 828865284,
+    "opening": "f2bf8c600db97fbf4396179afc11727908fefe949dd6177727d5136a1da2a107",
+    "group": "custom",
+    "fold": 58,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "memoryDigest": "8475c1f7ab9b6d50fb547274eda339f6f40b2f1767f12233e3806b4fd652cd89",
+    "receipt": "0a598efa2a13011392e969990011504b3a661a81dcf836368c412a7f1aa260d7"
+  },
+  {
+    "code": "FITE",
+    "population": "B",
+    "levels": 6,
+    "seed": 197001502,
+    "opening": "7388f1d5ff4d82f9635709341ec7e434f0db4811bc6380a8fc33ea1245b3c02b",
+    "group": "custom",
+    "fold": 14,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "memoryDigest": "8475c1f7ab9b6d50fb547274eda339f6f40b2f1767f12233e3806b4fd652cd89",
+    "receipt": "feba5d5ce95e755dd8f6875fd2f9746650f33374290b8effeb134d0059f2cb45"
+  },
+  {
+    "code": "FT09",
+    "population": "B",
+    "levels": 6,
+    "seed": 265728717,
+    "opening": "1580e42c5bf7b4df7b8feafe5080b8c24f21ccb24bd589216443eb0635e30cfb",
+    "group": "official",
+    "fold": 66,
+    "budgets": [
+      9,
+      12,
+      19,
+      21,
+      26,
+      18
+    ],
+    "memoryDigest": "8475c1f7ab9b6d50fb547274eda339f6f40b2f1767f12233e3806b4fd652cd89",
+    "receipt": "f24b666ca5471b708ce24ecb94ecc76f8b316c11480364f545e919558621abba"
+  },
+  {
+    "code": "HOLE",
+    "population": "B",
+    "levels": 6,
+    "seed": 1294355469,
+    "opening": "fdbf53aa678f3a084a3fb493bd0987b1612cf53a95eb2044e042b53069582947",
+    "group": "custom_2",
+    "fold": 34,
+    "budgets": [
+      10,
+      11,
+      15,
+      14,
+      24,
+      33
+    ],
+    "memoryDigest": "6701aaffb8cb6a516914aeb1f406616d779d88755795c12b4f3356f8e0e6bcd0",
+    "receipt": "766d4257a472f7c095fb6b4a43f1ad567ad836dd21a8273616f3549cadd9eb76"
+  },
+  {
+    "code": "LOGI",
+    "population": "B",
+    "levels": 6,
+    "seed": 3524849724,
+    "opening": "28d10972da1055751e01bb7d5ef0d465880acc268f36c7a216871f9e27fb13bc",
+    "group": "custom",
+    "fold": 70,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "memoryDigest": "8475c1f7ab9b6d50fb547274eda339f6f40b2f1767f12233e3806b4fd652cd89",
+    "receipt": "d6e122af735aa293a3e1756578f305fd7e3cef8e2c89af6c219750be3ef76084"
+  },
+  {
+    "code": "LS19",
+    "population": "B",
+    "levels": 8,
+    "seed": 1138385575,
+    "opening": "e9738ad2ab3b6e975686ef30a0e152d710e918ac89c8eee743d80667f589ec6d",
+    "group": "custom",
+    "fold": 66,
+    "budgets": [
+      10,
+      38,
+      51,
+      78,
+      36,
+      57,
+      70,
+      65
+    ],
+    "memoryDigest": "8475c1f7ab9b6d50fb547274eda339f6f40b2f1767f12233e3806b4fd652cd89",
+    "receipt": "1e26593c4400683d83b990b1527d12622386b383a01f679be88e57537229475c"
+  },
+  {
+    "code": "LS20",
+    "population": "B",
+    "levels": 7,
+    "seed": 3729251425,
+    "opening": "c424ee4e7569f623ee20864368bb31a56f0179f053e0cf7e1310c622b6792643",
+    "group": "official",
+    "fold": 66,
+    "budgets": [
+      20,
+      54,
+      50,
+      52,
+      58,
+      113,
+      129
+    ],
+    "memoryDigest": "8475c1f7ab9b6d50fb547274eda339f6f40b2f1767f12233e3806b4fd652cd89",
+    "receipt": "ca39a95c18d1003b560fcf72e6fda42a2e1c40c4a24bdd68f212df8c6d9fdf93"
+  },
+  {
+    "code": "MEMO",
+    "population": "B",
+    "levels": 6,
+    "seed": 1218951490,
+    "opening": "d2e9adbdc9ff9895c72b8f177e32ac3a55a8eb275eccda7b912d4f1e9957e3e9",
+    "group": "custom",
+    "fold": 77,
+    "budgets": [
+      15,
+      15,
+      15,
+      15,
+      15,
+      15
+    ],
+    "memoryDigest": "8475c1f7ab9b6d50fb547274eda339f6f40b2f1767f12233e3806b4fd652cd89",
+    "receipt": "dbce169b19b6a7ea8550ddf746a46bb99ad480fcc5e1f0086e0c997d6fb2191a"
+  },
+  {
+    "code": "MIND",
+    "population": "B",
+    "levels": 6,
+    "seed": 3619299634,
+    "opening": "38872f25a2503ab6ee0af148a0eb4e8c00c5ec546e2d06d43520b64d3b371aa9",
+    "group": "custom",
+    "fold": 62,
+    "budgets": [
+      13,
+      13,
+      20,
+      25,
+      23,
+      29
+    ],
+    "memoryDigest": "8475c1f7ab9b6d50fb547274eda339f6f40b2f1767f12233e3806b4fd652cd89",
+    "receipt": "a508fe425469b867f5907b1ade72b279082d8edfdecc1a13c900da5818d4e7d3"
+  },
+  {
+    "code": "REWI",
+    "population": "B",
+    "levels": 6,
+    "seed": 3155437448,
+    "opening": "0795559b6961f982bfb1555dddc9cdc1e052c87941b0e1e3d4d867a713988a28",
+    "group": "custom_2",
+    "fold": 17,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "memoryDigest": "6701aaffb8cb6a516914aeb1f406616d779d88755795c12b4f3356f8e0e6bcd0",
+    "receipt": "663f613ced7ccb456a5ccf52557d2ad81e5456b838cf984c7a647be90d9a3b84"
+  },
+  {
+    "code": "RLAI",
+    "population": "B",
+    "levels": 6,
+    "seed": 673111930,
+    "opening": "02d2497e6bb9597ad1591a5422fe80fafbf958cd23f2a0b87369b1f92dc44221",
+    "group": "experimental",
+    "fold": 22,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "memoryDigest": "2d9b18ddb726dbb2a73ed652557e870da2cd7f113fc10e8aca192a0720882f89",
+    "receipt": "124464889cc80c121db2d88003d4748fed30a5c3d4a78dcdfa737470a54f1a3e"
+  },
+  {
+    "code": "SB26",
+    "population": "B",
+    "levels": 8,
+    "seed": 344746204,
+    "opening": "8e2e321d235a36908fc40f036981622b2065eec97e62cacc7c2b1349ffd59f65",
+    "group": "official",
+    "fold": 66,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      22,
+      22
+    ],
+    "memoryDigest": "8475c1f7ab9b6d50fb547274eda339f6f40b2f1767f12233e3806b4fd652cd89",
+    "receipt": "15c9f336cf96c2554d2d569900df9a803ed9e77499795ec6600c11f46062a192"
+  },
+  {
+    "code": "SC25",
+    "population": "B",
+    "levels": 6,
+    "seed": 1954839216,
+    "opening": "4eb43b1def1441a6aaefcd69f0bd3897e5fdb46329e117e4baf94240251ca477",
+    "group": "official",
+    "fold": 66,
+    "budgets": [
+      22,
+      10,
+      17,
+      33,
+      54,
+      57
+    ],
+    "memoryDigest": "8475c1f7ab9b6d50fb547274eda339f6f40b2f1767f12233e3806b4fd652cd89",
+    "receipt": "39f981ce153879803630ce6632429180323f480a8682c6b92f6fbb021256ae9f"
+  },
+  {
+    "code": "SEQN",
+    "population": "B",
+    "levels": 6,
+    "seed": 1100661343,
+    "opening": "70d469102f540c18751ab18ce9962072684838df2e31a3221245a97817be83ad",
+    "group": "custom",
+    "fold": 38,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "memoryDigest": "8475c1f7ab9b6d50fb547274eda339f6f40b2f1767f12233e3806b4fd652cd89",
+    "receipt": "e8a253e19d2ffbb1432060750f57fdc36e869000fd78ba69744d458ab0cbc198"
+  },
+  {
+    "code": "SERI",
+    "population": "B",
+    "levels": 6,
+    "seed": 459172764,
+    "opening": "5c56220d9a21be822c0612436a29fc4c55184b248685c5ff964950dedf8c4930",
+    "group": "custom_2",
+    "fold": 44,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "memoryDigest": "6701aaffb8cb6a516914aeb1f406616d779d88755795c12b4f3356f8e0e6bcd0",
+    "receipt": "bb3a92b78f7c1e18d5914ef9ef7a8335edbdd22c257a061a9397eafd7c70a13d"
+  },
+  {
+    "code": "SKBN",
+    "population": "B",
+    "levels": 6,
+    "seed": 3432982240,
+    "opening": "6b25fbdb006bf1dd819e62b159ba2e8d9025c7cbeedd63e61fe0264602b94659",
+    "group": "custom",
+    "fold": 5,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "memoryDigest": "8475c1f7ab9b6d50fb547274eda339f6f40b2f1767f12233e3806b4fd652cd89",
+    "receipt": "bff003d2d37c895820feec5818f594c8af47cf99513d573ea24f104065c7b520"
+  },
+  {
+    "code": "SS02",
+    "population": "B",
+    "levels": 8,
+    "seed": 2573733529,
+    "opening": "004db3ce413c87e04463c79b493bf3bf2ee166b97130240b3047c41e169c7072",
+    "group": "custom_4",
+    "fold": 42,
+    "budgets": [
+      48,
+      33,
+      47,
+      96,
+      152,
+      116,
+      65,
+      101
+    ],
+    "memoryDigest": "2daf03f16f8d0805d2bebf55bb3aa75680fc257b3db7cfcb8d20f591612e2dd9",
+    "receipt": "e3a8af8d6415ae36b3c14f1d32e833266ab8ceeba2f27bb6404e28c55bafb1c5"
+  },
+  {
+    "code": "SS03",
+    "population": "A",
+    "levels": 8,
+    "seed": 1625070520,
+    "opening": "8ded515a816c47db46c3bdc1d30ac4481dc232c5953261fca2e1521103a56cea",
+    "group": "custom_4",
+    "fold": 42,
+    "budgets": [
+      57,
+      33,
+      76,
+      48,
+      46,
+      68,
+      72,
+      190
+    ],
+    "memoryDigest": "2daf03f16f8d0805d2bebf55bb3aa75680fc257b3db7cfcb8d20f591612e2dd9",
+    "receipt": "1a67f02afa6c55c73c47ab4010ff9cbf2be9b952e81cf561c563cb5ce063c7ce"
+  },
+  {
+    "code": "SS04",
+    "population": "A",
+    "levels": 8,
+    "seed": 2382791315,
+    "opening": "d2c10996ffaa891fcd2771acf79699fee3395bb25f304d9f5293ec9d9dd62655",
+    "group": "custom_4",
+    "fold": 42,
+    "budgets": [
+      62,
+      65,
+      19,
+      56,
+      95,
+      42,
+      99,
+      98
+    ],
+    "memoryDigest": "2daf03f16f8d0805d2bebf55bb3aa75680fc257b3db7cfcb8d20f591612e2dd9",
+    "receipt": "46e1bdaf670631f851362b7f221b3d7ea720928ad658d0f2df41c392a346dda7"
+  },
+  {
+    "code": "SS05",
+    "population": "A",
+    "levels": 8,
+    "seed": 1402709043,
+    "opening": "fa5e8d5796198451ba87f5d2795bfd749e0a0cc7ad48ce0ce14e2028dd50c4e9",
+    "group": "custom_4",
+    "fold": 42,
+    "budgets": [
+      44,
+      78,
+      62,
+      105,
+      38,
+      32,
+      71,
+      46
+    ],
+    "memoryDigest": "2daf03f16f8d0805d2bebf55bb3aa75680fc257b3db7cfcb8d20f591612e2dd9",
+    "receipt": "e2d652d3bd71fa2cd6642c650addea5d4860b493b4d1ef8dd5b026874296d7e3"
+  },
+  {
+    "code": "SS06",
+    "population": "A",
+    "levels": 8,
+    "seed": 4005675260,
+    "opening": "0e0cd80de0309f8cac78c8c8f6625fa22449cdcd8144dd1a345942e62ddbc7d3",
+    "group": "custom_4",
+    "fold": 42,
+    "budgets": [
+      42,
+      42,
+      143,
+      42,
+      52,
+      45,
+      82,
+      74
+    ],
+    "memoryDigest": "2daf03f16f8d0805d2bebf55bb3aa75680fc257b3db7cfcb8d20f591612e2dd9",
+    "receipt": "b4fd0d4d07281fd61cac739553e0ffa03e4350cd9439bd2125d70255a829dbf1"
+  },
+  {
+    "code": "SS07",
+    "population": "A",
+    "levels": 8,
+    "seed": 1811121867,
+    "opening": "3a11a4b5ff4663c7d839206b03a68f17f6b6e825961a06c278943e2ad10b1634",
+    "group": "custom_4",
+    "fold": 42,
+    "budgets": [
+      71,
+      71,
+      35,
+      113,
+      93,
+      62,
+      106,
+      164
+    ],
+    "memoryDigest": "2daf03f16f8d0805d2bebf55bb3aa75680fc257b3db7cfcb8d20f591612e2dd9",
+    "receipt": "b61c78217c3d3f5ee75d6408af9b24cc7da22fbafdf5e7b217e11bcd719c3c3e"
+  },
+  {
+    "code": "SS08",
+    "population": "A",
+    "levels": 8,
+    "seed": 3814577582,
+    "opening": "9bdfa260884068771457e5a3ea5cf4d6761c592f53e1e514d3362528f67d6e3a",
+    "group": "custom_4",
+    "fold": 42,
+    "budgets": [
+      51,
+      62,
+      71,
+      80,
+      114,
+      56,
+      80,
+      46
+    ],
+    "memoryDigest": "2daf03f16f8d0805d2bebf55bb3aa75680fc257b3db7cfcb8d20f591612e2dd9",
+    "receipt": "8632678de9c1a5be3f39016bc960dd5db5ddf4707e8820ca95225baf66bb2aa3"
+  },
+  {
+    "code": "SS09",
+    "population": "A",
+    "levels": 8,
+    "seed": 2924810042,
+    "opening": "be63ef01038b0147dd1d59a49739dd3c8d84a4d352db6e176ee1b12264bd290d",
+    "group": "custom_4",
+    "fold": 42,
+    "budgets": [
+      184,
+      42,
+      59,
+      141,
+      27,
+      144,
+      154,
+      162
+    ],
+    "memoryDigest": "2daf03f16f8d0805d2bebf55bb3aa75680fc257b3db7cfcb8d20f591612e2dd9",
+    "receipt": "ef2a98a3c471d2fe73d5b63884e776c2fc5ea88706a8faeeef9d0c88a7c145a8"
+  },
+  {
+    "code": "SS10",
+    "population": "A",
+    "levels": 8,
+    "seed": 2481583845,
+    "opening": "09c776beeb25d0106eb6d8d286ef5c1aa4ceaaf4b5406a1ffa2a44156e17676a",
+    "group": "custom_4",
+    "fold": 42,
+    "budgets": [
+      160,
+      160,
+      160,
+      160,
+      160,
+      160,
+      160,
+      160
+    ],
+    "memoryDigest": "2daf03f16f8d0805d2bebf55bb3aa75680fc257b3db7cfcb8d20f591612e2dd9",
+    "receipt": "4532603695306cf7607ba719d54a9bf7309bfcac503a35c6aa3d8bca94f15114"
+  },
+  {
+    "code": "SS18",
+    "population": "A",
+    "levels": 8,
+    "seed": 173895410,
+    "opening": "7e6c3c815ac52f2e768123975292b8bb2b38dd0b64179c2e80d8f8b197637c7a",
+    "group": "custom_4",
+    "fold": 42,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "memoryDigest": "2daf03f16f8d0805d2bebf55bb3aa75680fc257b3db7cfcb8d20f591612e2dd9",
+    "receipt": "a568a30f9a5219c922360aba292bea7ef2d5d10d23158aed8a105defc82c9d51"
+  },
+  {
+    "code": "STCK",
+    "population": "B",
+    "levels": 6,
+    "seed": 2362591109,
+    "opening": "a237ead74e1c409def8f93189996a4b87acd00e051c761951ed0bddc5cf0aec4",
+    "group": "custom",
+    "fold": 27,
+    "budgets": [
+      8,
+      12,
+      23,
+      10,
+      11,
+      18
+    ],
+    "memoryDigest": "8475c1f7ab9b6d50fb547274eda339f6f40b2f1767f12233e3806b4fd652cd89",
+    "receipt": "844f2c44e2c5bb8ab8db13af7e167028008a7ae9ba16248f2183f20220e846ad"
+  },
+  {
+    "code": "SYME",
+    "population": "B",
+    "levels": 6,
+    "seed": 3081669642,
+    "opening": "917d66884e3f62754adc59c60f656971a89bcc559648d9d2de80de84b9cd2702",
+    "group": "custom",
+    "fold": 59,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "memoryDigest": "8475c1f7ab9b6d50fb547274eda339f6f40b2f1767f12233e3806b4fd652cd89",
+    "receipt": "e5c7434fd9fb3570560b25eacad4a9bb6bddb26fd3178fcb4a13a724174c7ca4"
+  },
+  {
+    "code": "THER",
+    "population": "B",
+    "levels": 6,
+    "seed": 1740064096,
+    "opening": "c5ce0fdd4febdd63de8902f8d5800939aab7d1c7e36ee241aba8ee450a1071f3",
+    "group": "custom_3",
+    "fold": 35,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "memoryDigest": "84ab0d8c8622a4489825e0d5905030e0f8e146d67d3d94a0f0d792ff8dbed128",
+    "receipt": "64509f5763c97f94ce2dcf1edafd49f56c829886a98d597f7aaeef8014f72427"
+  },
+  {
+    "code": "TR87",
+    "population": "B",
+    "levels": 6,
+    "seed": 1994154673,
+    "opening": "2039dbfe7434c3dd3a071da5732b26d89abc689c0133600643c78ca9b8d16e8e",
+    "group": "official",
+    "fold": 66,
+    "budgets": [
+      32,
+      45,
+      34,
+      36,
+      35,
+      59
+    ],
+    "memoryDigest": "8475c1f7ab9b6d50fb547274eda339f6f40b2f1767f12233e3806b4fd652cd89",
+    "receipt": "bf850b27a12e6c5cd84f9a5c9e0805e13d971d58ac899166ac4c72fab7d8098d"
+  },
+  {
+    "code": "ZIPP",
+    "population": "B",
+    "levels": 6,
+    "seed": 1741358820,
+    "opening": "7f50f8c297267ab57b1e4fcdfd405d4f0003090ced5ed26c109fc8efbe1e0a6a",
+    "group": "custom_3",
+    "fold": 25,
+    "budgets": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "memoryDigest": "84ab0d8c8622a4489825e0d5905030e0f8e146d67d3d94a0f0d792ff8dbed128",
+    "receipt": "92be0fbc39ca4a3921d0946c94e7d910b94c2814d62897db164f1b7fbced6f95"
+  }
+]

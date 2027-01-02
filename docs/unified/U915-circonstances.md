@@ -86,3 +86,5 @@ Pour chaque nouvel apport, rattacher à sa fiche N1–N3 la source, la version, 
 [U925e · Coût à chaud](U925-resultats.md). Douze mesures alternées après préparation. Sur les petits catalogues de C, le coût de la présélection dépasse les économies de projection. 35,47 ms par lot contre 16,71 ms avec les types et huit recherches possibles.
 
 [U926a · Préparation R138 au 2 janvier 2027](U926-R138-2027-01-02.md) · [Mandat](GSA-138-protocole.md) · [Modèle](GSA-138-dossier.md) · [Contrôles factices](GSA-138-controles.mjs). Référence publiée 455/931 niveaux, 62/138 jeux et 16 410 commandes U680y/z. Nouveau bilan non mesuré. Préparation uniquement. D et confirmations fermés. K+ à 249/270 et 35/40 sur A+B, contrôle du relais actuel à faire.
+
+[U926b · Cession à solde partagé](U926-protocole.md). Comparaison A+B de H au gel historique, H instrumenté, K0, K+ et sa relance froide, puis trois règles de cession. Les 40 empreintes du cours historique et les 270 plafonds proviennent des reçus ouverts. Les premières pertes de développement imposent de contrôler l'effet du moment de la reprise. Droits inchangés.
