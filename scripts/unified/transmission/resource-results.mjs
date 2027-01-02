@@ -194,7 +194,7 @@ function targeted({groups}){
   assert.notEqual(r('pooled').hash,a.hash);
   assert(!r('pooled').events.some(t=>t.proof.acquisition?.search?.coupled));
 }
-export function general({groups}){
+export function general({groups,successorCredits=1}){
   auditResources(by(groups,'active','MIND'));
   auditSurface(by(groups,'active','HOLE'));
   auditLocal(by(groups,'active','CATL'));
@@ -295,7 +295,7 @@ export function general({groups}){
   assert.deepEqual(at.filter(i=>y(i).terminal),[4,8,11,16,23,26]);
   for(const code of ['CATR','LS19']){
     const r=by(groups,'active',code);
-    assert.equal(r.won,code==='CATR'?6:1);
+    assert.equal(r.won,code==='CATR'?6:successorCredits);
   }
   const peer=by(groups,'passive','LOGI');
   assert.equal(peer.hash,by(groups,'empty','LOGI').hash);
