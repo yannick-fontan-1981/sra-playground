@@ -40,6 +40,7 @@ const extra=['lesson-contract','admitted-relations','relative-fields','signed-co
   'interrupted-dividers','supported-patterns','competing-completions','projected-sequences',
   'scaled-registrations','correlated-sites','measured-transformations','extent-routing','priced-continuations','translated-actions',
   'receiving-sites','transport-clocks','transport-evidence','transport-obligations','obligation-profiles',
+  'scoped-references','observation-services','scope-experiments',
   'effect-properties','affinity-inquiry','service-domains','service-properties'];
 export async function sources(extended=false){
   const {receipt}=await detached('term-inquiry');
@@ -104,7 +105,18 @@ export function publishRoom(root,dir,files,listing){
       paths.push(out);
     }
     inspect(stage,listing);
-    try{renameSync(stage,dir)}
+    // Windows can hold a transient handle to a newly verified file.
+    // Retry only the atomic rename, never an overwrite or a partial copy.
+    try{
+      for(let n=0;;n++){
+        try{renameSync(stage,dir);break}
+        catch(error){
+          if(existsSync(dir)||!['EPERM','EBUSY'].includes(error.code)||n>=4)throw error;
+          Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,25*2**n);
+          inspect(stage,listing);
+        }
+      }
+    }
     catch(error){
       if(!existsSync(dir))throw error;
       inspect(dir,listing);

@@ -2,6 +2,27 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  neighborhood:{
+    need:'recognize-an-indirect-receipt',roles:['referent','surround','other-recipient'],
+    indices:{clues:['isolated-object','closed-contour'],against:'multiple-enclosures'},
+    choices:['surround'],
+    prediction:{predict:'new-local-enclosure',rival:'unchanged-neighborhood'},
+    exceptions:['discontinuous-outline','foreign-recipient'],parent:'conditional-effect'
+  },
+  receptionWindow:{
+    need:'locate-discriminating-evidence',roles:['recipient','control','reference','witness'],
+    indices:{clues:['partitioned-recipients','corresponding-vocabularies'],against:'overlapping-addresses'},
+    choices:['witnesses'],
+    prediction:{predict:'change-on-distinct-recipients',rival:'mark-on-control-only'},
+    exceptions:['lost-window','unknown-effect'],parent:'conditional-effect'
+  },
+  addressing:{
+    need:'expose-individual-roles',roles:['group','reference','descendant','alternative'],
+    indices:{clues:['common-alphabet','nested-scopes'],against:'changed-members'},
+    choices:['nested'],
+    prediction:{predict:'conservation-under-new-scope',rival:'different-population'},
+    exceptions:['lost-identity','non-reversible'],parent:'conditional-effect'
+  },
   reception:{
     need:'infer-a-recipient',roles:['vacancy','flanks','backing','approach','arrival'],
     indices:{clues:['vacant-receiver','unassigned-mobile'],against:'blocked-approach'},
