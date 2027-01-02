@@ -17,7 +17,14 @@ export function closure(worker,names){
   for(const n of names){
     assert(/^[a-z-]+$/.test(n));
     const path='src/gsa/knowledge/common/'+n+'.mjs';
-    const s=read(path);
+    let s=read(path);
+    // Copy only the existing pure value operations into isolated
+    // consumers. The rest of knowledge.mjs loads wider dependencies.
+    if(n==='knowledge'){
+      assert.equal(hash(s),'5fd0f6f3c78d7a463d3b8003cf772e508d33183354ed8e80e44356da57e7b426');
+      s=s.split('\n').slice(39,51).join('\n')+'\n';
+      assert(s.startsWith('export function immutable(')&&s.includes('export function canonical('));
+    }
     checkSource(path,s);files.set(path,s);
   }
   for(const [path,s]of files)for(const [,id] of s.matchAll(/^(?:import|export)[^;]*?\bfrom\s*['"]([^'"]+)['"]/gm)){
