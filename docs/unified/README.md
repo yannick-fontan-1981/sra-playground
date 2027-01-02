@@ -22238,3 +22238,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U936a · Continuité dans le même processus](U936-protocole.md). Observer ce qui diffère avant le geste, au crédit et au changement de niveau sur les sept départs de U928. Aucune influence sur le choix permise. Comparer tous les reçus à H.
 
 [U937a · Conserver une suite d’opérations sans reprendre ses prédictions](U937-protocole.md). SS06, SS08, SS09 et SS10 sur 36 départs de développement. Reprojeter la suite du plan dans le nouvel état avant toute nouvelle recherche. Essai sans autorité, retrait, calcul direct et nouvelle instance.
+
+[U938a · Élargissement du contrôle des trajectoires](U938-protocole.md). Après le premier gain exposé sur SS08, figer les cinq conditions sur les 40 seules ouvertures de développement. Séparer les quatre diagnostics des 36 autres, compter toute perte.
