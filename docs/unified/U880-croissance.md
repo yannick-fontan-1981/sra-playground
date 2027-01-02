@@ -57,3 +57,5 @@ L’affectation et la conservation sont ouvertes simultanément. Les deux pistes
 [U884a · Population, passage et substitution du point d'arrivée](U884-protocole.md). HK après STCK. Une même algèbre de contact agit sur la personne touchée ou sur l’initiateur. DAME en développement, premiers retraits et gel avant contrôle cumulatif sur les 40 départs A+B. H absent du lecteur.
 
 [U884b · Première mesure de DAME](U884-controle.md). K instruit 26/40 et 183/270 sur les seuls départs A+B. DAME 6/6 en 59 gestes. Pas de niveau perdu. Sur DICO, la géométrie coûte deux gestes d’exploration. Conserver ce contre-exemple avant la nouvelle comparaison.
+
+[U884c · Contrôle de la prémisse avant l’énumération](U884-controle.md). Même lecteur et même cours que U884a, une permutation du test du registre et de la formation des partitions. Répéter les deux séries du gel en remplaçant U884 par U884c dans les noms de sorties. Aucun retrait du premier témoin.

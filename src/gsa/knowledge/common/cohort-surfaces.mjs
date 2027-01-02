@@ -90,10 +90,12 @@ function align(s,x,reads,register,background,g){
 
 export function locate(scene,menu,g){
   if(!menu.includes(6))return;
-  const candidates=grounds(scene,g);
-  if(!candidates.length)return;
+  // A register can disqualify an entire family of partitions.
+  // Test this inexpensive prerequisite before opening any geometry.
   const legends=registers(scene,g);
-  if(!legends.length||!g.spend('inspected',scene.all.length))return;
+  if(!legends.length)return;
+  const candidates=grounds(scene,g);
+  if(!candidates.length||!g.spend('inspected',scene.all.length))return;
   const background=scene.all.reduce((prev,v)=>v.area>prev.area?v:prev).color;
   let proof;
   for(const x of candidates){

@@ -99,3 +99,17 @@ test('examiner provenance, new lessons and isolated room controls are separate',
   assert(!JSON.stringify(lessons).includes('DAME'));
   assert.equal(lessons.length,contrast.previous.lessons.length+3);
 });
+
+test('a missing common premise costs no alternative partition branches',async()=>{
+  const {grounds}=await import('../../src/gsa/knowledge/common/translated-grounds.mjs');
+  const {locate}=await import('../../src/gsa/knowledge/common/cohort-surfaces.mjs');
+  const rows=Array.from({length:36},(_,y)=>Array.from({length:42},(_,x)=>
+    x>=4&&x<36&&y>=3&&y<33&&(Math.floor((x-4)/4)+Math.floor((y-3)/5))%2?4:1));
+  const scene=scan(rows),before=room(),after=room();
+  assert(grounds(scene,before.g).length);
+  assert(before.cost.available<after.cost.available);
+  const left=after.cost.available;
+  assert.equal(locate(scene,[6],after.g),undefined);
+  assert.equal(after.cost.available,left);
+  assert(after.cost.report().spent.edges>0);
+});
