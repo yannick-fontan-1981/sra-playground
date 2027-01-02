@@ -21964,3 +21964,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 - [U874b — 23/40 et 165/270 pour K instruit](U874-resultats.md) · [Fiche SEQN](distillation/SEQN.md). Six crédits de plus sur SEQN, les 39 autres parcours préservés. Vérifier le même trajet sous trois lois restaure quatre crédits si la première suppose l’indépendance. Lexique appris sur place, trois gestes économisés. 25 322 commandes rejouées sur les seuls 40 départs de développement.
 
 - [U875a — Contrôler la portée des analogies de chaque preuve](U875-protocole.md). Déduire les liens possibles des multiplicités et de leurs compléments, y compris sous permutation ou perte d’une échelle. C isolé, 16 tests dont 5 832 alignements. Épreuve séparée du déplacement invisible de la fonction.
+
+- [U875b — Réviser les preuves dans leur propre repère](U875-resultats.md). LS19 et LS20 N3 en C, 360 réemplois valides et 159 réussites conjointes sur 576 épisodes contre 150 avec U873, 55 gains et 46 pertes. Dans 48 cas où les rôles changent en secret, 34 réemplois invalides. Le retrait de l’identité supposée conserve 95 preuves sans erreur sur l’ensemble. Aucun transfert au pilote.
