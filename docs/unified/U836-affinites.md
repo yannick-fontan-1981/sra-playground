@@ -53,3 +53,5 @@ Une mémoire exécutable ne reçoit pas les verdicts privés de l'examinateur. E
 ## Suspension et articulation avec les attentes
 
 [U840b](U840-resultats.md) contrôle M5 indépendamment de R et du réemploi G3. Onze suspensions utiles au calcul. Se contenter d’une seule prémisse peut coûter trois crédits liés. [U841a](U841-protocole.md) reprend la composition sur des besoins formés en situation en présence ou en l’absence des attentes nouvelles.
+
+[U915a · Reconnaître les circonstances et délibérer entre modèles](U915-circonstances.md). [Mandat S1–S8](GSA-circonstances-deliberation.md) et [annexe réservée à l'examinateur](GSA-circonstances-controles.mjs). Archiver ce qui était connu avant l'essai, la première divergence, les ressources laissées au repli et sa vérification après retour. La ligne S accompagne chaque distillation. Les résultats U914 gardent leur attribution initiale.

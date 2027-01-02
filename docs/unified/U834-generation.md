@@ -52,3 +52,5 @@ Le [mandat M1–M9](GSA-metaconnaissance-affinites-intellectuelles.md) précise 
 ## Reprise d’un effet et suite
 
 [U839b, premier réemploi G3](U839-resultats.md) mesure trois premiers crédits sur vingt départs jusque-là sans possibilité d’action. Les trois fiches partielles y distinguent les retraits et les vérifications encore ouvertes. [U841a](U841-protocole.md) isole la contribution de la production de questions et de leur résolution.
+
+[U915a · Reconnaître les circonstances et délibérer entre modèles](U915-circonstances.md). [Mandat S1–S8](GSA-circonstances-deliberation.md) et [annexe réservée à l'examinateur](GSA-circonstances-controles.mjs). Archiver ce qui était connu avant l'essai, la première divergence, les ressources laissées au repli et sa vérification après retour. La ligne S accompagne chaque distillation. Les résultats U914 gardent leur attribution initiale.

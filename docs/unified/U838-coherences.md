@@ -27,3 +27,5 @@ Seuls A+B de développement déjà autorisés et C séparé sont concernés. D, 
 ## Croisement prospectif des commandes
 
 [U841b](U841-resultats.md) compare les 21 conditions, dont les quatre lectures du même problème. Le deuxième crédit de MEMO dépend de la mémoire dans cette réalisation. Le témoin fixe suffit également. Une préférence prématurée coûte huit gestes sur LS19. Les prochains essais doivent isoler en C une convention nuisible et sa révision après redémarrage.
+
+[U915a · Reconnaître les circonstances et délibérer entre modèles](U915-circonstances.md). [Mandat S1–S8](GSA-circonstances-deliberation.md) et [annexe réservée à l'examinateur](GSA-circonstances-controles.mjs). Archiver ce qui était connu avant l'essai, la première divergence, les ressources laissées au repli et sa vérification après retour. La ligne S accompagne chaque distillation. Les résultats U914 gardent leur attribution initiale.

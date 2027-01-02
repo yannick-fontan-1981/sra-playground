@@ -1,0 +1,34 @@
+# U915 · Reconnaître les circonstances et délibérer entre modèles
+
+## U915a · Mandat et pièces d'origine
+
+[Mandat permanent S1 à S8](GSA-circonstances-deliberation.md) · [Annexe de logique](GSA-circonstances-controles.mjs) · [Registre des distillations](distillation/registre.md)
+
+| Original et copie | Octets | SHA256 | Objet Git |
+|---|---:|---|---|
+| [GSA-circonstances-deliberation.md](GSA-circonstances-deliberation.md) | 39113 | `2cbdabc720989ca34d20a8b501b88f6d554e0acba71049563a61f47b1947cf9b` | `1f498a4dbcbabf725e77645cb66b8407c979091b` |
+| [GSA-circonstances-controles.mjs](GSA-circonstances-controles.mjs) | 3718 | `0f4fc29c81dddfc5ceb0f3a706db4be0c2c97e7008d34e6662d5f3e9902f29ea` | `5b4281d5dd43961f4499725362acb493ac0fd5d7` |
+
+Contrôle des octets, puis exécution séparée de l'annexe par l'examinateur.
+
+```sh
+node scripts/unified/relational/circumstance-origin.mjs
+node docs/unified/GSA-circonstances-controles.mjs
+```
+
+Dans l'annexe fournie, 7 graphes sur 16 autorisent une affectation simultanée et 9 une affectation successive. Deux pénuries sont cachées par un simple comptage. Huit replis sur 40 configurations sont certifiables. Les deux autres vérifications portent sur la coexistence de prévisions emboîtées et sur l'utilité d'une lecture pour une question ultérieure. Ces exemples et leurs réponses restent hors du moteur, des bras libres et de l'apprentissage. Ils ne mesurent pas les capacités de K.
+
+## Ordre des preuves
+
+1. S0 sur les archives [U912](U912-resultats.md), [U913](U913-resultats.md), [U914a](U914-protocole.md), [HOLE](U864-resultats.md) et la reprise [U908](U908-resultats.md). Comparer les offres et les ressources avant l'émission. Marquer les champs absents. Les choix d'une autre exécution ne sont jamais imputés à l'épisode étudié.
+2. S1 à S4. Décrire l'obligation à servir et le service disponible dans les deux sens. Relier les rôles, distinguer les contradictions des défauts de visibilité et chercher la première décision divergente. Contre-épreuve avec les mêmes éléments sous une autre relation.
+3. S5 à S7. Séparer l'investissement dans le prochain calcul du droit de produire une action. Annoncer avant l'essai les prévisions, les retours possibles, la limite de calcul et le repli par branche. Au retour, distinguer suite préparée, récupération improvisée et reconstruction a posteriori.
+4. S8 en C isolé. Évaluer l'utilité d'apprendre à préserver une mesure ou à différer un raisonnement. Comparer à la règle humaine, au calcul direct, au retrait et à la convention inversée, puis réexaminer une tâche ultérieure après redémarrage.
+
+Le gel [U914a](U914-protocole.md) précède S. Sa campagne A+B reste séparée. Les premiers résultats de la comparaison principale à 34 jeux et 241 niveaux sur 40 et 270 ne sont pas des bénéfices attribuables à S. Aucune modification du lecteur dans cette remise. H demeure hors de la décision. C reste isolé, D et les confirmations restent fermés. Conservation d'U447z, des budgets, du pilote, des pauses et des exclusions.
+
+## Fiche permanente de distillation
+
+Pour chaque nouvel apport, rattacher à sa fiche N1–N3 la source, la version, le bénéficiaire, l'exposition et la spécialisation. Consigner avant le geste les obligations, l'horizon, les rôles, l'incertitude, les rivales et les raisons d'exclusion. Donner la première différence susceptible de changer une décision, la mesure proposée, la prévision par modèle, les moyens qui resteront après l'essai et la profondeur réellement certifiée du repli. Après retour, consigner la visibilité, le changement de prémisse, la reprise, la décision et le coût. Rattacher chaque lien de fécondité à la circonstance, à la relation et à l'effet. Compléter le sens inverse, l'exception et le prochain cas hors origine.
+
+[U834-generation](U834-generation.md) · [U836-affinites](U836-affinites.md) · [U838-coherences](U838-coherences.md) · [U850-distillation](U850-distillation.md) · [U860-apprentissage](U860-apprentissage.md) · [U861-relations](U861-relations.md) · [U878-fecondite](U878-fecondite.md) · [U880-croissance](U880-croissance.md) · [Trois niveaux](GSA-trois-niveaux-enrichissement-intellectuel.md) · [Filiation](GSA-filiation-specialisation-apprentissage-continu.md)
