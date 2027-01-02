@@ -269,3 +269,5 @@ A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isol�
 [U929b · Initiative et coût des refus](U929-resultats.md). 35 679 gestes vérifiés sur 200 départs de développement. Trois relais préservent 270 niveaux et 40 fins avec H. Le test du projet garde K sur 18 jeux, 125 niveaux. Aucun nouveau crédit autonome. Le refus systématique épuise le droit de reprise sur SC25. Aucun lancement R138.
 
 [U930b · Surplus, maintien et effet contraire](U930-resultats.md). 600 épisodes et 11 478 gestes en C. K+ 40/48, vingt gestes de plus que son retrait à réussite égale. Supprimer le report donne 42/48, deux gains sur une seule famille. Zéro succès sur les douze jumeaux à loi contraire. Révision à éprouver. Aucun changement natif.
+
+[U933a · DICO et réouverture d’une observation](U933-protocole.md). Le H historique et quatre contrôles K rejoués. Nouvelle distinction prospective entre absence de mesure et renversement d’indices persistants. Dix-neuf départs de développement prévus, sans perception supplémentaire.
