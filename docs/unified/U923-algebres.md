@@ -120,3 +120,5 @@ Les deux calculateurs vérifient leur résultat contre l’archive sans la rempl
 [U929a · Gel de l’initiative avant engagement](U929-protocole.md). Cinq conditions sur A+B. Choix selon le menu, continuité projetée, combinaison des deux et contrôle du prix d’un refus sans commande. Quatre raccordements et 18 tests, aucune promotion. La réception et le prix du projet sont conservés. Les recherches de laboratoire restent séparées.
 
 [U930a · Réservation réellement embarquée dans K+](U930-protocole.md). Essai C à dix conditions et 48 géométries tirées après gel, douze lois jumelles. Contrôles de coût, d’autorité, d’interaction des deux termes, de continuité et de répétition. Chambre et cours intacts, trois tests de raccordement. Le relevé cognitif de l’examinateur n’agit pas dans le moteur.
+
+[U931a · Proprioception cognitive PC1–PC9](U931-proprioception.md). Trois textes conservés, neuf lignes d’enquête ouvertes et contrôles de conception reproduits hors décision. Séparer perte lors d’une interruption, répétition conditionnelle et coût de réception. U929 et U930 restent deux essais autonomes. Aucune autorité PC supplémentaire dans le candidat R138.

@@ -1,0 +1,28 @@
+# U931 · Proprioception cognitive
+
+[Mandat PC1–PC9](GSA-proprioception-cognitive.md) · [Matrice de départ](GSA-proprioception-matrice.csv) · [Contrôles fournis](GSA-proprioception-controles.mjs) · [Matrice d’enquête](U931-enquete.csv) · [Registre](README.md)
+
+## U931a · Réception et séparation des preuves
+
+Les trois originaux ont été lus intégralement et recopiés sans transformation. Les empreintes des originaux, copies et objets Git concordent. La matrice initiale demeure inchangée. La copie d’enquête conserve les neuf questions et indique les preuves qui manquent. NR désigne une valeur non renseignée.
+
+| Pièce | Octets | SHA-256 | Objet Git |
+|---|---:|---|---|
+| [GSA-proprioception-cognitive.md](GSA-proprioception-cognitive.md) | 41811 | `367eabfd0eb84c8b9eeb4c249ae8035d836dfef666c83140479e3c71adfd98fd` | `fe7a2f7e4012f4af4366cc535f94591b29ae5104` |
+| [GSA-proprioception-controles.mjs](GSA-proprioception-controles.mjs) | 3827 | `619f8773f186107e5920bcd685f0b9a940cfc67a7d61dc0d7af43bf63b9ecf26` | `6779abc22e3cef909f38c3d0a521f22be2df2679` |
+| [GSA-proprioception-matrice.csv](GSA-proprioception-matrice.csv) | 1750 | `ef8286b8d22d531a883cc5a4e1aad2a892e86f316ba1d7586e791e7ae1c21200` | `ec1a0e258dd3cf1e83ee767b34df2b4df8790837` |
+
+Le contrôle fictif, lancé par `node docs/unified/GSA-proprioception-controles.mjs`, retrouve 16 états dont quatre conclusions vraies sans autorité de décision, 196 couples de fenêtres, cinq comparaisons de répétition et 390 bilans de ressources. Quinze garanties disparaissent avec le coût de la surveillance dans ces exemples. Ce sont des contrôles de conception fournis. Ni le cours de K, ni sa décision, ni une mesure de son score ne les emploient.
+
+## Questions ouvertes
+
+1. **PC6 et PC9.** Les [sélections de SS10](U918-resultats.md) ont été démenties sept fois. Comparer aux [versions révisées](U924-resultats.md). Avant de répéter, vérifier si le sujet, l’effet attendu, la portée, l’échéance ou un moyen de les mesurer ont changé. Une observation identique peut cacher un effet différé. Préserver ce témoin lors des essais du droit d’intervenir.
+2. **PC7.** Sur [SS18](U914-resultats.md), une coupure au bout de 60 commandes d’une projection de 80 ne donne ni le coût exact des 20 suivantes ni leur succès. Identifier la première opération obligatoire dont le minimum dépasse le solde, en séparant les phases déjà payées, la lecture future et la portée d’une reprise garantie.
+3. **PC8.** Les sept [interruptions de H](U928-interruption.md) démontrent l’effet du retrait global dans cinq cas sélectionnés. La prévision de perte d’un élément particulier, sa nécessité et sa suffisance restent à établir. [U929](U929-protocole.md) éprouve des décisions prises avant le premier geste, indépendamment de PC. Aucun contenu ne passe de H à K ou inversement.
+4. **PC1–PC5.** Examiner sur les mêmes preuves ce que le lecteur consulte réellement, les engagements actifs, les changements pertinents, les origines et les tensions. Préserver la différence entre proposition, engagement et retour de l’action effectivement émise.
+
+## Horloges et attribution
+
+G fournit les options, M et E les raccordements, R les attentes révisables. Relier [S7](U915-circonstances.md), [Pico](U918-pico.md), [A1–A3](U923-algebres.md), [distillation HK](U850-distillation.md), [trois niveaux](GSA-trois-niveaux-enrichissement-intellectuel.md), [croissance](U880-croissance.md) et [fécondité](U878-fecondite.md). Une prévision T0 précède l’investissement, T1 suit la projection et précède l’émission, T2 suit la réception. Les mesures d’examinateur sont ultérieures, même lorsqu’elles ne relisent qu’un préfixe. Un résultat obtenu dans un bras sans autorité d’action ne démontre aucune régulation.
+
+[U926c](U926-comparaison.md) et [U930a](U930-protocole.md) fournissent deux dossiers séparés de développement et de laboratoire. La [préparation R138](U926-R138-2027-01-02.md) conserve la distinction entre continuité évitant une cession et conservation démontrée après interruption. Aucun déplacement des limites, aucune qualification du jury et aucun changement du pilote. Une intervention PC exige une version distincte et la comparaison au diagnostic payé sans influence et à la voie ordinaire. Les confirmations restent fermées.
