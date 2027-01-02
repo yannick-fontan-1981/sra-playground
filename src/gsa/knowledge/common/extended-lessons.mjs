@@ -10,6 +10,14 @@ const supplementary={
     prediction:{predict:'a-mark-can-follow-another-body',rival:'the-mark-is-another-body'},
     exceptions:['ties','absent-holders','coincidental-pair'],parent:'conditional-effect'
   },
+  reliability:{
+    need:'compare-available-means-under-unequal-evidence',
+    roles:['recipient','condition','supplier','alternative'],
+    indices:{clues:['missing-capacity','divergent-forecast'],against:'no-substitute'},
+    choices:['compare'],
+    prediction:{predict:'a-manifest-ability-can-supply-the-same-effect',rival:'the-approach-is-inaccessible'},
+    exceptions:['changed-supply','incompatible-roles','information-needed'],parent:'conditional-effect'
+  },
   correspondenceAccess:{
     need:'supply-destinations-outside-walking-regions',
     roles:['recipient','traveller','mediator','support'],
