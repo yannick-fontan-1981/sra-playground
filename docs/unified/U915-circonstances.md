@@ -54,3 +54,5 @@ Pour chaque nouvel apport, rattacher à sa fiche N1–N3 la source, la version, 
 [U920a · Attributions concurrentes et préservation de la suite](U920-protocole.md). Deux hypothèses fournies dans K expérimental, 67 clauses. Sur SS10 exposé, le prototype atteint cinq niveaux contre trois. Gel de la comparaison native sur A+B et des retraits sur onze départs. Le repli après rupture reste à démontrer.
 
 [U920b · Correction du porteur et conservation des issues dangereuses](U920-resultats.md). K instruit franchit 248/270 niveaux sur les 40 départs de développement, 35 jeux terminés. [SS10](distillation/SS10.md) passe de trois à cinq crédits, dont un en aval. Retraits croisés, 39 autres trajectoires identiques. Sur SS06 la même précaution reste sans effet. La preuve d'un repli financé reste ouverte.
+
+[U921a · Préparer une reprise avec réception financée](U921-protocole.md). S6–S7 et P4-B, N3 en C isolé. Gel de treize conditions, cinq familles et 120 paires. Distinguer une branche financée et suivie, un recalcul et une réponse risquée. Huit tests de construction, sans changement de pilote.
