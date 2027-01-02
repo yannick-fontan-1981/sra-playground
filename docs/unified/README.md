@@ -22172,3 +22172,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U924a · Régler la dépense et conserver les autres évaluations](U924-protocole.md). Deux hypothèses fournies face aux pertes U922. Le prototype rétablit SS05 et SS18 et conserve le sixième crédit de SS10. Contrôle par rapport à U922 et au repère U920, avec retraits séparés.
 
 [U923c · Projection avant réception](U923-prevision.md). Le lecteur isolé paie deux développements quand la protection est garantie et quatre pour la lecture incertaine. Il laisse le second geste conditionnel à la présence du témoin et conserve le refus du cas court.
+
+[U923d · Réception et contrôle de l’ordre](U923-prevision.md). Deux réalisations indistinguables au départ produisent le même premier choix. Le témoin reçu autorise la conclusion, son absence entraîne l’arrêt. Trois préfixes construits, quatre déroulements, aucun gain natif.

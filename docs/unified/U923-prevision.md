@@ -48,3 +48,23 @@ Le calcul vers l’avant vérifie l’état après perte de chaque ressource, pe
 ~~~sh
 node scripts/unified/relational/projection-initial.mjs
 ~~~
+
+## U923d · Après réception, ce qui autorise effectivement la seconde opération
+
+[Archive T2](evidence/U923d-receipts.json.gz) du 2 janvier 2027 à 17 h 30 min 46,731 s UTC, empreinte `6445fbaa075d4362d07a976172a44856e5db764b9fc38dea438ed4c0f9b34529`. Le [lecteur des retours](../../scripts/unified/relational/receipt-seat.mjs) est séparé du [vérificateur des interventions](../../scripts/unified/relational/realized-contracts.mjs). Empreinte du lecteur `9234860e5a29bdead4c87f92127aafe6ca7b0923ccb1ccdf128c3569886127dc`. Chaque lecture est comparée à toutes les branches préparées du niveau courant. Une réception tardive, ambiguë ou d’une autre origine ne peut pas valider la suite.
+
+| Préfixe | Réception | Bras 00, 10, 01, 11 | Ordre inverse imposé | Actes réels | Conclusion |
+|---|---|---|---|---|---|
+| Témoin valable | Origine indépendante | 0, 0, 0, 1 | Invariant perdu | 11 puis 95 | Oui, en 5 unités |
+| Durée trop courte | Aucune intervention | 0, 0, 0, 0 | Invariant perdu | Aucun | Renoncement prévu |
+| Témoin possible | Nouvelle origine reçue | 0, 0, 0, 1 | Invariant perdu | 11 puis 95 | Oui, en 5 unités |
+| Même entrée | Aucune nouvelle origine | 0, 0, 0, 0 | Invariant perdu | 11 seulement | Arrêt en 2 unités |
+
+Le retour du troisième préfixe départage deux circonstances invisibles avant l’expérience. Dans les quatre déroulements le lecteur conserve l’invariant. Il a utilisé cinq réceptions au total. La comparaison des droits inclut aussi la possibilité d’agir avec un seul moyen ou de conserver la situation. L’ordre inverse forcé décrit ce qui arrive à la condition de maintien. Il n’y a aucune preuve ici qu’une solution insuffisante serait toujours détectée dans des catalogues plus grands.
+
+**Verdicts.** Le principe de réservation est fourni, la paire est retrouvée et ordonnée, l’effet du retour est vérifié sur les jumeaux. La preuve est constructive et porte sur trois entrées connues. La préservation reste une hypothèse de filiation N2 avec Pico. Sa redescente vers une obligation de preuve montre un usage réflexif local. Les exemples ne suffisent ni à établir l’apprentissage continu N3 ni à attribuer un gain au droit d’utiliser la présélection. Ce dernier contraste attend un lot C indépendant, sans transfert de connaissances vers les jeux. Aucune nouvelle victoire de jeu.
+
+~~~sh
+node scripts/unified/relational/receipt-initial.mjs
+node --test --test-concurrency=1 tests/unified/anticipate-services.test.mjs tests/unified/service-projection.test.mjs
+~~~
