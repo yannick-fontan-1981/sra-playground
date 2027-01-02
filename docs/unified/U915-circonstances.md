@@ -76,3 +76,5 @@ Pour chaque nouvel apport, rattacher à sa fiche N1–N3 la source, la version, 
 [U924b · Réserver le calcul quand chaque moyen compte](U924-resultats.md). K instruit expérimental sur A+B atteint 35/40 et 249/270 en 6 319 gestes. SS05 et SS18 rétablis après U922. Par rapport à U920 seul SS10 change et gagne un niveau. Aucun nouveau jeu entier ni gain indépendant.
 
 [U925a · Anticiper la complémentarité avant de projeter](U925-protocole.md). Protocole prospectif en C, dix familles, tirage lié à cette révision. Comparaison à coût de présélection égal. Les six contrôles préparatoires utilisent U923 seulement.
+
+[U925b · Classement scellé avant projection](U925-engagements.md). En C, 320 entrées et 174 premières offres changées par le classement. Effet sur la résolution en attente de T1 et T2.
