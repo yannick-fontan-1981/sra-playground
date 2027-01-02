@@ -29,7 +29,8 @@ export const plan=['DICO','AS66','HOLE','REWI'].flatMap((code,i)=>{
 export const chamber='f8278ac05edcee3123ef0b54343e228a99545f81f9bb5bcc480bcd9c9af56405';
 export const scratch='../u-lab/U933-sessions/';
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',windowsHide:true}).trim();
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await run();
+async function run(){
   const lane=process.argv[2];
   assert(lane===undefined||lane==='0'||lane==='1');
   assert.equal(git('status','--porcelain'),'');
