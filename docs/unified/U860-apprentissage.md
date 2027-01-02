@@ -87,3 +87,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 - [U876b — 24/40 et 171/270 pour K instruit](U876-resultats.md) · [Fiche RLAI](distillation/RLAI.md). Six crédits en 16 gestes, 39 autres suites inchangées. L’adaptation de la suite à la réception et la révision passent chacune de un à six crédits. Prévenir une annulation possible protège quatre niveaux en ordre inverse. 24 542 gestes rejoués sur admissions de développement.
 
 - [U877a — Apprendre les conditions d’une équivalence](U877-protocole.md). Protocole C figé pour LOGI, 27 comparaisons et deux ordres d’acquisition. La même expérience sert à éprouver la composition et le maintien d’un acquis sous changement de contexte. Aucun effet natif présumé.
+
+- [U877b — Apprentissage et révision de la portée](U877-resultats.md) · [Fiche LOGI](distillation/LOGI.md). En C isolé, 128/128 avec le parent relu contre 33 à froid. La correction locale fait tomber l’ancienne recomposition à 32 et transforme 768 prévisions encore valables en autant d’indéterminations. Les 20 736 épisodes sont reproduits. Pas de gain natif.

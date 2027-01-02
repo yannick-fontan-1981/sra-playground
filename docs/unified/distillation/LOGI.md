@@ -32,3 +32,15 @@ Au début du niveau 3, la mémoire et son retrait disposent tous deux de 300 0
 Le [contre-exemple construit](../../../tests/unified/contextual-influence.test.mjs) permute les deux entrées en conservant le nombre d’entrées actives. Le modèle renonce à la symétrie et conserve les réponses ordonnées. Un second contrôle vérifie qu’une convention incompatible écarte la relation rappelée. Ce sont des tests de correction. Ils ne constituent ni un jeu ni une acquisition après redémarrage.
 
 **Verdict.** Utilité du parent et réemploi d’observations pendant la partie établis sur ce domaine exposé. Mobilisation V1 du cours transmis. Le prochain test de portée est la classification dans un autre contexte. Le rechargement du cours ne restitue aucune des lignes apprises. Transfert indépendant, persistance réelle et généralisation à de nouvelles représentations restent ouverts.
+
+## U877b — Remonter des interventions au principe, puis le réutiliser
+
+[Fiche de référence](../GSA-fiche-trois-niveaux.md) · [Épreuve, limites, reprises et preuves](../U877-resultats.md)
+
+| Niveau | Départ, origine et retrait | Verdict |
+|---|---|---|
+| N1 | LOGI natif reste à 6/6 grâce au cours explicite et à la révision dans la partie. Les principes de comparaison de C n’ont aucun accès au lecteur natif. | Résolution de développement déjà vérifiée. Aucune acquisition interparties native. |
+| N2 | La spécialité suggère de demander ce qui rend des entrées échangeables. En C le langage est fourni, la relation et la séparation des contextes sont déduites. Un parent seul de 65 à 115 octets réinterprète deux lois sur une même suite dans une nouvelle configuration après redémarrage. | 128/128 contre 33 à froid et 8 sous retrait du droit de choisir. Les 32 panneaux sont répétés à quatre budgets. Perte après correction à 32/128. Pas de transfert indépendant hors du langage de propriétés construit. |
+| N3 | Le lecteur projette les conséquences d’une observation sur ses propres hypothèses. La procédure de comparaison des sondes est écrite. Dans les essais à froid, 72 gains et 32 pertes contre le premier essai utile. La formation active ne gagne qu’une décision nette face à l’observation ordinaire. | Choix d’expérience utile localement. Accélération durable et apprentissage d’une nouvelle stratégie de révision non établis. |
+
+La correspondance entre LOGI et le problème expérimental est proposée par le développeur. L’élève découvre les relations particulières sans historique rejoué dans le lecteur de test. La [mémoire déclarative](../evidence/U877b-declarations.json.gz) reste dans C. Le prochain retrait doit isoler la conservation des preuves encore valides et la remise en cause de celles dont le contexte est devenu ambigu.
