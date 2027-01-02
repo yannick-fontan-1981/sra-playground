@@ -91,3 +91,7 @@ N1 et N2. La classe induite lève une égalité 15 ou 12. À calcul de reconnais
 ### [U889b · Enquête pour la demande suivante](../U889-resultats.md)
 
 Rapprochement fourni. L'opération de classification est réutilisée sur les propres demandes de l'agent. À programme figé, apprentissage et restitution de prédicats, six enquêtes changées à coût égal, quatre décisions suivantes rendues possibles sur 24. N3 V2 en C. Quatre pertes sur inversion imprévue de l'autorisation. Pas de parent natif modifié.
+
+### [U892b · La mesure et son résumé](../U892-resultats.md)
+
+N3 V2 sur les régimes stables. Le classifieur apprend des prédicats sur les résultats d’affectations. Huit restituent correctement les 32 combinaisons à la longueur suivante. Leur réemploi dans la préparation d’une enquête procure 36 réponses supplémentaires après redémarrage en C. L’analogie a été fournie.

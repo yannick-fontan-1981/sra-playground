@@ -91,3 +91,5 @@ L’affectation et la conservation sont ouvertes simultanément. Les deux pistes
 [U891b · Distinguer un retour de commande et la cible d’une recherche](U891-resultats.md). [DICO](distillation/DICO.md) atteint 2/6, un ordre inverse de soumission directe 3/6. K instruit 29/40 et 206/270, 5 082 gestes. 39 trajectoires inchangées. Dix contours contrôlés. Une réception illisible ne réfute pas le groupe. Aucun gain indépendant.
 
 [U892a · Une différence entre deux hypothèses peut disparaître dans le calcul suivant](U892-protocole.md). Essai C isolé de l’analogie fournie depuis DICO. Apprendre la réduction de plusieurs conclusions, produire une expérience encore lisible et transmettre les lois restantes à un nouveau processus. Comparaison, retrait et inversion cachée.
+
+[U892b · Préserver le signal au cours d’un calcul](U892-resultats.md). L’élève apprend la convention de résumé sur les affectations et adapte ses enquêtes de passation. Après redémarrage, 96 réponses sur 240 lignes contre 60 à composition fixe et zéro après oubli. Une inversion secrète produit 96 erreurs. Épreuve N3 en C, aucune activation native.

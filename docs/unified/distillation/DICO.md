@@ -47,3 +47,7 @@ Proposition hors décision pour C. Devant deux raisonnements qui diffèrent par 
 **N3.** Le lecteur réorganise effectivement une enquête quand la mesure qu’il escomptait est absente. Il choisit une autre observation au geste 2, puis une autre représentation au geste 17. Ces bifurcations sont permises par les moyens fournis. L’effet sur l’apprentissage d’un raisonnement futur, son réemploi dans une autre lignée et sa rétention après redémarrage demeurent non éprouvés à ce stade. Un redémarrage sans souvenir reproduit exactement le parcours. Aucune mémoire interpartie.
 
 **Réserve sur l’attribution.** Le simple changement d’ordre des objets annule le succès de K. Un témoin qui vise directement les objets atteint deux niveaux, ou trois dans l’autre ordre. Le bilan HID est partiel. Les deux premiers niveaux sont franchis, la spécialité de discrimination du professeur reste incomplète. Aucune généralisation indépendante n’est déduite de ces crédits.
+
+### [U892b · La mesure et son résumé](../U892-resultats.md)
+
+N3 V2 sur les régimes stables. Le risque de perdre une distinction avant la lecture a inspiré ce transfert fourni vers le raisonnement. En C, préparer la mesure selon le résumé appris produit 36 réponses supplémentaires après redémarrage. La convention inversée produit 96 erreurs. La lecture transitoire en jeu reste ouverte.

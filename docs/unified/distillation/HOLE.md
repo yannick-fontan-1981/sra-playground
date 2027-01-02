@@ -66,3 +66,7 @@ N1 et N2. Retirer la catégorie calculée laisse 0/6. Comparer systématiquement
 ### [U889b · Enquête pour la demande suivante](../U889-resultats.md)
 
 Une enquête préparée peut distinguer ce qui importera à la demande suivante. N3 V2 pour cette capacité en C via le classifieur de CATL. Sur les 24 cas, retirer l'expérience après préparation laisse 12 réponses justifiées, l'exécuter en laisse 24. Ce résultat ne démontre pas une filiation automatique depuis les gestes de HOLE.
+
+### [U892b · La mesure et son résumé](../U892-resultats.md)
+
+N3 V2 sur les régimes stables. L’enquête discriminante reste utile si le calcul suivant préserve sa distinction. En C, l’élève en éprouve les deux issues et prépare les témoins qui conserveront le contraste. L’inversion imprévue du signal invalide 96 apprentissages. Le lien de conception avec HOLE a été fourni.
