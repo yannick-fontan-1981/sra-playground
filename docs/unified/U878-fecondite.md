@@ -277,3 +277,5 @@ A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isol�
 [U934a · Porteur engagé et détour](U934-protocole.md). Dix bras en C, conditions et prévisions fixées avant tirage. Séparer pénurie, position, occupation et possibilité de substitution. Le témoin de mise au point reste hors résultat.
 
 [U935a · Stabilité de F sur A+B](U935-protocole.md). Reproduire le relais proof avec 40 départs depuis zéro. La proposition de coût reste à instruire. Le panel et les confirmations restent fermés.
+
+[U934b · Un porteur occupé et le prix du détour](U934-resultats.md). 560 épisodes en C, 9 649 gestes. 32/48 contre 31, quatre raccourcis distincts, interaction nulle. Six contradictions non révisées, aucun gain sur les huit absorptions. Aucune nouvelle réussite native.

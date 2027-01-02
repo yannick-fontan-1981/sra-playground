@@ -42,8 +42,10 @@ export function collect(){
   return {manifest,done,rows};
 }
 export function project(entry,result){
+  return projectWorld(scene(entry.layout,{gaps:entry.law}),result);
+}
+export function projectWorld(g,result){
   const {records,stop,runtime}=result;
-  const g=scene(entry.layout,{gaps:entry.law});
   let state=g.start,prior,expected=initialEffort(),end=null;
   assert(records.length>0&&records.length<=budget);
   const events=records.map(({image:view,remaining,event:e,commitment,prior:pre,profile,offerMs,responseMs},i)=>{
@@ -121,7 +123,7 @@ export function compare(a,b){
     first,common,commands:b.commands-a.commands,identical:a.hash===b.hash,full:a.trace===b.trace,
     effort:debit(work(a.events.map(e=>e.bill)),work(b.events.map(e=>e.bill)))};
 }
-function twins(a,b){
+export function twins(a,b){
   for(let j=0;j<Math.min(a.events.length,b.events.length);j++){
     const x=a.events[j],y=b.events[j];
     assert.equal(x.image,y.image);assert.equal(x.preview,y.preview);
@@ -136,7 +138,7 @@ function twins(a,b){
   }
   assert.equal(a.hash,b.hash);return null;
 }
-function summary(cases){
+export function summary(cases){
   const events=cases.flatMap(r=>r.events);
   const times=events.map(t=>t.ms).sort((a,b)=>a-b);
   return {episodes:cases.length,won:count(cases,r=>r.success),commands:sum(cases,r=>r.commands),
@@ -154,7 +156,7 @@ function summary(cases){
     startMs:sum(cases,x=>x.initMs),playingMs:sum(cases,x=>x.playingMs),
     p95Ms:times[Math.ceil(times.length*.95)-1],maxMs:times.at(-1)};
 }
-function paired(pairs){
+export function paired(pairs){
   return {won:count(pairs,x=>x.delta===1),lost:count(pairs,x=>x.delta===-1),
     decisions:count(pairs,x=>x.first),prefix:sum(pairs,x=>x.common),
     plans:count(pairs,x=>x.project),price:count(pairs,x=>x.price),sameTrace:count(pairs,x=>x.full),
