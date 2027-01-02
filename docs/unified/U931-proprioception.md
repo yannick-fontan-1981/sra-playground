@@ -40,3 +40,5 @@ G fournit les options, M et E les raccordements, R les attentes révisables. Rel
 [U933d · DICO, retour d’un signal après une interruption](U933-resultats.md). Deux niveaux sur six en ordre courant, un au lieu de zéro en ordre inversé. L’essai systématique suffit aussi. Trois autres départs inchangés sans sollicitation. Réduction de l’incertitude et transfert réflexif encore ouverts.
 
 [U934a · Porteur engagé et détour](U934-protocole.md). Dix bras en C, conditions et prévisions fixées avant tirage. Séparer pénurie, position, occupation et possibilité de substitution. Le témoin de mise au point reste hors résultat.
+
+[U935a · Stabilité de F sur A+B](U935-protocole.md). Reproduire le relais proof avec 40 départs depuis zéro. La proposition de coût reste à instruire. Le panel et les confirmations restent fermés.
