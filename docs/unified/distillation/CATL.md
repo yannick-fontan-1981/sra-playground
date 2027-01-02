@@ -105,3 +105,9 @@ Deux restitutions apprises exigent des contrôles différents devant le même pr
 [U905b · Classer ce qu’une expérience consomme](../U905-resultats.md). En C, sur huit demandes avec 96 installations et seize lois, la formule induite puis relue change 3 008 premiers instruments et apporte 1 392 réponses sans perte à politique identique, dont 1 296 à nombre de mesures égal. Les seize anciens démentis sont corrigés. La politique courte égale le score immédiat avec 1 968 mesures de moins. L’effet sur l’apprentissage suivant reste à contrôler.
 
 **N3 en C.** Le développeur rapproche la classification et la conservation des moyens de départager les hypothèses. L’élève construit la règle d’interprétation de ses mesures, sans table des lois cibles. Son retrait à coût de lecture égal et la révision d’une règle adverse ont un effet sur les décisions. La reconnaissance autonome de la lignée, le bénéfice hors de ce domaine binaire et la réutilisation native restent à prouver.
+
+## U907 · Coût et réemploi d’une distinction
+
+[U907b · Mesurer l’intérêt d’une enquête pour la décision suivante](../U907-resultats.md). En C isolé, 74 592 réponses après redémarrage contre 70 016 avec la stratégie courte sur 86 016 présentations pondérées. Dont 1 584 gains à nombre de mesures égal. La formule apprise seule ne change aucun essai dans cette comparaison. Son application à la protection des distinctions apporte 4 736 gains et 2 912 pertes, soit +1 824. Aucun transfert natif.
+
+En N3, la classification des pertes de droits et le moment de libérer un instrument se croisent. Le raisonnement, les demandes et leurs familles sont fournis. L’élève induit la loi locale puis choisit l’expérience sans connaître la demande future. La seule mémoire des lois survivantes est réutilisée. Les versions au jugement opposé sont conservées. Pas de reconnaissance autonome de l’analogie, de connaissance durable entre parties natives ni de test indépendant.
