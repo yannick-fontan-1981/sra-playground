@@ -34,3 +34,7 @@ Une opération intellectuelle écartée peut contenir le témoin pertinent pour 
 ## Rétention
 
 Le registre de correspondances est local. Les redémarrages natifs reconstruisent le parcours sans souvenir du départ précédent. Les chiffres ne qualifient aucune acquisition persistante ni aucune généralisation hors des 40 admissions.
+
+## N3 · Épreuve hors source en C, V2 local
+
+Le [contrôle U897](../U897-resultats.md) applique le même alignement à des interventions intellectuelles antérieures. Le développeur a proposé l’analogie. Sur 96 demandes successives, 32 sont déjà tranchées et 64 retrouvent une expérience précédemment envisagée et écartée. Les révisions des hypothèses passent à un processus neuf. Elles y donnent 192 réponses justes sur 480 évaluations contre 128 en oubliant la seconde mesure et aucune à froid. Le calcul direct interrompu à la première préparation suffisante lève aussi les 64 ambiguïtés. Le principe de reprise est fourni. Sa portée dépend du maintien de la loi entre les deux problèmes. Un changement silencieux produit 80 erreurs après redémarrage. Ces 480 lectures représentent douze couples distincts de situations et mémoire initiale en aval, à rôles et répertoires réutilisés. Aucun apport de mémoire à la partie native.
