@@ -20,7 +20,7 @@ export const paired={empty:course({},[]),previous:course({},earlier),
   active:use(),passive:use({passive:true}),unlinked:use({unlinked:true}),restart:use()};
 export const contrast={
   previous:course({},earlier),combined:use(),roles:use({},['recoverability']),
-  guard:use({},['explanation']),noConfirmation:use({settledRole:true}),
+  guard:use({},['explanation']),noconfirmation:use({settledRole:true}),
   immediate:use({settledRole:true},['recoverability']),
   observe:use({observeLoss:true}),withheld:use({withholdAccount:true}),
   reverse:use({reverseAccounts:true}),direct:use({direct:true}),

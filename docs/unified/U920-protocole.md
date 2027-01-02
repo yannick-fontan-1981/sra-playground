@@ -33,7 +33,9 @@ La classe de transformation, les modalités et les lieux des essais sont fixes. 
 node scripts/unified/transmission/recovery-teaching.mjs
 node --test tests/unified/competing-accounts.test.mjs
 node scripts/unified/transmission/recovery.mjs ../u-lab/U920-paired empty,previous,active,passive,unlinked,restart 4
-node scripts/unified/transmission/recovery.mjs ../u-lab/U920-contrast previous,combined,roles,guard,noConfirmation,immediate,observe,withheld,reverse,direct,simple,flat,fresh 4
+node scripts/unified/transmission/recovery.mjs ../u-lab/U920-contrast previous,combined,roles,guard,noconfirmation,immediate,observe,withheld,reverse,direct,simple,flat,fresh 4
 ~~~
 
 Le premier geste du joueur est l'unité de départ dans chaque cas. Les répertoires de résultats doivent être neufs. Toute preuve N3 de repli préfinancé sera enregistrée séparément.
+
+**U920r.** La première invocation ciblée est restée à zéro épisode. La liste des noms accepte uniquement des minuscules. Correction de la casse du libellé `noconfirmation` dans le lanceur extérieur et la commande ci-dessus. Les 40 départs restent au gel U920a. Comparer les deux inventaires de fichiers exécutés dans la salle et les deux ensembles de paramètres du bras instruit avant toute jonction des résultats.
