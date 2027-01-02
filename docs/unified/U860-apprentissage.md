@@ -133,3 +133,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 [U886b · Reprendre une convention à une autre échelle](U886-resultats.md). CONN 6/6 en 43 gestes. K instruit 27/40, 189/270 en 4 883 gestes et 39 parcours inchangés depuis U884d. Réciprocité apportée par STCK, liaison fournie. [Fiche N1 à N3](distillation/CONN.md), L19 à L22 et treize ruptures. Aucun résultat de jury.
 
 [U887a · Décider si le désaccord justifie une enquête](U887-protocole.md). C isolé. Distinguer le gain pour le projet courant du réemploi sous une autre convention d'accès. Dix bras sur 432 circonstances, puis lecture des termes seuls sur 96 changements appariés après redémarrage.
+
+[U887b · Rechercher ce qui change la décision](U887-resultats.md). C isolé. Avec 47 questions, le ciblage donne 409 réponses justifiées contre 383 sur 432. En reprise sur 96 situations appariées, 12 gains et 16 pertes face à la séparation générale. Les termes sont conservés, le critère est fourni. Aucun transfert vers le natif.
