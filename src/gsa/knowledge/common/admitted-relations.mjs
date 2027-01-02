@@ -3,6 +3,7 @@
 // All modalities use the same comparison, cost and emission boundary.
 import {validateLessons,permits} from './extended-lessons.mjs';
 import {retention} from './occluded-properties.mjs';
+import {assess as revocable} from './revocable-access.mjs';
 import {potential as accessValue} from './deferred-access.mjs';
 import {opportunity as progress} from './obligation-value.mjs';
 import {compileQuestion} from './question-methods.mjs';
@@ -159,7 +160,7 @@ const sampleView=compileQuestion([
   ['recognizable-reference','potential-succession','recurringWitness'],
   ['change-disagreement','available-selector','recognizable-reference']
 ]);
-const flags=['noMemoryOfRoles','noThreshold','noPrecedence','noTie','noPrice','noBalance','sumAims','noPreimage','freeHandling','unitPlacement','singleImage','denyWindow','contactFree','persistFile','directWindows','inheritedWindows','reverseWindows','broadScope','withholdWindows','blanket','directAttainment','inheritedAttainment','reverseAttainment','withholdAttainment','hardAttainment','singleEffect','latestDisplacement','noJointShift','noDisplacedClaim','fixedTariff','noCredit','unscaledPriority','noInverse','directSuccessor','fixedSuccessor','inheritedSuccessor','reverseSuccessor','withholdSuccessor','onlyFullRoute','fixedCoordinates','opaqueDisplay','nearView','revisitAll','staticWindow','separateGround','globalClose','literalValues','oneReference','noRecall','lastRenewal','separateQuotients','onlyPresentSite','noSuccessor','singleUseOnly','ignorePurpose','ignoreRenewal','waitForChange','noSeries','noSpacedSupply','unpaintedOnly','shiftWitness','everyEffect','noFootprint','noQuotient','noOperator','identityOnly','remeasure','noVocabulary','noRoleTransfer','noBackwards','noReframe','fixedHue','fixedScale','fixedPose','singleSource','unselectedOnly',
+const flags=['lateOnly','earlyOnly','unrestricted','directValidity','inheritedValidity','withholdValidity','reverseValidity','noPosition','keepExpired','ignoreClosed','ignoreAbsent','noRemaining','denyService','noMemoryOfRoles','noThreshold','noPrecedence','noTie','noPrice','noBalance','sumAims','noPreimage','freeHandling','unitPlacement','singleImage','denyWindow','contactFree','persistFile','directWindows','inheritedWindows','reverseWindows','broadScope','withholdWindows','blanket','directAttainment','inheritedAttainment','reverseAttainment','withholdAttainment','hardAttainment','singleEffect','latestDisplacement','noJointShift','noDisplacedClaim','fixedTariff','noCredit','unscaledPriority','noInverse','directSuccessor','fixedSuccessor','inheritedSuccessor','reverseSuccessor','withholdSuccessor','onlyFullRoute','fixedCoordinates','opaqueDisplay','nearView','revisitAll','staticWindow','separateGround','globalClose','literalValues','oneReference','noRecall','lastRenewal','separateQuotients','onlyPresentSite','noSuccessor','singleUseOnly','ignorePurpose','ignoreRenewal','waitForChange','noSeries','noSpacedSupply','unpaintedOnly','shiftWitness','everyEffect','noFootprint','noQuotient','noOperator','identityOnly','remeasure','noVocabulary','noRoleTransfer','noBackwards','noReframe','fixedHue','fixedScale','fixedPose','singleSource','unselectedOnly',
   'skipReference','oneStroke','allPast','reflection','freshScale','strictIndicator','smallestOnly',
   'ignoreCounter','outerWitness','blindMark','unmarkedOrder','freshView','directView','firstAtom','sequential','descending','onlyAdjacent','ignoreViewValue',
   'suppressView','inheritedView','reverseView',
@@ -197,12 +198,22 @@ export function admission({lessons,controls}){
   const signs=known.includes('reciprocity')&&!options.noSignLearning?createBindings():null;
   const successors=known.includes('alteration')&&!options.noVocabulary?vocabulary():null;
   const intervals=allows('sequenceOfAccess','windows');
+  const discharge=intervals&&allows('discharge','remaining');
   const value=allows('attainment','restorable')?progress({...options,intervals}):null;
   const rights=intervals&&Object.freeze({...options,
     noPreimage:options.noPreimage||!allows('antecedent','geometry'),
     denyWindow:options.denyWindow||options.passive||options.unlinked});
-  function estimate(g,x,need,ctx,ledger){
+  function estimate(g,x,need,ctx,ledger,stage){
+    if(stage==='continuation'){
+      if(discharge&&!options.lateOnly)
+        return revocable(g,x,need,ctx,ledger,rights);
+      return;
+    }
     const visit=intervals&&accessValue(g,x,need,ctx,ledger,rights);
+    if(!visit&&discharge&&!options.earlyOnly&&!ledger.stats.cut){
+      const step=revocable(g,x,need,ctx,ledger,rights);
+      if(step||ledger.stats.cut)return step;
+    }
     if(visit&&!tracking&&occlusions&&!ledger.stats.cut){
       // Only retain the properties that could invalidate a projected
       // passage. Bind on the deciding observation, before execution.
@@ -428,7 +439,7 @@ export function admission({lessons,controls}){
     return !options.noSharedTest&&!options.noOther&&x?.mode==='relays'&&
       x.other&&!!state.available.get('response')?.law?.matrix;
   }
-  return {obligations:intervals?estimate:value?.assess,
+  return {obligations:intervals||value?estimate:undefined,
     reset,observe,prepare,contribute,pending,offeredTest,settle:(x,c)=>x.mode==='carried'&&x.interventions?successors?.settle(x,c):x.mode==='indexed'||x.mode==='sustained'||x.mode==='scoped'?undefined:x.mode==='transport'?impulses?.settle(x,c):x.mode==='scripts'?effects?.settle(x,c):x.mode==='patterns'?inherited?.settle(x,c):x.mode==='cohorts'?undefined:x.mode==='serial'?signs?.settle(x,c):x.mode==='supply'?undefined:x.mode==='streams'?dictionary?.settle(x,c):x.mode==='networks'||x.mode==='allocations'||x.mode==='categories'?undefined:x.mode==='relays'?matrix?.settle(x,c):experience?.settle(x,c),late:!!options.late,unreserved:!!options.unreserved,
     reconsider:(...args)=>reconsider(...args,options,ground),
     project:(x,...args)=>domain[x.mode].anticipate(x,...args),

@@ -2,6 +2,14 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  discharge:{
+    need:'decide-which-obligations-are-still-at-risk',
+    roles:['service','beneficiary','current-bearer','substitute'],
+    indices:{clues:['service-reversible','receivers-still-due'],against:'permanent-demand'},
+    choices:['remaining'],
+    prediction:{predict:'late-loss-can-be-harmless-after-use',rival:'support-needed-until-completion'},
+    exceptions:['lost-progress','obligation-reopened','demand-coupled'],parent:'conditional-permanence'
+  },
   sequenceOfAccess:{
     need:'reconcile-incompatible-conditions-of-completion',
     roles:['recipient','passage','prior-support','later-support'],

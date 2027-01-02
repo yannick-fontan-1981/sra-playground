@@ -26,16 +26,20 @@ export function checkSource(path,src){
 }
 export const extendedGraph='774dee0fb289abaed112962687af6bf411d29eac4d341c91333c7994aa5e230c';
 export const pricedGraph='804177cf3cf82498a55b135a3ce4987155a59119bfb1539c6dd90144f7a4e567';
+export const continuedGraph='0d7fec9e971b60b583d6850f4c6fb5f164b3a2d070031e7fdbab9a6d7b98084c';
 export function verifyPricing(receipt){
-  // Two seams only, between a proposed price and the historical search.
-  // Check against the exact prior graph as well as the new one.
-  assert.equal(hash(JSON.stringify(receipt)),pricedGraph);
-  const former={...receipt,
+  // The extra connection is inside the existing continuation's budget.
+  // Match the complete receipts of both earlier graphs as well.
+  assert.equal(hash(JSON.stringify(receipt)),continuedGraph);
+  const prior={...receipt,
+    'gsa/knowledge/common/access-cuts.mjs':{hash:'ee1d7b87839db3ac9f0373e21922ae25208edfb6bc8a07ecb7757694b9d29195'}};
+  assert.equal(hash(JSON.stringify(prior)),pricedGraph);
+  const former={...prior,
     'gsa/knowledge/common/surface-inquiry.mjs':{hash:'fd0214cc083e32dd1580a5ccb74abaf81bbcbe81f782ffa0f46c38286be4108a'},
     'gsa/knowledge/common/surface-search.mjs':{hash:'5f95cd535b8be42755786acbb8ee3e13eba4f9439d9282b23fcfcaf10728a93c'}};
   assert.equal(hash(JSON.stringify(former)),extendedGraph);
 }
-const extra=['occluded-properties','deferred-access','conditional-effort','access-services','attainment-services','obligation-value','lesson-contract','admitted-relations','relative-fields','signed-constraints','reflected-influence',
+const extra=['occluded-properties','deferred-access','revocable-access','duration-of-need','conditional-effort','access-services','attainment-services','obligation-value','lesson-contract','admitted-relations','relative-fields','signed-constraints','reflected-influence',
   'scaled-observations','finite-symmetries','transfer-successors','successor-services','discrete-stock','anchor-through-contact','contact-passages','successive-effects','successive-references','inspect-horizon','prospective-visits','episodic-stock','conditional-traversal','carried-discrepancy','reconsider-motion',
   'extended-lessons','separable-attributes','secondary-travel','symbol-neighbors',
   'temporal-discrepancy','temporal-path','temporal-means','recurring-site','carry-affordance','aperture','recover-view','situated-travel',

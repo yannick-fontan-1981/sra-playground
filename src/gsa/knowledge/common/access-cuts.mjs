@@ -169,9 +169,14 @@ export function maintain(g,x,need,ctx,ledger,settings){
     const part=meter(cost,true);
     if(!part.open())return;
     const now={...x,state},more={...ctx,remaining:ctx.remaining-legs.length};
-    const h=ranker(g,now,need,more,part,settings);
-    const result=h&&explore(g,now,actorLaws,more,part,settings,h,z=>reaches(z,sites));
-    const note=info.resume={length:result?.legs.length??null};
+    const base=ranker(g,now,need,more,part,settings);
+    // The continuation after an intermediate condition can make use of
+    // the same estimate as the ordinary search, within its reserved slice.
+    const adjust=base&&settings.obligations?.(g,now,need,more,part,'continuation');
+    const h=adjust?z=>adjust(z,base(z)):base;
+    const result=h&&!part.stats.cut&&explore(g,now,actorLaws,more,part,settings,h,z=>reaches(z,sites));
+    const note=info.resume={length:result?.legs?.length??null,
+      ...part.stats.assessment&&{assessment:part.stats.assessment}};
     debit(ledger,part,note);
     if(!result)return;
     legs.push(...result.legs);
