@@ -81,3 +81,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 - [U875a — Contrôler la portée des analogies de chaque preuve](U875-protocole.md). Déduire les liens possibles des multiplicités et de leurs compléments, y compris sous permutation ou perte d’une échelle. C isolé, 16 tests dont 5 832 alignements. Épreuve séparée du déplacement invisible de la fonction.
 
 - [U875b — Réviser les preuves dans leur propre repère](U875-resultats.md). LS19 et LS20 N3 en C, 360 réemplois valides et 159 réussites conjointes sur 576 épisodes contre 150 avec U873, 55 gains et 46 pertes. Dans 48 cas où les rôles changent en secret, 34 réemplois invalides. Le retrait de l’identité supposée conserve 95 preuves sans erreur sur l’ensemble. Aucun transfert au pilote.
+
+- [U876a — Préserver la possibilité de satisfaire toutes les exigences](U876-protocole.md). Conversion explicite de deux principes de H. K forme les lois concurrentes et fait dépendre la suite des seuls retours observables. 39 tests dont 4 096 couples de lois contrôlés indépendamment. Gel avant mesure A+B et retraits.

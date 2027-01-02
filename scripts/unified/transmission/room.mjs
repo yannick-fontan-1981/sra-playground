@@ -33,7 +33,8 @@ const extra=['lesson-contract','admitted-relations','relative-fields','signed-co
   'labelled-collections','descriptive-classes','applied-classes',
   'illustrated-parts','staged-application','connected-assignments','prepared-contrast',
   'parallel-fields','local-constraints','trial-bindings','finite-allocations','marked-networks','collective-extent',
-  'ordered-bands','shared-prefixes','sequence-coordination'];
+  'ordered-bands','shared-prefixes','sequence-coordination',
+  'conditional-coverage','nested-offers','conditional-supply'];
 export async function sources(extended=false){
   const {receipt}=await detached('term-inquiry');
   const graph=hash(JSON.stringify(receipt));

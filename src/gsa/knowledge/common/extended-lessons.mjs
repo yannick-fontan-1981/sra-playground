@@ -2,6 +2,20 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  faceting:{
+    need:'identify-effective-subsets',roles:['intervention','part','reading','recipient'],
+    indices:{clues:['parallel-scopes','shared-vocabulary'],against:'incomparable-alphabets'},
+    choices:['parallel'],
+    prediction:{predict:'one-shared-part',rival:'all-parts-at-once'},
+    exceptions:['mixed-response','unexpected-destination'],parent:'conditional-effect'
+  },
+  persistence:{
+    need:'complete-obligations-before-exhaustion',roles:['recipient','stock','witness','loss'],
+    indices:{clues:['open-receivers','consumable-offers'],against:'unmeasured-stock'},
+    choices:['guarded'],
+    prediction:{predict:'retain-or-invert-on-repetition',rival:'unrelated-coverage'},
+    exceptions:['unexplained-change','renewable-offer'],parent:'completeness'
+  },
   succession:{
     need:'bind-action-to-an-ordered-correspondence',roles:['position','sign','command','progress'],
     indices:{clues:['ordered-sites','active-border'],against:'changed-alphabet'},
