@@ -61,3 +61,5 @@ A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isol�
 [U884d · DAME, victoire et coût de la composition](U884-resultats.md). K instruit 26/40 et 183/270 en 4 842 gestes, redémarrage identique, +6 sur DAME et 39 parcours inchangés depuis U882. Les deux gestes de DICO sont rétablis. [Fiche N1–N3](distillation/DAME.md), effets guidés STCK vers DAME, L15–L18 et quatorze ruptures. Développement A+B uniquement.
 
 [U885a · Inventer un contraste depuis un désaccord potentiel](U885-protocole.md). Gel C après U883. Le lecteur dispose des prémisses retenues et des capacités du banc. Évaluer ses expériences avant toute demande de transfert, puis réutiliser uniquement les lois conservées en processus neuf. Distinguer information nécessaire et prudence excessive.
+
+[U885b · Inventer un relais qui sépare les prévisions](U885-resultats.md). C isolé, 10 essais choisis avant les cibles. En processus neuf les six désaccords anciens sont levés, 325/348 puis 36/36 extensions. Sur 42 changements, 27 exigent une information et 15 révèlent une abstention excessive. Aucun transfert natif revendiqué.
