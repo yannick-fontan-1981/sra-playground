@@ -143,3 +143,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 - [U881a — Deux cartes de spécialisations sans cible désignée](U881-prospection.md). Profils de composition accessibles par entrée et par sortie dans la bibliothèque expérimentale. 24 conjonctions pour les contributions et 28 pour la continuité, huit exclues. Contrats candidats, sans validation native.
 
 - [U881b — Applications de calcul et limites de la spécialisation](U881-resultats.md). Les 24 contrats d’affectation se répartissent en 22 classes sur le domaine, les 28 de conservation en 16. Contrôle de tous les plans et des 42 860 indécisions. Calculs de laboratoire, sans avantage natif attribué.
+
+- [U881c — Réouverture des anciennes équivalences](U881-frontieres.md). La répétition pure et le quatrième porteur séparent huit paires auparavant confondues. Les deux calculs sont inchangés. Les anciennes preuves restent distinctes de celles de l’extension.
