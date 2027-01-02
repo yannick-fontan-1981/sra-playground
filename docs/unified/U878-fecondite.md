@@ -67,3 +67,5 @@ A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isol�
 [U886a · Extraire une progression sur des supports ordonnés](U886-protocole.md). Après DAME, examen de CONN. Séparer la reconnaissance d'un motif, son prolongement, le rôle des réponses et le signal transmis à l'arbitrage. Deux hypothèses enseignées, 40 départs appariés prévus, aucune promotion.
 
 [U886b · Reprendre une convention à une autre échelle](U886-resultats.md). CONN 6/6 en 43 gestes. K instruit 27/40, 189/270 en 4 883 gestes et 39 parcours inchangés depuis U884d. Réciprocité apportée par STCK, liaison fournie. [Fiche N1 à N3](distillation/CONN.md), L19 à L22 et treize ruptures. Aucun résultat de jury.
+
+[U887a · Décider si le désaccord justifie une enquête](U887-protocole.md). C isolé. Distinguer le gain pour le projet courant du réemploi sous une autre convention d'accès. Dix bras sur 432 circonstances, puis lecture des termes seuls sur 96 changements appariés après redémarrage.
