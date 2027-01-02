@@ -22196,3 +22196,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U927b · Avant projection](U927-engagements.md). Les 320 premières paires libres ont des membres déjà efficaces séparément et aucune des 45 signatures de paires précédentes. 180 annonces de complémentarité stricte, 40 ordres ouverts. Ce sont les pronostics du laboratoire C.
 
 [U927c · Choix antérieurs à la réception](U927-engagements.md). La prévision autorise 220 engagements après 236 projections. La priver de son droit de classement à facture de prévision identique en autorise 194 après 320 projections. 32 premières décisions différentes. Retours encore inconnus.
+
+[U927d · Retrouver une paire nouvelle et son ordre](U927-resultats.md). En C, 86 cas distincts satisfont le critère renforcé, dont 56 exigent un ordre. La présélection fait gagner 9 cas distincts à dépense de prévision égale, tous sur trois familles. 16 déroulements favorables manqués. Les contrats sont fournis. Aucun effet natif attribué.
