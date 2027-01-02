@@ -289,3 +289,5 @@ A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isol�
 [U938a · Élargissement du contrôle des trajectoires](U938-protocole.md). Après le premier gain exposé sur SS08, figer les cinq conditions sur les 40 seules ouvertures de développement. Séparer les quatre diagnostics des 36 autres, compter toute perte.
 
 [U936b · Continuité, relevé passif](U936-resultats.md). Les 1 646 gestes et les dépenses des sept témoins concordent. Aucune famille seule ne sépare les cinq pertes. Poursuite, repère et cours à éprouver séparément. Les sept reçus sont vérifiés malgré le refus de l’index général.
+
+[U939a · Retraits de continuité](U939-protocole.md). Huit suppressions locales, leur union et le maintien sur les sept diagnostics après le premier crédit. Aucun échange de mémoire. Prévisions exposées à éprouver, aucun transfert présumé.
