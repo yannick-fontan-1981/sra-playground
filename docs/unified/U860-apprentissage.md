@@ -351,3 +351,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 [U937a · Conserver une suite d’opérations sans reprendre ses prédictions](U937-protocole.md). SS06, SS08, SS09 et SS10 sur 36 départs de développement. Reprojeter la suite du plan dans le nouvel état avant toute nouvelle recherche. Essai sans autorité, retrait, calcul direct et nouvelle instance.
 
 [U938a · Élargissement du contrôle des trajectoires](U938-protocole.md). Après le premier gain exposé sur SS08, figer les cinq conditions sur les 40 seules ouvertures de développement. Séparer les quatre diagnostics des 36 autres, compter toute perte.
+
+[U936b · Continuité, relevé passif](U936-resultats.md). Les 1 646 gestes et les dépenses des sept témoins concordent. Aucune famille seule ne sépare les cinq pertes. Poursuite, repère et cours à éprouver séparément. Les sept reçus sont vérifiés malgré le refus de l’index général.
