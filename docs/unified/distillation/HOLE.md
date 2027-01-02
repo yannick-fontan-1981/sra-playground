@@ -74,3 +74,5 @@ N3 V2 sur les régimes stables. L’enquête discriminante reste utile si le cal
 ### [U894b · Contrôler sa lecture](../U894-resultats.md)
 
 Pour vérifier une expérience ambiguë, le programme choisit une nouvelle disposition qui sépare les interprétations utiles. Un contrôle uniforme perd 12 réponses différées sur 240 lignes. L’analogie de conception reste fournie. N3 V2 en C.
+
+[U915b · Circonstances et repli](../U915-resultats.md). Le choix de préparation précède de trois gestes le test qui élimine deux lois. La suite a été recalculée après le retour.
