@@ -255,3 +255,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 [U916a · Dépendance, durée et origine des ressources](U916-protocole.md). S1–S3, requêtes par service et risque, contrôle de la capacité simultanée et de la continuité d'un rôle à travers deux fenêtres. Épreuve C isolée. HK sur SKBN passe de l'inventaire au diagnostic du contraste entre une paire et plusieurs occupants.
 
 [U916b · Portée et disponibilité](U916-resultats.md). Deux exécutions en C de 26 168 lectures chacune sur des cas partagés entre 15 bras. Six conflits de continuité invisibles à une vérification séparée par fenêtre. Même conclusion après renommage dans 1 536 cas, dépenses différentes dans 653. [Pièces](evidence/U916b-relation.json.gz).
+
+[U917a · Retrouver des rôles malgré le nombre et l'échelle](U917-protocole.md). Première transmission HK sur SKBN après le diagnostic S. Le prototype atteint les six crédits. Le gel sépare la mémoire locale, les conditions de capacité, le calcul de trajet et les retours observables. Cinq bras sur les 40 départs et 25 sur sept départs prévus, hors jury.

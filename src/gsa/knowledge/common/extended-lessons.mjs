@@ -2,6 +2,14 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  multiplicity:{
+    need:'recover-roles-with-a-different-number-of-participants',
+    roles:['holder','recipient','candidate','transfer'],
+    indices:{clues:['repeated-contact','different-effects','shared-appearance'],against:'unseparated-movement'},
+    choices:['rebind'],
+    prediction:{predict:'changes-follow-the-occupied-interface',rival:'one-transformation-for-the-whole-group'},
+    exceptions:['no-reidentification','overlap','different-function','no-continuation'],parent:'conditional-effect'
+  },
   occupancy:{
     need:'disambiguate-a-larger-simultaneous-cohort',
     roles:['actor','recipient','image','origin'],
