@@ -167,3 +167,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 [U895a · Identifier un motif à travers plusieurs vues](U895-protocole.md). HK natif sur REWI. Réemploi du service de mesure, trois profils supplémentaires et une clause. K consulte des images stables. Le gel confronte la conjonction de marques, la mémoire de couverture et les canaux de désignation aux 40 départs appariés et à 21 conditions sur quatre admissions.
 
 [U895b · Comparer dans plusieurs vues](U895-resultats.md). [REWI](distillation/REWI.md) atteint 6/6 en 29 gestes. K instruit atteint 31/40 et 218/270 en 5 154 gestes, 39 autres parcours identiques. Le retrait de la mémoire des consultations ou de la conjonction des marques donne 0/6. Réemploi explicite d’un service de DICO. Aucun gain indépendant.
+
+[U896a · Retrouver une figure malgré une transformation](U896-protocole.md). MEMO en gel. Un antécédent peut provenir d’un membre qui n’avait pas été choisi. Le lecteur de REWI reçoit un autre moyen de comparaison. 54 liens de H, dont 48 hors objet choisi. Cinq conditions sur A+B et 31 sur quatre départs.

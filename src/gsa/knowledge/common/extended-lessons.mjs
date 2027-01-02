@@ -2,6 +2,13 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  recurringWitness:{
+    need:'locate-a-witness-across-presentations',roles:['prior','alternative','mark','independent-outcome'],
+    indices:{clues:['replaceable-collection','addressable-member'],against:'independent-updates'},
+    choices:['correspondence'],
+    prediction:{predict:'the-recurrent-member-preserves-progress',rival:'only-the-chosen-member-matters'},
+    exceptions:['lost-context','multiple-compatible-witnesses','absent-response'],parent:'conditional-effect'
+  },
   parallelView:{
     need:'recover-an-occurrence-across-views',roles:['example','surface','index','explanatory-mark'],
     indices:{clues:['highlighted-order','two-framed-scales'],against:'reference-edited-in-lockstep'},

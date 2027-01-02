@@ -45,8 +45,14 @@ const extra=[
     'complete pattern at the same scale','partial occurrence','compare the conjunction at every surviving site']
 ];
 
-export function profiles({inherited=false,expanded=false}={}){
-  return (expanded?terms.concat(extra):terms).map(([id,effect,requires,conditions,effort,operation,protect,threat,probe])=>{
+const adapted=[
+  ['transform',view,[],['common-structure','conversion-available','bounded-change'],2,
+    'retain an invariant through a change of presentation','scope and evidence of correspondence',
+    'an alias is not a unique witness','test the referent after the change and measure the independent outcome']
+];
+export function profiles({inherited=false,expanded=false,variable=false}={}){
+  const inventory=(expanded?terms.concat(extra):terms).concat(variable?adapted:[]);
+  return inventory.map(([id,effect,requires,conditions,effort,operation,protect,threat,probe])=>{
     const abstain=inherited&&effect!==request;
     const inheritedTerms=['identity in the same collection','no negative from an absent reading'];
     const assumptions=abstain?[]:conditions;
@@ -67,11 +73,11 @@ export function profiles({inherited=false,expanded=false}={}){
 }
 
 export function seekService(facts,cost,g,options={}){
-  const expanded=Object.hasOwn(facts,'ordered');
+  const expanded=Object.hasOwn(facts,'ordered'),variable=Object.hasOwn(facts,'common-structure');
   const context=Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,
     v==null?'unknown':v?'established':'contradicted']));
-  if(!g.spend('formed',Object.keys(context).length+terms.length+(expanded?extra.length:0)))return;
-  const rows=profiles({inherited:options.inheritedReception,expanded});
+  if(!g.spend('formed',Object.keys(context).length+terms.length+(expanded?extra.length:0)+(variable?adapted.length:0)))return;
+  const rows=profiles({inherited:options.inheritedReception,expanded,variable});
   if(options.reverseReception)rows.reverse();
   const pool=indexServices(rows,cost);
   if(!pool.index)return;

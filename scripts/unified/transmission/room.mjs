@@ -40,7 +40,7 @@ const extra=['lesson-contract','admitted-relations','relative-fields','signed-co
   'interrupted-dividers','supported-patterns','competing-completions','projected-sequences',
   'scaled-registrations','correlated-sites','measured-transformations','extent-routing','priced-continuations','translated-actions',
   'receiving-sites','transport-clocks','transport-evidence','transport-obligations','obligation-profiles',
-  'ordered-views','addressed-comparison',
+  'ordered-views','addressed-comparison','occurrence-collections','witness-continuity','recurring-witness',
   'gauged-fields','viable-prefixes','duration-services','sustained-operation',
   'scoped-references','observation-services','scope-experiments',
   'effect-properties','affinity-inquiry','service-domains','service-properties'];

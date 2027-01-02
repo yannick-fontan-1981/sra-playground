@@ -5,10 +5,12 @@ import {generation} from './generation.mjs';
 import {inspect,locate,readIndex} from './ordered-views.mjs';
 import {seekService} from './observation-services.mjs';
 
-export function perceive(s,menu,g,options={}){
+import * as temporal from './recurring-witness.mjs';
+
+export function perceive(s,menu,g,options={},repeat=false){
   if(!menu.includes(6))return;
   const ref=locate(s,g,options);
-  if(!ref)return;
+  if(!ref)return repeat?temporal.glimpse(s,menu,g,options):undefined;
   const blind=!!options.unmarkedOrder;
   const index=readIndex(s,ref,g,blind?-1:null);
   if(index==null)return;
@@ -18,6 +20,7 @@ export function perceive(s,menu,g,options={}){
       witnesses:[...index<0?ref.slots:[ref.slots[index]],[ref.sample.x,ref.sample.y]],maintain:false}};
 }
 export function reanchor(x,s,menu,cost){
+  if(x.sequence)return temporal.confirm(x,s,menu,cost);
   const g=generation(cost,'check-view');
   if(!menu.includes(6)||readIndex(s,x.ref,g,x.blind?x.index:null)!==x.index)x.failed='lost-view-reference';
   x.scene=s;x.menu=menu;
@@ -55,6 +58,7 @@ function reachable(x){
 }
 
 export function construct(x,r,ctx,allows,g,options,why){
+  if(x.sequence)return temporal.compare(x,r,ctx,allows,g,options,why);
   const {cost}=ctx;
   if(x.failed||!allows('parallelView','sample')){
     why.stop=x.failed??'no-view-comparison';return;
@@ -111,12 +115,14 @@ export function construct(x,r,ctx,allows,g,options,why){
 }
 
 export function anticipate(x,s,command,cost){
+  if(x.sequence)return temporal.predict(x,command,cost);
   const p=x.projection;
   if(!p||!sameCommand(p.command,command)||!cost.assess(0,4))return;
   return {owned:true,command,test:!p.visible.finish,inquiry:p.inquiry,view:{
     change:p.visible.finish?'credit':'shift',expected:p.visible,rival:p.visible.rival}};
 }
-export function reflect(x,before,after,t,cost){
+export function reflect(x,before,after,t,cost,options){
+  if(x.sequence)return temporal.receive(x,after,cost,options);
   const g=generation(cost,'reconcile-view');
   const {visible:v,command}=x.projection;
   const observed=readIndex(after,x.ref,g,x.blind?v.address:null);

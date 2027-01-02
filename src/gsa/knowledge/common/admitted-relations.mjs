@@ -140,9 +140,12 @@ import * as indexed from './addressed-comparison.mjs';
 const sampleView=compileQuestion([
   ['available-selector','point-command','comparable-order'],
   ['recognizable-reference','two-framed-scales','parallelView'],
+  ['recognizable-reference','potential-succession','recurringWitness'],
   ['change-disagreement','available-selector','recognizable-reference']
 ]);
-const flags=['unmarkedOrder','freshView','directView','firstAtom','sequential','descending','onlyAdjacent','ignoreViewValue',
+const flags=['noReframe','fixedHue','fixedScale','fixedPose','singleSource','unselectedOnly',
+  'skipReference','oneStroke','allPast','reflection','freshScale','strictIndicator','smallestOnly',
+  'ignoreCounter','blindMark','unmarkedOrder','freshView','directView','firstAtom','sequential','descending','onlyAdjacent','ignoreViewValue',
   'suppressView','inheritedView','reverseView',
   'noRecovery','noRefusal','fixedMargin','noDurationValue','withholdDuration','directDuration','inheritedDuration','reverseDuration','defaultDuration',
   'instantOnly','quiet','returnFree','constantRange','noMargin','reverseMotion','retainPlan',
@@ -240,7 +243,7 @@ export function admission({lessons,controls}){
       if(!current&&known.includes('duration'))
         current=sustained.perceive(scene,menu,g);
       if(!current&&known.includes('parallelView'))
-        current=indexed.perceive(scene,menu,g,options);
+        current=indexed.perceive(scene,menu,g,options,known.includes('recurringWitness'));
       if(!current)return {sense:g.stats,stop:'no-grounded-comparison'};
       available.set('registration',current);
       return {sense:g.stats,features:current.features};
