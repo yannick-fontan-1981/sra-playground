@@ -333,3 +333,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 [U925a · Anticiper la complémentarité avant de projeter](U925-protocole.md). Protocole prospectif en C, dix familles, tirage lié à cette révision. Comparaison à coût de présélection égal. Les six contrôles préparatoires utilisent U923 seulement.
 
 [U925b · Classement scellé avant projection](U925-engagements.md). En C, 320 entrées et 174 premières offres changées par le classement. Effet sur la résolution en attente de T1 et T2.
+
+[U925c · Projections payées avant intervention](U925-engagements.md). 50 premiers appels différents sur 320 entrées en C. Vingt conditions scellées avant réception. Les branches non couvertes restent ouvertes.
