@@ -1,0 +1,39 @@
+# U877a — Découvrir ce que deux interventions ont en commun
+
+L’[expérience prioritaire sur LOGI](GSA-distillation-apprentissage-autonome.md) quitte le cas où le cours fournit un mécanisme de comptage. En [natif](distillation/LOGI.md), les six niveaux sont déjà acquis avec la spécialité enseignée. La présente épreuve est **exclusivement construite en C**. Elle ne peut ni ouvrir un autre jeu ni importer un poids dans le natif. Les quarante admissions, H, K témoin et instruit, U447z, les 900 formes, le défaut et le site restent inchangés. D et les confirmations restent fermés. [U859b](U859-resultats.md) fournit le contrôle de réception existant, revérifié séparément.
+
+## Dépendance examinée
+
+Un appareil renvoie un signal et un mouvement après une suite d'impulsions. Une démonstration publique fournit le signal à retrouver. Le lecteur voit les propriétés des touches, les fenêtres de réception, un budget, cinq ou six suites candidates et parfois des interventions déjà effectuées. Avant de s’engager il peut construire des expériences, en retirant, répétant, échangeant ou remplaçant des impulsions. Le laboratoire rejette tout essai reproduisant une réponse candidate ou la démonstration. Chaque essai consomme le délai du récepteur le plus lent. Une seule réponse finale est permise. La décision de ne rien proposer réussit seulement quand aucune suite ne convient. Les abstentions, les ordres à tort et les succès avec geste sont comptés séparément.
+
+Le développeur fournit le vocabulaire de 21 comparaisons, l’hypothèse d’une conjonction d’égalités par composante, trois attributs contextuels binarisés, la grammaire des interventions et les règles de décision. GSA reçoit la projection de l’effet demandé. Il n’a pas à inventer la notion de signal. Il doit inférer quelles égalités comptent et dans quelle situation. Aucune partition d’exemples, propriété à choisir, conjonction attendue ou frontière entre les deux mécanismes dans son entrée. Les deux exceptions expérimentales sont le cours explicite et le menu de propositions complètes. L’[annexe E](GSA-enrichissement-relationnel.md) reste hors décision.
+
+- Deux signaux égaux éliminent les attributs qui ont changé. Des signaux différents imposent de conserver au moins une des différences restantes. Les clauses incluses dans une exigence déjà plus forte sont superflues. Un conflit ou un dépassement suspend la lecture locale.
+- Deux contextes compatibles peuvent partager la même équivalence. On cherche les gardes minimales capables d’expliquer ensemble toutes les contraintes. Des conflits à trois contextes peuvent subsister après tout contrôle par paire. Plusieurs lectures encore possibles doivent s’accorder pour justifier une prévision.
+- Seules les options indéterminées alimentent la recherche de mesures. L’effet présumé de chaque réponse sur la décision en suspens s’évalue dans les deux sens. Un accord sur un geste permet de clore l’enquête sans avoir appris toute la loi. Les essais rapportent aussi les décisions encore conjecturales.
+- La persistance autorise exclusivement les bornes d’une conjonction et les clauses dans chacun des huit contextes au maximum. Un second état ne conserve que la garde déduite et les relations communes, complètes ou incertaines. Aucune commande, clé d’épisode, séquence, cellule, valeur de signal, graine ou table d’exemples. Chaque étape redémarre le lecteur avec le même programme et un état vérifié. Le lecteur de test ne rapporte aucune mémoire à son terme et ne reçoit jamais la correction terminale.
+
+## Gel et comparaisons
+
+Les données de mise au point sont exclues. Les tirages dépendent du SHA du présent gel, de la phase et de l’indice de cohorte. Quatre cohortes indépendantes, 18 épisodes par cours et huit tirages par condition de test. Une répétition d’une même scène à plusieurs budgets est un appariement. Le vérificateur refuse un recouvrement exact des panneaux, démonstrations et listes entre cours et tests ou entre cohortes. Les familles partagent délibérément un langage, des contrastes d’évaluation et des conventions. Un effet sur Z sera une recomposition de mécanismes connus, portée plus faible qu’un transfert sur une loi inédite.
+
+L’examinateur construit X avec une longueur et une marque initiale déterminantes, Y avec la diversité des sorties et la dernière sortie déterminantes. Leurs trois contextes respectifs varient en délai et largeur. Z exige les deux effets sur une même suite de gestes dans deux contextes nouveaux. Tailles, positions et signes varient. Une correction tardive remplace dans un seul contexte la première marque par la dernière. Des jumelles initialement indiscernables imposent des réponses disjointes avec ou sans possibilité de mesure. La cible complémentaire teste le compte seul, une identité individuelle, un nombre de changements de marque hors vocabulaire direct et la réception d’expériences d’autrui.
+
+1. Depuis le vide, mener X puis Y et Y puis X puis présenter la correction indépendante à chaque fin de parcours. Refaire X puis Y sans initiative d’essai, avec hypothèses unitaires et avec première sonde utile. Les retours se limitent à la démonstration, aux opérations observées, aux mesures du lecteur et, pendant le cours, au seul geste engagé.
+2. Relire chaque état en processus neuf à autorisations restreintes. Rejouer à froid, en ordre inversé et après restauration. Inclure la mémoire mélangée, la lecture seule, le parent seul avec ou sans clauses incertaines, le compte fourni, le cours exact, le menu explicite, l’absence de transport, la fusion forcée, le cache exact sans répétition et le droit de dépenser la dernière unité. Les 27 conditions sont détaillées [dans le banc](../../scripts/unified/relational/pulse-transfer.mjs).
+3. Retirer le droit de peser sur la réponse après le même calcul et les mêmes sondes. Le premier candidat sert de choix de repli. Vérifier l’identité des prévisions, des observations et des débits intellectuels. Une différence de geste ou de temps terminal reste visible. Comparer aussi à un lecteur froid libre de conduire sa propre enquête.
+4. Mesurer en premier les prévisions exactes, erronées et indéterminées avant l’enquête puis après elle, et les décisions correctes, gains et pertes appariés. Sur X, Y et Z, répéter à 0, 1, 2 et 4 créneaux. Séparer les inversions et le cas impossible sans signal. Suivre la rétention et toute perte avec le changement de contexte. Sur chaque cours, seuil convenu de cinq sixièmes de propositions bien classées sans erreur sur trois épisodes successifs, avant sondes puis après. Une non-atteinte reste au dénominateur. Compter les expériences, réponses et coûts des épisodes révolus avant acquisition, ainsi que l’historique visible au dernier départ. Les résultats par cohorte prévalent sur une moyenne globale.
+
+## Contrôles et reprise
+
+Le budget par épisode reste de 32 branches par décision, 60 000 développements, 300 000 transitions, 8 recherches, 4 enquêtes, 12 sondes et 12 288 tests. Chaque mesure consomme ici une enquête et une sonde. La préparation des comparaisons est incluse. Les 21 propriétés élémentaires ne lancent aucune énumération de leurs sous-ensembles. Le témoin exhaustif hors décision vérifie toutes les familles non vides admissibles sur trois propriétés, toutes les mesures et tous leurs effets projetés. Le second calcul des signaux chez l’examinateur ne partage pas les calculs du lecteur.
+
+Avec Node 24 dans le gel de code, exécuter les deux commandes d’acquisition et d’évaluation dans des processus séparés. Les archives existantes sont protégées. La dernière commande recalcule tous les retours, y compris l’acquisition, sans modifier les preuves.
+
+```powershell
+node --test tests/unified/discernment.test.mjs
+$source = git rev-parse HEAD
+node scripts/unified/relational/pulse-study.mjs --teach $source
+node scripts/unified/relational/pulse-study.mjs --collect $source
+node scripts/unified/relational/pulse-study.mjs --replay
+```

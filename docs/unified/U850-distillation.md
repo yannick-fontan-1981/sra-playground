@@ -123,3 +123,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 - [U876a — Préserver la possibilité de satisfaire toutes les exigences](U876-protocole.md). Conversion explicite de deux principes de H. K forme les lois concurrentes et fait dépendre la suite des seuls retours observables. 39 tests dont 4 096 couples de lois contrôlés indépendamment. Gel avant mesure A+B et retraits.
 
 - [U876b — 24/40 et 171/270 pour K instruit](U876-resultats.md) · [Fiche RLAI](distillation/RLAI.md). Six crédits en 16 gestes, 39 autres suites inchangées. L’adaptation de la suite à la réception et la révision passent chacune de un à six crédits. Prévenir une annulation possible protège quatre niveaux en ordre inverse. 24 542 gestes rejoués sur admissions de développement.
+
+- [U877a — Apprendre les conditions d’une équivalence](U877-protocole.md). Protocole C figé pour LOGI, 27 comparaisons et deux ordres d’acquisition. La même expérience sert à éprouver la composition et le maintien d’un acquis sous changement de contexte. Aucun effet natif présumé.
