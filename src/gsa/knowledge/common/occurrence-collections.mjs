@@ -117,9 +117,14 @@ export function occurrences(s,lines,g,options={}){
   const list=raw.filter(t=>!raw.some(v=>v!==t&&inside(v.bbox,t.bbox)));
   g.held(list.length);
   return list.map(t=>{
-    const inner=raw.filter(v=>v!==t&&inside(t.bbox,v.bbox)&&
+    // inside(a,b) means that a is contained in b. A change in
+    // attention does not imply a change of identity or the converse.
+    const frames=raw.filter(v=>v!==t&&inside(t.bbox,v.bbox)&&
       taxicab(t.p,v.p)<=Math.max(t.scale,v.scale));
-    return {...(inner.length===1?inner[0]:t),p:t.p,box:t.bbox,emphasized:inner.length===1};
+    const frame=frames.length===1?frames[0]:null;
+    const mark=options.outerWitness&&frame?frame:t;
+    return {...mark,p:t.p,box:t.bbox,emphasized:!!frame,
+      ...frame&&{attention:frame.bbox}};
   }).sort((a,b)=>a.p[1]-b.p[1]||a.p[0]-b.p[0]);
 }
 

@@ -22056,3 +22056,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U896a · Retrouver une figure malgré une transformation](U896-protocole.md). MEMO en gel. Un antécédent peut provenir d’un membre qui n’avait pas été choisi. Le lecteur de REWI reçoit un autre moyen de comparaison. 54 liens de H, dont 48 hors objet choisi. Cinq conditions sur A+B et 31 sur quatre départs.
 
 [U896b · Premier audit de MEMO](U896-audit.md). K instruit atteint 32/40, 222/270 et 5 189 gestes. Les 60 décisions et états d’arrivée de MEMO coïncident avec H. Un contrôle sur 767 paires découvre cinq antécédents rattachés au contour au lieu du contenu. Le gel et la comparaison restent conservés.
+
+[U896c · Séparer le cadre du contenu](U896-contenu.md). Deux tests construits dissocient les interprétations. Vérifier le geste, le crédit et la source de l’inférence séparément. Même cours, mêmes 40 départs, 33 contrôles ciblés dont le retour au masque extérieur.

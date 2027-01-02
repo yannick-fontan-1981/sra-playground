@@ -145,7 +145,7 @@ const sampleView=compileQuestion([
 ]);
 const flags=['noReframe','fixedHue','fixedScale','fixedPose','singleSource','unselectedOnly',
   'skipReference','oneStroke','allPast','reflection','freshScale','strictIndicator','smallestOnly',
-  'ignoreCounter','blindMark','unmarkedOrder','freshView','directView','firstAtom','sequential','descending','onlyAdjacent','ignoreViewValue',
+  'ignoreCounter','outerWitness','blindMark','unmarkedOrder','freshView','directView','firstAtom','sequential','descending','onlyAdjacent','ignoreViewValue',
   'suppressView','inheritedView','reverseView',
   'noRecovery','noRefusal','fixedMargin','noDurationValue','withholdDuration','directDuration','inheritedDuration','reverseDuration','defaultDuration',
   'instantOnly','quiet','returnFree','constantRange','noMargin','reverseMotion','retainPlan',

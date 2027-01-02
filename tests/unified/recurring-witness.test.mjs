@@ -136,3 +136,50 @@ test('teaching evidence and public choices are not imported by the declarative l
   assert.equal(result.cases.filter(q=>q.lastSelected===false).length,48);
   assert(!/MEMO|\x22scope\x22:\[|\x22episode\x22:|\x22course\x22:/.test(JSON.stringify(lessons)));
 });
+
+function indication(switchOrder=false){
+  const {rows}=scene({counter:Number(switchOrder)});
+  const patch=rows.slice(14,18).map(t=>t.slice(8,12));
+  if(switchOrder){
+    for(const [j,row]of patch.entries()){
+      rows[j+25].splice(36,4,...row);
+      rows[j+14].splice(8,4,...[...['xxxx','x--x','-x-x','x--x'][j]].map(c=>c==='x'?9:2));
+    }
+  }
+  const dx=switchOrder?10:0;
+  for(let i=0;i<8;i++){
+    rows[12][6+dx+i]=rows[19][6+dx+i]=1;
+    rows[12+i][6+dx]=rows[12+i][13+dx]=1;
+  }
+  if(dx)for(let i=0;i<4;i++){
+    rows[i+14].splice(8+dx,4,...rows[i+14].slice(8,12));
+    rows[i+14].fill(2,8,12);
+  }
+  return scan(rows);
+}
+test('changing the bearer of a frame does not transmit the content identity',()=>{
+  for(const outerWitness of [true,false]){
+    const flags={outerWitness,blindMark:true};
+    const x=glimpse(indication(),[6],room().g,flags);
+    assert.deepEqual(x.list[0].box,[8,14,11,17]);
+    assert.deepEqual(x.list[0].attention,[6,12,13,19]);
+    const prior=plan(x,flags);
+    assert(prior.offer);
+    const change=receive(x,indication(true),room().cost,flags);
+    assert.equal(change.status,'confirmed');
+    const {proof,offer}=plan(x,flags);
+    assert.deepEqual(proof.opportunity.marked,[0]);
+    assert.deepEqual(offer.steps,[{d:6,p:outerWitness?[19,15]:[37,26]}]);
+    assert.deepEqual(proof.opportunity.witnesses[0].extent,outerWitness?[16,12,23,19]:[18,14,21,17]);
+  }
+});
+
+test('a cue and its content remain distinct even when a shared decision hides the difference',()=>{
+  const x=glimpse(indication(),[6],room().g,{});
+  plan(x);
+  receive(x,indication(true),room().cost,{});
+  const {proof}=plan(x);
+  assert.equal(proof.realized.index,0);
+  assert.equal(proof.opportunity.match.index,1);
+  assert.equal(proof.realized.guess,'unique-salience');
+});

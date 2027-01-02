@@ -43,6 +43,7 @@ export function compare(x,r,ctx,allows,g,options,why){
   const {cost}=ctx,list=x.list;
   const now=describe(list,g,options);
   if(!now||!g.spend('formed',list.length+1)){why.stop='collection-cost';return}
+  if(!g.spend('inspected',list.length*3))return;
   const marked=list.flatMap((t,i)=>t.emphasized?[i]:[]);
   const singled=list.length===1?0:!options.blindMark&&marked.length===1?marked[0]:undefined;
   const origin=options.skipReference?null:evidence(x,now,g,options);
@@ -52,7 +53,8 @@ export function compare(x,r,ctx,allows,g,options,why){
   const complete=x.measured+1===x.ref.list.length;
   const same=!!match?.retained.some(q=>!q.changed.length);
   const obs={count:list.length,singled:singled??null,marked,measured:x.measured,
-    rows:x.state.length,places:list.map(t=>t.p),from:origin?.sources??0,match:match??null};
+    rows:x.state.length,places:list.map(t=>t.p),from:origin?.sources??0,match:match??null,
+    witnesses:list.map(t=>({region:t.box,extent:t.bbox,attention:t.attention??null}))};
   why.opportunity=obs;
   const facts={open:true,individual:singled!=null,named:index!=null,choice:singled==null,
     ordered:allows('receptionWindow','witnesses'),unseen:x.measured>0,
