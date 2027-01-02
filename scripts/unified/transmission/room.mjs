@@ -30,7 +30,14 @@ export const continuedGraph='0d7fec9e971b60b583d6850f4c6fb5f164b3a2d070031e7fdba
 export const reanchoredGraph='926fc77e7a923109c8d0750cd3ef91086da64fa59fc8e56977cf755aac1b6b0d';
 export const recalledGraph='05737ea57333501b780632a7728ceff664a88e3e02fdb578b1262aeb4065f9c3';
 export const groupedGraph='a6aa3449ecc850b8ee36bfe1d5ba22a654828d21393819efe2245dac3499370d';
-export function verifyPricing(latest){
+export const provisionalGraph='6db653d75c5a7feed9d00821396664bb174b28f58a19331f156e1f503e2a16b4';
+export function verifyPricing(live){
+  assert.equal(hash(JSON.stringify(live)),provisionalGraph);
+  const latest={...live,
+    'gsa/knowledge/common/surface-inquiry.mjs':{hash:'f8b45e96fff422d5dadfbb484c338e5c100eabcf111c9172e3d9157341d7360f'},
+    'gsa/knowledge/common/surface-search.mjs':{hash:'908b3f5923ea6cfd73cc76e89ce41754b19dca41ef8b514c2b528a3ab6120ecc'},
+    'gsa/knowledge/common/relations.mjs':{hash:'6818a232da583e59ab840ac0e639e8e3293283e7236366bbf08136e6f9bed7bb'},
+    'gsa/knowledge/common/agenda.mjs':{hash:'d8b11de59f167d17d5eaec407d4786d9daaecbf2cc00a0f6e35448e0efdda400'}};
   assert.equal(hash(JSON.stringify(latest)),groupedGraph);
   const current={...latest,
     'gsa/knowledge/common/motion-bounds.mjs':{hash:'ce5f4d4ac4302821a83f43a168d82c170254c7ea683fb46338e39efcf1f1bf76'},
@@ -57,7 +64,7 @@ export function verifyPricing(latest){
   assert.equal(hash(JSON.stringify(former)),extendedGraph);
 }
 const extra=['distributed-motion','distribution-conditions','recurring-roles','situated-profiles','situated-supply','situated-evidence',
-  'release-planning','reserve-services','scope-affinity','concurrent-demand','intermittent-effect','survey-bounds','survey-services','reliability-services','competing-suppliers','admission-services','walking-regions','latent-membership','indirect-admission','opportunity-services','competing-uses','substitution-services','auxiliary-bearers','apparent-membership','occluded-properties','deferred-access','revocable-access','duration-of-need','conditional-effort','access-services','attainment-services','obligation-value','lesson-contract','admitted-relations','relative-fields','signed-constraints','reflected-influence',
+  'release-planning','reserve-services','scope-affinity','concurrent-demand','intermittent-effect','survey-bounds','survey-services','reliability-services','competing-suppliers','admission-services','walking-regions','latent-membership','competing-accounts','indirect-admission','opportunity-services','competing-uses','substitution-services','auxiliary-bearers','apparent-membership','occluded-properties','deferred-access','revocable-access','duration-of-need','conditional-effort','access-services','attainment-services','obligation-value','lesson-contract','admitted-relations','relative-fields','signed-constraints','reflected-influence',
   'scaled-observations','finite-symmetries','transfer-successors','successor-services','discrete-stock','anchor-through-contact','contact-passages','successive-effects','successive-references','inspect-horizon','prospective-visits','episodic-stock','conditional-traversal','carried-discrepancy','reconsider-motion',
   'extended-lessons','separable-attributes','secondary-travel','symbol-neighbors',
   'temporal-discrepancy','temporal-path','temporal-means','recurring-site','carry-affordance','aperture','recover-view','situated-travel',

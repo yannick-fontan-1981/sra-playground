@@ -102,7 +102,12 @@ function describe(view,remaining){
         const peers=pairs.filter(p=>p.includes(site)).flat().filter(u=>u!==site);
         const unresolved=peers.some(p=>!observed.has(p));
         const transfer=readings.some(t=>t.active===t.site&&peers.includes(t.site));
-        if(s.agents.includes(site)&&!unresolved&&!transfer)continue;
+        // An inferred member can be pivotal even after its counterpart
+        // has been tested. A refusal there is not a positive measurement
+        // of control here.
+        const inferred=view.appearance.derivations?.some(p=>p.source===site&&
+          readings.some(r=>r.site===p.target&&r.active===r.from));
+        if(s.agents.includes(site)&&!unresolved&&!transfer&&!inferred)continue;
         pose('align',[site],'observe-control','recipient-of-control','membership/'+site,
           {identity:{site,peers,transfer}});
       }

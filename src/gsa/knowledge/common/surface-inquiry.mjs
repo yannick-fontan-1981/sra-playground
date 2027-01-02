@@ -63,6 +63,7 @@ export function withEvidence({surface={},...settings}={},additional){
   // Optional constructor of a price for unresolved obligations. No
   // preference, control, selected destination or route crosses this seam.
   const controls=Object.freeze({...surface,direct:!!settings.direct,
+    ...settings.registration?.guard&&{guard:settings.registration.guard},
     ...settings.registration?.composition&&{composition:settings.registration.composition,
       deferBinding:settings.registration.deferBinding},
     ...settings.registration?.obligations&&{obligations:settings.registration.obligations}});

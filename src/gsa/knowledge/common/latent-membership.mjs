@@ -47,7 +47,7 @@ export function prefer(options,cost,o={},overlay){
 
 // Each attempted reading consumes a branch. If the enumeration is cut,
 // a locally unique winner does not establish preference over unseen rivals.
-function candidates(g,menu,cost,marks,sites,palette,Model){
+export function candidates(g,menu,cost,marks,sites,palette,Model,accounts){
   const pay=n=>cost.assess(0,n);
   const choices=[];
   const n=sites.length-1;
@@ -67,7 +67,11 @@ function candidates(g,menu,cost,marks,sites,palette,Model){
       if(!report||m.g.sites.length!==sites.length||sites.some(t=>!m.g.sites.includes(t.i)))continue;
       const pairs=images(m.g,m.state,true);
       if(!pay(extra.length*(pairs.length+1)))return;
-      if(!extra.every(i=>pairs.some(t=>t.to===i&&m.state.agents.includes(t.from))))continue;
+      if(accounts){
+        const accepted=accounts(m,extra,pairs,pay);
+        if(accepted==null)return;
+        if(!accepted)continue;
+      }else if(!extra.every(i=>pairs.some(t=>t.to===i&&m.state.agents.includes(t.from))))continue;
       if(!pay(6*g.count))return;
       const label=components(geometry(report),m.state,pay);
       if(!label)return;

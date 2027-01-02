@@ -32,18 +32,20 @@ export function meter(cost,slice=false){
 
 const stamp=(s,ids)=>key(s)+'/'+ids.join(',');
 const possible=live=>live.map(t=>(1<<t.length)-1);
-function next(g,s,d,live,ids,ledger){
+function next(g,s,d,live,ids,ledger,guard){
   const j=s.turn;
   const all=d<0||d===5?[{}]:live[j];
   const newMap=new Map();
-  let before=0;
+  let before=0,loss;
   for(const [k,rule]of all.entries()){
     if(d>0&&d<=4&&!(ids[j]&(1<<k)))continue;
     if(!ledger.pay(1))return [];
     ledger.stats.transitions++;
     const rules=[];
     rules[j]=rule;
-    const after=advance(g,s,d,rules);
+    const watch=guard?{}:undefined;
+    const after=advance(g,s,d,rules,watch);
+    if(!after&&watch?.risk)loss=watch.risk;
     before++;
     if(!after||key(s)===key(after))continue;
     const state=key(after);
@@ -51,6 +53,14 @@ function next(g,s,d,live,ids,ledger){
     const v=newMap.get(state);
     v.bits|=1<<k;
     v.count++;
+  }
+  // A discarded forecast may encode an irreversible loss. Its sibling
+  // cannot certify a usable continuation while that cause is still live.
+  if(loss&&newMap.size){
+    if(!ledger.pay(1))return [];
+    const record=ledger.stats.mixed??={};
+    record[loss]=(record[loss]??0)+1;
+    if(guard==='protect')return [];
   }
   return Array.from(newMap.values(),v=>{
     const kept=ids.slice();
@@ -101,7 +111,7 @@ export function explore(g,x,live,ctx,ledger,settings,h,met,controller,provisiona
       if(controller==='single'){
         if(op<0&&row.cost)continue;
       }else if(controller!=null&&(row.s.turn===controller?op<0:op!==-1-controller))continue;
-      const cont=next(g,row.s,op,live,row.ids,ledger);
+      const cont=next(g,row.s,op,live,row.ids,ledger,settings.guard);
       if(ledger.stats.cut)return;
       for(const t of cont){
         const price=row.cost+1,tests=row.tests+Number(t.test);
@@ -127,7 +137,7 @@ export function checkRoute(g,x,legs,items,ctx,ledger,settings){
   let s=x.state,ids=possible(x.laws);
   for(const {op,after}of legs){
     if(!controls(ctx.menu,g,s).includes(op)||(op===5&&settings.noExchange))return;
-    const result=next(g,s,op,x.laws,ids,ledger).find(t=>t.seen===after);
+    const result=next(g,s,op,x.laws,ids,ledger,settings.guard).find(t=>t.seen===after);
     if(!result)return;
     if(result.test)info.push({test:'participant-effect',in:steps.length+1});
     steps.push(command(x,s,op));

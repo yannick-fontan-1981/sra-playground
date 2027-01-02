@@ -2,6 +2,22 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  recoverability:{
+    need:'preserve-an-option-while-a-law-is-uncertain',
+    roles:['operation','possible-cause','loss','observer'],
+    indices:{clues:['contrasting-forecasts','irreversible-contact'],against:'no-loss-observed'},
+    choices:['guard'],
+    prediction:{predict:'one-realization-threatens-future-observation',rival:'ordinary-block'},
+    exceptions:['already-refuted','no-credible-loss'],parent:'conditional-effect'
+  },
+  explanation:{
+    need:'account-for-the-unassigned-appearances',
+    roles:['control','candidate','producer','consequence'],
+    indices:{clues:['overlapping-functions','unclaimed-witness','rival-cause'],against:'unclear-reading'},
+    choices:['distinguish'],
+    prediction:{predict:'a-derivative-mark-will-not-take-control',rival:'a-second-control-will'},
+    exceptions:['multiple-compatible-causes','lost-observation','out-of-scope'],parent:'conditional-effect'
+  },
   multiplicity:{
     need:'recover-roles-with-a-different-number-of-participants',
     roles:['holder','recipient','candidate','transfer'],

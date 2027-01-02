@@ -203,3 +203,5 @@ A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isol�
 [U919a · Origine, durée et réservation avant consultation](U919-protocole.md). Gel de la première mise à l’épreuve N2 et N3 en C. Seize exemples de développement vérifiés, quatre familles retenues avant tirage. Aucun changement natif.
 
 [U919b · Réserver une preuve ou un service](U919-resultats.md). Comparaison gelée en C, 168 calendriers servis et 397 questions instruites, dont 205 avec une expérience discriminante. Les deux mécanismes sont nécessaires dans 91 cas parmi les quatre conditions. L’affectation simultanée coûte moins d’unités. [Origine et statut des 32 lignes](evidence/U919b-matrix.json.gz).
+
+[U920a · Attributions concurrentes et préservation de la suite](U920-protocole.md). Deux hypothèses fournies dans K expérimental, 67 clauses. Sur SS10 exposé, le prototype atteint cinq niveaux contre trois. Gel de la comparaison native sur A+B et des retraits sur onze départs. Le repli après rupture reste à démontrer.

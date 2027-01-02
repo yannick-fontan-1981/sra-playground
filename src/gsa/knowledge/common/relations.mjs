@@ -213,10 +213,19 @@ function pooled(x){
   }
   if(x.appearance!==undefined){
     const a=x.appearance;
-    record(a,['pairs','readings']);
+    record(a,['pairs','readings'],['derivations']);
     valid(array(a.pairs,t=>pair(t)&&t[0]<t[1]&&site(t[1]))&&a.pairs.length>0&&a.pairs.length<=56);
     valid(new Set(a.pairs.map(canonical)).size===a.pairs.length);
     const marked=new Set(a.pairs.flat());
+    if(a.derivations!==undefined){
+      valid(array(a.derivations,t=>{
+        record(t,['source','target','instrument']);
+        return s.agents.includes(t.source)&&!s.agents.includes(t.target)&&
+          s.mirrors.includes(t.instrument)&&a.pairs.some(pair=>
+            pair.includes(t.source)&&pair.includes(t.target));
+      })&&a.derivations.length<=a.pairs.length&&
+        new Set(a.derivations.map(canonical)).size===a.derivations.length);
+    }
     valid(array(a.readings,t=>{
       record(t,['site','from','active']);
       return marked.has(t.site)&&site(t.from)&&t.site!==t.from&&[t.site,t.from].includes(t.active);
