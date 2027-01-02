@@ -99,3 +99,9 @@ N3 V2 sur les régimes stables. Le classifieur apprend des prédicats sur les r�
 ### [U894b · Contrôler sa lecture](../U894-resultats.md)
 
 Deux restitutions apprises exigent des contrôles différents devant le même premier résultat. En C, l’élève conserve 96 réponses après redémarrage contre 84 à contrôle uniforme. N3 V2.
+
+## U905 · Classer les conséquences de ses propres moyens d’enquête
+
+[U905b · Classer ce qu’une expérience consomme](../U905-resultats.md). En C, sur huit demandes avec 96 installations et seize lois, la formule induite puis relue change 3 008 premiers instruments et apporte 1 392 réponses sans perte à politique identique, dont 1 296 à nombre de mesures égal. Les seize anciens démentis sont corrigés. La politique courte égale le score immédiat avec 1 968 mesures de moins. L’effet sur l’apprentissage suivant reste à contrôler.
+
+**N3 en C.** Le développeur rapproche la classification et la conservation des moyens de départager les hypothèses. L’élève construit la règle d’interprétation de ses mesures, sans table des lois cibles. Son retrait à coût de lecture égal et la révision d’une règle adverse ont un effet sur les décisions. La reconnaissance autonome de la lignée, le bénéfice hors de ce domaine binaire et la réutilisation native restent à prouver.
