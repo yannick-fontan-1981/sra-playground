@@ -76,3 +76,5 @@ G fournit les options, M et E les raccordements, R les attentes révisables. Rel
 [U945a · Inférer des contrats avant de trouver une paire](U945-protocole.md). Lignes 06, 09, 15 et 16. Mesures isolées, mémoire en processus neuf, révision de la consommation, sources communes, échéance du retour et ordre d’emploi. Vérifications séparées en C.
 
 [U945b–c · Apprentissage en C isolé](U945-apprentissage.md). Une fonction révisée sur les seuls effets élémentaires est retenue en processus neuf, dans les deux ordres d’apprentissage, pour huit signatures absentes des observations. Utilité décisionnelle à éprouver séparément.
+
+[U945d · T0](evidence/U945d-instrument-forecast.json.gz). [Présélection](../../scripts/unified/relational/port-forecast.mjs) en C, après [révision du modèle](U945-apprentissage.md). Sur 128 présentations, 48 invitations simples, 48 paires et 32 abstentions avant simulation. Vingt conditions fixées, réception et effets inconnus à ce stade.
