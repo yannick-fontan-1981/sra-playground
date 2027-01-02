@@ -22246,3 +22246,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U939a · Retraits de continuité](U939-protocole.md). Huit suppressions locales, leur union et le maintien sur les sept diagnostics après le premier crédit. Aucun échange de mémoire. Prévisions exposées à éprouver, aucun transfert présumé.
 
 [U938b · Reprise après démenti](U938-resultats.md) et [U937b · chronologie](U937-resultats.md). Sur A+B, K prudent seul gagne le quatrième niveau de SS08, 250/270 et 35/40, zéro perte et zéro gain hors des quatre diagnostics. Tolérer une loi de blocage coûte sept niveaux sur SS18. [Distillation et limites](distillation/SS08.md).
+
+[U932c · Vingt chantiers et cinq dossiers](U932-suivi.md). Contrôle des niveaux de la même condition sur les cinq dossiers ouverts, 18/38 dans K prudent. Suivi des limites et des travaux à reprendre après U938.

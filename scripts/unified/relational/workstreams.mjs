@@ -1,6 +1,7 @@
 // Examiner only. No native runner and no inputs from a restricted set.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
+import {gunzipSync} from 'node:zlib'
 import {existsSync, readFileSync} from 'node:fs'
 
 const dir = new URL('../../../docs/unified/', import.meta.url)
@@ -33,6 +34,23 @@ for (const [, target] of current.matchAll(/\]\(([^)]+)\)/g)) {
 }
 const games = rows(current, /^\| (?:DICO|SS\d\d) \|/)
 assert.deepEqual(games.map(row => row[0]), ['DICO','SS06','SS08','SS09','SS10'])
+// The same arm is required for all five rows. Recompute its totals
+// from the archived runs, rather than selecting partial maxima.
+const file = 'evidence/U938b-stability.json.gz'
+assert.ok(current.includes(']('+file+')'))
+const {report:{details,all}} = JSON.parse(gunzipSync(readFileSync(new URL(file,dir))))
+assert.equal(Object.keys(details).length,40)
+const partial = arm => Object.entries(details).filter(([,d])=>!d.runs[arm].finished).map(([code])=>code).sort()
+for (const arm of ['old','careful']) {
+  assert.deepEqual(partial(arm),games.map(row=>row[0]).sort())
+  const result = Object.values(details).map(d=>d.runs[arm])
+  const total = k=>result.reduce((n,v)=>n+v[k],0)
+  assert.equal(total('levels'),270)
+  assert.equal(total('won'),all[arm].won)
+  assert.equal(total('finished'),all[arm].full)
+  assert.ok(current.includes(all[arm].won+'/270 et '+all[arm].full+'/40'))
+  assert.ok(current.includes(all[arm].partial+'/38'))
+}
 let won = 0, remaining = 0
 for (const [i, row] of games.entries()) {
   assert.equal(row.length, 7)
@@ -40,10 +58,13 @@ for (const [i, row] of games.entries()) {
   assert.match(row[4], /U\d{3}/)
   const [n, cap] = row[1].split('/').map(Number)
   assert.ok(Number.isInteger(n) && n >= 0 && n <= cap)
-  assert.equal(cap, i ? 8 : 6)
+  const run = details[row[0]].runs.careful
+  assert.deepEqual([n,cap],[run.won,run.levels])
   assert.equal(+row[2], cap - n)
   won += n
   remaining += +row[2]
 }
 assert.equal(won + remaining, 38)
+assert.equal(won, all.careful.partial)
+assert.equal(remaining, all.careful.levels-all.careful.won)
 console.log(JSON.stringify({workstreams: lines.length, docs: docs.size, games: games.length, won, remaining}))
