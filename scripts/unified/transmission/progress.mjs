@@ -84,6 +84,9 @@ export function progress(batch,model='active',base='empty'){
           add(entry.reason?'relevance':'revival',entry,entry.proof.work?.formed??0,entry.applied);
         if(!j&&latent)add(latent.overlay?'overlay':'occupancy',latent,latent.considered.length,latent.applied);
         for(const a of e.proof.attempts){
+          const work=a.cooperation;
+          if(work?.proof?.work?.tag==='reserve-and-release')
+            add('release',work,work.proof.work.formed,work.applied);
           const p=a.admission??a.deferredActivation?.indirect;
           if(p)add('admission',p,p.evaluations,p.applied&&p.evaluations>0);
           const q=a.reliability??a.deferredActivation?.reliability;
@@ -107,7 +110,7 @@ export function progress(batch,model='active',base='empty'){
         historical:h.k,prior:item(old,i),reference:paired,trained:main,
         attribution:i<=k.won?i>trained.won?'lost':'preserved':i<=trained.won?
           i===k.won+1?'first-addition':'later-enabled':main.status==='unseen'?'unseen':'open',
-        teaching:main.used?'explicit-use':main.ranking?.some(t=>t.preferred||['access','duration','substitution','opportunity','occupancy','admission','reliability','overlay','survey','revival','relevance'].includes(t.mechanism)&&t.applied)?'search-guidance':
+        teaching:main.used?'explicit-use':main.ranking?.some(t=>t.preferred||['access','duration','substitution','opportunity','occupancy','admission','reliability','overlay','survey','revival','relevance','release'].includes(t.mechanism)&&t.applied)?'search-guidance':
           main.ranking?.length?'search-consultation':main.need?'unrealized':'none'});
     }
   }
