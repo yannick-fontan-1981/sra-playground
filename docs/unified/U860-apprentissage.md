@@ -91,3 +91,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 - [U877b — Apprentissage et révision de la portée](U877-resultats.md) · [Fiche LOGI](distillation/LOGI.md). En C isolé, 128/128 avec le parent relu contre 33 à froid. La correction locale fait tomber l’ancienne recomposition à 32 et transforme 768 prévisions encore valables en autant d’indéterminations. Les 20 736 épisodes sont reproduits. Pas de gain natif.
 
 - [U878a — Fécondité croisée à chaque distillation](U878-fecondite.md). [Mandat](GSA-fecondite-croisee.md), [jeu de données](GSA-fecondite-U876.json) et [matrice initiale](GSA-matrice-U876.csv) vérifiés sur les 40 départs et 270 niveaux de U876b. Dix pistes à instruire séparément. Aucun rôle dans le choix de K.
+
+- [U878b — Dix liens et seize premières ruptures audités](U878-audit.md) · [Données](evidence/U878b-cross.json.gz). Effets locaux sur HOLE et MIND, économie vérifiée de trois sondes sur THER. Accès libre non estimable. Les apports LS sont de conception conjointe. Résultats de C séparés.

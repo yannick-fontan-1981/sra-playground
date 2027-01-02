@@ -27,3 +27,5 @@ Pour chaque rupture, consigner ce que K a vu, ce qu’il a demandé et où il s�
 [G](U834-generation.md) porte le besoin et les moyens, [M](U836-affinites.md) la liaison et la composition, [R](U838-coherences.md) les conventions et leurs exceptions, [E](GSA-enrichissement-relationnel.md) les contrats et les circonstances d’emploi. Les fiches distinguent compétence spécialisée, généralisation, opération réflexive, exposition, initiative, gains, nuisances, dépenses et retour au parent. Même une réponse correcte peut dissimuler une prévision fausse. La recherche d’un autre utilisateur porte aussi sur un jeu terminé et une opération interne.
 
 A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isolé. Aucun accès aux confirmations ou à D. Aucun changement des spécialistes, de H, U447z, AC, du défaut ou du site.
+
+- [U878b — Dix liens et seize premières ruptures audités](U878-audit.md) · [Données](evidence/U878b-cross.json.gz). Effets locaux sur HOLE et MIND, économie vérifiée de trois sondes sur THER. Accès libre non estimable. Les apports LS sont de conception conjointe. Résultats de C séparés.
