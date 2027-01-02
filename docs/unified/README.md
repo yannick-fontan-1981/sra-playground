@@ -22044,3 +22044,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U893a · Maintenir l’action pendant un intervalle](U893-protocole.md). HK natif sur FITE. Deux clauses de plus, profils de disponibilité, apprentissage local après retour à l’état initial. Mesure appariée prévue sur A+B et 25 conditions sur quatre admissions. La préparation produit 6/6 en 48 gestes, à revérifier au gel.
 
 [U893b · Mobilité et durée](U893-resultats.md). [FITE](distillation/FITE.md) passe de 0 à 6/6 en 48 commandes, interaction +5 niveaux sur ce départ. K instruit passe à 30/40 et 212/270, 5 128 commandes. Les 39 autres parcours sont identiques. La portée mesurée change un geste sans changer le score. Rejeu des 42 retours et des six crédits, aucun gain indépendant.
+
+[U894a · Vérifier une lecture avant de réviser](U894-protocole.md). Essai N3 en C sur les connaissances acquises d’U892. Le second contrôle doit être construit à partir des moyens disponibles. Treize conditions, dont deux changements de convention entre les lectures. Aucun accès supplémentaire.
