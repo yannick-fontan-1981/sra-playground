@@ -174,3 +174,5 @@ Les deux calculateurs vérifient leur résultat contre l’archive sans la rempl
 [U945b–c · Apprentissage en C isolé](U945-apprentissage.md). Une fonction révisée sur les seuls effets élémentaires est retenue en processus neuf, dans les deux ordres d’apprentissage, pour huit signatures absentes des observations. Utilité décisionnelle à éprouver séparément.
 
 [U945d · T0](evidence/U945d-instrument-forecast.json.gz). [Présélection](../../scripts/unified/relational/port-forecast.mjs) en C, après [révision du modèle](U945-apprentissage.md). Sur 128 présentations, 48 invitations simples, 48 paires et 32 abstentions avant simulation. Vingt conditions fixées, réception et effets inconnus à ce stade.
+
+[U945e · T1](evidence/U945e-instrument-projection.json.gz). [Projection payée](../../scripts/unified/relational/port-project.mjs) de 20 conditions en C sur les invitations U945d. Les 24 paires supplémentaires proposées sans prévoir le coût de la réception sont écartées à la projection. Effets à contrôler après les retours.
