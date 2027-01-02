@@ -28,7 +28,7 @@ const unique=xs=>new Set(xs).size===xs.length;
 const stamp=xs=>canonical(xs.toSorted((a,b)=>a-b));
 const exact=(domain,id)=>domain.filter(t=>canonical(t)===id);
 
-export function capabilities(options={}){
+export function capabilities(options={},recover){
   const graph=options.direct?undefined:buildLineage([contract]);
   const records=new Map(),pending=new Map();
   const minimum=options.twice?2:1;
@@ -45,7 +45,24 @@ export function capabilities(options={}){
     for(const [i,shape]of signs.entries()){
       const sign=options.rotate?signs[(i+1)%signs.length]:shape;
       const past=records.get(sign);
-      const linked=past&&exact(live[i],past.id).length===1;
+      let linked=past&&exact(live[i],past.id).length===1;
+      // The stored conclusion can concern a property with an intermittent
+      // witness. Only an observed contrast in this episode can supply it.
+      // The old handle never replaces the unfiltered local sensor.
+      if(recover&&!linked&&past&&distinct&&sign===shape&&past.population===index&&
+        !past.disputed&&past.support>=minimum&&live[i].length>1){
+        const outcome=recover(x,i,JSON.parse(past.id),past.support,cost);
+        if(outcome){
+          (x.recoveries??=[]).push({...outcome.evidence,actor:i,source:past.source,support:past.support});
+          if(outcome.offer&&canonical(outcome.offer)===past.id){
+            const m=x.m;
+            m.candidates[i]=m.candidates[i].concat([outcome.offer]);
+            live[i]=live[i].concat([outcome.offer]);
+            x.report.laws[i]=x.report.laws[i].concat([{...outcome.offer}]);
+            linked=true;
+          }
+        }
+      }
       const values={form:{unique:distinct,population:index===past?.population},
         hypotheses:{multiple:live[i].length>1,contains:!!linked},
         prior:{observed:(past?.support??0)>=minimum,disputed:!!past?.disputed}};
@@ -72,6 +89,7 @@ export function capabilities(options={}){
   function before(x,cost){
     x.focus=undefined;
     match(x,cost);
+    if(x.recoveries?.length)x.distinction={...x.distinction,recoveries:x.recoveries};
     guide(x,cost);
   }
 

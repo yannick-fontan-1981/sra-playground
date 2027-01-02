@@ -65,7 +65,7 @@ export function withEvidence({surface={},...settings}={},additional){
   const controls=Object.freeze({...surface,direct:!!settings.direct,
     ...settings.registration?.obligations&&{obligations:settings.registration.obligations}});
   const experience=controls.learnOrder?induction(controls):undefined;
-  const memory=controls.retain?capabilities(controls):undefined;
+  const memory=controls.retain?capabilities(controls,settings.registration?.recover):undefined;
   function assess(x,cost){
     const r=x.report;
     if(controls.discriminate)contacts(r,cost);
