@@ -107,3 +107,5 @@ L’affectation et la conservation sont ouvertes simultanément. Les deux pistes
 [U895b · Comparer dans plusieurs vues](U895-resultats.md). [REWI](distillation/REWI.md) atteint 6/6 en 29 gestes. K instruit atteint 31/40 et 218/270 en 5 154 gestes, 39 autres parcours identiques. Le retrait de la mémoire des consultations ou de la conjonction des marques donne 0/6. Réemploi explicite d’un service de DICO. Aucun gain indépendant.
 
 [U896a · Retrouver une figure malgré une transformation](U896-protocole.md). MEMO en gel. Un antécédent peut provenir d’un membre qui n’avait pas été choisi. Le lecteur de REWI reçoit un autre moyen de comparaison. 54 liens de H, dont 48 hors objet choisi. Cinq conditions sur A+B et 31 sur quatre départs.
+
+[U896b · Premier audit de MEMO](U896-audit.md). K instruit atteint 32/40, 222/270 et 5 189 gestes. Les 60 décisions et états d’arrivée de MEMO coïncident avec H. Un contrôle sur 767 paires découvre cinq antécédents rattachés au contour au lieu du contenu. Le gel et la comparaison restent conservés.
