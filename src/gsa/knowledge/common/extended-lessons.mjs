@@ -10,6 +10,22 @@ const supplementary={
     prediction:{predict:'a-mark-can-follow-another-body',rival:'the-mark-is-another-body'},
     exceptions:['ties','absent-holders','coincidental-pair'],parent:'conditional-effect'
   },
+  overlay:{
+    need:'recover-an-obligation-behind-another-mechanism',
+    roles:['boundary','receiver','participant','cover'],
+    indices:{clues:['incomplete-census','shared-outline'],against:'conflicting-membership'},
+    choices:['retain'],
+    prediction:{predict:'a-covered-claim-still-counts',rival:'the-outline-has-another-meaning'},
+    exceptions:['alias','no-separate-effect','unstable-registration'],parent:'conditional-effect'
+  },
+  sufficiency:{
+    need:'substitute-a-less-costly-argument-for-an-exhaustive-comparison',
+    roles:['producer','condition','judgment','required-guarantee'],
+    indices:{clues:['one-sided-decision','same-requirement'],against:'different-time'},
+    choices:['reason'],
+    prediction:{predict:'the-decision-follows-from-a-necessary-condition',rival:'a-new-relation-escapes-the-bound'},
+    exceptions:['unaccounted-transition','all-witnesses-requested','incomplete-reason'],parent:'conditional-effect'
+  },
   reliability:{
     need:'compare-available-means-under-unequal-evidence',
     roles:['recipient','condition','supplier','alternative'],

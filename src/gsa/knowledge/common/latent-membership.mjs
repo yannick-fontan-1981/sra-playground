@@ -26,14 +26,15 @@ class FixedInteraction extends RoleDynamics{
   }
 }
 
-export function prefer(options,cost,o={}){
+export function prefer(options,cost,o={},overlay){
   if(!options.length||!cost.assess(0,4*options.length))return;
   const best=Math.max(...options.map(t=>t.links));
   const tied=options.filter(t=>t.links===best);
   const score=t=>o.oppositeOrientation?-t.shared:t.shared;
   const support=Math.max(...tied.map(score));
   const top=tied.filter(t=>score(t)===support);
-  const facts={'alternate-reading':true,'common-outline':true,'hollow-and-solid':true,
+  const facts={'alternate-reading':true,'common-outline':true,'hollow-and-solid':!overlay,
+    ...overlay&&{'same-boundary':true,'residual-obligation':true,'separate-mechanism':true},
     'same-role-count':true,'simultaneous-explanation':true,
     'strict-preference':top.length===1,
     'joint-access':!o.noAffinityOfAccess&&tied.length>1&&top.length===1,
@@ -90,7 +91,15 @@ export function reconstruct(x,menu,cost,o={}){
   if(!g.frame||!g.reflectors.length||!g.sites.length||!menu.includes(6)||!menu.includes(5))return;
   if(!cost.assess(0,g.count))return;
   const sites=g.cells.filter(t=>t.corner===g.goal);
-  if(sites.length<=g.sites.length||!sites.some(t=>t.flat)||!sites.some(t=>!t.flat))return;
+  const mixed=sites.some(t=>t.flat);
+  if(sites.length<=g.sites.length||!sites.some(t=>!t.flat))return;
+  let overlay;
+  if(!mixed){
+    if(!o.overlayRole||!cost.assess(0,sites.length*(g.sites.length+g.gates.length+1)))return;
+    const extra=sites.filter(t=>!g.sites.includes(t.i));
+    if(!extra.length||!extra.every(t=>g.gates.some(q=>q.i===t.i&&q.dir)))return;
+    overlay=extra.map(t=>t.i);
+  }
   if(!cost.assess(0,2*g.count))return;
   const marks=g.cells.filter(t=>t!==g.frame.bodies[0]&&t.center!==g.floor&&
     t.center!==t.corner&&t.axial===t.ends.length&&!t.enclosed);
@@ -105,10 +114,10 @@ export function reconstruct(x,menu,cost,o={}){
   if(!palette.length)return;
   const choices=candidates(g,menu,cost,marks,sites,palette,o.fixedInteraction?FixedInteraction:RoleDynamics);
   if(!choices)return;
-  const pick=prefer(choices,cost,o);
+  const pick=prefer(choices,cost,o,overlay);
   if(!pick)return;
   const {selected,proof}=pick;
-  const latent={prior:g.sites.length,possible:sites.length,proof,
+  const latent={...overlay&&{overlay},prior:g.sites.length,possible:sites.length,proof,
     considered:choices.map(({links,shared,extra})=>({links,shared,extra})),
     applied:!!selected};
   if(selected){

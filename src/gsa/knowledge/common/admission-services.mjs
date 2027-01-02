@@ -101,9 +101,25 @@ const passage={definitions,request:access,direct,tag:'indirect-admission',
   horizon:'while seeking a route from one observation, ending at refutation',
   riskOfUse:'an early contact precludes a later obligation'};
 
+// A mark can simultaneously indicate an obligation and a condition.
+// This provider is available only with the corresponding instruction.
+const under=['beneath',seats,[],['same-boundary','residual-obligation','separate-mechanism'],2,
+  'recover a demand obscured by an independent condition',
+  'both the role of the covering mechanism and the original obligation',
+  'mistaking a mechanism for a destination','remove only the matching boundary'];
+
+const augmented={...roles,definitions:[...roleDefinitions,under],
+  direct(f){
+    if(f['hollow-and-solid'])return choose(f);
+    if(!f['same-boundary']||!f['residual-obligation']||!f['separate-mechanism'])return [];
+    const v=choose({...f,'hollow-and-solid':true});
+    return v.length?['beneath',...v.slice(1)]:[];
+  }};
+export const overlayProfiles=options=>publish(augmented,options);
+
 export const profiles=options=>[...publish(roles,options),...publish(passage,options)];
 const consult=(spec,facts,cost,o)=>derive(spec,facts,cost,{
   direct:o.directJoins,reverse:o.reverseJoins,inherited:o.inheritedJoins,withhold:o.withholdJoins
 });
-export const membership=(f,c,o={})=>consult(roles,f,c,o);
+export const membership=(f,c,o={})=>consult(o.overlayRole?augmented:roles,f,c,o);
 export const crossing=(f,c,o={})=>consult(passage,f,c,o);

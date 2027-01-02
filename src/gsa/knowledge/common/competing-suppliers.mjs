@@ -3,6 +3,7 @@
 // the contact calculation can be executed by the motion planner.
 import {components} from './walking-regions.mjs';
 import {advance} from './surface-facts.mjs';
+import {substituteSurvey} from './survey-bounds.mjs';
 import {reliability} from './reliability-services.mjs';
 
 export function deficits(labels,sites,agents){
@@ -99,6 +100,14 @@ export function assess(g,x,need,ctx,ledger,o={}){
     const applied=!o.passive&&!o.unlinked;
     return {debit,applied,report:{...report,applied,debit,gap:true}};
   }
+  if(o.reduceSurvey){
+    const procedure=substituteSurvey(labels,missing,x,ctx,ledger,o);
+    if(ledger.stats.cut)return;
+    if(procedure){
+      report.procedure=procedure;
+      if(procedure.applied)return {report,applied:false};
+    }
+  }
   // Use the same optimistic view as in the deficit test. Reopening an
   // obstacle here exposes a conditional provider, never a certified move.
   if(!ledger.pay(g.gates.length+g.count))return;
@@ -112,6 +121,7 @@ export function assess(g,x,need,ctx,ledger,o={}){
   const facts={'control-choice':ctx.menu.includes(6),'walking-deficit':!!missing.size,
     'alternate-source':mixed,'mixed-forecasts':mixed,'unanimous-witness':mixed,
     'common-contact':shared,'separate-contact':mixed&&!shared,unresolved:mixed};
+  if(report.procedure?.substitute)report.procedure.checked=!mixed;
   const proof=reliability(facts,ctx.cost,o);
   if(!proof)return;
   const debit=Array(n).fill(0);
