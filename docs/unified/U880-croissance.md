@@ -101,3 +101,5 @@ L’affectation et la conservation sont ouvertes simultanément. Les deux pistes
 [U894a · Vérifier une lecture avant de réviser](U894-protocole.md). Essai N3 en C sur les connaissances acquises d’U892. Le second contrôle doit être construit à partir des moyens disponibles. Treize conditions, dont deux changements de convention entre les lectures. Aucun accès supplémentaire.
 
 [U894b · Construire le contrôle d’une mesure](U894-resultats.md). C isolé, N3 V2. Après redémarrage, 96 réponses rétablies sur 240 lignes sous inversion fixe, 84 avec le contrôle uniforme. Une inversion entre les deux lectures produit encore 96 erreurs si elle n’est pas envisagée. Aucune activation native.
+
+[U895a · Identifier un motif à travers plusieurs vues](U895-protocole.md). HK natif sur REWI. Réemploi du service de mesure, trois profils supplémentaires et une clause. K consulte des images stables. Le gel confronte la conjonction de marques, la mémoire de couverture et les canaux de désignation aux 40 départs appariés et à 21 conditions sur quatre admissions.

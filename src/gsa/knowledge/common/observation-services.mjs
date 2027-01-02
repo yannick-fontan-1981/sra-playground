@@ -32,8 +32,21 @@ const terms=[
     'local address','reassigned token','verify affected region against local partition']
 ];
 
-export function profiles({inherited=false}={}){
-  return terms.map(([id,effect,requires,conditions,effort,operation,protect,threat,probe])=>{
+// An extension can publish services before any known consumer uses
+// them. An address, a reading and a possible completion have distinct
+// requirements. Retain the primitive services for unordered collections.
+const view=port('comparable-view');
+const extra=[
+  ['consult',check,[address,view],['ordered','unseen'],2,'expose another address and compare',
+    'same cue before and after','unrelated change','check marker and cue independently'],
+  ['adjacent',address,[],['step-available'],2,'advance by one adjacent address',
+    'order','inverted or immobile control','read the resulting index before interpreting the value'],
+  ['exemplar',view,[],['coincident-scale','persistent-reference'],1,'look for a co-located set of marks',
+    'complete pattern at the same scale','partial occurrence','compare the conjunction at every surviving site']
+];
+
+export function profiles({inherited=false,expanded=false}={}){
+  return (expanded?terms.concat(extra):terms).map(([id,effect,requires,conditions,effort,operation,protect,threat,probe])=>{
     const abstain=inherited&&effect!==request;
     const inheritedTerms=['identity in the same collection','no negative from an absent reading'];
     const assumptions=abstain?[]:conditions;
@@ -54,10 +67,11 @@ export function profiles({inherited=false}={}){
 }
 
 export function seekService(facts,cost,g,options={}){
+  const expanded=Object.hasOwn(facts,'ordered');
   const context=Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,
     v==null?'unknown':v?'established':'contradicted']));
-  if(!g.spend('formed',Object.keys(context).length+terms.length))return;
-  const rows=profiles({inherited:options.inheritedReception});
+  if(!g.spend('formed',Object.keys(context).length+terms.length+(expanded?extra.length:0)))return;
+  const rows=profiles({inherited:options.inheritedReception,expanded});
   if(options.reverseReception)rows.reverse();
   const pool=indexServices(rows,cost);
   if(!pool.index)return;

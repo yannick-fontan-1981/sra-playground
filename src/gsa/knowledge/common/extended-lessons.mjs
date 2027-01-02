@@ -2,6 +2,13 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  parallelView:{
+    need:'recover-an-occurrence-across-views',roles:['example','surface','index','explanatory-mark'],
+    indices:{clues:['highlighted-order','two-framed-scales'],against:'reference-edited-in-lockstep'},
+    choices:['sample'],
+    prediction:{predict:'joint-occurrence-at-visible-address',rival:'accidental-overlap'},
+    exceptions:['lost-reference','differing-scale','ambiguous-instance'],parent:'conditional-effect'
+  },
   duration:{
     need:'sustain-availability-until-release',roles:['actor','reserve','interval','site'],
     indices:{clues:['repeated-gauges','distinct-miniature'],against:'counter-unrelated-to-commands'},
