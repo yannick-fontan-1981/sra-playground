@@ -22256,3 +22256,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U942a · Contrôle de la continuité dans K](U942-protocole.md). Distinguer une reprise tolérée, une reprise répétée et les souvenirs laissés par le premier niveau. Deux diagnostics de développement uniquement.
 
 [U941b · Trois conservations utiles, six substitutions en échec](U941-resultats.md). Après les retraits U939, protéger une seule famille parmi les huit rétablit les gestes et reçus historiques de chacun des trois témoins annoncés. Sélection fournie par l’examinateur.
+
+[U940b · Évitement](U940-resultats.md) et [U943a · Nouvelle voie après dépôt](U943-protocole.md). Les neuf succès avec consommation possible et détour visible ne rencontrent pas le démenti. Le nouveau test en C sépare les quatre lois après une même observation.

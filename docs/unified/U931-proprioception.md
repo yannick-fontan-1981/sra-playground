@@ -64,3 +64,5 @@ G fournit les options, M et E les raccordements, R les attentes révisables. Rel
 [U939b · Perte de continuité](U939-resultats.md) et [U941a · contrôle inverse](U941-protocole.md). PC8 dans H, trois dépendances individuelles et treize crédits inexpliqués sur LS19 et LS20. Aucun contenu transmis à K.
 
 [U941b · Trois conservations utiles, six substitutions en échec](U941-resultats.md). Après les retraits U939, protéger une seule famille parmi les huit rétablit les gestes et reçus historiques de chacun des trois témoins annoncés. Sélection fournie par l’examinateur.
+
+[U940b · Évitement](U940-resultats.md) et [U943a · Nouvelle voie après dépôt](U943-protocole.md). Les neuf succès avec consommation possible et détour visible ne rencontrent pas le démenti. Le nouveau test en C sépare les quatre lois après une même observation.
