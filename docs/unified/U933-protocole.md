@@ -40,3 +40,7 @@ node scripts/unified/readiness/window-trial.mjs
 ~~~
 
 La dernière commande exige une copie propre du gel et un espace frère de résultats neuf. Les deux premières examinent les archives de développement et les contrôles construits. Aucune décision R138.
+
+## U933b · Isolation de l’examinateur
+
+Le premier passage U933a est invalide. Deux appels concurrents dans le même processus peuvent partager le pont Python du [distributeur](../../scripts/hid/native.mjs). La vérification du premier retour de DICO a rejeté une empreinte commençant par `48bf7d84` alors que le rejeu donne `26ba9a71`. Seul le manifeste a été conservé dans l’espace de l’essai interrompu. Zéro reçu validé. La reprise sépare les deux examinateurs dans deux processus avec une partie à la fois dans chacun, comme dans les comparaisons de développement antérieures. Même empreinte de chambre, mêmes traitements, mêmes dix-neuf départs, barème et conditions de décision. Le nouveau répertoire de résultats s’appelle U933-sessions.

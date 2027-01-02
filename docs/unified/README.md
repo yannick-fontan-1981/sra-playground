@@ -22220,3 +22220,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U930b · Surplus, maintien et effet contraire](U930-resultats.md). 600 épisodes et 11 478 gestes en C. K+ 40/48, vingt gestes de plus que son retrait à réussite égale. Supprimer le report donne 42/48, deux gains sur une seule famille. Zéro succès sur les douze jumeaux à loi contraire. Révision à éprouver. Aucun changement natif.
 
 [U933a · DICO et réouverture d’une observation](U933-protocole.md). Le H historique et quatre contrôles K rejoués. Nouvelle distinction prospective entre absence de mesure et renversement d’indices persistants. Dix-neuf départs de développement prévus, sans perception supplémentaire.
+
+[U933b · Isolation des parties](U933-protocole.md). Aucun reçu retenu de la première tentative. Deux processus d’examen séparés pour le pont Python, lecteur et plan inchangés.
