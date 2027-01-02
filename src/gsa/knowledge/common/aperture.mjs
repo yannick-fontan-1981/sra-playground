@@ -36,7 +36,7 @@ function single(scene,blank,schema,g){
   }
   if(candidates.length===1)return candidates[0];
 }
-function grid(scene,body,menu,g){
+export function grid(scene,body,menu,g){
   const ctr=midpoint(body.box),pitch=body.pitch;
   const min=ctr.map((u,i)=>u-pitch*Math.floor(body.box[i]/pitch));
   const max=[scene.w,scene.h].map((u,i)=>u-1-body.box[i+2]+ctr[i]);

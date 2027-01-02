@@ -3,7 +3,7 @@
 import {key,unit,at,vector,move,midpoint,contains} from '../../factors/scene.mjs';
 import {translate,coincide} from './effect-observation.mjs';
 
-export function lattice(scene,h,target,menu,g,frame,others=[]){
+export function lattice(scene,h,target,menu,g,frame,others=[],opaque=false){
   const center=midpoint(h.box),stride=h.pitch;
   const min=center.map((v,i)=>v-stride*Math.floor(h.box[i]/stride));
   const max=[scene.w,scene.h].map((v,i)=>v-1-(h.box[i+2]-center[i]));
@@ -21,7 +21,20 @@ export function lattice(scene,h,target,menu,g,frame,others=[]){
     }
     const floor=values.filter(v=>v===h.floor).length;
     const start=coincide(p,center),end=coincide(p,target)||others.some(t=>coincide(t.location,p));
-    if(!start&&!end&&!floor)continue;
+    let filled=false;
+    if(!start&&!end&&!floor){
+      // A fully painted item can be a control too. Require a complete
+      // ensemble of strokes confined to a single address. Wall fragments,
+      // panel boundaries and oversized references fail that condition.
+      if(!opaque||!intrusion)continue;
+      if(!g.spend('inspected',values.length*2))return;
+      if(new Set(values).size<2)continue;
+      filled=values.every((_,i)=>{
+        const item=scene.label([l+i%(r-l+1),t+Math.floor(i/(r-l+1))]);
+        return item?.bounded&&item.x>=l&&item.y>=t&&item.r<=r&&item.s<=b;
+      });
+      if(!filled)continue;
+    }
     // An observed reference can overhang its site. Its own outline
     // in the approach square is not a second intervention.
     const distinct=!start&&!end&&intrusion;
@@ -30,7 +43,7 @@ export function lattice(scene,h,target,menu,g,frame,others=[]){
       return v===h.floor||u>0&&u<r-l&&z>0&&z<b-t;
     });
     sites.set(index,{index,p,token:distinct?values.join(','):null,distinct,
-      box:[l,t,r,b],inset,open:start||end||inset||scene.rows[y][x]===h.floor,neighbors:[]});
+      box:[l,t,r,b],inset,filled,open:start||end||inset||scene.rows[y][x]===h.floor,neighbors:[]});
   }
   const valid=menu.filter(move);
   for(const u of sites.values()){

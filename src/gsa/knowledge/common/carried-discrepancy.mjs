@@ -5,42 +5,34 @@ import {key,unit,midpoint,move,vector,at} from '../../factors/scene.mjs';
 import {coincide} from './effect-observation.mjs';
 import {compareImpressions,sample} from './scaled-observations.mjs';
 import {lattice,traverse,stockLeft} from './conditional-traversal.mjs';
+import {recoverPosition} from './anchor-through-contact.mjs';
+import {amend} from './successive-effects.mjs';
+import {plan as realize,continueAfter} from './prospective-visits.mjs';
+import {update,background} from './inspect-horizon.mjs';
+import {revisit} from './successive-references.mjs';
 import {monitor} from './episodic-stock.mjs';
 import {generation} from './generation.mjs';
 
 const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
 const apply=(map,v)=>map.map(i=>v[i]);
 const grounded=['moving-entity','comparable-extents'];
-export function perceive(scene,menu,g,h,plural=false){
+export function perceive(scene,menu,g,h,plural=false,opaque=false,commonGround=false){
   if(h.floor==null||!(h.pitch>0)||!h.focus||h.focus.copies!==1||
     !menu.some(move)||h.mode!=='move')return;
-  const pair=compareImpressions(scene,h,g,plural);
+  const pair=compareImpressions(scene,h,g,plural,commonGround);
   if(!pair)return;
   const {example,reading,location}=pair;
   const pose=midpoint(h.box),actor=h.focus.kind;
-  const sites=lattice(scene,h,location,menu,g,example.field,pair.alternatives);
+  const sites=lattice(scene,h,location,menu,g,example.field,pair.alternatives,opaque);
   if(!sites||coincide(location,pose))return;
   const report={relation:'registration',readings:reading.values,requirements:example.values,
     witnesses:[midpoint(example.box),midpoint(reading.box)],maintain:false};
-  return {mode:'carried',alternatives:pair.alternatives,features:grounded.slice(),report,example,reading,location,
+  return {mode:'carried',commonGround:pair.commonGround,more:pair.more,alternatives:pair.alternatives,features:grounded.slice(),report,example,reading,location,
     sites,pose,pitch:h.pitch,actor,offset:vector(h.focus.at,pose),services:new Map(),
     stock:new Map(),spent:new Set(),blocked:new Set()};
 }
-// Finite automorphisms of an observed rectangle. No preferred axis,
-// direction of rotation, or position of the service is supplied.
-export function symmetries(lens,before,seen,g){
-  const {width:w,height:h}=lens;
-  const options=[];
-  for(const transpose of w===h?[false,true]:[false])for(const a of [false,true])for(const b of [false,true]){
-    if(!g.spend('comparisons',before.length*2,1))return;
-    const map=before.map((_,i)=>{
-      const u=i%w,v=Math.floor(i/w),x=a?w-1-u:u,y=b?h-1-v:v;
-      return transpose?x*w+y:y*w+x;
-    });
-    if(same(apply(map,before),seen)&&!options.some(t=>same(t,map)))options.push(map);
-  }
-  return options;
-}
+import {symmetries} from './finite-symmetries.mjs';
+export {symmetries};
 function consequences(x,site,v,g,assigned){
   const law=x.services.get(site.index);
   if(law){
@@ -78,6 +70,9 @@ export function construct(x,r,ctx,allows,g,options,why){
   if(!allows('equivalence','quotient')){why.stop='different-absolute-size';return}
   if(!allows('action','symmetry')||!allows('recurrence','reenter')){
     why.stop='no-account-of-return';return;
+  }
+  if(x.interventions&&(x.interventions.ready||x.bar?.segmented&&!options.waitForChange)){
+    return realize(x,r,ctx,g,options,why);
   }
   if(!infer(x,g,why))return;
   if(![...x.services.values()].some(t=>t.maps.length)){
@@ -129,26 +124,35 @@ export function anticipate(x,scene,command,cost){
   const own=x.projection?.next.d===command.d?x.projection:null;
   const expected=own?own.next.values:x.report.readings;
   return {command,test:!!own?.test,inquiry:!!own?.inquiry,owned:!!own,
-    view:{change:'carried-attribute',from:x.pose,at:destination,
+    view:{expectsDifference:!!own?.change,change:'carried-attribute',from:x.pose,at:destination,
       forecast:expected,rival:own?.next.changed?'single-use':'remote-edit',
       stock:own?.next.energy??null,refill:!!own?.next.refill}};
 }
 export function reflect(x,before,after,t,cost,options){
   const g=generation(cost,'check-carried-attribute'),out={work:g.stats};
-  const seen=sample(after,x.reading,g);
+  let seen=sample(after,x.reading,g);
+  if(x.window&&(!seen||x.window.negative)&&!options.opaqueDisplay&&!x.interventions.stations.has(key(t.view.at))){
+    const mask=background(x,after,g);
+    if(mask){out.transparency=mask.affected;seen=mask.prior}
+  }
+  if(x.window)x.window.negative=out.transparency;
   const actor=after.kinds.get(x.actor);
-  if(!seen||actor?.length!==1||!g.spend('links',1+seen.length*2))
+  const direct=actor?.length===1?at(actor[0].p,x.offset):null;
+  const recovered=(!direct||!coincide(direct,t.view.at))&&recoverPosition(x,before,after,t.view.at,g);
+  if(!seen||(!direct&&!recovered)||!g.spend('links',1+seen.length*2))
     return {...out,status:'unmeasured',stop:'lost-entity-or-display'};
-  const p=at(actor[0].p,x.offset),arrived=coincide(p,t.view.at);
+  if(recovered)out.recovered=recovered;
+  const p=recovered?t.view.at:direct,arrived=coincide(p,t.view.at);
   const site=x.sites.get(key(p));
   if(!site||!arrived&&!coincide(p,x.pose))
     return {...out,status:'unmeasured',stop:'changed-displacement'};
   const prior=x.report.readings,changed=!same(seen,prior);
   const stock=monitor(x,before,after,arrived?site:null,g);
-  const matches=arrived&&same(seen,t.view.forecast)&&
+  const matches=arrived&&(t.view.expectsDifference?changed:same(seen,t.view.forecast))&&
     (t.view.stock==null||x.bar?.last===t.view.stock)&&(!t.view.refill||stock?.status==='restored');
   const actual={p,seen,changed,stock};
   if(!arrived)x.blocked.add(key(x.pose)+'/'+t.command.d);
+  if(arrived&&x.interventions)out.transition=amend(x,site,prior,seen,g,options);
   const entry=x.services.get(site.index);
   if(arrived&&entry?.maps){
     if(!g.spend('comparisons',entry.maps.length*seen.length))
@@ -158,7 +162,7 @@ export function reflect(x,before,after,t,cost,options){
     out.revision={remaining:entry.maps.length,confirmations:entry.confirmations};
   }else if(changed&&arrived&&!entry&&site.distinct){
     x.services.set(site.index,{before:prior,seen,confirmations:0});
-    x.features=[...grounded,'encounter','remote-edit'];
+    x.features=[...new Set([...x.features,'encounter','remote-edit'])];
     out.revision={candidate:site.index,before:prior,seen};
   }
   if(t.view.refill&&stock?.status!=='restored')x.stock.delete(site.token);
@@ -170,5 +174,8 @@ export function reflect(x,before,after,t,cost,options){
   }else{
     delete x.residual;x.report.maintain=false;
   }
+  continueAfter(x,t,arrived,matches,site,stock);
+  if(x.window)out.window=update(x,after,arrived,t,g,options);
+  if(x.deferred)out.reference=revisit(x,after,arrived,g);
   return {...out,actual,status:matches?'confirmed':'contradicted'};
 }

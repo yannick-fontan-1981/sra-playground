@@ -23,6 +23,19 @@ const implications=[
   ['change-disagreement','contribution','aggregation','editable']
 ];
 const answer=compileQuestion(implications);
+import {movingWindow} from './inspect-horizon.mjs';
+import {detectSeries,possibleSupply} from './discrete-stock.mjs';
+import {vocabulary} from './transfer-successors.mjs';
+import {chooseAnchor,retain,restoreExtent} from './anchor-through-contact.mjs';
+import {sample} from './scaled-observations.mjs';
+import {alternatives} from './successive-references.mjs';
+import {priorSurface,potential,amend} from './successive-effects.mjs';
+const revision=compileQuestion([
+  ['local-scale','equivalence','comparable-extents'],
+  ['repeatable-access','moving-entity','recurrence','recognized-intervention'],
+  ['state-successor','action','alteration','unresolved-attribute'],
+  ['change-disagreement','local-scale','repeatable-access','state-successor']
+]);
 const passage=compileQuestion([
   ['local-scale','equivalence','comparable-extents'],
   ['indirect-effect','action','encounter','remote-edit'],
@@ -143,7 +156,7 @@ const sampleView=compileQuestion([
   ['recognizable-reference','potential-succession','recurringWitness'],
   ['change-disagreement','available-selector','recognizable-reference']
 ]);
-const flags=['noReframe','fixedHue','fixedScale','fixedPose','singleSource','unselectedOnly',
+const flags=['noInverse','directSuccessor','fixedSuccessor','inheritedSuccessor','reverseSuccessor','withholdSuccessor','onlyFullRoute','fixedCoordinates','opaqueDisplay','nearView','revisitAll','staticWindow','separateGround','globalClose','literalValues','oneReference','noRecall','lastRenewal','separateQuotients','onlyPresentSite','noSuccessor','singleUseOnly','ignorePurpose','ignoreRenewal','waitForChange','noSeries','noSpacedSupply','unpaintedOnly','shiftWitness','everyEffect','noFootprint','noQuotient','noOperator','identityOnly','remeasure','noVocabulary','noRoleTransfer','noBackwards','noReframe','fixedHue','fixedScale','fixedPose','singleSource','unselectedOnly',
   'skipReference','oneStroke','allPast','reflection','freshScale','strictIndicator','smallestOnly',
   'ignoreCounter','outerWitness','blindMark','unmarkedOrder','freshView','directView','firstAtom','sequential','descending','onlyAdjacent','ignoreViewValue',
   'suppressView','inheritedView','reverseView',
@@ -170,7 +183,8 @@ export function admission({lessons,controls}){
   const validated=validateLessons(lessons),allows=permits(validated);
   if(options.disable)return;
   const known=[...new Set(validated.map(t=>t.proposition.kind))];
-  let current,initial,tried=false,sampled=false;
+  const ground=known.includes('alteration')&&!options.separateGround;
+  let current,initial,lastScene,tried=false,sampled=false;
   const experience=allows('visibility','accumulate')&&!options.noCarry?intraRun():null;
   const matrix=known.includes('coupling')&&!options.noLearnedRows?relays.prepareInheritance():null;
   const dictionary=known.includes('succession')&&!options.noLexicon?streams.createLexicon():null;
@@ -178,7 +192,9 @@ export function admission({lessons,controls}){
   const effects=known.includes('transcription')&&!options.forgetChanges?exchange():null;
   const impulses=known.includes('reception')&&!options.noTransportMemory?continuity():null;
   const signs=known.includes('reciprocity')&&!options.noSignLearning?createBindings():null;
+  const successors=known.includes('alteration')&&!options.noVocabulary?vocabulary():null;
   function reset(revoked){
+    successors?.boundary(revoked);
     impulses?.boundary(revoked);
     inherited?.boundary(revoked);
     effects?.boundary(revoked);
@@ -186,7 +202,7 @@ export function admission({lessons,controls}){
     dictionary?.boundary(revoked);
     matrix?.boundary(revoked);
     experience?.boundary(revoked);
-    current=initial=undefined;tried=sampled=false;
+    current=initial=lastScene=undefined;tried=sampled=false;
   }
   function share(x,h,cost){
     if(x.mode!=='aperture'||!h||!allows('visibility','accumulate')||options.passive||options.unlinked||options.separateGeometry)return;
@@ -202,6 +218,8 @@ export function admission({lessons,controls}){
   }
   function observe(state,menu,cost){
     const {available,scene}=state;
+    const preceding=lastScene;
+    if(!sampled&&known.includes('alteration'))lastScene=scene;
     if(!tried){
       // The generic contrast channel opens only where the more structured
       // models have no grounded explanation. Do not select a game or level.
@@ -244,6 +262,14 @@ export function admission({lessons,controls}){
         current=sustained.perceive(scene,menu,g);
       if(!current&&known.includes('parallelView'))
         current=indexed.perceive(scene,menu,g,options,known.includes('recurringWitness'));
+      if(current&&!options.noRecall&&successors&&!options.passive&&!options.unlinked){
+        const competing=successors.compatible(scene,g);
+        if(competing){
+          const delayed=current.features;
+          current=undefined;
+          return {sense:g.stats,competing,delayed,stop:'seek-recurrent-role'};
+        }
+      }
       if(!current)return {sense:g.stats,stop:'no-grounded-comparison'};
       available.set('registration',current);
       return {sense:g.stats,features:current.features};
@@ -252,7 +278,9 @@ export function admission({lessons,controls}){
     if(!available.has('registration')&&!sampled&&!options.noMovement&&h?.mode==='move'){
       sampled=true;
       const g=generation(cost,'observe-inscription');
-      current=carried.perceive(scene,menu,g,h,!options.noTime);
+      const extent=restoreExtent(available.get('response'),preceding,scene,cost,options);
+      lastScene=undefined;
+      current=carried.perceive(scene,menu,g,h,!options.noTime,known.includes('alteration')&&!options.unpaintedOnly,ground);
       if(!current&&known.includes('visibility')){
         const prior=experience?.lookup(h,g);
         current=aperture.perceive(scene,initial,h,menu,prior,g,options);
@@ -266,20 +294,56 @@ export function admission({lessons,controls}){
       if(!current)return {sense:g.stats,stop:'no-comparable-reading'};
       const facetsSeen=!options.noFactoring&&facets.factor(current,h,scene,g);
       const recurring=current.alternatives&&meeting.begin(current,scene,initial,g,options);
+      let reserve;
+      if(!recurring&&current.mode==='carried'&&known.includes('replenishment')&&!options.noSeries){
+        const bar=detectSeries(initial,scene,g);
+        if(bar){
+          current.bar=bar;
+          const window=known.includes('alteration')&&allows('visibility','accumulate')&&
+            movingWindow(current,scene,initial,h,menu,g,options);
+          const sites=options.noSpacedSupply?[]:possibleSupply(current.sites,bar,h.floor,g)??[];
+          current.possible=new Set(sites);
+          reserve={...window&&{window},remaining:bar.last,capacity:bar.capacity,sites,
+            candidates:[...current.sites.values()].filter(t=>t.distinct).map(t=>[t.index,t.open,t.inset]),
+            want:current.report.requirements,have:current.report.readings,
+            at:current.pose,destination:current.location};
+        }
+      }
+      if(!recurring&&current.mode==='carried'&&known.includes('alteration')){
+        if(current.commonGround)(reserve??={}).commonGround=true;
+        const deferred=alternatives(current,g,options);
+        if(deferred)(reserve??={}).deferred=deferred;
+        const priorSite=priorSurface(current,h,preceding,g,options);
+        const provision=potential(current,h.floor,g,options);
+        if(provision){
+          retain(current,h,scene,g,options);
+          current.features.push('recognized-intervention','unresolved-attribute');
+          (reserve??={}).registered=provision;
+          provision.clauses=successors?.attach(current,g,options)??0;
+          if(priorSite){
+            const prior=sample(preceding,current.reading,g);
+            provision.exposed=priorSite.index;
+            if(prior&&prior.some((v,i)=>v!==current.report.readings[i]))
+              provision.contact=amend(current,priorSite,prior,current.report.readings,g,options);
+          }
+        }
+      }
       initial=undefined;
       if(current.alternatives&&!recurring){
         current=undefined;return {sense:g.stats,stop:'competing-references'};
       }
       available.set('registration',current);
       const stable=meeting.occupancy(current,h,cost,options,allows);
-      return {sense:g.stats,features:current.features,...stable&&{stable},...recurring&&{recurring},...facetsSeen&&{facets:facetsSeen}};
+      const anchor=chooseAnchor(current,available.get('response'),scene,menu,cost,options);
+      return {sense:g.stats,features:current.features,...extent&&{extent},...anchor&&{anchor},...stable&&{stable},...recurring&&{recurring},...facetsSeen&&{facets:facetsSeen},...reserve&&{reserve}};
     }
     if(!available.has('registration')){current=undefined;return}
     delete current.projection;
     if(current.mode==='indexed'||current.mode==='sustained'||current.mode==='scoped'||current.mode==='transport'||current.mode==='scripts'||current.mode==='patterns'||current.mode==='cohorts'||current.mode==='serial'||current.mode==='supply'||current.mode==='streams'||current.mode==='networks'||current.mode==='allocations'||current.mode==='surfaces')return domain[current.mode].reanchor(current,scene,menu,cost);
     const stable=meeting.occupancy(current,h,cost,options,allows);
     const shared=share(current,h,cost);
-    return {continuing:true,...stable&&{stable},...shared&&{shared}};
+    const anchor=chooseAnchor(current,available.get('response'),scene,menu,cost,options);
+    return {continuing:true,...anchor&&{anchor},...stable&&{stable},...shared&&{shared}};
   }
   function prepare(requests,state,ctx,record,competing){
     const x=state.available.get('registration');
@@ -289,12 +353,14 @@ export function admission({lessons,controls}){
     record.formation=g.stats;
     record.need=r.condition.condition;
     record.eligible=known;
-    if(x.mode==='carried'&&!x.services.size){record.stop='no-observed-influence';return}
+    const active=x.mode==='carried'&&x.interventions&&
+      (x.interventions.ready||x.bar?.segmented&&!options.waitForChange);
+    if(x.mode==='carried'&&!x.services.size&&!active){record.stop='no-observed-influence';return}
     if(!g.spend('inspected',validated.length+known.length))return;
     const subject=r.ref;
     const facts=[...x.features,...known];
     const request={relation:'change-disagreement',subject,known:facts,remaining};
-    const consult=x.mode==='indexed'?sampleView:x.mode==='sustained'?preserve:x.mode==='scoped'?individuate:x.mode==='transport'?deliver:x.mode==='scripts'?realize:x.mode==='patterns'?extend:x.mode==='cohorts'?reconcile:x.mode==='serial'?reciprocate:x.mode==='supply'?replenish:x.mode==='streams'?covering:x.mode==='networks'?conform:x.mode==='allocations'?accountForReport:x.mode==='categories'||x.mode==='surfaces'?inferLabel:x.mode==='relays'?propagate:x.mode==='aperture'?recovery:x.mode==='meeting'?synchronization:x.mode==='carried'?passage:x.mode==='facets'?decomposition:answer;
+    const consult=active?revision:x.mode==='indexed'?sampleView:x.mode==='sustained'?preserve:x.mode==='scoped'?individuate:x.mode==='transport'?deliver:x.mode==='scripts'?realize:x.mode==='patterns'?extend:x.mode==='cohorts'?reconcile:x.mode==='serial'?reciprocate:x.mode==='supply'?replenish:x.mode==='streams'?covering:x.mode==='networks'?conform:x.mode==='allocations'?accountForReport:x.mode==='categories'||x.mode==='surfaces'?inferLabel:x.mode==='relays'?propagate:x.mode==='aperture'?recovery:x.mode==='meeting'?synchronization:x.mode==='carried'?passage:x.mode==='facets'?decomposition:answer;
     const proof=consult(request,cost,{join:!options.first,equipped:options.direct,reverse:options.reverse,flat:options.flat},4);
     record.consultation={request,proof};
     if(!proof.permission){record.stop='no-connected-means';return}
@@ -332,8 +398,8 @@ export function admission({lessons,controls}){
     return !options.noSharedTest&&!options.noOther&&x?.mode==='relays'&&
       x.other&&!!state.available.get('response')?.law?.matrix;
   }
-  return {reset,observe,prepare,contribute,pending,offeredTest,settle:(x,c)=>x.mode==='indexed'||x.mode==='sustained'||x.mode==='scoped'?undefined:x.mode==='transport'?impulses?.settle(x,c):x.mode==='scripts'?effects?.settle(x,c):x.mode==='patterns'?inherited?.settle(x,c):x.mode==='cohorts'?undefined:x.mode==='serial'?signs?.settle(x,c):x.mode==='supply'?undefined:x.mode==='streams'?dictionary?.settle(x,c):x.mode==='networks'||x.mode==='allocations'||x.mode==='categories'?undefined:x.mode==='relays'?matrix?.settle(x,c):experience?.settle(x,c),late:!!options.late,unreserved:!!options.unreserved,
-    reconsider:(...args)=>reconsider(...args,options),
+  return {reset,observe,prepare,contribute,pending,offeredTest,settle:(x,c)=>x.mode==='carried'&&x.interventions?successors?.settle(x,c):x.mode==='indexed'||x.mode==='sustained'||x.mode==='scoped'?undefined:x.mode==='transport'?impulses?.settle(x,c):x.mode==='scripts'?effects?.settle(x,c):x.mode==='patterns'?inherited?.settle(x,c):x.mode==='cohorts'?undefined:x.mode==='serial'?signs?.settle(x,c):x.mode==='supply'?undefined:x.mode==='streams'?dictionary?.settle(x,c):x.mode==='networks'||x.mode==='allocations'||x.mode==='categories'?undefined:x.mode==='relays'?matrix?.settle(x,c):experience?.settle(x,c),late:!!options.late,unreserved:!!options.unreserved,
+    reconsider:(...args)=>reconsider(...args,options,ground),
     project:(x,...args)=>domain[x.mode].anticipate(x,...args),
     check:(x,before,after,t,cost)=>domain[x.mode].reflect(x,before,after,t,cost,options)
   };

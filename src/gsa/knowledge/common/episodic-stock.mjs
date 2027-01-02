@@ -1,6 +1,8 @@
 // Learn a local unit of depletion. Compare spans from a stationary end,
 // irrespective of orientation, absolute coordinates, palette or multiplicity.
 // Replenishment and carrier identity are separately defeasible conjectures.
+import {readSeries} from './discrete-stock.mjs';
+
 function contrast(before,after,g){
   if(!g.spend('inspected',before.all.length+after.all.length))return;
   const candidates=[];
@@ -43,7 +45,8 @@ export function monitor(x,before,after,entry,g){
     return;
   }
   const b=x.bar;
-  const n=amount(after,b,g);
+  const n=b.segmented?readSeries(after,b,g):amount(after,b,g);
+  if(b.segmented&&!entry&&n===b.last)return {prior:b.last,n,status:'unchanged'};
   if(n==null||n<=b.last&&n!==Math.max(0,b.last-1)){
     delete x.bar;return {status:'withdraw'};
   }

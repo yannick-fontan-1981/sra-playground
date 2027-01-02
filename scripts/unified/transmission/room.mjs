@@ -26,7 +26,7 @@ export function checkSource(path,src){
 }
 const extendedGraph='774dee0fb289abaed112962687af6bf411d29eac4d341c91333c7994aa5e230c';
 const extra=['lesson-contract','admitted-relations','relative-fields','signed-constraints','reflected-influence',
-  'scaled-observations','episodic-stock','conditional-traversal','carried-discrepancy','reconsider-motion',
+  'scaled-observations','finite-symmetries','transfer-successors','successor-services','discrete-stock','anchor-through-contact','contact-passages','successive-effects','successive-references','inspect-horizon','prospective-visits','episodic-stock','conditional-traversal','carried-discrepancy','reconsider-motion',
   'extended-lessons','separable-attributes','secondary-travel','symbol-neighbors',
   'temporal-discrepancy','temporal-path','temporal-means','recurring-site','carry-affordance','aperture','recover-view','situated-travel',
   'relay-fields','conditional-rows','conditional-fields','contextual-influence',

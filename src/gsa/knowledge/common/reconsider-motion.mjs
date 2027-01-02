@@ -7,7 +7,7 @@ import {bindEffect} from './effect-thread.mjs';
 import {generation} from './generation.mjs';
 import {compareImpressions,impressions} from './scaled-observations.mjs';
 
-export function reconsider(x,before,after,command,cost,control){
+export function reconsider(x,before,after,command,cost,control,commonGround=false){
   if(!move(command.d)||control.noRefocus||x.law||!x.options?.persist)return;
   const g=generation(cost,'reopen-unmeasured-motion'),cue=[];
   const result={work:g.stats,transfers:[]};
@@ -43,7 +43,7 @@ export function reconsider(x,before,after,command,cost,control){
     for(const p of cue)if(p.delta.every((v,i)=>t.delta[i]===v)&&encloses(origin,p.component))seen.add(p);
     // The new interpretation must also ground the unresolved comparison.
     // A moving counter at the edge is otherwise liable to impersonate an actor.
-    if(!control.looseRefocus&&!compareImpressions(after,h,g))continue;
+    if(!control.looseRefocus&&!compareImpressions(after,h,g,false,commonGround))continue;
     answers.push(y);
   }
   result.eligible=answers.length;

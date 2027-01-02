@@ -91,7 +91,7 @@ export function impressions(scene,g){
     c.field?.every((v,i)=>v===c.box[i])));
 }
 
-export function compareImpressions(scene,body,g,plural=false){
+export function compareImpressions(scene,body,g,plural=false,commonGround=false){
   const observations=impressions(scene,g);
   const options=[];
   const origin=midpoint(body.box),stride=body.pitch;
@@ -113,11 +113,21 @@ export function compareImpressions(scene,body,g,plural=false){
   options.sort((a,b)=>a.density-b.density||b.example.values.length-a.example.values.length);
   if(options.length>1&&options[0].density===options[1].density&&
     options[0].example.values.length===options[1].example.values.length){
-    if(!plural)return;
     const tied=options.filter(t=>t.example.values.length===options[0].example.values.length&&t.density===options[0].density);
+    if(commonGround&&g.spend('comparisons',tied.length*5)&&
+      tied.every(t=>t.reading.box.every((u,i)=>u===tied[0].reading.box[i]))){
+      const aligned=tied.filter(t=>t.reading.empty===t.example.empty);
+      if(aligned.length===1)return {...aligned[0],commonGround:true};
+    }
+    if(!plural)return;
     if(tied.some(t=>t.reading!==options[0].reading)||
       new Set(tied.map(t=>t.location.join(','))).size!==tied.length)return;
     return {...tied[0],alternatives:tied};
   }
-  return options[0];
+  const choice=options[0];
+  if(plural&&options.length>1){
+    if(!g.spend('links',options.length))return;
+    return {...choice,more:options.slice(1).filter(t=>t.reading===choice.reading)};
+  }
+  return choice;
 }

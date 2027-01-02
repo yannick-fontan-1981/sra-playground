@@ -2,6 +2,20 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  alteration:{
+    need:'resolve-a-discrepancy-outside-known-symmetries',roles:['attribute','cause','operator','preserved-part'],
+    indices:{clues:['indirect-comparison','possible-reentry'],against:'unrelated-change'},
+    choices:['successors'],
+    prediction:{predict:'reentry-continues-a-local-change',rival:'spent-or-inert'},
+    exceptions:['fixed-point','inconsistent-cause','loss-of-identity'],parent:'conditional-effect'
+  },
+  replenishment:{
+    need:'preserve-an-opportunity-until-completion',roles:['stock','unit','consumer','possible-donor'],
+    indices:{clues:['changing-span','prospective-deficit'],against:'unchanged-dose'},
+    choices:['segments'],
+    prediction:{predict:'renewal-before-loss-of-access',rival:'cost-or-unchanged'},
+    exceptions:['discontinuous-count','exhausted-provider','unreachable-renewal'],parent:'conditional-effect'
+  },
   recurringWitness:{
     need:'locate-a-witness-across-presentations',roles:['prior','alternative','mark','independent-outcome'],
     indices:{clues:['replaceable-collection','addressable-member'],against:'independent-updates'},
