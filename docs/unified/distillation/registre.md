@@ -151,6 +151,8 @@ Chaque distillation ouvre désormais trois verdicts selon le [mandat permanent](
 
 | [CONN](CONN.md) · [U886](../U886-resultats.md) | K instruit 6/6 en 43 gestes | Reconstruire les suites à prolonger, les appuis et les compléments concurrents | Réciprocité de STCK employée pour les prévisions. Après le premier crédit, reprise de la convention malgré le changement de taille. Aucun transfert natif indépendant | La présentation d’une suite à l’arbitre est décisive. Sa découverte autonome comme méthode de raisonnement reste ouverte |
 
+| [SC25](SC25.md) · [U888](../U888-resultats.md) | K instruit 6/6 en 127 gestes | Reconstituer les supports et apprendre trois conséquences avant de les composer | Le lien de changement d’échelle est fourni. Quinze réemplois observés. Le rappel évite douze gestes. Aucune nouvelle réussite hors source | La révision répare une erreur de prévision de taille ou de destination. Construction de moyens de raisonnement par cette même règle à éprouver |
+
 ### Autres résultats par version
 
 | Jeu | Version | Niveaux gagnés | Auteur | Gestes | Même suite | Mécanisme | Vers le parent | Vers le descendant | Test restant |

@@ -22022,3 +22022,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U887b · Rechercher ce qui change la décision](U887-resultats.md). C isolé. Avec 47 questions, le ciblage donne 409 réponses justifiées contre 383 sur 432. En reprise sur 96 situations appariées, 12 gains et 16 pertes face à la séparation générale. Les termes sont conservés, le critère est fourni. Aucun transfert vers le natif.
 
 [U888a · Apprendre ce qu’une inscription transforme](U888-protocole.md). Examen de H, enregistrement de deux principes et mise au point sur SC25. Vérifier les premières mesures sans effet fourni puis le rôle causal du rappel et de la composition. Cinq bras sur les 40 départs autorisés, vingt contrôles sur quatre d’entre eux.
+
+[U888b · Trois effets appris et réutilisés](U888-resultats.md). K instruit 28/40 et 195/270, 5 008 commandes. [SC25](distillation/SC25.md) passe de 0 à 6 en 127 gestes. Le rappel évite douze gestes, la recomposition apporte trois niveaux après la transcription. Les 39 autres suites sont identiques. Douze premières ruptures, aucune extension d'accès.

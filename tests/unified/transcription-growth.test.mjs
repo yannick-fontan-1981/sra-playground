@@ -1,0 +1,53 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {asset} from '../../scripts/unified/transmission/transcription-growth.mjs';
+import {read} from '../../scripts/unified/harness.mjs';
+const x=read('docs/unified/evidence/U888b-cases.json.gz').report.combined;
+
+test('a proof selects the query, while an additional supplied claim changes the future',()=>{
+  const {comparison:q,extra,links,inverse}=read(asset);
+  assert.equal(q.same,39);
+  assert.equal(q.totals.reached,195);
+  assert.equal(q.totals.complete,28);
+  assert.equal(q.totals.forms,18);
+  assert.equal(q.admission,3);
+  assert.equal(extra.declarations.length,38);
+  assert.deepEqual(q.added.map(t=>t.label).sort(),['transcription/submit','transformation/recompose']);
+  assert.deepEqual(q.opened.map(v=>v.terms),[['equivalence','transcription']]);
+  assert.equal(q.opened[0].issued,127);
+  assert.equal(q.consulted[0].formed.length,16);
+  assert.equal(q.consulted[1].formed,null);
+  assert.equal(inverse.filter(t=>!t.closed).length,12);
+  assert.deepEqual(links.map(t=>t.contrasts[0].delta),[6,6,0,0,0]);
+  assert(links.every(t=>!t.independent));
+});
+test('all plans are priced, measured and resumed from the current observation',()=>{
+  const {source:s,evidence:v}=x;
+  assert.deepEqual(v.terminals.map(t=>t.at),[17,22,34,55,91,127]);
+  assert.deepEqual(v.learned.map(t=>t.actual.kind),['extent','displacement','release']);
+  assert(v.learned.every(t=>!t.prior&&t.resumed));
+  assert.equal(v.replies.length,15);
+  assert(v.replies.every(t=>t.prior&&!t.resumed));
+  assert.equal(v.changes.length,41);
+  assert.equal(v.projected,75);
+  assert.equal(s.input.first,35);
+  assert.equal(s.input.won,3);
+  assert.equal(s.aim.first,23);
+  assert.equal(s.aim.won,2);
+  assert.equal(s.line.won,3);
+  assert.equal(s.one.won,4);
+  assert.equal(s.forget.n,139);
+  assert.equal(s.forget.acquired.length,11);
+  assert.equal(s.combined.acquired.length,3);
+  assert.deepEqual(s.combined.cuts,[]);
+});
+test('the same score and moves hide errors and additional planning',()=>{
+  const {source:s,recovery}=x;
+  assert.deepEqual(recovery.map(t=>t.at),[82,110,113]);
+  assert(recovery.every(t=>t.reconstructed.expanded>0));
+  assert.equal(s.phase.first,null);
+  assert.equal(s.seats.first,null);
+  assert.equal(s.phase.work,9117);
+  assert.equal(s.seats.work,3998);
+  assert.equal(s.combined.work,3506);
+});
