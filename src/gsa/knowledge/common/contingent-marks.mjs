@@ -67,6 +67,16 @@ export function relief(g,x,need,ctx,ledger,options={}){
   if(paths.some(t=>!t))return;
   const charges=[...new Set(paths.flatMap(t=>t.charges))];
   if(!charges.length||charges.length>state.crates.length)return;
+  // The first optional consumption cannot make this schedule short
+  // while the reserve exceeds the number of distinct unpaid supports.
+  // This is a reason to postpone a ranking term, never a proof of
+  // viability or a reason to suppress the planner's own checks.
+  if(options.deferSpare){
+    const spare=state.crates.length-charges.length;
+    const due=spare<1;
+    ledger.stats.margin={stock:state.crates.length,distinct:charges.length,spare,due};
+    if(!due&&!options.inspectSpare)return;
+  }
   const corridor=new Set(paths.flatMap(t=>t.walk));
   const claims=g.conditions.filter(c=>c.linked.some(t=>corridor.has(t.i)&&!t.reversed)&&
     c.plates.some(p=>!need.sites.includes(p)));
@@ -105,6 +115,25 @@ export function relief(g,x,need,ctx,ledger,options={}){
         if(!options.onlyReservation)price+=distance;
       }
     }
-    return options.observeRelief?base:base+price;
+    return options.observeRelief||options.deferSpare&&!ledger.stats.margin.due?base:base+price;
+  };
+}
+
+// The same baseline is already included by both ranking functions.
+// An infinite distance carries no finite difference. In particular,
+// an unreachable state cannot become preferred because of arithmetic.
+export function retainEstimates(ledger,earlier,extra,options={}){
+  const linked=ledger.stats.concurrence={checks:0,first:0,second:0,both:0,opposed:0};
+  return (z,base)=>{
+    const left=options.reversePrices?extra:earlier,right=options.reversePrices?earlier:extra;
+    const a=left(z,base),b=right(z,base);
+    const old=options.reversePrices?b:a,addition=options.reversePrices?a:b;
+    linked.checks++;
+    linked.first+=Number(old!==base);
+    linked.second+=Number(addition!==base);
+    linked.both+=Number(addition!==base&&old!==base);
+    linked.opposed+=Number((old-base)*(addition-base)<0);
+    if(options.muteEarlier)return addition;
+    return Number.isFinite(base)?old+(addition-base):old;
   };
 }

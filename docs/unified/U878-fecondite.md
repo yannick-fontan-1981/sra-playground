@@ -219,3 +219,5 @@ A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isol�
 [U923b · Prévisions avant projection](U923-prevision.md). Trois demandes construites en C font distinguer protection nécessaire, durée insuffisante et résultat conditionnel. Les choix et leur coût sont scellés avant vérification. Aucun résultat d’intervention encore.
 
 [U922b · Bilan de la réservation](U922-resultats.md). A+B descend de 35 jeux et 248 crédits à 33 et 245. SS10 gagne son sixième niveau. SS05 et SS18 en perdent deux chacun par consommation de budget et éviction d’une évaluation. Les 405 parcours sont vérifiés. U920 conservé comme repère.
+
+[U924a · Régler la dépense et conserver les autres évaluations](U924-protocole.md). Deux hypothèses fournies face aux pertes U922. Le prototype rétablit SS05 et SS18 et conserve le sixième crédit de SS10. Contrôle par rapport à U922 et au repère U920, avec retraits séparés.

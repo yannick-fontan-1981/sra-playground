@@ -2,6 +2,22 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  margin:{
+    need:'spend-attention-when-a-single-use-can-end-service',
+    roles:['uncommitted-resource','obligation','service','next-use'],
+    indices:{clues:['known-demand','single-consumption','residual-capacity'],against:'multiple-losses'},
+    choices:['defer'],
+    prediction:{predict:'an-extra-unit-defers-the-check',rival:'the-next-effect-spends-several-units'},
+    exceptions:['shared-resource-not-reusable','unknown-demand'],parent:'conditional-effect'
+  },
+  concurrence:{
+    need:'preserve-an-independent-reason-to-prefer-a-continuation',
+    roles:['standing-assessment','additional-assessment','common-state'],
+    indices:{clues:['shared-outcome','different-threats'],against:'conflicting-units'},
+    choices:['retain'],
+    prediction:{predict:'the-earlier-distinction-still-matters',rival:'redundant-assessment'},
+    exceptions:['double-counting','unfunded-evaluation'],parent:'conditional-effect'
+  },
   coverage:{
     need:'release-the-traveller-without-losing-access',
     roles:['carrier','service','access','beneficiary'],
