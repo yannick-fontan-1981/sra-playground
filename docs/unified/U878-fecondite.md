@@ -59,3 +59,5 @@ A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isol�
 [U884c · Contrôle de la prémisse avant l’énumération](U884-controle.md). Même lecteur et même cours que U884a, une permutation du test du registre et de la formation des partitions. Répéter les deux séries du gel en remplaçant U884 par U884c dans les noms de sorties. Aucun retrait du premier témoin.
 
 [U884d · DAME, victoire et coût de la composition](U884-resultats.md). K instruit 26/40 et 183/270 en 4 842 gestes, redémarrage identique, +6 sur DAME et 39 parcours inchangés depuis U882. Les deux gestes de DICO sont rétablis. [Fiche N1–N3](distillation/DAME.md), effets guidés STCK vers DAME, L15–L18 et quatorze ruptures. Développement A+B uniquement.
+
+[U885a · Inventer un contraste depuis un désaccord potentiel](U885-protocole.md). Gel C après U883. Le lecteur dispose des prémisses retenues et des capacités du banc. Évaluer ses expériences avant toute demande de transfert, puis réutiliser uniquement les lois conservées en processus neuf. Distinguer information nécessaire et prudence excessive.
