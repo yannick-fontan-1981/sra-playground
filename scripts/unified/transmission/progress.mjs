@@ -28,6 +28,14 @@ export function progress(batch,model='active',base='empty'){
       // A ranking can be evaluated without nominating a command. Keep its
       // counts out of the historic registration and terminal counters.
       const ranking=events.flatMap((e,j)=>e.proof.attempts.flatMap(t=>{
+        if(t.support?.discovery){
+          const a=t.support,all=[a.discovery,...(a.changes??[]).map(t=>t.discovery)];
+          return [{at:start+j+1,consulted:all.some(d=>!d.direct),
+            selected:[...new Set(all.flatMap(d=>d.selected))],
+            applied:a.count>0,preferred:null,mechanism:'substitution',
+            charged:a.count,queries:all.reduce((s,d)=>s+(d.queries?.length??0),0),
+            issued:!!e.proof.command,read:e.review?.reads.find(t=>t.relation==='mobility')?.status??null}];
+        }
         const evaluation=t.assessment??t.services?.resume?.assessment;
         if(evaluation?.discovery){
           const d=evaluation.discovery;
@@ -69,7 +77,7 @@ export function progress(batch,model='active',base='empty'){
         historical:h.k,prior:item(old,i),reference:paired,trained:main,
         attribution:i<=k.won?i>trained.won?'lost':'preserved':i<=trained.won?
           i===k.won+1?'first-addition':'later-enabled':main.status==='unseen'?'unseen':'open',
-        teaching:main.used?'explicit-use':main.ranking?.some(t=>t.preferred||['access','duration'].includes(t.mechanism)&&t.applied)?'search-guidance':
+        teaching:main.used?'explicit-use':main.ranking?.some(t=>t.preferred||['access','duration','substitution'].includes(t.mechanism)&&t.applied)?'search-guidance':
           main.ranking?.length?'search-consultation':main.need?'unrealized':'none'});
     }
   }
