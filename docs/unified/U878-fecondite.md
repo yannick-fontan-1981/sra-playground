@@ -265,3 +265,5 @@ A+B garde ses 40 départs, cinq officiels locaux et 35 créations. C reste isol�
 [U932a · Suivi vivant des 20 chantiers](U932-suivi.md) et [point de départ conservé](GSA-chantiers-paralleles.md). Les cinq dossiers HK totalisent 17/38 niveaux dans U924. DICO reprend en diagnostic. U929, U930 et PC disposent de contrôles distincts. Préparation R138 inchangée.
 
 [U931b · État disponible et diagnostic reconstruit](U931-etat.md). Sur 12 401 décisions, le contrôle distingue six répétitions silencieuses, un droit de réessayer et un déficit conditionnel de 2 218 transitions après la proposition 382 de SS18. Aucune influence mesurée sur les choix. [Matrice actualisée](U931-enquete.csv).
+
+[U929b · Initiative et coût des refus](U929-resultats.md). 35 679 gestes vérifiés sur 200 départs de développement. Trois relais préservent 270 niveaux et 40 fins avec H. Le test du projet garde K sur 18 jeux, 125 niveaux. Aucun nouveau crédit autonome. Le refus systématique épuise le droit de reprise sur SC25. Aucun lancement R138.
