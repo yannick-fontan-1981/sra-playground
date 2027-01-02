@@ -39,3 +39,5 @@ La troisième commande exécute la seule annexe de conception. Sur 512 graphes, 
 Le matériel source de cette photographie correspond à U917a `58f3e0163813f9af7a101b31284c94dda3c98b34` et au gel HT07 `4c58ab4f956d02a8a93cdcd616ce78f1def8b327`. Le lecteur n'a accès à aucune de ces archives. Aucun nouveau jeu, version ou niveau ouvert. Les seuls résultats natifs ici sont les preuves antérieures, dont [U917b](U917-resultats.md) en développement. D, confirmations, pilote, H, U447z et site inchangés.
 
 [U918b · Pénurie, continuation et réception](U918-resultats.md). [Matrice versionnée](evidence/U918b-matrix.json.gz) distincte des 32 hypothèses d'origine. Quatre résidus vérifiés, un contrôle de remplacement et cinq diagnostics inverses sur K. Cinq lignes N2 documentées, effet réflexif encore ouvert.
+
+[U919a · Origine, durée et réservation avant consultation](U919-protocole.md). Gel de la première mise à l’épreuve N2 et N3 en C. Seize exemples de développement vérifiés, quatre familles retenues avant tirage. Aucun changement natif.

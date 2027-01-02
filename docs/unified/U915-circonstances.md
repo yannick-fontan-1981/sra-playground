@@ -46,3 +46,5 @@ Pour chaque nouvel apport, rattacher à sa fiche N1–N3 la source, la version, 
 [U918a · Redistillation PicoKosmos](U918-pico.md) · [Mandat P0–P8](GSA-Pico-redistillation.md) · [Matrice immuable](GSA-Pico-matrice.csv) · [Annexe de l'examinateur](GSA-Pico-controles.mjs). 32 contrats rapprochés du code et du journal HT, 103 modules et 7 746 décisions FA2. N2 et N3 à éprouver dans les deux sens. Une analogie avec K n'établit pas sa provenance.
 
 [U918b · Pénurie, continuation et réception](U918-resultats.md). [Matrice versionnée](evidence/U918b-matrix.json.gz) distincte des 32 hypothèses d'origine. Quatre résidus vérifiés, un contrôle de remplacement et cinq diagnostics inverses sur K. Cinq lignes N2 documentées, effet réflexif encore ouvert.
+
+[U919a · Origine, durée et réservation avant consultation](U919-protocole.md). Gel de la première mise à l’épreuve N2 et N3 en C. Seize exemples de développement vérifiés, quatre familles retenues avant tirage. Aucun changement natif.
