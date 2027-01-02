@@ -339,3 +339,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 [U925d · Prévoir avant de projeter](U925-resultats.md). Sur 160 demandes synthétiques, 92 garanties contre 73 au retrait de l’autorité de classement, 19 gains et zéro perte. Huit recherches simples atteignent également 92 avec davantage de développements. 96 avec une troisième opération conditionnelle. Pas de victoire native revendiquée.
 
 [U925e · Coût à chaud](U925-resultats.md). Douze mesures alternées après préparation. Sur les petits catalogues de C, le coût de la présélection dépasse les économies de projection. 35,47 ms par lot contre 16,71 ms avec les types et huit recherches possibles.
+
+[U926a · Préparation R138 au 2 janvier 2027](U926-R138-2027-01-02.md) · [Mandat](GSA-138-protocole.md) · [Modèle](GSA-138-dossier.md) · [Contrôles factices](GSA-138-controles.mjs). Référence publiée 455/931 niveaux, 62/138 jeux et 16 410 commandes U680y/z. Nouveau bilan non mesuré. Préparation uniquement. D et confirmations fermés. K+ à 249/270 et 35/40 sur A+B, contrôle du relais actuel à faire.

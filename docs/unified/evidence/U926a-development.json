@@ -1,0 +1,1550 @@
+{
+  "scope": "A+B only",
+  "sources": {
+    "U828-integrated": "60fe2924bdb990cdaefaae28bbbe070f270252ec1edea4739565357150d26ebb",
+    "U924b-general": "f928b92c0c3be1142bd90a86778b1ce2b0388e03359acd2137e956140e30b9b2",
+    "U924b-levels": "86dabd52d6849eb9baadfc6a4340fc9b9f098b57eb993a3ed746f2b18fe1beef"
+  },
+  "evidence": {
+    "H": "5ed49b8d5eed6533df53c833e6c0c0db76cdc551",
+    "K": "1eda523f274930783308c10005c3364314ec9058",
+    "F": "b58fe8855f430764abdf0fe0ef30930e803dd9bb"
+  },
+  "student": {
+    "source": "854b6231f5ac48e9c0add97d41b10975164b6caf",
+    "seal": "ee873e2611b2abed14a82ca444829e9c454059986d7c42d25e1f41145cc68253",
+    "lessons": 71,
+    "instruction": "ed11d6096194cfc13771b22b508b6afc51f7456251e635890601653194e6f547",
+    "restart": "same step hashes, fresh process",
+    "spent": {
+      "search": 667175,
+      "walks": 579,
+      "edges": 21758571,
+      "investigations": 427,
+      "probes": 589,
+      "tests": 129781
+    },
+    "branches": 32
+  },
+  "paired": "1fdbc4d069ee82d11920c5f9a621ab4b27fc690af7bc5b354a4b5e20cd720344",
+  "compatibility": {
+    "H": {
+      "A": {
+        "levels": {
+          "from": 80,
+          "to": 80,
+          "gained": 0,
+          "lost": 0,
+          "delta": 0
+        },
+        "games": {
+          "from": 10,
+          "to": 10,
+          "gained": 0,
+          "lost": 0,
+          "delta": 0
+        },
+        "split": {
+          "none": 0,
+          "partial": 0,
+          "complete": 10,
+          "creditsComplete": 80,
+          "creditsPartial": 0
+        },
+        "noLoss": true,
+        "commands": {
+          "before": 4165,
+          "after": 4165
+        },
+        "same": 10,
+        "undo": 0,
+        "reset": 0
+      },
+      "B": {
+        "levels": {
+          "from": 190,
+          "to": 190,
+          "gained": 0,
+          "lost": 0,
+          "delta": 0
+        },
+        "games": {
+          "from": 30,
+          "to": 30,
+          "gained": 0,
+          "lost": 0,
+          "delta": 0
+        },
+        "split": {
+          "none": 0,
+          "partial": 0,
+          "complete": 30,
+          "creditsComplete": 190,
+          "creditsPartial": 0
+        },
+        "noLoss": true,
+        "commands": {
+          "before": 2913,
+          "after": 2913
+        },
+        "same": 30,
+        "undo": 3,
+        "reset": 0
+      },
+      "both": {
+        "levels": {
+          "from": 270,
+          "to": 270,
+          "gained": 0,
+          "lost": 0,
+          "delta": 0
+        },
+        "games": {
+          "from": 40,
+          "to": 40,
+          "gained": 0,
+          "lost": 0,
+          "delta": 0
+        },
+        "split": {
+          "none": 0,
+          "partial": 0,
+          "complete": 40,
+          "creditsComplete": 270,
+          "creditsPartial": 0
+        },
+        "noLoss": true,
+        "commands": {
+          "before": 7078,
+          "after": 7078
+        },
+        "same": 40,
+        "undo": 3,
+        "reset": 0
+      }
+    },
+    "K": {
+      "A": {
+        "levels": {
+          "from": 80,
+          "to": 45,
+          "gained": 0,
+          "lost": 35,
+          "delta": -35
+        },
+        "games": {
+          "from": 10,
+          "to": 5,
+          "gained": 0,
+          "lost": 5,
+          "delta": -5
+        },
+        "split": {
+          "none": 2,
+          "partial": 3,
+          "complete": 5,
+          "creditsComplete": 40,
+          "creditsPartial": 5
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 4165,
+          "after": 2437
+        },
+        "same": 0,
+        "undo": 0,
+        "reset": 0
+      },
+      "B": {
+        "levels": {
+          "from": 190,
+          "to": 64,
+          "gained": 0,
+          "lost": 126,
+          "delta": -126
+        },
+        "games": {
+          "from": 30,
+          "to": 10,
+          "gained": 0,
+          "lost": 20,
+          "delta": -20
+        },
+        "split": {
+          "none": 20,
+          "partial": 0,
+          "complete": 10,
+          "creditsComplete": 64,
+          "creditsPartial": 0
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 2913,
+          "after": 1233
+        },
+        "same": 2,
+        "undo": 0,
+        "reset": 0
+      },
+      "both": {
+        "levels": {
+          "from": 270,
+          "to": 109,
+          "gained": 0,
+          "lost": 161,
+          "delta": -161
+        },
+        "games": {
+          "from": 40,
+          "to": 15,
+          "gained": 0,
+          "lost": 25,
+          "delta": -25
+        },
+        "split": {
+          "none": 22,
+          "partial": 3,
+          "complete": 15,
+          "creditsComplete": 104,
+          "creditsPartial": 5
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 7078,
+          "after": 3670
+        },
+        "same": 2,
+        "undo": 0,
+        "reset": 0
+      }
+    },
+    "F": {
+      "A": {
+        "levels": {
+          "from": 80,
+          "to": 80,
+          "gained": 0,
+          "lost": 0,
+          "delta": 0
+        },
+        "games": {
+          "from": 10,
+          "to": 10,
+          "gained": 0,
+          "lost": 0,
+          "delta": 0
+        },
+        "split": {
+          "none": 0,
+          "partial": 0,
+          "complete": 10,
+          "creditsComplete": 80,
+          "creditsPartial": 0
+        },
+        "noLoss": true,
+        "commands": {
+          "before": 4165,
+          "after": 4221
+        },
+        "same": 4,
+        "undo": 0,
+        "reset": 0
+      },
+      "B": {
+        "levels": {
+          "from": 190,
+          "to": 190,
+          "gained": 0,
+          "lost": 0,
+          "delta": 0
+        },
+        "games": {
+          "from": 30,
+          "to": 30,
+          "gained": 0,
+          "lost": 0,
+          "delta": 0
+        },
+        "split": {
+          "none": 0,
+          "partial": 0,
+          "complete": 30,
+          "creditsComplete": 190,
+          "creditsPartial": 0
+        },
+        "noLoss": true,
+        "commands": {
+          "before": 2913,
+          "after": 2969
+        },
+        "same": 22,
+        "undo": 3,
+        "reset": 0
+      },
+      "both": {
+        "levels": {
+          "from": 270,
+          "to": 270,
+          "gained": 0,
+          "lost": 0,
+          "delta": 0
+        },
+        "games": {
+          "from": 40,
+          "to": 40,
+          "gained": 0,
+          "lost": 0,
+          "delta": 0
+        },
+        "split": {
+          "none": 0,
+          "partial": 0,
+          "complete": 40,
+          "creditsComplete": 270,
+          "creditsPartial": 0
+        },
+        "noLoss": true,
+        "commands": {
+          "before": 7078,
+          "after": 7190
+        },
+        "same": 26,
+        "undo": 3,
+        "reset": 0
+      }
+    },
+    "empty": {
+      "A": {
+        "levels": {
+          "from": 80,
+          "to": 48,
+          "gained": 0,
+          "lost": 32,
+          "delta": -32
+        },
+        "games": {
+          "from": 10,
+          "to": 5,
+          "gained": 0,
+          "lost": 5,
+          "delta": -5
+        },
+        "split": {
+          "none": 1,
+          "partial": 4,
+          "complete": 5,
+          "creditsComplete": 40,
+          "creditsPartial": 8
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 4165,
+          "after": 2645
+        },
+        "same": 0,
+        "undo": 0,
+        "reset": 0
+      },
+      "B": {
+        "levels": {
+          "from": 190,
+          "to": 71,
+          "gained": 0,
+          "lost": 119,
+          "delta": -119
+        },
+        "games": {
+          "from": 30,
+          "to": 10,
+          "gained": 0,
+          "lost": 20,
+          "delta": -20
+        },
+        "split": {
+          "none": 15,
+          "partial": 5,
+          "complete": 10,
+          "creditsComplete": 64,
+          "creditsPartial": 7
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 2913,
+          "after": 1442
+        },
+        "same": 2,
+        "undo": 0,
+        "reset": 0
+      },
+      "both": {
+        "levels": {
+          "from": 270,
+          "to": 119,
+          "gained": 0,
+          "lost": 151,
+          "delta": -151
+        },
+        "games": {
+          "from": 40,
+          "to": 15,
+          "gained": 0,
+          "lost": 25,
+          "delta": -25
+        },
+        "split": {
+          "none": 16,
+          "partial": 9,
+          "complete": 15,
+          "creditsComplete": 104,
+          "creditsPartial": 15
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 7078,
+          "after": 4087
+        },
+        "same": 2,
+        "undo": 0,
+        "reset": 0
+      }
+    },
+    "previous": {
+      "A": {
+        "levels": {
+          "from": 80,
+          "to": 59,
+          "gained": 0,
+          "lost": 21,
+          "delta": -21
+        },
+        "games": {
+          "from": 10,
+          "to": 4,
+          "gained": 0,
+          "lost": 6,
+          "delta": -6
+        },
+        "split": {
+          "none": 0,
+          "partial": 6,
+          "complete": 4,
+          "creditsComplete": 32,
+          "creditsPartial": 27
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 4165,
+          "after": 3229
+        },
+        "same": 0,
+        "undo": 0,
+        "reset": 0
+      },
+      "B": {
+        "levels": {
+          "from": 190,
+          "to": 186,
+          "gained": 0,
+          "lost": 4,
+          "delta": -4
+        },
+        "games": {
+          "from": 30,
+          "to": 29,
+          "gained": 0,
+          "lost": 1,
+          "delta": -1
+        },
+        "split": {
+          "none": 0,
+          "partial": 1,
+          "complete": 29,
+          "creditsComplete": 184,
+          "creditsPartial": 2
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 2913,
+          "after": 2946
+        },
+        "same": 6,
+        "undo": 0,
+        "reset": 0
+      },
+      "both": {
+        "levels": {
+          "from": 270,
+          "to": 245,
+          "gained": 0,
+          "lost": 25,
+          "delta": -25
+        },
+        "games": {
+          "from": 40,
+          "to": 33,
+          "gained": 0,
+          "lost": 7,
+          "delta": -7
+        },
+        "split": {
+          "none": 0,
+          "partial": 7,
+          "complete": 33,
+          "creditsComplete": 216,
+          "creditsPartial": 29
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 7078,
+          "after": 6175
+        },
+        "same": 6,
+        "undo": 0,
+        "reset": 0
+      }
+    },
+    "active": {
+      "A": {
+        "levels": {
+          "from": 80,
+          "to": 63,
+          "gained": 0,
+          "lost": 17,
+          "delta": -17
+        },
+        "games": {
+          "from": 10,
+          "to": 6,
+          "gained": 0,
+          "lost": 4,
+          "delta": -4
+        },
+        "split": {
+          "none": 0,
+          "partial": 4,
+          "complete": 6,
+          "creditsComplete": 48,
+          "creditsPartial": 15
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 4165,
+          "after": 3373
+        },
+        "same": 0,
+        "undo": 0,
+        "reset": 0
+      },
+      "B": {
+        "levels": {
+          "from": 190,
+          "to": 186,
+          "gained": 0,
+          "lost": 4,
+          "delta": -4
+        },
+        "games": {
+          "from": 30,
+          "to": 29,
+          "gained": 0,
+          "lost": 1,
+          "delta": -1
+        },
+        "split": {
+          "none": 0,
+          "partial": 1,
+          "complete": 29,
+          "creditsComplete": 184,
+          "creditsPartial": 2
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 2913,
+          "after": 2946
+        },
+        "same": 6,
+        "undo": 0,
+        "reset": 0
+      },
+      "both": {
+        "levels": {
+          "from": 270,
+          "to": 249,
+          "gained": 0,
+          "lost": 21,
+          "delta": -21
+        },
+        "games": {
+          "from": 40,
+          "to": 35,
+          "gained": 0,
+          "lost": 5,
+          "delta": -5
+        },
+        "split": {
+          "none": 0,
+          "partial": 5,
+          "complete": 35,
+          "creditsComplete": 232,
+          "creditsPartial": 17
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 7078,
+          "after": 6319
+        },
+        "same": 6,
+        "undo": 0,
+        "reset": 0
+      }
+    },
+    "restart": {
+      "A": {
+        "levels": {
+          "from": 80,
+          "to": 63,
+          "gained": 0,
+          "lost": 17,
+          "delta": -17
+        },
+        "games": {
+          "from": 10,
+          "to": 6,
+          "gained": 0,
+          "lost": 4,
+          "delta": -4
+        },
+        "split": {
+          "none": 0,
+          "partial": 4,
+          "complete": 6,
+          "creditsComplete": 48,
+          "creditsPartial": 15
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 4165,
+          "after": 3373
+        },
+        "same": 0,
+        "undo": 0,
+        "reset": 0
+      },
+      "B": {
+        "levels": {
+          "from": 190,
+          "to": 186,
+          "gained": 0,
+          "lost": 4,
+          "delta": -4
+        },
+        "games": {
+          "from": 30,
+          "to": 29,
+          "gained": 0,
+          "lost": 1,
+          "delta": -1
+        },
+        "split": {
+          "none": 0,
+          "partial": 1,
+          "complete": 29,
+          "creditsComplete": 184,
+          "creditsPartial": 2
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 2913,
+          "after": 2946
+        },
+        "same": 6,
+        "undo": 0,
+        "reset": 0
+      },
+      "both": {
+        "levels": {
+          "from": 270,
+          "to": 249,
+          "gained": 0,
+          "lost": 21,
+          "delta": -21
+        },
+        "games": {
+          "from": 40,
+          "to": 35,
+          "gained": 0,
+          "lost": 5,
+          "delta": -5
+        },
+        "split": {
+          "none": 0,
+          "partial": 5,
+          "complete": 35,
+          "creditsComplete": 232,
+          "creditsPartial": 17
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 7078,
+          "after": 6319
+        },
+        "same": 6,
+        "undo": 0,
+        "reset": 0
+      }
+    },
+    "passive": {
+      "A": {
+        "levels": {
+          "from": 80,
+          "to": 40,
+          "gained": 0,
+          "lost": 40,
+          "delta": -40
+        },
+        "games": {
+          "from": 10,
+          "to": 4,
+          "gained": 0,
+          "lost": 6,
+          "delta": -6
+        },
+        "split": {
+          "none": 2,
+          "partial": 4,
+          "complete": 4,
+          "creditsComplete": 32,
+          "creditsPartial": 8
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 4165,
+          "after": 2078
+        },
+        "same": 0,
+        "undo": 0,
+        "reset": 0
+      },
+      "B": {
+        "levels": {
+          "from": 190,
+          "to": 71,
+          "gained": 0,
+          "lost": 119,
+          "delta": -119
+        },
+        "games": {
+          "from": 30,
+          "to": 10,
+          "gained": 0,
+          "lost": 20,
+          "delta": -20
+        },
+        "split": {
+          "none": 15,
+          "partial": 5,
+          "complete": 10,
+          "creditsComplete": 64,
+          "creditsPartial": 7
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 2913,
+          "after": 1418
+        },
+        "same": 2,
+        "undo": 0,
+        "reset": 0
+      },
+      "both": {
+        "levels": {
+          "from": 270,
+          "to": 111,
+          "gained": 0,
+          "lost": 159,
+          "delta": -159
+        },
+        "games": {
+          "from": 40,
+          "to": 14,
+          "gained": 0,
+          "lost": 26,
+          "delta": -26
+        },
+        "split": {
+          "none": 17,
+          "partial": 9,
+          "complete": 14,
+          "creditsComplete": 96,
+          "creditsPartial": 15
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 7078,
+          "after": 3496
+        },
+        "same": 2,
+        "undo": 0,
+        "reset": 0
+      }
+    },
+    "unlinked": {
+      "A": {
+        "levels": {
+          "from": 80,
+          "to": 40,
+          "gained": 0,
+          "lost": 40,
+          "delta": -40
+        },
+        "games": {
+          "from": 10,
+          "to": 4,
+          "gained": 0,
+          "lost": 6,
+          "delta": -6
+        },
+        "split": {
+          "none": 2,
+          "partial": 4,
+          "complete": 4,
+          "creditsComplete": 32,
+          "creditsPartial": 8
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 4165,
+          "after": 2078
+        },
+        "same": 0,
+        "undo": 0,
+        "reset": 0
+      },
+      "B": {
+        "levels": {
+          "from": 190,
+          "to": 71,
+          "gained": 0,
+          "lost": 119,
+          "delta": -119
+        },
+        "games": {
+          "from": 30,
+          "to": 10,
+          "gained": 0,
+          "lost": 20,
+          "delta": -20
+        },
+        "split": {
+          "none": 15,
+          "partial": 5,
+          "complete": 10,
+          "creditsComplete": 64,
+          "creditsPartial": 7
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 2913,
+          "after": 1442
+        },
+        "same": 2,
+        "undo": 0,
+        "reset": 0
+      },
+      "both": {
+        "levels": {
+          "from": 270,
+          "to": 111,
+          "gained": 0,
+          "lost": 159,
+          "delta": -159
+        },
+        "games": {
+          "from": 40,
+          "to": 14,
+          "gained": 0,
+          "lost": 26,
+          "delta": -26
+        },
+        "split": {
+          "none": 17,
+          "partial": 9,
+          "complete": 14,
+          "creditsComplete": 96,
+          "creditsPartial": 15
+        },
+        "noLoss": false,
+        "commands": {
+          "before": 7078,
+          "after": 3520
+        },
+        "same": 2,
+        "undo": 0,
+        "reset": 0
+      }
+    }
+  },
+  "menuSeven": 1,
+  "costs": {
+    "empty": {
+      "prefix": {
+        "base": 0,
+        "alternative": 0,
+        "equal": 4087
+      },
+      "paths": {
+        "reference-both": {
+          "size": 119,
+          "opened": 119,
+          "credits": 119,
+          "steps": 3869
+        },
+        "candidate-both": {
+          "size": 119,
+          "opened": 119,
+          "credits": 119,
+          "steps": 3869
+        },
+        "reference-neither": {
+          "size": 151,
+          "opened": 25,
+          "credits": 0,
+          "steps": 218
+        },
+        "candidate-neither": {
+          "size": 151,
+          "opened": 25,
+          "credits": 0,
+          "steps": 218
+        }
+      },
+      "firstPositive": 0,
+      "downstream": 0,
+      "queries": 4112,
+      "cpu": 133071,
+      "cpuWithBoot": 191171,
+      "peak": 341648,
+      "consideration": {
+        "n": 4112,
+        "sum": 71083.82059999995,
+        "median": 8.14849999999933,
+        "p95": 16.561100000002625,
+        "max": 3155.1886000000004
+      },
+      "spent": {
+        "search": 456684,
+        "walks": 289,
+        "edges": 11220489,
+        "investigations": 208,
+        "probes": 287,
+        "tests": 92340
+      },
+      "branches": 31
+    },
+    "previous": {
+      "prefix": {
+        "base": 191,
+        "alternative": 2279,
+        "equal": 3896
+      },
+      "paths": {
+        "reference-both": {
+          "size": 117,
+          "opened": 117,
+          "credits": 117,
+          "steps": 3763
+        },
+        "candidate-both": {
+          "size": 117,
+          "opened": 117,
+          "credits": 117,
+          "steps": 3759
+        },
+        "reference-added": {
+          "size": 128,
+          "opened": 23,
+          "credits": 0,
+          "steps": 148
+        },
+        "candidate-added": {
+          "size": 128,
+          "opened": 128,
+          "credits": 128,
+          "steps": 2260
+        },
+        "reference-neither": {
+          "size": 23,
+          "opened": 2,
+          "credits": 0,
+          "steps": 70
+        },
+        "candidate-neither": {
+          "size": 23,
+          "opened": 6,
+          "credits": 0,
+          "steps": 95
+        },
+        "reference-lost": {
+          "size": 2,
+          "opened": 2,
+          "credits": 2,
+          "steps": 106
+        },
+        "candidate-lost": {
+          "size": 2,
+          "opened": 1,
+          "credits": 0,
+          "steps": 61
+        }
+      },
+      "firstPositive": 23,
+      "downstream": 105,
+      "queries": 6182,
+      "cpu": 173770,
+      "cpuWithBoot": 241478,
+      "peak": 345556,
+      "consideration": {
+        "n": 6182,
+        "sum": 87769.9439000001,
+        "median": 7.238400000000183,
+        "p95": 16.79320000000007,
+        "max": 2465.8904999999995
+      },
+      "spent": {
+        "search": 662471,
+        "walks": 573,
+        "edges": 21571627,
+        "investigations": 426,
+        "probes": 584,
+        "tests": 129437
+      },
+      "branches": 32
+    },
+    "active": {
+      "prefix": {
+        "base": 146,
+        "alternative": 2378,
+        "equal": 3941
+      },
+      "paths": {
+        "reference-both": {
+          "size": 119,
+          "opened": 119,
+          "credits": 119,
+          "steps": 3869
+        },
+        "candidate-both": {
+          "size": 119,
+          "opened": 119,
+          "credits": 119,
+          "steps": 3865
+        },
+        "reference-added": {
+          "size": 130,
+          "opened": 23,
+          "credits": 0,
+          "steps": 148
+        },
+        "candidate-added": {
+          "size": 130,
+          "opened": 130,
+          "credits": 130,
+          "steps": 2364
+        },
+        "reference-neither": {
+          "size": 21,
+          "opened": 2,
+          "credits": 0,
+          "steps": 70
+        },
+        "candidate-neither": {
+          "size": 21,
+          "opened": 5,
+          "credits": 0,
+          "steps": 90
+        }
+      },
+      "firstPositive": 23,
+      "downstream": 107,
+      "queries": 6324,
+      "cpu": 188549,
+      "cpuWithBoot": 256765,
+      "peak": 342524,
+      "consideration": {
+        "n": 6324,
+        "sum": 95415.2179000001,
+        "median": 7.645399999999427,
+        "p95": 17.300599999998667,
+        "max": 3125.225400000001
+      },
+      "spent": {
+        "search": 667175,
+        "walks": 579,
+        "edges": 21758571,
+        "investigations": 427,
+        "probes": 589,
+        "tests": 129781
+      },
+      "branches": 32
+    },
+    "restart": {
+      "prefix": {
+        "base": 146,
+        "alternative": 2378,
+        "equal": 3941
+      },
+      "paths": {
+        "reference-both": {
+          "size": 119,
+          "opened": 119,
+          "credits": 119,
+          "steps": 3869
+        },
+        "candidate-both": {
+          "size": 119,
+          "opened": 119,
+          "credits": 119,
+          "steps": 3865
+        },
+        "reference-added": {
+          "size": 130,
+          "opened": 23,
+          "credits": 0,
+          "steps": 148
+        },
+        "candidate-added": {
+          "size": 130,
+          "opened": 130,
+          "credits": 130,
+          "steps": 2364
+        },
+        "reference-neither": {
+          "size": 21,
+          "opened": 2,
+          "credits": 0,
+          "steps": 70
+        },
+        "candidate-neither": {
+          "size": 21,
+          "opened": 5,
+          "credits": 0,
+          "steps": 90
+        }
+      },
+      "firstPositive": 23,
+      "downstream": 107,
+      "queries": 6324,
+      "cpu": 180067,
+      "cpuWithBoot": 247765,
+      "peak": 345448,
+      "consideration": {
+        "n": 6324,
+        "sum": 92033.54819999989,
+        "median": 7.356800000000021,
+        "p95": 16.6242000000002,
+        "max": 3356.954899999997
+      },
+      "spent": {
+        "search": 667175,
+        "walks": 579,
+        "edges": 21758571,
+        "investigations": 427,
+        "probes": 589,
+        "tests": 129781
+      },
+      "branches": 32
+    },
+    "passive": {
+      "prefix": {
+        "base": 593,
+        "alternative": 2,
+        "equal": 3494
+      },
+      "paths": {
+        "reference-both": {
+          "size": 111,
+          "opened": 111,
+          "credits": 111,
+          "steps": 3302
+        },
+        "candidate-both": {
+          "size": 111,
+          "opened": 111,
+          "credits": 111,
+          "steps": 3302
+        },
+        "reference-neither": {
+          "size": 151,
+          "opened": 25,
+          "credits": 0,
+          "steps": 218
+        },
+        "candidate-neither": {
+          "size": 151,
+          "opened": 25,
+          "credits": 0,
+          "steps": 194
+        },
+        "reference-lost": {
+          "size": 8,
+          "opened": 8,
+          "credits": 8,
+          "steps": 567
+        },
+        "candidate-lost": {
+          "size": 8,
+          "opened": 1,
+          "credits": 0,
+          "steps": 0
+        }
+      },
+      "firstPositive": 0,
+      "downstream": 0,
+      "queries": 3522,
+      "cpu": 113302,
+      "cpuWithBoot": 168607,
+      "peak": 343968,
+      "consideration": {
+        "n": 3522,
+        "sum": 59546.35510000011,
+        "median": 7.81939999999986,
+        "p95": 17.644200000000183,
+        "max": 3010.6806000000006
+      },
+      "spent": {
+        "search": 383028,
+        "walks": 289,
+        "edges": 10791817,
+        "investigations": 198,
+        "probes": 260,
+        "tests": 90512
+      },
+      "branches": 32
+    },
+    "unlinked": {
+      "prefix": {
+        "base": 569,
+        "alternative": 2,
+        "equal": 3518
+      },
+      "paths": {
+        "reference-both": {
+          "size": 111,
+          "opened": 111,
+          "credits": 111,
+          "steps": 3302
+        },
+        "candidate-both": {
+          "size": 111,
+          "opened": 111,
+          "credits": 111,
+          "steps": 3302
+        },
+        "reference-neither": {
+          "size": 151,
+          "opened": 25,
+          "credits": 0,
+          "steps": 218
+        },
+        "candidate-neither": {
+          "size": 151,
+          "opened": 25,
+          "credits": 0,
+          "steps": 218
+        },
+        "reference-lost": {
+          "size": 8,
+          "opened": 8,
+          "credits": 8,
+          "steps": 567
+        },
+        "candidate-lost": {
+          "size": 8,
+          "opened": 1,
+          "credits": 0,
+          "steps": 0
+        }
+      },
+      "firstPositive": 0,
+      "downstream": 0,
+      "queries": 3546,
+      "cpu": 113309,
+      "cpuWithBoot": 169498,
+      "peak": 342416,
+      "consideration": {
+        "n": 3546,
+        "sum": 58516.60519999998,
+        "median": 7.646499999998923,
+        "p95": 16.38839999999982,
+        "max": 2916.8893000000003
+      },
+      "spent": {
+        "search": 380845,
+        "walks": 265,
+        "edges": 10604769,
+        "investigations": 198,
+        "probes": 267,
+        "tests": 90166
+      },
+      "branches": 32
+    }
+  },
+  "history": {
+    "H": {
+      "games": 40,
+      "complete": 40,
+      "first": 40,
+      "inactive": 0,
+      "levels": 270,
+      "won": 270,
+      "steps": 7078,
+      "undo": 3,
+      "reset": 0,
+      "cpuMs": 915191,
+      "jobCpuMs": null,
+      "cycleMs": 669164,
+      "jobMs": null,
+      "fromK": null,
+      "fromH": null,
+      "stepsK": null,
+      "stepsH": null,
+      "maxKiB": null
+    },
+    "K": {
+      "games": 40,
+      "complete": 15,
+      "first": 18,
+      "inactive": 20,
+      "levels": 270,
+      "won": 109,
+      "steps": 3670,
+      "undo": 0,
+      "reset": 0,
+      "cpuMs": 58296,
+      "jobCpuMs": 135248,
+      "cycleMs": 51495.012,
+      "jobMs": 119740.105,
+      "fromK": null,
+      "fromH": null,
+      "stepsK": null,
+      "stepsH": null,
+      "maxKiB": 1002448
+    },
+    "F": {
+      "games": 40,
+      "complete": 40,
+      "first": 40,
+      "inactive": 0,
+      "levels": 270,
+      "won": 270,
+      "steps": 7190,
+      "undo": 3,
+      "reset": 0,
+      "cpuMs": null,
+      "jobCpuMs": 279992,
+      "cycleMs": 559924.491,
+      "jobMs": 672529.901,
+      "fromK": 104,
+      "fromH": 166,
+      "stepsK": 3392,
+      "stepsH": 3798,
+      "maxKiB": 2436152
+    }
+  },
+  "againstPrior": {
+    "A": {
+      "levels": {
+        "from": 59,
+        "to": 63,
+        "gained": 4,
+        "lost": 0,
+        "delta": 4
+      },
+      "games": {
+        "from": 4,
+        "to": 6,
+        "gained": 2,
+        "lost": 0,
+        "delta": 2
+      },
+      "split": {
+        "none": 0,
+        "partial": 4,
+        "complete": 6,
+        "creditsComplete": 48,
+        "creditsPartial": 15
+      },
+      "noLoss": true,
+      "commands": {
+        "before": 3229,
+        "after": 3373
+      },
+      "same": 8,
+      "undo": 0,
+      "reset": 0
+    },
+    "B": {
+      "levels": {
+        "from": 186,
+        "to": 186,
+        "gained": 0,
+        "lost": 0,
+        "delta": 0
+      },
+      "games": {
+        "from": 29,
+        "to": 29,
+        "gained": 0,
+        "lost": 0,
+        "delta": 0
+      },
+      "split": {
+        "none": 0,
+        "partial": 1,
+        "complete": 29,
+        "creditsComplete": 184,
+        "creditsPartial": 2
+      },
+      "noLoss": true,
+      "commands": {
+        "before": 2946,
+        "after": 2946
+      },
+      "same": 30,
+      "undo": 0,
+      "reset": 0
+    },
+    "both": {
+      "levels": {
+        "from": 245,
+        "to": 249,
+        "gained": 4,
+        "lost": 0,
+        "delta": 4
+      },
+      "games": {
+        "from": 33,
+        "to": 35,
+        "gained": 2,
+        "lost": 0,
+        "delta": 2
+      },
+      "split": {
+        "none": 0,
+        "partial": 5,
+        "complete": 35,
+        "creditsComplete": 232,
+        "creditsPartial": 17
+      },
+      "noLoss": true,
+      "commands": {
+        "before": 6175,
+        "after": 6319
+      },
+      "same": 38,
+      "undo": 0,
+      "reset": 0
+    }
+  },
+  "againstEmpty": {
+    "A": {
+      "levels": {
+        "from": 48,
+        "to": 63,
+        "gained": 15,
+        "lost": 0,
+        "delta": 15
+      },
+      "games": {
+        "from": 5,
+        "to": 6,
+        "gained": 1,
+        "lost": 0,
+        "delta": 1
+      },
+      "split": {
+        "none": 0,
+        "partial": 4,
+        "complete": 6,
+        "creditsComplete": 48,
+        "creditsPartial": 15
+      },
+      "noLoss": true,
+      "commands": {
+        "before": 2645,
+        "after": 3373
+      },
+      "same": 7,
+      "undo": 0,
+      "reset": 0
+    },
+    "B": {
+      "levels": {
+        "from": 71,
+        "to": 186,
+        "gained": 115,
+        "lost": 0,
+        "delta": 115
+      },
+      "games": {
+        "from": 10,
+        "to": 29,
+        "gained": 19,
+        "lost": 0,
+        "delta": 19
+      },
+      "split": {
+        "none": 0,
+        "partial": 1,
+        "complete": 29,
+        "creditsComplete": 184,
+        "creditsPartial": 2
+      },
+      "noLoss": true,
+      "commands": {
+        "before": 1442,
+        "after": 2946
+      },
+      "same": 10,
+      "undo": 0,
+      "reset": 0
+    },
+    "both": {
+      "levels": {
+        "from": 119,
+        "to": 249,
+        "gained": 130,
+        "lost": 0,
+        "delta": 130
+      },
+      "games": {
+        "from": 15,
+        "to": 35,
+        "gained": 20,
+        "lost": 0,
+        "delta": 20
+      },
+      "split": {
+        "none": 0,
+        "partial": 5,
+        "complete": 35,
+        "creditsComplete": 232,
+        "creditsPartial": 17
+      },
+      "noLoss": true,
+      "commands": {
+        "before": 4087,
+        "after": 6319
+      },
+      "same": 17,
+      "undo": 0,
+      "reset": 0
+    }
+  },
+  "relay": {
+    "student": 104,
+    "history": 166
+  },
+  "qualification": "unassessed",
+  "activation": false
+}
