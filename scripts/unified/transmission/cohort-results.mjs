@@ -64,7 +64,7 @@ export function checkCohorts(r){
   return {starts,receipts,rejections,transports};
 }
 
-function targeted({groups,report}){
+export function targeted({groups,report}){
   const row=k=>by(groups,k,'DAME');
   const base=row('combined');
   const check=checkCohorts(base);

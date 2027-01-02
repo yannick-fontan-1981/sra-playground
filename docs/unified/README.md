@@ -22006,3 +22006,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U884b · Première mesure de DAME](U884-controle.md). K instruit 26/40 et 183/270 sur les seuls départs A+B. DAME 6/6 en 59 gestes. Pas de niveau perdu. Sur DICO, la géométrie coûte deux gestes d’exploration. Conserver ce contre-exemple avant la nouvelle comparaison.
 
 [U884c · Contrôle de la prémisse avant l’énumération](U884-controle.md). Même lecteur et même cours que U884a, une permutation du test du registre et de la formation des partitions. Répéter les deux séries du gel en remplaçant U884 par U884c dans les noms de sorties. Aucun retrait du premier témoin.
+
+[U884d · DAME, victoire et coût de la composition](U884-resultats.md). K instruit 26/40 et 183/270 en 4 842 gestes, redémarrage identique, +6 sur DAME et 39 parcours inchangés depuis U882. Les deux gestes de DICO sont rétablis. [Fiche N1–N3](distillation/DAME.md), effets guidés STCK vers DAME, L15–L18 et quatorze ruptures. Développement A+B uniquement.
