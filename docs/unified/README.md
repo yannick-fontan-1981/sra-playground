@@ -22232,3 +22232,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U932b · Revue des vingt mandats et des cinq ruptures](U932-suivi.md). DICO conserve deux niveaux. Prochain diagnostic HK sur la mobilité avec PC6 et PC7. Deux essais séparés U934 en C et U935 sur les 40 départs. Aucune campagne sur 138.
 
 [U934b · Un porteur occupé et le prix du détour](U934-resultats.md). 560 épisodes en C, 9 649 gestes. 32/48 contre 31, quatre raccourcis distincts, interaction nulle. Six contradictions non révisées, aucun gain sur les huit absorptions. Aucune nouvelle réussite native.
+
+[U935b · Dossier de préparation R138, deuxième remise](U935-R138-2027-01-02.md). Les 7 188 gestes de F, les refus et reçus sont identiques, 270 niveaux et 40 jeux. K seul reste à 249 et 35. La borne proposée est tenue en développement. Preuve hors conception, compatibilité et coût à qualifier. Aucun lancement.

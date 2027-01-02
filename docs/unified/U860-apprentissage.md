@@ -343,3 +343,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 [U935a · Stabilité de F sur A+B](U935-protocole.md). Reproduire le relais proof avec 40 départs depuis zéro. La proposition de coût reste à instruire. Le panel et les confirmations restent fermés.
 
 [U934b · Un porteur occupé et le prix du détour](U934-resultats.md). 560 épisodes en C, 9 649 gestes. 32/48 contre 31, quatre raccourcis distincts, interaction nulle. Six contradictions non révisées, aucun gain sur les huit absorptions. Aucune nouvelle réussite native.
+
+[U935b · Dossier de préparation R138, deuxième remise](U935-R138-2027-01-02.md). Les 7 188 gestes de F, les refus et reçus sont identiques, 270 niveaux et 40 jeux. K seul reste à 249 et 35. La borne proposée est tenue en développement. Preuve hors conception, compatibilité et coût à qualifier. Aucun lancement.
