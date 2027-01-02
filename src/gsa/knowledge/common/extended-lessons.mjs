@@ -2,6 +2,20 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  progression:{
+    need:'infer-unfinished-regularity',roles:['examples','common-part','increment','success'],
+    indices:{clues:['repeated-groups','comparable-extents'],against:'no-shared-difference'},
+    choices:['extend'],
+    prediction:{predict:'release-on-strict-extension',rival:'pattern-already-sufficient'},
+    exceptions:['unresponsive-example','changed-completion'],parent:'completeness'
+  },
+  support:{
+    need:'infer-available-successors',roles:['place','support','occupied','exposed'],
+    indices:{clues:['ordered-support','no-holes'],against:'inconsistent-orientation'},
+    choices:['prefix'],
+    prediction:{predict:'next-place-exposed',rival:'unrestricted-placement'},
+    exceptions:['missing-support','interrupted-series'],parent:'conditional-effect'
+  },
   inventory:{
     need:'infer-the-required-population',roles:['collection','register','specification'],
     indices:{clues:['two-representations','separate-readout'],against:'unmatched-multiplicity'},

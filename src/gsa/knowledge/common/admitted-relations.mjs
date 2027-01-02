@@ -103,7 +103,15 @@ const reconcile=compileQuestion([
   ['recover-frame','equivalence','translated-subsets'],
   ['change-disagreement','population-evidence','transfer-by-contact','recover-frame']
 ]);
-const flags=['physicalAxes','blindToSignals','unboundedReach','commonReach','noLinkedExit','fixedAttribute',
+import * as patterns from './projected-sequences.mjs';
+const extend=compileQuestion([
+  ['consider-extension','repeated-groups','progression','parallel-examples'],
+  ['consider-extension','repeated-groups','progression','confirmed-before'],
+  ['possible-address','support','exposed-in-order'],
+  ['change-disagreement','consider-extension','possible-address','comparable-extents']
+]);
+const flags=['literalMotif','loosePlacement','forgetConvention','laterExample','singleParticipant',
+  'ignoreBlock','reverseEqual','oneRound','local','physicalAxes','blindToSignals','unboundedReach','commonReach','noLinkedExit','fixedAttribute',
   'reverseTraversal','noFocusPreference','firstPath','ignoreOpportunities','ignoreCoverage','oneContact','singleExposure','noSignLearning','forgetSign','noSilentSign','noRolePrior','ignoreWitnesses','ignoreHazards','onceOnlySequence','reverseSequence',
   'invertDirections','reverseKeys','firstSequence','withholdCategory','measureRank','firstInformative','lowestInformative','compareClassification','lateAbstention','lateLiteral','lateNeighbor','measureMultiplicity','unitContributions','rejectMultiple',
   'toggleOnly','cumulativeOnly','eachOccurrence','onceOnly','poolFields','firstField','lastField','mergedFields','privateScope','invertOffers','individualOffers','fixedCourse','instantSupply','indifferent','fixedFacets','oneLaw','initialAutonomy','overlapFirst','rigidLexicon','noLexicon','noWordRevision','independentWords','noProtection','separateWords','reverseWords','immediateWord','dropFirstAxis','dropSecondAxis','reverseExtent','onlyPoint','noDiscrimination','fixedExtent','priorOnly','nextOnly','withdrawPair','scopeOnly','noPairedProbe','noHorizon','firstPossible','fixedLocation','latestOnly','withoutPlace','withoutQuantity','withholdRanking','withholdContrast','noContrast','noJointTests','noInclusion','noSpare','noUnion','noRoleCheck','noRelevance','noReopen',
@@ -111,7 +119,7 @@ const flags=['physicalAxes','blindToSignals','unboundedReach','commonReach','noL
   'enumerate','systematic','disable','late','unreserved','ignoreStock','freshInvestigation','noMovement',
   'noRefocus','looseRefocus','observeRefocus','noRevision','noAffinity','invertMotion','unitary','speculative','noFactoring','noCross','noOrder','ignoreOrbit',
   'noTime','uniformTime','noSettlement','nearest','noOcclusion','tickOnRefusal','keepTransient','noFutureReserve','noVariation','noResourceGuide','noCarry','noPriorRole','noPriorDisplacement','noPriorOrder','localOnly','noClock','routeSupply','noFinishBudget','solidEdge','noRangeRepair','separateGeometry','cancelOnDiscovery','eraseView','noSchema','ignoreNewArea'];
-const domain={cohorts,serial,supply,streams,networks,allocations,surfaces,categories,relays,incidence,carried,facets,meeting,aperture};
+const domain={patterns,cohorts,serial,supply,streams,networks,allocations,surfaces,categories,relays,incidence,carried,facets,meeting,aperture};
 export function admission({lessons,controls}){
   if(!controls||Object.keys(controls).some(t=>!flags.includes(t)||controls[t]!==true))
     throw Error('Invalid study controls');
@@ -123,8 +131,10 @@ export function admission({lessons,controls}){
   const experience=allows('visibility','accumulate')&&!options.noCarry?intraRun():null;
   const matrix=known.includes('coupling')&&!options.noLearnedRows?relays.prepareInheritance():null;
   const dictionary=known.includes('succession')&&!options.noLexicon?streams.createLexicon():null;
+  const inherited=known.includes('progression')&&!options.forgetConvention?patterns.convention():null;
   const signs=known.includes('reciprocity')&&!options.noSignLearning?createBindings():null;
   function reset(revoked){
+    inherited?.boundary(revoked);
     signs?.boundary(revoked);
     dictionary?.boundary(revoked);
     matrix?.boundary(revoked);
@@ -175,6 +185,8 @@ export function admission({lessons,controls}){
         current=serial.perceive(scene,menu,g,signs,options);
       if(!current&&(known.includes('inventory')||known.includes('passage')))
         current=cohorts.perceive(scene,menu,g,options);
+      if(!current&&(known.includes('progression')||known.includes('support')))
+        current=patterns.perceive(scene,menu,g,inherited,options);
       if(!current)return {sense:g.stats,stop:'no-grounded-comparison'};
       available.set('registration',current);
       return {sense:g.stats,features:current.features};
@@ -207,7 +219,7 @@ export function admission({lessons,controls}){
     }
     if(!available.has('registration')){current=undefined;return}
     delete current.projection;
-    if(current.mode==='cohorts'||current.mode==='serial'||current.mode==='supply'||current.mode==='streams'||current.mode==='networks'||current.mode==='allocations'||current.mode==='surfaces')return domain[current.mode].reanchor(current,scene,menu,cost);
+    if(current.mode==='patterns'||current.mode==='cohorts'||current.mode==='serial'||current.mode==='supply'||current.mode==='streams'||current.mode==='networks'||current.mode==='allocations'||current.mode==='surfaces')return domain[current.mode].reanchor(current,scene,menu,cost);
     const stable=meeting.occupancy(current,h,cost,options,allows);
     const shared=share(current,h,cost);
     return {continuing:true,...stable&&{stable},...shared&&{shared}};
@@ -225,7 +237,7 @@ export function admission({lessons,controls}){
     const subject=r.ref;
     const facts=[...x.features,...known];
     const request={relation:'change-disagreement',subject,known:facts,remaining};
-    const consult=x.mode==='cohorts'?reconcile:x.mode==='serial'?reciprocate:x.mode==='supply'?replenish:x.mode==='streams'?covering:x.mode==='networks'?conform:x.mode==='allocations'?accountForReport:x.mode==='categories'||x.mode==='surfaces'?inferLabel:x.mode==='relays'?propagate:x.mode==='aperture'?recovery:x.mode==='meeting'?synchronization:x.mode==='carried'?passage:x.mode==='facets'?decomposition:answer;
+    const consult=x.mode==='patterns'?extend:x.mode==='cohorts'?reconcile:x.mode==='serial'?reciprocate:x.mode==='supply'?replenish:x.mode==='streams'?covering:x.mode==='networks'?conform:x.mode==='allocations'?accountForReport:x.mode==='categories'||x.mode==='surfaces'?inferLabel:x.mode==='relays'?propagate:x.mode==='aperture'?recovery:x.mode==='meeting'?synchronization:x.mode==='carried'?passage:x.mode==='facets'?decomposition:answer;
     const proof=consult(request,cost,{join:!options.first,equipped:options.direct,reverse:options.reverse,flat:options.flat},4);
     record.consultation={request,proof};
     if(!proof.permission){record.stop='no-connected-means';return}
@@ -263,7 +275,7 @@ export function admission({lessons,controls}){
     return !options.noSharedTest&&!options.noOther&&x?.mode==='relays'&&
       x.other&&!!state.available.get('response')?.law?.matrix;
   }
-  return {reset,observe,prepare,contribute,pending,offeredTest,settle:(x,c)=>x.mode==='cohorts'?undefined:x.mode==='serial'?signs?.settle(x,c):x.mode==='supply'?undefined:x.mode==='streams'?dictionary?.settle(x,c):x.mode==='networks'||x.mode==='allocations'||x.mode==='categories'?undefined:x.mode==='relays'?matrix?.settle(x,c):experience?.settle(x,c),late:!!options.late,unreserved:!!options.unreserved,
+  return {reset,observe,prepare,contribute,pending,offeredTest,settle:(x,c)=>x.mode==='patterns'?inherited?.settle(x,c):x.mode==='cohorts'?undefined:x.mode==='serial'?signs?.settle(x,c):x.mode==='supply'?undefined:x.mode==='streams'?dictionary?.settle(x,c):x.mode==='networks'||x.mode==='allocations'||x.mode==='categories'?undefined:x.mode==='relays'?matrix?.settle(x,c):experience?.settle(x,c),late:!!options.late,unreserved:!!options.unreserved,
     reconsider:(...args)=>reconsider(...args,options),
     project:(x,...args)=>domain[x.mode].anticipate(x,...args),
     check:(x,before,after,t,cost)=>domain[x.mode].reflect(x,before,after,t,cost,options)

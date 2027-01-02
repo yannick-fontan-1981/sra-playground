@@ -36,7 +36,8 @@ const extra=['lesson-contract','admitted-relations','relative-fields','signed-co
   'ordered-bands','shared-prefixes','sequence-coordination',
   'conditional-coverage','nested-offers','conditional-supply',
   'affine-frames','inscribed-controls','serial-fields','reciprocal-steps','repeated-protocols','conditional-signs','serial-exchange',
-  'contact-transitions','translated-grounds','external-registers','cohort-surfaces','oriented-interactions','diminishing-plans','cohort-exchange'];
+  'contact-transitions','translated-grounds','external-registers','cohort-surfaces','oriented-interactions','diminishing-plans','cohort-exchange',
+  'interrupted-dividers','supported-patterns','competing-completions','projected-sequences'];
 export async function sources(extended=false){
   const {receipt}=await detached('term-inquiry');
   const graph=hash(JSON.stringify(receipt));

@@ -165,3 +165,5 @@ La relecture de l’inventaire se fait avec `node --max-old-space-size=5280 scri
 [U885a · Inventer un contraste depuis un désaccord potentiel](U885-protocole.md). Gel C après U883. Le lecteur dispose des prémisses retenues et des capacités du banc. Évaluer ses expériences avant toute demande de transfert, puis réutiliser uniquement les lois conservées en processus neuf. Distinguer information nécessaire et prudence excessive.
 
 [U885b · Inventer un relais qui sépare les prévisions](U885-resultats.md). C isolé, 10 essais choisis avant les cibles. En processus neuf les six désaccords anciens sont levés, 325/348 puis 36/36 extensions. Sur 42 changements, 27 exigent une information et 15 révèlent une abstention excessive. Aucun transfert natif revendiqué.
+
+[U886a · Extraire une progression sur des supports ordonnés](U886-protocole.md). Après DAME, examen de CONN. Séparer la reconnaissance d'un motif, son prolongement, le rôle des réponses et le signal transmis à l'arbitrage. Deux hypothèses enseignées, 40 départs appariés prévus, aucune promotion.
