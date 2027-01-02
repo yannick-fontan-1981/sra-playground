@@ -33,11 +33,11 @@ Aucun changement de H, U447z, pilote par défaut, site, droits ou budget. Aucun 
 
 ## Reproduire
 
-Node 24, révision du gel, sorties neuves. L’installation de la salle réessaie une publication atomique en cas de verrou transitoire du système de fichiers, avec contrôle des mêmes empreintes avant et après.
+Node 24, gel `d94e66d13` pour les 40 départs, U891a2 pour les conditions ciblées. Le lanceur a rejeté cinq noms d’expérience contenant une majuscule avant tout départ ciblé. Seule la casse de ces noms extérieurs à la salle change. Contrôler l’identité des deux salles et des cours. Utiliser des sorties neuves. L’installation de la salle réessaie une publication atomique en cas de verrou transitoire du système de fichiers, avec contrôle des mêmes empreintes avant et après.
 
 ```sh
 node scripts/unified/transmission/address-teaching.mjs
 node --test --test-concurrency=1 tests/unified/serial-exchange.test.mjs tests/unified/cohort-exchange.test.mjs tests/unified/composed-services.test.mjs tests/unified/projected-sequences.test.mjs tests/unified/invent-observations.test.mjs tests/unified/translated-actions.test.mjs tests/unified/transport-obligations.test.mjs tests/unified/scope-experiments.test.mjs
 node scripts/unified/transmission/addresses.mjs ../u-lab/U891-paired empty,active,passive,unlinked,restart 4
-node scripts/unified/transmission/addresses.mjs ../u-lab/U891-contrast previous,neither,address,control,basic,combined,plain,flat,noWindow,fixed,blind,relative,directPoint,inverse,invertedPoint,parent,suppressed,reverse,shift,short,advance,noCollective,noMeasure,late 3
+node scripts/unified/transmission/addresses.mjs ../u-lab/U891-contrast previous,neither,address,control,basic,combined,plain,flat,nowindow,fixed,blind,relative,directpoint,inverse,invertedpoint,parent,suppressed,reverse,shift,short,advance,nocollective,nomeasure,late 3
 ```
