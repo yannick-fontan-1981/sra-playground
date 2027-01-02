@@ -347,3 +347,5 @@ Les deux textes sont scellés. Le [repère U858b](U858-resultats.md) mesure l’
 [U935b · Dossier de préparation R138, deuxième remise](U935-R138-2027-01-02.md). Les 7 188 gestes de F, les refus et reçus sont identiques, 270 niveaux et 40 jeux. K seul reste à 249 et 35. La borne proposée est tenue en développement. Preuve hors conception, compatibilité et coût à qualifier. Aucun lancement.
 
 [U936a · Continuité dans le même processus](U936-protocole.md). Observer ce qui diffère avant le geste, au crédit et au changement de niveau sur les sept départs de U928. Aucune influence sur le choix permise. Comparer tous les reçus à H.
+
+[U937a · Conserver une suite d’opérations sans reprendre ses prédictions](U937-protocole.md). SS06, SS08, SS09 et SS10 sur 36 départs de développement. Reprojeter la suite du plan dans le nouvel état avant toute nouvelle recherche. Essai sans autorité, retrait, calcul direct et nouvelle instance.

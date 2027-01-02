@@ -36,7 +36,10 @@ export async function workshop({include,flags,changes}){
   }
   for(const p of changed){
     const src=files.get(p);checkSource(p,src);
-    assert(!/\b(?:[A-Z]{2}[0-9]{2}|[A-Z]{4})\b/.test(src.replace(/^\s*\/\/.*$/gm,'')),p);
+    // A pre-existing call to the built-in serializer is not a game
+    // identifier. Keep rejecting quoted labels and all other four-letter tokens.
+    const body=src.replace(/^\s*\/\/.*$/gm,'').replace(/\bJSON(?=\.(?:parse|stringify)\()/g,'');
+    assert(!/\b(?:[A-Z]{2}[0-9]{2}|[A-Z]{4})\b/.test(body),p);
     for(const m of src.matchAll(/\b(?:import|export)(?!\s+type\b)[^;]*?\bfrom\s*['"]([^'"]+)['"]/g)){
       assert(m[1].startsWith('.'));
       const dep=relative('.',resolve(dirname(p),m[1])).split(sep).join('/');
