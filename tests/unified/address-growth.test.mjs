@@ -1,0 +1,53 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {asset} from '../../scripts/unified/transmission/address-growth.mjs';
+import {read} from '../../scripts/unified/harness.mjs';
+const dir='docs/unified/evidence/U891b-';
+const result=read(dir+'cases.json.gz').report.combined;
+
+test('the three claims alter one trajectory. Later levels are unexposed',()=>{
+  const {comparison:q,extra,links,inverse}=read(asset);
+  assert.equal(q.same,39);
+  assert.equal(q.totals.reached,206);
+  assert.equal(q.totals.complete,29);
+  assert.equal(q.totals.forms,18);
+  assert.equal(q.admission,-1);
+  assert.equal(extra.declarations.length,43);
+  assert.deepEqual(q.added.map(t=>t.label).sort(),['addressing/nested','neighborhood/surround','receptionWindow/witnesses']);
+  assert.deepEqual(q.opened.map(v=>v.terms),[['receptionWindow']]);
+  assert.equal(inverse.find(t=>t.code==='DICO').at,3);
+  assert.deepEqual(links.map(t=>t.contrasts[0].delta),[2,1,0,1,0,0,0]);
+  assert.equal(links[2].contrasts[0].first.at,17);
+  assert(links.slice(4).every(t=>t.contrasts[0].same));
+});
+test('the missing witness changes the partner. A correct address is not a proof of identity',()=>{
+  const a=read(asset).comparison.consulted;
+  const t=Object.fromEntries(a.map(q=>[q.arm,q.rows]));
+  assert.deepEqual(t.combined.map(v=>v.selected),t.reverse.map(v=>v.selected));
+  assert.deepEqual(t.combined[0].selected,['mark','spread','measure']);
+  assert.deepEqual(t.combined[1].selected,['border','select','measure']);
+  assert.equal(t.combined[15].outcome,'unconfirmed-contour');
+  assert.deepEqual(t.combined[16].selected,['mark','restrict','measure']);
+  assert(!t.fixed.some(v=>v.queried));
+  assert(t.suppressed.some(v=>v.computed?.length&&!v.selected.length&&!v.issued));
+  assert.equal(result.source.fixed.first,null);
+  assert.equal(result.source.directpoint.won,2);
+  assert.equal(result.source.invertedpoint.won,3);
+  assert.equal(result.source.inverse.won,0);
+  assert.equal(result.source.blind.won,0);
+  assert.deepEqual(result.source.combined.levels,[5,4,12]);
+  assert.equal(result.source.combined.probes,21);
+});
+test('independent replay separates loss of measurement, pixel effects and credits',()=>{
+  const {proof,reports,teacher}=read(dir+'observations.json.gz');
+  assert.equal(proof.count,21);
+  assert.equal(proof.won,2);
+  assert.equal(reports.filter(t=>t.contour?.changed>0).length,10);
+  assert.equal(reports.filter(t=>t.operation==='restrict').length,4);
+  assert.equal(reports.filter(t=>t.credit).length,2);
+  assert.equal(teacher.cases.length,62);
+  assert.equal(teacher.cases.filter(t=>t.delta).length,29);
+  assert.equal(teacher.conflicting.length,4);
+  assert.equal(teacher.errors,6);
+  assert(teacher.conflicting.every(t=>t.inside.length&&t.outside.length));
+});

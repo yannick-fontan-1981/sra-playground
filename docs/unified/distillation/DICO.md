@@ -24,3 +24,26 @@ La préparation d’une expérience suppose qu’on pourra lire sa conséquence.
 ## N3 · Fiabilité du moyen de raisonnement
 
 Proposition hors décision pour C. Devant deux raisonnements qui diffèrent par les distinctions qu’ils promettent, choisir quelle lecture protéger ou différer. Contrôler avant le calcul si le canal conserve le contraste, puis comparer la conclusion au retour. Mesurer le premier changement d’opération, les fausses éliminations, les occasions perdues, le coût et la résolution ultérieure. Prévoir une inversion où la lecture fugace est trompeuse et une où la lecture stable suffit. Retirer la mémoire et les sources après redémarrage pour isoler une réutilisation. **V0, non éprouvé** sur les cinq effets, validité, sélection, décision, apprentissage ultérieur et rétention. Aucun contenu de partie ne persiste dans K.
+
+## U891b · Ce qu’une action permet encore d’observer
+
+[Protocole](../U891-protocole.md) · [Résultats](../U891-resultats.md) · [Examen de H](../evidence/U891a-addresses.json.gz) · [Rejeux](../evidence/U891b-observations.json.gz) · [Épreuves ciblées](../evidence/U891b-cases.json.gz)
+
+| Niveau | Gestes de H | Gestes de K instruit | Décision et limite |
+|---|---:|---:|---|
+| 1 | 6 | 5 | Le premier contraste ne survit pas. Trois contours isolés sont suivis d’un crédit |
+| 2 | 7 | 4 | Le même raisonnement depuis zéro donne deux contours puis un crédit |
+| 3 | 9 | 12 | Après cinq contours, réfutation du sixième, quatre changements de champ, une tentative individuelle sans crédit, arrêt au plafond des sondes |
+| 4 | 11 | — | Non atteint par K |
+| 5 | 13 | — | Non atteint par K |
+| 6 | 16 | — | Non atteint par K |
+
+**N1.** L’enseignement explicite comprend les primitives de segmentation, l’hypothèse de deux alphabets, les deux types d’interventions et la recherche d’une bordure nouvelle. La correspondance entre couleurs, les membres des groupes, les positions et les liaisons sont calculés depuis la perception. Sur les 62 décisions du professeur, le lecteur retrouve toutes les partitions et les coordonnées de la commande correspondant au rôle et au groupe de H. Ce contrôle utilise après coup le rôle choisi par H. Il ne prédit donc pas le choix du professeur. Dans K indépendant de H, les 21 commandes sont effectivement émises. Dix des onze annonces de contour hors crédit sont confirmées. Aucun des 19 retours non terminaux ne change le centre des objets. La bordure distingue l’objet reçu. Elle ne désigne pas une cible gagnante. Le lecteur essaie les autres objets en conservant ses hypothèses.
+
+**N2. Montée.** Le parent est la disponibilité d’une preuve à l’instant de sa lecture. Une commande, un ensemble concerné et une fenêtre de mesure doivent être liés. Si le changement promis est fugace, une réception uniquement après coup peut rendre cette preuve inutilisable, même quand la commande a un effet. Les liaisons L37–L43 et les retraits sont dans la [matrice](../evidence/U891b-growth.json.gz).
+
+**N2. Descente.** Plusieurs formes peuvent se combiner avant tout bénéficiaire nouveau. Une propagation sur tous les témoins, une modification circonscrite au groupe et une portée indéterminée ont trois règles de révision. Une marque périphérique peut désigner un seul objet ou en englober plusieurs. Une restriction peut conserver les identités, rendre une autre possibilité inaccessible ou modifier la population. Une interaction portée par le temps de l’animation est incompatible avec une mesure à l’arrêt. Ces distinctions sont fournies. Le lecteur sait appliquer ou retenir ces raccordements sur des cas construits. Il réutilise le même mécanisme de recherche par effets que pour l’occupation et les rythmes. Les trois comparaisons hors DICO ne montrent aucun gain de ce nouveau contenu natif. Le signal perdu au changement de représentation reste une hypothèse à tester sur REWI. Le retrait de la compétence de regroupement change la fin du troisième niveau sans modifier le score.
+
+**N3.** Le lecteur réorganise effectivement une enquête quand la mesure qu’il escomptait est absente. Il choisit une autre observation au geste 2, puis une autre représentation au geste 17. Ces bifurcations sont permises par les moyens fournis. L’effet sur l’apprentissage d’un raisonnement futur, son réemploi dans une autre lignée et sa rétention après redémarrage demeurent non éprouvés à ce stade. Un redémarrage sans souvenir reproduit exactement le parcours. Aucune mémoire interpartie.
+
+**Réserve sur l’attribution.** Le simple changement d’ordre des objets annule le succès de K. Un témoin qui vise directement les objets atteint deux niveaux, ou trois dans l’autre ordre. Le bilan HID est partiel. Les deux premiers niveaux sont franchis, la spécialité de discrimination du professeur reste incomplète. Aucune généralisation indépendante n’est déduite de ces crédits.
