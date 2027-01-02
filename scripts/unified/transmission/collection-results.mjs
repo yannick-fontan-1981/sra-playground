@@ -14,7 +14,7 @@ const read=e=>e.review?.reads.find(t=>t.relation==='registration');
 const acquisition=e=>e.proof.acquisition;
 const point=(a,b)=>contrastOf(a,b).first?.at;
 
-function audit(r){
+function audit(r,inside){
   assert.equal(r.state,'WIN');
   assert.equal(r.won,6);
   assert.equal(r.hash,r.proof.hash);
@@ -79,7 +79,7 @@ function audit(r){
   assert.equal(connections.length,54);
   // Frozen U896a compares the moving outer indication on the
   // first five transitions. The teacher tracks its contents.
-  assert.equal(others.length,44);
+  assert.equal(others.length,inside?48:44);
   assert.deepEqual(paid,[10,20,30,40,50,60]);
   assert.deepEqual(obscured,[59]);
   assert.deepEqual(changes['colour+orientation+size'],[43,45,59]);
@@ -97,10 +97,10 @@ function counts(r){
     probes:charges('probes'),investigations:charges('investigations'),
     all:charges('search'),walks:charges('walks'),edges:charges('edges'),tests:charges('tests')};
 }
-export function targeted({groups,report}){
+export function targeted({groups,report},arms=contrast,inside=false){
   const row=k=>by(groups,k,'MEMO'),base=row('combined');
-  report.combined.evidence=audit(base);
-  const summary=Object.fromEntries(Object.keys(contrast).map(k=>{
+  report.combined.evidence=audit(base,inside);
+  const summary=Object.fromEntries(Object.keys(arms).map(k=>{
     const r=row(k);
     return [k,{...counts(r),first:point(base,r)??null}];
   }));
@@ -141,7 +141,7 @@ export function targeted({groups,report}){
   report.combined.effects=[];
   for(const code of focus.filter(t=>t!==base.code)){
     const ref=by(groups,'combined',code);
-    for(const k of Object.keys(contrast)){
+    for(const k of Object.keys(arms)){
       const r=by(groups,k,code);
       if(r.hash!==ref.hash)report.combined.effects.push({code,arm:k,
         first:point(ref,r)??null,base:ref.won,won:r.won,levels:r.cost});
@@ -150,11 +150,11 @@ export function targeted({groups,report}){
     }
   }
 }
-export function general(s){
+export function general(s,inside=false){
   earlier(s);
   const {groups,report}=s;
   const x=by(groups,'active','MEMO');
-  report.active.collections=audit(x);
+  report.active.collections=audit(x,inside);
   for(const name of ['passive','unlinked','empty'])assert.equal(by(groups,name,x.code).won,2);
   const before=reference(previous);
   const changes=groups.get('active').filter(t=>t.hash!==before.get(t.code).hash);

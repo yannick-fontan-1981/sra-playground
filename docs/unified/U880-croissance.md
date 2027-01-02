@@ -111,3 +111,5 @@ L’affectation et la conservation sont ouvertes simultanément. Les deux pistes
 [U896b · Premier audit de MEMO](U896-audit.md). K instruit atteint 32/40, 222/270 et 5 189 gestes. Les 60 décisions et états d’arrivée de MEMO coïncident avec H. Un contrôle sur 767 paires découvre cinq antécédents rattachés au contour au lieu du contenu. Le gel et la comparaison restent conservés.
 
 [U896c · Séparer le cadre du contenu](U896-contenu.md). Deux tests construits dissocient les interprétations. Vérifier le geste, le crédit et la source de l’inférence séparément. Même cours, mêmes 40 départs, 33 contrôles ciblés dont le retour au masque extérieur.
+
+[U896d · Retrouver une occurrence](U896-resultats.md). [MEMO](distillation/MEMO.md) passe de 2/6 à 6/6 en 60 commandes. K instruit atteint 32/40 et 222/270 en 5 189 gestes. Les 39 autres parcours sont inchangés. Sur 54 antécédents, 48 concernent des figures précédemment écartées. Cinq identités corrigées à choix constants. Aucun gain indépendant. [Liens L62 à L73](evidence/U896d-growth.json.gz).
