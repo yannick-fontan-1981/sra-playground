@@ -2,6 +2,22 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  occupancy:{
+    need:'disambiguate-a-larger-simultaneous-cohort',
+    roles:['actor','recipient','image','origin'],
+    indices:{clues:['shared-boundary','unassigned-appearances'],against:'competing-account'},
+    choices:['disambiguate'],
+    prediction:{predict:'a-mark-can-follow-another-body',rival:'the-mark-is-another-body'},
+    exceptions:['ties','absent-holders','coincidental-pair'],parent:'conditional-effect'
+  },
+  correspondenceAccess:{
+    need:'supply-destinations-outside-walking-regions',
+    roles:['recipient','traveller','mediator','support'],
+    indices:{clues:['separated-destination','paired-positions'],against:'no-correspondence'},
+    choices:['stage'],
+    prediction:{predict:'an-indirect-approach-can-serve-more-than-one-duty',rival:'the-previous-duty-still-needs-its-support'},
+    exceptions:['obstruction','unavailable-contact','interference'],parent:'conditional-effect'
+  },
   opportunity:{
     need:'compare-an-outstanding-use-with-competing-investigation',
     roles:['maker','material','recipient','investigator'],
