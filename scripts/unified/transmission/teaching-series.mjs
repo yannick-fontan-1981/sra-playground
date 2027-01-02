@@ -33,6 +33,23 @@ export function cohort({tag,lesson,release,before,affected}){
       observed:end?{left:end.end.left,asked:end.outcomes.asked,selected:end.outcomes.selected}:null,
       trajectory:current.seal,closed:!end};
   });
+  // An admission that was already solved in the initial survey can
+  // reopen. Keep it visible through subsequent recoveries as well.
+  const known=new Set(inverse.map(t=>t.code));
+  const pending=new Set([...predecessor.inverse??[],...now.open].map(t=>t.code));
+  for(const code of pending){
+    if(known.has(code))continue;
+    const current=now.starts.find(t=>t.code===code);
+    const past=predecessor.inverse?.find(t=>t.code===code);
+    const end=now.open.find(t=>t.code===code);
+    assert(current&&(end||current.won===current.levels));
+    inverse.push({id:past?.id??'R-'+code+'-'+end.level,origin:past?.origin??tag,
+      previous:past?.previous??'already solved at the initial survey',code,
+      question:past?.question??'why was a preserved solution no longer available?',
+      former:past?.former??end.level,at:end?.level??null,after:end?.closing??null,
+      observed:end?{left:end.end.left,asked:end.outcomes.asked,selected:end.outcomes.selected}:null,
+      trajectory:current.seal,closed:!end});
+  }
   assert.deepEqual(unique(inverse.filter(t=>!t.closed).map(t=>t.code)),unique(now.open.map(t=>t.code)));
   const control=take(tag+'-cases');
   verify(control);

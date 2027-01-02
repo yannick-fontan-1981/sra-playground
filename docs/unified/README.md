@@ -22166,3 +22166,5 @@ U814a3. [Reprise de la collecte sur les mêmes quarante départs](U814-protocole
 [U922a · Rôle d’une forme et conservation des moyens](U922-protocole.md). K expérimental retrouve un sixième crédit sur SS10 en développement. La révision de l’attribution et la réservation des derniers supports sont contrôlées séparément. Gel A+B et quinze conditions ciblées. Aucun gain indépendant déclaré.
 
 [U923b · Prévisions avant projection](U923-prevision.md). Trois demandes construites en C font distinguer protection nécessaire, durée insuffisante et résultat conditionnel. Les choix et leur coût sont scellés avant vérification. Aucun résultat d’intervention encore.
+
+[U922b · Bilan de la réservation](U922-resultats.md). A+B descend de 35 jeux et 248 crédits à 33 et 245. SS10 gagne son sixième niveau. SS05 et SS18 en perdent deux chacun par consommation de budget et éviction d’une évaluation. Les 405 parcours sont vérifiés. U920 conservé comme repère.
