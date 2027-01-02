@@ -2,6 +2,27 @@
 // available for the original courses and their historical byte counts.
 import {clauses as initial} from './lesson-contract.mjs';
 const supplementary={
+  inventory:{
+    need:'infer-the-required-population',roles:['collection','register','specification'],
+    indices:{clues:['two-representations','separate-readout'],against:'unmatched-multiplicity'},
+    choices:['conform'],
+    prediction:{predict:'agreement-after-a-removal',rival:'independent-series'},
+    exceptions:['unexpected-member','disagreeing-count'],parent:'completeness'
+  },
+  passage:{
+    need:'predict-a-mediated-change',roles:['carrier','alignment','intermediate','requested-site','release'],
+    indices:{clues:['translated-subsets','aligned-sites'],against:'nonlocal-option'},
+    choices:['through'],
+    prediction:{predict:'contact-then-resettlement',rival:'movement-without-contact'},
+    exceptions:['interrupted-route','unconfirmed-effect'],parent:'conditional-effect'
+  },
+  impression:{
+    need:'attribute-a-new-property',roles:['receiver','encounter','visible-attribute'],
+    indices:{clues:['common-vocabulary','separate-readout'],against:'irrelevant-label'},
+    choices:['receive'],
+    prediction:{predict:'property-kept-on-departure',rival:'temporary-overlay'},
+    exceptions:['absent-property','tied-to-site'],parent:'conditional-permanence'
+  },
   reciprocity:{
     need:'predict-a-shared-procedure',roles:['inscription','bearer','peer','activation'],
     indices:{clues:['other-series','common-vocabulary'],against:'disjoint-alphabets'},

@@ -53,3 +53,5 @@ L’affectation et la conservation sont ouvertes simultanément. Les deux pistes
 [U883a · Composer à partir du besoin](U883-protocole.md). Expérience C sur les deux domaines U881, hors jeu. À périmètre de calcul égal, mesurer si un profil spécialisé permet de retrouver un autre producteur, de l’écarter ou de suspendre le jugement après redémarrage. K natif inchangé.
 
 [U883b · Les profils changent la preuve choisie](U883-composition.md). En C, 319 réponses justes contre 308 avec les profils hérités sur 348 demandes appariées, 29 abstentions justifiées, sans erreur ni recul. Dix gains distincts après déduplication. Quarante profils exécutés sur 52. Six profils de maintien participent à un gain perdu au retrait de la substitution. Aucune activation native.
+
+[U884a · Population, passage et substitution du point d'arrivée](U884-protocole.md). HK après STCK. Une même algèbre de contact agit sur la personne touchée ou sur l’initiateur. DAME en développement, premiers retraits et gel avant contrôle cumulatif sur les 40 départs A+B. H absent du lecteur.

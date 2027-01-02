@@ -3,6 +3,7 @@
 // "erode" consumes the last remaining instruction, "displace" changes
 // the support. Neither effect is encoded in the shape of a mark.
 import {at,key} from '../../factors/scene.mjs';
+import {applyChange} from './contact-transitions.mjs';
 const radial=['erode','displace'];
 export const copyState=s=>({sites:s.sites.slice(),sizes:s.sizes.slice(),word:s.word});
 export const achieved=s=>s.sites[0]>=0&&s.sites.slice(1).every(i=>i<0);
@@ -54,25 +55,24 @@ export function meanings(x,retained,g,controls){
   return out.sort((a,b)=>a.penalty-b.penalty);
 }
 
-function shift(x,s,i,site){
-  if(site<0||s.sites.includes(site))return;
-  if(x.danger.has(site)&&!x.safe){s.sites[i]=-1;s.sizes[i]=0}
-  else s.sites[i]=site;
+function respond(x,s,i,role,target){
+  const next=applyChange(s.sites[i],s.sizes[i],role,target,
+    k=>s.sites.includes(k),k=>!x.safe&&x.danger.has(k));
+  s.sites[i]=next.site;
+  s.sizes[i]=next.size;
 }
 
 export function operate(x,s,roles,i,c){
   const p=s.sites[i];
   const to=x.moves.get(c);
-  if(to)return shift(x,s,i,to[p]);
+  if(to)return respond(x,s,i,'displace',to[p]);
   const role=roles.get(c);
   if(!role)return;
   for(let j=0;j<s.sites.length;j++){
     if(i===j||s.sites[j]<0)continue;
     const dest=x.adjacent[p].get(s.sites[j]);
     if(dest===undefined)continue;
-    if(role==='erode'){
-      if(--s.sizes[j]<=0){s.sites[j]=-1;s.sizes[j]=0}
-    }else if(role==='displace')shift(x,s,j,dest);
+    respond(x,s,j,role,dest);
   }
 }
 
