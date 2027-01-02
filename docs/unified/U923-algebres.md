@@ -112,3 +112,5 @@ Les deux calculateurs vérifient leur résultat contre l’archive sans la rempl
 [U927d · Retrouver une paire nouvelle et son ordre](U927-resultats.md). En C, 86 cas distincts satisfont le critère renforcé, dont 56 exigent un ordre. La présélection fait gagner 9 cas distincts à dépense de prévision égale, tous sur trois familles. 16 déroulements favorables manqués. Les contrats sont fournis. Aucun effet natif attribué.
 
 [U928a · Coût de la perte de mémoire au crédit](U928-protocole.md). Geler le redémarrage de H après son propre premier succès, dans la même partie et à la même horloge. Cinq ruptures exposées et deux contrôles de développement. Aucun geste de K transmis.
+
+[U926c · Comparaison des huit politiques sur A+B](U926-comparaison.md). 320 parcours, 49 104 commandes rejouées. H crédité de 270/270 et 40/40 dans ses deux versions. K0 119 et 15, K+ 249 et 35 à deux départs froids. Le relais après abstention ajoute 416 gestes et aucun crédit. Au premier crédit, neuf niveaux récupérés et 59 perdus face à K+. À mi-budget, neuf gagnés et 47 perdus. Aucun de ces relais ne protège les acquis. Les tâches de développement et le jury restent séparés.
